@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PortalLink } from "@/components/PortalLink";
 import { SITE } from "@/lib/site";
 import { Mark } from "./Mark";
 
@@ -54,7 +55,7 @@ export function Footer() {
             <Link href="/join">Join</Link>
           </li>
           <li>
-            <Link href="/members">Members</Link>
+            <PortalLink href="/members">Members</PortalLink>
           </li>
           <li>
             <Link href="/privacy">Privacy</Link>

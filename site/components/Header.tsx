@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PortalLink } from "@/components/PortalLink";
 import { NAV } from "@/lib/site";
 import { Mark } from "./Mark";
 import { ThemeToggle } from "./ThemeToggle";
@@ -19,9 +20,9 @@ export function Header() {
           ))}
         </nav>
         <div className="header-tools">
-          <Link href="/members" className="btn small quiet">
+          <PortalLink href="/members" className="btn small quiet">
             Members
-          </Link>
+          </PortalLink>
           <ThemeToggle />
           <details className="menu-toggle">
             <summary className="icon-btn" aria-label="Menu">

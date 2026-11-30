@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
+import { PortalLink } from "@/components/PortalLink";
 import { readJson } from "@/lib/repo";
 import { STAGES } from "@/lib/stages";
 
@@ -40,9 +41,9 @@ export default function JoinPage() {
         lede="Joining starts with reading and costs nothing. You move along at your own pace, and the founding circle forms by mutual consent. Money moves only at the founding, into an escrow that hands it back if the village does not happen."
       >
         <p className="head-actions">
-          <Link className="btn" href="/signin">
+          <PortalLink className="btn" href="/signin">
             Create an account
-          </Link>
+          </PortalLink>
           <Link className="btn quiet" href="/roadmap/phase-0">
             Start your Phase 0
           </Link>
@@ -130,9 +131,9 @@ export default function JoinPage() {
             first if you want to know what you would be joining.
           </p>
           <p>
-            <Link className="btn" href="/signin">
+            <PortalLink className="btn" href="/signin">
               Create an account
-            </Link>
+            </PortalLink>
           </p>
         </div>
       </section>

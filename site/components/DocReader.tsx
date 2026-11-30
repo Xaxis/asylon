@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Markdown } from "@/components/Markdown";
+import { PortalLink } from "@/components/PortalLink";
 import { docBody, type PublicDoc } from "@/lib/agreements";
 import { repoLink } from "@/lib/site";
 import { headingsOf } from "@/lib/slug";
@@ -34,7 +34,10 @@ export function DocReader({ doc, signable = true }: { doc: PublicDoc; signable?:
           <p className="doc-stamp-links">
             {signable ? (
               <>
-                <Link href={`/members/agreements/${doc.id}`}>Sign it in the members portal</Link> ·{" "}
+                <PortalLink href={`/members/agreements/${doc.id}`}>
+                  Sign it in the members portal
+                </PortalLink>{" "}
+                ·{" "}
               </>
             ) : null}
             <a href={repoLink(doc.file)}>Exact file</a>

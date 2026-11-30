@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
+import { PortalLink } from "@/components/PortalLink";
 import { PrintButton } from "@/components/PrintButton";
 import { readJson } from "@/lib/repo";
 import { SITE } from "@/lib/site";
@@ -30,9 +31,9 @@ export default function Phase0Page() {
       <PageHead eyebrow="Roadmap · Phase 0" title="Start where you are" lede={p.note}>
         <p className="head-actions no-print">
           <PrintButton />
-          <Link className="btn quiet" href="/members/phase-0">
+          <PortalLink className="btn quiet" href="/members/phase-0">
             Track it in the portal
-          </Link>
+          </PortalLink>
         </p>
       </PageHead>
       <section className="section">

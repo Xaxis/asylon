@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { PageHead } from "@/components/PageHead";
+import { PortalLink } from "@/components/PortalLink";
 import { ReceiptCheck } from "@/components/ReceiptCheck";
 
 export const metadata: Metadata = {
@@ -22,9 +22,9 @@ export default function VerifyPage() {
           <div className="prose">
             <p>
               Members download receipts from{" "}
-              <Link href="/members/receipts">their receipts page</Link>. Each one holds a record,
-              its salt, the path up the day&apos;s Merkle tree and the OpenTimestamps proof for that
-              day&apos;s root.
+              <PortalLink href="/members/receipts">their receipts page</PortalLink>. Each one holds
+              a record, its salt, the path up the day&apos;s Merkle tree and the OpenTimestamps
+              proof for that day&apos;s root.
             </p>
             <h2>Without this page</h2>
             <p>The same check runs from the public repository with nothing but Node:</p>
