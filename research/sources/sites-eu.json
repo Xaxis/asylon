@@ -898,5 +898,17 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "US aircraft-delivered nuclear weapons based in Belgium, Germany, Italy, the Netherlands, Turkey and the United Kingdom"
+  },
+  {
+    "key": "wjp2025ruleoflawindex",
+    "title": "WJP Rule of Law Index 2025",
+    "authors": "World Justice Project",
+    "publisher": "World Justice Project",
+    "date": "2025-10-28",
+    "url": "https://worldjusticeproject.org/rule-of-law-index/downloads/WJPIndex2025.pdf",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-11-30",
+    "note": "Full report. Overall scores (0 to 1) and global ranks of 143: Denmark 0.90 (1), Norway 0.89 (2), Finland 0.87 (3), Sweden 0.85 (4), Ireland 0.82 (8), Austria 0.79 (12), United Kingdom 0.78 (14), Portugal 0.67 (29). Iceland, Switzerland and the Faroe Islands are not covered."
   }
 ]

@@ -1,0 +1,1093 @@
+[
+  {
+    "id": "isolation_capability_months",
+    "value": 6,
+    "low": 3,
+    "high": 12,
+    "unit": "months",
+    "kind": "design",
+    "note": "How long the village can stay closed to unquarantined contact with stores on hand. 3 months covers one community wave (CDC planned 6 to 8 weeks per wave and 12 weeks of measures; UK planning assumed 15-week waves and 3 to 5 months of initial activity); 6 months bridges to a pandemic vaccine (CDC: up to 6 months after emergence); 12 months is the Phase 3 target for an engineered or severe event. Suggested phasing: 3 months at Phase 1, 6 at Phase 2, 12 at Phase 3.",
+    "sources": [
+      "cdc2007mitigation",
+      "dh2011pandemic",
+      "qualls2017mitigation"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "pandemic_wave_weeks",
+    "value": 7,
+    "low": 6,
+    "high": 15,
+    "unit": "weeks per community wave",
+    "kind": "assumption",
+    "note": "CDC 2007 guidance: a wave averages about 6 to 8 weeks in an individual community; plan measures for 12 weeks. UK 2011 strategy assumed waves lasting 15 weeks.",
+    "sources": [
+      "cdc2007mitigation",
+      "dh2011pandemic"
+    ],
+    "date": "2011"
+  },
+  {
+    "id": "pandemic_vaccine_delay_months",
+    "value": 6,
+    "low": null,
+    "high": null,
+    "unit": "months after emergence",
+    "kind": "assumption",
+    "note": "CDC 2017 community mitigation guidelines: vaccines might not be widely available for up to 6 months after a pandemic influenza virus emerges. Faster for some platforms, slower or never for others.",
+    "sources": [
+      "qualls2017mitigation"
+    ],
+    "date": "2017"
+  },
+  {
+    "id": "entry_quarantine_days",
+    "value": 14,
+    "low": 7,
+    "high": 21,
+    "unit": "days",
+    "kind": "design",
+    "note": "Default for a respiratory virus with COVID-19 or influenza-like incubation: COVID-19 median 5.1 days with 97.5% of symptomatic cases within 11.5 days (about 1% after 14); Omicron about 3.4 days; influenza 1 to 4 days. Low: 7 days only with a negative test at exit (testing on exit can halve a 14-day quarantine). High: 21 days for Ebola-like (2 to 21 days) or measles-like (7 to 21 days to rash) agents, and as the default for an unknown agent until its incubation period is known. Nipah is usually 3 to 14 days but up to 45 has been reported.",
+    "sources": [
+      "lauer2020incubation",
+      "wu2022incubation",
+      "cdc2024flu",
+      "cdc2024measles",
+      "who2025ebola",
+      "who2026nipah",
+      "wells2021quarantine",
+      "ashcroft2021quarantine"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "quarantine_failure_per_traveller",
+    "value": 5e-05,
+    "low": null,
+    "high": null,
+    "unit": "failures per traveller",
+    "kind": "measured",
+    "note": "Australia and New Zealand managed quarantine to 15 June 2021: 5.0 failures (onward transmission out of quarantine) per 100,000 travellers, or 6.1 per 1,000 infected travellers. A professional national system still leaked; a village should minimise crossings, not just screen them.",
+    "sources": [
+      "grout2021quarantine"
+    ],
+    "date": "2021-06"
+  },
+  {
+    "id": "quarantine_people_per_unit",
+    "value": 30,
+    "low": 20,
+    "high": 50,
+    "unit": "members per quarantine unit",
+    "kind": "design",
+    "note": "One quarantine unit (separate building, own bathroom, own exhausted air, sleeps 2) per 30 members, minimum 1. Doubles as a guest cabin in normal times.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "quarantine_unit_area_sqft",
+    "value": 240,
+    "low": 200,
+    "high": 400,
+    "unit": "sq ft",
+    "kind": "design",
+    "note": "Sized on a 12 by 20 ft four-season kit cabin, plus a small porch for contactless deliveries.",
+    "sources": [
+      "jcs2026kit"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "quarantine_unit_kit_price_usd",
+    "value": 24741.66,
+    "low": null,
+    "high": null,
+    "unit": "USD per 240 sq ft kit",
+    "kind": "price",
+    "note": "Jamaica Cottage Shop Gibraltar 12x20 four-season pre-cut kit, insulated (R21 floor and roof, R13 walls), free shipping. Excludes foundation; plumbing and electrical not included.",
+    "sources": [
+      "jcs2026kit"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "quarantine_unit_total_cost_usd",
+    "value": 50000,
+    "low": 35000,
+    "high": 75000,
+    "unit": "USD per finished unit",
+    "kind": "estimate",
+    "note": "Kit price ($24,742) plus foundation, bathroom, power, exhaust fan and finishing. Cross-check: 2023 cost guides put prefab cabins at $80 to $230 per sq ft and kits at $50 to $80 per sq ft before finishing; 240 sq ft at $150 to $300 per sq ft finished gives $36,000 to $72,000. Owner-building lowers it. Older guides (2022 to 2023); no 2025 to 2026 rural per-square-foot figure was found.",
+    "sources": [
+      "jcs2026kit",
+      "bobvila2023cabin",
+      "fixr2022cabin"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "isolation_room_ach",
+    "value": 12,
+    "low": null,
+    "high": null,
+    "unit": "air changes per hour",
+    "kind": "spec",
+    "note": "CDC airborne infection isolation room specification: at least 12 air changes per hour, air flowing into the room, exhausted outdoors (or returned through HEPA filters if exhaust is impractical). Applied to the quarantine unit's sick room and the clinic's isolation room.",
+    "sources": [
+      "cdc2024aiir"
+    ],
+    "date": "2024-01"
+  },
+  {
+    "id": "clean_air_ach_target",
+    "value": 5,
+    "low": null,
+    "high": null,
+    "unit": "air changes per hour of clean air",
+    "kind": "spec",
+    "note": "CDC goal for occupied rooms: aim for 5 or more air changes per hour of clean air (ventilation plus filtration plus air cleaning combined).",
+    "sources": [
+      "cdc2025cleanair",
+      "niosh2026aim5"
+    ],
+    "date": "2025-08"
+  },
+  {
+    "id": "hepa_purifier_price_usd",
+    "value": 269.99,
+    "low": 99.99,
+    "high": null,
+    "unit": "USD per unit",
+    "kind": "price",
+    "note": "Value: Coway Airmega Mighty2 (AP-1512N, successor to AP-1512HH). Low: Levoit Core 300. Prices as quoted by HouseFresh reviews; manufacturer stores refused automated access.",
+    "sources": [
+      "housefresh2026mighty2",
+      "housefresh2026core300"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "hepa_purifier_coverage_sqft",
+    "value": 390,
+    "low": 219,
+    "high": null,
+    "unit": "sq ft per unit at about 5 ACH",
+    "kind": "spec",
+    "note": "Mighty2: estimated PM1 CADR 260 cfm, 390 sq ft at 5 ACH. Core 300: CADR 126 to 154 cfm, 219 sq ft at 4.8 ACH. Both for 8 ft ceilings as reviewed.",
+    "sources": [
+      "housefresh2026mighty2",
+      "housefresh2026core300"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "hepa_filter_cost_usd_per_year",
+    "value": 69.99,
+    "low": 59.98,
+    "high": null,
+    "unit": "USD per unit per year",
+    "kind": "price",
+    "note": "Mighty2 genuine filter $69.99, replaced about every 12 months. Core 300 filter $29.99 every 6 months ($59.98 a year).",
+    "sources": [
+      "housefresh2026mighty2",
+      "housefresh2026core300"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "corsi_rosenthal_cadr",
+    "value": 401,
+    "low": 370,
+    "high": 432,
+    "unit": "CADR as reported by EPA (units not stated on the page)",
+    "kind": "measured",
+    "note": "EPA test of a box fan with four 1-inch MERV 13 filters: 401 plus or minus 31. A single 1-inch filter on a box fan gave 111. EPA found DIY cleaners almost completely ineffective once filters were dirty. Build cost was not given by EPA and was not found.",
+    "sources": [
+      "epa2026diy"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "faruvc_fixture_price_usd",
+    "value": 500,
+    "low": null,
+    "high": 599,
+    "unit": "USD per fixture",
+    "kind": "price",
+    "note": "Value: Aerolamp ($500, lamp life at least 10,000 hours, not yet UL certified). High: Far UV Technologies Krypton MVP ($599). Ushio Care222 modules and Lumenlabs fixtures are quote-only.",
+    "sources": [
+      "aerolamp2026faq",
+      "faruv2026store"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "faruvc_coverage_sqft",
+    "value": 250,
+    "low": 172,
+    "high": null,
+    "unit": "sq ft per fixture",
+    "kind": "spec",
+    "note": "Aerolamp: one for a typical room, or about every 250 sq ft. Low: Lumenlabs says one Lumenizer disinfects a 4 m by 4 m room (16 m2, about 172 sq ft). Use in shared rooms, the clinic and the quarantine unit, always in addition to ventilation.",
+    "sources": [
+      "aerolamp2026faq",
+      "lumenlabs2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "faruvc_lamp_life_hours",
+    "value": 10000,
+    "low": 7500,
+    "high": null,
+    "unit": "hours",
+    "kind": "spec",
+    "note": "Ushio Care222 B1 module rated 10,000 hours to 70% output; the wide-beam B1.5 is 7,500 hours. Aerolamp states at least 10,000 hours.",
+    "sources": [
+      "ushio2026care222",
+      "aerolamp2026faq"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "faruvc_limit_eye_mj_cm2",
+    "value": 161,
+    "low": 23,
+    "high": null,
+    "unit": "mJ/cm2 per 8 hours at 222 nm",
+    "kind": "spec",
+    "note": "ACGIH 2022 threshold limit value for the eye (160.7). Skin limit 479 mJ/cm2. Low field holds the ICNIRP limit (23 mJ/cm2), which has not been updated. Fixtures must be placed and dimmed so occupants stay under the applicable limit.",
+    "sources": [
+      "welch2022faruvc",
+      "aerolamp2026science"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "ehmr_per_person",
+    "value": 1.1,
+    "low": 1,
+    "high": 2,
+    "unit": "elastomeric half masks per member",
+    "kind": "design",
+    "note": "One fitted reusable elastomeric half mask with P100 filters per member (NIOSH and CDC: a good alternative to N95s, reusable, APF 10), plus 10% spare for sizing and breakage. Children who cannot be fitted rely on clean air and the household's isolation.",
+    "sources": [
+      "niosh2024selection",
+      "cdc2026ehmr",
+      "nasem2019ehmr"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ehmr_price_usd",
+    "value": 43,
+    "low": 36.36,
+    "high": 58.18,
+    "unit": "USD per mask",
+    "kind": "price",
+    "note": "Value: 3M 6503QL half mask at Uline ($42 each for 6 or more). Low: GVS Elipse P100 with filters, sale price at Safety Company; high: its list price.",
+    "sources": [
+      "uline2026ehmr",
+      "safetycompany2026gvs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "p100_filter_pairs_per_person",
+    "value": 4,
+    "low": 2,
+    "high": 6,
+    "unit": "filter pairs per member per year of use",
+    "kind": "design",
+    "note": "NIOSH: P-series filters can be reused subject only to hygiene, damage and increased breathing resistance where oil aerosols are absent. Four pairs covers a fitted set plus spares for a year of intermittent use.",
+    "sources": [
+      "niosh1997pseries"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "p100_filter_pair_price_usd",
+    "value": 15,
+    "low": 14,
+    "high": 15.28,
+    "unit": "USD per pair",
+    "kind": "price",
+    "note": "3M 2091 P100 pair at Uline ($14 for 5 or more). High: GVS SPR321 pair at Safety Company.",
+    "sources": [
+      "uline2026p100",
+      "safetycompany2026gvs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "n95_per_person",
+    "value": 20,
+    "low": 10,
+    "high": 40,
+    "unit": "N95 respirators per member",
+    "kind": "design",
+    "note": "For visitors, outside errands, people who cannot be fitted with an elastomeric mask, and the quarantine unit. Shelf life 5 years, so rotate.",
+    "sources": [
+      "uline2026n95"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "n95_price_usd",
+    "value": 1.4,
+    "low": 1.1,
+    "high": null,
+    "unit": "USD per respirator",
+    "kind": "price",
+    "note": "3M 8210 at Uline, $28 per carton of 20, 5-year shelf life from manufacture. Low: 3M 8200 at $22 per 20.",
+    "sources": [
+      "uline2026n95"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "full_face_respirator_price_usd",
+    "value": 285,
+    "low": null,
+    "high": null,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "3M 6800 full facepiece (APF 50 per OSHA), Uline. Design: one for each trained responder, for eye protection with higher fit factor.",
+    "sources": [
+      "uline2026fullface",
+      "osha1910134"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "papr_units_min",
+    "value": 2,
+    "low": null,
+    "high": null,
+    "unit": "PAPR kits per village (minimum)",
+    "kind": "design",
+    "note": "Powered air-purifying respirators for the clinician and the quarantine carer. Loose-fitting hood PAPRs need no fit test and work with beards (OSHA APF 25). Scale: one per 25 members, minimum 2.",
+    "sources": [
+      "osha1910134",
+      "niosh2024selection"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "papr_people_per_unit",
+    "value": 25,
+    "low": null,
+    "high": null,
+    "unit": "members per PAPR",
+    "kind": "design",
+    "note": "See papr_units_min.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "papr_kit_price_usd",
+    "value": 2315,
+    "low": 2215,
+    "high": null,
+    "unit": "USD per kit",
+    "kind": "price",
+    "note": "3M Versaflo TR-300N+ kit at Uline (hood, blower, battery, charger, HE filter, prefilter); $2,215 each for 2 or more. Battery runtime 8 to 12 hours per Uline.",
+    "sources": [
+      "uline2026papr"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "papr_spare_battery_price_usd",
+    "value": 575,
+    "low": 550,
+    "high": null,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "3M TR-332 high-capacity battery at Uline. Design: one spare per PAPR.",
+    "sources": [
+      "uline2026papr"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "papr_he_filter_price_usd",
+    "value": 80,
+    "low": 77,
+    "high": null,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "3M TR-3712N HE filter at Uline ($77 for 5 or more). Design: four spares per PAPR.",
+    "sources": [
+      "uline2026papr"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "nitrile_glove_box_price_usd",
+    "value": 17,
+    "low": 15,
+    "high": null,
+    "unit": "USD per box of 100",
+    "kind": "price",
+    "note": "Uline exam-grade nitrile, 4 mil, 2-carton minimum; $15 for 10 or more.",
+    "sources": [
+      "uline2026gloves"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "nitrile_glove_boxes_per_person",
+    "value": 2,
+    "low": 1,
+    "high": 4,
+    "unit": "boxes of 100 per member per year",
+    "kind": "design",
+    "note": "Clinic, caregiving, cleaning, animal handling.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "face_shield_price_usd",
+    "value": 2.6,
+    "low": 2.4,
+    "high": null,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "Uline deluxe disposable face shield, $65 per carton of 25 ($60 for 4 or more cartons).",
+    "sources": [
+      "uline2026faceshield"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "face_shields_per_person",
+    "value": 2,
+    "low": null,
+    "high": null,
+    "unit": "per member",
+    "kind": "design",
+    "note": "Eye protection for caring for the sick; reusable after cleaning.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "coverall_price_usd",
+    "value": 15.4,
+    "low": 8.2,
+    "high": null,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "DuPont Tyvek 800 hooded coverall with taped seams, $385 per box of 25 at Uline. Low: Tyvek 400, $205 per 25 (not splash-sealed).",
+    "sources": [
+      "uline2026tyvek800",
+      "uline2026tyvek400"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "coveralls_per_person",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "per member, plus 25 per quarantine unit",
+    "kind": "design",
+    "note": "For care of a sick person with an Ebola-like or unknown agent, and for culling or cleaning after animal disease.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "gown_price_usd",
+    "value": 1.24,
+    "low": null,
+    "high": null,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "Uline fluid-resistant gown, ANSI/AAMI PB70 Level 1 (light splash only), $62 per box of 50.",
+    "sources": [
+      "uline2026gown"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gowns_per_person",
+    "value": 5,
+    "low": null,
+    "high": null,
+    "unit": "per member",
+    "kind": "design",
+    "note": "Routine clinic and caregiving use.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "pulse_oximeter_price_usd",
+    "value": 123.13,
+    "low": null,
+    "high": null,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "Riester Ri-Fox finger pulse oximeter (clinical grade), Medical Device Depot. Consumer units are cheaper but no price could be opened. Design: one per household plus two in the clinic.",
+    "sources": [
+      "mdd2026oximeter"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "rapid_test_price_usd",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD per combined COVID-19 and influenza A/B home test",
+    "kind": "price",
+    "note": "Not found: retailer pages refused automated access on 2026-11-30. FDA lists eight authorized combined COVID-19 and flu A/B home tests, six antigen and two molecular. Design: 12 tests per member, rotated before expiry.",
+    "sources": [
+      "fda2026hometests"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "clinic_aed_price_usd",
+    "value": 1589,
+    "low": 725,
+    "high": 2082,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "Philips HeartStart OnSite (from $1,589). Low: refurbished ZOLL AED Plus; high: new ZOLL AED Plus. Design: one in the clinic and one in the common hall.",
+    "sources": [
+      "aedbrands2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "clinic_ultrasound_price_usd",
+    "value": 3999,
+    "low": null,
+    "high": 5399,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "Butterfly iQ3 All-In Bundle, sale price (offer expiring 7 December); regular $5,399. One-time payment; some tools need a paid membership whose price was not listed.",
+    "sources": [
+      "butterfly2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "clinic_oxygen_concentrator_price_usd",
+    "value": 999,
+    "low": null,
+    "high": 1595,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "Drive DeVilbiss 525DS, 5 L/min (list $1,595). Power about 310 W average. A prescription is required in the US. Design: two per village.",
+    "sources": [
+      "ocs2026concentrator"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "clinic_oxygen_concentrator_power_w",
+    "value": 310,
+    "low": null,
+    "high": null,
+    "unit": "W average",
+    "kind": "spec",
+    "note": "DeVilbiss 525DS, average draw. Feeds the energy model for continuous use by one patient.",
+    "sources": [
+      "ocs2026concentrator"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "clinic_autoclave_price_usd",
+    "value": 3788,
+    "low": 2584,
+    "high": null,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "Flight Clave16+ (16 L, 1,600 W, 110 V), Medical Device Depot; low is the smaller Clave8+. Listed out of stock.",
+    "sources": [
+      "mdd2026autoclave"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "clinic_vitals_monitor_price_usd",
+    "value": 2331.69,
+    "low": 999,
+    "high": 3999,
+    "unit": "USD each",
+    "kind": "price",
+    "note": "Mindray VS8 range $999 to $2,331.69 by configuration; high is Midmark IQvitals.",
+    "sources": [
+      "mdd2026vitals"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "clinic_suture_tray_price_usd",
+    "value": 22.25,
+    "low": null,
+    "high": null,
+    "unit": "USD per sterile tray",
+    "kind": "price",
+    "note": "Sklar suture tray without lidocaine, $222.54 per case of 10. Contents not listed. Design: 3 per member per year.",
+    "sources": [
+      "mdd2026suture"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "clinic_dental_kit_cost_usd",
+    "value": 400,
+    "low": 250,
+    "high": 800,
+    "unit": "USD per basic extraction kit",
+    "kind": "estimate",
+    "note": "No complete kit price was found. Reasoning: one extraction forceps (Miltex 150) is $53.75; a basic kit of four to six forceps and elevators plus mirrors, probes and syringes is several times that. Replace with a quoted kit price.",
+    "sources": [
+      "mdd2026forceps"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "clinic_area_sqft",
+    "value": 400,
+    "low": 250,
+    "high": 800,
+    "unit": "sq ft",
+    "kind": "design",
+    "note": "Exam and treatment room, small isolation room with exhausted air, pharmacy store and dental chair. Modelled on Australian Antarctic station clinics (small operating theatre, dental facility, pharmacy and small laboratory for winter crews of tens of people). 250 at 10 members, 400 at 30, 800 at 100.",
+    "sources": [
+      "aad2026handbook"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "med_supply_months_chronic",
+    "value": 12,
+    "low": 6,
+    "high": 12,
+    "unit": "months of each member's regular medicines",
+    "kind": "design",
+    "note": "Precedent: Australian Antarctic expeditioners obtain 12 months of medication at once on a UK 'regulation 24' prescription. Obtained lawfully through each member's prescriber and rotated.",
+    "sources": [
+      "aad2026handbook"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "med_supply_months_acute",
+    "value": 12,
+    "low": 6,
+    "high": 12,
+    "unit": "months of clinic stock",
+    "kind": "design",
+    "note": "Categories, from the WHO Model List of Essential Medicines 2025 core list and the CDC expedition kit: analgesics and antipyretics; Access-group antibiotics (oral and one injectable); oral rehydration salts; antiemetics; antidiarrhoeals and antacids; antihistamines; epinephrine for anaphylaxis; wound care and local anaesthetic; obstetric emergency medicines as the midwife specifies; members' chronic medicines. Oseltamivir is on the WHO complementary list only, for critically ill hospitalised patients. Quantities scale from the IEHK entries below.",
+    "sources": [
+      "who2025eml",
+      "cdc2025yellowbook",
+      "who2017iehk"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "iehk_amoxicillin_250mg_per_1000_3mo",
+    "value": 3000,
+    "low": null,
+    "high": null,
+    "unit": "dispersible tablets per basic module",
+    "kind": "spec",
+    "note": "WHO Interagency Emergency Health Kit 2017 content list, basic module. WHO describes a basic module as serving about 1,000 people for about 3 months. Scaling reference, not a prescription.",
+    "sources": [
+      "who2017iehk"
+    ],
+    "date": "2017-05"
+  },
+  {
+    "id": "iehk_ibuprofen_200mg_per_1000_3mo",
+    "value": 4000,
+    "low": null,
+    "high": null,
+    "unit": "tablets per basic module",
+    "kind": "spec",
+    "note": "IEHK 2017 basic module.",
+    "sources": [
+      "who2017iehk"
+    ],
+    "date": "2017-05"
+  },
+  {
+    "id": "iehk_ors_per_1000_3mo",
+    "value": 200,
+    "low": null,
+    "high": null,
+    "unit": "sachets (1 litre) per basic module",
+    "kind": "spec",
+    "note": "IEHK 2017 basic module.",
+    "sources": [
+      "who2017iehk"
+    ],
+    "date": "2017-05"
+  },
+  {
+    "id": "iehk_ceftriaxone_1g_per_10000_3mo",
+    "value": 800,
+    "low": null,
+    "high": null,
+    "unit": "vials per supplementary module",
+    "kind": "spec",
+    "note": "IEHK 2017 supplementary module, which serves the whole 10,000-person kit for about 3 months.",
+    "sources": [
+      "who2017iehk"
+    ],
+    "date": "2017-05"
+  },
+  {
+    "id": "iehk_doxycycline_100mg_per_10000_3mo",
+    "value": 3000,
+    "low": null,
+    "high": null,
+    "unit": "tablets per supplementary module",
+    "kind": "spec",
+    "note": "IEHK 2017 supplementary module.",
+    "sources": [
+      "who2017iehk"
+    ],
+    "date": "2017-05"
+  },
+  {
+    "id": "iehk_epinephrine_1mg_per_10000_3mo",
+    "value": 50,
+    "low": null,
+    "high": null,
+    "unit": "ampoules per supplementary module",
+    "kind": "spec",
+    "note": "IEHK 2017 supplementary module. A village also keeps epinephrine auto-injectors for members with known allergies.",
+    "sources": [
+      "who2017iehk"
+    ],
+    "date": "2017-05"
+  },
+  {
+    "id": "med_stock_cost_usd_per_person_year",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD per member per year",
+    "kind": "estimate",
+    "note": "No figure yet, so no estimate is made and the value stays null. The IEHK price list (UNICEF Supply) refused automated access (HTTP 403, rechecked 2026-11-30) and no retail basket was priced, so there is no quoted price to cite. Fill it from a licensed supplier's quote (then kind price, with that quote as the source) before the cost model treats medicines as costed.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "med_shelf_life_extension_share",
+    "value": 0.88,
+    "low": null,
+    "high": null,
+    "unit": "share of tested lots extended at least 1 year",
+    "kind": "measured",
+    "note": "US Shelf Life Extension Program, 122 products and 3,005 lots: 88% extended at least a year beyond expiry, average extension 66 months, when properly stored. The program is limited to federal stockpiles and lot-tested; FDA advises consumers not to use expired medicines. Use it to justify careful storage and rotation, not to keep expired drugs.",
+    "sources": [
+      "lyon2006slep",
+      "fda2026slep",
+      "fda2024expired"
+    ],
+    "date": "2006"
+  },
+  {
+    "id": "staff_people_per_wfr",
+    "value": 10,
+    "low": 8,
+    "high": 15,
+    "unit": "members per Wilderness First Responder",
+    "kind": "design",
+    "note": "Enough WFRs that one is always on site. Every adult also holds Stop the Bleed and CPR/BLS.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "staff_people_per_emt",
+    "value": 30,
+    "low": 25,
+    "high": 50,
+    "unit": "members per EMT or Wilderness EMT",
+    "kind": "design",
+    "note": "Minimum 1 from Phase 2; 3 to 4 at 100 members.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "staff_midwifery_min",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "trained midwife at Phase 3, plus 2 doula and newborn-resuscitation trained assistants",
+    "kind": "design",
+    "note": "A Certified Professional Midwife or a member who is a nurse-midwife, backed by an obstetric unit within transfer distance.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "staff_dental_trained_min",
+    "value": 2,
+    "low": null,
+    "high": null,
+    "unit": "members with emergency dentistry training",
+    "kind": "design",
+    "note": "Australian Antarctic station doctors receive 8 days of emergency dentistry training. Two members trained for redundancy.",
+    "sources": [
+      "aad2021appendix"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_stop_the_bleed_hours",
+    "value": 1.5,
+    "low": null,
+    "high": null,
+    "unit": "hours",
+    "kind": "spec",
+    "note": "ACS: most courses last no longer than 90 minutes and are typically free.",
+    "sources": [
+      "acs2026stopthebleed"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_bls_online_price_usd",
+    "value": 38,
+    "low": null,
+    "high": null,
+    "unit": "USD (online part only)",
+    "kind": "price",
+    "note": "AHA HeartCode BLS online portion; the hands-on skills session is sold separately by training centres (price not found). Card valid 2 years.",
+    "sources": [
+      "aha2026bls"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_wfa_hours",
+    "value": 16,
+    "low": null,
+    "high": null,
+    "unit": "hours",
+    "kind": "spec",
+    "note": "NOLS Wilderness First Aid; valid 2 years.",
+    "sources": [
+      "nols2026wfa"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_wfa_price_usd",
+    "value": 340,
+    "low": 260,
+    "high": 420,
+    "unit": "USD",
+    "kind": "price",
+    "note": "NOLS sessions listed from $260 to $420; value is the midpoint.",
+    "sources": [
+      "nols2026wfa"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_wfr_hours",
+    "value": 80,
+    "low": 72,
+    "high": 80,
+    "unit": "hours",
+    "kind": "spec",
+    "note": "NOLS and Wilderness Medical Associates: 80 hours over 8 to 10 days. SOLO: 72+ hours.",
+    "sources": [
+      "nols2026wfr",
+      "cornell2026wfr",
+      "solo2026wfr"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_wfr_price_usd",
+    "value": 950,
+    "low": 745,
+    "high": 1350,
+    "unit": "USD",
+    "kind": "price",
+    "note": "NOLS sessions shown $745 to $1,350; SOLO $895 (day student) or $1,095 with meals and lodging; WMA via Cornell $880 to $950 (value). College of the Rockies (BC) $1,295.",
+    "sources": [
+      "nols2026wfr",
+      "solo2026wfr",
+      "cornell2026wfr",
+      "cotr2026wfr"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_wfr_valid_years",
+    "value": 2,
+    "low": 2,
+    "high": 3,
+    "unit": "years",
+    "kind": "spec",
+    "note": "NOLS 2 years; SOLO and College of the Rockies 3 years. Renewal by a 2 to 3 day refresher.",
+    "sources": [
+      "nols2026wfr",
+      "solo2026wfr",
+      "cotr2026wfr"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_emt_hours",
+    "value": 160,
+    "low": 150,
+    "high": 180,
+    "unit": "hours",
+    "kind": "spec",
+    "note": "Oregon about 160 hours; Wyoming minimum recommended 150 including clinical time; Delaware Tech 180 hours over 15 weeks.",
+    "sources": [
+      "oha2026emt",
+      "wdh2026emt",
+      "deltech2026emt"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_emt_price_usd",
+    "value": 2595,
+    "low": 2275,
+    "high": 9454,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Delaware Tech total in-state program cost $2,595 (tuition $2,275). Lansing Community College 2026 to 2027: $5,794 in-district, $7,624 in-state, $9,454 out-of-state.",
+    "sources": [
+      "deltech2026emt",
+      "lcc2026emt"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_emt_recert_years",
+    "value": 2,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "National Registry EMT: renew every 2 years with 40 credits; fee $29.",
+    "sources": [
+      "nremt2026recert"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_wemt_price_usd",
+    "value": 4995,
+    "low": 4995,
+    "high": 5200,
+    "unit": "USD",
+    "kind": "price",
+    "note": "NOLS Wilderness EMT, 200 hours, about a month, Lander, Wyoming; $4,995 for January to April 2027 starts, $5,200 for May to August.",
+    "sources": [
+      "nols2026wemt"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_awls_price_usd",
+    "value": 1799,
+    "low": 1500,
+    "high": 1899,
+    "unit": "USD (4-day course)",
+    "kind": "price",
+    "note": "Advanced Wilderness Life Support, 4 days, September 2026 listing: physicians $1,899; PAs, NPs, EMTs and nurses $1,799; students and non-medical $1,500.",
+    "sources": [
+      "emedevents2026awls"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_doula_cost_usd",
+    "value": 1150,
+    "low": 1000,
+    "high": 1300,
+    "unit": "USD total to certify",
+    "kind": "price",
+    "note": "DONA birth doula: workshop of 16 to 24 hours ($500 to $700), support at 3 births; estimated total $1,000 to $1,300; renewal every 3 years ($365). Value is the midpoint.",
+    "sources": [
+      "dona2026doula"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_newborn_resus_hours",
+    "value": 8,
+    "low": null,
+    "high": null,
+    "unit": "hours",
+    "kind": "spec",
+    "note": "INMED Essential Newborn Care 1, based on Helping Babies Breathe, one day. AAP Helping Babies Breathe materials download free.",
+    "sources": [
+      "inmed2026enc",
+      "aap2026hbb"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_cpm_tuition_usd",
+    "value": 32640,
+    "low": null,
+    "high": null,
+    "unit": "USD total tuition",
+    "kind": "price",
+    "note": "Midwives College of Utah (MEAC-accredited), BS in Midwifery: $2,720 per term, about 4 years ($32,640); maximum 7.33 years. Plus NARM application and exam $1,365. CPM recertification every 3 years ($216).",
+    "sources": [
+      "mcu2026tuition",
+      "narm2026cpm"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_cpm_years",
+    "value": 4,
+    "low": 4,
+    "high": 7.33,
+    "unit": "years",
+    "kind": "spec",
+    "note": "Midwives College of Utah program length.",
+    "sources": [
+      "mcu2026tuition"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_dental_days",
+    "value": 4,
+    "low": 4,
+    "high": 8,
+    "unit": "days",
+    "kind": "spec",
+    "note": "World Extreme Medicine Expedition and Wilderness Medicine course (4 days, includes dentistry) at GBP 1,049 in Keswick, March 2027; Australian Antarctic station doctors receive 8 days of emergency dentistry training. Hesperian's 'Where There Is No Dentist' is free online.",
+    "sources": [
+      "wem2026expedition",
+      "aad2021appendix",
+      "hesperian2026dentist"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_dental_price_gbp",
+    "value": 1049,
+    "low": null,
+    "high": null,
+    "unit": "GBP",
+    "kind": "price",
+    "note": "World Extreme Medicine, Keswick, 1 to 4 March 2027. Its US run lists $1,699 (content not checked for dentistry).",
+    "sources": [
+      "wem2026expedition"
+    ],
+    "date": "2026-11"
+  }
+]

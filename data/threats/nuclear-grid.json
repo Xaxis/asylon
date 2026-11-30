@@ -1,0 +1,314 @@
+[
+  {
+    "id": "nuclear-large-exchange",
+    "category": "war",
+    "name": "Large nuclear war between major powers",
+    "summary": "A nuclear war between the United States and Russia, or the United States and China, with hundreds to thousands of detonations on military targets and cities.",
+    "mechanism": "A crisis, false alarm or escalating conventional war leads to large-scale use of strategic forces. About 9,745 warheads sit in military stockpiles at the start of 2026, 83% of them American or Russian, and about 2,100 are on high alert. Harm reaches a rural community in four ways: blast and fire if it lies within tens of kilometres of a target, local fallout carried hundreds of kilometres downwind of ground bursts on hardened targets such as missile silos, the collapse of national supply, power, money and medicine, and, if cities burn, years of cooler and darker growing seasons.",
+    "likelihood": {
+      "p_low": 0.02,
+      "p_high": 0.09,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "forecast",
+      "note": "Event: a nuclear war between major powers involving at least hundreds of detonations, 2026 to 2051. Low end: the Existential Risk Persuasion Tournament (forecasts made June to October 2022) gave a nuclear catastrophe killing over 10% of humanity by 2050 medians of 1.83% (superforecasters) and 3.4% (nuclear experts); spread over the 28 years from 2022, 1.83% is an annual 0.066% and 1 - (1 - 0.00066)^25 = 1.6% over our window, rounded up to 2% because a large war is more likely than the catastrophe it may cause. High end: Rodriguez (Rethink Priorities, 2019) aggregated forecasts and surveys to about 0.38% a year for a US-Russia exchange; 1 - (1 - 0.0038)^25 = 9.1%. Higher published figures exist and are shown, not used: Hellman (2008) about 1% a year for deterrence failure, 1 - 0.99^25 = 22%; Barrett, Baum and Hostetler (2013) inadvertent US-Russia war under 2013 postures, median 0.9% a year (20% over 25 years) and mean 2% a year (40%). Ord (2020, via the tournament report) put existential risk from nuclear war at 0.1% per century. No public Metaculus or Good Judgment figure could be opened (HTTP 403). The US-China route adds risk not captured by the US-Russia figures, and New START expired on 2026-02-05 with no successor, so we keep the upper bound rather than trimming it.",
+      "sources": ["karger2023xpt", "rodriguez2019likely", "hellman2008risk", "barrett2013inadvertent", "fas2026status", "aca2026newstart"]
+    },
+    "horizon": "near",
+    "severity": 4,
+    "severity_note": "Princeton's Plan A simulation gives more than 90 million dead and injured in the first hours without counting fallout; if cities burn, Xia et al. (2022) model 360 million direct deaths and over 5 billion without food by the end of year 2 in the 150 Tg case. Ord and the forecasting tournament both put extinction far below catastrophe, so 4, not 5.",
+    "warning_signs": [
+      "Direct military clashes between nuclear-armed states or their treaty allies, especially around Taiwan, the Baltic, or a collapsing front in Ukraine",
+      "Public changes to alert levels, dispersal of bombers from main bases, or unusual submarine sailings reported by open-source analysts",
+      "Uploading of stored warheads above the old New START limits, or the end of the informal US-Russian restraint after the treaty's expiry",
+      "Resumption of explosive nuclear testing by any of the major powers",
+      "Movement of the Doomsday Clock closer than its 2026 setting of 85 seconds, or official evacuation and shelter advisories"
+    ],
+    "defenses": [
+      "Site the village far from every tier 1 and tier 2 target and outside the main downwind lanes of missile fields and submarine and bomber bases (see data/targets.csv and data/inputs/fallout.json)",
+      "Build a fallout shelter with a protection factor of 200 or more (about 90 cm of packed earth overhead) sized for everyone, with 14 days of water, food, sanitation and ventilation",
+      "Own radiation meters and dosimeters and train people to use them and to follow the 7:10 decay rule",
+      "Hold at least a year of stored food and the seed, tools and knowledge to grow cold-tolerant crops in shortened seasons",
+      "Make power, water, communications and medicine independent of national grids and supply chains"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Blast, heat and prompt radiation, by being far from targets; local fallout, with a good shelter, meters and two weeks of supplies; the first months of supply collapse, with stores and local production.",
+      "village_can_soften": "The long aftermath: lost trade, medicine and fuel, refugees, lawlessness, and the cooler, shorter growing seasons that follow burning cities. Stores, greenhouses, seed diversity and a strong community reduce these but cannot remove them.",
+      "village_cannot_touch": "Whether the war happens, which targets are struck, the weather on the day, and the global famine and political collapse a large war would cause."
+    },
+    "location_sensitivity": {
+      "level": 3,
+      "criteria": ["nuclear_distance", "fallout_upwind", "city_distance", "nuclear_winter_food", "island", "isolation"],
+      "note": "Location is the main defence. Distance from targets removes the direct effects; being upwind of missile fields and submarine bases removes most fallout risk; a Southern Hemisphere site far from any nuclear-armed state's targets avoids both and, in a food-exporting country, softens the climate and trade shock. None of the 12 southern candidate regions has a tier 1 or tier 2 target within 1,900 km in data/targets.csv."
+    },
+    "infrastructure": ["shelter", "food", "water", "health", "energy", "comms", "security", "governance", "knowledge"],
+    "sources": ["fas2026status", "sipri2026press", "kristensen2026us", "kristensen2026russia", "kristensen2026china", "princetonsgs2019plana", "xia2022nuclearwinter", "glasstone1977effects", "kearny1987nwss", "teter2022openrisop", "bulletin2026clock", "aca2026newstart", "kimball2026p5"]
+  },
+  {
+    "id": "nuclear-limited-use",
+    "category": "war",
+    "name": "Limited or regional nuclear use",
+    "summary": "One or a few nuclear weapons, or a regional nuclear war such as India against Pakistan, used without escalating to an all-out exchange between the major powers.",
+    "mechanism": "The most discussed paths are Russian nonstrategic use in a war with Ukraine or NATO, North Korean use in a war on the Korean peninsula, and an India-Pakistan war that crosses the nuclear threshold, and the May 2025 India-Pakistan fighting, with strikes on bases tied to Pakistan's arsenal, showed how fast such a crisis can arise. A few detonations far from the village harm it mainly through panic, market and supply shocks, and possibly long-range fallout traces. A regional war that burns cities, such as the India-Pakistan cases modelled with 5 to 47 Tg of soot, can also cool the planet enough to cut harvests worldwide for years.",
+    "likelihood": {
+      "p_low": 0.05,
+      "p_high": 0.24,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "forecast",
+      "note": "Event: any use of a nuclear weapon in war, 2026 to 2051. Low end: the Existential Risk Persuasion Tournament (2022) gave first use by 2030 against a nuclear-armed adversary or its treaty ally of 1.87% (experts) or 1% (superforecasters) for Russia, 0.89% or 0.35% for North Korea, 0.2% or 0.15% for China, and 0.02% or 0.001% for France and 0.01% for the UK. Summed (an upper bound on their union) that is about 3.0% or 1.5% over the eight years 2022 to 2030, an annual 0.38% or 0.19%; 1 - (1 - 0.0019)^25 = 4.6% and 1 - (1 - 0.0038)^25 = 9.1%. The tournament question excludes use on a non-allied state such as Ukraine and its India and Pakistan figures are reported differently, so we round the low end to 5%. High end: Rodriguez (2019) about 1.1% a year for any nuclear war, 1 - (1 - 0.011)^25 = 24%. Context: Samotsvety forecasters put Russian use in Ukraine within a year at 16% on 2022-10-03, and the White House reportedly estimated 50% in late 2022 (Woodward, via CNN); neither is a long-run rate. The tournament's near-term nuclear questions had all resolved No by mid-2025 (FRI, 2025-09-02).",
+      "sources": ["karger2023xpt", "rodriguez2019likely", "samotsvety2022nuclear", "gangel2024woodward", "kucinskas2025nearterm"]
+    },
+    "horizon": "near",
+    "severity": 3,
+    "severity_note": "A few detonations kill tens to hundreds of thousands and shake the world economy (3). A regional war that burns cities can reach 4: Xia et al. (2022) model 27 million direct deaths and 255 million without food at 5 Tg, and up to 2.5 billion at 47 Tg.",
+    "warning_signs": [
+      "Battlefield collapse of a nuclear-armed state's forces, as feared at Kherson in late 2022",
+      "Movement of nonstrategic warheads out of central storage, or activity at forward sites such as Kulikovo in Kaliningrad or Asipovichy in Belarus",
+      "Strikes on bases tied to another nuclear power's arsenal, as Indian strikes on Pakistan's Sargodha complex were in May 2025",
+      "Explicit nuclear threats tied to a deadline, or convening of a national nuclear command authority",
+      "North Korean preparations for a new nuclear test or forward deployment of tactical nuclear units"
+    ],
+    "defenses": [
+      "Live far from any military target and outside nuclear-armed states' likely battle zones",
+      "Keep a fallout shelter and radiation meters in any case; they cost little once built",
+      "Hold six to twelve months of stores against a price and supply shock, and keep the village's essentials local",
+      "Plan for the climate case: stored food and cold-tolerant crops as for nuclear winter"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Direct effects and local fallout, by distance and a shelter; a supply and price shock lasting months, by stores and local production.",
+      "village_can_soften": "A multi-year harvest shortfall if a regional war burns cities, and the political turmoil that follows any nuclear use.",
+      "village_cannot_touch": "Whether a weapon is used, the breakdown of the taboo against use, and escalation toward a larger war."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": ["nuclear_distance", "fallout_upwind", "city_distance", "nuclear_winter_food"],
+      "note": "Being far from the likely theatres (Europe east of the Elbe, the Korean peninsula, South Asia) and from target sets removes direct harm; the country's food balance decides how a regional soot case lands. At 5 Tg Xia et al. show almost no starvation in Australia, New Zealand, Argentina, Uruguay, Brazil or the United States."
+    },
+    "infrastructure": ["shelter", "food", "health", "economy", "comms"],
+    "sources": ["karger2023xpt", "kristensen2025europe", "kristensen2025pakistan", "wikipedia2026indopak", "sciutto2024rigorously", "toon2019arsenals", "xia2022nuclearwinter", "xia2022si", "kristensen2024northkorea"]
+  },
+  {
+    "id": "nuclear-winter",
+    "category": "climate",
+    "name": "Nuclear winter (abrupt sunlight reduction after nuclear war)",
+    "summary": "Smoke from cities burned in a nuclear war rises into the stratosphere, dims the sun and cools the planet for years, cutting harvests far beyond the war zone.",
+    "mechanism": "Firestorms in burning cities loft black carbon soot above the weather, where it can stay for years. In the most cited models 5 Tg of soot (a regional war) cools the world by about 1.5 to 1.8 C and cuts maize and wheat by 11 to 13% over five years, while 150 Tg (a US-Russia war on cities) cools it by 7 to 9 C, shortens growing seasons to under 50 days across much of the interior US, and cuts crop calories by about 90% in years 3 and 4. A rural village is harmed through its own failed harvests, the collapse of food trade, ozone loss and higher ultraviolet once the smoke clears, and the hunger of everyone around it. How much soot real cities would produce, and how high it would rise, is the main scientific disagreement.",
+    "likelihood": {
+      "p_low": 0.016,
+      "p_high": 0.09,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "forecast",
+      "note": "Event: a nuclear war that puts enough soot in the stratosphere to cut world food production by 10% or more for at least a year, 2026 to 2051. Low end: the Existential Risk Persuasion Tournament's superforecaster median for a nuclear catastrophe killing over 10% of humanity by 2050 was 1.83% (2022); as an annual 0.066%, 1 - (1 - 0.00066)^25 = 1.6%. A death toll that large requires famine of this kind, so it is a floor. High end: the 9.1% upper bound for a large war (nuclear-large-exchange), on the view that a large war that strikes cities lofts enough soot. That view is contested: Los Alamos (Reisner et al. 2018) and Livermore (Wagman et al. 2020) find much less soot reaching the stratosphere, and the National Academies (2025) declined to choose between the camps, so the true probability could lie below the floor if the low-soot models are right.",
+      "sources": ["karger2023xpt", "rodriguez2019likely", "reisner2018climate", "wagman2020multiscale", "nasem2025environmental"]
+    },
+    "horizon": "near",
+    "severity": 4,
+    "severity_note": "In the 150 Tg case Xia et al. (2022) estimate 5.3 billion people without food by the end of year 2, with trade halted; even the 5 Tg case leaves 255 million. These are single-model results with wide uncertainty.",
+    "warning_signs": [
+      "Any nuclear war in which cities are struck",
+      "Reports of smoke from burning cities reaching the stratosphere",
+      "A sharp drop in surface sunlight and an early frost in the first summer after a war",
+      "Export bans on grain by major producers"
+    ],
+    "defenses": [
+      "Choose a site whose climate is buffered by ocean and whose country produces far more food than it eats (Australia, New Zealand, Argentina and Uruguay in the Xia tables)",
+      "Store at least a year of calories, and more for a larger village, rotating it in normal years",
+      "Keep seed for short-season and cold-tolerant crops (potatoes, brassicas, oats, barley) and learn to grow them now",
+      "Build greenhouses and cold frames that can run on local power and wood",
+      "Keep livestock that can live on grass and forage, and protect skin and eyes from ultraviolet once the smoke clears"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Its own first year of hunger, with stored food.",
+      "village_can_soften": "Several cold years, with the right site, crops, greenhouses and stores; the ozone and ultraviolet pulse, with clothing, shade and timing of outdoor work.",
+      "village_cannot_touch": "The global climate, the collapse of trade, and the famine and conflict that would surround even a well-provisioned village."
+    },
+    "location_sensitivity": {
+      "level": 3,
+      "criteria": ["nuclear_winter_food", "island", "growing", "water"],
+      "note": "The effect is strongest at high northern latitudes and in continental interiors: in the 150 Tg case Xia et al. show near-total starvation without trade in Canada, Finland, Sweden, Norway, Switzerland, Austria and Japan, but none in Australia and essentially none in Iceland, and none in New Zealand while its livestock is kept. The National Academies note that the first year's sunlight loss falls mostly on the Northern Hemisphere, so the Southern Hemisphere gains time, though effects even out after two to three years."
+    },
+    "infrastructure": ["food", "water", "energy", "health", "knowledge", "economy"],
+    "sources": ["xia2022nuclearwinter", "xia2022si", "robock2007nuclearwinter", "coupe2019nuclearwinter", "jagermeyr2020food", "toon2019arsenals", "reisner2018climate", "robock2019comment", "wagman2020multiscale", "nasem2025environmental", "boyd2022preprint", "bardeen2021ozone", "rivers2024trade", "wilson2023nzfood"]
+  },
+  {
+    "id": "hemp",
+    "category": "grid",
+    "name": "High-altitude electromagnetic pulse (HEMP)",
+    "summary": "A nuclear weapon exploded tens to hundreds of kilometres above a country sends an electromagnetic pulse over a region that can damage electronics and knock out the power grid.",
+    "mechanism": "A burst at about 40 km altitude or higher produces a fast pulse (E1) that couples into cables and electronics, and a slow pulse (E3) that drives currents through long power lines like a severe geomagnetic storm. The 1962 tests showed both: streetlight strings failed in Honolulu 1,445 km from Starfish Prime, and a 550 km Soviet telephone line was damaged by Test 184. Modern tests found that cars and trucks mostly keep running and that control systems fail in varied ways; EPRI (2019) found that a regional multi-state blackout is possible but widespread transformer damage is not expected. A village is harmed mainly through the loss of the surrounding grid, communications and supply, and secondarily through damage to its own long-cabled electronics.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No credible published forecast of a HEMP attack exists. It requires a nuclear weapon and a missile able to carry it to altitude, so it is most plausible as part of a nuclear war (see nuclear-large-exchange and nuclear-limited-use, 2% to 24% over 25 years for any use) or as a North Korean threat. The 2017 EMP Commission report treats it as plausible but gives no probability.",
+      "sources": ["empcommission2017executive", "karger2023xpt"]
+    },
+    "horizon": "near",
+    "severity": 3,
+    "severity_note": "EPRI (2019) finds a multi-state blackout possible without widespread transformer damage, which is national-scale disruption (3). The EMP Commission's claim that a year-long blackout could kill most Americans rests on hearing testimony, not a model, so we do not use it.",
+    "warning_signs": [
+      "A nuclear crisis involving a state with long-range missiles and a stated interest in EMP, such as North Korea",
+      "Satellite launches or missile tests on lofted trajectories during a crisis",
+      "Sudden simultaneous loss of power, radio, phone and internet over a large area with no storm and no other explanation"
+    ],
+    "defenses": [
+      "Run the village on its own microgrid (hydro, solar, batteries) with short, buried or shielded cable runs and fiber with no metal between buildings",
+      "Keep spare radios, inverters, charge controllers, a laptop and medical electronics unplugged in metal boxes or foil-wrapped (CISA Level 1)",
+      "Fit surge protection rated for fast pulses on every incoming line and an online double-conversion UPS for critical loads (CISA Level 2)",
+      "Keep simple mechanical backups: hand pumps, gravity water, wood heat, older diesel engines",
+      "Hold the same stores as for a long grid outage"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its own power, water, communications and most electronics, by design and spares at low cost; its vehicles mostly survive.",
+      "village_can_soften": "The loss of the regional grid, fuel, banking and supply, with stores and local production.",
+      "village_cannot_touch": "Whether an attack happens and the national damage it would cause."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": ["hydro", "solar", "isolation"],
+      "note": "A HEMP is aimed at a country, not a valley, so remote siting within a target country helps little. Being in a country unlikely to be attacked helps most, and local hydro or solar resources decide how easily the village runs without the grid."
+    },
+    "infrastructure": ["energy", "comms", "water", "health", "economy", "compute"],
+    "sources": ["empcommission2004executive", "empcommission2008infrastructures", "empcommission2017executive", "epri2019hemp", "vittitoe1989streetlight", "seguine1995loborev", "cisa2019guidelines", "graham2017statement", "butt2010empone", "doe2017emp", "whitehouse2019eo13865"]
+  },
+  {
+    "id": "solar-storm-carrington",
+    "category": "natural",
+    "name": "Carrington-class geomagnetic storm",
+    "summary": "An extreme solar eruption strikes Earth's magnetic field and induces currents in long power lines that can collapse grids and destroy large transformers at high geomagnetic latitudes.",
+    "mechanism": "A fast coronal mass ejection drives a geomagnetic storm like those of 1859 or 1921 (Dst about -850 nT or stronger). Rapid changes in the magnetic field induce geoelectric fields of several volts per kilometre on resistive ground, and quasi-direct currents flow through high-voltage transformers, overheating them and confusing protection. The March 1989 storm, much smaller, collapsed the Hydro-Quebec grid in 92 seconds and damaged a large transformer at the Salem nuclear plant in the United States. A village is harmed by a long regional blackout, lost GPS and satellite services, and disrupted supply, not by any direct effect on people.",
+    "likelihood": {
+      "p_low": 0.01,
+      "p_high": 0.27,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "Event: a storm at least as intense as Dst -850 nT, 2026 to 2051. Published per-decade probabilities, converted with 1 - (1 - p)^2.5: Morina et al. (2019) 0.46% to 1.88% (point 0.92%) gives 1.2% to 4.6%; Riley and Love (2017) lognormal 3.0% gives 7.3%; Kataoka (2013) 4 to 6% gives 9.7% to 14%; Love (2012, as quoted by Rodger et al. 2017) 6.3% gives 15%; Chapman et al. (2020) 0.7% a year gives 1 - 0.993^25 = 16%; Love et al. (2015) 1.13 per century gives 1 - exp(-0.283) = 25%; Riley and Love (2017) power law 10.3% gives 24%; Riley (2012) about 12% gives 27%. The spread reflects a record with only one or two such storms and a choice between power-law and lognormal tails. Solar cycle 25 peaked in October 2024 (smoothed sunspot number 160.9) and is declining, but the largest storms can occur at any phase.",
+      "sources": ["morina2019probability", "riley2017extreme", "kataoka2013probability", "rodger2017newzealand", "chapman2020aa", "love2015lognormality", "riley2012probability", "silso2026sunspot"]
+    },
+    "horizon": "near",
+    "severity": 3,
+    "severity_note": "Lloyd's (2013) puts 20 to 40 million people in the US at risk of outages of 16 days to 1 to 2 years and $0.6 to 2.6 trillion of damage; the National Research Council (2008) cites $1 to 2 trillion and 4 to 10 years of recovery. National-scale disruption with significant excess deaths (3).",
+    "warning_signs": [
+      "NOAA Space Weather Prediction Center watches for G4 or G5 storms after a large Earth-directed coronal mass ejection",
+      "An X-class flare from a large sunspot group near the centre of the solar disc",
+      "Utilities declaring grid emergencies or switching out lines, as Transpower did in New Zealand in May 2024",
+      "Aurora visible at unusually low latitudes"
+    ],
+    "defenses": [
+      "Run on a local microgrid with short lines: induced voltage grows with line length (volts per kilometre), so a village system without long lines picks up little",
+      "When a G4 or G5 watch is issued, disconnect from the grid, charge batteries and fill water tanks",
+      "Hold weeks to months of fuel, food and medicine against a long regional outage",
+      "Keep a non-GPS means of navigation and timekeeping and a shortwave radio",
+      "Prefer sites at lower geomagnetic latitude or on conductive ground, where grid damage is less likely"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its own power and water, which a small off-grid system keeps running through the storm.",
+      "village_can_soften": "A regional blackout lasting weeks to months and the loss of supply, fuel and services it brings.",
+      "village_cannot_touch": "The storm, the damage to the national grid and satellites, and the slow replacement of large transformers."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": ["geomagnetic", "hydro", "solar"],
+      "note": "Geomagnetic latitude matters a great deal: NERC's benchmark scales the geoelectric field by 0.1 at or below 40 degrees and 1.0 at or above 60, and fields drop about tenfold across roughly 50 degrees. Ground conductivity adds up to a factor of about four (20 V/km on resistive rock against 5 V/km on conductive ground). By the WMM2025 dipole, Alaska, Yukon, Iceland, the Faroes, Norway, Sweden, Finland and the Scottish Highlands sit at about 60 to 70 degrees; the South American, New South Wales and Hokkaido regions sit at 40 degrees or less."
+    },
+    "infrastructure": ["energy", "comms", "water", "economy", "food"],
+    "sources": ["tsurutani2003extreme", "love2019railroad", "boteler2019march", "nerc2012gmd", "lloyds2013solar", "nrc2008severe", "nerc2020tpl007", "pulkkinen2012scenarios", "1news2024transpower", "noaancei2025poles", "kyoto2026dst"]
+  },
+  {
+    "id": "grid-collapse-regional",
+    "category": "grid",
+    "name": "Prolonged regional grid collapse",
+    "summary": "The electric grid over a state, province or country goes down and stays down for weeks to months, from a storm, a cascading failure, an attack or a war.",
+    "mechanism": "Grids can fail in seconds (Iberia lost 100% of mainland demand at 12:33 on 2025-04-28) and most come back within hours to days. What turns a blackout into weeks or months is physical damage that cannot be quickly repaired: destroyed lines after a hurricane, large transformers that take 5 to 16 months or more to replace, or deliberate strikes as in Ukraine. Without power, water treatment, fuel pumps, telecoms, payment systems, refrigeration and hospitals fail within days, and backup generators break down in long events. A village is harmed through everything it still buys from outside and through the distress of the region around it.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No validated published estimate of the recurrence of multi-week regional blackouts was found; the President's National Infrastructure Advisory Council (2018) defines a catastrophic outage (at least 2 months, more likely 6 or more, 50 to 75 million people) but gives no probability. Paths with their own estimates: a Carrington-class storm (1% to 27% over 25 years, solar-storm-carrington) and nuclear war (nuclear-large-exchange). Historical anchors: Puerto Rico after Hurricane Maria took roughly 11 months to restore power to all reconnectable customers (GAO, 2020); Russian strikes destroyed or occupied about half of Ukraine's generating capacity in 2022 to 2023 and another 9 GW in 2024 (IEA). The US average customer lost 662.6 minutes of power in 2024 and 269.2 in 2025 including major events, against about 125 to 132 without them (EIA), which shows that big events, not daily reliability, drive the risk.",
+      "sources": ["niac2018catastrophic", "gao2020puertorico", "iea2024ukraine", "eia2026reliability"]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "A regional outage of weeks to months is a 2 on our scale. Winter Storm Uri showed how fast deaths mount in cold weather even in days: 246 confirmed deaths (Texas DSHS) and an excess-death estimate of 702 (BuzzFeed News). The NIAC catastrophic case, months over 50 to 75 million people, would be a 3.",
+    "warning_signs": [
+      "Grid operator emergency alerts, rolling blackouts or calls to cut use during heat waves and cold snaps",
+      "Hurricanes, ice storms or wildfires forecast over the transmission corridors serving the region",
+      "Attacks on substations or cables in the region, or government advisories about pre-positioned cyber intrusions",
+      "Long lead times and shortages for transformers and switchgear, which lengthen any recovery"
+    ],
+    "defenses": [
+      "Generate the village's own power from a mix of sources (micro-hydro where possible, solar, batteries, a wood or biomass backup) and size storage for the darkest weeks",
+      "Gravity-fed or hand-pumped water independent of electric pumps",
+      "Food production and stores that do not depend on refrigeration, plus root cellars and preservation skills",
+      "Heat from wood or other local fuel and buildings designed to stay warm without power",
+      "Fuel reserves for essential vehicles and a mechanic's skills and spares; medical supplies for months"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Power, water, heat, food and basic medicine for its own members through months without the grid.",
+      "village_can_soften": "The loss of outside supply, income, banking and hospital care, and the needs of neighbours.",
+      "village_cannot_touch": "The regional grid and how fast it is rebuilt."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": ["hydro", "solar", "water", "geomagnetic"],
+      "note": "Location matters less than self-sufficiency. Local hydro, good sun and gravity water make independence cheap; a mild climate reduces the deadliest winter case; geomagnetic latitude affects the storm path."
+    },
+    "infrastructure": ["energy", "water", "food", "health", "comms", "economy"],
+    "sources": ["entsoe2026final", "lamoncloa2025referencia", "ferc2021coldweather", "dshs2021winterstorm", "buzzfeed2021texas", "doe2014lpt", "doe2022supplychain", "niac2018catastrophic", "nas2017resilience", "uscanada2004blackout", "cec2019borrego", "fema2018aar", "gao2020puertorico"]
+  },
+  {
+    "id": "grid-attack-cyber-physical",
+    "category": "grid",
+    "name": "Deliberate attack on the power grid",
+    "summary": "Saboteurs, militants or a hostile state cut power to a region by shooting or burning substations and cables, or by hacking grid control systems.",
+    "mechanism": "Physical attacks need little skill: an attack on substations in Moore County, North Carolina damaged several large pieces of equipment and left 45,000 customers dark for about four days in December 2022, and arson on cables in Berlin cut about 50,000 customers for about 60 hours in September 2025 and 45,000 households for over 100 hours in January 2026. Cyber attacks have cut power to about 225,000 Ukrainian customers for hours (2015) and part of Kyiv for an hour (2016), and US agencies warned in 2024 that Chinese state actors had held access to energy and water networks for at least five years to prepare disruptive attacks in a crisis. A village is harmed through the outage and through any wider crisis the attack belongs to.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No published estimate of the probability that a given region suffers an attack-caused outage was found. Counts from US Department of Energy OE-417 reports: events typed as physical attack numbered 6 (2021), 25 (2022), 29 (2023), 91 (2024) and 77 (2025), with the form redesigned in 2024 so counts before and after are not comparable, and most such events cause no outage at all. The rising count, the 2025 and 2026 Berlin arson attacks and the Volt Typhoon advisory suggest the threat is growing, but they do not give a regional rate.",
+      "sources": ["doe2022oe417y2021", "doe2023oe417y2022", "doe2024oe417y2023", "doe2026oe417y2024", "doe2026oe417y2025", "cisa2024volttyphoon"]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Attacks so far have caused regional outages of hours to about four days (2). A coordinated campaign on transformers, or a cyber attack timed with a war, could cause the weeks-long outages of grid-collapse-regional.",
+    "warning_signs": [
+      "Attacks or threats against substations in the region, or manifestos calling for them",
+      "Government advisories about intrusions into utility control systems",
+      "A war or crisis involving a state with known pre-positioned access to the grid"
+    ],
+    "defenses": [
+      "The same self-generation, water and stores as for a regional grid collapse",
+      "Keep the village's own control systems simple, offline or air-gapped, with manual overrides",
+      "Avoid siting next to substations, transmission hubs or other likely sabotage targets"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its own supply, by not depending on the grid and keeping its systems off the internet.",
+      "village_can_soften": "The regional outage and the disorder that may come with it.",
+      "village_cannot_touch": "The attackers and the regional grid."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": ["hydro", "solar", "corridor_distance"],
+      "note": "Attacks hit where the grid is; remote siting does not avoid them but self-generation makes them irrelevant to the village's own supply."
+    },
+    "infrastructure": ["energy", "comms", "security", "water"],
+    "sources": ["doe2023oe417y2022", "dukeenergy2022moore", "crs2015transformer", "stromnetzberlin2026johannisthal", "polizeiberlin2026durchsuchungen", "stromnetzberlin2026steglitz", "rbb2026stromausfall", "bbc2026berlin", "eisac2016ukraine", "cisa2016ukraine", "eset2017blog", "cisa2024volttyphoon"]
+  }
+]

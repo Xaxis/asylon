@@ -38,6 +38,14 @@ const SUMMARY: Record<string, string> = {
     "Earthquakes, eruptions, fire, flood, a changing climate, failing harvests and the social strains that follow them, with how much each depends on where a village stands.",
   "sites/nae":
     "The candidate regions in the northeastern and Great Lakes United States and eastern Canada, scored on land, water, soil, law, climate and community.",
+  "threats/nuclear-grid":
+    "Nuclear war, its fallout and the winter that could follow, electromagnetic pulse, great solar storms and grid collapse: what each does at what distance, and why location is the main defence against the worst of them.",
+  "sites/naw":
+    "The candidate regions in Alaska, western Canada and the mountain and Pacific United States, scored on land, water, soil, law, climate and community.",
+  "sites/south":
+    "The candidate regions in New Zealand, Australia, South America and Japan, far from the northern targets, scored on land, water, soil, law, climate and residency.",
+  "infrastructure-inputs":
+    "Every number behind the village calculator and the cost model, from calories and acres to battery prices and build costs, with its range and where it came from.",
   "sites/eu":
     "The candidate regions across the Nordic countries, the British Isles, the Alps and Portugal, scored on land, water, soil, law, climate and residency.",
   "bitcoin-contracts":

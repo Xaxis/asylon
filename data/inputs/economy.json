@@ -1,0 +1,1008 @@
+[
+  {
+    "id": "signer_usd",
+    "value": 150,
+    "low": 39,
+    "high": 328,
+    "unit": "USD",
+    "kind": "design",
+    "note": "Planning price per hardware signing device. Value is a mid-range, open-source, Bitcoin-capable signer (Blockstream Jade Plus USD 149). Low is the Trezor Safe 3 in a Black Friday sale (USD 39); high is Foundation Passport Prime (USD 328). Prices seen 2026-11; BitBox02 and Keystone prices could not be read (sites blocked automated access).",
+    "sources": [
+      "blockstream2026jadestore",
+      "trezor2026safe3",
+      "foundation2026passport"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "signer_multisig_set_usd",
+    "value": 447,
+    "low": 150,
+    "high": 866,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "A 2-of-3 multisig set from three vendors, so one firmware flaw cannot sign alone: COLDCARD Mk5 (219) + Jade Plus (149) + Trezor Safe 5 (79, sale) = USD 447. Low: three DIY SeedSigners (about 50 each). High: COLDCARD Q (319) + Passport Prime (328) + COLDCARD Mk5 (219).",
+    "sources": [
+      "coinkite2026coldcard",
+      "blockstream2026jadestore",
+      "trezor2026safe5",
+      "seedsigner2026",
+      "foundation2026passport"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "signer_coldcard_q_usd",
+    "value": 319,
+    "low": 295.2,
+    "high": 369,
+    "unit": "USD",
+    "kind": "price",
+    "note": "COLDCARD Q (QR scanner, full keyboard, battery option): the store shows USD 319, 369 and 295.20 side by side (the page does not label which is list, sale or bitcoin-payment price); value is 319. Seen 2026-11.",
+    "sources": [
+      "coinkite2026coldcard"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "signer_coldcard_mk5_usd",
+    "value": 219,
+    "low": 215.2,
+    "high": 269,
+    "unit": "USD",
+    "kind": "price",
+    "note": "COLDCARD Mk5, successor to the Mk4 (the Mk4 is no longer listed): USD 219 shown with 269 and 215.20. Seen 2026-11.",
+    "sources": [
+      "coinkite2026coldcard"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "signer_trezor_safe3_usd",
+    "value": 39,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Trezor Safe 3, USD 39 in Trezor's Black Friday sale (advertised as up to 40% off); the regular price is higher and was not shown. Seen 2026-11.",
+    "sources": [
+      "trezor2026safe3"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "signer_trezor_safe5_usd",
+    "value": 79,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Trezor Safe 5, USD 79 in the Black Friday sale. Seen 2026-11.",
+    "sources": [
+      "trezor2026safe5"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "signer_trezor_safe7_usd",
+    "value": 179,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Trezor Safe 7, USD 179 during the Black Friday sale period. Seen 2026-11.",
+    "sources": [
+      "trezor2026safe7"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "signer_passport_prime_usd",
+    "value": 328,
+    "low": 307,
+    "high": 328,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Foundation Passport Prime USD 328; a USD 21 Black Friday discount gives 307 (low). Seen 2026-11.",
+    "sources": [
+      "foundation2026passport"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "signer_jade_plus_usd",
+    "value": 149,
+    "low": 99,
+    "high": 149,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Blockstream Jade Plus USD 149; Jade Core USD 99 (low). A banner offered 21% off all Jades to 25 December; unclear whether the shown prices include it. Seen 2026-11.",
+    "sources": [
+      "blockstream2026jadestore"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "signer_seedsigner_parts_usd",
+    "value": 50,
+    "low": null,
+    "high": 50,
+    "unit": "USD",
+    "kind": "price",
+    "note": "SeedSigner, an open-source stateless signer built from a Raspberry Pi Zero v1.3 (no radios), screen and camera: the project says parts usually cost under USD 50. Upper bound, seen 2026-11.",
+    "sources": [
+      "seedsigner2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "seed_steel_usd",
+    "value": 59.97,
+    "low": 47.98,
+    "high": 78.33,
+    "unit": "USD",
+    "kind": "price",
+    "note": "One steel seed backup: COLDCARD SEEDPLATE 24 Words USD 59.97 (also shown 55.99 and 69.99); SEEDPLATE Tiny 12 USD 47.98 (low); Billfodl Multishard USD 235 for three = 78.33 each (high). Seen 2026-11. Blockplate and Cryptosteel pages were rate-limited or blocked.",
+    "sources": [
+      "coinkite2026seedtools",
+      "billfodl2026products"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "seed_steel_set_usd",
+    "value": 180,
+    "low": 144,
+    "high": 235,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "Three steel backups for a 2-of-3 multisig (one per key, stored apart): 3 x 59.97 SEEDPLATE = USD 180; low 3 x 47.98 Tiny 12 = 144; high Billfodl Multishard 3-pack = 235.",
+    "sources": [
+      "coinkite2026seedtools",
+      "billfodl2026products"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "node_usd",
+    "value": 399.92,
+    "low": 334.92,
+    "high": 1399,
+    "unit": "USD",
+    "kind": "design",
+    "note": "Home Bitcoin node, design value a DIY Raspberry Pi 5: Pi 5 8 GB 174.99 + M.2 HAT+ 9.99 + 27 W supply 11.99 + PCIe metal case 12.95 + 2 TB NVMe 190 = USD 399.92 (low with a 4 GB Pi: 334.92). High: Start9 Server One 4 TB/32 GB at regular price (USD 1,399). Umbrel Home is USD 499 to 949. Prices seen 2026-11.",
+    "sources": [
+      "centralcomputers2026pi",
+      "centralcomputers2026piparts",
+      "diskprices2026",
+      "start92026store",
+      "umbrel2026home"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "node_umbrel_home_usd",
+    "value": 499,
+    "low": 499,
+    "high": 949,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Umbrel Home (Intel N150, 16 GB DDR5) USD 499 with 1 TB to USD 949 with 4 TB NVMe; a 10% Black Friday discount was running. Seen 2026-11.",
+    "sources": [
+      "umbrel2026home"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "node_start9_server_one_usd",
+    "value": 899,
+    "low": 764.15,
+    "high": 1399,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Start9 Server One (2026), StartOS: 2 TB/16 GB USD 899 regular to 4 TB/32 GB USD 1,399; Black Friday 15% off gave USD 764.15 (low). Includes a year of support. Seen 2026-11.",
+    "sources": [
+      "start92026store"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "node_ssd_2tb_usd",
+    "value": 190,
+    "low": 187,
+    "high": 216,
+    "unit": "USD",
+    "kind": "price",
+    "note": "A new 2 TB SSD for a node: Fikwot FX815 NVMe USD 190; range USD 187 (2.5-inch SATA) to 216 among the cheapest 2 TB listings, 2026-11-30.",
+    "sources": [
+      "diskprices2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "node_blockchain_size_gb",
+    "value": 786,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "Size of all block headers and transactions on 2026-11-26: 785,962 MB = 786 GB, excluding database indexes and the chainstate, which need extra room.",
+    "sources": [
+      "blockchaincom2026size"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "node_blockchain_growth_gb_per_year",
+    "value": 88.1,
+    "low": null,
+    "high": null,
+    "unit": "GB/year",
+    "kind": "estimate",
+    "note": "Growth from 772,440 MB (2026-10-01) to 785,962 MB (2026-11-26): 13,521 MB in 56 days = 241 MB/day x 365 = 88.1 GB/year. At that rate a 2 TB drive holds the raw chain for about (2,000 - 786) / 88.1 = 13.8 years before indexes.",
+    "sources": [
+      "blockchaincom2026size"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "node_watts",
+    "value": 8,
+    "low": 4,
+    "high": 25,
+    "unit": "W",
+    "kind": "estimate",
+    "note": "Average draw of a Pi 5 node with NVMe: 4 W typical bare-board (800 mA at 5 V) plus a few watts for the SSD and network during sync, taken as 8 W (estimate). High is the 25 W supply rating. Umbrel Home's N150 CPU is a 6 W TDP part. 8 W x 8,760 h = 70 kWh/year.",
+    "sources": [
+      "raspberrypi2026power",
+      "umbrel2026home"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "remote_work_share_us",
+    "value": 0.221,
+    "low": 0.215,
+    "high": 0.237,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "BLS Current Population Survey telework rate: share of employed people at work who teleworked during the reference week, 22.1% in October 2026; monthly values in 2025 to 2026 ran 21.5% (May 2025) to 23.7% (February 2025); October 2025 not collected. Telework hours were 15.3% of all hours worked.",
+    "sources": [
+      "bls2026telework"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "remote_work_fully_remote_share_us",
+    "value": 0.11,
+    "low": 0.106,
+    "high": 0.124,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Share working fully remotely. BLS: 48.0% of teleworkers teleworked all their hours, x 22.1% = 10.6% of employed (low). SWAA: 12.39% of full-time wage and salary workers fully remote in October 2026 (high).",
+    "sources": [
+      "bls2026telework",
+      "wfhresearch2026swaa"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "remote_work_days_share_swaa",
+    "value": 0.2706,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Survey of Working Arrangements and Attitudes: 27.06% of paid full workdays were worked from home in October 2026; 26.02% of full-time wage and salary workers were hybrid and 61.59% fully on site.",
+    "sources": [
+      "wfhresearch2026swaa"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "remote_work_capable_exclusive_share",
+    "value": 0.25,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Gallup, August 2026: of US employees whose jobs can be done remotely, 25% work exclusively remote, 54% hybrid, 21% on site.",
+    "sources": [
+      "gallup2026hybrid"
+    ],
+    "date": "2026-08"
+  },
+  {
+    "id": "remote_work_feasible_share_jobs",
+    "value": 0.37,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Dingel and Neiman: 37% of US jobs could be performed entirely at home, accounting for 46% of wages (O*NET task classification, 2018 occupation weights).",
+    "sources": [
+      "dingel2020jobs"
+    ],
+    "date": "2020"
+  },
+  {
+    "id": "remote_work_village_earner_share",
+    "value": 0.3,
+    "low": 0.2,
+    "high": 0.5,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Planning share of village adults earning a remote salary before self-sufficiency. Above the national telework rate (22%) and near the share of jobs that can be done at home (37%), because members can self-select for portable work; capped by the bandwidth and the farm labour the village needs.",
+    "sources": [
+      "bls2026telework",
+      "dingel2020jobs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "farm_income_median_household_usd",
+    "value": 102748,
+    "low": null,
+    "high": null,
+    "unit": "USD/year",
+    "kind": "measured",
+    "note": "Median total income of US farm households in 2024 (ARMS), USD 102,748.",
+    "sources": [
+      "ers2026householdincome"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "farm_income_median_farm_usd",
+    "value": -1830,
+    "low": null,
+    "high": null,
+    "unit": "USD/year",
+    "kind": "measured",
+    "note": "Median household income from farming in 2024: minus USD 1,830. The typical US farm household loses money farming.",
+    "sources": [
+      "ers2026householdincome"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "farm_income_median_offfarm_usd",
+    "value": 86900,
+    "low": null,
+    "high": null,
+    "unit": "USD/year",
+    "kind": "measured",
+    "note": "Median off-farm income of US farm households in 2024, USD 86,900.",
+    "sources": [
+      "ers2026householdincome"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "farm_income_offfarm_majority_share",
+    "value": 0.86,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Share of family farm households earning more than half their income off the farm in 2024: 86%; at least 90% for retirement, off-farm-occupation and low-sales small farms.",
+    "sources": [
+      "ers2026glance"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "farm_income_high_risk_margin_share",
+    "value": 0.71,
+    "low": 0.57,
+    "high": 0.82,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Share of US farms with an operating profit margin under 10% (the ERS high-risk zone) in 2024: 71%; among small family farm types 57% (moderate sales) to 82% (low sales).",
+    "sources": [
+      "ers2026glance"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "farm_income_small_farm_production_share",
+    "value": 0.17,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Small family farms (gross cash farm income under USD 350,000) were 86% of US farms in 2024 but produced 17% of the value of production.",
+    "sources": [
+      "ers2026glance"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "dtc_farms_us",
+    "value": 116617,
+    "low": null,
+    "high": null,
+    "unit": "farms",
+    "kind": "measured",
+    "note": "US farms that sold food directly to consumers in 2022 (Census of Agriculture), 6.1% of all farms; down from 130,056 in 2017.",
+    "sources": [
+      "nass2024census"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "dtc_sales_us_usd",
+    "value": 3263074000,
+    "low": null,
+    "high": null,
+    "unit": "USD/year",
+    "kind": "measured",
+    "note": "Value of food sold directly to consumers in 2022: USD 3,263,074 thousand (2017: 2,805,310 thousand).",
+    "sources": [
+      "nass2024census"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "dtc_avg_sales_per_farm_usd",
+    "value": 27981,
+    "low": null,
+    "high": null,
+    "unit": "USD/year",
+    "kind": "measured",
+    "note": "Average direct-to-consumer food sales per participating farm in 2022, USD 27,981. The mean is pulled up by a few large sellers: see dtc_share_farms_under_5k.",
+    "sources": [
+      "nass2024census"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "dtc_share_farms_under_5k",
+    "value": 0.68,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Share of direct-to-consumer farms selling under USD 5,000 of food directly in 2022: (26,158 + 14,466 + 38,706) / 116,617 = 0.68. Only 8,469 farms (7%) sold USD 50,000 or more.",
+    "sources": [
+      "nass2024census"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "dtc_share_of_farm_sales",
+    "value": 0.11,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Direct sales through all channels (consumers, retail, institutions, intermediaries) were 11% of total US farm sales in 2024 (USD 51.7 billion); small family farms sold USD 2.4 billion of edible products straight to consumers.",
+    "sources": [
+      "ers2026glance"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "dtc_egg_retail_usd_per_dozen",
+    "value": 2.32,
+    "low": 2.141,
+    "high": 3.488,
+    "unit": "USD/dozen",
+    "kind": "measured",
+    "note": "US city average retail price of grade A large eggs, October 2026: USD 2.320/dozen; range 2.141 (June 2026) to 3.488 (September 2025). A supermarket benchmark: pasture-raised eggs at farm stands usually sell above it, but no farmers-market price series was found.",
+    "sources": [
+      "bls2026avgprices"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "dtc_tomato_retail_usd_per_lb",
+    "value": 2.084,
+    "low": 1.791,
+    "high": 2.689,
+    "unit": "USD/lb",
+    "kind": "measured",
+    "note": "US city average retail price of field-grown tomatoes, October 2026: USD 2.084/lb; 1.791 (January 2026) to 2.689 (April 2026). Supermarket benchmark.",
+    "sources": [
+      "bls2026avgprices"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "dtc_potato_retail_usd_per_lb",
+    "value": 0.99,
+    "low": 0.847,
+    "high": 1.014,
+    "unit": "USD/lb",
+    "kind": "measured",
+    "note": "US city average retail price of white potatoes, October 2026: USD 0.990/lb; 0.847 to 1.014 over 2025 to 2026. Supermarket benchmark.",
+    "sources": [
+      "bls2026avgprices"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "csa_share_usd_per_week",
+    "value": 27,
+    "low": 18,
+    "high": 60,
+    "unit": "USD/week",
+    "kind": "price",
+    "note": "Vegetable CSA price per weekly share. Value: Pete's Greens Everyday Standard, Craftsbury, Vermont (Northeast Kingdom, USDA zone 4, year-round with storage crops) USD 27; their range 22 to 60. Low: Calypso Farm, Fairbanks, Alaska (subarctic interior, short season) small share USD 275 / about 15 weeks = 18.",
+    "sources": [
+      "petesgreens2026csa",
+      "calypso2026csa"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "csa_share_season_usd",
+    "value": 450,
+    "low": 275,
+    "high": 625,
+    "unit": "USD/season",
+    "kind": "price",
+    "note": "Calypso Farm, Fairbanks, Alaska, 2026: about 14 to 16 weekly pickups from mid-June through September; small (1 person) USD 275, medium (2 to 3 people) 450, large (4+) 625.",
+    "sources": [
+      "calypso2026csa"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "course_pdc_usd",
+    "value": 1095,
+    "low": 895,
+    "high": 1295,
+    "unit": "USD/person",
+    "kind": "price",
+    "note": "72-hour Permaculture Design Certificate, Lost Valley (Dexter, Oregon; Willamette Valley), July to August 2027, non-residential: sliding scale USD 895, 1,095, 1,295.",
+    "sources": [
+      "lostvalley2026pdc"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_craft_week_tuition_usd",
+    "value": 950,
+    "low": 950,
+    "high": 1350,
+    "unit": "USD/person",
+    "kind": "price",
+    "note": "Week-long craft class tuition: John C. Campbell Folk School USD 950 (2027 rate; weekend 650); Yestermorrow (Waitsfield, Vermont) 5-day Basic Woodworking USD 1,350 plus USD 160 lumber (high).",
+    "sources": [
+      "folkschool2026tuition",
+      "yestermorrow2026woodworking"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_room_board_week_usd",
+    "value": 520,
+    "low": 175,
+    "high": 1010,
+    "unit": "USD/person/week",
+    "kind": "price",
+    "note": "Lodging and meals charged on top of tuition for a 5-night course: Folk School USD 520 (dorm) to 1,010 (private room with bath); Yestermorrow lodging 15 to 60 plus meals 20 to 55 per day, 5 days = 175 to 575.",
+    "sources": [
+      "folkschool2026tuition",
+      "yestermorrow2026woodworking"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_farm_stay_usd_per_night",
+    "value": 300,
+    "low": null,
+    "high": 350,
+    "unit": "USD/night",
+    "kind": "price",
+    "note": "Working-ranch farm stay, Willow-Witt Ranch (Ashland, Oregon): Farmhouse Studio USD 300 per night for up to 4 guests, USD 25 per extra guest to 6 (350), 2-night minimum, USD 100 cleaning fee.",
+    "sources": [
+      "willowwitt2026studio"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "farm_income_village_onsite_gross_usd_per_year",
+    "value": 92160,
+    "low": 29120,
+    "high": 275400,
+    "unit": "USD/year",
+    "kind": "estimate",
+    "note": "Gross on-site earned income once the village is producing, before costs. Value: 40 CSA members x 20 weeks x USD 27 = 21,600; 4 courses x 12 students x USD 1,095 = 52,560; 60 farm-stay nights x 300 = 18,000; total 92,160. Low: 20 x 20 x 22 + 2 x 8 x 895 + 20 x 300 = 29,120. High: 80 x 30 x 35 + 8 x 15 x 1,295 + 120 x 300 = 275,400. Member and course counts are design assumptions; prices are cited.",
+    "sources": [
+      "petesgreens2026csa",
+      "lostvalley2026pdc",
+      "willowwitt2026studio"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "btc_usd",
+    "value": 59749,
+    "low": 58818,
+    "high": 80443,
+    "unit": "USD/BTC",
+    "kind": "price",
+    "note": "Bitcoin spot price on 2026-11-30, USD 59,749. November 2026 daily range USD 58,818 (Nov 21) to 80,443 (Nov 5): a 27% fall within the month. Dated; it will be wrong by the time anyone reads it.",
+    "sources": [
+      "coingecko2026btc30d"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "hashprice_usd_per_ph_day",
+    "value": 25.91,
+    "low": 25.91,
+    "high": 34.36,
+    "unit": "USD/PH/day",
+    "kind": "measured",
+    "note": "Luxor Hashrate Index hashprice (expected revenue per petahash per day, subsidy plus fees) on 2026-11-30: USD 25.91. High: 34.36 on Nov 5, computed as price x reward / (difficulty x 2^32) per second from the month's prices and difficulty. My computation for Nov 30 gives 26.19, matching Luxor within 1%.",
+    "sources": [
+      "luxor2026hashrateindex",
+      "coingecko2026btc30d",
+      "mempool2026difficulty",
+      "mempool2026rewards"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "hashprice_usd_per_th_day",
+    "value": 0.02591,
+    "low": 0.02591,
+    "high": 0.03436,
+    "unit": "USD/TH/day",
+    "kind": "measured",
+    "note": "Same hashprice per terahash: USD 25.91/PH/day / 1,000 = USD 0.02591/TH/day (2026-11-30).",
+    "sources": [
+      "luxor2026hashrateindex"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "hashprice_btc_per_ph_day",
+    "value": 0.000437,
+    "low": null,
+    "high": null,
+    "unit": "BTC/PH/day",
+    "kind": "estimate",
+    "note": "Bitcoin-denominated hashprice: 86,400 s x 1e15 / (145.09e12 x 2^32) x 3.1503 BTC per block = 0.000437 BTC per PH per day. Falls with every difficulty rise and halves at the halving.",
+    "sources": [
+      "mempool2026difficulty",
+      "mempool2026rewards"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "btc_network_hashrate_eh_s",
+    "value": 1002.39,
+    "low": 810.87,
+    "high": 1147.47,
+    "unit": "EH/s",
+    "kind": "measured",
+    "note": "Network hashrate on 2026-11-30: 1,002.39 EH/s (Luxor); mempool.space current estimate 984.5. Daily averages over the prior month ran 810.9 to 1,147.5 EH/s.",
+    "sources": [
+      "luxor2026hashrateindex",
+      "mempool2026hashrate"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "btc_difficulty_t",
+    "value": 145.09,
+    "low": 134.82,
+    "high": 148.36,
+    "unit": "T",
+    "kind": "measured",
+    "note": "Mining difficulty from block 977,760 (2026-11-27): 145.09 trillion; it was 148.36 T from Oct 29 and 134.82 T from Nov 14.",
+    "sources": [
+      "mempool2026difficulty"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "btc_block_subsidy_btc",
+    "value": 3.125,
+    "low": null,
+    "high": null,
+    "unit": "BTC/block",
+    "kind": "spec",
+    "note": "Block subsidy since the April 2024 halving: 3.125 BTC. Check: last 144 blocks paid 453.6367 BTC with 3.6367 BTC fees, so subsidy = 450 / 144 = 3.125. Fees were 0.8% of miner revenue.",
+    "sources": [
+      "bitcoincore2026consensus",
+      "mempool2026rewards"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "btc_fee_share_of_reward",
+    "value": 0.008,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Transaction fees as a share of total miner reward over blocks 978,051 to 978,194: 3.6367 / 453.6367 = 0.80%. Subsidy is almost all of the revenue, so the halving nearly halves hashprice.",
+    "sources": [
+      "mempool2026rewards"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "btc_next_halving_height",
+    "value": 1050000,
+    "low": null,
+    "high": null,
+    "unit": "block",
+    "kind": "spec",
+    "note": "Subsidy halves every 210,000 blocks (Bitcoin Core consensus); the next halving is at block 1,050,000, when the subsidy falls to 1.5625 BTC.",
+    "sources": [
+      "bitcoincore2026consensus"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "btc_next_halving_days",
+    "value": 499.0,
+    "low": 474,
+    "high": 549,
+    "unit": "days",
+    "kind": "estimate",
+    "note": "Days from 2026-11-30 (height 978,194) to block 1,050,000: 71,806 blocks x 600 s = 499 days, about 2028-04-11. High uses the recent 660 s mean block time (549 days, early June 2028); low assumes 570 s blocks if hashrate grows (474 days).",
+    "sources": [
+      "mempool2026difficulty",
+      "bitcoincore2026consensus"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "asic_j_per_th_best",
+    "value": 8.9,
+    "low": 8.9,
+    "high": 10,
+    "unit": "J/TH",
+    "kind": "spec",
+    "note": "Most efficient SHA-256 miner listed: Bitmain Antminer S23 XP Hyd (hydro-cooled), 600 TH/s at 5,340 W = 8.9 J/TH (October 2026). Other hydro units: SealMiner A4 Ultra Hydro 9.45, S23 Hyd 9.5, S23e Hyd 10.",
+    "sources": [
+      "asicminervalue2026sha256"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "asic_j_per_th_air_best",
+    "value": 11,
+    "low": 11,
+    "high": 12.87,
+    "unit": "J/TH",
+    "kind": "spec",
+    "note": "Best air-cooled units: Antminer S23 318 TH/s at 3,498 W = 11 J/TH; Canaan Avalon A16XP 12.83; MicroBT WhatsMiner M70S+ 12.87; WhatsMiner M7AS+ 12.5.",
+    "sources": [
+      "asicminervalue2026sha256"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "asic_j_per_th_home",
+    "value": 18.6,
+    "low": 18.6,
+    "high": 21.3,
+    "unit": "J/TH",
+    "kind": "spec",
+    "note": "Quiet home miners sold as heaters: Canaan Avalon Q 90 TH/s at 1,674 W = 18.6 J/TH; Avalon Mini 3 37.5 TH/s at 800 W = 21.3 J/TH. Fit a 120/240 V household circuit; about half the efficiency of industrial hydro units.",
+    "sources": [
+      "asicminervalue2026avalonq"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "asic_usd_per_th",
+    "value": 23.54,
+    "low": 11,
+    "high": 27.93,
+    "unit": "USD/TH",
+    "kind": "price",
+    "note": "New-miner price per TH/s, seen 2026-11 on a vendor aggregator: Antminer S23 Hyd USD 13,653 / 580 = 23.54 (value); SealMiner A4 Ultra Hydro USD 9,738 / 886 = 11 (low); S23 XP Hyd up to USD 16,760 / 600 = 27.93 (high). Air S23 from USD 16/TH; Avalon A16XP USD 14 to 21/TH. Luxor's ASIC price index did not load.",
+    "sources": [
+      "asicminervalue2026s23hyd",
+      "asicminervalue2026sha256",
+      "asicminervalue2026s23xphyd",
+      "asicminervalue2026s23",
+      "asicminervalue2026a16xp"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "asic_s23_hyd_usd",
+    "value": 13653,
+    "low": 13653,
+    "high": 13700,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Antminer S23 Hyd: 580 TH/s, 5,510 W, 9.5 J/TH, water-cooled; vendor offers USD 13,653 to 13,700, in stock. Seen 2026-11.",
+    "sources": [
+      "asicminervalue2026s23hyd"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "asic_s23_air_usd",
+    "value": 5105,
+    "low": 5105,
+    "high": 8625,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Antminer S23 (air): 318 TH/s, 3,498 W, 11 J/TH; vendor offers USD 5,105 to 8,625. Seen 2026-11.",
+    "sources": [
+      "asicminervalue2026s23"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "asic_avalon_q_usd",
+    "value": 1793,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Canaan Avalon Q home miner (90 TH/s, 1,674 W): best listed price USD 1,793 = USD 19.92/TH. Avalon Mini 3 (37.5 TH/s, 800 W) USD 997. Seen 2026-11.",
+    "sources": [
+      "asicminervalue2026avalonq"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mining_pool_fee_fraction",
+    "value": 0.02,
+    "low": 0,
+    "high": 0.02,
+    "unit": "fraction",
+    "kind": "price",
+    "note": "Pool fee: OCEAN charges 2% (1% when the miner builds its own block templates with DATUM); Braiins Pool charges 0% to miners running Braiins OS. Value 2%.",
+    "sources": [
+      "ocean2026fees",
+      "braiins2026pool"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mining_th_per_kw",
+    "value": 105.3,
+    "low": 46.9,
+    "high": 112.4,
+    "unit": "TH/s per kW",
+    "kind": "estimate",
+    "note": "Hashrate per kW of input = 1,000 / (J/TH). S23 Hyd 9.5 J/TH = 105.3 (value); S23 XP Hyd 8.9 = 112.4 (high); Avalon Mini 3 21.3 = 46.9 (low).",
+    "sources": [
+      "asicminervalue2026sha256",
+      "asicminervalue2026avalonq"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mining_usd_per_kw_day",
+    "value": 2.67,
+    "low": 1.19,
+    "high": 2.85,
+    "unit": "USD/kW/day",
+    "kind": "estimate",
+    "note": "Revenue per kW of surplus hydro run 24 h: TH/s per kW x hashprice x (1 - pool fee). S23 Hyd: 105.3 x 0.02591 x 0.98 = USD 2.67/kW/day (value, = USD 0.111/kWh). S23 XP Hyd 2.85 (high); Avalon Mini 3 1.19 (low). At 2026-11-30 hashprice and BTC USD 59,749. Volatile: it moves with price, falls as difficulty rises, and roughly halves at block 1,050,000.",
+    "sources": [
+      "luxor2026hashrateindex",
+      "asicminervalue2026sha256",
+      "asicminervalue2026avalonq",
+      "ocean2026fees"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "mining_usd_per_kwh",
+    "value": 0.111,
+    "low": 0.05,
+    "high": 0.119,
+    "unit": "USD/kWh",
+    "kind": "estimate",
+    "note": "mining_usd_per_kw_day / 24 h: the value of surplus hydro sold to the network through a miner, 2026-11-30. Compare with the village's own avoided-cost value of a kWh before choosing to mine.",
+    "sources": [
+      "luxor2026hashrateindex",
+      "asicminervalue2026sha256"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "mining_usd_per_kw_year",
+    "value": 976.0,
+    "low": 434.0,
+    "high": 1041.0,
+    "unit": "USD/kW/year",
+    "kind": "estimate",
+    "note": "mining_usd_per_kw_day x 365 at a constant 2026-11-30 hashprice. Upper bound for the year: difficulty growth erodes it, and from about April 2028 it roughly halves.",
+    "sources": [
+      "luxor2026hashrateindex",
+      "asicminervalue2026sha256"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "mining_hardware_usd_per_kw",
+    "value": 2478.0,
+    "low": 1071.0,
+    "high": 2958.0,
+    "unit": "USD/kW",
+    "kind": "estimate",
+    "note": "Miner purchase cost per kW of load: S23 Hyd USD 13,653 / 5.51 kW = 2,478 (value); Avalon Q 1,793 / 1.674 = 1,071 (low); S23 XP Hyd 15,798 / 5.34 = 2,958 (high). Excludes the water loop, heat exchanger, wiring and shipping.",
+    "sources": [
+      "asicminervalue2026s23hyd",
+      "asicminervalue2026avalonq",
+      "asicminervalue2026s23xphyd"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mining_payback_days_flat",
+    "value": 927.0,
+    "low": 564.0,
+    "high": 1047.0,
+    "unit": "days",
+    "kind": "estimate",
+    "note": "Hardware payback with free surplus power and hashprice frozen at 2026-11-30: S23 Hyd 2,478 / 2.67 = 927 days (value); Avalon A16XP air 564 days (low, cheaper per TH); Avalon Mini 3 1047 days (high). A floor, not a forecast: it ignores the halving and difficulty growth.",
+    "sources": [
+      "asicminervalue2026s23hyd",
+      "asicminervalue2026a16xp",
+      "asicminervalue2026avalonq",
+      "luxor2026hashrateindex"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "mining_payback_days_halving",
+    "value": 1349.0,
+    "low": 927.0,
+    "high": null,
+    "unit": "days",
+    "kind": "estimate",
+    "note": "S23 Hyd payback including the halving: 499 days at USD 2.67/kW/day earns 1333; the remaining 1145 at 0.504 x that rate (subsidy 1.5625 plus current fees over 3.1503) takes 850 more days, total 1349 days (about 3.7 years), holding price and difficulty flat. No high bound: if hashprice falls far enough, the machine never pays back.",
+    "sources": [
+      "asicminervalue2026s23hyd",
+      "luxor2026hashrateindex",
+      "mempool2026rewards",
+      "bitcoincore2026consensus"
+    ],
+    "date": "2026-11-30"
+  },
+  {
+    "id": "mining_heat_btu_per_h_per_kw",
+    "value": 3412,
+    "low": null,
+    "high": null,
+    "unit": "BTU/h per kW",
+    "kind": "spec",
+    "note": "Heat from 1 kW of miner load: 1 kWh = 3,412 Btu, so 1 kW running continuously gives 3,412 Btu/h, 24 kWh (81,888 Btu) of heat a day.",
+    "sources": [
+      "eia2026btu"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mining_heat_output_fraction",
+    "value": 1.0,
+    "low": 0.99,
+    "high": 1.0,
+    "unit": "fraction",
+    "kind": "estimate",
+    "note": "Share of a miner's electrical input that ends up as heat: essentially all of it, because computation does no lasting mechanical or chemical work; only a negligible share leaves as light, sound or network signal. Physics, not a measured figure.",
+    "sources": [
+      "eia2026btu"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mining_heat_capture_fraction",
+    "value": 0.8,
+    "low": 0.5,
+    "high": 0.95,
+    "unit": "fraction",
+    "kind": "assumption",
+    "note": "Share of that heat a village can put to use (greenhouse, grain or wood drying, domestic hot water, space heat). Assumption, not a sourced figure: hydro-cooled miners deliver heat to a water loop that is easy to plumb (toward the high end); air-cooled units need ducting and lose more (toward the low end). Heat is only valuable in the heating season and where it is needed.",
+    "sources": [],
+    "date": "2026-11"
+  }
+]

@@ -1,0 +1,694 @@
+[
+  {
+    "id": "compute_talos2_workstation_usd",
+    "value": 6939.99,
+    "low": 5878.29,
+    "high": 11966.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Raptor Talos II POWER9 (open firmware, owner-controlled boot): Entry-Level Developer System USD 6,939.99; low is the Basic Talos II Bundle (board plus one CPU, needs RAM, case and PSU), high the Secure Workstation. List prices seen 2026-11 at the manufacturer's store; every item is 'Out of Stock (Special Order)', so lead time is the real constraint.",
+    "sources": [
+      "raptor2026talos"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_blackbird_usd",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Raptor Blackbird microATX POWER9 bundle: no price displayed and 'cannot be purchased at this time' on 2026-11-30. Left null.",
+    "sources": [
+      "raptor2026blackbird"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_power9_cpu_tdp_watts",
+    "value": 90,
+    "low": 90,
+    "high": 160,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Thermal design power of the POWER9 CPU in Talos II and Blackbird: 90 W for the 4-core part; the Blackbird board supports up to an 8-core 160 W part. Whole-system draw is higher (RAM, drives, PSU loss) and is not published.",
+    "sources": [
+      "raptor2026blackbird",
+      "raptor2026talos"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_mnt_reform_eur",
+    "value": 1798,
+    "low": 1599,
+    "high": 2398,
+    "unit": "EUR",
+    "kind": "price",
+    "note": "MNT Reform open-hardware laptop, assembled: EUR 1,299 base plus a required CPU module. Value = 1,299 + 450 (RK3588 16 GB) + 49 (Wi-Fi card the shop marks as required for RK3588) = EUR 1,798; low = 1,299 + 300 (QCS6490 8 GB); high adds a 4 TB NVMe (+600). Seen 2026-11 at the maker's shop.",
+    "sources": [
+      "mnt2026reform"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_mnt_pocket_reform_eur",
+    "value": 1579,
+    "low": 1429,
+    "high": 1879,
+    "unit": "EUR",
+    "kind": "price",
+    "note": "MNT Pocket Reform, assembled: EUR 1,099 + CPU module (+450 RK3588 or +300 QCS6490) + key switches (+30). Value uses RK3588 (1,579); high adds a 2 TB NVMe (+300). Seen 2026-11.",
+    "sources": [
+      "mnt2026pocket"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_mnt_reform_avg_watts",
+    "value": 7.7,
+    "low": null,
+    "high": null,
+    "unit": "W",
+    "kind": "estimate",
+    "note": "Average draw of an MNT Reform on battery: 8 LiFePO4 cells, 12 Ah x 3.2 V = 38.4 Wh, over the stated ~5 h runtime = 7.7 W. A rough figure; real draw depends on screen and load.",
+    "sources": [
+      "mnt2026reform"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_system76_darter_pro_usd",
+    "value": 1899,
+    "low": 1749,
+    "high": 1899,
+    "unit": "USD",
+    "kind": "price",
+    "note": "System76 Darter Pro, the only System76 laptop marked Open Firmware (coreboot-based). USD 1,899 as listed; the page's structured data shows USD 1,749 (low). Seen 2026-11.",
+    "sources": [
+      "system762026laptops"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_starlabs_starbook_usd",
+    "value": 1557,
+    "low": 1557,
+    "high": 1724,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Star Labs StarBook Horizon with open-source coreboot: from USD 1,557 (i3-N305, 45 Wh); Horizon Plus USD 1,724 (i5-1334U, 52 Wh). US store, seen 2026-11.",
+    "sources": [
+      "starlabs2026starbook"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_librem14_usd",
+    "value": 1799,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Purism Librem 14 (i7-10710U, 16 GB, 500 GB), sold with PureBoot tamper-evident boot and the Librem Key: USD 1,799 at Purism's shop, seen 2026-11. An older (2020-era) CPU; buy it for auditability, not speed.",
+    "sources": [
+      "purism2026librem14"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_rpi5_usd",
+    "value": 174.99,
+    "low": 109.99,
+    "high": 385,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Raspberry Pi 5 board: 8 GB USD 174.99, 4 GB USD 109.99 at a US retailer; the 16 GB model rose to USD 385 on 2026-11-02 (Raspberry Pi cites memory costs). Seen 2026-11. Prices have climbed with the 2026 DRAM shortage.",
+    "sources": [
+      "centralcomputers2026pi",
+      "rpi2026pricerise"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_rpi5_watts",
+    "value": 4,
+    "low": null,
+    "high": 25,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Raspberry Pi 5 typical bare-board active current 800 mA at 5 V = 4 W; high is the 5 V x 5 A = 25 W supply rating (27 W supply recommended), the ceiling with USB peripherals.",
+    "sources": [
+      "raspberrypi2026power",
+      "rpi2026product"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_riscv_board_usd",
+    "value": 89.99,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Cheapest open-ISA (RISC-V) general board found in stock: PINE64 STAR64 8 GB (StarFive JH-7110) USD 89.99, seen 2026-11. The faster SiFive HiFive Premier P550 (16/32 GB) shows no price on SiFive's page. RISC-V is an open instruction set, not open silicon or firmware by itself.",
+    "sources": [
+      "pine642026star64",
+      "sifive2026p550"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_offline_backup_copies_min",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "copies",
+    "kind": "spec",
+    "note": "CISA, NSA, FBI and MS-ISAC guidance: keep offline, encrypted backups of critical data and test them regularly; segment networks so one intrusion cannot reach everything. The guide does not say 'air-gapped'; offline is the operative word.",
+    "sources": [
+      "cisa2023stopransomware"
+    ],
+    "date": "2023-09"
+  },
+  {
+    "id": "llm_box_usd",
+    "value": 3449,
+    "low": 1959,
+    "high": 6899.99,
+    "unit": "USD",
+    "kind": "design",
+    "note": "Recommended local model machine: a 128 GB unified-memory desktop, value = Framework Desktop (Ryzen AI Max+ 395, 128 GB) at USD 3,449 (out of stock when seen 2026-11). It runs gpt-oss-120b at its native MXFP4 (65.2 GB checkpoint) and Qwen3.5-122B-A10B at 4-bit (about 62.5 GB) with room for context. Low = the 64 GB configuration (USD 1,959; 120B-class models only at about 3-bit); high = DGX Spark Founders Edition at a US retailer (USD 6,899.99). Mac Studio M5 Ultra 96 GB (USD 5,499) is the in-stock alternative.",
+    "sources": [
+      "framework2026config",
+      "framework2026desktop",
+      "openai2025gptoss",
+      "qwen2026qwen35",
+      "centralcomputers2026dgxspark",
+      "apple2026studiobuy"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_box_watts",
+    "value": 150,
+    "low": 120,
+    "high": 240,
+    "unit": "W",
+    "kind": "design",
+    "note": "Planning draw of the recommended box under inference load: Framework Desktop processor power is 120 W sustained and 140 W boost; value adds about 10 W for memory, SSD, fans and PSU loss (estimate). High is the DGX Spark's 240 W supply rating. Idle is far lower (Mac Studio M5 Max measures 7 W idle).",
+    "sources": [
+      "framework2026specs",
+      "nvidia2026dgxspark",
+      "apple2026studiopower"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_box_memory_gb",
+    "value": 128,
+    "low": 64,
+    "high": 512,
+    "unit": "GB",
+    "kind": "design",
+    "note": "Unified memory of the recommended box. 64 GB runs 70B dense models at 4-bit; 128 GB runs the 117B to 122B MoE class; 192 GB (Framework Ryzen AI Max PRO 400) holds DeepSeek-V4-Flash natively; 512 GB (Mac Studio M5 Ultra) holds DeepSeek-V3.1 at 4-bit.",
+    "sources": [
+      "framework2026specs",
+      "apple2026studiospecs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_framework_desktop_cpu_watts",
+    "value": 120,
+    "low": 120,
+    "high": 140,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Framework Desktop processor power level: 120 W sustained, 140 W boost; 400 W FlexATX supply. Memory 256-bit LPDDR5x (about 273 GB/s on the 8533 MT/s PRO 400 parts, by bus arithmetic).",
+    "sources": [
+      "framework2026specs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_mac_studio_m5_ultra_usd",
+    "value": 5499,
+    "low": 5499,
+    "high": 6799,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Apple Mac Studio M5 Ultra starting prices: 30-core CPU, 64-core GPU, 96 GB, 1 TB USD 5,499; 36/80-core USD 6,799. Up to 512 GB is offered, but the price of the 512 GB option was not in the static store page. Seen 2026-11.",
+    "sources": [
+      "apple2026studiobuy",
+      "apple2026studiospecs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_mac_studio_m5_max_usd",
+    "value": 3099,
+    "low": 2499,
+    "high": 3099,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Apple Mac Studio M5 Max starting prices: 18/32-core USD 2,499 (36 GB); 18/40-core USD 3,099 (starts at 48 GB; the 128 GB maximum requires this chip). The 128 GB upgrade price was not readable. Seen 2026-11.",
+    "sources": [
+      "apple2026studiobuy",
+      "apple2026studiospecs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_mac_studio_m5_ultra_watts",
+    "value": 385,
+    "low": 9,
+    "high": 385,
+    "unit": "W",
+    "kind": "measured",
+    "note": "Apple's measured power for Mac Studio M5 Ultra: 9 W idle, 385 W maximum (1,314 BTU/h). The M5 Max model: 7 W idle, 200 W maximum.",
+    "sources": [
+      "apple2026studiopower"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_mac_studio_m5_max_watts",
+    "value": 200,
+    "low": 7,
+    "high": 200,
+    "unit": "W",
+    "kind": "measured",
+    "note": "Apple's measured power for Mac Studio M5 Max: 7 W idle, 200 W maximum (682 BTU/h).",
+    "sources": [
+      "apple2026studiopower"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_mac_mini_m5_pro_usd",
+    "value": 1699,
+    "low": 1699,
+    "high": 1899,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Mac mini M5 Pro starting prices USD 1,699 (15-core) and USD 1,899 (18-core); up to 64 GB unified memory at 307 GB/s; maximum continuous power 155 W. Seen 2026-11.",
+    "sources": [
+      "apple2026minibuy",
+      "apple2026minispecs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_dgx_spark_usd",
+    "value": 6899.99,
+    "low": 5999.99,
+    "high": 7999.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "NVIDIA GB10 (DGX Spark class) systems with 128 GB at a US retailer, seen 2026-11: DGX Spark Founders Edition 4 TB USD 6,899.99; ASUS Ascent GX10 1 TB USD 5,999.99 (low); 4 TB OEM units up to USD 7,999.99. NVIDIA's own page gives no price.",
+    "sources": [
+      "centralcomputers2026dgxspark",
+      "nvidia2026dgxspark"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_dgx_spark_watts",
+    "value": 140,
+    "low": 140,
+    "high": 240,
+    "unit": "W",
+    "kind": "spec",
+    "note": "DGX Spark: GB10 chip TDP 140 W, 240 W power supply; 128 GB at 273 GB/s; NVIDIA says up to 200B-parameter models for inference and 70B for fine-tuning on one unit.",
+    "sources": [
+      "nvidia2026dgxspark",
+      "nvidia2025dgxsparknews"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_rtx5090_msrp_usd",
+    "value": 1999,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "GeForce RTX 5090 (32 GB GDDR7) launch price USD 1,999, announced 2025-01-06 for 2025-01-30.",
+    "sources": [
+      "nvidia2025rtx50"
+    ],
+    "date": "2025-01"
+  },
+  {
+    "id": "llm_rtx5090_street_usd",
+    "value": 6999.99,
+    "low": 6999.99,
+    "high": 7499.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "RTX 5090 32 GB street price seen 2026-11 at one US retailer: USD 6,999.99 to 7,499.99, about 3.5x the launch price. Other retailers blocked automated reading, so treat as indicative.",
+    "sources": [
+      "centralcomputers2026rtx5090"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_rtx5090_watts",
+    "value": 575,
+    "low": null,
+    "high": 1000,
+    "unit": "W",
+    "kind": "spec",
+    "note": "RTX 5090 total graphics power 575 W; NVIDIA requires a 1,000 W system supply (high).",
+    "sources": [
+      "nvidia2026rtx5090"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_rtx_pro_6000_usd",
+    "value": 14799.99,
+    "low": 14799.99,
+    "high": 14999.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "RTX PRO 6000 Blackwell 96 GB (Workstation 600 W or Max-Q 300 W edition) seen 2026-11 at one US retailer, USD 14,799.99 to 14,999.99. The card alone; it still needs a host workstation.",
+    "sources": [
+      "centralcomputers2026rtxpro6000"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_rtx_pro_6000_watts",
+    "value": 600,
+    "low": 300,
+    "high": 600,
+    "unit": "W",
+    "kind": "spec",
+    "note": "RTX PRO 6000 Blackwell Workstation Edition maximum power 600 W; the Max-Q edition is sold as a 300 W card (low).",
+    "sources": [
+      "nvidia2026rtxpro6000",
+      "centralcomputers2026rtxpro6000"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_gpt_oss_120b_gb",
+    "value": 65.2,
+    "low": null,
+    "high": 80,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "gpt-oss-120b (117B total, 5.1B active, Apache-2.0) checkpoint is 65.2 GB in its native MXFP4; OpenAI says it runs on a single 80 GB GPU (high, with context headroom). Fits 96 to 128 GB machines; not a 64 GB one.",
+    "sources": [
+      "openai2025gptoss"
+    ],
+    "date": "2025-08"
+  },
+  {
+    "id": "llm_gpt_oss_20b_gb",
+    "value": 13.8,
+    "low": null,
+    "high": 16,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "gpt-oss-20b (21B total, 3.6B active) checkpoint 13.8 GB in MXFP4; OpenAI says it runs within 16 GB of memory. Runs on a 32 GB RTX 5090 or a 24 to 32 GB Mac mini.",
+    "sources": [
+      "openai2025gptoss"
+    ],
+    "date": "2025-08"
+  },
+  {
+    "id": "llm_qwen35_122b_4bit_gb",
+    "value": 62.5,
+    "low": 52.5,
+    "high": 250.2,
+    "unit": "GB",
+    "kind": "estimate",
+    "note": "Qwen3.5-122B-A10B (122B total, 10B active) weights at 4 bits: 125.1e9 parameters x 0.5 byte = 62.5 GB, plus context cache. Low is Framework's measured use on its 64 GB box (a lower-bit build); high is the BF16 checkpoint (250.2 GB).",
+    "sources": [
+      "qwen2026qwen35",
+      "framework2026desktop"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "llm_qwen3_235b_4bit_gb",
+    "value": 117.5,
+    "low": null,
+    "high": 470.2,
+    "unit": "GB",
+    "kind": "estimate",
+    "note": "Qwen3-235B-A22B weights at 4 bits: 235.1e9 x 0.5 byte = 117.5 GB, too tight for a 128 GB box once context is added; needs 192 GB or more. High is the BF16 checkpoint, 470.2 GB.",
+    "sources": [
+      "qwen2025qwen3"
+    ],
+    "date": "2025-04"
+  },
+  {
+    "id": "llm_deepseek_v4_flash_gb",
+    "value": 159.6,
+    "low": 90.9,
+    "high": 159.6,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "DeepSeek-V4-Flash (284B total, 13B active, MIT) checkpoint 159.6 GB in native FP4 experts plus FP8; fits a 192 GB machine. Low: Framework reports a build using 90.9 GB on its 128 GB box (a further-quantized version).",
+    "sources": [
+      "deepseek2026v4",
+      "framework2026desktop"
+    ],
+    "date": "2026-04"
+  },
+  {
+    "id": "llm_deepseek_v31_4bit_gb",
+    "value": 342,
+    "low": null,
+    "high": 688.6,
+    "unit": "GB",
+    "kind": "estimate",
+    "note": "DeepSeek-V3.1 (about 671B parameters; 684.5e9 tensor elements on the Hub) at 4 bits: 684.5e9 x 0.5 byte = 342 GB, which needs the 512 GB Mac Studio M5 Ultra. High is the FP8 checkpoint, 688.6 GB.",
+    "sources": [
+      "deepseek2025v31",
+      "apple2026studiospecs"
+    ],
+    "date": "2025-08"
+  },
+  {
+    "id": "llm_llama33_70b_4bit_gb",
+    "value": 35.3,
+    "low": null,
+    "high": 141.1,
+    "unit": "GB",
+    "kind": "estimate",
+    "note": "Llama 3.3 70B Instruct at 4 bits: 70.6e9 x 0.5 byte = 35.3 GB; just over a 32 GB RTX 5090, fine on a 64 GB unified-memory box. High is the BF16 checkpoint, 141.1 GB.",
+    "sources": [
+      "meta2024llama33"
+    ],
+    "date": "2024-11"
+  },
+  {
+    "id": "llm_qwen36_27b_4bit_gb",
+    "value": 13.9,
+    "low": null,
+    "high": 55.6,
+    "unit": "GB",
+    "kind": "estimate",
+    "note": "Qwen3.6-27B dense model at 4 bits: 27.8e9 x 0.5 byte = 13.9 GB; fits a 32 GB GPU with long context. High is the BF16 checkpoint, 55.6 GB.",
+    "sources": [
+      "qwen2026qwen36"
+    ],
+    "date": "2026-04"
+  },
+  {
+    "id": "backup_hdd_usd_per_tb",
+    "value": 40.34,
+    "low": 36.87,
+    "high": 42.67,
+    "unit": "USD/TB",
+    "kind": "price",
+    "note": "New 3.5-inch internal hard drives of 12 TB or more, the ten cheapest per TB on a US price tracker on 2026-11-30 (Toshiba MG, Seagate IronWolf Pro and Exos, WD Red Plus, 12 to 22 TB): median USD 40.34/TB, range 36.87 to 42.67.",
+    "sources": [
+      "diskprices2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "backup_ssd_usd_per_tb",
+    "value": 94.25,
+    "low": 82.5,
+    "high": 108,
+    "unit": "USD/TB",
+    "kind": "price",
+    "note": "New internal SSDs of 2 TB or more, ten cheapest per TB on 2026-11-30 (mostly QLC value brands): median USD 94.25/TB, range 82.50 to 108. Name-brand TLC drives cost more.",
+    "sources": [
+      "diskprices2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "backup_lto_tape_usd_per_tb",
+    "value": 5.39,
+    "low": 5.0,
+    "high": 5.94,
+    "unit": "USD/TB",
+    "kind": "price",
+    "note": "LTO-9 tape (18 TB native) per native TB: a single Quantum cartridge at USD 97 = 5.39 (value); 10- and 20-packs USD 5.00 to 5.56; single cartridges from a tape specialist USD 103.25 to 107 = 5.74 to 5.94 (high). Compressed 45 TB figures ignored. Seen 2026-11.",
+    "sources": [
+      "diskprices2026",
+      "backupworks2026media"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "backup_lto9_cartridge_usd",
+    "value": 97,
+    "low": 90,
+    "high": 107,
+    "unit": "USD",
+    "kind": "price",
+    "note": "One LTO-9 18 TB cartridge: USD 97 single, USD 90 each in a 10-pack, USD 103.25 to 107 at a tape specialist. LTO-10 (30 TB) cartridges were USD 295. Seen 2026-11.",
+    "sources": [
+      "diskprices2026",
+      "backupworks2026media"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "backup_lto9_drive_usd",
+    "value": 12612.0,
+    "low": 11710,
+    "high": 14623.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "External LTO-9 tape drive (half-height SAS, tabletop): median of four listings USD 12,612 (Symply 11,710; Quantum kit 11,863; Quantum with HBA 13,361; HPE 14,623.99). Seen 2026-11 at two retailers.",
+    "sources": [
+      "backupworks2026drives",
+      "centralcomputers2026lto"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "backup_tape_breakeven_tb",
+    "value": 361,
+    "low": null,
+    "high": null,
+    "unit": "TB",
+    "kind": "estimate",
+    "note": "Archive size above which LTO-9 beats new HDDs on media cost: drive cost / (HDD $/TB - tape $/TB) = 12,612 / (40.34 - 5.39) = 361 TB per copy set. A 10 to 100 person village archive (tens of TB) is far below this, so hard drives win unless tape is chosen for shelf life or offline handling.",
+    "sources": [
+      "backupworks2026drives",
+      "diskprices2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "backup_mdisc_usd_per_tb",
+    "value": 92,
+    "low": 92,
+    "high": 127,
+    "unit": "USD/TB",
+    "kind": "price",
+    "note": "Verbatim M-DISC 100 GB BDXL archival discs: 25-pack USD 230 = 2.5 TB = USD 92/TB; 25-pack 6X USD 318 = 127/TB. Seen 2026-11. Write-once optical for small, critical sets (keys, documents), not bulk storage.",
+    "sources": [
+      "diskprices2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "backup_copies_min",
+    "value": 3,
+    "low": null,
+    "high": null,
+    "unit": "copies",
+    "kind": "spec",
+    "note": "3-2-1 rule: keep 3 copies of any important file (1 primary, 2 backups), on 2 different media types, with 1 copy offsite. Pair with the offline rule (compute_offline_backup_copies_min).",
+    "sources": [
+      "uscert2012backup"
+    ],
+    "date": "2012"
+  },
+  {
+    "id": "backup_offsite_copies_min",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "copies",
+    "kind": "spec",
+    "note": "3-2-1 rule: at least 1 copy stored offsite (outside the home or business facility); for a village, a different building at minimum and ideally another site.",
+    "sources": [
+      "uscert2012backup"
+    ],
+    "date": "2012"
+  },
+  {
+    "id": "drive_annual_failure_rate",
+    "value": 0.0136,
+    "low": 0.013,
+    "high": 0.0155,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Annualized hard-drive failure rate across 344,196 data drives in Backblaze's data centres in 2025: 1.36% (1.55% in 2024; lifetime 1.30%). Individual models range far wider (some above 4% a quarter). Climate-controlled data-centre conditions; a village room may be harsher.",
+    "sources": [
+      "backblaze2026drivestats"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "compute_nas_4bay_watts",
+    "value": 37.91,
+    "low": 12.33,
+    "high": 37.91,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Synology DS925+ 4-bay NAS measured by Synology with drives installed: 37.91 W in access, 12.33 W with drives hibernating (low); 100 W supply.",
+    "sources": [
+      "synology2026ds925"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_nas_2bay_watts",
+    "value": 14.69,
+    "low": 4.41,
+    "high": 14.69,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Synology DS224+ 2-bay NAS: 14.69 W in access, 4.41 W in HDD hibernation; 60 W adapter.",
+    "sources": [
+      "synology2026ds224"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_server_watts",
+    "value": 50,
+    "low": 19,
+    "high": 200,
+    "unit": "W",
+    "kind": "design",
+    "note": "Always-on village server stack, average: a 4-bay NAS in access (37.91 W) + a Raspberry Pi 5 node or service host (about 4 to 8 W) + network gear, rounded to 50 W. Low: 2-bay NAS (14.69) + Pi 5 (4) = 19 W. High: adds the local model box at load (150 W).",
+    "sources": [
+      "synology2026ds925",
+      "synology2026ds224",
+      "raspberrypi2026power",
+      "framework2026specs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "compute_server_kwh_per_year",
+    "value": 438,
+    "low": 166,
+    "high": 1752,
+    "unit": "kWh/year",
+    "kind": "estimate",
+    "note": "compute_server_watts x 8,760 h: 50 W = 438 kWh/year; 19 W = 166; 200 W = 1,752. Excludes desktops, laptops and radios.",
+    "sources": [
+      "synology2026ds925",
+      "raspberrypi2026power"
+    ],
+    "date": "2026-11"
+  }
+]

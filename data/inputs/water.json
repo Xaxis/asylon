@@ -1,0 +1,1150 @@
+[
+  {
+    "id": "water_domestic_l_per_person_day",
+    "value": 140,
+    "low": 100,
+    "high": 222,
+    "unit": "L/person/day",
+    "kind": "design",
+    "note": "Design use for a comfortable, efficient village household: indoor and kitchen use with WaterSense fixtures and leak control, set at the REU2016 measured mean for high-efficiency homes, 36.7 gal/person/day (x 3.785 = 138.9 L, rounded to 140). Low 100 L is the WHO threshold for 'optimal' access (multiple taps, continuous supply); high 222 L is the 2016 North American mean indoor use (58.6 gal/person/day). Excludes garden, livestock and fire water; indoor use does not depend much on climate.",
+    "sources": [
+      "deoreo2016reu",
+      "who2020domestic",
+      "epa2026toilets",
+      "epa2026showerheads"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "water_domestic_basic_l_per_person_day",
+    "value": 75,
+    "low": 50,
+    "high": 100,
+    "unit": "L/person/day",
+    "kind": "design",
+    "note": "Design use for a basic but comfortable village: composting toilets, short showers, efficient laundry. Arithmetic: 140 L design minus the WaterSense toilet share (1.28 gal x 5.0 flushes/day = 24 L) minus half of the REU2016 shower share (42 L / 2 = 21 L) and half of the faucet share (42 / 2 = 21 L) = 74, rounded to 75. Low 50 L is the WHO 'intermediate' level, at which bathing and laundry are assured; high 100 L is the WHO 'optimal' threshold.",
+    "sources": [
+      "deoreo2016reu",
+      "epa2026toilets",
+      "who2020domestic"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "water_domestic_min_l_per_person_day",
+    "value": 20,
+    "low": 15,
+    "high": 50,
+    "unit": "L/person/day",
+    "kind": "spec",
+    "note": "WHO 2020 'basic' service level: average use unlikely to exceed 20 L/person/day, enough for drinking and cooking, with hygiene at risk and bathing and laundry not assured. This is the rationing floor, not a living standard. Low 15 L is the Sphere humanitarian minimum for drinking, cooking and basic hygiene (as cited by WHO); high 50 L is WHO 'intermediate', the lowest level at which bathing and laundry are assured. Below about 5 L is 'inadequate'.",
+    "sources": [
+      "who2020domestic",
+      "who2020infographic"
+    ],
+    "date": "2020-12"
+  },
+  {
+    "id": "water_drinking_l_per_person_day",
+    "value": 3.2,
+    "low": 2.2,
+    "high": 5.3,
+    "unit": "L/person/day",
+    "kind": "spec",
+    "note": "Drinking water needed per adult, WHO 2020: 3.2 L/day minimum for a sedentary adult in a temperate climate; 4.6 L with moderate activity in warm conditions; 5.3 L for lactating women (high). Low 2.2 L is the IOM adequate intake from beverages for women 19 to 30 (total water 2.7 L including food); men 3.0 L from beverages (3.7 total). Cool-temperate village sites sit near the central value except during summer field work.",
+    "sources": [
+      "who2020domestic",
+      "iom2005water"
+    ],
+    "date": "2020-12"
+  },
+  {
+    "id": "water_drinking_hard_labor_l_per_hour",
+    "value": 0.83,
+    "low": 0.71,
+    "high": 0.94,
+    "unit": "L/person/h",
+    "kind": "measured",
+    "note": "Fluid replacement during hard physical work, from US Army guidance reported in WHO 2020: 0.71 to 0.94 L/h (value is the midpoint), with an upper limit of 1.42 L/h and 11.35 L/day. Applies to summer construction, haying and firefighting; plan drinking points accordingly.",
+    "sources": [
+      "who2020domestic"
+    ],
+    "date": "2020-12"
+  },
+  {
+    "id": "water_indoor_toilet_l_per_person_day",
+    "value": 53.8,
+    "low": null,
+    "high": null,
+    "unit": "L/person/day",
+    "kind": "measured",
+    "note": "REU2016 mean per-capita indoor end use, toilet: 14.2 gal/person/day x 3.785 = 53.8 L, single-family homes at 23 North American utilities (2010 data; temperate and arid US and Canada). Sample mean; spread is not tabulated in the executive report. Mean 2.6 gal/flush and 5.0 flushes/person/day in the sample; WaterSense toilets (1.28 gal) would cut this to about 24 L.",
+    "sources": [
+      "deoreo2016reu",
+      "epa2026toilets"
+    ],
+    "date": "2016-04"
+  },
+  {
+    "id": "water_indoor_shower_l_per_person_day",
+    "value": 42.0,
+    "low": null,
+    "high": null,
+    "unit": "L/person/day",
+    "kind": "measured",
+    "note": "REU2016 mean per-capita indoor end use, shower: 11.1 gal/person/day x 3.785 = 42.0 L, single-family homes at 23 North American utilities (2010 data; temperate and arid US and Canada). Sample mean; spread is not tabulated in the executive report. Mean shower 7.8 minutes; WaterSense heads (2.0 gpm) cut flow by 20 percent versus 2.5 gpm.",
+    "sources": [
+      "deoreo2016reu",
+      "epa2026showerheads"
+    ],
+    "date": "2016-04"
+  },
+  {
+    "id": "water_indoor_faucet_l_per_person_day",
+    "value": 42.0,
+    "low": null,
+    "high": null,
+    "unit": "L/person/day",
+    "kind": "measured",
+    "note": "REU2016 mean per-capita indoor end use, faucet: 11.1 gal/person/day x 3.785 = 42.0 L, single-family homes at 23 North American utilities (2010 data; temperate and arid US and Canada). Sample mean; spread is not tabulated in the executive report. Kitchen and bathroom taps combined; WaterSense bathroom faucets flow at most 1.5 gpm versus 2.2 gpm standard.",
+    "sources": [
+      "deoreo2016reu",
+      "epa2026faucets"
+    ],
+    "date": "2016-04"
+  },
+  {
+    "id": "water_indoor_clothes_washer_l_per_person_day",
+    "value": 36.3,
+    "low": null,
+    "high": null,
+    "unit": "L/person/day",
+    "kind": "measured",
+    "note": "REU2016 mean per-capita indoor end use, clothes washer: 9.6 gal/person/day x 3.785 = 36.3 L, single-family homes at 23 North American utilities (2010 data; temperate and arid US and Canada). Sample mean; spread is not tabulated in the executive report. Mean 31 gal/load across old and new machines.",
+    "sources": [
+      "deoreo2016reu"
+    ],
+    "date": "2016-04"
+  },
+  {
+    "id": "water_indoor_leak_l_per_person_day",
+    "value": 29.9,
+    "low": null,
+    "high": null,
+    "unit": "L/person/day",
+    "kind": "measured",
+    "note": "REU2016 mean per-capita indoor end use, leak: 7.9 gal/person/day x 3.785 = 29.9 L, single-family homes at 23 North American utilities (2010 data; temperate and arid US and Canada). Sample mean; spread is not tabulated in the executive report. Leaks are skewed: a minority of homes leak heavily. A village with metered mains and repair routines should design well below this.",
+    "sources": [
+      "deoreo2016reu"
+    ],
+    "date": "2016-04"
+  },
+  {
+    "id": "water_toilet_watersense_l_per_flush",
+    "value": 4.85,
+    "low": null,
+    "high": null,
+    "unit": "L/flush",
+    "kind": "spec",
+    "note": "WaterSense toilet maximum: 1.28 gal/flush x 3.785 = 4.85 L. Federal US maximum 1.6 gal (6.06 L); old toilets up to 6 gal (22.7 L). At REU2016's 5.0 flushes/person/day this is 24 L/person/day.",
+    "sources": [
+      "epa2026toilets",
+      "deoreo2016reu"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "water_showerhead_watersense_l_per_min",
+    "value": 7.57,
+    "low": null,
+    "high": 9.46,
+    "unit": "L/min",
+    "kind": "spec",
+    "note": "WaterSense showerhead maximum: 2.0 gal/min x 3.785 = 7.57 L/min; federal standard 2.5 gpm (9.46 L/min, high). A 7.8 minute REU2016 mean shower at 2.0 gpm uses 59 L.",
+    "sources": [
+      "epa2026showerheads",
+      "deoreo2016reu"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_water_laying_hen_l_per_day",
+    "value": 0.25,
+    "low": 0.18,
+    "high": 0.32,
+    "unit": "L/head/day",
+    "kind": "measured",
+    "note": "Laying hens, Ontario OMAFA table: 250 L per 1,000 birds per day (range 180 to 320), i.e. 0.25 L/bird/day. Cool temperate Ontario; intake rises in heat.",
+    "sources": [
+      "omafa2023livestock"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_water_broiler_l_per_day",
+    "value": 0.28,
+    "low": 0.28,
+    "high": 0.45,
+    "unit": "L/head/day",
+    "kind": "measured",
+    "note": "Meat birds (broilers), OMAFA: 280 L per 1,000 birds per day in winter, spring and fall, 450 in summer (high); about 50 percent more above 30 C. Flock average over the grow-out, Ontario conditions.",
+    "sources": [
+      "omafa2023livestock"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_water_dairy_goat_l_per_day",
+    "value": 8,
+    "low": 5,
+    "high": 10,
+    "unit": "L/head/day",
+    "kind": "estimate",
+    "note": "Lactating dairy goat. No extension table was found for dairy goats; NSW guidance gives 4 to 5 L/day for goats generally and up to 10 L/day when lactating, and MSD gives 1.5 to 3.3 L/day at maintenance with lactation raising intake to 4 to 5 times dry matter intake. Value: midpoint of 5 and 10 = 7.5, rounded to 8. Heavy milkers in warm weather may exceed 10; compare OMAFA's lactating dairy ewe at 9.4 to 11.4 L.",
+    "sources": [
+      "nswdoe2026goats",
+      "msd2026goats",
+      "omafa2023livestock"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_water_sheep_ewe_l_per_day",
+    "value": 10,
+    "low": 9.0,
+    "high": 10.5,
+    "unit": "L/head/day",
+    "kind": "measured",
+    "note": "Lactating meat ewe, OMAFA: 10 L/day (9.0 to 10.5). Gestating ewe 5.25 (4.0 to 6.5); feeder lamb 4.4 (3.6 to 5.2); lactating dairy ewe 10.4 (9.4 to 11.4). Ontario conditions; use the gestating figure for most of the year.",
+    "sources": [
+      "omafa2023livestock"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_water_pig_feeder_l_per_day",
+    "value": 9,
+    "low": 7.3,
+    "high": 10,
+    "unit": "L/head/day",
+    "kind": "measured",
+    "note": "Feeder pig 70 to 110 kg, OMAFA: 9 L/day (7.3 to 10). Gestating sow 15 (13.6 to 17.2), lactating sow 20 (18.1 to 22.7), weaner 2.0. Ontario conditions.",
+    "sources": [
+      "omafa2023livestock"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_water_cow_l_per_day",
+    "value": 115,
+    "low": 68,
+    "high": 155,
+    "unit": "L/head/day",
+    "kind": "measured",
+    "note": "Milking dairy cow, OMAFA: 115 L/day typical; ranges from 68 to 83 L at 13.6 kg milk/day up to 132 to 155 L at 45.5 kg/day. A lower-yield family cow sits near the low end. Dry cow 41 (34 to 49); lactating beef cow 55 (43 to 67). Ontario conditions.",
+    "sources": [
+      "omafa2023livestock"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_water_rabbit_doe_litter_l_per_day",
+    "value": 1.02,
+    "low": 0.35,
+    "high": null,
+    "unit": "L/head/day",
+    "kind": "measured",
+    "note": "Doe with litter, OMAFA: 1.02 L/day; gestating doe 0.35 (low). Rabbits drink about twice as much at 30 C as at 10 C.",
+    "sources": [
+      "omafa2023livestock"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_water_rabbit_fryer_l_per_day",
+    "value": 0.64,
+    "low": 0.3,
+    "high": 0.64,
+    "unit": "L/head/day",
+    "kind": "measured",
+    "note": "Meat rabbit (fryer), OMAFA: 0.30 L/day at 6 weeks to 0.64 L/day at 12 weeks; value uses the finishing figure for planning.",
+    "sources": [
+      "omafa2023livestock"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_water_hot_weather_factor",
+    "value": 1.5,
+    "low": 1.5,
+    "high": 2.0,
+    "unit": "multiplier",
+    "kind": "measured",
+    "note": "Multiplier on livestock water in hot weather: poultry use about 50 percent more above 30 C; rabbits about twice as much at 30 C as at 10 C (high). Rarely binding at cool-temperate sites but relevant to inland PNW July heat.",
+    "sources": [
+      "omafa2023livestock"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "water_irrigation_mm_per_week",
+    "value": 25.4,
+    "low": 7,
+    "high": 49,
+    "unit": "mm/week",
+    "kind": "spec",
+    "note": "Vegetable garden water need in peak season: WSU Extension says most vegetables need 1 inch (25.4 mm, i.e. 25.4 L/m2) per week from rain plus irrigation. Range from FAO-56 reference ET: cool humid temperate (about 10 C) 1 to 2 mm/day = 7 to 14 mm/week (low); temperate arid at about 20 C 4 to 7 mm/day = 28 to 49 mm/week (high). FAO warns its table is for orientation only; crop coefficients are not applied.",
+    "sources": [
+      "miles2013wsu",
+      "allen1998fao56"
+    ],
+    "date": "2013-03"
+  },
+  {
+    "id": "water_irrigation_mm_per_season",
+    "value": 350,
+    "low": 0,
+    "high": 650,
+    "unit": "mm/season",
+    "kind": "estimate",
+    "note": "Supplemental irrigation per growing season for a vegetable garden, for the binding dry-summer case (1 mm = 1 L/m2). Value 350 is near the inland PNW estimate (`water_irrigation_pnw_inland_mm_per_season`, 365). Low 0: northern Maine where June to September rain (385 mm) matches demand in an average year. High 650 mm: the Canterbury NZ dry-season irrigation for pasture. Size pumps and storage to the value, not the low.",
+    "sources": [
+      "miles2013wsu",
+      "noaa2021normals",
+      "muller2020landcare"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "water_irrigation_pnw_inland_mm_per_season",
+    "value": 365,
+    "low": 314,
+    "high": 432,
+    "unit": "mm/season",
+    "kind": "estimate",
+    "note": "Inland PNW (Spokane proxy, semi-arid, dry summers; July mean 71 F). Demand 17 weeks (June to September) x 25.4 mm = 432 mm; minus June to September normal rain 67 mm = 365 mm. Low 314: a 15-week season (381 mm) minus 67. High 432: treat summer rain as ineffective. Mountain valleys nearer the candidate sites were not checked and may be wetter.",
+    "sources": [
+      "miles2013wsu",
+      "noaa2021normals"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "water_irrigation_maine_north_mm_per_season",
+    "value": 0,
+    "low": 0,
+    "high": 102,
+    "unit": "mm/season",
+    "kind": "estimate",
+    "note": "Northern Maine (Caribou proxy, July mean 66.7 F, four months with mean below freezing). Demand 15 weeks x 25.4 = 381 mm versus June to September normal rain 385 mm: no deficit in an average year. High 102 mm: a four-week dry spell (4 x 25.4) in a dry summer. A proxy for the wetter northern New England sites.",
+    "sources": [
+      "miles2013wsu",
+      "noaa2021normals"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "water_irrigation_alaska_southcentral_mm_per_season",
+    "value": 183,
+    "low": 132,
+    "high": 232,
+    "unit": "mm/season",
+    "kind": "estimate",
+    "note": "Southcentral Alaska (Anchorage proxy for Mat-Su, July mean 59.6 F). Demand 13 weeks (June to August) x 25.4 = 330 mm minus June to August normal rain 147 mm = 183 mm; June is the driest growing month. Low 132: an 11-week season (279 mm) minus 147. High 232: count only two thirds of rain as effective (330 minus 0.67 x 147).",
+    "sources": [
+      "miles2013wsu",
+      "noaa2021normals"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "water_irrigation_canterbury_pasture_mm_per_season",
+    "value": 400,
+    "low": 200,
+    "high": 650,
+    "unit": "mm/season",
+    "kind": "estimate",
+    "note": "Canterbury NZ irrigated pasture, modelled by Landcare Research: about 400 mm in a median season, 200 mm in a wet season and 650 mm in a dry one with good practice (about 600 mm on a fixed routine). Pasture over a long season, not vegetables; eastern South Island has long summer dry spells.",
+    "sources": [
+      "muller2020landcare",
+      "niwa2026eastsouth"
+    ],
+    "date": "2020-09"
+  },
+  {
+    "id": "rain_spokane_jun_sep_mm",
+    "value": 67,
+    "low": null,
+    "high": null,
+    "unit": "mm",
+    "kind": "measured",
+    "note": "NOAA 1991-2020 normal precipitation at Spokane Intl Airport, June to September: 1.17 + 0.42 + 0.47 + 0.58 = 2.64 in x 25.4 = 67 mm, of an annual 418 mm. July to September alone is 37 mm. Evidence of the inland PNW dry summer that rain-fed storage must bridge.",
+    "sources": [
+      "noaa2021normals"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "water_storage_days_autonomy",
+    "value": 7,
+    "low": 3,
+    "high": 90,
+    "unit": "days",
+    "kind": "design",
+    "note": "Days of treated domestic storage for a village supplied by a well or spring with a manual backup pump: covers pump, power and treatment outages and repair lead time. Low 3: Ready.gov's household minimum of 'several days' at 1 gal (3.8 L)/person/day, survival only. High 90: the Texas manual's rule that rain-only systems store a quarter of annual demand. Rain-fed sites use `water_storage_days_rain_only` instead.",
+    "sources": [
+      "readygov2026water",
+      "twdb2005rainwater"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "water_storage_days_rain_only",
+    "value": 120,
+    "low": 90,
+    "high": 180,
+    "unit": "days",
+    "kind": "design",
+    "note": "Storage days for a site that relies on roof rain alone. Low 90: Texas manual quarter-of-annual-demand rule. Value 120: the inland PNW dry season, June 1 to September 30 (122 days) with only 67 mm of normal rain at Spokane, rounded down. High 180: Fairbanks has six months with mean temperature below freezing, when roofs yield snow, not stored water.",
+    "sources": [
+      "twdb2005rainwater",
+      "noaa2021normals"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "water_fire_reserve_l",
+    "value": 37854,
+    "low": 7571,
+    "high": 56781,
+    "unit": "L",
+    "kind": "design",
+    "note": "Dedicated fire-fighting water per protected building or cluster, kept apart from domestic storage. Basis: El Dorado County Standard D-003 Table A (NFPA 1142 practice): 10,000 gal (x 3.785 = 37,854 L) for an unsprinklered building of 2,501 to 5,000 ft2, the size of a common house. Low 2,000 gal (7,571 L): the NFPA 1142 minimum for a structure without exposure hazards (Riverside County). High 15,000 gal (56,781 L): 5,001 to 7,500 ft2. Sprinklers roughly halve Table A volumes. The local fire authority sets the real figure; NFPA 1142 itself is paywalled.",
+    "sources": [
+      "pfpd2021d003",
+      "rcofm2023tp23001"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "water_fire_min_exposure_l",
+    "value": 11356,
+    "low": 7571,
+    "high": null,
+    "unit": "L",
+    "kind": "spec",
+    "note": "NFPA 1142 (2022) minimum water supply as applied by Riverside County: 3,000 gal (11,356 L) where exposure hazards exist (other buildings or wildland nearby), 2,000 gal (7,571 L, low) without. El Dorado County also requires at least 3,000 gal where exposures exist. A clustered village always has exposures.",
+    "sources": [
+      "rcofm2023tp23001",
+      "pfpd2021d003"
+    ],
+    "date": "2023-02"
+  },
+  {
+    "id": "tank_poly_usd_per_l",
+    "value": 0.29,
+    "low": 0.25,
+    "high": 0.55,
+    "unit": "USD/L",
+    "kind": "price",
+    "note": "Vertical polyethylene water tanks (Norwesco and Snyder), US online prices seen 2026-11. 2,500 to 5,000 gal sizes: Plastic-Mart 0.254 to 0.285 USD/L (e.g. Norwesco 2,500 gal $2,399.99 / 9,464 L = 0.254), Tank Depot 0.298 to 0.317 (same parent store), American Tank Company 0.325 to 0.354. Value 0.29 is the median of these twelve. 10,000 gal tanks cost more per liter: 0.417 to 0.548 (high). Freight, pad and fittings not included.",
+    "sources": [
+      "plasticmart2026water",
+      "tankdepot2026vertical",
+      "atc2026norwesco"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "tank_poly_nzd_per_l",
+    "value": 0.147,
+    "low": 0.139,
+    "high": 0.356,
+    "unit": "NZD/L",
+    "kind": "price",
+    "note": "New Zealand Aquatanks polyethylene tanks at Tanks Direct NZ, seen 2026-11: 25,200 L NZD 3,699 (0.147/L), 31,000 L NZD 4,299 (0.139, low), 10,000 L NZD 2,899 (0.290), 5,000 L NZD 1,779 (0.356, high). Single retailer; NZ rural tanks are larger and cheaper per liter than US equivalents.",
+    "sources": [
+      "tanksdirectnz2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "tank_poly_aud_per_l",
+    "value": 0.157,
+    "low": 0.148,
+    "high": 0.278,
+    "unit": "AUD/L",
+    "kind": "price",
+    "note": "Australian round polyethylene tanks at Clark Tanks, seen 2026-11: 31,800 L AUD 4,990 (0.157/L), 22,700 L AUD 3,350 (0.148, low), 50,000 L AUD 7,990 (0.160), 10,000 L AUD 2,470 (0.247), 5,000 L AUD 1,390 (0.278, high). Single retailer; relevant to Tasmania.",
+    "sources": [
+      "clarktanks2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "tank_steel_usd_per_l",
+    "value": 0.75,
+    "low": 0.66,
+    "high": 1.03,
+    "unit": "USD/L",
+    "kind": "price",
+    "note": "Galvanized steel rainwater tanks (Texas Metal Tanks) at Plastic-Mart, seen 2026-11: 2,500 gal $6,285.71 (9,464 L, 0.664/L, low), 2,015 gal $5,714.29 (0.749), 3,750 gal $10,800 (0.761), 1,000 gal $3,892.86 (1.028, high). Value 0.75 is the middle of the four. Stainless versions about 1.6 to 1.7 times more. American Tank's large corrugated steel kits are quote-only. Single retailer; liner status not stated. The Texas manual notes galvanized tanks must be lined for potable use. AU and NZ steel tank prices were not found (retailer prices load by script or are quote-only).",
+    "sources": [
+      "plasticmart2026steel",
+      "atc2026norwesco",
+      "twdb2005rainwater"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "tank_concrete_nzd_per_l",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "NZD/L",
+    "kind": "price",
+    "note": "Not found: Harvey Tanks (Southland NZ) lists precast concrete tanks of 10,000 L (5 t) and 22,500 L (8 t) with 55 mm walls but publishes no prices; quote only. The tanks can be installed above ground or buried.",
+    "sources": [
+      "harveytanks2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "tank_ferrocement_usd_per_l",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD/L",
+    "kind": "price",
+    "note": "No published ferrocement tank cost with a stated year could be opened, so value is null. The Texas manual describes ferrocement as a low-cost steel and mortar composite with walls as thin as 1 in, using less material than concrete and so possibly cheaper, with small cracks repairable by cement wash but a risk of cracking and failure. A village builder should cost it from its own materials and labour hours.",
+    "sources": [
+      "twdb2005rainwater"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "tank_poly_lifespan_years",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "No service life was found in an opened manufacturer warranty or study, so value is null. The Texas manual cautions that polyethylene tanks degrade in UV light and must be painted or tinted. Treat poly tanks as replaceable and read the warranty of the tank actually bought.",
+    "sources": [
+      "twdb2005rainwater"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "pipe_hdpe_1_5in_usd_per_m",
+    "value": 4.43,
+    "low": null,
+    "high": null,
+    "unit": "USD/m",
+    "kind": "price",
+    "note": "1-1/2 in IPS polyethylene coil pipe, 100 psi, SIDR 19, NSF potable, 100 ft: regular price $134.99 at Valley Wide Cooperative (Idaho), seen 2026-11: 134.99 / 30.48 m = 4.43 USD/m (1.35 USD/ft). Only one retailer price could be opened; others load prices by script. No 1 in or 2 in HDPE coil price could be opened at two retailers in 2026-11; those sizes are not recorded.",
+    "sources": [
+      "valleywide2026polypipe"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "pipe_hw_c_polyethylene",
+    "value": 140,
+    "low": 130,
+    "high": 150,
+    "unit": "dimensionless",
+    "kind": "spec",
+    "note": "Hazen-Williams roughness coefficient for polyethylene pipe: 140; plastics generally 130 to 150 (PVC 150). Secondary engineering reference.",
+    "sources": [
+      "engtoolbox2026hw"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "pipe_hw_headloss_example_m_per_100m",
+    "value": 2.02,
+    "low": 1.78,
+    "high": 2.32,
+    "unit": "m/100m",
+    "kind": "estimate",
+    "note": "Worked example: friction loss for 1 L/s (15.9 gpm) in a 40 mm inside-diameter PE pipe by Hazen-Williams (SI), hf/L = 10.67 Q^1.852 / (C^1.852 D^4.87) with Q = 0.001 m3/s, D = 0.040 m: 2.02 m per 100 m at C = 140 (velocity 0.80 m/s); 1.78 at C = 150 (low) and 2.32 at C = 130 (high). Halving the flow to 0.5 L/s cuts loss to 0.56 m/100 m; a 25 mm pipe at 1 L/s loses about 20 m/100 m, so size mains generously.",
+    "sources": [
+      "engtoolbox2026hw"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ssf_loading_rate_m_per_h",
+    "value": 0.15,
+    "low": 0.075,
+    "high": 0.25,
+    "unit": "m/h",
+    "kind": "spec",
+    "note": "Slow sand filter hydraulic loading rate. NDWC design value 0.15 m/h (0.1 to 0.2). Ten States Standards allow 45 to 150 gal/day/ft2 = 1.8 to 6.1 m/day = 0.075 to 0.25 m/h (range). Use the low end in cold water, where biological activity and removal fall.",
+    "sources": [
+      "ndwc2000slowsand",
+      "glumrb2022tenstates"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "ssf_area_m2_per_m3_day",
+    "value": 0.28,
+    "low": 0.17,
+    "high": 0.56,
+    "unit": "m2 per m3/day",
+    "kind": "estimate",
+    "note": "Filter area per m3/day of treated water: area = Q / (rate x 24 h). At 0.15 m/h, 1 / 3.6 = 0.28 m2 per m3/day; at 0.25 m/h 0.17 (low); at 0.075 m/h 0.56 (high). Ten States requires at least two units, each able to treat the design flow, so install twice this. Example: 50 people x 140 L = 7 m3/day needs 1.9 m2 per bed at 0.15 m/h.",
+    "sources": [
+      "ndwc2000slowsand",
+      "glumrb2022tenstates"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ssf_sand_depth_m",
+    "value": 1.0,
+    "low": 0.7,
+    "high": 1.0,
+    "unit": "m",
+    "kind": "spec",
+    "note": "Initial sand bed depth: NDWC 1 m, with at least 0.7 m kept (low). Ten States: at least 30 in (0.76 m), rebed when scraping reaches 19 in (0.48 m). Supernatant water 0.7 to 1 m (NDWC) or 3 to 6 ft (Ten States).",
+    "sources": [
+      "ndwc2000slowsand",
+      "glumrb2022tenstates"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "ssf_sand_effective_size_mm",
+    "value": 0.25,
+    "low": 0.15,
+    "high": 0.35,
+    "unit": "mm",
+    "kind": "spec",
+    "note": "Sand effective size: NDWC 0.15 to 0.35 mm, Ten States 0.15 to 0.30 mm; value is the middle of the combined band. Uniformity coefficient 2 to 3 (NDWC), at most 2.5 (Ten States).",
+    "sources": [
+      "ndwc2000slowsand",
+      "glumrb2022tenstates"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "ssf_scraping_interval_days",
+    "value": null,
+    "low": 21,
+    "high": 365,
+    "unit": "days",
+    "kind": "measured",
+    "note": "Interval between scrapings: NDWC gives 'several weeks to a year' depending on raw water quality (low 21 reads 'several weeks' as three). No central value is given, so value is null. After scraping, the bed needs 1 to 2 days of ripening with filtered water run to waste.",
+    "sources": [
+      "ndwc2000slowsand"
+    ],
+    "date": "2000-06"
+  },
+  {
+    "id": "ssf_log_removal_virus",
+    "value": 3,
+    "low": 2,
+    "high": 4,
+    "unit": "log10",
+    "kind": "measured",
+    "note": "Enteric virus removal by a mature slow sand filter: 2 to 4 log (NDWC); value is the midpoint. Removal falls in cold water and in a freshly scraped bed, so follow with UV or chlorine.",
+    "sources": [
+      "ndwc2000slowsand"
+    ],
+    "date": "2000-06"
+  },
+  {
+    "id": "ssf_log_removal_bacteria",
+    "value": 2,
+    "low": 1,
+    "high": 3,
+    "unit": "log10",
+    "kind": "measured",
+    "note": "Coliform bacteria removal by slow sand filtration: 1 to 3 log (NDWC); value is the midpoint.",
+    "sources": [
+      "ndwc2000slowsand"
+    ],
+    "date": "2000-06"
+  },
+  {
+    "id": "ssf_log_removal_giardia",
+    "value": 3,
+    "low": 2,
+    "high": 4,
+    "unit": "log10",
+    "kind": "measured",
+    "note": "Giardia cyst removal: 2 to 4+ log (NDWC); Cryptosporidium above 4 log. Value is the midpoint of the Giardia range.",
+    "sources": [
+      "ndwc2000slowsand"
+    ],
+    "date": "2000-06"
+  },
+  {
+    "id": "ssf_raw_turbidity_max_ntu",
+    "value": 10,
+    "low": null,
+    "high": null,
+    "unit": "NTU",
+    "kind": "spec",
+    "note": "Maximum raw water turbidity for slow sand filtration without pretreatment (Ten States: 10 NTU; color at most 15 units). Above this, add a roughing filter or settling basin. Beds must be covered and frost-protected in cold climates.",
+    "sources": [
+      "glumrb2022tenstates",
+      "ndwc2000slowsand"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "filter_biosand_flow_l_per_min",
+    "value": 0.45,
+    "low": 0.29,
+    "high": 0.6,
+    "unit": "L/min",
+    "kind": "spec",
+    "note": "Household biosand filter (intermittent slow sand) flow: 0.29 to 0.6 L/min (CAWST); value is the midpoint. Up to 48 L/day; keep loading at or below 0.4 m3/m2/h; pre-settle water above 50 NTU; lifespan ten years or more. A bridge or backup, not a village plant.",
+    "sources": [
+      "cawst2026biosand"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "filter_biosand_virus_removal_fraction",
+    "value": 0.8,
+    "low": 0.8,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Biosand virus removal above 80 percent (under 1 log), bacteria above 90 percent, protozoa above 99 percent (CAWST). Not adequate alone for virus control; pair with disinfection.",
+    "sources": [
+      "cawst2026biosand"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uv_class_a_dose_mj_per_cm2",
+    "value": 40,
+    "low": null,
+    "high": null,
+    "unit": "mJ/cm2",
+    "kind": "spec",
+    "note": "NSF/ANSI 55 Class A: at least 40 mJ/cm2 at the alarm set point, with a UV sensor and alarm or shutoff; suitable for primary disinfection of untreated private water. Class B units deliver 16 mJ/cm2 and are only for supplemental treatment of already-safe water. Read from a public-health fact sheet quoting NSF and a Class A product list; the standard itself is paywalled.",
+    "sources": [
+      "greene2013uv",
+      "uvdynamics2026nsf55"
+    ],
+    "date": "2013-02"
+  },
+  {
+    "id": "uv_system_14gpm_usd",
+    "value": 800,
+    "low": 725,
+    "high": 880,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Whole-house UV unit rated 14 gpm (53 L/min) at 40 mJ/cm2 (Viqua VH410), seen 2026-11: $725 at Quality Water Treatment, $880 at Affordable Water; value is the rounded mean. Caution: the VH series is certified to NSF/ANSI 55 Class B only, so it lacks the Class A sensor and alarm.",
+    "sources": [
+      "qwt2026uv",
+      "affordablewater2026uv",
+      "viqua2026vh410",
+      "viqua2026manual"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uv_system_16gpm_usd",
+    "value": 1995,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Pulsar Max UV system at US Water Systems, seen 2026-11: $1,995 for 16 gpm (61 L/min) at 40 mJ/cm2 (21 gpm at 30), 51 W. Smaller units: Pulsar Mini 3 gpm $496.34 (20 W); Pura UV-20 8 gpm $733 (22 W). Class A certification was not confirmed for these models.",
+    "sources": [
+      "uswater2026uv",
+      "qwt2026uv"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uv_power_w",
+    "value": 60,
+    "low": 49,
+    "high": 62,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Electrical draw of a 14 to 20 gpm whole-house UV unit: Viqua VH410 60 W; Pulsar 10 to 20 gpm units 49 to 62 W; Pulsar Max 51 W. Assumes the lamp runs continuously, as the 9,000 h annual interval implies.",
+    "sources": [
+      "viqua2026vh410",
+      "uswater2026uv"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uv_energy_kwh_per_year",
+    "value": 526,
+    "low": 429,
+    "high": 543,
+    "unit": "kWh/year",
+    "kind": "estimate",
+    "note": "Continuous UV lamp energy: 60 W x 8,760 h = 526 kWh/year; 49 W gives 429 (low), 62 W gives 543 (high). A small but constant load for the village power budget.",
+    "sources": [
+      "viqua2026vh410",
+      "uswater2026uv"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uv_lamp_interval_h",
+    "value": 9000,
+    "low": null,
+    "high": null,
+    "unit": "hours",
+    "kind": "spec",
+    "note": "UV lamp replacement interval: 9,000 hours, about one year of continuous running (Viqua S410RL-HO; Sterilight lamps, 1 year / 9,000 h). Replace on schedule, not on failure.",
+    "sources": [
+      "viqua2026vh410",
+      "viqua2026manual",
+      "uswater2026uv"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uv_lamp_price_usd",
+    "value": 160,
+    "low": 70,
+    "high": 204,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Replacement UV lamp, seen 2026-11: Viqua S410RL-HO $160 (Affordable Water) and $176 (Quality Water Treatment); Sterilight lamps $69.60 to $150 (low, smaller units); Viqua lamp and quartz sleeve combo $204.44 (high, US Water Systems).",
+    "sources": [
+      "affordablewater2026uv",
+      "qwt2026uv",
+      "uswater2026uv"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uv_prefilter_micron",
+    "value": 5,
+    "low": null,
+    "high": null,
+    "unit": "micron",
+    "kind": "spec",
+    "note": "Sediment pre-filter required ahead of a UV unit: 5 micron (Viqua). Water limits for reliable dose: iron below 0.3 mg/L, hardness below 7 gpg (120 mg/L), manganese below 0.05 mg/L, tannins below 0.1 mg/L, UV transmittance above 75 percent.",
+    "sources": [
+      "viqua2026manual"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uv_max_turbidity_ntu",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "NTU",
+    "kind": "spec",
+    "note": "Maximum turbidity for UV disinfection: below 1 NTU (Viqua); Minnesota Department of Health also advises pre-filtration above 1 NTU. Slow sand or cartridge filtration ahead of UV meets this.",
+    "sources": [
+      "viqua2026manual",
+      "mdh2024hometreatment"
+    ],
+    "date": "2024-03"
+  },
+  {
+    "id": "filter_hollowfiber_log_bacteria",
+    "value": 7,
+    "low": null,
+    "high": null,
+    "unit": "log10",
+    "kind": "spec",
+    "note": "Sawyer 0.1 micron absolute hollow-fiber filter: manufacturer claims 99.99999 percent bacteria removal (7 log). Manufacturer claim, not independent field data.",
+    "sources": [
+      "sawyer2026gravity"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "filter_hollowfiber_log_protozoa",
+    "value": 6,
+    "low": null,
+    "high": null,
+    "unit": "log10",
+    "kind": "spec",
+    "note": "Sawyer hollow-fiber filter: manufacturer claims 99.9999 percent protozoa removal (6 log).",
+    "sources": [
+      "sawyer2026gravity"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "filter_hollowfiber_log_virus",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "log10",
+    "kind": "spec",
+    "note": "Sawyer makes no virus claim for its 0.1 micron hollow fiber and Doulton gives none for its candles: treat both as not removing viruses reliably. Pair with UV, chlorine or boiling.",
+    "sources": [
+      "sawyer2026gravity",
+      "doulton2026cs07hm"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "filter_hollowfiber_capacity_l",
+    "value": 378541,
+    "low": null,
+    "high": null,
+    "unit": "L",
+    "kind": "spec",
+    "note": "Sawyer gravity system rated life: up to 100,000 US gal x 3.785 = 378,541 L, manufacturer claim; real life depends on raw water quality and backflushing.",
+    "sources": [
+      "sawyer2026gravity"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "filter_hollowfiber_usd",
+    "value": 46.99,
+    "low": 45.99,
+    "high": 64.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Sawyer prices seen 2026-11 at the manufacturer: One Gallon Gravity system $46.99 (out of stock), Squeeze filter $45.99 (low), kits up to $64.99 (high). Katadyn prices could not be opened.",
+    "sources": [
+      "sawyer2026gravity",
+      "sawyer2026squeeze"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "filter_ceramic_candle_usd",
+    "value": 42,
+    "low": 40,
+    "high": 55,
+    "unit": "USD",
+    "kind": "price",
+    "note": "British Berkefeld / Doulton ceramic gravity candles at H2O International, seen 2026-11: CS07HM Ultra Sterasyl USD 42 (CAD 58); other candles USD 40 to 55. Prices listed in USD by a Canadian distributor.",
+    "sources": [
+      "doulton2026catalog",
+      "doulton2026cs07hm"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "filter_ceramic_candle_life_months",
+    "value": 6,
+    "low": null,
+    "high": null,
+    "unit": "months",
+    "kind": "spec",
+    "note": "Doulton recommends replacing gravity candles every six months; the ceramic surface can be cleaned to restore flow. The UltraCarb inline cartridge is rated 600 gal (about 2,300 L) at 0.5 gpm (1.9 L/min).",
+    "sources": [
+      "doulton2026cs07hm",
+      "doulton2026cu1200"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "filter_ceramic_log_bacteria",
+    "value": 4,
+    "low": null,
+    "high": null,
+    "unit": "log10",
+    "kind": "spec",
+    "note": "Doulton ceramic candles: more than 99.99 percent (4 log) reduction of specified bacteria and of Cryptosporidium and Giardia cysts in manufacturer-cited tests. No reliable virus removal.",
+    "sources": [
+      "doulton2026cs07hm"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "filter_ceramic_gravity_system_usd",
+    "value": 275,
+    "low": 275,
+    "high": 305,
+    "unit": "USD",
+    "kind": "price",
+    "note": "British Berkefeld stainless gravity system, seen 2026-11: GSSHM2 with two candles USD 275, GSSHM4 USD 305 (high). Output about 40 L per 24 h with two candles: a household backup, not a village supply.",
+    "sources": [
+      "doulton2026catalog",
+      "doulton2026gsshm2"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "well_drill_usd_per_ft",
+    "value": 45,
+    "low": 25,
+    "high": 65,
+    "unit": "USD/ft",
+    "kind": "price",
+    "note": "Residential water well drilling, US, as reported in early 2025: 25 to 65 USD/ft depending on depth, geology and location (value is the midpoint); a 150 ft well about 3,750 to 9,750 USD before pump and casing. Older cost guides give 15 to 30 USD/ft (2023), steel casing 33 to 130 USD/ft and PVC casing 6 to 10 USD/ft; get local bids.",
+    "sources": [
+      "oldani2025driller",
+      "maday2023bobvila"
+    ],
+    "date": "2025-02"
+  },
+  {
+    "id": "well_drill_alaska_cost_factor",
+    "value": 1.27,
+    "low": 1.22,
+    "high": 1.36,
+    "unit": "multiplier",
+    "kind": "estimate",
+    "note": "Relative drilling cost in Alaska versus candidate lower-48 states, from 2022 per-foot ranges: AK 34 to 75 (midpoint 54.5) versus WA 44.5, ID 40, MT 43, ME 42.5, VT 42.5, NH 44.5 midpoints (mean 42.8): 54.5 / 42.8 = 1.27. Low 1.22 against WA; high 1.36 against ID. A ratio, so less sensitive to the 2022 date than the dollar figures.",
+    "sources": [
+      "upgradedhome2022well"
+    ],
+    "date": "2022-02"
+  },
+  {
+    "id": "well_depth_ft",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "measured",
+    "note": "Regional well depths for the candidate areas were not found from an opened state well-log summary. The Driller's cost example uses 150 ft; actual depth must come from local well logs. Left null.",
+    "sources": [
+      "oldani2025driller"
+    ],
+    "date": "2025-02"
+  },
+  {
+    "id": "pump_hand_simplepump_usd",
+    "value": 1980,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Simple Pump deep well hand pump system, manufacturer price seen 2026-11: from $1,980 for a 50 ft static water level, more for deeper settings; works to 325 ft static level and delivers up to 45 psi.",
+    "sources": [
+      "simplepump2026deep"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "pump_hand_bison_100ft_usd",
+    "value": 3998,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "Bison deep well hand pump for about 100 ft, from manufacturer prices seen 2026-11: pump head $1,795 + 2.5 in stainless cylinder $577.50 + 13 sections of 8 ft drop pipe with rod at $125 (104 ft) = $3,997.50. Excludes well cap, shipping and installation.",
+    "sources": [
+      "bison2026store"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "pump_solar_pv_w",
+    "value": 740,
+    "low": null,
+    "high": null,
+    "unit": "W",
+    "kind": "spec",
+    "note": "PV array in Simple Pump's (now discontinued) solar well pump kit: 740 W (two 370 W panels) driving a 12 or 24 V motor at about 1 to 5 gpm (3.8 to 19 L/min) depending on cylinder and depth. Indicates the scale of PV for a solar-assisted backup pump. Grundfos SQFlex and Lorentz retailer pages could not be opened in 2026-11 (blocked or rate-limited), so no solar submersible price is recorded.",
+    "sources": [
+      "simplepump2026solar"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "rain_runoff_coefficient_metal_roof",
+    "value": 0.95,
+    "low": 0.85,
+    "high": 0.95,
+    "unit": "fraction",
+    "kind": "spec",
+    "note": "Runoff coefficient for a metal roof: 0.95 (New Mexico OSE Table 7-1). Low 0.85: the Texas manual's worked system efficiency, which also covers gutter, first-flush and overflow losses (75 to 90 percent). Very light showers yield almost nothing.",
+    "sources": [
+      "nmose2009rrl",
+      "twdb2005rainwater"
+    ],
+    "date": "2009"
+  },
+  {
+    "id": "rain_runoff_coefficient_asphalt_shingle",
+    "value": 0.9,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "spec",
+    "note": "Runoff coefficient for asphalt (composition) shingle: 0.90; concrete 0.90; tar and gravel 0.80 to 0.85 (New Mexico OSE). The Texas manual advises against composite shingle roofs for potable collection and notes up to 10 percent loss from tile and composite roofs.",
+    "sources": [
+      "nmose2009rrl",
+      "twdb2005rainwater"
+    ],
+    "date": "2009"
+  },
+  {
+    "id": "rain_system_efficiency",
+    "value": 0.85,
+    "low": 0.75,
+    "high": 0.9,
+    "unit": "fraction",
+    "kind": "spec",
+    "note": "Whole-system rain capture efficiency used by installers: 75 to 90 percent (Texas manual), 85 percent in its worked example. Apply to gross yield = roof area x rainfall.",
+    "sources": [
+      "twdb2005rainwater"
+    ],
+    "date": "2005"
+  },
+  {
+    "id": "rain_yield_l_per_m2_per_mm",
+    "value": 1.0,
+    "low": null,
+    "high": null,
+    "unit": "L/m2/mm",
+    "kind": "spec",
+    "note": "Gross rain yield: 1 mm of rain on 1 m2 of roof = 1 L. The Texas manual's 0.62 gal per ft2 per inch is the same constant (0.62 x 3.785 / (0.0929 x 25.4) = 0.995). Yield (L) = area (m2) x rain (mm) x coefficient.",
+    "sources": [
+      "twdb2005rainwater"
+    ],
+    "date": "2005"
+  },
+  {
+    "id": "rain_first_flush_l_per_m2",
+    "value": 0.41,
+    "low": 0.41,
+    "high": 0.81,
+    "unit": "L/m2",
+    "kind": "spec",
+    "note": "First-flush diversion: at least 10 gal per 1,000 ft2 of roof (x 3.785 / 92.9 m2 = 0.41 L/m2); the Texas manual also cites 1 to 2 gal per 100 ft2 (0.41 to 0.81 L/m2). Divert more for dusty, pollen-heavy or bird-visited roofs.",
+    "sources": [
+      "twdb2005rainwater"
+    ],
+    "date": "2005"
+  },
+  {
+    "id": "rain_roof_m2_per_person_spokane",
+    "value": 144,
+    "low": 69,
+    "high": 163,
+    "unit": "m2/person",
+    "kind": "estimate",
+    "note": "Roof area per person for rain-only supply in the inland PNW (Spokane, 418 mm/yr normal): 140 L x 365 = 51,100 L/yr / (418 x 0.85 = 355 L/m2/yr) = 144 m2. Low 69: basic 75 L/day (27,375 L/yr) at 0.95 capture (397 L/m2). High 163: 140 L at 0.75 capture (314 L/m2). Anchorage (417 mm) is similar. Plus storage for the dry season; rain-only is hard here.",
+    "sources": [
+      "noaa2021normals",
+      "twdb2005rainwater"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "rain_roof_m2_per_person_caribou",
+    "value": 58,
+    "low": 28,
+    "high": 66,
+    "unit": "m2/person",
+    "kind": "estimate",
+    "note": "Roof area per person for rain-only supply in northern Maine (Caribou, 1,034 mm/yr normal): 51,100 L/yr / (1,034 x 0.85 = 879 L/m2/yr) = 58 m2. Low 28: basic 75 L/day at 0.95 capture (982 L/m2). High 66: 140 L at 0.75 capture (776 L/m2). Caribou has four months with mean temperature below freezing, so winter catch arrives as snow.",
+    "sources": [
+      "noaa2021normals",
+      "twdb2005rainwater"
+    ],
+    "date": "2026-11"
+  }
+]

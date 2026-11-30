@@ -1,0 +1,1365 @@
+[
+  {
+    "id": "floor_m2_private_per_person",
+    "value": 35,
+    "low": 25,
+    "high": 50,
+    "unit": "m2/person",
+    "kind": "design",
+    "note": "Private dwelling floor area per resident in a village that shares a common house, workshop and storage. Benchmarks: new US single-family homes give about 80 m2/person (floor_m2_per_person_us_new_home), Norway 65.5 m2/person (2023), Sweden 42 m2/person (2024), and 1990s US cohousing about 53 m2/person (123 m2 unit / 2.32 persons). 35 m2/person sits below Sweden because cooking-for-all, guest rooms, laundry and work space move into common buildings; 25 is a tight but humane floor (above the IPMC efficiency-unit 10 m2/person), 50 allows family houses with studies.",
+    "sources": [
+      "census2026socsquarefeet",
+      "census2026hh6",
+      "ssb2025housing",
+      "scb2025housing",
+      "coldham1999cohouses",
+      "cohen2003commonhouse",
+      "peoria2026ipmc"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "floor_m2_common_per_person",
+    "value": 14,
+    "low": 8,
+    "high": 24,
+    "unit": "m2/person",
+    "kind": "design",
+    "note": "Sum of the shared-building breakdown: common house 6 + workshop 2 + clinic 0.8 + school 5 m2/pupil x 0.2 pupils/person = 1.0 + storage 4 = 13.8, rounded to 14 m2/person. Low uses the low end of every component (4 + 1 + 0.5 + 3.5 x 0.15 + 2 = 8.0); high uses every high end (8 + 4 + 1.5 + 8 x 0.3 + 8 = 23.9). For villages under about 30 people the fixed minimums (floor_m2_common_house_min and siblings) govern instead.",
+    "sources": [
+      "cohen2003commonhouse",
+      "tac2021classroom",
+      "census2026hh6"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "floor_m2_common_house_per_person",
+    "value": 6,
+    "low": 4,
+    "high": 8,
+    "unit": "m2/person",
+    "kind": "design",
+    "note": "Common house with a kitchen able to cook for everyone, a dining room seating all residents at once, laundry, a guest room and a children's room. A 2003 tally of 56 US cohousing communities found an average common house of 3,657 ft2, or 66.9 ft2 per resident (66.9 x 0.0929 = 6.2 m2/person) and 154 ft2 per unit. 4 m2/person is a lean dining-and-kitchen-only building; 8 adds meeting and craft rooms.",
+    "sources": [
+      "cohen2003commonhouse",
+      "coldham1999cohouses"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "floor_m2_common_house_min",
+    "value": 60,
+    "low": 40,
+    "high": 90,
+    "unit": "m2",
+    "kind": "design",
+    "note": "Fixed minimum for a common house in a very small village (10 to 15 people): a kitchen, a table for everyone and a laundry corner. Applies whenever floor_m2_common_house_per_person times population falls below it. A planning choice, not a sourced figure.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "floor_m2_workshop_per_person",
+    "value": 2,
+    "low": 1,
+    "high": 4,
+    "unit": "m2/person",
+    "kind": "design",
+    "note": "Shared heated workshop for wood, metal, vehicle and equipment repair, with a bay for a portable sawmill's output and drying racks. 2 m2/person gives 200 m2 for 100 people; 4 m2/person suits a village that builds its own houses and repairs its own machines.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "floor_m2_workshop_min",
+    "value": 40,
+    "low": 30,
+    "high": 60,
+    "unit": "m2",
+    "kind": "design",
+    "note": "Fixed minimum for the shared workshop regardless of population: one bench room plus a vehicle-width bay. Planning choice.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "floor_m2_clinic_per_person",
+    "value": 0.8,
+    "low": 0.5,
+    "high": 1.5,
+    "unit": "m2/person",
+    "kind": "design",
+    "note": "Small clinic: an exam and treatment room, an isolation room with its own entrance (pandemic planning), a dispensary and a waiting area. For 100 people 0.8 m2/person gives 80 m2. The high end allows a second isolation room and a birthing room.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "floor_m2_clinic_min",
+    "value": 25,
+    "low": 15,
+    "high": 40,
+    "unit": "m2",
+    "kind": "design",
+    "note": "Fixed minimum clinic area regardless of population: one exam room and one separately entered isolation room. Planning choice.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "floor_m2_school_per_pupil",
+    "value": 5,
+    "low": 3.5,
+    "high": 8,
+    "unit": "m2/pupil",
+    "kind": "design",
+    "note": "Gross school area per pupil. The Texas facilities rule allows small classes at 36 ft2/student (PK to grade 1, 3.3 m2), 32 ft2 (grades 2 and up, 3.0 m2) and 28 ft2 (secondary, 2.6 m2) for classrooms alone; 5 m2/pupil adds a share of library, toilets and circulation. The common house can double as hall and gym, which keeps this low.",
+    "sources": [
+      "tac2021classroom"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "floor_school_age_fraction",
+    "value": 0.2,
+    "low": 0.15,
+    "high": 0.3,
+    "unit": "fraction",
+    "kind": "assumption",
+    "note": "Share of residents who are school pupils, used to turn floor_m2_school_per_pupil into m2/person. US households average 0.53 people under 18 out of 2.47 (2026), about 21 percent; a village of young families could reach 30 percent.",
+    "sources": [
+      "census2026hh6"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "floor_m2_storage_per_person",
+    "value": 4,
+    "low": 2,
+    "high": 8,
+    "unit": "m2/person",
+    "kind": "design",
+    "note": "Shared storage: root cellar, dry goods for a year of food reserve, seed bank, spare parts, tools and fuel. 4 m2/person (400 m2 for 100 people) is a planning choice; the food track's reserve size should set the final figure.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "floor_us_new_sf_median_ft2",
+    "value": 2142,
+    "low": 1969,
+    "high": 2459,
+    "unit": "ft2",
+    "kind": "measured",
+    "note": "Median floor area of new single-family houses completed in the US in 2025 (2,146 ft2 in 2024), about 199 m2. Range is the regional medians: Midwest 1,969 to Northeast 2,459 ft2. Owner-built houses were smaller (median 1,922 ft2 in 2025).",
+    "sources": [
+      "census2026socsquarefeet"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "floor_us_persons_per_household",
+    "value": 2.5,
+    "low": 2.47,
+    "high": 2.51,
+    "unit": "persons/household",
+    "kind": "measured",
+    "note": "Average population per US household from the CPS ASEC: 2.51 (2024), 2.50 (2025), 2.47 (2026).",
+    "sources": [
+      "census2026hh6"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "floor_m2_per_person_us_new_home",
+    "value": 79.6,
+    "low": 73,
+    "high": 92,
+    "unit": "m2/person",
+    "kind": "estimate",
+    "note": "Floor area per occupant implied by a median new US house: 2,142 ft2 x 0.0929 = 199 m2, divided by 2.50 persons = 79.6 m2/person. Range uses the Midwest median (1,969 ft2 = 183 m2 / 2.5 = 73) and the Northeast median (2,459 ft2 = 228 m2 / 2.5 = 91, or 92 at 2.47 persons). An estimate because new-house buyers may differ from the average household.",
+    "sources": [
+      "census2026socsquarefeet",
+      "census2026hh6"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "floor_m2_per_person_norway",
+    "value": 65.5,
+    "low": 49,
+    "high": 78,
+    "unit": "m2/person",
+    "kind": "measured",
+    "note": "Average square metres per person in Norway, survey on living conditions 2023 (person basis): all dwellings 65.5, detached houses 78.0, multi-dwelling buildings 49.0. Rose from 61.0 in 2012.",
+    "sources": [
+      "ssb2025housing"
+    ],
+    "date": "2023"
+  },
+  {
+    "id": "floor_m2_per_person_sweden",
+    "value": 42,
+    "low": 41,
+    "high": 42,
+    "unit": "m2/person",
+    "kind": "measured",
+    "note": "Average useful floor space per person in Sweden at the end of 2024 (41 in 2023), from register data. Norway's figure comes from a household survey, so definitions differ and the two are not strictly comparable.",
+    "sources": [
+      "scb2025housing"
+    ],
+    "date": "2024-12"
+  },
+  {
+    "id": "floor_cohousing_private_m2_per_household",
+    "value": 123,
+    "low": null,
+    "high": null,
+    "unit": "m2/household",
+    "kind": "measured",
+    "note": "Average private house size in cohousing, 1,320 ft2 (123 m2), from Graham Meltzer's 1996 data as reported by architect Bruce Coldham, with about 170 ft2 (16 m2) of shared facilities per household. Dated; a single figure from one survey.",
+    "sources": [
+      "coldham1999cohouses"
+    ],
+    "date": "1996"
+  },
+  {
+    "id": "floor_cohousing_persons_per_unit",
+    "value": 2.32,
+    "low": null,
+    "high": null,
+    "unit": "persons/household",
+    "kind": "measured",
+    "note": "3,341 residents in 1,438 units across 56 US cohousing communities (2003 tally): 3,341 / 1,438 = 2.32 persons per unit.",
+    "sources": [
+      "cohen2003commonhouse"
+    ],
+    "date": "2003-03"
+  },
+  {
+    "id": "floor_ipmc_bedroom_min_m2",
+    "value": 6.5,
+    "low": null,
+    "high": null,
+    "unit": "m2",
+    "kind": "spec",
+    "note": "International Property Maintenance Code section 404: a bedroom for one occupant needs at least 70 ft2 (6.5 m2); shared bedrooms need 50 ft2 (4.6 m2) per occupant. Living rooms need 120 ft2 for 3 to 5 occupants and 150 ft2 for 6 or more.",
+    "sources": [
+      "peoria2026ipmc"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "floor_ipmc_efficiency_m2_per_person",
+    "value": 10.2,
+    "low": 9.9,
+    "high": 10.2,
+    "unit": "m2/person",
+    "kind": "spec",
+    "note": "IPMC 404.6 efficiency unit: 220 ft2 clear floor for up to two occupants (220 x 0.0929 / 2 = 10.2 m2/person) or 320 ft2 for three (9.9 m2/person), plus kitchen and bathroom. The legal floor for permanent dwelling space where the IPMC is adopted.",
+    "sources": [
+      "peoria2026ipmc"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "floor_classroom_m2_per_pupil",
+    "value": 3.0,
+    "low": 2.6,
+    "high": 3.3,
+    "unit": "m2/pupil",
+    "kind": "spec",
+    "note": "Texas school facility standard (19 TAC 61.1036, for projects before November 2021), small-class alternative: 36 ft2/student PK to grade 1 (3.3 m2), 32 ft2 for grades 2 and up (3.0 m2), 28 ft2 secondary (2.6 m2). Standard rooms are 700 to 800 ft2.",
+    "sources": [
+      "tac2021classroom"
+    ],
+    "date": "2021-10"
+  },
+  {
+    "id": "build_usd_per_ft2_stick_contracted",
+    "value": 178,
+    "low": 157,
+    "high": 246,
+    "unit": "USD/ft2",
+    "kind": "measured",
+    "note": "Contract price per ft2 of new contractor-built single-family houses started in 2025, excluding the lot (US Census Survey of Construction). Value is the mean of the Northeast (179.30) and West (176.87) medians, the regions of the candidate sites; US median 171.57, US average 198.33. Low is the South median 157.30, high the Northeast average 246.26; remote Alaska and island sites will run above this.",
+    "sources": [
+      "census2026soccontract"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_stick_owner",
+    "value": 116,
+    "low": 89,
+    "high": 160,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "Owner-built (village-labor) stick frame: build_usd_per_ft2_stick_contracted x build_owner_cost_fraction = 178 x 0.65 = 116; low 178 x 0.5, high 178 x 0.9. Cross-check: a high-performance owner-built Wisconsin house came in at 124.34 USD/ft2 in 2021, about 163 in 2025 dollars when scaled by the Census contract-price index (171.57 / 131.23).",
+    "sources": [
+      "census2026soccontract",
+      "nahb2025costconstructing",
+      "drace2013ownerbuilder",
+      "schwandt2024ownerbuild"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_timber_frame_contracted",
+    "value": 230,
+    "low": 190,
+    "high": 400,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "Stick-frame contract price 178 plus the cost of swapping conventional framing for a timber frame: a frame package runs 60 to 90 USD/ft2 (builder figure) against roughly 27 USD/ft2 for conventional framing (16.6 percent of NAHB's 162 USD/ft2), adding about 33 to 63 USD/ft2, so 211 to 241, central 230. High 400 reflects a timber-frame company's turnkey custom range (250 to 500), which is marketing for high-end homes.",
+    "sources": [
+      "census2026soccontract",
+      "nahb2025costconstructing",
+      "hamillcreek2026timberframe"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_timber_frame_owner",
+    "value": 150,
+    "low": 115,
+    "high": 207,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "230 x 0.65 (build_owner_cost_fraction) = 150; low 230 x 0.5, high 230 x 0.9. Cutting the frame from the village's own logs on a portable sawmill would push toward the low end, since timber is a large share of the premium.",
+    "sources": [
+      "hamillcreek2026timberframe",
+      "drace2013ownerbuilder"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_straw_bale_contracted",
+    "value": 187,
+    "low": 178,
+    "high": 230,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "A straw bale specialist advises adding about 5 percent to a conventional home's cost for lime or clay plaster in place of drywall and siding: 178 x 1.05 = 187. Low assumes parity; high (x 1.3) allows for cold-climate detailing and scarce crews. Evidence is builder advice and a student factsheet quoting 180 to 208 USD per ft2 of wall from an unnamed US site, not a survey.",
+    "sources": [
+      "census2026soccontract",
+      "morrison2026strawbale",
+      "pics2026strawbale"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_straw_bale_owner",
+    "value": 112,
+    "low": 89,
+    "high": 168,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "Straw bale suits volunteer labor (bale stacking and plastering), so a lower owner fraction of 0.6 is used: 187 x 0.6 = 112; low 178 x 0.5, high 187 x 0.9.",
+    "sources": [
+      "morrison2026strawbale",
+      "drace2013ownerbuilder"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_earth_sheltered_contracted",
+    "value": 205,
+    "low": 178,
+    "high": 267,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "Stick-frame 178 x 1.15 for reinforced concrete walls and roof sized for soil loads, waterproofing and drainage. A 2003 account said earth-sheltered homes can be competitive with conventional construction (low, parity); high x 1.5 covers deep cover and engineered roofs. Very thin current evidence; no survey exists.",
+    "sources": [
+      "census2026soccontract",
+      "chiras2003earthsheltered"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_earth_sheltered_owner",
+    "value": 154,
+    "low": 120,
+    "high": 240,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "205 x 0.75: owner labor saves less because concrete, rebar, waterproofing and excavation need hired equipment and skilled trades. Range 120 to 240 is judgment.",
+    "sources": [
+      "chiras2003earthsheltered",
+      "drace2013ownerbuilder"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_cordwood_contracted",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "No credible contracted price found: the one documented cordwood house we found was owner-built, and we found no contractor survey or published contractor rate. Use build_usd_per_ft2_cordwood_owner.",
+    "sources": [
+      "accidentalhippies2018cordwood"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "build_usd_per_ft2_cordwood_owner",
+    "value": 100,
+    "low": 70,
+    "high": 140,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "One documented owner-built 1,200 ft2 off-grid cordwood house in Kentucky (2018) cost 80,205 USD including materials, excavation, septic, hired labor, permits and tool rental: 66.8 USD/ft2, about 100 in 2025 dollars when scaled by the Census contract-price index (171.57 / 114.19 = 1.50). A single case in a mild climate; cold sites need thicker walls and better insulation, hence the high end.",
+    "sources": [
+      "accidentalhippies2018cordwood",
+      "census2026soccontract"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_clt_contracted",
+    "value": 215,
+    "low": 187,
+    "high": 300,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "A Colorado single-family study (1,850 ft2, 2015 estimates) priced an optimized CLT house 21 percent above light framing (476,545 vs 393,085 USD) but 22 days faster: 178 x 1.21 = 215. Low x 1.05 follows mass-timber whole-building premiums of 0 to 6 percent seen in larger buildings; high reflects shipping panels to remote sites and BC quotes of 400 to 450 CAD/ft2 for mass-timber systems (see build_cad_per_ft2_mass_timber_bc).",
+    "sources": [
+      "fhb2019clt",
+      "woodworks2025masstimbercost",
+      "census2026soccontract",
+      "pics2026masstimber"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_clt_owner",
+    "value": 172,
+    "low": 150,
+    "high": 270,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "215 x 0.8: CLT panels are factory-made and crane-set, so owner labor captures only finishing and services. Range is judgment.",
+    "sources": [
+      "fhb2019clt",
+      "drace2013ownerbuilder"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_rammed_earth_contracted",
+    "value": 231,
+    "low": 196,
+    "high": 350,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "Stick-frame 178 x 1.3 for formwork, compaction, stabilizer and the insulation layer a cold climate needs. An Alberta builder quotes 250 to 350 CAD per ft2 (build_cad_per_ft2_rammed_earth_alberta) and a climate-institute factsheet says upfront cost is likely higher than conventional. Builder marketing; low x 1.1, high 350.",
+    "sources": [
+      "census2026soccontract",
+      "pics2026rammedearth"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_rammed_earth_owner",
+    "value": 162,
+    "low": 125,
+    "high": 260,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "231 x 0.7: ramming is labor-heavy and suits village labor, but forms, a compactor and engineering for seismic reinforcement are still bought in. Range is judgment.",
+    "sources": [
+      "pics2026rammedearth",
+      "drace2013ownerbuilder"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_stone_contracted",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "No credible current whole-house price found for load-bearing stone in cold, seismic regions. The nearest costed analogue is rammed earth, also a massive, labor-heavy wall that needs seismic reinforcement and added insulation in cold climates; stone is likely at or above build_usd_per_ft2_rammed_earth_contracted, but that is judgment, not data.",
+    "sources": [
+      "pics2026rammedearth"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "build_usd_per_ft2_stone_owner",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "No credible figure found for owner-built stone houses. Rammed earth (build_usd_per_ft2_rammed_earth_owner) is the nearest costed analogue. Stone is better costed into foundations, root cellars and fire-safe outbuildings than as a primary wall method.",
+    "sources": [
+      "pics2026rammedearth"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "build_owner_cost_fraction",
+    "value": 0.65,
+    "low": 0.5,
+    "high": 0.9,
+    "unit": "fraction",
+    "kind": "estimate",
+    "note": "Owner-built cost as a share of contract price. Builder overhead plus profit is (38,248 + 72,971) / (428,215 + 38,248 + 72,971) = 20.6 percent of construction-plus-markup in NAHB's 2024 survey; one owner-builder's rule of thumb is 10 to 15 percent saved by acting as general contractor and up to 50 percent if doing all labor (half-materials, half-labor assumption). 0.85 x (1 - 0.5 x 0.5 labor share self-performed) = 0.64, rounded to 0.65; 0.9 is GC role only, 0.5 is nearly all labor.",
+    "sources": [
+      "nahb2025costconstructing",
+      "drace2013ownerbuilder",
+      "schwandt2024ownerbuild"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_nahb_construction_usd_per_ft2",
+    "value": 162,
+    "low": null,
+    "high": null,
+    "unit": "USD/ft2",
+    "kind": "measured",
+    "note": "Average construction cost of a typical new single-family home in NAHB's fall 2024 survey of 41 builders: 428,215 USD for 2,647 ft2, about 162 USD/ft2, excluding lot, financing, overhead, marketing, commission and profit. Construction was 64.4 percent of the 665,298 USD average sales price.",
+    "sources": [
+      "nahb2025costconstructing"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "build_nahb_framing_share",
+    "value": 0.166,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Framing (including roof, trusses and sheathing) as a share of construction cost in NAHB's 2024 survey: 70,982 of 428,215 USD. Other shares: interior finishes 24.1 percent, major systems 19.2, exterior finishes 13.4, foundations 10.5, site work 7.6, insulation 1.6.",
+    "sources": [
+      "nahb2025costconstructing"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "build_timber_frame_package_usd_per_ft2",
+    "value": 75,
+    "low": 60,
+    "high": 90,
+    "unit": "USD/ft2",
+    "kind": "price",
+    "note": "Timber frame structure package only (no foundation, walls, roof covering, interiors or raising), as quoted by a timber-frame company on its cost page seen 2026-11. The same page says the frame is 5 to 10 percent of total cost. Builder marketing.",
+    "sources": [
+      "hamillcreek2026timberframe"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "build_clt_premium_over_light_frame",
+    "value": 0.21,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Cost premium of an optimized CLT single-family house over light-frame wood in one Colorado School of Mines thesis (1,850 ft2, 2015 estimates): 476,545 vs 393,085 USD, with 22 fewer construction days. One case; no broader single-family data found.",
+    "sources": [
+      "fhb2019clt"
+    ],
+    "date": "2015"
+  },
+  {
+    "id": "build_mass_timber_whole_building_premium",
+    "value": 0.03,
+    "low": 0,
+    "high": 0.06,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Whole-building construction premium of mass timber over steel and concrete alternatives in a comparative study series presented at a September 2025 WoodWorks webinar (structure raw material 8 to 126 percent more, structure construction 3 to 16 percent, whole building 0 to 6 percent, schedule 16 percent faster). Applies to mid-size commercial buildings, not houses.",
+    "sources": [
+      "woodworks2025masstimbercost"
+    ],
+    "date": "2025-09"
+  },
+  {
+    "id": "build_cad_per_ft2_mass_timber_bc",
+    "value": 425,
+    "low": 400,
+    "high": 450,
+    "unit": "CAD/ft2",
+    "kind": "price",
+    "note": "Current quoted costs for mass timber systems in British Columbia, as reported in a January 2026 Pacific Institute for Climate Solutions factsheet. Basis (structure only or whole building) not stated; local to the BC Kootenays and Vancouver Island candidates.",
+    "sources": [
+      "pics2026masstimber"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "build_cad_per_ft2_rammed_earth_alberta",
+    "value": 300,
+    "low": 250,
+    "high": 350,
+    "unit": "CAD/ft2",
+    "kind": "price",
+    "note": "An Alberta rammed earth company's estimate of 250 to 350 CAD/ft2, accessed in 2025 and reported in a PICS factsheet. Builder figure; remote sites cost more.",
+    "sources": [
+      "pics2026rammedearth"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_nzd_per_m2_contracted",
+    "value": 3229,
+    "low": 2815,
+    "high": 3875,
+    "unit": "NZD/m2",
+    "kind": "measured",
+    "note": "Average estimated construction cost (excluding land) of new dwellings consented in New Zealand in Q1 2026, computed from Stats NZ consent values and floor areas; average size 140 m2. Range is Canterbury 2,815 to Otago 3,875 NZD/m2, the two South Island regions reported. Consent values are estimates declared at consent, not final costs.",
+    "sources": [
+      "interest2026nzconsents"
+    ],
+    "date": "2026-03"
+  },
+  {
+    "id": "build_nzd_per_m2_owner",
+    "value": 2099,
+    "low": 1408,
+    "high": 3488,
+    "unit": "NZD/m2",
+    "kind": "estimate",
+    "note": "3,229 x build_owner_cost_fraction 0.65 = 2,099; low 2,815 x 0.5, high 3,875 x 0.9. Assumes NZ builder margins and labor shares resemble the US survey.",
+    "sources": [
+      "interest2026nzconsents",
+      "nahb2025costconstructing"
+    ],
+    "date": "2026-03"
+  },
+  {
+    "id": "fx_nzd_per_usd",
+    "value": 1.8228,
+    "low": 1.8159,
+    "high": 1.8228,
+    "unit": "NZD/USD",
+    "kind": "measured",
+    "note": "Federal Reserve H.10 noon buying rate for 2026-11-20 is 0.5486 USD per NZD; inverted, 1 / 0.5486 = 1.8228 NZD per USD. Range is the week of 2026-11-16 to 11-20 (0.5507 to 0.5486 USD per NZD).",
+    "sources": [
+      "fed2026h10"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fx_aud_per_usd",
+    "value": 1.5063,
+    "low": 1.4817,
+    "high": 1.5063,
+    "unit": "AUD/USD",
+    "kind": "measured",
+    "note": "Federal Reserve H.10 rate for 2026-11-20 is 0.6639 USD per AUD; inverted, 1 / 0.6639 = 1.5063 AUD per USD. Range is the week of 2026-11-16 to 11-20 (0.6749 to 0.6639).",
+    "sources": [
+      "fed2026h10"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fx_cad_per_usd",
+    "value": 1.4323,
+    "low": 1.4284,
+    "high": 1.4334,
+    "unit": "CAD/USD",
+    "kind": "measured",
+    "note": "Federal Reserve H.10 rate for 2026-11-20, quoted directly in CAD per USD. Range is the week of 2026-11-16 to 11-20.",
+    "sources": [
+      "fed2026h10"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fx_nok_per_usd",
+    "value": 9.7648,
+    "low": 9.6129,
+    "high": 9.7648,
+    "unit": "NOK/USD",
+    "kind": "measured",
+    "note": "Federal Reserve H.10 rate for 2026-11-20, quoted directly in NOK per USD. Range is the week of 2026-11-16 to 11-20.",
+    "sources": [
+      "fed2026h10"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fx_sek_per_usd",
+    "value": 10.2114,
+    "low": 10.0994,
+    "high": 10.2114,
+    "unit": "SEK/USD",
+    "kind": "measured",
+    "note": "Federal Reserve H.10 rate for 2026-11-20, quoted directly in SEK per USD. Range is the week of 2026-11-16 to 11-20.",
+    "sources": [
+      "fed2026h10"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "insul_iecc2021_ceiling_r_ip_cz6to8",
+    "value": 60,
+    "low": 49,
+    "high": 60,
+    "unit": "R (ft2.F.h/Btu)",
+    "kind": "spec",
+    "note": "2021 IECC prescriptive ceiling insulation for climate zones 6, 7 and 8 (R-60, about RSI 10.6). The 2024 IECC returned it to R-49, the 2009 to 2018 level, hence the low.",
+    "sources": [
+      "pnnl2021bascinsulation",
+      "doe2024ieccdetermination"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "insul_iecc2024_ceiling_r_ip_cz6to8",
+    "value": 49,
+    "low": null,
+    "high": null,
+    "unit": "R (ft2.F.h/Btu)",
+    "kind": "spec",
+    "note": "2024 IECC prescriptive ceiling insulation for climate zones 4 to 8, reduced from R-60 by code change REPI-033 back to the 2018 IECC level.",
+    "sources": [
+      "doe2024ieccdetermination"
+    ],
+    "date": "2024-12"
+  },
+  {
+    "id": "insul_iecc2021_wood_wall_r_ip_cz6to8",
+    "value": 25,
+    "low": 20,
+    "high": 30,
+    "unit": "R (ft2.F.h/Btu)",
+    "kind": "spec",
+    "note": "2021 IECC wood-frame wall options for climate zones 6 to 8: R-30 cavity, or R-20 cavity + R-5 continuous, or R-13 + R-10 continuous, or R-20 continuous only. Value is the common 20+5ci option summed. The 2009 IECC required R-20 (zone 6) or R-21 (zones 7 and 8).",
+    "sources": [
+      "pnnl2021bascinsulation"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "insul_iecc2021_floor_r_ip_cz6",
+    "value": 30,
+    "low": null,
+    "high": null,
+    "unit": "R (ft2.F.h/Btu)",
+    "kind": "spec",
+    "note": "2021 IECC floor insulation over unconditioned space, climate zone 6 (unchanged since the 2009 IECC). Confirm each candidate county's zone in IECC Table R301.1 before use.",
+    "sources": [
+      "pnnl2021bascinsulation"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "insul_iecc2021_floor_r_ip_cz7to8",
+    "value": 38,
+    "low": null,
+    "high": null,
+    "unit": "R (ft2.F.h/Btu)",
+    "kind": "spec",
+    "note": "2021 IECC floor insulation over unconditioned space, climate zones 7 and 8 (R-38, unchanged since 2012; the 2009 IRC allowed R-30). Zone 8 is the subarctic interior.",
+    "sources": [
+      "pnnl2021bascinsulation"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "insul_iecc2021_basement_wall_r_ip_cz6to8",
+    "value": 15,
+    "low": 15,
+    "high": 19,
+    "unit": "R (ft2.F.h/Btu)",
+    "kind": "spec",
+    "note": "2021 IECC basement wall for climate zones 6 to 8: R-15 continuous, or R-19 cavity, or R-13 cavity + R-5 continuous. Crawl space walls have the same requirement.",
+    "sources": [
+      "pnnl2021bascinsulation"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "insul_iecc2021_slab_r_ip_cz6to8",
+    "value": 10,
+    "low": null,
+    "high": null,
+    "unit": "R (ft2.F.h/Btu)",
+    "kind": "spec",
+    "note": "2021 IECC slab edge insulation for climate zones 6 to 8: R-10 continuous to 4 ft depth, plus R-5 under the full area of a heated slab.",
+    "sources": [
+      "pnnl2021bascinsulation"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "insul_iecc2024_air_leakage_ach50_cz6to8",
+    "value": 2.5,
+    "low": null,
+    "high": null,
+    "unit": "ACH50",
+    "kind": "spec",
+    "note": "2024 IECC prescriptive maximum air leakage for climate zones 6 to 8, tightened from 3.0 ACH50 in the 2021 IECC (REPI-064). The 2021 IECC also began requiring heat recovery ventilators in zones 7 and 8.",
+    "sources": [
+      "doe2024ieccdetermination",
+      "doe2021ieccdetermination"
+    ],
+    "date": "2024-12"
+  },
+  {
+    "id": "insul_iecc2024_vs_2021_site_savings_cz6to8",
+    "value": 0.138,
+    "low": 0.132,
+    "high": 0.143,
+    "unit": "fraction",
+    "kind": "estimate",
+    "note": "Modeled site energy savings of the 2024 IECC over the 2021 IECC in DOE's determination: 13.23 percent (zone 6), 13.84 (zone 7), 14.29 (zone 8); national 7.80. Whole-house modeled savings, not measured.",
+    "sources": [
+      "doe2024ieccdetermination"
+    ],
+    "date": "2024-12"
+  },
+  {
+    "id": "insul_iecc2021_vs_2018_site_savings_cz6to8",
+    "value": 0.1265,
+    "low": 0.0428,
+    "high": 0.1265,
+    "unit": "fraction",
+    "kind": "estimate",
+    "note": "Modeled site energy savings of the 2021 IECC over the 2018 IECC in DOE's final determination: 4.28 percent (zone 6), 12.65 (zone 7), 12.48 (zone 8); national 9.38.",
+    "sources": [
+      "doe2021ieccdetermination"
+    ],
+    "date": "2021-07"
+  },
+  {
+    "id": "insul_iecc2021_site_eui_kbtu_ft2_yr_cz6",
+    "value": 47.0,
+    "low": null,
+    "high": null,
+    "unit": "kBtu/ft2/yr",
+    "kind": "estimate",
+    "note": "Modeled whole-building site energy use intensity of a 2021-IECC home in climate zone 6 (DOE prototype simulations, all end uses). Zone 8 is 65.8; the national average 31.3.",
+    "sources": [
+      "doe2024ieccdetermination"
+    ],
+    "date": "2024-12"
+  },
+  {
+    "id": "insul_iecc2021_site_eui_kbtu_ft2_yr_cz7",
+    "value": 52.0,
+    "low": null,
+    "high": null,
+    "unit": "kBtu/ft2/yr",
+    "kind": "estimate",
+    "note": "Modeled whole-building site EUI of a 2021-IECC home in climate zone 7 (DOE prototypes); the 2024 IECC cuts it by about 13.8 percent.",
+    "sources": [
+      "doe2024ieccdetermination"
+    ],
+    "date": "2024-12"
+  },
+  {
+    "id": "insul_nz_h1_roof_r_si",
+    "value": 6.6,
+    "low": 2.6,
+    "high": 6.6,
+    "unit": "m2K/W",
+    "kind": "spec",
+    "note": "NZ Building Code H1/AS1 reference-building roof R-value for housing in all six climate zones (about R-37 in US units: 6.6 x 5.678). Sixth edition (effective 2025-11-27) keeps R6.6 in the reference building and sets R2.6 as the floor for any part of a proposed roof. The fifth edition's schedule method, also R6.6, ended for consents after 2026-11-26.",
+    "sources": [
+      "mbie2025h1as1",
+      "branz2022bulletin677"
+    ],
+    "date": "2025-11"
+  },
+  {
+    "id": "insul_nz_h1_wall_r_si",
+    "value": 1.6,
+    "low": 1.0,
+    "high": 1.6,
+    "unit": "m2K/W",
+    "kind": "spec",
+    "note": "H1/AS1 sixth edition reference-building wall R-value for all zones (R1.6, about R-9 US), reduced because framed-wall R-values are now calculated with more realistic thermal bridging. Minimum for any proposed wall is R1.0. Light by North American standards.",
+    "sources": [
+      "mbie2025h1as1"
+    ],
+    "date": "2025-11"
+  },
+  {
+    "id": "insul_nz_h1_floor_r_si_zone5to6",
+    "value": 3.0,
+    "low": 1.6,
+    "high": 3.0,
+    "unit": "m2K/W",
+    "kind": "spec",
+    "note": "H1/AS1 reference R-values for suspended and other floors in climate zones 5 and 6 (R3.0); slab-on-ground R1.6 (zone 5) and R1.7 (zone 6). Zone 5 covers Canterbury, Dunedin and Clutha; zone 6 covers Mackenzie, Central Otago, Queenstown-Lakes and Southland; Nelson-Tasman is zone 3 and the West Coast zone 4.",
+    "sources": [
+      "mbie2025h1as1",
+      "branz2022bulletin672"
+    ],
+    "date": "2025-11"
+  },
+  {
+    "id": "insul_nz_h1_window_r_si_zone5to6",
+    "value": 0.5,
+    "low": 0.46,
+    "high": 0.5,
+    "unit": "m2K/W",
+    "kind": "spec",
+    "note": "H1/AS1 reference-building window R-value for climate zones 5 and 6 (R0.50, about U 2.0 W/m2K); zones 1 to 4 use R0.46. AS1 also requires proposed wall glazing of 40 percent or less of gross wall area.",
+    "sources": [
+      "mbie2025h1as1"
+    ],
+    "date": "2025-11"
+  },
+  {
+    "id": "insul_passivehouse_heating_demand_kwh_m2_yr",
+    "value": 15,
+    "low": null,
+    "high": null,
+    "unit": "kWh/m2/yr",
+    "kind": "spec",
+    "note": "Passive House space-heating demand limit per m2 of treated floor area, as described in a Vancouver costing study, which compares it with roughly 150 kWh/m2/yr total energy use of average Canadian homes.",
+    "sources": [
+      "rdh2016passivehouse"
+    ],
+    "date": "2016-03"
+  },
+  {
+    "id": "insul_passivehouse_heating_savings_vs_code",
+    "value": 0.75,
+    "low": 0.75,
+    "high": 0.9,
+    "unit": "fraction",
+    "kind": "estimate",
+    "note": "Heating energy savings of Passive House over the 2014 Vancouver code house, about 75 percent in PHPP modeling of two prototype homes; against average older stock the common claim is about 90 percent. Marine climate (Vancouver); savings in absolute kWh are larger in colder zones.",
+    "sources": [
+      "rdh2016passivehouse"
+    ],
+    "date": "2016-03"
+  },
+  {
+    "id": "insul_passivehouse_cost_premium",
+    "value": 0.045,
+    "low": 0.02,
+    "high": 0.07,
+    "unit": "fraction",
+    "kind": "estimate",
+    "note": "Total construction cost premium of Passive House over code-built single-family homes in Vancouver, 2 to 7 percent (20,000 to 25,000 CAD), from enclosure costs 15 to 20 percent higher offset by 30 to 40 percent mechanical savings. Smaller share where base costs are higher: 7 to 8 percent at 100 CAD/ft2, 2 to 3 percent at 250 CAD/ft2.",
+    "sources": [
+      "rdh2016passivehouse"
+    ],
+    "date": "2016-03"
+  },
+  {
+    "id": "fire_noncombustible_zone_ft",
+    "value": 5,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "IBHS Wildfire Prepared Home: a continuous 0 to 5 ft noncombustible zone around the house and any attached deck, with no vegetation, mulch, combustible fencing or parked vehicles. Program available in 14 western states including WA, ID and MT.",
+    "sources": [
+      "ibhs2025wildfireprepared"
+    ],
+    "date": "2026-06"
+  },
+  {
+    "id": "fire_vent_mesh_max_in",
+    "value": 0.125,
+    "low": 0.0625,
+    "high": 0.25,
+    "unit": "in",
+    "kind": "spec",
+    "note": "IBHS requires flame- and ember-resistant vents or corrosion-resistant metal mesh with openings of 1/8 inch for roof, attic, eave and foundation vents. Codes (IWUIC, NFPA 1144, CBC 7A) range from about 1/16 to 1/4 inch.",
+    "sources": [
+      "ibhs2025wildfireprepared",
+      "headwaters2018wildfire"
+    ],
+    "date": "2026-06"
+  },
+  {
+    "id": "fire_noncombustible_wall_base_in",
+    "value": 6,
+    "low": null,
+    "high": null,
+    "unit": "in",
+    "kind": "spec",
+    "note": "IBHS: at least the bottom 6 inches of exterior walls, and 6 inches above attached decks and patios, must be noncombustible (concrete, fiber cement, stucco, stone, metal flashing).",
+    "sources": [
+      "ibhs2025wildfireprepared"
+    ],
+    "date": "2026-06"
+  },
+  {
+    "id": "fire_resistant_house_cost_premium",
+    "value": 0.02,
+    "low": -0.005,
+    "high": 0.045,
+    "unit": "fraction",
+    "kind": "estimate",
+    "note": "Extra cost of a new IWUIC-grade wildfire-resistant house as a share of total house cost. In a 2,500 ft2 southwest Montana model home built for about 350,000 USD, resistant components cost 1,910 USD less (-0.5 percent) because fiber-cement siding replaced cedar; excluding that siding swap the other upgrades add 15,660 USD (4.5 percent). Central 2 percent assumes a modest baseline siding.",
+    "sources": [
+      "headwaters2018wildfire"
+    ],
+    "date": "2018-11"
+  },
+  {
+    "id": "fire_roof_component_premium",
+    "value": 0.27,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Wildfire-resistant roof package (Class A covering, vents, soffit and fascia, metal gutters) cost 27 percent more than the typical roof (27,670 vs 21,810 USD) in the Montana model home; decks 19 percent more; near-home landscaping 211 percent more.",
+    "sources": [
+      "headwaters2018wildfire"
+    ],
+    "date": "2018-11"
+  },
+  {
+    "id": "fire_rating_hours_plastered_straw_bale",
+    "value": 2,
+    "low": null,
+    "high": null,
+    "unit": "hours",
+    "kind": "spec",
+    "note": "Plastered straw bale walls carry about a 2-hour fire rating, per a PICS factsheet; rammed earth is cited at 4 hours. Ratings depend on plaster thickness and tested assembly; confirm against a listed assembly before relying on it.",
+    "sources": [
+      "pics2026strawbale",
+      "pics2026rammedearth"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "seismic_irc_sds_min_d0_g",
+    "value": 0.5,
+    "low": null,
+    "high": null,
+    "unit": "g",
+    "kind": "spec",
+    "note": "IRC seismic design category boundaries by design short-period spectral acceleration SDS (2024 maps): A below 0.17 g, B 0.17 to 0.33, C 0.33 to 0.50, D0 0.50 to 0.67, D1 0.67 to 0.83, D2 0.83 to 1.25, E above 1.25. The IRC's prescriptive requirements, such as wall bracing length, step up with each category.",
+    "sources": [
+      "fema2024sdcmaps"
+    ],
+    "date": "2024-07"
+  },
+  {
+    "id": "seismic_irc_sds_min_e_g",
+    "value": 1.25,
+    "low": null,
+    "high": null,
+    "unit": "g",
+    "kind": "spec",
+    "note": "IRC SDC E threshold (SDS above 1.25 g). Parts of the Olympic Peninsula coast and the Anchorage, Mat-Su and Kenai corridor reach D2 to E on the 2024 IRC maps, the highest residential categories, where engineered design is the prudent path.",
+    "sources": [
+      "fema2024sdcmaps"
+    ],
+    "date": "2024-07"
+  },
+  {
+    "id": "seismic_nzs4299_max_storeys",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "storeys",
+    "kind": "spec",
+    "note": "NZS 4299:2024 (earth buildings not requiring specific engineering design) is principally intended for single-storey detached dwellings and prescribes reinforced earth walls (adobe, cob, pressed brick, rammed earth). Anything larger needs engineering to NZS 4297:2024.",
+    "sources": [
+      "mbie2024nzs4299",
+      "standardsnz2025earth"
+    ],
+    "date": "2024-12"
+  },
+  {
+    "id": "fallout_halving_thickness_earth_in",
+    "value": 3.6,
+    "low": 3.1,
+    "high": 3.6,
+    "unit": "in",
+    "kind": "spec",
+    "note": "Thickness of packed earth that halves fallout gamma radiation: about 3.6 in (9 cm) in Kearny's Nuclear War Survival Skills (elsewhere about 3.5 in); a Health Physics Society answer gives 8 cm (3.1 in) for dirt. Initial radiation from the fireball needs about 5 in of earth per halving. PF = 2^(thickness / halving thickness).",
+    "sources": [
+      "kearny1987nwss",
+      "hps2022halving"
+    ],
+    "date": "1987"
+  },
+  {
+    "id": "fallout_halving_thickness_concrete_in",
+    "value": 2.4,
+    "low": null,
+    "high": null,
+    "unit": "in",
+    "kind": "spec",
+    "note": "Concrete halving thickness for fallout gamma rays, about 2.4 in (6.1 cm) per Kearny; the Health Physics Society gives 6 cm. Two sources agree.",
+    "sources": [
+      "kearny1987nwss",
+      "hps2022halving"
+    ],
+    "date": "1987"
+  },
+  {
+    "id": "fallout_halving_thickness_steel_in",
+    "value": 0.7,
+    "low": 0.7,
+    "high": 0.75,
+    "unit": "in",
+    "kind": "estimate",
+    "note": "Shielding scales with mass per area: Glasstone gives half-value thickness x density as nearly constant across materials. Fallout mass-thickness from Kearny: earth 3.6 in x 100 lb/ft3 = 360, concrete 2.4 x 144 = 346; divided by steel density 490 lb/ft3 gives 0.71 to 0.73 in.",
+    "sources": [
+      "glasstone1957effects",
+      "kearny1987nwss"
+    ],
+    "date": "1987"
+  },
+  {
+    "id": "fallout_halving_thickness_water_in",
+    "value": 5.6,
+    "low": 5.5,
+    "high": 5.8,
+    "unit": "in",
+    "kind": "estimate",
+    "note": "Same mass-thickness method: 346 to 360 / 62.4 lb/ft3 = 5.5 to 5.8 in of water per halving. Kearny notes that covering a shelter door with water containers equal to an 18-inch wall of water can raise the PF near the door to about 1000.",
+    "sources": [
+      "glasstone1957effects",
+      "kearny1987nwss"
+    ],
+    "date": "1987"
+  },
+  {
+    "id": "fallout_halving_thickness_wood_in",
+    "value": 8.7,
+    "low": 8.7,
+    "high": 10.6,
+    "unit": "in",
+    "kind": "spec",
+    "note": "Wood halving thickness for fallout gamma: 22 cm (8.7 in) per the Health Physics Society citing an Army survival manual; the mass-thickness method gives 346 to 360 / 34 lb/ft3 = 10.2 to 10.6 in. Wood is a poor shield per inch.",
+    "sources": [
+      "hps2022halving",
+      "glasstone1957effects"
+    ],
+    "date": "2022-04"
+  },
+  {
+    "id": "fallout_halving_thickness_brick_in",
+    "value": 2.0,
+    "low": null,
+    "high": null,
+    "unit": "in",
+    "kind": "spec",
+    "note": "Brick halving thickness for fallout gamma, 5 cm (2.0 in), Health Physics Society.",
+    "sources": [
+      "hps2022halving"
+    ],
+    "date": "2022-04"
+  },
+  {
+    "id": "fallout_pf_frame_house_above_ground",
+    "value": 2,
+    "low": 2,
+    "high": 3,
+    "unit": "protection factor",
+    "kind": "spec",
+    "note": "Protection factor of a one-storey wood-frame house above ground: 2 to 3 in FEMA's 2022 guidance (Figure 24), which treats PF 2 as a poor-quality shelter; Kearny's PF 200 trench gave about 100 times the protection of a small frame house. Dose inside = dose outside / PF.",
+    "sources": [
+      "fema2022planning",
+      "kearny1987nwss"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "fallout_pf_basement",
+    "value": 10,
+    "low": 8,
+    "high": 20,
+    "unit": "protection factor",
+    "kind": "spec",
+    "note": "Basement of a one-storey wood-frame house: PF 10 in FEMA's 2022 figure (brick-veneer two-storey: 20; three-storey brick or concrete: 50). Kearny's figures imply a typical home basement near PF 8. Covering the floor above with 2 ft of earth raises it to several hundred.",
+    "sources": [
+      "fema2022planning",
+      "kearny1987nwss"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "fallout_pf_masonry_core",
+    "value": 20,
+    "low": 7,
+    "high": 100,
+    "unit": "protection factor",
+    "kind": "spec",
+    "note": "Above-ground interior of masonry or concrete buildings in FEMA's 2022 figure: 7 for a three-storey brick building, 10 to 20 in the middle floors of a five-storey building, up to 100 in the core of a large office building. Underground levels of large buildings reach 200.",
+    "sources": [
+      "fema2022planning"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "fallout_pf_earth_cover_1ft",
+    "value": 10,
+    "low": 10,
+    "high": 15,
+    "unit": "protection factor",
+    "kind": "estimate",
+    "note": "Barrier shielding from 12 in of packed earth: 2^(12 / 3.6) = 10.1; with a 3.1 in halving thickness, 2^(12 / 3.1) = 14.6. Real shelters score lower where entrances, vents or thin spots let radiation in.",
+    "sources": [
+      "kearny1987nwss",
+      "hps2022halving"
+    ],
+    "date": "1987"
+  },
+  {
+    "id": "fallout_pf_earth_cover_2ft",
+    "value": 100,
+    "low": 100,
+    "high": 200,
+    "unit": "protection factor",
+    "kind": "estimate",
+    "note": "24 in of packed earth: 2^(24 / 3.6) = 102. Kearny reports PF 200 for a Door-Covered Trench Shelter with 2 ft of earth on the roof, because the trench below grade also adds geometry shielding.",
+    "sources": [
+      "kearny1987nwss"
+    ],
+    "date": "1987"
+  },
+  {
+    "id": "fallout_pf_earth_cover_3ft",
+    "value": 1000,
+    "low": 500,
+    "high": 3000,
+    "unit": "protection factor",
+    "kind": "estimate",
+    "note": "36 in of packed earth: 2^(36 / 3.6) = 1024 (2^(36 / 3.1) = 3,150 at the high end). Kearny states 3 ft of earth stops about 99.9 percent of fallout gamma rays and that a 6 in concrete roof under 30 in of earth gives about PF 1000; low 500 allows for entryways.",
+    "sources": [
+      "kearny1987nwss"
+    ],
+    "date": "1987"
+  },
+  {
+    "id": "fallout_pf_snow_5ft",
+    "value": 50,
+    "low": null,
+    "high": null,
+    "unit": "protection factor",
+    "kind": "spec",
+    "note": "Kearny: 5 ft of wetted or well-packed snow over an expedient shelter gives about PF 50 when frozen ground prevents digging, implying a halving thickness near 60 / log2(50) = 10.6 in of packed snow.",
+    "sources": [
+      "kearny1987nwss"
+    ],
+    "date": "1987"
+  },
+  {
+    "id": "fallout_pf_target_permanent_shelter",
+    "value": 1000,
+    "low": 40,
+    "high": 1000,
+    "unit": "protection factor",
+    "kind": "spec",
+    "note": "PF 40 is the US minimum for public fallout shelters; Kearny and the Health Physics Society recommend about PF 1000 for a permanent family shelter, reachable with roughly 10 halving thicknesses (about 3 ft of earth).",
+    "sources": [
+      "kearny1987nwss",
+      "hps2022halving"
+    ],
+    "date": "1987"
+  },
+  {
+    "id": "material_sawmill_portable_usd",
+    "value": 11095,
+    "low": 3195,
+    "high": 29995,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Wood-Mizer LT15 manual bandsaw mill (25 HP, 28 in log diameter) list price 'as low as' 11,095 USD, seen 2026-11 on the manufacturer's US site. Low is the small LX50START bandsaw mill on special (3,195); high the LT35 hydraulic (29,995). Trailer packages add about 2,800 to 3,600 USD.",
+    "sources": [
+      "woodmizer2026sawmills"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "material_sawmill_hydraulic_usd",
+    "value": 43695,
+    "low": 29995,
+    "high": 53495,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Wood-Mizer LT40WIDE hydraulic (38 HP, 41 in log diameter), a production mill suited to milling a village's framing and timber-frame stock, list 'as low as' 43,695 USD seen 2026-11. Range LT35 hydraulic to LT40WIDE Super Hydraulic.",
+    "sources": [
+      "woodmizer2026sawmills"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "material_framing_lumber_usd_per_mbf",
+    "value": 440.38,
+    "low": null,
+    "high": null,
+    "unit": "USD/1000 bd ft",
+    "kind": "price",
+    "note": "Madison's framing lumber price index for the week of 2026-11-20 as reported by NAHB: 440.38 USD per thousand board feet, down 0.6 percent year over year. Wholesale; retail and delivered rural prices are higher.",
+    "sources": [
+      "nahb2026framinglumber"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "material_framing_lumber_bdft_per_home",
+    "value": 15000,
+    "low": null,
+    "high": null,
+    "unit": "bd ft",
+    "kind": "measured",
+    "note": "Framing lumber used by the average new US single-family home, from Home Innovation Research Labs surveys cited by NAHB, plus more than 2,200 ft2 of softwood plywood and 6,800 ft2 of OSB.",
+    "sources": [
+      "nahb2026framinglumber"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "material_framing_lumber_bdft_per_ft2",
+    "value": 6.3,
+    "low": 5.7,
+    "high": 7.0,
+    "unit": "bd ft/ft2",
+    "kind": "estimate",
+    "note": "15,000 bd ft divided by the average completed new house (2,378 ft2 in 2025) = 6.3 bd ft per ft2 of floor; using 2,647 ft2 (NAHB sample) gives 5.7, using the 2,142 ft2 median gives 7.0. Timber frame and CLT use more wood per ft2.",
+    "sources": [
+      "nahb2026framinglumber",
+      "census2026socsquarefeet",
+      "nahb2025costconstructing"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "material_woodlot_growth_bdft_per_acre_yr_spruce_fir",
+    "value": 200,
+    "low": 150,
+    "high": 250,
+    "unit": "bd ft/acre/yr",
+    "kind": "measured",
+    "note": "Very general annual board-foot growth of spruce-fir sawtimber stands in New Hampshire (UNH Extension); hemlock is similar (150 to 250) and northern hardwood 100 to 275. Applies to northern New England (USDA zones 3 to 5); varies with site, age, stocking and management.",
+    "sources": [
+      "unh2026goodforestry"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "material_woodlot_growth_bdft_per_acre_yr_white_pine",
+    "value": 750,
+    "low": 300,
+    "high": 1200,
+    "unit": "bd ft/acre/yr",
+    "kind": "measured",
+    "note": "Annual board-foot growth of white pine sawtimber stands in New Hampshire, 300 to 1,200 (UNH Extension), the fastest of the listed types. Midpoint used as value.",
+    "sources": [
+      "unh2026goodforestry"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "material_woodlot_standing_bdft_per_acre",
+    "value": 15000,
+    "low": 10000,
+    "high": 30000,
+    "unit": "bd ft/acre",
+    "kind": "measured",
+    "note": "Mature gross standing sawtimber volume per acre in New Hampshire stands (UNH Extension): northern hardwood 10,000 to 15,000, hemlock 15,000 to 20,000, spruce-fir 15,000 to 30,000, white pine up to 50,000. On paper one mature acre holds about the framing lumber of one average new house (15,000 bd ft), before mill losses and species fit.",
+    "sources": [
+      "unh2026goodforestry"
+    ],
+    "date": "2026-11"
+  }
+]

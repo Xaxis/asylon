@@ -1,0 +1,459 @@
+[
+  {
+    "id": "kiwix_wikipedia_en_maxi_gb",
+    "value": 127.42,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "English Wikipedia, all articles with images (maxi), dump 2026-08, file dated 2026-09-08: 127,418,087,648 bytes = 127.4 GB (the listing shows 119G in binary units). The 2026-02 dump was listed at 115G, so expect a few percent growth per year.",
+    "sources": [
+      "kiwix2026wikipedia"
+    ],
+    "date": "2026-08"
+  },
+  {
+    "id": "kiwix_wikipedia_en_nopic_gb",
+    "value": 52.69,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "English Wikipedia without images (nopic), dump 2026-06: 52.7 GB (listed 49G).",
+    "sources": [
+      "kiwix2026wikipedia"
+    ],
+    "date": "2026-06"
+  },
+  {
+    "id": "kiwix_wikipedia_en_mini_gb",
+    "value": 14.39,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "English Wikipedia, intro and infobox only (mini), dump 2026-09: 14.4 GB (listed 13G). Fits a phone.",
+    "sources": [
+      "kiwix2026wikipedia"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "kiwix_wikimed_gb",
+    "value": 1.86,
+    "low": 0.17,
+    "high": 1.86,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "WikiMed (English Wikipedia medicine subset) maxi, dump 2026-10: 1.86 GB; nopic 1.0G and mini 166M in the listing. The mdwiki medical encyclopedia maxi (2025-11) adds 2.30 GB.",
+    "sources": [
+      "kiwix2026wikipedia",
+      "kiwix2026other"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "kiwix_wiktionary_en_gb",
+    "value": 14.85,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "English Wiktionary (no pictures), dump 2026-11: 14.8 GB.",
+    "sources": [
+      "kiwix2026wiktionary"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "kiwix_wikibooks_en_gb",
+    "value": 4.74,
+    "low": 3.3,
+    "high": 4.74,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "English Wikibooks maxi, dump 2026-10: 4.74 GB (nopic 3.3G).",
+    "sources": [
+      "kiwix2026wikibooks"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "kiwix_wikivoyage_en_gb",
+    "value": 1.07,
+    "low": 0.26,
+    "high": 1.07,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "English Wikivoyage maxi, dump 2026-09: 1.07 GB (nopic 260M).",
+    "sources": [
+      "kiwix2026wikivoyage"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "kiwix_gutenberg_en_gb",
+    "value": 221.25,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "Project Gutenberg English collection, dump 2025-11: 221.3 GB (listed 206G); the multilingual set is 236G. The largest single item in a library.",
+    "sources": [
+      "kiwix2026gutenberg"
+    ],
+    "date": "2025-11"
+  },
+  {
+    "id": "kiwix_ifixit_en_gb",
+    "value": 3.57,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "iFixit English repair guides, dump 2025-12: 3.57 GB.",
+    "sources": [
+      "kiwix2026ifixit"
+    ],
+    "date": "2025-12"
+  },
+  {
+    "id": "kiwix_stackexchange_practical_gb",
+    "value": 9.91,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "Eleven practical Stack Exchange sites, 2026-10 dumps: DIY 2.09, Electronics 4.26, Gardening 0.93, Physics 1.84, Mechanics 0.34, Outdoors 0.14, Woodworking 0.11, Ham radio 0.08, Medical Sciences 0.06, Homebrew 0.04, Sustainability 0.03 GB; total 9.9 GB.",
+    "sources": [
+      "kiwix2026stackexchange"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "kiwix_libretexts_gb",
+    "value": 15.05,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "LibreTexts open textbooks, twelve libraries (latest of 2025-01 or 2026-01/07 dumps: chemistry, engineering, geosciences, humanities, K-12, math, medicine, physics, social science, statistics, business, workforce): 15.1 GB.",
+    "sources": [
+      "kiwix2026libretexts"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "kiwix_appropriate_tech_gb",
+    "value": 2.24,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "Appropedia (2026-02, 0.58 GB), Energypedia (2026-06, 0.80 GB) and the zimgit post-disaster, water, food preparation, medicine and knots collections (0.86 GB together): 2.24 GB.",
+    "sources": [
+      "kiwix2026other"
+    ],
+    "date": "2026-06"
+  },
+  {
+    "id": "kiwix_khanacademy_en_gb",
+    "value": 180.01,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "Khan Academy English as a Kiwix ZIM, dump 2023-03 (stale): 180.0 GB (listed 168G). The current Kolibri channel (library_kolibri_khan_en_gb) is smaller and newer.",
+    "sources": [
+      "kiwix2026other"
+    ],
+    "date": "2023-03"
+  },
+  {
+    "id": "kiwix_library_total_gb",
+    "value": 474.15,
+    "low": 185.08,
+    "high": 586.34,
+    "unit": "GB",
+    "kind": "estimate",
+    "note": "A sensible offline library. Core set of 39 files = 185.1 GB: Wikipedia English maxi 127.4, WikiMed 1.86, mdwiki 2.30, Wiktionary 14.8, Wikibooks 4.74, Wikivoyage 1.07, iFixit 3.57, eleven Stack Exchange sites 9.91, Appropedia + Energypedia + zimgit 2.24, LibreTexts 15.1, PhET 0.11, MedlinePlus 1.94. Central adds Project Gutenberg English 221.3 and the Kolibri Khan Academy US channel 67.8 = 474.1 GB. Low is the core only; high swaps in the 2023 Khan Academy ZIM (180.0) for the Kolibri channel. Fits a 1 TB drive with room for updates.",
+    "sources": [
+      "kiwix2026wikipedia",
+      "kiwix2026other",
+      "kiwix2026stackexchange",
+      "kiwix2026wiktionary",
+      "kiwix2026wikibooks",
+      "kiwix2026wikivoyage",
+      "kiwix2026gutenberg",
+      "kiwix2026ifixit",
+      "kiwix2026libretexts",
+      "kiwix2026phet",
+      "kiwix2026zimit",
+      "learningequality2026channels"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "library_kolibri_khan_en_gb",
+    "value": 67.81,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "Kolibri Khan Academy (English, US curriculum) channel: published size 67,814,440,813 bytes = 67.8 GB, 27,701 resources, last published 2026-01-23. CK-12 is 6.66 GB and PhET 1.11 GB.",
+    "sources": [
+      "learningequality2026channels"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "library_kolibri_channel_median_gb",
+    "value": 0.87,
+    "low": null,
+    "high": null,
+    "unit": "GB",
+    "kind": "measured",
+    "note": "Median published size of the 174 non-empty public Kolibri Studio channels, computed here from the API: 0.87 GB. Most curated channels are small; video-heavy ones like Khan Academy dominate storage.",
+    "sources": [
+      "learningequality2026channels"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "library_atl_usd",
+    "value": 69,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Village Earth Appropriate Technology Library on one USB drive: $69 plus shipping, all sales final. A compact complement to Kiwix for farm, water, energy, building and health manuals.",
+    "sources": [
+      "villageearth2026atl"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "library_atl_books",
+    "value": 1050,
+    "low": null,
+    "high": null,
+    "unit": "books",
+    "kind": "spec",
+    "note": "The Appropriate Technology Library holds over 1,050 books and over 150,000 pages.",
+    "sources": [
+      "villageearth2026atl"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "library_hesperian_wtnd_usd",
+    "value": 29.95,
+    "low": 0,
+    "high": 29.95,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Where There Is No Doctor, English paperback $29.95 (Hesperian store, archived 2026-10-30); full-book PDF $7.95, USB $11.95; every chapter is free as a PDF.",
+    "sources": [
+      "hesperian2026wtnd",
+      "hesperian2026pdfs"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "library_medical_shelf_usd",
+    "value": 315.73,
+    "low": 100.8,
+    "high": 492.65,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "Print medical reference shelf. Low: four Hesperian titles (Where There Is No Doctor 29.95, Where There Is No Dentist 16.95, Where Women Have No Doctor 26.95, Helping Health Workers Learn 26.95) = 100.80. Central adds Oxford Handbook of Clinical Medicine 45.36, Merck Manual 20th ed. 70.32 and Field Guide to Wilderness Medicine 99.25 = 315.73. High adds Auerbach's Wilderness Medicine 2-volume 136.71 and Medicine for the Outdoors 40.21 = 492.65. AbeBooks single-listing prices plus shipping; buy two sets.",
+    "sources": [
+      "hesperian2026wtnd",
+      "hesperian2026dentiststore",
+      "hesperian2026women",
+      "hesperian2025hhwl",
+      "abebooks2026ohcm",
+      "abebooks2026merck",
+      "abebooks2026auerbach"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "storage_hdd_usd_per_tb",
+    "value": 46.88,
+    "low": 36.87,
+    "high": 49.53,
+    "unit": "USD/TB",
+    "kind": "price",
+    "note": "New internal 3.5 in. hard drives of 16 to 24 TB on Amazon US (diskprices.com, 2026-11-30, 20 listings): minimum $36.87/TB, median $46.88, upper quartile $49.53. Example: Seagate IronWolf Pro 20 TB $830 ($41.50/TB).",
+    "sources": [
+      "diskprices2026archive"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "storage_ssd_usd_per_tb",
+    "value": 175,
+    "low": 115,
+    "high": 218,
+    "unit": "USD/TB",
+    "kind": "price",
+    "note": "New M.2 NVMe SSDs of 2 to 4 TB on Amazon US (diskprices.com, 2026-11-30, 101 listings): minimum $115/TB, median $175, upper quartile $218. Example: WD Blue SN5000 4 TB $514 ($128/TB). SSD prices are high relative to recent years.",
+    "sources": [
+      "diskprices2026archive"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "device_raspberry_pi5_usd",
+    "value": 110,
+    "low": 77.5,
+    "high": 175,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Raspberry Pi 5 list prices (product brief, November 2026): 1GB $45, 2GB $77.50, 4GB $110, 8GB $175, 16GB $385. Resellers ran above list: Adafruit 2GB $90, 8GB $200. 4GB is enough for a Kiwix and Kolibri server; production promised to at least January 2036.",
+    "sources": [
+      "raspberrypi2026pi5brief",
+      "adafruit2026pi5"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "device_raspberry_pi5_power_w",
+    "value": 4,
+    "low": null,
+    "high": 27,
+    "unit": "W",
+    "kind": "estimate",
+    "note": "Typical bare-board active current 800 mA at 5 V = 4 W; the recommended supply is 5 A (27 W), which bounds peak draw with USB drives attached. A Pi plus one SSD serving the library runs around 5 to 10 W, an estimate.",
+    "sources": [
+      "raspberrypi2026power"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "device_ereader_usd",
+    "value": 159.99,
+    "low": 159.99,
+    "high": 259.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "E-ink reader: Kobo Clara BW $159.99; Kobo Libra Colour $259.99 list ($229.99 sale). E-ink draws almost nothing between page turns and charges in weeks, not days. Kindle prices were not readable.",
+    "sources": [
+      "kobo2026clara",
+      "kobo2026libra"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "device_rugged_tablet_usd",
+    "value": 759,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Rugged tablet, Samsung Galaxy Tab Active5 Pro 128GB Wi-Fi: $759 on samsung.com. Ordinary tablets cost far less but break; one rugged unit per classroom or workshop.",
+    "sources": [
+      "samsung2026tabactive5"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "school_ptr_us_public",
+    "value": 15.4,
+    "low": 12.1,
+    "high": 15.4,
+    "unit": "students/teacher",
+    "kind": "measured",
+    "note": "US public schools fall 2022: 15.4 pupils per teacher overall; 12.1 in schools under 300 students; 12.8 in elementary schools under 300.",
+    "sources": [
+      "nces2024table20810"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "school_ptr_oecd_primary",
+    "value": 13.71,
+    "low": 9.83,
+    "high": 16.3,
+    "unit": "students/teacher",
+    "kind": "measured",
+    "note": "Primary students per teacher, OECD average 13.71 (2024 reference year). Norway 9.83, Finland 12.03, Sweden 12.44, USA 13.7, Australia 14.0, New Zealand 16.3.",
+    "sources": [
+      "oecd2026eagstr"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "school_class_size_oecd_primary",
+    "value": 20.58,
+    "low": 18.69,
+    "high": 22.94,
+    "unit": "students/class",
+    "kind": "measured",
+    "note": "Average primary class size, OECD 20.58: Finland 18.69, USA 20.07, Sweden 20.38, Australia 22.94 (no figure for NZ or Norway).",
+    "sources": [
+      "oecd2026eagclass"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "school_multigrade_effect_size",
+    "value": 0.0,
+    "low": -0.03,
+    "high": 0.1,
+    "unit": "effect size (d)",
+    "kind": "measured",
+    "note": "Veenman 1995 best-evidence synthesis: median effect size of multigrade vs single-grade classes on achievement .00 (no consistent difference); multi-age cognitive -.03; noncognitive +.10 (multigrade) and +.15 (multi-age). Mason and Burns (1996) counter that selection bias and lower-quality instruction belong in the explanation and that multigrade classes have 'at least a small negative effect on achievement' and may hurt teacher motivation.",
+    "sources": [
+      "veenman1995multigrade",
+      "mason1996multigrade"
+    ],
+    "date": "1995"
+  },
+  {
+    "id": "school_students_per_teacher",
+    "value": 8,
+    "low": 6,
+    "high": 12,
+    "unit": "students/teacher",
+    "kind": "design",
+    "note": "Design ratio for a village school with mixed ages from 5 to 17. Below the US small-school figure (12.1) and the OECD primary average (13.7), near Norway (9.8), because one room spans many grades and the teacher also plans for each child. At 30 people expect roughly 5 to 9 school-age children: one teacher plus parent volunteers. At 100 people, 2 to 3 teachers.",
+    "sources": [
+      "nces2024table20810",
+      "oecd2026eagstr",
+      "veenman1995multigrade"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "homeschool_curriculum_usd_per_child_year",
+    "value": 774.25,
+    "low": 479.4,
+    "high": 1550.65,
+    "unit": "USD/child/year",
+    "kind": "price",
+    "note": "Boxed or online curriculum for one child for a year, grade 3 prices: Time4Learning $39.95/month x 12 = $479.40; Oak Meadow grade 3 package $774.25 (MSRP $815; grade 5 MSRP $945); Abeka child plus parent kit $1,090.45; Sonlight All-Subjects Package C $1,174.94 to $1,550.65. Parent kits are reusable across siblings; free open material (Kolibri Khan Academy, LibreTexts, CK-12) can carry much of the load.",
+    "sources": [
+      "time4learning2026",
+      "oakmeadow2026",
+      "abeka2026kits",
+      "sonlight2026"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "homeschool_nz_supervision_allowance_nzd",
+    "value": 398,
+    "low": 199,
+    "high": 398,
+    "unit": "NZD/child/half-year",
+    "kind": "price",
+    "note": "New Zealand pays home educators a supervision allowance per half-year: first child NZ$398, second 338.50, third 278.50, each further child 199. Requires a certificate of exemption from school enrolment.",
+    "sources": [
+      "moe2026nzallowance",
+      "moe2026nzhomeed"
+    ],
+    "date": "2026-09"
+  }
+]

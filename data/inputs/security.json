@@ -1,0 +1,1056 @@
+[
+  {
+    "id": "light_cct_max_k",
+    "value": 3000,
+    "low": null,
+    "high": 3000,
+    "unit": "K",
+    "kind": "spec",
+    "note": "Maximum correlated color temperature for outdoor fixtures. DarkSky Approved luminaires are limited to 3000 K or warmer, and the Five Principles ask for warm (amber where possible) light to cut short-wavelength light. Applies to every site; warmer (2200 to 2700 K) is better for wildlife and skyglow.",
+    "sources": [
+      "darksky2025luminaires",
+      "darksky2026principles"
+    ],
+    "date": "2025-04"
+  },
+  {
+    "id": "light_uplight_fraction",
+    "value": 0,
+    "low": 0,
+    "high": 0,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of each fixture's light emitted above the horizontal. Design choice: fully shielded (full cutoff) fixtures only, aimed down, following DarkSky's targeted principle.",
+    "sources": [
+      "darksky2026principles"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "light_motion_control_share",
+    "value": 1.0,
+    "low": 0.8,
+    "high": 1.0,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of outdoor fixtures on motion sensors or timers rather than dusk-to-dawn. Design choice from DarkSky's controlled principle; a few path or gate lights may stay on low dimmed settings. WDFW also recommends motion-activated lighting around livestock enclosures.",
+    "sources": [
+      "darksky2026principles",
+      "wdfw2022cougars"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "light_shielded_motion_usd",
+    "value": 160,
+    "low": 135,
+    "high": 241,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "One fully shielded, 3000 K capable LED fixture with motion control. Built from 1000Bulbs prices seen 2026-11: full cutoff LED wall packs with 2200 K or 3000 K options $113.02 to $206.68 plus a PIR sensor accessory $21.83 to $34.40; central = about $136 fixture + $22 sensor. Cheaper consumer motion lights exist but most are not fully shielded or are 5000 K, and none was opened.",
+    "sources": [
+      "bulbs2026fixtures"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "light_full_cutoff_fixture_usd",
+    "value": 136,
+    "low": 113,
+    "high": 207,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Full cutoff LED wall pack (fully shielded), 2200 K or color-selectable 3000/4000/5000 K, 120-277 V, as listed at 1000Bulbs 2026-11 ($113.02, $114.76, $133.51, $136.03, $145.38, $199.88, $206.68). Commercial grade, sized for barns, workshops and the gate area.",
+    "sources": [
+      "bulbs2026fixtures"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "light_mini_wallpack_3000k_usd",
+    "value": 48,
+    "low": 29,
+    "high": 60,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Small LED mini wall pack with a 3000 K option (1200 to 2100 lm), 1000Bulbs 2026-11: $28.58 to $60.14. Not all are full cutoff; check the shielding before buying. Suited to doorways and coop entrances.",
+    "sources": [
+      "bulbs2026fixtures"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "light_solar_motion_usd",
+    "value": 207,
+    "low": 207,
+    "high": 940,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Off-grid solar LED light with motion sensor, commercial grade, 1000Bulbs 2026-11: solar flood 1100 lm $207.22; solar area and post-top lights $778.74 to $939.86. All listed at 4000 to 5000 K, so warmer models must be sourced. Consumer solar lights are cheaper but were not opened.",
+    "sources": [
+      "bulbs2026fixtures"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "light_crime_reduction_nyc_fraction",
+    "value": 0.36,
+    "low": 0.36,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Randomized trial: temporary streetlights in New York City public housing developments (March to August 2016) cut nighttime outdoor index crimes by at least 36 percent. Dense urban setting; we found no comparable rural trial, so do not transfer this to a village.",
+    "sources": [
+      "chalfin2022lighting"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "light_crime_effect_rural_fraction",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Effect of outdoor lighting on crime in rural or village settings. Not found: the Campbell review covers public urban spaces (and found night crime fell no more than day crime, pointing to community pride rather than visibility), and the NYC trial is urban. Treat lighting as a convenience and safety-of-movement measure, not a crime control.",
+    "sources": [
+      "welsh2008lighting",
+      "chalfin2022lighting"
+    ],
+    "date": "2008"
+  },
+  {
+    "id": "fence_electric_ht_usd_per_ft",
+    "value": 0.54,
+    "low": 0.43,
+    "high": 1.43,
+    "unit": "USD/ft",
+    "kind": "estimate",
+    "note": "Line materials for a permanent high-tensile electric fence, excluding corner braces, gates, energizer and labor. Built from Powerflex prices 2026-11: 12.5 ga wire $163.63 per 4000 ft ($0.041/ft/strand), 6.5 ft T-posts $6.69 each, insulators $0.36 each. Central: 5 strands, posts every 25 ft (Iowa State layout) = 0.204 + 0.267 + 0.071 = $0.54/ft. Low: 3 strands at 25 ft = $0.43. High: 7 strands at 8 ft (grizzly spec) = $1.43.",
+    "sources": [
+      "powerflex2026catalog",
+      "iastate2024fencing",
+      "usfs2023ncdeorder"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fence_ht_wire_usd_per_ft_strand",
+    "value": 0.041,
+    "low": 0.041,
+    "high": 0.045,
+    "unit": "USD/ft",
+    "kind": "price",
+    "note": "12.5 gauge high-tensile wire, 170,000 or 200,000 psi, Powerflex 2026-11: $163.63 per 4000 ft roll (0.0409/ft) or $90.70 per 2000 ft (0.0454/ft). One strand.",
+    "sources": [
+      "powerflex2026catalog"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fence_tpost_usd_each",
+    "value": 6.69,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "6.5 ft steel T-post, 1.33 lb/ft, Powerflex 2026-11: $1,337.05 per pallet of 200 = $6.69 each. Single quote (pallet price; single posts cost more).",
+    "sources": [
+      "powerflex2026catalog"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fence_electric_predator_installed_usd_per_ft",
+    "value": 3.41,
+    "low": null,
+    "high": null,
+    "unit": "USD/ft",
+    "kind": "measured",
+    "note": "Reported cost of permanent electric fence in Montana grizzly and wolf country: a single mile can cost $18,000 (18000 / 5280 = $3.41/ft). The source does not say whether labor is included. Single anecdotal figure from 2024; use as an upper planning bound, about six times the line-materials estimate.",
+    "sources": [
+      "wla2024electricfencing"
+    ],
+    "date": "2024-08"
+  },
+  {
+    "id": "fence_woven_wire_usd_per_ft",
+    "value": 1.08,
+    "low": 0.78,
+    "high": 1.72,
+    "unit": "USD/ft",
+    "kind": "price",
+    "note": "Woven wire roll only (no posts or labor), 330 ft rolls, 2026-11. Central: 13/48/6 fixed-knot 12.5 ga high-tensile $357.13 (Powerflex) = $1.08/ft; Kencove 10/47/6 hinge-joint $322.75 = $0.98/ft; 8/42/6 $257.19 to $267.75 = $0.78 to $0.81/ft; 4x4 sheep and goat $397.75 = $1.21/ft; 96 in deer and predator 20/96/6 $568.75 = $1.72/ft.",
+    "sources": [
+      "powerflex2026catalog",
+      "kencove2026wovenwire"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fence_netting_usd_per_ft",
+    "value": 0.84,
+    "low": 0.63,
+    "high": 2.28,
+    "unit": "USD/ft",
+    "kind": "price",
+    "note": "Portable electric netting with built-in posts, 164 to 165 ft rolls, Powerflex 2026-11: EverGraze sheep and goat 48 in $102.84 ($0.63/ft), EverGraze poultry 48 in $121.54 ($0.74/ft), Strainrite sheep and goat 42 in $131.15 ($0.79/ft), Strainrite poultry $145.73 ($0.88/ft), Gallagher sheep 35 in $280.49 ($1.71/ft), Gallagher poultry 48 in $373.99 ($2.28/ft). Central = median. Premier1 pages refused automated access.",
+    "sources": [
+      "powerflex2026catalog"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fence_netting_poultry_usd_per_ft",
+    "value": 0.88,
+    "low": 0.74,
+    "high": 2.28,
+    "unit": "USD/ft",
+    "kind": "price",
+    "note": "Electric poultry netting only (48 in class), same Powerflex 2026-11 listings: $121.54 to $373.99 per 164-165 ft. Central = Strainrite $145.73 / 165 ft.",
+    "sources": [
+      "powerflex2026catalog"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fence_netting_life_years",
+    "value": 5,
+    "low": 4,
+    "high": 5,
+    "unit": "years",
+    "kind": "estimate",
+    "note": "Service life of polywire-based products. ADF&G gives polywire and polytape about five years because UV degrades the plastic, and Iowa State gives 4 to 5 years for polywire; netting uses the same polywire strands, so the same life is assumed.",
+    "sources": [
+      "adfg2026bearfences",
+      "iastate2024fencing"
+    ],
+    "date": "2024-12"
+  },
+  {
+    "id": "fence_permanent_life_years",
+    "value": 25,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "estimate",
+    "note": "Life of non-wire components of a permanent livestock fence (posts, braces) used by Iowa State's 2024 fencing budget. Midwest climate; wet maritime sites may shorten steel life.",
+    "sources": [
+      "iastate2024fencing"
+    ],
+    "date": "2024-12"
+  },
+  {
+    "id": "fence_polywire_usd_per_ft_year",
+    "value": 0.085,
+    "low": 0.08,
+    "high": 0.09,
+    "unit": "USD/ft/year",
+    "kind": "measured",
+    "note": "Annual ownership cost of single-strand polywire or polytape interior electric fence, Iowa State 2024 budget (2024 Iowa retail prices, labor $20/h).",
+    "sources": [
+      "iastate2024fencing"
+    ],
+    "date": "2024-12"
+  },
+  {
+    "id": "fence_energizer_usd",
+    "value": 216,
+    "low": 140,
+    "high": 729,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Mains or battery fence energizer of 1 to 6 J, prices seen 2026-11: Gallagher M120 1.2 J $139.99 and Parmak SE-5 6.3 J $188.99 (QC Supply); Speedrite 1000 1.0 J $163.07, Strainrite MB3 3.0 J $215.93, Cyclops CHAMP 5 J AC $250.64, Speedrite 3000 3.0 J $327.01, Gallagher MBS800 multi-power $729.29 (Powerflex). Central = a 3 J unit.",
+    "sources": [
+      "qcsupply2026fencing",
+      "powerflex2026catalog"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fence_energizer_solar_usd",
+    "value": 311,
+    "low": 266,
+    "high": 360,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Solar energizer with battery, 2026-11: Parmak solar $265.99 (QC Supply); Speedrite S500 0.5 J $310.66, Strainrite Agri 5 0.47 J $318.22, Strainrite Agri 8 0.68 J $359.89 (Powerflex). Small output; enough for netting or a bear fence around a coop, not for miles of perimeter.",
+    "sources": [
+      "qcsupply2026fencing",
+      "powerflex2026catalog"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fence_energizer_joules_per_mile",
+    "value": 0.2,
+    "low": 0.08,
+    "high": 0.2,
+    "unit": "J/mile",
+    "kind": "spec",
+    "note": "Stored joules needed per mile of fence, from manufacturer ratings: Gallagher M120 1.2 J powers 6 miles of typical fence (0.2 J/mile) or 15 miles of clean fence (0.08 J/mile); Parmak SE-5 6.3 J for over 50 miles (0.13 J/mile). Plan on the typical-fence figure; predator fences also need the per-fence minimums below.",
+    "sources": [
+      "qcsupply2026fencing"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fence_bear_energizer_min_joules",
+    "value": 0.7,
+    "low": 0.5,
+    "high": 0.7,
+    "unit": "J",
+    "kind": "spec",
+    "note": "Minimum energizer for a bear-deterrent fence: 0.7 J (USFS NCDE order, stored) or 0.5 output J / 0.7 stored J (ADF&G); WLA also gives at least 0.7 J for grizzly fences. Portable mesh minimum is 0.11 J (NCDE).",
+    "sources": [
+      "usfs2023ncdeorder",
+      "adfg2026bearfences",
+      "wla2024electricfencing"
+    ],
+    "date": "2023-02"
+  },
+  {
+    "id": "fence_bear_min_voltage_v",
+    "value": 5000,
+    "low": 5000,
+    "high": 7000,
+    "unit": "V",
+    "kind": "spec",
+    "note": "Fence voltage for bears: at least 5000 V peak (NCDE order, ADF&G), 6000 to 7000 V preferred (ADF&G), 6000 V or more for grizzlies (WLA). At least 35 to 45 shocks per minute.",
+    "sources": [
+      "usfs2023ncdeorder",
+      "adfg2026bearfences",
+      "wla2024electricfencing"
+    ],
+    "date": "2023-02"
+  },
+  {
+    "id": "fence_bear_wire_count",
+    "value": 5,
+    "low": 3,
+    "high": 7,
+    "unit": "count",
+    "kind": "spec",
+    "note": "Number of horizontal wires on a bear fence: ADF&G minimum 3, 5 better; the NCDE grizzly food-storage order requires 7 on a 4 ft fence.",
+    "sources": [
+      "adfg2026bearfences",
+      "usfs2023ncdeorder"
+    ],
+    "date": "2023-02"
+  },
+  {
+    "id": "fence_bear_top_wire_in",
+    "value": 40,
+    "low": 36,
+    "high": 48,
+    "unit": "in",
+    "kind": "spec",
+    "note": "Height of the top wire of a bear fence: 40 in (ADF&G), 36 to 42 in (WLA, grizzly), minimum fence height 48 in (NCDE order).",
+    "sources": [
+      "adfg2026bearfences",
+      "wla2024electricfencing",
+      "usfs2023ncdeorder"
+    ],
+    "date": "2023-02"
+  },
+  {
+    "id": "fence_bear_bottom_wire_in",
+    "value": 10,
+    "low": 2,
+    "high": 12,
+    "unit": "in",
+    "kind": "spec",
+    "note": "Height of the lowest wire: 10 to 12 in (ADF&G), 8 to 12 in (WLA grizzly), within 2 in of the ground on the 7-wire NCDE design.",
+    "sources": [
+      "adfg2026bearfences",
+      "wla2024electricfencing",
+      "usfs2023ncdeorder"
+    ],
+    "date": "2023-02"
+  },
+  {
+    "id": "fence_bear_post_spacing_ft",
+    "value": 8,
+    "low": 7,
+    "high": 10,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Post spacing on a bear fence: maximum 8 ft (NCDE), 7 to 10 ft recommended (ADF&G).",
+    "sources": [
+      "usfs2023ncdeorder",
+      "adfg2026bearfences"
+    ],
+    "date": "2023-02"
+  },
+  {
+    "id": "fence_wolf_bottom_wire_in",
+    "value": 6,
+    "low": null,
+    "high": 6,
+    "unit": "in",
+    "kind": "spec",
+    "note": "Highest acceptable bottom wire against wolves and coyotes, which dig: no more than 6 in above ground, fence at least 5000 V (WLA, US West).",
+    "sources": [
+      "wla2024electricfencing"
+    ],
+    "date": "2024-08"
+  },
+  {
+    "id": "fence_ras_min_voltage_v",
+    "value": 4500,
+    "low": null,
+    "high": null,
+    "unit": "V",
+    "kind": "spec",
+    "note": "Sweden's predator-deterrent fence (RAS) standard for wolf and bear: every electric wire at least 4500 V; smooth galvanized high-tensile wire at least 2.0 mm; built to keep spec for at least 10 years.",
+    "sources": [
+      "slu2026ras"
+    ],
+    "date": "2026-05"
+  },
+  {
+    "id": "fence_ras_top_wire_cm",
+    "value": 110,
+    "low": null,
+    "high": null,
+    "unit": "cm",
+    "kind": "spec",
+    "note": "Minimum height of the top wire (or net plus wire) in the Swedish RAS standard. Five-wire version: bottom wire at most 30 cm, first two gaps at most 20 cm, upper gaps at most 30 cm. Electric netting: bottom gap at most 15 cm, total height at least 110 cm.",
+    "sources": [
+      "slu2026ras"
+    ],
+    "date": "2026-05"
+  },
+  {
+    "id": "fence_ras_5wire_sek_per_m",
+    "value": 41.5,
+    "low": 39.6,
+    "high": 52,
+    "unit": "SEK/m",
+    "kind": "price",
+    "note": "Materials (excluding VAT and labor) for a 1000 m five-wire predator-deterrent fence: 6 corners SEK 43.3/m (Bole) and 39.6/m (LG); 12 corners SEK 52/m and 48.1/m. Central = mean of the 6-corner quotes. 2023 prices, older than the 2025 target; escalate.",
+    "sources": [
+      "slu2023rasprices"
+    ],
+    "date": "2023-03"
+  },
+  {
+    "id": "fence_ras_net_sek_per_m",
+    "value": 60.6,
+    "low": 54.5,
+    "high": 69.4,
+    "unit": "SEK/m",
+    "kind": "price",
+    "note": "Materials for 1000 m of sheep net plus electric wire meeting the Swedish RAS standard: net plus two wires SEK 54.5 to 60.6/m, fixed-knot net plus one wire SEK 66.1 to 69.4/m (2023, Bole and LG). Escalate to current prices.",
+    "sources": [
+      "slu2023rasprices"
+    ],
+    "date": "2023-03"
+  },
+  {
+    "id": "predator_poultry_pen_height_devil_m",
+    "value": 1.0,
+    "low": 1.0,
+    "high": null,
+    "unit": "m",
+    "kind": "spec",
+    "note": "Tasmania: a well-footed poultry pen higher than 1 m, of palings, heavy wire mesh or corrugated iron, usually stops devils; add a floppy top or electric wire for young climbers.",
+    "sources": [
+      "nretas2026devilsquolls"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "predator_poultry_pen_height_quoll_m",
+    "value": 1.5,
+    "low": null,
+    "high": null,
+    "unit": "m",
+    "kind": "spec",
+    "note": "Tasmania: quolls jump, climb and squeeze through small gaps; the best protection is a 1.5 m well-footed paling, iron or mesh pen with a roof, floppy top or electric wire.",
+    "sources": [
+      "nretas2026devilsquolls"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "predator_poultry_pen_roofed",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "boolean (1 = yes)",
+    "kind": "design",
+    "note": "Every poultry and small-stock night pen has a roof and a door locked from dusk to dawn. Required for cougars in Washington (WDFW), quolls in Tasmania (NRE Tas), and recommended as predator-proof pens with electric fencing in Maine and Vermont.",
+    "sources": [
+      "wdfw2022cougars",
+      "nretas2026devilsquolls",
+      "mdifw2026conflict",
+      "vtfw2026bears"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "predator_poultry_mesh_opening_in",
+    "value": 0.5,
+    "low": 0.5,
+    "high": 1.0,
+    "unit": "in",
+    "kind": "design",
+    "note": "Largest mesh opening for coop walls, vents and buried aprons. Design choice of 1/2 in welded mesh for weasels, stoats and quolls that pass small gaps (DOC, NRE Tas describe their agility); 1 in x 1 in welded wire is the coarsest acceptable. No extension source with a stated opening was opened.",
+    "sources": [
+      "doc2026stoats",
+      "nretas2026devilsquolls"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "predator_welded_wire_usd_per_ft2",
+    "value": 0.91,
+    "low": 0.68,
+    "high": 0.97,
+    "unit": "USD/ft2",
+    "kind": "price",
+    "note": "Welded wire fabric for coop walls and runs, QC Supply 2026-11: 1 in x 1 in, 100 ft rolls, $181.97 (24 in) to $515.60 (72 in) = $0.86 to $0.97/ft2; 48 in x 100 ft $363.95 = $0.91/ft2; 1 in x 2 in 48 in $269.99 = $0.68/ft2. Finer 1/2 in hardware cloth was not priced.",
+    "sources": [
+      "qcsupply2026fencing"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "predator_bear_electric_required_ne",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "boolean (1 = yes)",
+    "kind": "assumption",
+    "note": "Northern New England: Vermont requires reasonable measures, such as an electric fence or bear-proof enclosure around chickens and honeybees, before lethal force, and generally does not reimburse bear damage to livestock or bees. Assume every coop and apiary there is electrified.",
+    "sources": [
+      "vtfw2026bears"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "predator_species_count_scandinavia",
+    "value": 5,
+    "low": null,
+    "high": null,
+    "unit": "count",
+    "kind": "measured",
+    "note": "Large predators Norway monitors and that matter for sheep: wolf, lynx, wolverine, brown bear and golden eagle (Rovdata). Sweden records and compensates damage by large carnivores and large birds (SLU Viltskadecenter).",
+    "sources": [
+      "rovdata2026",
+      "slu2026viltskadestatistik"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "lgd_usd_acquire",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Purchase price of a livestock guardian dog pup in the US. Not found in a source we could open (breeder and marketplace pages showed no prices). Cross-references: AU$600 average purchase in Australia in 2011 (van Bommel and Johnson) and US one-time setup costs of about $1,030 for any dog (ASPCA 2021: neutering, vaccines, microchip, crate, training).",
+    "sources": [
+      "vanbommel2012lgd",
+      "aspca2021petcosts"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "lgd_usd_setup_one_time",
+    "value": 1030,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "measured",
+    "note": "One-time costs for a new dog other than its price: spay or neuter $300, initial vaccines $300, collar and leash $60, microchip $20, crate $60, training $200 and so on (ASPCA 2021 update, average pet dog). A working guardian pup may skip some items and need others.",
+    "sources": [
+      "aspca2021petcosts"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "lgd_usd_per_year",
+    "value": 1391,
+    "low": 725,
+    "high": null,
+    "unit": "USD/year",
+    "kind": "estimate",
+    "note": "Annual upkeep per dog. ASPCA 2021 annual total for a dog is $1,391 including $516 pet insurance; essentials only (food $300, routine vet $225, preventives $185, license $15) are $725. Guardian breeds weigh far more than an average pet, so food will run higher; high left open. Australian producers reported AU$467/year in 2011.",
+    "sources": [
+      "aspca2021petcosts",
+      "vanbommel2012lgd"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "lgd_aud_acquire",
+    "value": 600,
+    "low": null,
+    "high": null,
+    "unit": "AUD",
+    "kind": "measured",
+    "note": "Average purchase price of a livestock guardian dog reported by 150 Australian producers (mean AU$600, SE 26), plus initial neutering and vet of about AU$340. 2011 Australian dollars; relevant to Tasmania.",
+    "sources": [
+      "vanbommel2012lgd"
+    ],
+    "date": "2011"
+  },
+  {
+    "id": "lgd_aud_per_year",
+    "value": 467,
+    "low": null,
+    "high": null,
+    "unit": "AUD/year",
+    "kind": "measured",
+    "note": "Yearly running cost (food and health care) per guardian dog reported by Australian producers, AU$467 (SE 37), excluding occasional emergency vet bills. 2011 Australian dollars.",
+    "sources": [
+      "vanbommel2012lgd"
+    ],
+    "date": "2011"
+  },
+  {
+    "id": "lgd_stock_per_dog_max",
+    "value": 100,
+    "low": null,
+    "high": 100,
+    "unit": "head/dog",
+    "kind": "measured",
+    "note": "Above about 100 head per dog, predation was often reduced but not eliminated (54 percent of 39 such producers reported elimination). Plan at least one dog per 100 head. Australian grazing; wild dogs were the main predator on large properties, smaller predators on small ones.",
+    "sources": [
+      "vanbommel2012lgd"
+    ],
+    "date": "2012"
+  },
+  {
+    "id": "lgd_predation_ceased_fraction",
+    "value": 0.657,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Share of 150 Australian producers reporting that predation stopped after getting guardian dogs; a further 0.302 reported a decrease. Self-reported survey, not a controlled trial.",
+    "sources": [
+      "vanbommel2012lgd"
+    ],
+    "date": "2012"
+  },
+  {
+    "id": "lgd_lamb_loss_ratio_without_dogs",
+    "value": 2.1,
+    "low": 2.1,
+    "high": 5.9,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "Colorado sheep producers without guard dogs lost 2.1 (1993) to 5.9 (1986) times greater proportions of lambs to predators than producers with dogs; predators were coyotes, black bears and mountain lions. 84 percent of 160 users rated dogs excellent or good. Producer survey; Gehring et al. note the scarcity of rigorous effectiveness studies.",
+    "sources": [
+      "andelt2000lgd",
+      "gehring2010lpd"
+    ],
+    "date": "2000"
+  },
+  {
+    "id": "lgd_payback_years",
+    "value": 2,
+    "low": 1,
+    "high": 3,
+    "unit": "years",
+    "kind": "measured",
+    "note": "Years after a guardian dog starts working until the value of stock saved covers its purchase and upkeep: within 1 year for sheep and lambs, 2 for cattle, 3 for poultry and goats (Australia, 2011 prices).",
+    "sources": [
+      "vanbommel2012lgd"
+    ],
+    "date": "2012"
+  },
+  {
+    "id": "defensible_space_zone0_ft",
+    "value": 5,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Ember-resistant zone: 0 to 5 ft from the building and attached decks (CAL FIRE Zone 0; NFPA Immediate Zone). Noncombustible surfaces, no mulch, no firewood, plant-free within 1 ft of walls or to the drip line. CAL FIRE notes its Zone 0 regulations were approved but not yet in effect as of the November 2026 capture.",
+    "sources": [
+      "calfire2026defensible",
+      "nfpa2017hiz",
+      "bennett2020homeignition"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "defensible_space_zone1_ft",
+    "value": 30,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Outer edge of the lean, clean and green zone: 5 to 30 ft (CAL FIRE Zone 1; NFPA Intermediate Zone). Some local rules require more, e.g. 50 ft in San Diego County.",
+    "sources": [
+      "calfire2026defensible",
+      "nfpa2017hiz",
+      "bennett2020homeignition"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "defensible_space_zone2_ft",
+    "value": 100,
+    "low": 100,
+    "high": 200,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Outer edge of the reduced-fuel zone: 30 to 100 ft or the property line (CAL FIRE Zone 2; NFPA Extended Zone), extended to 200 ft or more on steep slopes with thick vegetation (NFPA, OSU Extension).",
+    "sources": [
+      "calfire2026defensible",
+      "nfpa2017hiz",
+      "bennett2020homeignition"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "defensible_space_tree_spacing_flat_ft",
+    "value": 10,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Horizontal space between tree canopies in Zones 1 and 2 on flat to mild slopes (under 20 percent), CAL FIRE.",
+    "sources": [
+      "calfire2026defensible"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "defensible_space_tree_spacing_moderate_ft",
+    "value": 20,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Horizontal space between tree canopies on mild to moderate slopes (20 to 40 percent), CAL FIRE.",
+    "sources": [
+      "calfire2026defensible"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "defensible_space_tree_spacing_steep_ft",
+    "value": 30,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Horizontal space between tree canopies on moderate to steep slopes (over 40 percent), CAL FIRE.",
+    "sources": [
+      "calfire2026defensible"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "defensible_space_shrub_spacing_height_multiple",
+    "value": 2,
+    "low": 2,
+    "high": 6,
+    "unit": "x shrub height",
+    "kind": "spec",
+    "note": "Horizontal space between shrubs as a multiple of shrub height: 2x on slopes under 20 percent, 4x at 20 to 40 percent, 6x over 40 percent (CAL FIRE).",
+    "sources": [
+      "calfire2026defensible"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "defensible_space_crown_spacing_5_30ft_ft",
+    "value": 18,
+    "low": 15,
+    "high": 20,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Space between tree crowns 5 to 30 ft from the home: at least 18 ft (NFPA Firewise, based on NFPA 1144, more on slopes); 15 to 20 ft in OSU Extension's Pacific Northwest guidance.",
+    "sources": [
+      "nfpa2017hiz",
+      "bennett2020homeignition"
+    ],
+    "date": "2017-10"
+  },
+  {
+    "id": "defensible_space_crown_spacing_30_60ft_ft",
+    "value": 12,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Space between tree crowns 30 to 60 ft from the home: at least 12 ft (NFPA Firewise); 6 ft at 60 to 100 ft. NFPA warns spacing needed to stop crown fire may be much greater with slope and species.",
+    "sources": [
+      "nfpa2017hiz"
+    ],
+    "date": "2017-10"
+  },
+  {
+    "id": "defensible_space_limb_clearance_ft",
+    "value": 6,
+    "low": 6,
+    "high": 10,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Prune lower tree branches 6 ft from the ground (CAL FIRE), 6 to 10 ft for tall trees and no more than a third of height on short trees (NFPA, OSU). Keep at least 3 times shrub height between shrubs and the lowest branches (CAL FIRE). Tasmania: prune branches below 2 m.",
+    "sources": [
+      "calfire2026defensible",
+      "nfpa2017hiz",
+      "bennett2020homeignition",
+      "tfs2019hma"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "defensible_space_grass_height_in",
+    "value": 4,
+    "low": 3.9,
+    "high": 4,
+    "unit": "in",
+    "kind": "spec",
+    "note": "Maximum grass height: 4 in in CAL FIRE Zone 2 and NFPA and OSU guidance; under 100 mm (3.9 in) in Tasmania's hazard management area.",
+    "sources": [
+      "calfire2026defensible",
+      "nfpa2017hiz",
+      "tfs2019hma"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "defensible_space_outbuilding_clearance_ft",
+    "value": 10,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "Outbuildings and LPG tanks: 10 ft of clearance to bare soil plus no flammable vegetation for a further 10 ft; exposed wood piles 10 ft clear (CAL FIRE Zones 1 and 2).",
+    "sources": [
+      "calfire2026defensible"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "defensible_space_bal_subdivision_max_kw_m2",
+    "value": 19,
+    "low": null,
+    "high": null,
+    "unit": "kW/m2",
+    "kind": "spec",
+    "note": "Tasmania (AS 3959 BAL system): new subdivision lots must achieve BAL-19 or lower (radiant heat 12.5 to 19 kW/m2), unless a performance-based solution is accepted. BAL-40 and BAL-FZ (over 40 kW/m2, flame contact) only by performance solution. Assessed at Fire Danger Index 50.",
+    "sources": [
+      "tfs2019bal"
+    ],
+    "date": "2019-11"
+  },
+  {
+    "id": "defensible_space_fire_water_reserve_l",
+    "value": 10000,
+    "low": null,
+    "high": null,
+    "unit": "L",
+    "kind": "spec",
+    "note": "Dedicated firefighting static water per building area in Tasmanian bushfire-prone areas, always reserved and not shared with sprinklers or domestic use; tank metal, concrete or lagged if above ground; 50 mm fittings. Applies by law in Tasmania; a sensible floor elsewhere.",
+    "sources": [
+      "tfs2019water"
+    ],
+    "date": "2019-11"
+  },
+  {
+    "id": "defensible_space_fire_water_hose_lay_m",
+    "value": 90,
+    "low": null,
+    "high": null,
+    "unit": "m",
+    "kind": "spec",
+    "note": "Maximum hose-lay distance from the static water connection to the furthest part of the building area (Tasmania Fire Service), with the supply within 3 m of a hardstand for a fire truck.",
+    "sources": [
+      "tfs2019water"
+    ],
+    "date": "2019-11"
+  },
+  {
+    "id": "fuel_reduction_usd_per_acre",
+    "value": 840,
+    "low": 840,
+    "high": null,
+    "unit": "USD/acre",
+    "kind": "measured",
+    "note": "Mechanical thinning, stump-to-truck: lowest average cost among western US systems was mechanized whole-tree thinning at $2,075/ha (2075 / 2.471 = $840/acre), $21.34/ton; synthesis of 20 studies 1980 to 2020 in dry western forests. Other systems cost more; hand thinning, chipping and pile burning near homes not covered, so high left open.",
+    "sources": [
+      "chang2022thinning"
+    ],
+    "date": "2022-12"
+  },
+  {
+    "id": "watch_crime_reduction_fraction",
+    "value": 0.16,
+    "low": 0.16,
+    "high": 0.26,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Crime reduction associated with neighborhood watch: weighted mean odds ratio 1.19 (fixed effects) to 1.36 (random effects), i.e. 16 to 26 percent. Central = conservative fixed-effects figure. Urban and suburban US and UK schemes; no rural village evidence.",
+    "sources": [
+      "bennett2008watch"
+    ],
+    "date": "2008"
+  },
+  {
+    "id": "watch_observe_report_only",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "boolean (1 = yes)",
+    "kind": "design",
+    "note": "Watch members observe and report, and never confront or act as police. National Neighborhood Watch: groups are not vigilantes and should not assume the role of the police.",
+    "sources": [
+      "nnw2026watch"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "watch_radio_checkin_per_day",
+    "value": 2,
+    "low": 1,
+    "high": 2,
+    "unit": "count/day",
+    "kind": "design",
+    "note": "Scheduled radio or phone check-ins per day for members working away from the core (forest, far pasture) and for the night gate log. Design choice; no source sets a frequency.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "watch_visitor_log",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "boolean (1 = yes)",
+    "kind": "design",
+    "note": "Keep a simple visitor and delivery log at the main gate (name, purpose, host, times). Design choice supporting NNW-style observation and reporting; doubles as a fire and evacuation headcount.",
+    "sources": [
+      "nnw2026watch"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "watch_gate_closed_hours_per_day",
+    "value": 12,
+    "low": 10,
+    "high": 14,
+    "unit": "h/day",
+    "kind": "design",
+    "note": "Main gate closed but unlocked to emergency services from dusk to dawn, matching the dusk-to-dawn penning of livestock (WDFW). Design choice; length follows season and latitude.",
+    "sources": [
+      "wdfw2022cougars"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "neighbor_living_alone_heat_death_or",
+    "value": 2.3,
+    "low": null,
+    "high": null,
+    "unit": "odds ratio",
+    "kind": "measured",
+    "note": "Odds of heat-related death for people living alone in the July 1995 Chicago heat wave (multivariate OR 2.3); not leaving home daily OR 6.7; group activities and friends nearby were protective. Urban heat case-control study; supports regular contact with every resident and neighbor in an emergency.",
+    "sources": [
+      "semenza1996heat",
+      "klinenberg2002heatwave"
+    ],
+    "date": "1996-07"
+  },
+  {
+    "id": "neighbor_vfd_members",
+    "value": 3,
+    "low": 2,
+    "high": 6,
+    "unit": "people",
+    "kind": "design",
+    "note": "Residents who join the local volunteer fire brigade or rural fire force. Design choice: it turns the village into a contributor to local response and builds the bridging ties Aldrich and Meyer find drive recovery.",
+    "sources": [
+      "aldrich2015social",
+      "aldrich2012resilience"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "neighbor_mutual_aid_agreements",
+    "value": 2,
+    "low": 1,
+    "high": 4,
+    "unit": "count",
+    "kind": "design",
+    "note": "Written mutual aid understandings with neighbors and local bodies (fire brigade, road district, nearby farms) for equipment, water, labor and shelter. Design choice grounded in the social-capital evidence; no source gives a number.",
+    "sources": [
+      "aldrich2015social"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "neighbor_local_purchase_share",
+    "value": 0.3,
+    "low": 0.2,
+    "high": 0.5,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of the village's outside spending placed with local businesses and farms. Design choice to build ties and goodwill; not derived from a source.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "neighbor_open_events_per_year",
+    "value": 4,
+    "low": 2,
+    "high": 6,
+    "unit": "count/year",
+    "kind": "design",
+    "note": "Open days, shared work days or meals with neighbors per year, plus membership in the local grange or community hall. Design choice drawn from the finding that dense social networks speed recovery.",
+    "sources": [
+      "aldrich2012resilience",
+      "aldrich2015social"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gate_farm_usd",
+    "value": 283,
+    "low": 283,
+    "high": 303,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Vehicle gate on an electric perimeter: Koehn DriveThru electric gate, 13 to 19 ft $283.07, 18 to 24 ft $303.29 (QC Supply 2026-11). Steel tube farm gate prices were not obtained (Kencove gates page rate-limited, other retailers blocked).",
+    "sources": [
+      "qcsupply2026fencing"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gate_electric_spring_usd",
+    "value": 17,
+    "low": 17,
+    "high": 35,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Insulated spring gate for a walk-through in an electric fence: Parmak galvanized expandable spring gate 20 ft $16.99, Parmak Electri-Gate $34.99 (QC Supply 2026-11).",
+    "sources": [
+      "qcsupply2026fencing"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gate_perimeter_fence_usd_per_ft",
+    "value": 1.68,
+    "low": 1.24,
+    "high": 2.43,
+    "unit": "USD/ft",
+    "kind": "estimate",
+    "note": "Materials for a livestock perimeter fence, no labor, braces or gates. Central: 48 in 13/48/6 fixed-knot woven wire $1.08/ft + T-posts every 12 ft ($6.69 / 12 = $0.56/ft) + one high-tensile top strand $0.04/ft = $1.68/ft. Low: 42 in woven ($0.78/ft) with posts every 16 ft = $1.24/ft. High: 96 in woven ($1.72/ft) with posts every 10 ft = $2.43/ft. Iowa State's layout alternates wood and T-posts, which costs more.",
+    "sources": [
+      "powerflex2026catalog",
+      "kencove2026wovenwire",
+      "iastate2024fencing"
+    ],
+    "date": "2026-11"
+  }
+]

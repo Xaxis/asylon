@@ -1,0 +1,993 @@
+[
+  {
+    "id": "ham_license_fee_fcc_usd",
+    "value": 35,
+    "low": 35,
+    "high": 35,
+    "unit": "USD",
+    "kind": "price",
+    "note": "FCC application fee for a new amateur license, renewal or vanity call (47 CFR 1.1102); ARRL confirms the $35 fee and reimburses it for new licensees under 18 tested by ARRL VEC. One fee per person, payable once per 10-year term.",
+    "sources": [
+      "ecfr2026fee11102",
+      "arrl2026examsession"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_exam_session_fee_usd",
+    "value": 15,
+    "low": 0,
+    "high": 15,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Volunteer-examiner session fee, paid per sitting on top of the FCC fee. Of 584 US sessions listed on HamStudy for 2026-11-29 to 2027-01-29: 324 at $15, 93 at $14, 25 at $12, 25 at $10, 9 at $5 and 108 free. ARRL says fees are 'usually $15 or less'; GLAARG charges $10. Canada also uses accredited volunteer examiners (ISED lists no fee); Australia's ACMA pages did not load from here.",
+    "sources": [
+      "hamstudy2026sessions",
+      "arrl2026examsession",
+      "glaarg2026fees",
+      "ised2026amateur"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_exam_free_session_fraction",
+    "value": 0.18,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Share of listed US exam sessions with no fee: 108 of 584 (0.185) on HamStudy for 2026-11-29 to 2027-01-29. Free sessions exist but are a minority, so budget the $15.",
+    "sources": [
+      "hamstudy2026sessions"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_license_term_years",
+    "value": 10,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "US amateur licenses run 10 years before renewal (renewal fee $35).",
+    "sources": [
+      "arrl2026licensing",
+      "ecfr2026fee11102"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_exam_questions_technician",
+    "value": 35,
+    "low": null,
+    "high": null,
+    "unit": "questions",
+    "kind": "spec",
+    "note": "Technician exam: 35 questions; General also 35; Amateur Extra 50. Technician gives full VHF/UHF privileges, which covers a village repeater; General is needed for most HF voice.",
+    "sources": [
+      "arrl2026licensing"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_nz_callsign_fee_nzd",
+    "value": 80,
+    "low": 0,
+    "high": 80,
+    "unit": "NZD",
+    "kind": "price",
+    "note": "New Zealand: no licence fee (operation under a General User Radio Licence); a General Amateur Operator Certificate and call sign come through an Approved Radio Examiner, who sets a one-off exam fee. NZART charges NZ$80 for a new call sign, free for students under 20.",
+    "sources": [
+      "nzart2026callsign",
+      "rsm2026amateurgurl"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_norway_licence_fee_nok",
+    "value": 2170,
+    "low": null,
+    "high": null,
+    "unit": "NOK",
+    "kind": "price",
+    "note": "Norway: exam arranged by NRRL with questions set by Nkom; one-time licence and call sign fee NOK 2170 (2026 price), paid to Nkom.",
+    "sources": [
+      "nkom2026radioamator"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "ham_hf_transceiver_usd",
+    "value": 1349,
+    "low": 1079,
+    "high": 1499.95,
+    "unit": "USD",
+    "kind": "price",
+    "note": "100 W HF/6 m SDR base transceiver. Icom IC-7300MK2 $1,349 sale ($1,499.95 list) and Yaesu FT-710 AESS $1,079 after a $300 coupon at R&L Electronics; older IC-7300 $1,039.95 before rebate; Yaesu FT-891 mobile $749.95 is a cheaper fallback. Only one US retailer rendered these prices for automated reading.",
+    "sources": [
+      "randl2026ic7300",
+      "randl2026ft710",
+      "randl2026ft891"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_qrp_transceiver_usd",
+    "value": 445,
+    "low": 445,
+    "high": 449.95,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Low-power (20 W) portable HF transceiver with built-in tuner, Xiegu G90: $445 at R&L (out of stock) and $449.95 at GigaParts. Draws far less battery than a 100 W rig; a sensible spare.",
+    "sources": [
+      "randl2026g90",
+      "gigaparts2026g90"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_hf_antenna_usd",
+    "value": 198.95,
+    "low": 79.95,
+    "high": 199.95,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Multiband wire HF antenna. End-fed 80 m wire (RadioWavz, GigaParts) $198.95; G5RV 102 ft $79.95 (Radio Oasis, in stock) to $99.95 (Jetstream) and a Hustler multiband dipole kit $199.95 at R&L. Needs two supports 30 to 40 m apart; trees usually suffice at the candidate sites.",
+    "sources": [
+      "gigaparts2026efhw",
+      "randl2026g5rv",
+      "randl2026dipole"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_antenna_tuner_usd",
+    "value": 304.89,
+    "low": 185.95,
+    "high": 529.89,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Automatic antenna tuner: LDG AT-200PROII $304.89, Z-100Plus $185.95, AT-1000PROII $529.89 at R&L. The IC-7300MK2 and FT-710 include internal tuners for near-resonant antennas; an external tuner widens what wire will load.",
+    "sources": [
+      "randl2026ldg",
+      "randl2026z100"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_power_supply_usd",
+    "value": 89.95,
+    "low": 89.95,
+    "high": 215.95,
+    "unit": "USD",
+    "kind": "price",
+    "note": "13.8 V DC, 30 A supply for a 100 W rig. R&L RLPS30M $89.95 sale ($109.95 list); Astron SS-30M $159.95 at GigaParts; Astron SS-30AP $215.95 at R&L. Off grid, the rig runs directly from a 12.8 V LFP battery instead.",
+    "sources": [
+      "randl2026psu",
+      "gigaparts2026ss30m",
+      "randl2026astron"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_coax_lmr400_usd_per_m",
+    "value": 5.38,
+    "low": 5.38,
+    "high": 7.79,
+    "unit": "USD/m",
+    "kind": "price",
+    "note": "LMR-400 class low-loss coax. 500 ft reel $819.95 at GigaParts = $1.64/ft = $5.38/m (1 ft = 0.3048 m); 75 ft assembly with PL-259s $177.98 = $2.37/ft = $7.79/m. A 50 ft equivalent jumper at R&L is $64.95.",
+    "sources": [
+      "gigaparts2026lmr400",
+      "gigaparts2026lmr40075",
+      "randl2026x50a"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_hf_station_usd",
+    "value": 2120.77,
+    "low": 1612.83,
+    "high": 2341.72,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "One 100 W HF station, sum of cited parts. Central: IC-7300MK2 1349 + end-fed wire 198.95 + LDG AT-200PROII 304.89 + 30 A supply 89.95 + 75 ft LMR-400 177.98 = 2120.77. Low: FT-710 1079 + G5RV 79.95 + Z-100Plus 185.95 + 89.95 + 177.98 = 1612.83. High: IC-7300MK2 at list 1499.95 + 198.95 + 304.89 + Astron SS-30M 159.95 + 177.98 = 2341.72. Excludes masts, grounding, lightning protection and the solar kit.",
+    "sources": [
+      "randl2026ic7300",
+      "randl2026ft710",
+      "gigaparts2026efhw",
+      "randl2026g5rv",
+      "randl2026ldg",
+      "randl2026z100",
+      "randl2026psu",
+      "gigaparts2026ss30m",
+      "gigaparts2026lmr40075"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_handheld_usd",
+    "value": 114.95,
+    "low": 29.95,
+    "high": 669,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Dual-band 2 m/70 cm handheld. Yaesu FT-65R $114.95 (after coupon); Baofeng UV-5R tri-band $29.95 sale at R&L and UV-5RE $35.99 at GigaParts; Yaesu FT-5DR digital $379.95; Kenwood TH-D75A $669 sale. The FT-65R is the central pick: rugged, simple, a known brand with spare batteries.",
+    "sources": [
+      "randl2026ft65r",
+      "randl2026uv5r",
+      "gigaparts2026uv5re",
+      "randl2026ft5dr",
+      "randl2026thd75"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_mobile_radio_usd",
+    "value": 259.95,
+    "low": 229,
+    "high": 749.95,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Dual-band 50 W mobile or base radio. Yaesu FTM-150R $259.95 (after coupon) and AnyTone AT-5888UVIII $229 sale at R&L; Kenwood TM-D710GA $749.95 at GigaParts (out of stock). Used at fixed buildings with an outdoor antenna, it reaches much farther than a handheld.",
+    "sources": [
+      "randl2026ftm150",
+      "randl2026at5888",
+      "gigaparts2026tmd710"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_duplexer_usd",
+    "value": 330,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Mobile-type band-pass/notch duplexer for a single-band repeater, BridgeCom BCD-144 (VHF) $330 at GigaParts (out of stock). A repeater needs one to share a single antenna between receive and transmit.",
+    "sources": [
+      "gigaparts2026bcd144"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_repeater_usd",
+    "value": 2079.95,
+    "low": 1595,
+    "high": 2229.95,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "Repeater plus duplexer. Yaesu DR-2X $1,749.95 at R&L (duplexer not included) + BridgeCom BCD-144 duplexer $330 = $2,079.95. Low: BridgeCom BCR-40DU UHF repeater with built-in duplexer $1,595 at GigaParts. High: DR-2X with LAN unit $1,899.95 + $330 = $2,229.95. Antenna, hardline and power are separate.",
+    "sources": [
+      "randl2026dr2x",
+      "gigaparts2026bcd144",
+      "gigaparts2026bcr40du"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "ham_base_antenna_usd",
+    "value": 94.95,
+    "low": 94.95,
+    "high": 289.95,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Dual-band vertical base or repeater antenna: Diamond X50A $94.95; Comet GP-9 $277.95, GP-9NC $289.95 at R&L. Height matters more than gain at VHF/UHF: put it on the highest building or a ridge mast.",
+    "sources": [
+      "randl2026x50a",
+      "randl2026gp9"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "comms_lfp_battery_100ah_usd",
+    "value": 579.99,
+    "low": 307.99,
+    "high": 579.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "12.8 V 100 Ah (1.28 kWh) LiFePO4 battery from Renogy: $307.99 standard; $579.99 with self-heating, which matters because LFP cannot charge below about 0 C, the normal winter state at every candidate site. Central figure is the self-heating model.",
+    "sources": [
+      "renogy2026battery"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "comms_solar_kit_usd",
+    "value": 974.98,
+    "low": 507.97,
+    "high": 1554.97,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "Solar kit for one radio room or repeater site. Central: Renogy 400 W 12 V starter kit (panels and controller) 394.99 + self-heating 100 Ah LFP 579.99 = 974.98. Low: one N-type panel from 109.99 + Rover 2 MPPT from 89.99 + standard 100 Ah LFP 307.99 = 507.97. High: 400 W kit + two self-heating batteries = 1554.97. Winter sun at 45 to 63 degrees latitude is weak; size for December, not the annual mean.",
+    "sources": [
+      "renogy2026panel",
+      "renogy2026controller",
+      "renogy2026battery"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gmrs_license_fee_usd",
+    "value": 35,
+    "low": 35,
+    "high": 35,
+    "unit": "USD",
+    "kind": "price",
+    "note": "US GMRS individual license, $35 personal-license fee under 47 CFR 1.1102, no exam. The rule notes a possible regulatory fee in the FCC fee filing guide, which was not opened here.",
+    "sources": [
+      "ecfr2026fee11102"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gmrs_license_term_years",
+    "value": 10,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "A GMRS individual license normally runs ten years. The licensee's immediate family (spouse, children, grandchildren, stepchildren, parents, grandparents, siblings, aunts, uncles and more) may operate under it, so one license per household, not per person. Unrelated villagers each need their own.",
+    "sources": [
+      "ecfr2026gmrs1705"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gmrs_power_limit_main_w",
+    "value": 50,
+    "low": 15,
+    "high": 50,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Transmitter output limit on the GMRS main 462/467 MHz channels: 50 W for mobile, repeater and base stations, 15 W for fixed stations. Interstitial channels: 5 W ERP (462 MHz) and 0.5 W ERP for handhelds (467 MHz).",
+    "sources": [
+      "ecfr2026gmrs1767"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gmrs_handheld_usd",
+    "value": 64.89,
+    "low": 39.95,
+    "high": 219.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "GMRS handheld. BTECH GMRS-V2 $64.89 and GMRS-PRO $166.89 at the manufacturer store; Baofeng UV-5R GMRS $39.95 at R&L; Midland GXT67 Pro $219.99.",
+    "sources": [
+      "btech2026gmrs",
+      "randl2026uv5r",
+      "midland2026gmrs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gmrs_mobile_usd",
+    "value": 179.89,
+    "low": 109.89,
+    "high": 439.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "GMRS mobile or base radio. BTECH GMRS-50X1 50 W $179.89 ($219.89 list), GMRS-20V2 20 W $109.89; Midland MXT275 15 W $199.99, MXT575 50 W $439.99.",
+    "sources": [
+      "btech2026gmrs",
+      "midland2026gmrs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gmrs_repeater_usd",
+    "value": 1499.89,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "BTECH GMRS-RPT50, 50 W GMRS repeater with built-in duplexer and auto-ID, $1,499.89 at the manufacturer store. Lets every licensed household reach across the valley on cheap handhelds.",
+    "sources": [
+      "btech2026gmrs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gmrs_nz_prs_licence_fee_nzd",
+    "value": 0,
+    "low": null,
+    "high": null,
+    "unit": "NZD",
+    "kind": "spec",
+    "note": "New Zealand CB (26/27 MHz) and PRS (477 MHz UHF CB) run under a General User Radio Licence with no fee and no individual licence. Australia's UHF CB is likewise class-licensed (secondary source).",
+    "sources": [
+      "rsm2026cbgurl",
+      "wikipedia2026uhfcb"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gmrs_uhf_cb_power_w",
+    "value": 5,
+    "low": 0.5,
+    "high": 5,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Australian and NZ UHF CB (476 to 477 MHz): handhelds 0.5 to 5 W, 5 W full legal power. Secondary source; ACMA's own page did not load.",
+    "sources": [
+      "wikipedia2026uhfcb"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gmrs_pmr446_power_w",
+    "value": 0.5,
+    "low": null,
+    "high": null,
+    "unit": "W ERP",
+    "kind": "spec",
+    "note": "Europe's licence-free PMR446 (446.0 to 446.2 MHz, 16 analogue channels since ECC Decision (15)05): 500 mW ERP, integral antenna, no repeaters. Range is a few hundred metres to a couple of kilometres, so in Norway, Sweden and Finland a village leans on amateur radio and LoRa instead. Secondary source.",
+    "sources": [
+      "wikipedia2026pmr446"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mesh_node_usd",
+    "value": 39.9,
+    "low": 17.9,
+    "high": 109,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Meshtastic or MeshCore personal node. Seeed SenseCAP T1000-E card tracker $39.90 (sealed, 700 mAh, ready to use); Heltec WiFi LoRa 32 V3 bare board $17.90 to $19.90 (needs case and battery); RAK WisMesh Pocket V2 $89.97; LILYGO T-Deck Plus Meshtastic $61.73 to $86.61 (keyboard, works without a phone); RAK WisMesh TAP $109.",
+    "sources": [
+      "seeed2026t1000e",
+      "heltec2026v3",
+      "rak2026meshtastic",
+      "lilygo2026tdeck"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mesh_node_heltec_v4_usd",
+    "value": 21.9,
+    "low": 21.9,
+    "high": 27.5,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Heltec WiFi LoRa 32 V4.3 (ESP32-S3 + SX1262) board, $21.90 to $27.50 by variant, Meshtastic and MeshCore compatible.",
+    "sources": [
+      "heltec2026v4"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mesh_node_techo_usd",
+    "value": 54.42,
+    "low": 34.72,
+    "high": 72.08,
+    "unit": "USD",
+    "kind": "price",
+    "note": "LILYGO T-Echo family (nRF52840, e-paper, very low draw): T-Echo Meshtastic up to $54.42 for a complete variant, T-Echo Lite Meshtastic $34.72, T-Echo Plus Meshtastic $68.97 to $72.08.",
+    "sources": [
+      "lilygo2026techo"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mesh_rak_starter_kit_usd",
+    "value": 24.99,
+    "low": 24.99,
+    "high": 60.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "RAK WisBlock Meshtastic Starter Kit (RAK4631 nRF52840 core plus base board), $24.99 to $60.99 by option. Common base for low-power fixed nodes.",
+    "sources": [
+      "rak2026meshtastic"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mesh_repeater_solar_usd",
+    "value": 99,
+    "low": 99,
+    "high": 299,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Self-contained solar Meshtastic repeater: RAK WisMesh Repeater Mini $99; WisMesh Repeater $99 to $299 by option. Mount on high ground to join valleys.",
+    "sources": [
+      "rak2026meshtastic"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mesh_node_battery_mah",
+    "value": 700,
+    "low": null,
+    "high": null,
+    "unit": "mAh",
+    "kind": "spec",
+    "note": "SenseCAP T1000-E internal battery. Seeed publishes a separate consumption test for battery-life estimates (not opened).",
+    "sources": [
+      "seeed2026t1000e"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mesh_node_sleep_current_ua",
+    "value": 20,
+    "low": null,
+    "high": null,
+    "unit": "uA",
+    "kind": "spec",
+    "note": "Heltec V4.3 low-power consumption under 20 microamps (deep sleep). Active receive and transmit draw are far higher and were not found on an opened page; Heltec asks for a 600 mA 5 V supply for the V3.",
+    "sources": [
+      "heltec2026v4",
+      "heltec2026v3"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mesh_range_ground_typical_km",
+    "value": 3,
+    "low": 1,
+    "high": 10,
+    "unit": "km",
+    "kind": "estimate",
+    "note": "Typical handheld-to-handheld range at ground level. Meshtastic describes LoRa links as spanning 'several kilometers'; forest, hills and buildings at the candidate sites cut that, and a roof or ridge node extends it. 1 to 10 km is a planning range, not a measurement; test on site.",
+    "sources": [
+      "meshtastic2026faq",
+      "meshtastic2026range"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "mesh_range_ground_record_km",
+    "value": 331,
+    "low": 166,
+    "high": 331,
+    "unit": "km",
+    "kind": "measured",
+    "note": "Meshtastic ground-to-ground record 331 km (868 MHz, Very Long Slow preset); previous records 254 km and 166 km. All are mountain-to-mountain line of sight and say nothing about a valley floor. Air record 206 km.",
+    "sources": [
+      "meshtastic2026range"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "mesh_payload_max_bytes",
+    "value": 239,
+    "low": null,
+    "high": null,
+    "unit": "bytes",
+    "kind": "spec",
+    "note": "Maximum encoded data per Meshtastic packet after a 16-byte header. Text messages are short (on the order of 200 characters); this is a texting and telemetry network, not voice or files.",
+    "sources": [
+      "meshtastic2026algo"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "mesh_hop_limit_default",
+    "value": 3,
+    "low": 1,
+    "high": 7,
+    "unit": "hops",
+    "kind": "spec",
+    "note": "Meshtastic default hop limit 3, configurable 1 to 7. MeshCore allows up to 64 hops with 1-byte path hashes (32 with 2 bytes, 21 with 3).",
+    "sources": [
+      "meshtastic2026lora",
+      "meshcore2026faq"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "mesh_long_fast_kbps",
+    "value": 1.07,
+    "low": 0.34,
+    "high": 21.88,
+    "unit": "kbps",
+    "kind": "spec",
+    "note": "Meshtastic default Long Fast preset: 1.07 kbps, 153 dB link budget. Long Moderate 0.34 kbps (156 dB) reaches farther; Short Turbo 21.88 kbps (140 dB) is for dense local meshes.",
+    "sources": [
+      "meshtastic2026presets"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "mesh_eu868_duty_cycle_fraction",
+    "value": 0.1,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "spec",
+    "note": "EU_868 band (869.4 to 869.65 MHz, 27 dBm) is limited to 10% duty cycle over a rolling hour; US (902 to 928 MHz) and ANZ (915 to 928 MHz) allow 100% at 30 dBm. Applies in Norway, Sweden and Finland.",
+    "sources": [
+      "meshtastic2026lora",
+      "meshtastic2026regions"
+    ],
+    "date": "2026"
+  },
+  {
+    "id": "wifi_outdoor_ap_usd",
+    "value": 199,
+    "low": 169,
+    "high": 199,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Outdoor Wi-Fi access point. Ubiquiti UniFi U7 Outdoor $199; U6 Mesh $179; MikroTik NetMetal ax $169 (antennas extra) and mANTBox ax 15s sector $179 (suggested prices).",
+    "sources": [
+      "ui2026u7outdoor",
+      "ui2026u6mesh",
+      "mikrotik2026netmetalax",
+      "mikrotik2026mantbox"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "wifi_outdoor_ap_power_w",
+    "value": 19,
+    "low": 13,
+    "high": 25,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Maximum power draw: U7 Outdoor 19 W (PoE+), U6 Mesh 13 W, NetMetal ax 25 W (12 W without attachments), mANTBox ax 15s 21 W. Average draw is lower; use max for PoE and solar sizing.",
+    "sources": [
+      "ui2026u7outdoorspecs",
+      "ui2026u6meshspecs",
+      "mikrotik2026netmetalax",
+      "mikrotik2026mantbox"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "wifi_outdoor_ap_coverage_m2",
+    "value": 465,
+    "low": 140,
+    "high": 465,
+    "unit": "m2",
+    "kind": "spec",
+    "note": "Manufacturer coverage area: U7 Outdoor 465 m2 (5,000 ft2), U6 Mesh 140 m2. Real outdoor coverage depends on trees and walls; plan one AP per cluster of 3 to 6 houses.",
+    "sources": [
+      "ui2026u7outdoorspecs",
+      "ui2026u6meshspecs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "wifi_ptp_link_usd",
+    "value": 198,
+    "low": 130,
+    "high": 398,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "Point-to-point backhaul link (two radios). Central: 2 x Ubiquiti NanoBeam 5AC at $99 = $198. Low: 2 x MikroTik SXTsq 5 ac at $65 = $130. High: 2 x UniFi Device Bridge Pro at $199 = $398. MikroTik LHG 5 ax $99 and LHG XL 5 ac $117 each are alternatives.",
+    "sources": [
+      "ui2026nanobeam",
+      "mikrotik2026sxtsq",
+      "ui2026udbpro",
+      "mikrotik2026lhg5ax",
+      "mikrotik2026lhgxl"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "wifi_ptp_radio_power_w",
+    "value": 8.5,
+    "low": 5,
+    "high": 9,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Maximum draw per PtP radio: NanoBeam 5AC 8.5 W, Device Bridge Pro 9 W, MikroTik LHG 5 ax 5 W, SXTsq 5 ac 7 W, LHG XL 5 ac 8 W.",
+    "sources": [
+      "ui2026nanobeam",
+      "ui2026udbprospecs",
+      "mikrotik2026lhg5ax",
+      "mikrotik2026sxtsq",
+      "mikrotik2026lhgxl"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "wifi_ptp_range_km",
+    "value": 5,
+    "low": 1.5,
+    "high": 30,
+    "unit": "km",
+    "kind": "spec",
+    "note": "Rated link distance: UniFi Device Bridge Pro 5 km; MikroTik LHG 5 ax 'up to 20 km in most scenarios'; NetMetal ax up to 30 km with suitable antennas; MikroTik 60 GHz nRAY 1.5 km (discontinued). Needs clear line of sight; village distances are usually under 2 km.",
+    "sources": [
+      "ui2026udbprospecs",
+      "mikrotik2026lhg5ax",
+      "mikrotik2026netmetalax",
+      "mikrotik2026nray"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "starlink_terminal_usd",
+    "value": 349,
+    "low": 249,
+    "high": 349,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Starlink hardware, US. Standard 4 X kit $349; Mini kit $249 list ($99 promo to 2027-01-01); rental kit $0 upfront but, since June 2026, $10 per month and renters cannot pause. Read from Starlink's own pricing feed without an address, so location surcharges may apply.",
+    "sources": [
+      "starlink2026apius",
+      "verge2026starlinkrental"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "starlink_plan_usd_per_month",
+    "value": 55,
+    "low": 49.5,
+    "high": 143,
+    "unit": "USD/month",
+    "kind": "price",
+    "note": "Starlink Residential 100 Mbps list $55 per month after the May 2026 increase (200 Mbps $85, Max $130). Starlink's feed with no address showed $49.50, $76.50 and $143, consistent with location-based discounts or surcharges; a one-time demand surcharge may also apply in busy cells (no amount published). Prices and access are set by one operator, which has restricted service under its terms before (Ukraine, October 2026).",
+    "sources": [
+      "verge2026starlinkprices",
+      "starlink2026apius",
+      "starlink2026surcharge",
+      "verge2026starlinkukraine"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "starlink_roam_usd_per_month",
+    "value": 55,
+    "low": 55,
+    "high": 175,
+    "unit": "USD/month",
+    "kind": "price",
+    "note": "Starlink Roam, US: 100GB $55, 300GB $80, Unlimited $175 per month. Only Roam Unlimited works outside the home country (up to 30 days at a time).",
+    "sources": [
+      "starlink2026apius",
+      "verge2026starlinkprices"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "starlink_standby_usd_per_month",
+    "value": 10,
+    "low": 5,
+    "high": 10,
+    "unit": "USD/month",
+    "kind": "price",
+    "note": "Standby Mode (pause, up to 500 kbps): free until August 2025, then $5, then $10 per month from May 2026. Not available on V5 hardware or rentals and listed as not offered in NZ, AU and IN. Useful for keeping a second terminal ready.",
+    "sources": [
+      "verge2026starlinkprices",
+      "verge2025standby",
+      "starlink2026pause"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "starlink_nz_plan_nzd_per_month",
+    "value": 85,
+    "low": 59.5,
+    "high": 170,
+    "unit": "NZD/month",
+    "kind": "price",
+    "note": "Starlink Residential NZ, incl. GST: 100 Mbps NZ$85, 200 Mbps NZ$125, Max NZ$170 (promo 59.50/87.50/119 ended 2026-11-30). Roam 100GB NZ$100, Unlimited NZ$235.",
+    "sources": [
+      "starlink2026apinz"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "starlink_nz_terminal_nzd",
+    "value": 599,
+    "low": 349,
+    "high": 599,
+    "unit": "NZD",
+    "kind": "price",
+    "note": "Starlink hardware NZ: Standard 4 X kit NZ$599 (rental NZ$0, install NZ$160); Mini NZ$349.",
+    "sources": [
+      "starlink2026apinz"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "starlink_power_standard_w",
+    "value": 87.5,
+    "low": 75,
+    "high": 100,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Average power consumption, Standard 4 X kit: 75 to 100 W (spec sheet); about 1.8 to 2.4 kWh per day if left on, which is a real load on a winter solar budget. Central is the midpoint.",
+    "sources": [
+      "starlink2026specstd"
+    ],
+    "date": "2026-02"
+  },
+  {
+    "id": "starlink_power_mini_w",
+    "value": 32.5,
+    "low": 25,
+    "high": 40,
+    "unit": "W",
+    "kind": "spec",
+    "note": "Average power consumption, Starlink Mini: 25 to 40 W, 12 to 48 V DC input (60 W rating), so it runs straight from a 12 V battery. Central is the midpoint.",
+    "sources": [
+      "starlink2026specmini"
+    ],
+    "date": "2026-05"
+  },
+  {
+    "id": "starlink_outage_2025_hours",
+    "value": 2.5,
+    "low": null,
+    "high": null,
+    "unit": "hours",
+    "kind": "measured",
+    "note": "Global Starlink outage on 2025-07-24, about 2.5 hours, caused by 'failure of key internal software services that operate the core network'. One operator's software can take down every terminal at once.",
+    "sources": [
+      "verge2025starlinkoutage"
+    ],
+    "date": "2025-07"
+  },
+  {
+    "id": "satmsg_device_usd",
+    "value": 299.99,
+    "low": 199,
+    "high": 499.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Two-way satellite messenger. Garmin inReach Messenger $299.99 list ($199.99 sale), Messenger Plus $399.99, Mini 2 $349.99, Mini 3 $449.99, Mini 3 Plus $499.99; ZOLEO $199 list ($149 sale). List prices; Black Friday sales were running.",
+    "sources": [
+      "garmin2026messenger",
+      "garmin2026mini2",
+      "garmin2026mini3",
+      "zoleo2026device"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "satmsg_plan_usd_per_month",
+    "value": 14.99,
+    "low": 7.99,
+    "high": 49.99,
+    "unit": "USD/month",
+    "kind": "price",
+    "note": "Satellite messenger service. Garmin inReach: Enabled $7.99 ($0.50 per text), Essential $14.99 (50 texts), Standard $29.99, Premium $49.99, billed monthly, $39.99 activation. ZOLEO Prepare $19.99, Protect $34.99, pause $4.50 per month, $19.99 activation.",
+    "sources": [
+      "garmin2026plans",
+      "zoleo2026plans"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "satmsg_direct_to_cell_usd_per_month",
+    "value": 10,
+    "low": 0,
+    "high": 15,
+    "unit": "USD/month",
+    "kind": "price",
+    "note": "Direct-to-cell satellite texting on an ordinary phone. T-Mobile T-Satellite: $10 per month for non-customers (launched July 2025; $15 after the launch offer), texts and some apps, outdoors. In NZ One NZ Satellite TXT is included on pay-monthly plans or $5 a month; Telstra includes it in Upfront plans.",
+    "sources": [
+      "tmobile2026tsat",
+      "verge2025tsat",
+      "onenz2026sat",
+      "telstra2026sat"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "iridium_handset_usd",
+    "value": 1199.99,
+    "low": 1199,
+    "high": 1459.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Iridium satellite phone. Iridium 9555 $1,199.99 (NorthernAxcess) and $1,199 (Globalcom); Iridium Extreme 9575 $1,459.99 and $1,349. Voice anywhere with sky view; independent of Starlink.",
+    "sources": [
+      "northernaxcess2026iridium9555",
+      "northernaxcess2026iridium9575",
+      "globalcom2026iridium"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "iridium_airtime_usd_per_min",
+    "value": 1.58,
+    "low": 1.58,
+    "high": 2.5,
+    "unit": "USD/min",
+    "kind": "price",
+    "note": "Iridium prepaid airtime: 600 min valid 12 months $949.99 = $1.58/min; 1,200 min / 24 months $1,989.99 = $1.66/min; 100 min / 1 month $249.99 = $2.50/min; plus $25 activation.",
+    "sources": [
+      "northernaxcess2026prepaid"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "iridium_monthly_plan_usd",
+    "value": 69.99,
+    "low": 69.99,
+    "high": 147,
+    "unit": "USD/month",
+    "kind": "price",
+    "note": "Iridium postpaid monthly plans: NorthernAxcess Axcess 25 $69.99; Globalcom Basic $72.99 (15 min) and Explorer $147 (100 min); annual 15-min plan $879.99 per year.",
+    "sources": [
+      "northernaxcess2026monthly",
+      "globalcom2026plans"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "comms_village_capex_usd",
+    "value": 18307.98,
+    "low": 10347.62,
+    "high": 29985.31,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "Communications kit for a 30-person village (about 10 households), central unit prices: 1 x HF station 2120.77; 1 x ham repeater + duplexer 2079.95; 1 x repeater antenna 277.95; 1 x repeater hardline 30 m 161.40; 10 x ham handhelds 114.95; 4 x ham mobile/base radios 259.95; 10 x ham licences (FCC + VE) 50.00; 1 x GMRS repeater 1499.89; 20 x GMRS handhelds 64.89; 10 x GMRS licences (households) 35.00; 30 x mesh personal nodes 39.90; 4 x mesh solar repeaters 99.00; 6 x outdoor Wi-Fi APs 199.00; 2 x PtP links (pairs) 198.00; 1 x Starlink Standard kit 349.00; 1 x Starlink Mini kit 249.00; 3 x satellite messengers 299.99; 1 x Iridium handset 1199.99; 2 x solar power kits 974.98. Total 18308; low 10348 (cheapest cited units, no GMRS repeater, Starlink Mini or Iridium); high 29985 (premium cited units). Excludes masts, cabling, PoE switches, a router, lightning protection, installation labour, shipping and tax: see comms_install_allowance_fraction.",
+    "sources": [
+      "randl2026ic7300",
+      "randl2026dr2x",
+      "gigaparts2026bcd144",
+      "randl2026gp9",
+      "randl2026ft65r",
+      "randl2026ftm150",
+      "ecfr2026fee11102",
+      "hamstudy2026sessions",
+      "btech2026gmrs",
+      "seeed2026t1000e",
+      "rak2026meshtastic",
+      "ui2026u7outdoor",
+      "ui2026nanobeam",
+      "starlink2026apius",
+      "garmin2026messenger",
+      "northernaxcess2026iridium9555",
+      "renogy2026panel",
+      "renogy2026battery"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "comms_village_capex_usd_per_person",
+    "value": 610.27,
+    "low": 344.92,
+    "high": 999.51,
+    "unit": "USD/person",
+    "kind": "estimate",
+    "note": "comms_village_capex_usd divided by 30 people: 18308/30 = 610; low 345; high 1000. Much of the kit is fixed (one HF station, repeaters, Starlink), so per-person cost falls with village size; personal items (mesh node, handheld) scale per person. Excludes the installation allowance.",
+    "sources": [
+      "randl2026ic7300",
+      "randl2026dr2x",
+      "btech2026gmrs",
+      "seeed2026t1000e",
+      "ui2026u7outdoor",
+      "starlink2026apius",
+      "garmin2026messenger",
+      "northernaxcess2026iridium9555",
+      "renogy2026battery"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "comms_install_allowance_fraction",
+    "value": 0.2,
+    "low": 0.1,
+    "high": 0.3,
+    "unit": "fraction",
+    "kind": "assumption",
+    "note": "Allowance on top of comms_village_capex_usd for masts, coax and Ethernet runs, PoE switches, a router, grounding and lightning protection, mounts and spares. A planning assumption, not sourced; replace with a quote once sites and building layout are known.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "comms_village_opex_usd_per_month",
+    "value": 88.97,
+    "low": 73.47,
+    "high": 344.96,
+    "unit": "USD/month",
+    "kind": "estimate",
+    "note": "Recurring service for the kit. Central: Starlink Residential 55 + Mini on Standby 10 + 3 inReach Enabled 3 x 7.99 = 88.97. Low: Starlink at the feed price 49.50 + 3 x 7.99 = 73.47. High: Starlink Max 130 + Roam 100GB 55 + 3 inReach Standard 3 x 29.99 + Iridium monthly 69.99 = 344.96. Ham, GMRS, LoRa and Wi-Fi have no airtime cost.",
+    "sources": [
+      "verge2026starlinkprices",
+      "starlink2026apius",
+      "garmin2026plans",
+      "northernaxcess2026monthly"
+    ],
+    "date": "2026-11"
+  }
+]

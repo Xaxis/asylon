@@ -4,11 +4,12 @@
     "name": "Iceland",
     "wjp_rule_of_law": {
       "value": null,
+      "year": 2025,
       "rank": null,
-      "rank_of": null,
-      "year": 2026,
-      "note": "Not covered by the WJP Rule of Law Index",
-      "sources": []
+      "note": "Not covered by the WJP Rule of Law Index 2025 or 2026",
+      "sources": [
+        "wjp2025ruleoflawindex"
+      ]
     },
     "wgi_political_stability": {
       "value": 1.32,
@@ -75,12 +76,12 @@
     "code": "NO",
     "name": "Norway",
     "wjp_rule_of_law": {
-      "value": null,
-      "rank": 2,
-      "rank_of": 143,
-      "year": 2026,
-      "note": "WJP 2026 country releases give ranks, not scores",
+      "value": 0.89,
+      "year": 2025,
+      "rank": "2 of 143",
+      "note": "WJP Rule of Law Index 2025 overall score [@wjp2025ruleoflawindex]; in the 2026 index, released 21 October 2026, Norway ranked 2 of 143 (the 2026 country releases give ranks only) [@wjp2026index].",
       "sources": [
+        "wjp2025ruleoflawindex",
         "wjp2026index"
       ]
     },
@@ -150,12 +151,12 @@
     "code": "SE",
     "name": "Sweden",
     "wjp_rule_of_law": {
-      "value": null,
-      "rank": 4,
-      "rank_of": 143,
-      "year": 2026,
-      "note": "WJP 2026 country releases give ranks, not scores",
+      "value": 0.85,
+      "year": 2025,
+      "rank": "4 of 143",
+      "note": "WJP Rule of Law Index 2025 overall score [@wjp2025ruleoflawindex]; in the 2026 index, released 21 October 2026, Sweden ranked 4 of 143 (the 2026 country releases give ranks only) [@wjp2026index].",
       "sources": [
+        "wjp2025ruleoflawindex",
         "wjp2026index"
       ]
     },
@@ -224,12 +225,12 @@
     "code": "FI",
     "name": "Finland",
     "wjp_rule_of_law": {
-      "value": null,
-      "rank": 3,
-      "rank_of": 143,
-      "year": 2026,
-      "note": "WJP 2026 country releases give ranks, not scores",
+      "value": 0.87,
+      "year": 2025,
+      "rank": "3 of 143",
+      "note": "WJP Rule of Law Index 2025 overall score [@wjp2025ruleoflawindex]; in the 2026 index, released 21 October 2026, Finland ranked 3 of 143 (the 2026 country releases give ranks only) [@wjp2026index].",
       "sources": [
+        "wjp2025ruleoflawindex",
         "wjp2026index"
       ]
     },
@@ -296,14 +297,13 @@
     "code": "GB",
     "name": "United Kingdom (Scotland)",
     "wjp_rule_of_law": {
-      "value": null,
-      "rank": 18,
-      "rank_of": 143,
-      "year": 2026,
-      "note": "WJP 2026 country releases give ranks, not scores; the UK was 14th in the 2025 index [@wjp2025index]",
+      "value": 0.78,
+      "year": 2025,
+      "rank": "14 of 143",
+      "note": "WJP Rule of Law Index 2025 overall score [@wjp2025ruleoflawindex]; in the 2026 index, released 21 October 2026, United Kingdom ranked 18 of 143 (the 2026 country releases give ranks only) [@wjp2026index].",
       "sources": [
-        "wjp2026index",
-        "wjp2025index"
+        "wjp2025ruleoflawindex",
+        "wjp2026index"
       ]
     },
     "wgi_political_stability": {
@@ -373,12 +373,12 @@
     "code": "IE",
     "name": "Ireland",
     "wjp_rule_of_law": {
-      "value": null,
-      "rank": 8,
-      "rank_of": 143,
-      "year": 2026,
-      "note": "WJP 2026 country releases give ranks, not scores",
+      "value": 0.82,
+      "year": 2025,
+      "rank": "8 of 143",
+      "note": "WJP Rule of Law Index 2025 overall score [@wjp2025ruleoflawindex]; in the 2026 index, released 21 October 2026, Ireland ranked 8 of 143 (the 2026 country releases give ranks only) [@wjp2026index].",
       "sources": [
+        "wjp2025ruleoflawindex",
         "wjp2026index"
       ]
     },
@@ -446,11 +446,12 @@
     "name": "Faroe Islands",
     "wjp_rule_of_law": {
       "value": null,
+      "year": 2025,
       "rank": null,
-      "rank_of": null,
-      "year": 2026,
-      "note": "Not covered by the WJP Rule of Law Index",
-      "sources": []
+      "note": "Not covered by the WJP Rule of Law Index 2025 or 2026; Denmark scored 0.90 and ranked 1st in 2025 [@wjp2025ruleoflawindex]",
+      "sources": [
+        "wjp2025ruleoflawindex"
+      ]
     },
     "wgi_political_stability": {
       "value": null,
@@ -518,11 +519,12 @@
     "name": "Switzerland",
     "wjp_rule_of_law": {
       "value": null,
+      "year": 2025,
       "rank": null,
-      "rank_of": null,
-      "year": 2026,
-      "note": "Not covered by the WJP Rule of Law Index",
-      "sources": []
+      "note": "Not covered by the WJP Rule of Law Index 2025 or 2026",
+      "sources": [
+        "wjp2025ruleoflawindex"
+      ]
     },
     "wgi_political_stability": {
       "value": 1.12,
@@ -588,12 +590,12 @@
     "code": "AT",
     "name": "Austria",
     "wjp_rule_of_law": {
-      "value": null,
-      "rank": 11,
-      "rank_of": 143,
-      "year": 2026,
-      "note": "WJP 2026 country releases give ranks, not scores",
+      "value": 0.79,
+      "year": 2025,
+      "rank": "12 of 143",
+      "note": "WJP Rule of Law Index 2025 overall score [@wjp2025ruleoflawindex]; in the 2026 index, released 21 October 2026, Austria ranked 11 of 143 (the 2026 country releases give ranks only) [@wjp2026index].",
       "sources": [
+        "wjp2025ruleoflawindex",
         "wjp2026index"
       ]
     },
@@ -662,12 +664,12 @@
     "code": "PT",
     "name": "Portugal",
     "wjp_rule_of_law": {
-      "value": null,
-      "rank": 27,
-      "rank_of": 143,
-      "year": 2026,
-      "note": "WJP 2026 country releases give ranks, not scores",
+      "value": 0.67,
+      "year": 2025,
+      "rank": "29 of 143",
+      "note": "WJP Rule of Law Index 2025 overall score [@wjp2025ruleoflawindex]; in the 2026 index, released 21 October 2026, Portugal ranked 27 of 143 (the 2026 country releases give ranks only) [@wjp2026index].",
       "sources": [
+        "wjp2025ruleoflawindex",
         "wjp2026index"
       ]
     },

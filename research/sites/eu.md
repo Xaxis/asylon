@@ -586,22 +586,23 @@ strong second-tier option if the site is chosen for fire first.
 
 ### 4.1 Country indicators
 
-| Country | WJP 2026 rank (of 143) | WGI political stability 2025 | IPRI 2025 | HAQ 2016 |
-|---|---|---|---|---|
-| Iceland | not covered | 1.32 | 7.523 | 97.1 |
-| Switzerland | not covered | 1.12 | 8.008 | 95.6 |
-| Norway | 2 | 1.08 | 7.347 | 96.6 |
-| Finland | 3 | 0.96 | 7.538 | 95.9 |
-| Sweden | 4 | 0.85 | 7.561 | 95.5 |
-| Ireland | 8 | 0.75 | 7.594 | 94.6 |
-| Portugal | 27 | 0.70 | 7.102 | 85.7 |
-| Austria | 11 | 0.53 | 7.741 | 93.9 |
-| United Kingdom | 18 | 0.29 | 7.438 | 90.5 |
-| Faroe Islands | not covered | not covered | not covered | not reported |
+| Country | WJP 2025 score (rank) | WJP 2026 rank | WGI political stability 2025 | IPRI 2025 | HAQ 2016 |
+|---|---|---|---|---|---|
+| Iceland | not covered | not covered | 1.32 | 7.523 | 97.1 |
+| Switzerland | not covered | not covered | 1.12 | 8.008 | 95.6 |
+| Norway | 0.89 (2) | 2 | 1.08 | 7.347 | 96.6 |
+| Finland | 0.87 (3) | 3 | 0.96 | 7.538 | 95.9 |
+| Sweden | 0.85 (4) | 4 | 0.85 | 7.561 | 95.5 |
+| Ireland | 0.82 (8) | 8 | 0.75 | 7.594 | 94.6 |
+| Portugal | 0.67 (29) | 27 | 0.70 | 7.102 | 85.7 |
+| Austria | 0.79 (12) | 11 | 0.53 | 7.741 | 93.9 |
+| United Kingdom | 0.78 (14) | 18 | 0.29 | 7.438 | 90.5 |
+| Faroe Islands | not covered | not covered | not covered | not covered | not reported |
 
-Sources: [@wjp2026index] [@worldbank2026wgi] [@pra2025ipri] [@gbd2018haq]. For comparison, the United
-States scored 7.655 on the 2025 IPRI [@pra2025ipri]. WJP's 2026 country releases give ranks but not
-scores.
+Sources: [@wjp2025ruleoflawindex] [@wjp2026index] [@worldbank2026wgi] [@pra2025ipri] [@gbd2018haq].
+WJP ranks are of 143 countries; its 2026 country releases give ranks but not scores, so the data file
+records the 2025 score. For comparison, the United States scored 0.68 (27th) on the 2025 WJP index
+[@wjp2025ruleoflawindex] and 7.655 on the 2025 IPRI [@pra2025ipri].
 
 On governance and healthcare all ten are strong, and the spread among them is smaller than the gap
 between any of them and most of the world. The deciding differences are elsewhere.

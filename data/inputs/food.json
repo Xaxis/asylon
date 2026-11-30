@@ -1,0 +1,3205 @@
+[
+  {
+    "id": "kcal_per_person_day",
+    "value": 2830,
+    "low": 2099,
+    "high": 3023,
+    "unit": "kcal/person/day",
+    "kind": "design",
+    "note": "Village mean food energy need, heavy physical work assumed. Weighted by the design age mix (0-4 7%, 5-13 12%, 14-18 6%, 19-64 65%, 65+ 10%): 0.07x1143 + 0.12x1985 + 0.06x2750 + 0.65x3266 + 0.10x2240 = 2830, with children, teens and 65+ at the DGA 'Active' level and adults 19-64 at FAO PAL 2.2. Low = everyone at DGA 'Moderately active' (0.07x1103 + 0.12x1750 + 0.06x2350 + 0.65x2264 + 0.10x1987 = 2099); high = adults at PAL 2.4, the FAO ceiling for sustained vigorous work, as the cold-winter heavy-work case (3023). Food eaten, before losses; pregnancy adds 340 to 452 and lactation 330 to 400 kcal/day per woman (DGA Table A2-3).",
+    "sources": [
+      "usda2020dga",
+      "fao2004energy",
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_kcal_age_0_4",
+    "value": 1143,
+    "low": 1103,
+    "high": 1143,
+    "unit": "kcal/person/day",
+    "kind": "estimate",
+    "note": "Ages 0-4. DGA 'Active' column (value and high) and 'Moderately active' (low), population-weighted by single year and sex (Census 2024). Ages 1 and 0 use the DGA Table A2-1 toddler mean (about 900 kcal) as a proxy; infant intake is partly the mother's lactation increment.",
+    "sources": [
+      "usda2020dga",
+      "fao2004energy",
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_kcal_age_5_13",
+    "value": 1985,
+    "low": 1750,
+    "high": 1985,
+    "unit": "kcal/person/day",
+    "kind": "estimate",
+    "note": "Ages 5-13. DGA 'Active' (value, high) and 'Moderately active' (low), population-weighted by single year and sex (Census 2024).",
+    "sources": [
+      "usda2020dga",
+      "fao2004energy",
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_kcal_age_14_18",
+    "value": 2750,
+    "low": 2350,
+    "high": 2750,
+    "unit": "kcal/person/day",
+    "kind": "estimate",
+    "note": "Ages 14-18. DGA 'Active' (value, high) and 'Moderately active' (low), population-weighted by single year and sex. Teen boys at 'Active' need 2,800 to 3,200 kcal/day.",
+    "sources": [
+      "usda2020dga",
+      "fao2004energy",
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_kcal_age_19_64",
+    "value": 3266,
+    "low": 2264,
+    "high": 3563,
+    "unit": "kcal/person/day",
+    "kind": "estimate",
+    "note": "Adults 19-64 doing heavy work. Value = FAO BMR equations (Table 5.2) at the DGA reference weights (70.0 kg men, 57.2 kg women) x PAL 2.2, population-weighted; e.g. a man of 30-60: (11.472x70 + 873.1) x 2.2 = 3687, a woman of 30-60: (8.126x57.2 + 845.6) x 2.2 = 2882. Low = DGA 'Moderately active' (2264); high = PAL 2.4 (3563).",
+    "sources": [
+      "usda2020dga",
+      "fao2004energy",
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_kcal_age_65plus",
+    "value": 2240,
+    "low": 1987,
+    "high": 2240,
+    "unit": "kcal/person/day",
+    "kind": "estimate",
+    "note": "Ages 65+. DGA 'Active' (value, high) and 'Moderately active' (low), population-weighted by single year and sex.",
+    "sources": [
+      "usda2020dga",
+      "fao2004energy",
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_pal_heavy_work",
+    "value": 2.2,
+    "low": 2.0,
+    "high": 2.4,
+    "unit": "ratio",
+    "kind": "spec",
+    "note": "Physical activity level (total energy expenditure / BMR) for a 'vigorous or vigorously active lifestyle' is 2.00-2.40 (FAO/WHO/UNU 2004 Table 5.3); values above 2.40 are difficult to maintain for long. FAO's own worked vigorous example uses 2.25 (70 kg man, 3,925 kcal/day). Moderately active is 1.70-1.99.",
+    "sources": [
+      "fao2004energy"
+    ],
+    "date": "2004"
+  },
+  {
+    "id": "need_cold_field_work_kcal_per_kg",
+    "value": 49,
+    "low": 41,
+    "high": 57,
+    "unit": "kcal/kg/day",
+    "kind": "measured",
+    "note": "Energy needs of troops working in arctic cold: 41 to 57 kcal/kg/day (3,100 to 3,900 kcal/day by food intake, 3,400 to 4,300 by doubly labeled water, for a 75 kg man); the military cold-weather ration standard is 4,500 kcal/day. Causes: clothing and boots that hobble movement, snow travel, shivering. This is an upper bound for villagers, who sleep warm; it checks the PAL 2.4 high case (a 70 kg man of 18-30 at PAL 2.4 needs 4,190 kcal, 60 kcal/kg). No source quantifying a cold uplift for people living in heated homes was found.",
+    "sources": [
+      "iom1996cold"
+    ],
+    "date": "1996"
+  },
+  {
+    "id": "need_age_share_0_4",
+    "value": 0.07,
+    "low": 0.055,
+    "high": 0.1,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Design share of village residents aged 0-4. The US resident population on 2024-07-01 was 0.055 in this band (Census Vintage 2024). A pioneering village is assumed to skew toward working-age adults and young families, with fewer people over 65 at founding; the range spans the US distribution and a younger founding group. The five shares sum to 1.",
+    "sources": [
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_age_share_5_13",
+    "value": 0.12,
+    "low": 0.108,
+    "high": 0.15,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Design share of village residents aged 5-13. The US resident population on 2024-07-01 was 0.108 in this band (Census Vintage 2024). A pioneering village is assumed to skew toward working-age adults and young families, with fewer people over 65 at founding; the range spans the US distribution and a younger founding group. The five shares sum to 1.",
+    "sources": [
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_age_share_14_18",
+    "value": 0.06,
+    "low": 0.04,
+    "high": 0.07,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Design share of village residents aged 14-18. The US resident population on 2024-07-01 was 0.065 in this band (Census Vintage 2024). A pioneering village is assumed to skew toward working-age adults and young families, with fewer people over 65 at founding; the range spans the US distribution and a younger founding group. The five shares sum to 1.",
+    "sources": [
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_age_share_19_64",
+    "value": 0.65,
+    "low": 0.59,
+    "high": 0.75,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Design share of village residents aged 19-64. The US resident population on 2024-07-01 was 0.592 in this band (Census Vintage 2024). A pioneering village is assumed to skew toward working-age adults and young families, with fewer people over 65 at founding; the range spans the US distribution and a younger founding group. The five shares sum to 1.",
+    "sources": [
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_age_share_65plus",
+    "value": 0.1,
+    "low": 0.05,
+    "high": 0.18,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Design share of village residents aged 65+. The US resident population on 2024-07-01 was 0.180 in this band (Census Vintage 2024). A pioneering village is assumed to skew toward working-age adults and young families, with fewer people over 65 at founding; the range spans the US distribution and a younger founding group. The five shares sum to 1.",
+    "sources": [
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "protein_g_per_person_day",
+    "value": 47,
+    "low": 45,
+    "high": 64,
+    "unit": "g/person/day",
+    "kind": "design",
+    "note": "Village mean protein need. Population-weighted RDA by band (DGA Appendix 1: 13 g at 1-3, 19 g at 4-8, 34 g at 9-13, 46/52 g at 14-18, 46/56 g for adults; 11 g infants): 0-4 13.8, 5-13 27.5, 14-18 49.1, 19-64 51.0 g, with 65+ at the PROT-AGE 1.1 g/kg (69.3 g). Mix: 0.07x13.8 + 0.12x27.5 + 0.06x49.1 + 0.65x51.0 + 0.10x69.3 = 47.3. Low = plain RDA for 65+ (45.4); high = 1.2 g/kg for all adults (PROT-AGE figure for active people, 64.4). Both diet options supply far more (about 33 g per 1,000 kcal, or 93 g at 2,830 kcal).",
+    "sources": [
+      "usda2020dga",
+      "bauer2013protage",
+      "census2025agesex"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "need_protein_rda_adult_g_per_kg",
+    "value": 0.8,
+    "low": 0.8,
+    "high": 0.81,
+    "unit": "g/kg/day",
+    "kind": "spec",
+    "note": "Adult protein RDA per kg body weight, implied by the DGA adult RDAs and reference weights: 56 g / 70.0 kg = 0.80 for men, 46 g / 57.2 kg = 0.80 to 0.81 for women. Matches the long-standing 0.8 g/kg adult RDA.",
+    "sources": [
+      "usda2020dga"
+    ],
+    "date": "2020-12"
+  },
+  {
+    "id": "need_protein_older_adult_g_per_kg",
+    "value": 1.1,
+    "low": 1.0,
+    "high": 1.2,
+    "unit": "g/kg/day",
+    "kind": "spec",
+    "note": "PROT-AGE recommendation for people over 65: at least 1.0 to 1.2 g/kg/day; 1.2 or more for those who exercise or are active; 1.2 to 1.5 for most with acute or chronic disease (not severe kidney disease).",
+    "sources": [
+      "bauer2013protage"
+    ],
+    "date": "2013-07"
+  },
+  {
+    "id": "diet_share_grains_plant_dairy_eggs",
+    "value": 0.326,
+    "low": null,
+    "high": null,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from whole grains (oats, barley, wheat) in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. EAT-Lancet gives no range for whole grains, so low and high are null.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_potatoes_roots_plant_dairy_eggs",
+    "value": 0.017,
+    "low": 0.0,
+    "high": 0.033,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from potatoes and other starchy roots in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. Low and high move this group across its EAT-Lancet range (others at reference) and renormalize.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_legumes_plant_dairy_eggs",
+    "value": 0.113,
+    "low": 0.0,
+    "high": 0.203,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from dry beans, peas, fava, lentils (soy included in EAT-Lancet legumes) in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. Low and high move this group across its EAT-Lancet range (others at reference) and renormalize.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_nuts_plant_dairy_eggs",
+    "value": 0.134,
+    "low": 0.0,
+    "high": 0.188,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from tree nuts, peanuts and oilseeds in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. Low and high move this group across its EAT-Lancet range (others at reference) and renormalize.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_vegetables_plant_dairy_eggs",
+    "value": 0.047,
+    "low": 0.032,
+    "high": 0.09,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from vegetables in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. Low and high move this group across its EAT-Lancet range (others at reference) and renormalize.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_fruit_plant_dairy_eggs",
+    "value": 0.042,
+    "low": 0.021,
+    "high": 0.062,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from fruit in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. Low and high move this group across its EAT-Lancet range (others at reference) and renormalize.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_fats_oils_plant_dairy_eggs",
+    "value": 0.195,
+    "low": 0.087,
+    "high": 0.317,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from added fats and oils (plant oils, butter, lard) in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. Low and high move this group across its EAT-Lancet range (others at reference) and renormalize.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_sugar_plant_dairy_eggs",
+    "value": 0.05,
+    "low": 0.0,
+    "high": 0.05,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from sugar and other sweeteners (honey would substitute) in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. Low and high move this group across its EAT-Lancet range (others at reference) and renormalize.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_dairy_plant_dairy_eggs",
+    "value": 0.066,
+    "low": 0.0,
+    "high": 0.124,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from dairy (as whole milk) in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. Low and high move this group across its EAT-Lancet range (others at reference) and renormalize.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_eggs_plant_dairy_eggs",
+    "value": 0.009,
+    "low": 0.0,
+    "high": 0.015,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from eggs in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. Low and high move this group across its EAT-Lancet range (others at reference) and renormalize.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_meat_plant_dairy_eggs",
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.048,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from meat, poultry and fish in diet (a), mostly plant with eggs and dairy: the EAT-Lancet 2025 planetary health diet in grams/day with meat, poultry and fish set to zero (inside its ranges), converted to kcal with USDA FoodData Central values for representative cool-climate foods; total 2,301 kcal before rescaling. Zero by definition (meat, poultry and fish at the bottom of their EAT-Lancet ranges); high 0.048 is the share if they are kept at EAT-Lancet reference amounts (poultry 30 g, red meat 15 g, fish 30 g).",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_share_grains_more_meat",
+    "value": 0.288,
+    "low": 0.221,
+    "high": 0.334,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from whole grains (oats, barley, wheat) in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_share_potatoes_roots_more_meat",
+    "value": 0.03,
+    "low": 0.022,
+    "high": 0.039,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from potatoes and other starchy roots in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_share_legumes_more_meat",
+    "value": 0.021,
+    "low": 0.008,
+    "high": 0.058,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from dry beans, peas, fava, lentils (soy included in EAT-Lancet legumes) in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_share_nuts_more_meat",
+    "value": 0.026,
+    "low": 0.014,
+    "high": 0.038,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from tree nuts, peanuts and oilseeds in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_share_vegetables_more_meat",
+    "value": 0.022,
+    "low": 0.018,
+    "high": 0.024,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from vegetables in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_share_fruit_more_meat",
+    "value": 0.037,
+    "low": 0.028,
+    "high": 0.045,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from fruit in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_share_fats_oils_more_meat",
+    "value": 0.191,
+    "low": 0.121,
+    "high": 0.255,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from added fats and oils (plant oils, butter, lard) in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_share_sugar_more_meat",
+    "value": 0.129,
+    "low": 0.098,
+    "high": 0.169,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from sugar and other sweeteners (honey would substitute) in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_share_dairy_more_meat",
+    "value": 0.11,
+    "low": 0.061,
+    "high": 0.174,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from dairy (as whole milk) in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_share_eggs_more_meat",
+    "value": 0.014,
+    "low": 0.011,
+    "high": 0.016,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from eggs in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_share_meat_more_meat",
+    "value": 0.133,
+    "low": 0.114,
+    "high": 0.149,
+    "unit": "fraction",
+    "kind": "design",
+    "note": "Share of calories from meat, poultry and fish in diet (b), more meat: today's diet in the site countries, from FAOSTAT food balance sheets 2022 (food supply kcal/capita/day), mean of US, Canada, Norway, Sweden, Finland, New Zealand, after dropping alcohol, stimulants, spices and miscellaneous and renormalizing. Low and high are the country minimum and maximum. Supply, not intake: it includes household waste, and its sugar and oil shares are higher than a village would choose.",
+    "sources": [
+      "fao2025fbs"
+    ],
+    "date": "2022"
+  },
+  {
+    "id": "diet_eatlancet_reference_kcal",
+    "value": 2416,
+    "low": 2301,
+    "high": 2416,
+    "unit": "kcal/person/day",
+    "kind": "estimate",
+    "note": "Check on the conversion: EAT-Lancet 2025 reference grams (vegetables 300, fruit 200, whole grains 210, nuts 50, legumes 75, starchy roots 50, dairy 250, poultry 30, red meat 15, fish 30, eggs 15, unsaturated oils 40, palm/coconut 6, lard/butter 5, sugar 30) times FoodData Central kcal/100 g give 2,416 kcal, matching the Commission's stated ~2,400 kcal, which supports reading the grams as raw or dry weights. Without meat, poultry and fish: 2,301 kcal.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "diet_protein_g_per_1000kcal_plant_dairy_eggs",
+    "value": 32.9,
+    "low": 32.9,
+    "high": 37.5,
+    "unit": "g/1000 kcal",
+    "kind": "estimate",
+    "note": "Protein density of diet (a): 75.6 g protein in 2,301 kcal = 32.9 g per 1,000 kcal (FoodData Central protein values); 37.5 with EAT-Lancet's meat and fish kept (90.5 g in 2,416 kcal). At 2,830 kcal/day this is about 93 g, twice the village protein need.",
+    "sources": [
+      "eat2025commission",
+      "usda2018srlegacy"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "nutr_potato_kcal_per_kg",
+    "value": 770,
+    "low": null,
+    "high": null,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Potatoes, flesh and skin, raw (FDC 170026), 77 kcal/100 g. Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_carrot_kcal_per_kg",
+    "value": 410,
+    "low": null,
+    "high": null,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Carrots, raw (FDC 170393). Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_beet_kcal_per_kg",
+    "value": 430,
+    "low": null,
+    "high": null,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Beets, raw (FDC 169145). Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_rutabaga_turnip_kcal_per_kg",
+    "value": 370,
+    "low": 280,
+    "high": 370,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Rutabagas, raw (FDC 168454) 37 kcal/100 g; turnips, raw (FDC 170465) 28 kcal/100 g as low. Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_parsnip_kcal_per_kg",
+    "value": 750,
+    "low": null,
+    "high": null,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Parsnips, raw (FDC 170417). Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_oats_kcal_per_kg",
+    "value": 3890,
+    "low": 3790,
+    "high": 3890,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Oats (FDC 169705, dehulled groats) 389 kcal/100 g; rolled oats (FDC 173904) 379 as low. Field yields are of hulled grain; a dehulling loss must be applied (hull fraction not sourced here). Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_barley_kcal_per_kg",
+    "value": 3540,
+    "low": 3520,
+    "high": 3540,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Barley, hulled (FDC 170283, outer hull removed) 354 kcal/100 g; pearled (FDC 170284) 352 as low. Field yields include the hull. Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_wheat_kcal_per_kg",
+    "value": 3290,
+    "low": 3290,
+    "high": 3400,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Wheat, hard red spring (FDC 168889) 329 kcal/100 g at 12.8% water; soft white (FDC 169720) 340 as high. Threshed grain is eaten as harvested. Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_dry_beans_kcal_per_kg",
+    "value": 3330,
+    "low": 3330,
+    "high": 3370,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Beans, kidney, mature seeds, raw (FDC 175193) 333 kcal/100 g; navy (FDC 173745) 337 as high. Dry, as harvested. Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_dry_peas_kcal_per_kg",
+    "value": 3640,
+    "low": null,
+    "high": null,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Peas, green, split, mature seeds, raw (FDC 172428). Dry, as harvested. Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_fava_kcal_per_kg",
+    "value": 3410,
+    "low": null,
+    "high": null,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Broadbeans (fava), mature seeds, raw (FDC 175205). Dry, as harvested. Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_cabbage_kcal_per_kg",
+    "value": 250,
+    "low": null,
+    "high": null,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Cabbage, raw (FDC 169975). Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_kale_kcal_per_kg",
+    "value": 350,
+    "low": null,
+    "high": null,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Kale, raw (FDC 168421). Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_winter_squash_kcal_per_kg",
+    "value": 340,
+    "low": 340,
+    "high": 450,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Squash, winter, all varieties, raw (FDC 170489) 34 kcal/100 g; butternut (FDC 169295) 45 as high. Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_lettuce_greens_kcal_per_kg",
+    "value": 150,
+    "low": 150,
+    "high": 230,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Lettuce, green leaf, raw (FDC 169249) 15 kcal/100 g; spinach, raw (FDC 168462) 23 as high. Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_apple_kcal_per_kg",
+    "value": 520,
+    "low": null,
+    "high": null,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Apples, raw, with skin (FDC 171688). Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_strawberry_kcal_per_kg",
+    "value": 320,
+    "low": null,
+    "high": null,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Strawberries, raw (FDC 167762). Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_raspberry_kcal_per_kg",
+    "value": 520,
+    "low": 520,
+    "high": 630,
+    "unit": "kcal/kg",
+    "kind": "measured",
+    "note": "Energy per kg of edible portion, raw (as eaten raw, after trimming; not cooked). Raspberries, raw (FDC 167755) 52 kcal/100 g; blueberries (FDC 171711) 57 and black currants (FDC 173963) 63 for comparison as high. Field yields are gross harvested weight, so trimming and storage losses apply on top.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_potato_protein_g_per_kg",
+    "value": 20.5,
+    "low": null,
+    "high": null,
+    "unit": "g/kg",
+    "kind": "measured",
+    "note": "Protein per kg of edible portion, raw. Potatoes, flesh and skin, raw (FDC 170026).",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_oats_protein_g_per_kg",
+    "value": 168.9,
+    "low": 131.5,
+    "high": 168.9,
+    "unit": "g/kg",
+    "kind": "measured",
+    "note": "Protein per kg of edible portion, raw. Oats groats (FDC 169705); rolled oats (FDC 173904) 13.15 g/100 g as low.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_barley_protein_g_per_kg",
+    "value": 124.8,
+    "low": 99.1,
+    "high": 124.8,
+    "unit": "g/kg",
+    "kind": "measured",
+    "note": "Protein per kg of edible portion, raw. Barley, hulled (FDC 170283); pearled (FDC 170284) as low.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_wheat_protein_g_per_kg",
+    "value": 154.0,
+    "low": 106.9,
+    "high": 154.0,
+    "unit": "g/kg",
+    "kind": "measured",
+    "note": "Protein per kg of edible portion, raw. Hard red spring (FDC 168889); soft white (FDC 169720) as low.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_dry_beans_protein_g_per_kg",
+    "value": 235.8,
+    "low": 223.3,
+    "high": 235.8,
+    "unit": "g/kg",
+    "kind": "measured",
+    "note": "Protein per kg of edible portion, raw. Kidney (FDC 175193); navy (FDC 173745) as low.",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_dry_peas_protein_g_per_kg",
+    "value": 231.2,
+    "low": null,
+    "high": null,
+    "unit": "g/kg",
+    "kind": "measured",
+    "note": "Protein per kg of edible portion, raw. Split peas, raw (FDC 172428).",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_fava_protein_g_per_kg",
+    "value": 261.2,
+    "low": null,
+    "high": null,
+    "unit": "g/kg",
+    "kind": "measured",
+    "note": "Protein per kg of edible portion, raw. Fava, mature seeds, raw (FDC 175205).",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_cabbage_protein_g_per_kg",
+    "value": 12.8,
+    "low": null,
+    "high": null,
+    "unit": "g/kg",
+    "kind": "measured",
+    "note": "Protein per kg of edible portion, raw. Cabbage, raw (FDC 169975).",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "nutr_kale_protein_g_per_kg",
+    "value": 29.2,
+    "low": null,
+    "high": null,
+    "unit": "g/kg",
+    "kind": "measured",
+    "note": "Protein per kg of edible portion, raw. Kale, raw (FDC 168421).",
+    "sources": [
+      "usda2018srlegacy"
+    ],
+    "date": "2018-04"
+  },
+  {
+    "id": "yield_field_potato_kg_ha",
+    "value": 33200,
+    "low": 27250,
+    "high": 48760,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "Value = mean of Maine (statewide, cool humid; 331.7 cwt/acre x 112.085 = 37,180 kg/ha, 2023-2025) and the 2019-2024 national means for Norway 30,050, Sweden 36,120 and Finland 29,330. Low = Norway 2023 (27,250, a poor year); high = Idaho irrigated (435 cwt = 48,760). Washington's irrigated Columbia Basin (625 cwt = 70,050) and New Zealand (50,890, FAO estimate) are higher but not representative of a low-input village.",
+    "sources": [
+      "nass2026cropan",
+      "fao2026qcl"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "yield_field_carrot_turnip_kg_ha",
+    "value": 43900,
+    "low": 26950,
+    "high": 68090,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "FAOSTAT 'carrots and turnips', 2019-2024. Value = Finland national mean 43,910 (boreal). Norway mean 30,220 (low year 26,950); Sweden mean 64,940 (high year 68,090); New Zealand 45,450 (FAO estimate). Use for carrots and, with caution, beets and rutabaga, which have no separate national series here.",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_oats_kg_ha",
+    "value": 3560,
+    "low": 1360,
+    "high": 5890,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "Hulled grain. Value = mean of Norway 4,020, Sweden 4,050, Finland 3,540 (FAOSTAT 2019-2024) and Maine 73.7 bu/acre x 35.87 = 2,640 (NASS 2023-2025). Low = Montana dryland 38 bu = 1,360; high = New Zealand 5,890. Dry years cut Nordic yields by a third (Norway 2023: 2,620).",
+    "sources": [
+      "fao2026qcl",
+      "nass2026cropan"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_barley_kg_ha",
+    "value": 3610,
+    "low": 2350,
+    "high": 7240,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "Grain with hull. Value = mean of Norway 4,170, Sweden 4,600, Finland 3,540 (FAOSTAT 2019-2024), Maine 63.0 bu x 53.80 = 3,390 and Alaska 43.7 bu x 53.80 = 2,350 (NASS 2023-2025, statewide). Low = Alaska; high = New Zealand 7,240. Idaho irrigated: 111 bu = 5,970.",
+    "sources": [
+      "fao2026qcl",
+      "nass2026cropan"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_wheat_kg_ha",
+    "value": 4040,
+    "low": 1910,
+    "high": 9600,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "Spring wheat where winters are harsh. Value = mean of Norway 4,370 and Finland 3,660 (FAOSTAT all wheat, 2019-2024) and NASS other-spring wheat for North Dakota 54.2 bu x 67.25 = 3,640 and Minnesota 66.5 bu = 4,470 (2023-2025). Low = Montana dryland spring wheat 28.3 bu = 1,910; high = New Zealand 9,600 (all wheat). Washington spring wheat 41 bu = 2,760.",
+    "sources": [
+      "fao2026qcl",
+      "nass2026cropan"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_dry_beans_kg_ha",
+    "value": 2630,
+    "low": 1940,
+    "high": 3070,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "NASS dry edible beans 2023-2025, lb/acre x 1.12085: Idaho 2,980, Washington 3,070, Minnesota 2,480, Michigan 2,700, North Dakota 1,940; value is their mean. No Nordic national series exists (Sweden's FAOSTAT row is empty), so treat dry beans as marginal in subarctic sites and prefer peas and fava there.",
+    "sources": [
+      "nass2026cropan",
+      "fao2026qcl"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "yield_field_dry_peas_kg_ha",
+    "value": 2410,
+    "low": 1250,
+    "high": 3520,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "Value = mean of Sweden 2,930 and Finland 2,660 (FAOSTAT 2019-2024) and NASS North Dakota 2,610, Washington 2,120, Montana 1,720 (2023-2025). Low = Norway 1,250 (partly FAO estimates); high = New Zealand 3,520 (FAO estimate). Peas suit short cool seasons well.",
+    "sources": [
+      "fao2026qcl",
+      "nass2026cropan"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_fava_kg_ha",
+    "value": 2380,
+    "low": 1300,
+    "high": 3510,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "FAOSTAT 'broad beans and horse beans, dry', 2019-2024: Sweden mean 2,940 (range 2,380-3,510), Finland mean 1,810 (1,300-2,330); value is their mean. Fava is the hardiest dry legume for cool, short seasons.",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_cabbage_kg_ha",
+    "value": 30270,
+    "low": 22140,
+    "high": 75330,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "FAOSTAT 'cabbages', 2019-2024: Norway 24,080, Sweden 30,300, Finland 36,440; value is their mean. Low = Norway 2024 (22,140); high = New Zealand 75,330 (FAO estimate, not official).",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_brassica_other_kg_ha",
+    "value": 10170,
+    "low": 5320,
+    "high": 13830,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "Other brassicas, FAOSTAT 'cauliflowers and broccoli' (heads only), 2019-2024: Norway 11,750, Sweden 11,500, Finland 7,250; value is their mean. Low = Finland worst year; high = New Zealand 13,830 (FAO estimate). Kale has no national series; leafy kale yields are not covered here.",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_winter_squash_kg_ha",
+    "value": 24510,
+    "low": 19210,
+    "high": 32910,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "FAOSTAT 'pumpkins, squash and gourds', 2019-2024: Sweden 24,660, Finland 24,360; value is their mean. Low = New Zealand (19,210 to 20,130, FAO estimate); high = Sweden 2022 (32,910). Expect less in subarctic sites.",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_lettuce_greens_kg_ha",
+    "value": 20650,
+    "low": 11340,
+    "high": 26740,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "FAOSTAT 'lettuce and chicory', 2019-2024: Norway 21,910, Sweden 14,130, Finland 25,930; value is their mean, per crop (several plantings a season are possible). Low = Sweden 2023; high = New Zealand 26,740 (FAO estimate).",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_apple_kg_ha",
+    "value": 14550,
+    "low": 7810,
+    "high": 58790,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "FAOSTAT 'apples', 2019-2024: Norway 10,940, Finland 12,260, Sweden 20,460; value is their mean. Low = Norway 2020; high = New Zealand 58,790 (FAO estimate).",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_apple_bushels_per_tree",
+    "value": 2.5,
+    "low": 2.0,
+    "high": 10.0,
+    "unit": "bushels/tree",
+    "kind": "spec",
+    "note": "University of Minnesota Extension (zone 3-4): dwarf trees produce 2 to 3 bushels per tree and bear 2 to 3 years after planting; standard trees up to 10 bushels but can take up to 8 years. Spacing 6-10 ft dwarf, 12-15 ft semi-dwarf, 20-25 ft standard. Bushel weight not converted here (not sourced).",
+    "sources": [
+      "umn2026apples"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "yield_field_strawberry_kg_ha",
+    "value": 6330,
+    "low": 3360,
+    "high": 14950,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "FAOSTAT 'strawberries', 2019-2024: Norway 6,780, Sweden 8,370, Finland 3,840; value is their mean. Low = Finland 2024; high = New Zealand 14,950 (FAO estimate).",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_raspberry_kg_ha",
+    "value": 4860,
+    "low": 3470,
+    "high": 7430,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "FAOSTAT 'raspberries', 2019-2024: Norway 6,500, Sweden 4,060, Finland 4,000; value is their mean. Low = Finland 2024; high = Norway 2023. High tunnels give two to three times the field yield (see gh_berry_tunnel_to_field_ratio).",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_blueberry_kg_ha",
+    "value": 2000,
+    "low": 1150,
+    "high": 4870,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "FAOSTAT 'blueberries', 2019-2024: Norway 1,910, Sweden 2,150, Finland 1,930; value is their mean. Low = Norway 2020; high = New Zealand 4,870 (FAO estimate).",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_currant_kg_ha",
+    "value": 1330,
+    "low": 550,
+    "high": 7840,
+    "unit": "kg/ha",
+    "kind": "measured",
+    "note": "FAOSTAT 'currants', 2019-2024: Norway 2,010, Sweden 910, Finland 1,070; value is their mean. Low = Sweden 2023; high = New Zealand 7,840 (FAO estimate). Haskap: no yield figure found.",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "yield_field_organic_factor",
+    "value": 0.81,
+    "low": 0.77,
+    "high": 0.92,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Organic or low-input yield as a fraction of conventional: a meta-analysis of 115 studies found organic yields 19.2% (+/-3.7%) lower (0.81, range 0.77 to 0.85); with multi-cropping or rotations the gap shrank to 9 +/- 4% and 8 +/- 5% (about 0.91 to 0.92). The national and state averages above are mostly conventional; multiply by this for an organic village.",
+    "sources": [
+      "ponisio2015diversification"
+    ],
+    "date": "2015-01"
+  },
+  {
+    "id": "yield_intensive_potato_kg_m2",
+    "value": 4.88,
+    "low": 3.52,
+    "high": 9.76,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 100-200 lb/100 ft2 x 0.04882 = 4.88-9.76 kg/m2 per crop; most growers come close to the low end, used as value. Low = the US average yield in the same table (72 lb/100 ft2 = 3.52 kg/m2). Ecology Action's diet worksheet implies about 10.0 kg/m2 at 'intermediate' yields (12.2 beds of 100 ft2 feed 2,400 kcal/day for a year), matching the top of the range. Willits, California figures; expect fewer crops per year in cool sites.",
+    "sources": [
+      "conner2020vegetables",
+      "ecologyaction2006diet"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_carrot_kg_m2",
+    "value": 4.88,
+    "low": 3.91,
+    "high": 7.32,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 100-150 lb/100 ft2 x 0.04882 = 4.88-7.32 kg/m2 per crop; most growers come close to the low end, used as value. Low = the US average yield in the same table (80 lb/100 ft2 = 3.91 kg/m2). Ecology Action's worksheet implies 7.7 kg/m2 at intermediate yields (30.0 beds for 2,400 kcal/day).",
+    "sources": [
+      "conner2020vegetables",
+      "ecologyaction2006diet"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_beet_kg_m2",
+    "value": 2.69,
+    "low": 1.56,
+    "high": 5.37,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 55-110 lb/100 ft2 x 0.04882 = 2.69-5.37 kg/m2 per crop; most growers come close to the low end, used as value. Low = the US average yield in the same table (32 lb/100 ft2 = 1.56 kg/m2). Ecology Action's worksheet implies 5.4 kg/m2 at intermediate yields (40.8 beds for 2,400 kcal/day).",
+    "sources": [
+      "conner2020vegetables",
+      "ecologyaction2006diet"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_cabbage_kg_m2",
+    "value": 4.69,
+    "low": 3.56,
+    "high": 9.33,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 96-191 lb/100 ft2 x 0.04882 = 4.69-9.33 kg/m2 per crop; most growers come close to the low end, used as value. Low = the US average yield in the same table (73 lb/100 ft2 = 3.56 kg/m2). Use for cabbage and other heading brassicas; no kale figure found.",
+    "sources": [
+      "conner2020vegetables"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_lettuce_greens_kg_m2",
+    "value": 6.59,
+    "low": 2.25,
+    "high": 9.86,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 135-202 lb/100 ft2 x 0.04882 = 6.59-9.86 kg/m2 per crop; most growers come close to the low end, used as value. Low = the US average yield in the same table (46 lb/100 ft2 = 2.25 kg/m2). Leaf lettuce.",
+    "sources": [
+      "conner2020vegetables"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_winter_squash_kg_m2",
+    "value": 2.44,
+    "low": 2.44,
+    "high": 4.88,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 50-100 lb/100 ft2 x 0.04882 = 2.44-4.88 kg/m2 per crop; most growers come close to the low end, used as value. The US average in the same table (50 lb/100 ft2 = 2.44 kg/m2) is not below the Biointensive low end. ",
+    "sources": [
+      "conner2020vegetables"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_wheat_kg_m2",
+    "value": 0.195,
+    "low": 0.195,
+    "high": 0.488,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 4-10 lb/100 ft2 x 0.04882 = 0.195-0.488 kg/m2 per crop; most growers come close to the low end, used as value. The US average in the same table (6 lb/100 ft2 = 0.293 kg/m2) is not below the Biointensive low end. That is 1,950 to 4,880 kg/ha: hand-scale grain is not more productive per area than field grain; Biointensive grows it mainly for compost carbon.",
+    "sources": [
+      "conner2020grains"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_oats_kg_m2",
+    "value": 0.146,
+    "low": 0.146,
+    "high": 0.342,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 3-7 lb/100 ft2 x 0.04882 = 0.146-0.342 kg/m2 per crop; most growers come close to the low end, used as value. The US average in the same table (5 lb/100 ft2 = 0.244 kg/m2) is not below the Biointensive low end. Hulled grain.",
+    "sources": [
+      "conner2020grains"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_barley_kg_m2",
+    "value": 0.244,
+    "low": 0.244,
+    "high": 0.488,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 5-10 lb/100 ft2 x 0.04882 = 0.244-0.488 kg/m2 per crop; most growers come close to the low end, used as value. The US average in the same table (7 lb/100 ft2 = 0.342 kg/m2) is not below the Biointensive low end. ",
+    "sources": [
+      "conner2020grains"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_dry_beans_kg_m2",
+    "value": 0.195,
+    "low": 0.195,
+    "high": 0.488,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 4-10 lb/100 ft2 x 0.04882 = 0.195-0.488 kg/m2 per crop; most growers come close to the low end, used as value. The US average in the same table (4 lb/100 ft2 = 0.195 kg/m2) is not below the Biointensive low end. Black, white, kidney and pinto beans share this range. Ecology Action's worksheet implies about 0.50 kg/m2 at intermediate yields (56.8 beds for 2,400 kcal/day).",
+    "sources": [
+      "conner2020legumes",
+      "ecologyaction2006diet"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_fava_kg_m2",
+    "value": 0.244,
+    "low": 0.244,
+    "high": 0.439,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 5-9 lb/100 ft2 x 0.04882 = 0.244-0.439 kg/m2 per crop; most growers come close to the low end, used as value. The US average in the same table (5 lb/100 ft2 = 0.244 kg/m2) is not below the Biointensive low end. Dry fava.",
+    "sources": [
+      "conner2020legumes"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_strawberry_kg_m2",
+    "value": 1.95,
+    "low": null,
+    "high": 3.91,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner claim (Jeavons, Grow Biointensive), not a trial. Biointensive range 40-80 lb/100 ft2 x 0.04882 = 1.95-3.91 kg/m2 per crop; most growers come close to the low end, used as value. The same table gives a US average of 102 lb/100 ft2, above the Biointensive range, so treat this as a floor, not a gain.",
+    "sources": [
+      "conner2025fruit"
+    ],
+    "date": "2020-11"
+  },
+  {
+    "id": "yield_intensive_parsnip_kg_m2",
+    "value": 11.6,
+    "low": null,
+    "high": null,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner figure derived from Ecology Action's diet worksheet (intermediate Biointensive yields, Willits, California): 10.8 beds of 100 ft2 supply 2,400 kcal/day for a year, so 876,000 kcal / (10.8 x 9.29 m2) = 8,730 kcal/m2, / 750 kcal/kg = 11.6 kg/m2. Single derived figure, no range given.",
+    "sources": [
+      "ecologyaction2006diet",
+      "usda2018srlegacy"
+    ],
+    "date": "2006-02"
+  },
+  {
+    "id": "yield_intensive_rutabaga_kg_m2",
+    "value": 19.0,
+    "low": null,
+    "high": null,
+    "unit": "kg/m2",
+    "kind": "estimate",
+    "note": "Practitioner figure derived from Ecology Action's diet worksheet: 13.4 beds supply 2,400 kcal/day for a year, assuming two crops a year or twice intermediate yield; 876,000 / (13.4 x 9.29) = 7,040 kcal/m2, / 370 kcal/kg = 19.0 kg/m2, so about 9.5 kg/m2 per single crop. Single derived figure.",
+    "sources": [
+      "ecologyaction2006diet",
+      "usda2018srlegacy"
+    ],
+    "date": "2006-02"
+  },
+  {
+    "id": "gh_tunnel_tomato_yield_kg_m2",
+    "value": 14.2,
+    "low": 14.1,
+    "high": 14.3,
+    "unit": "kg/m2",
+    "kind": "measured",
+    "note": "Unheated 20x100 ft high tunnel, central New York (zone 5): 5,869 lb (2008) and 5,780 lb (2009) of tomatoes from 400 plants on 2,000 ft2, i.e. 2.93 and 2.89 lb/ft2 x 4.882 = 14.3 and 14.1 kg/m2 of tunnel floor over a 14-week harvest (variety trial; about a quarter were culls). No paired field figure in the source; Cornell says tunnel tomatoes grow faster, yield more and are planted about a month earlier.",
+    "sources": [
+      "cornell2009tomatobudget",
+      "cornell2026tomatoes"
+    ],
+    "date": "2009"
+  },
+  {
+    "id": "gh_winter_greens_yield_kg_m2",
+    "value": 1.82,
+    "low": 1.22,
+    "high": 2.44,
+    "unit": "kg/m2",
+    "kind": "measured",
+    "note": "Unheated high tunnel winter greens, central New York. Value: 893 lb from a 2,400 ft2 tunnel over a 20-week winter harvest (2009 budget), 0.372 lb/ft2 = 1.82 kg/m2. Cornell guidance: about 0.25 lb/ft2 of hardy salad mix (1.22 kg/m2, low) and 0.5 lb/ft2 of spinach (2.44 kg/m2, high) over three cuttings from December to April.",
+    "sources": [
+      "cornell2009greensbudget",
+      "cornell2026greens"
+    ],
+    "date": "2009"
+  },
+  {
+    "id": "gh_winter_low_light_daylength_h",
+    "value": 10,
+    "low": null,
+    "high": null,
+    "unit": "hours",
+    "kind": "measured",
+    "note": "Cornell: growth of tunnel greens nearly stops between the end of December and the beginning of February, when day length is under 10 hours; winter harvest depends on greens 'banked' in late fall. At 60 to 65 degrees latitude (southern Alaska, Trondelag, Savo) days stay under 10 hours for several months, so winter tunnels there mostly hold crops rather than grow them.",
+    "sources": [
+      "cornell2026greens"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gh_berry_tunnel_to_field_ratio",
+    "value": 2.5,
+    "low": 2.0,
+    "high": 3.0,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "Cornell and Penn State: raspberry and blackberry yields in high tunnels can be two to three times field yields, with larger berries; Northeast US.",
+    "sources": [
+      "cornell2026bramble"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gh_season_extension_spring_weeks",
+    "value": 5,
+    "low": 2,
+    "high": 6,
+    "unit": "weeks",
+    "kind": "estimate",
+    "note": "Earlier start under an unheated high tunnel. Tunnel raspberries begin in May instead of mid-June (about 4 to 6 weeks, Northeast US); tunnel tomatoes are transplanted about one month before field tomatoes (central New York). Low = Fairbanks, Alaska, where tunnel fruit trees bloomed and fruited 'more than two weeks' earlier (preliminary).",
+    "sources": [
+      "cornell2026bramble",
+      "cornell2026tomatoes",
+      "uaf2009hightunnel"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gh_season_extension_fall_weeks",
+    "value": 6,
+    "low": 4,
+    "high": 8,
+    "unit": "weeks",
+    "kind": "estimate",
+    "note": "Later finish under an unheated high tunnel: field raspberries usually end in early October, tunnel growers keep picking through November (about 4 to 8 weeks, Northeast US). Hardy greens go on through winter (gh_winter_greens_yield_kg_m2).",
+    "sources": [
+      "cornell2026bramble"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gh_row_cover_warmth_degc",
+    "value": 4.2,
+    "low": 2.8,
+    "high": 5.6,
+    "unit": "degC",
+    "kind": "measured",
+    "note": "A medium-weight row cover on hoops inside a tunnel gives 5 to 10 F (2.8 to 5.6 C) of protection, more on colder nights; two layers of inflated poly are described as 40% warmer than one at a 10% loss of light.",
+    "sources": [
+      "cornell2026greens"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gh_high_tunnel_kit_cost_usd_per_ft2",
+    "value": 4.16,
+    "low": 4.09,
+    "high": 5.61,
+    "unit": "USD/ft2",
+    "kind": "price",
+    "note": "Ledgewood Farm (New Hampshire) 2026 list prices, seen 2026-11, complete package of frame, crossties, roll-up sides and one layer of poly: 30x72 ft $8,984 / 2,160 ft2 = $4.16 (value); 30x96 ft $11,778 / 2,880 = $4.09 (low); 17x48 ft $4,581 / 816 = $5.61 (high); double poly adds about $0.25 to 0.45/ft2. End walls, doors, delivery, site work and labor are not listed. One vendor only.",
+    "sources": [
+      "ledgewood2026prices"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gh_poly_film_cost_usd_per_ft2",
+    "value": 0.15,
+    "low": 0.15,
+    "high": 0.16,
+    "unit": "USD/ft2",
+    "kind": "price",
+    "note": "Four-year greenhouse film, Ledgewood Farm 2026 list, seen 2026-11: clear $0.15/ft2, infrared $0.16/ft2.",
+    "sources": [
+      "ledgewood2026prices"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gh_poly_film_life_years",
+    "value": 4,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "Greenhouse poly film sold as four-year film; Cornell's high tunnel budgets also depreciate plastic over 4 years (frame over 10).",
+    "sources": [
+      "ledgewood2026prices",
+      "cornell2009tomatobudget"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "gh_frame_life_years",
+    "value": 10,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "assumption",
+    "note": "Depreciation life Cornell's high tunnel enterprise budgets assume for the frame; steel frames often last longer, so this is conservative.",
+    "sources": [
+      "cornell2009tomatobudget"
+    ],
+    "date": "2009"
+  },
+  {
+    "id": "gh_eqip_payment_rate_usd_per_ft2",
+    "value": 5.83,
+    "low": 4.91,
+    "high": 10.28,
+    "unit": "USD/ft2",
+    "kind": "price",
+    "note": "NRCS practice 325 (High Tunnel System) payment rates as a cost proxy. Value: FY2025 RCPP project 2888 schedule, 'Gothic for Snow and Wind' $5.83/ft2 ($6.99 historically underserved); high: the small Gothic snow-and-wind scenario $10.28/ft2. Low: West Virginia FY2026 AMA schedule, enclosed tunnel $4.91/ft2 plus a $5,470 base payment per tunnel (gh_eqip_base_payment_usd). Rates vary by state and year; no northern-state schedule was found.",
+    "sources": [
+      "nrcs2025rcpp2888",
+      "nrcs2026wvama"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "gh_eqip_base_payment_usd",
+    "value": 5470,
+    "low": 5470,
+    "high": 6564,
+    "unit": "USD",
+    "kind": "price",
+    "note": "West Virginia FY2026 AMA payment schedule, practice 325 enclosed high tunnel base cost per tunnel ($5,470.02; $6,564.02 for historically underserved), paid in addition to $4.91 or $5.90 per ft2. Example: a 30x72 ft tunnel = 5,470 + 4.91 x 2,160 = $16,076, or $7.44/ft2.",
+    "sources": [
+      "nrcs2026wvama"
+    ],
+    "date": "2026-02"
+  },
+  {
+    "id": "gh_subarctic_tunnel_tree_survival",
+    "value": 0.8,
+    "low": 0.45,
+    "high": 0.8,
+    "unit": "fraction",
+    "kind": "measured",
+    "note": "Fairbanks, Alaska (interior, about -50 F in January 2009): 80% of fruit trees inside high tunnels survived two winters versus 68% of outside trees after one winter and 45% after two. Winter soil inside the tunnels was colder (less snow cover). Preliminary extension report.",
+    "sources": [
+      "uaf2009hightunnel"
+    ],
+    "date": "2009-09"
+  },
+  {
+    "id": "land_per_person_acres_plant_dairy_eggs",
+    "value": 0.346,
+    "low": 0.321,
+    "high": 0.519,
+    "unit": "acres/person",
+    "kind": "measured",
+    "note": "Peters et al. 2016, US land base: the three vegetarian diets (ovo-lacto, lacto, vegan) need 0.13 to 0.14 ha/person/year; value = ovo-lacto 0.14 ha x 2.4711 = 0.346 acres, low 0.13 x 2.4711 = 0.321. High = Nordic organic vision (Karlsson et al. 2018: 0.21 ha arable per diet, little meat, organic yields) 0.21 x 2.4711 = 0.519. Peters' diets supply 2,153 kcal/day; scale by village kcal (x 2830/2153 = 1.31 for heavy work). Includes losses and processing; cool-climate yields are lower than the US mean.",
+    "sources": [
+      "peters2016carrying",
+      "karlsson2018nordic"
+    ],
+    "date": "2016-07"
+  },
+  {
+    "id": "land_per_person_acres_more_meat",
+    "value": 2.3,
+    "low": 2.13,
+    "high": 2.67,
+    "unit": "acres/person",
+    "kind": "measured",
+    "note": "Peters et al. 2016: the 100% healthy omnivorous diet (DGA 2010 pattern with meat) needs 0.93 ha/person/year x 2.4711 = 2.30 acres; the current US baseline diet 1.08 ha = 2.67 acres (high). Low = the highest-meat diets in Peters et al. 2007 for New York State, 0.86 ha = 2.13 acres. Most of the difference is grazing land (0.10 to 0.74 ha/person across meat diets), which in Peters 2016 is low-yield non-arable range; good humid pasture needs less.",
+    "sources": [
+      "peters2016carrying",
+      "peters2007testing"
+    ],
+    "date": "2016-07"
+  },
+  {
+    "id": "land_per_person_acres_low_meat",
+    "value": 0.618,
+    "low": 0.346,
+    "high": 2.3,
+    "unit": "acres/person",
+    "kind": "measured",
+    "note": "Peters et al. 2016: the 20% healthy omnivorous diet (one meal in five includes meat, the rest ovo-lacto vegetarian) needs 0.25 ha x 2.4711 = 0.618 acres/person/year. Range spans the vegetarian (0.346) and full omnivorous (2.30) diets; land drops steeply as meat falls.",
+    "sources": [
+      "peters2016carrying"
+    ],
+    "date": "2016-07"
+  },
+  {
+    "id": "land_per_person_acres_intensive_min",
+    "value": 0.0918,
+    "low": 0.023,
+    "high": 0.297,
+    "unit": "acres/person",
+    "kind": "estimate",
+    "note": "Practitioner claim, not a study: Ecology Action says a beginner Grow Biointensive grower with improving soil can raise a nutritionally complete diet for one person, its compost crops and some income crops on about 4,000 ft2 (4,000 / 43,560 = 0.0918 acres, value), 2,000 ft2 at intermediate level, and perhaps 1,000 ft2 (0.023 acres, low) at advanced level after years of soil building, all in Willits, California. High = Peters et al. 2016 cultivated cropland for the lacto-vegetarian diet at US field yields, 0.12 ha x 2.4711 = 0.297 acres. Expect the beginner figure or more in short-season sites.",
+    "sources": [
+      "ecologyaction2019tenbed",
+      "peters2016carrying"
+    ],
+    "date": "2019"
+  },
+  {
+    "id": "land_per_person_acres_nordic_organic",
+    "value": 0.519,
+    "low": null,
+    "high": null,
+    "unit": "acres/person",
+    "kind": "measured",
+    "note": "Karlsson et al. 2018: a Nordic organic, local food vision with livestock limited to by-products and grass-clover leys (meat down 81% from today) uses 0.21 ha of arable land per diet per year (0.21 x 2.4711 = 0.519 acres) and could feed about 37 million people from Nordic land. Arable land only.",
+    "sources": [
+      "karlsson2018nordic"
+    ],
+    "date": "2018-10"
+  },
+  {
+    "id": "land_peters2016_diet_kcal_basis",
+    "value": 2153,
+    "low": 2153,
+    "high": 2844,
+    "unit": "kcal/person/day",
+    "kind": "spec",
+    "note": "Energy content of the healthy diet scenarios in Peters et al. 2016 (Table 3: 2,153 to 2,154 kcal/day; the baseline diet is 2,844). Divide village kcal by this to scale the land_per_person figures.",
+    "sources": [
+      "peters2016carrying"
+    ],
+    "date": "2016-07"
+  },
+  {
+    "id": "live_hen_eggs_per_year",
+    "value": 260,
+    "low": 220,
+    "high": 299,
+    "unit": "eggs/hen/year",
+    "kind": "measured",
+    "note": "Eggs per hen housed in the first laying year. Penn State small-flock budget: 1,083 dozen from 50 hens in 52 weeks of lay = 260 per hen. Range from FAOSTAT eggs per laying hen 2019-2024: United Kingdom 220 (2022) to New Zealand 299 (2024); Norway 258-268. Heritage breeds and unlit winter coops in the north lay fewer.",
+    "sources": [
+      "psu2023poultry",
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "live_hen_feed_kg_per_year",
+    "value": 43,
+    "low": 42,
+    "high": 44,
+    "unit": "kg feed/hen/year",
+    "kind": "spec",
+    "note": "Hy-Line Brown in alternative (cage-free, free-range) systems eats 115.7-120.6 g per day from 19 to 100 weeks: x 365 = 42.2-44.0 kg per year of complete layer feed. Breeder spec for a commercial hybrid; small flocks in cold barns waste more feed and eat more to stay warm. Feed conversion 2.24-2.34 kg feed per kg eggs (20-100 weeks); 140 days from hatch to 50 percent lay.",
+    "sources": [
+      "hyline2026brownalt"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_hen_kcal_per_year",
+    "value": 18590,
+    "low": 15730,
+    "high": 21379,
+    "unit": "kcal/hen/year",
+    "kind": "estimate",
+    "note": "260 eggs x 0.050 kg edible per large egg x 1,430 kcal/kg (FDC 171287, egg whole raw, 143 kcal/100 g) = 18,590. Low 220 eggs = 15,730; high 299 = 21,379.",
+    "sources": [
+      "psu2023poultry",
+      "fao2026qcl",
+      "usda2018srlegacy"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_hen_protein_g_per_year",
+    "value": 1633,
+    "low": 1382,
+    "high": 1878,
+    "unit": "g protein/hen/year",
+    "kind": "estimate",
+    "note": "260 eggs x 0.050 kg x 125.6 g/kg (FDC 171287, 12.56 g/100 g) = 1,633. Low 220 eggs = 1,382; high 299 = 1,878.",
+    "sources": [
+      "psu2023poultry",
+      "fao2026qcl",
+      "usda2018srlegacy"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_broiler_days_to_slaughter",
+    "value": 56,
+    "low": 56,
+    "high": 84,
+    "unit": "days",
+    "kind": "spec",
+    "note": "Conventional (Cornish Cross type) meat birds slaughtered at 8 weeks; slow-growing pasture types at 12 weeks (84 days), both to about 5 lb dressed (Penn State budgets).",
+    "sources": [
+      "psu2023poultry"
+    ],
+    "date": "2023"
+  },
+  {
+    "id": "live_broiler_carcass_kg",
+    "value": 2.27,
+    "low": 1.52,
+    "high": 2.27,
+    "unit": "kg carcass/bird",
+    "kind": "measured",
+    "note": "Penn State budgets: 5 lb (2.27 kg) dressed per bird at 8 weeks (conventional) or 12 weeks (slow-growing). FAOSTAT average chicken carcass weight 2019-2024 runs 1.43-1.52 kg in Norway to 2.1 kg in the US, so 2.27 is the top of normal practice.",
+    "sources": [
+      "psu2023poultry",
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "live_broiler_feed_per_kg_carcass",
+    "value": 2.55,
+    "low": 2.55,
+    "high": 3.83,
+    "unit": "kg feed/kg carcass",
+    "kind": "estimate",
+    "note": "Conventional: 600 lb feed / (47 birds x 5 lb dressed) = 2.55. Slow-growing: 900 / 235 = 3.83 (Penn State, which also puts slow-growing birds at 25 percent higher cost). Per bird started: 5.44 kg (conventional) or 8.16 kg (slow-growing).",
+    "sources": [
+      "psu2023poultry"
+    ],
+    "date": "2023"
+  },
+  {
+    "id": "live_broiler_kcal_per_bird",
+    "value": 3134,
+    "low": 2101,
+    "high": 3134,
+    "unit": "kcal/bird",
+    "kind": "estimate",
+    "note": "2.27 kg carcass x 1,382 kcal/kg (food-balance factor, bone in) = 3,134 kcal; protein 2.27 x 167 = 379 g per bird. Low uses a 1.52 kg carcass (Norway average) = 2,101. Same per bird for slow-growing types at the same dressed weight; they cost more feed, not less food. Factor 1,382 kcal/kg is the median implied by FAOSTAT food balances 2020-2022 for poultry meat (carcass basis) in Norway, Finland, Sweden, New Zealand, Canada, US (range 1,351-1,417; protein 167 g/kg).",
+    "sources": [
+      "psu2023poultry",
+      "fao2026fbs",
+      "fao2026qcl"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_goat_milk_l_per_year",
+    "value": 731,
+    "low": 558,
+    "high": 1196,
+    "unit": "L/doe/year",
+    "kind": "estimate",
+    "note": "Penn State per-doe budget: 15 cwt sold + 1.6 cwt fed to kids = 1,660 lb (753 kg); / 1.03 kg/L (8.6 lb per gallon) = 731 L. Low: Norway national average 575 kg per milking goat (FAOSTAT 2023) = 558 L. High: 2019 DHIR Alpine average 2,715 lb (1,232 kg) = 1,196 L. Nigerian Dwarf averages 795 lb (350 L); Nubian 2,018 lb. Average lactation 284 days.",
+    "sources": [
+      "psu2022dairygoat",
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "live_goat_concentrate_kg_per_year",
+    "value": 386,
+    "low": 386,
+    "high": 404,
+    "unit": "kg concentrate/doe/year",
+    "kind": "spec",
+    "note": "Penn State budget: 8.5 cwt (850 lb, 386 kg) grain mix per doe including her replacement, plus 0.4 cwt for kids sold at 30 lb (total 404 kg). Rule of thumb 1 lb grain per 2.5-3 lb milk for high producers.",
+    "sources": [
+      "psu2022dairygoat"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "live_goat_hay_t_per_year",
+    "value": 0.82,
+    "low": 0.82,
+    "high": null,
+    "unit": "t hay/doe/year",
+    "kind": "spec",
+    "note": "Penn State budget: 0.9 short ton (0.82 t) of hay per doe per year, assuming pasture is available in season (Pennsylvania). A longer northern winter needs more; see live_sheep_goat_hay_kg_per_day.",
+    "sources": [
+      "psu2022dairygoat"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "live_goat_kcal_per_year",
+    "value": 519570,
+    "low": 396750,
+    "high": 849735,
+    "unit": "kcal/doe/year",
+    "kind": "estimate",
+    "note": "753 kg milk x 690 kcal/kg (FDC 171278, goat milk, 69 kcal/100 g) = 519,570. Low 575 kg = 396,750; high 1,232 kg = 849,735 (DHIR Alpine). Kid meat not counted.",
+    "sources": [
+      "psu2022dairygoat",
+      "fao2026qcl",
+      "usda2018srlegacy"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_goat_protein_g_per_year",
+    "value": 26807,
+    "low": 20470,
+    "high": 43841,
+    "unit": "g protein/doe/year",
+    "kind": "estimate",
+    "note": "753 kg x 35.6 g/kg (FDC 171278, 3.56 g/100 g) = 26,807. Low 575 kg = 20,470; high 1,232 kg = 43,841.",
+    "sources": [
+      "psu2022dairygoat",
+      "fao2026qcl",
+      "usda2018srlegacy"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_pasture_au_per_acre_cool_humid",
+    "value": 0.74,
+    "low": 0.57,
+    "high": 1.0,
+    "unit": "animal units/acre",
+    "kind": "estimate",
+    "note": "Pennsylvania 1.0 AU/acre scaled by other-hay yield as a proxy for forage growth: Maine 1.8 t/acre / Pennsylvania 2.42 (2023-2025 mean) = 0.74; Alaska 1.38 / 2.42 = 0.57. A proxy only: grazing season length and soils matter as much as hay yield. Reference: Penn State says most Pennsylvania pastures carry 1 AU (1,000 lb of animals) per acre, about 6-7 does per acre.",
+    "sources": [
+      "psu2023meatgoat",
+      "nass2026cropan"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "live_sheep_carcass_kg_per_ewe_year",
+    "value": 17.9,
+    "low": 10.3,
+    "high": 20.8,
+    "unit": "kg carcass/head of flock/year",
+    "kind": "measured",
+    "note": "Sheep meat produced per head of national flock, FAOSTAT 2022-2024: New Zealand 17.9 kg (flock counted at 30 June, before lambing; 0.88 head slaughtered per head counted), Ireland 17.7, Canada 20.8. Norway (10.3) and the UK (8.8) count flocks in summer including lambs, so their figure understates output per ewe.",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "live_sheep_lamb_carcass_kg",
+    "value": 20,
+    "low": 20,
+    "high": 27,
+    "unit": "kg carcass/head slaughtered",
+    "kind": "measured",
+    "note": "Average sheep carcass weight, FAOSTAT 2019-2024: New Zealand 20, Norway 20, Finland 21, UK 21, US 27-29 kg. Mostly lambs. Days to slaughter not found in an opened source (null elsewhere).",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "live_sheep_goat_hay_kg_per_day",
+    "value": 2.27,
+    "low": 1.36,
+    "high": 2.27,
+    "unit": "kg hay/head/day",
+    "kind": "spec",
+    "note": "Penn State: sheep and goats need about 5 lb (2.27 kg) of hay per day in the winter feeding period; maintenance rations for a 130-150 lb ewe start at about 3 lb (1.36 kg) of legume hay.",
+    "sources": [
+      "psu2025bale",
+      "psu2025flock"
+    ],
+    "date": "2025-11"
+  },
+  {
+    "id": "live_sheep_hay_t_per_year",
+    "value": 0.41,
+    "low": 0.34,
+    "high": 0.51,
+    "unit": "t hay/ewe/year",
+    "kind": "estimate",
+    "note": "2.27 kg/day x 180 winter feeding days (northern New England assumption) = 0.41 t. Low 150 days (Pennsylvania) = 0.34; high 225 days (subarctic) = 0.51.",
+    "sources": [
+      "psu2025bale"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_sheep_kcal_per_ewe_year",
+    "value": 39434,
+    "low": 22691,
+    "high": 45822,
+    "unit": "kcal/ewe/year",
+    "kind": "estimate",
+    "note": "17.9 kg carcass x 2,203 kcal/kg = 39,434; protein 17.9 x 162 = 2,900 g. Low 10.3 kg = 22,691; high 20.8 kg = 45,822. Wool and milk not counted. Factor 2,203 kcal/kg is the median FAOSTAT food-balance value for mutton and goat meat, carcass basis, six cool-climate countries (2,103-2,220; protein 162 g/kg).",
+    "sources": [
+      "fao2026qcl",
+      "fao2026fbs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_pig_carcass_kg",
+    "value": 92,
+    "low": 72,
+    "high": 106,
+    "unit": "kg carcass/pig",
+    "kind": "measured",
+    "note": "FAOSTAT average pig carcass weight 2024: Finland 92, Sweden 95, US 97, Canada 106, Norway 84, New Zealand 72 kg. Penn State market weight 280 lb (127 kg) live.",
+    "sources": [
+      "fao2026qcl",
+      "psu2005swine"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "live_pig_feed_kg_per_pig",
+    "value": 284,
+    "low": 257,
+    "high": 322,
+    "unit": "kg feed/pig (45 to 280 lb)",
+    "kind": "estimate",
+    "note": "Penn State feeder-to-finish budget: grower 105 lb gain x 2.5 = 263 lb, finisher 130 lb gain x 2.8 = 364 lb, total 627 lb (284 kg) from a 45 lb feeder pig. Low uses 2.3 and 2.5 feed:gain (257 kg); high 2.8 and 3.2 (322 kg). Excludes sow feed and the pig's first 45 lb. Feed conversion 2.67 kg per kg live gain (2.41-3.02).",
+    "sources": [
+      "psu2005swine"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "live_pig_days_to_slaughter",
+    "value": 180,
+    "low": null,
+    "high": null,
+    "unit": "days from birth",
+    "kind": "spec",
+    "note": "Penn State: about 6 months to raise a litter to a 280 lb market weight (about 10 months including breeding and gestation).",
+    "sources": [
+      "psu2005swine"
+    ],
+    "date": "2005"
+  },
+  {
+    "id": "live_pig_per_acre_pasture",
+    "value": 11,
+    "low": 10,
+    "high": 12,
+    "unit": "growing pigs/acre",
+    "kind": "spec",
+    "note": "Penn State: growing hogs at 10-12 per acre on pasture (25-30 per ha), gestating sows 4-6 per acre, with complete feed available; pasture is a supplement, not the diet.",
+    "sources": [
+      "psu2005swine"
+    ],
+    "date": "2005"
+  },
+  {
+    "id": "live_pig_kcal_per_pig",
+    "value": 180872,
+    "low": 141552,
+    "high": 208396,
+    "unit": "kcal/pig",
+    "kind": "estimate",
+    "note": "92 kg carcass x 1,966 kcal/kg = 180,872; protein 92 x 140 = 12,880 g. Low 72 kg x 1,966 = 141,552; high 106 kg = 208,396. Factor 1,966 kcal/kg is the median FAOSTAT food-balance value for pigmeat, carcass basis (New Zealand 1,366 to Norway 2,355; protein median 140 g/kg).",
+    "sources": [
+      "fao2026qcl",
+      "fao2026fbs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_cow_milk_l_per_year",
+    "value": 4546,
+    "low": 4338,
+    "high": 6863,
+    "unit": "L/cow/year",
+    "kind": "measured",
+    "note": "Pasture-based milk per cow: New Zealand national average 4,682 kg (FAOSTAT 2024, Friesian and Jersey crosses mostly on grass) / 1.03 kg/L = 4,546 L. Low NZ 2019 (4,468 kg); high Norway 2024 (7,069 kg, barn and grain fed). A family cow sharing milk with her calf or milked once a day gives less; a Jersey breed average was not opened.",
+    "sources": [
+      "fao2026qcl",
+      "psu2022dairygoat"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "live_cow_hay_t_per_year",
+    "value": 2.45,
+    "low": 2.04,
+    "high": 3.06,
+    "unit": "t hay/cow/year",
+    "kind": "estimate",
+    "note": "13.6 kg/day x 180 days (northern New England assumption) = 2.45 t. Low 150 days (Penn State example) = 2.04 t; high 225 days (subarctic) = 3.06 t. Penn State: most beef cows need about 30 lb (13.6 kg) of hay per day through winter; a milking cow eats more, so this is a floor.",
+    "sources": [
+      "psu2025bale"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_cow_land_ha_per_head",
+    "value": 1.15,
+    "low": 0.78,
+    "high": 1.69,
+    "unit": "ha/cow (pasture + hay land)",
+    "kind": "estimate",
+    "note": "Grazing at 0.74 AU/acre (1.34 acres) plus hay land for 2.45 t (2.70 short tons / 1.8 short tons per acre, Maine) = 1.50 acres; total 2.84 acres = 1.15 ha. Pennsylvania (1 AU/acre, 150 days, 2.42 t/acre) = 0.78 ha; Alaska (0.57 AU/acre, 225 days, 1.38 t/acre) = 1.69 ha. Assumes a 1,000 lb cow = 1 AU.",
+    "sources": [
+      "psu2023meatgoat",
+      "psu2025bale",
+      "nass2026cropan"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_cow_kcal_per_year",
+    "value": 2856020,
+    "low": 2725480,
+    "high": 4312090,
+    "unit": "kcal/cow/year",
+    "kind": "estimate",
+    "note": "4,682 kg milk x 610 kcal/kg (FDC 172217, whole milk 3.25 percent, 61 kcal/100 g) = 2,856,020; protein x 31.5 g/kg = 147,483 g. Low 4,468 kg = 2,725,480; high 7,069 kg = 4,312,090. Calf and cull beef not counted.",
+    "sources": [
+      "fao2026qcl",
+      "usda2018srlegacy"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_rabbit_fryers_per_doe_year",
+    "value": 35,
+    "low": null,
+    "high": null,
+    "unit": "fryers/doe/year",
+    "kind": "spec",
+    "note": "Penn State budget: 5 litters per doe per year x 7 kits sold = 35 fryers, sold at 5 lb (2.27 kg) live and about 10 weeks (70 days).",
+    "sources": [
+      "psu2005rabbit"
+    ],
+    "date": "2014"
+  },
+  {
+    "id": "live_rabbit_feed_kg_per_doe_year",
+    "value": 227,
+    "low": null,
+    "high": null,
+    "unit": "kg pellets/doe unit/year",
+    "kind": "spec",
+    "note": "Penn State budget: 5 tons of pellets for 20 does, 2 bucks and their fryers = 500 lb (227 kg) per doe unit, producing 3,500 lb live: 2.86 kg feed per kg live weight.",
+    "sources": [
+      "psu2005rabbit"
+    ],
+    "date": "2014"
+  },
+  {
+    "id": "live_rabbit_carcass_kg",
+    "value": 1.97,
+    "low": null,
+    "high": null,
+    "unit": "kg carcass/rabbit",
+    "kind": "measured",
+    "note": "FAOSTAT average rabbit carcass weight, Norway 2019-2024 (the only site country reporting). Penn State fryers are 5 lb (2.27 kg) live.",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "live_rabbit_kcal_per_doe_year",
+    "value": 97909,
+    "low": null,
+    "high": null,
+    "unit": "kcal/doe/year",
+    "kind": "estimate",
+    "note": "35 fryers x 1.97 kg x 1,420 kcal/kg (FAOSTAT food balance factor for other meat incl. rabbit, carcass basis, median of six countries) = 97,909; protein 35 x 1.97 x 190 g/kg = 13,101 g.",
+    "sources": [
+      "psu2005rabbit",
+      "fao2026qcl",
+      "fao2026fbs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_rabbit_cage_m2",
+    "value": 0.58,
+    "low": null,
+    "high": null,
+    "unit": "m2/breeding rabbit",
+    "kind": "spec",
+    "note": "Penn State: cages for mature does and bucks at least 30 x 30 in floor, 20 in high (0.58 m2).",
+    "sources": [
+      "psu2005rabbit"
+    ],
+    "date": "2005"
+  },
+  {
+    "id": "live_hay_yield_t_per_ha_maine",
+    "value": 4.04,
+    "low": 4.04,
+    "high": 4.04,
+    "unit": "t/ha (as baled)",
+    "kind": "measured",
+    "note": "All other hay (grass and mixed, alfalfa included from 2024) state average yield, NASS: Maine 1.80 short tons/acre in 2023, 2024 and 2025. Converted x 2.2417 (short ton/acre to t/ha). Value is 2025. Vermont 1.60-2.00 and New Hampshire 1.70-1.80 short tons/acre (2023-2025) are similar.",
+    "sources": [
+      "nass2026cropan"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "live_hay_yield_t_per_ha_alaska",
+    "value": 3.03,
+    "low": 3.03,
+    "high": 3.14,
+    "unit": "t/ha (as baled)",
+    "kind": "measured",
+    "note": "All other hay (grass and mixed, alfalfa included from 2024) state average yield, NASS: Alaska 1.40, 1.40, 1.35 short tons/acre (2023-2025). Converted x 2.2417 (short ton/acre to t/ha). Value is 2025.",
+    "sources": [
+      "nass2026cropan"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "live_hay_yield_t_per_ha_washington",
+    "value": 5.38,
+    "low": 5.38,
+    "high": 7.4,
+    "unit": "t/ha (as baled)",
+    "kind": "measured",
+    "note": "All other hay (grass and mixed, alfalfa included from 2024) state average yield, NASS: Washington 3.00, 3.30, 2.40 short tons/acre (2023-2025; much is irrigated east of the Cascades). Converted x 2.2417 (short ton/acre to t/ha). Value is 2025. Inland: Idaho 2.20-2.50, Montana 1.50-1.75 short tons/acre (2023-2025).",
+    "sources": [
+      "nass2026cropan"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "live_hay_price_usd_per_short_ton",
+    "value": 188,
+    "low": 143,
+    "high": 231,
+    "unit": "USD/short ton",
+    "kind": "price",
+    "note": "Prices received by farmers, September 2026: all baled hay US 188; other (grass) hay US 143; all hay Washington 199, New York 196, Montana 224, Idaho 207, Pennsylvania 231.",
+    "sources": [
+      "nass2026agpr"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "live_winter_feeding_days_new_england",
+    "value": 180,
+    "low": 150,
+    "high": 210,
+    "unit": "days",
+    "kind": "assumption",
+    "note": "Not found in an opened source. Planning assumption for northern New England and the inland Pacific Northwest: about 6 months of stored feed. Replace with an extension figure. For comparison, Penn State's worked example uses 150 days in Pennsylvania.",
+    "sources": [
+      "psu2025bale"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_winter_feeding_days_subarctic",
+    "value": 240,
+    "low": 200,
+    "high": 250,
+    "unit": "days",
+    "kind": "estimate",
+    "note": "Days of stored feed (hay, haylage) per year in south-central and interior Alaska. UAF Extension sizes Alaska pastures on a four-month grazing period, which leaves about 365 - 122 = 243 days on stored feed; low 200 allows fall stockpiled grazing in a mild year, high 250 a late spring.",
+    "sources": [
+      "lowder2024alaskapastures"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_winter_feeding_days_nz_south_island",
+    "value": 60,
+    "low": 0,
+    "high": 100,
+    "unit": "days",
+    "kind": "assumption",
+    "note": "Not found in an opened source. New Zealand flocks graze year round in most districts with winter supplements; Southland and high country need more. Replace with a Beef + Lamb NZ figure.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "aqua_trout_density_tank_kg_per_m3",
+    "value": 20,
+    "low": 15,
+    "high": 25,
+    "unit": "kg fish/m3",
+    "kind": "spec",
+    "note": "Semi-intensive rainbow trout in lined or concrete tanks, table fish 250-500 g: 15-25 kg/m3 (FAO Table 1). Earth ponds hold only 5-8 kg/m3 (Table 2).",
+    "sources": [
+      "fao2011trout"
+    ],
+    "date": "2011"
+  },
+  {
+    "id": "aqua_trout_water_l_per_min_per_m3",
+    "value": 4.5,
+    "low": 3,
+    "high": 8,
+    "unit": "L/min per m3 of tank",
+    "kind": "spec",
+    "note": "Flowing water needed for 250 g table fish: 3-6 L/min/m3 at 5 C and 5-8 at 20 C (FAO Table 1). A 10 m3 raceway therefore needs a steady 30-80 L/min (0.5-1.3 L/s) of cold, clean water in the driest month.",
+    "sources": [
+      "fao2011trout"
+    ],
+    "date": "2011"
+  },
+  {
+    "id": "aqua_trout_temp_max_feeding_c",
+    "value": 18,
+    "low": null,
+    "high": null,
+    "unit": "deg C",
+    "kind": "spec",
+    "note": "Rainbow trout appetite is good from about 7 to 18 C and falls above about 18 C; trout species are produced at 2-16 C. Summer water temperature is the binding limit, not winter.",
+    "sources": [
+      "fao2011trout"
+    ],
+    "date": "2011"
+  },
+  {
+    "id": "aqua_trout_months_to_250g",
+    "value": 5.25,
+    "low": 4,
+    "high": 6.5,
+    "unit": "months from fingerling",
+    "kind": "spec",
+    "note": "Fingerling to 250 g table fish takes 4-6.5 months at 5-15 C; 250 to 500 g a further 2.5-4.5 months.",
+    "sources": [
+      "fao2011trout"
+    ],
+    "date": "2011"
+  },
+  {
+    "id": "aqua_trout_fcr_pellet",
+    "value": 0.9,
+    "low": 0.6,
+    "high": 1.1,
+    "unit": "kg feed/kg fish",
+    "kind": "spec",
+    "note": "Modern pelleted trout feeds: feed conversion 0.6-1.1. These feeds are fishmeal and oil based and bought in; a cut-off village cannot make them.",
+    "sources": [
+      "fao2011trout"
+    ],
+    "date": "2011"
+  },
+  {
+    "id": "aqua_trout_fcr_onfarm_feeds",
+    "value": 5,
+    "low": 4.6,
+    "high": 9.8,
+    "unit": "kg feed/kg fish",
+    "kind": "spec",
+    "note": "Traditional feeds for 100-250 g trout: trash fish 4.6-4.9, cattle spleen 5-5.1, chicken offal 6.2-6.7, cooked blood 5.2-9.8 kg per kg gain (FAO Table 5, after Hoitsy 2002). This is the realistic figure for trout fed on village slaughter waste.",
+    "sources": [
+      "fao2011trout"
+    ],
+    "date": "2011"
+  },
+  {
+    "id": "aqua_trout_kg_per_m3_year",
+    "value": 20,
+    "low": 15,
+    "high": 50,
+    "unit": "kg fish/m3/year",
+    "kind": "estimate",
+    "note": "One table-fish cohort a year at 15-25 kg/m3 harvest density gives about 20 kg/m3/year; FAO notes output can double when spring and autumn fry are both reared and water is warm enough (high 50). Needs the flow above all year. Food value: FDC 173717 farmed rainbow trout, 141 kcal and 19.9 g protein per 100 g edible.",
+    "sources": [
+      "fao2011trout",
+      "usda2018srlegacy"
+    ],
+    "date": "2011"
+  },
+  {
+    "id": "aqua_extensive_pond_yield_kg_per_ha_year",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "kg/ha/year",
+    "kind": "measured",
+    "note": "Not found: no extension or fish and game source on unfed northern pond yields was opened (web search budget exhausted). The FAO trout paper covers fed systems only (earth ponds 5-8 kg/m3 of fed trout). Leave out of the food model until sourced.",
+    "sources": [
+      "fao2011trout"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_kg_per_person_year",
+    "value": 233,
+    "low": 210,
+    "high": null,
+    "unit": "kg/person/year",
+    "kind": "estimate",
+    "note": "BYU 2024 one-year list per adult: wheat 132 lb, white rice 65, rolled oats 29, pasta 21, legumes 62, nonfat dry milk 60, sugar 70, salt 8, oil 17, butter 6, peanut butter 6, dried apples 6, freeze-dried strawberries 2.5, potato flakes 11, dried carrots 16, dried onions 2 = 513.5 lb = 233 kg (water, leavening, yeast, dried eggs, spices excluded). Low 210 kg is the core staples only (grains, legumes, milk, sugar, salt, oil).",
+    "sources": [
+      "byu2024storage"
+    ],
+    "date": "2024-06"
+  },
+  {
+    "id": "store_kcal_per_person_day_provided",
+    "value": 2374,
+    "low": 2125,
+    "high": null,
+    "unit": "kcal/person/day",
+    "kind": "estimate",
+    "note": "BYU list x FDC energy / 365: wheat 536, rice 295, oats 137, pasta 97, legumes 267 (pinto), milk 270, sugar 337, oil 187, butter 54, peanut butter 45, dried apple 26, potato flakes 48, carrots 68, onions 9 = 2,374 kcal/day; protein 83 g/day. Core staples alone 2,125. About 84 percent of the 2,830 kcal heavy-work need, so a full year of buffer needs about 1.2 x the list. Protein 82.8 g/person/day from the same list.",
+    "sources": [
+      "byu2024storage",
+      "usda2018srlegacy"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_cost_usd_per_person_year",
+    "value": 1228,
+    "low": 923,
+    "high": 1387,
+    "unit": "USD/person/year",
+    "kind": "estimate",
+    "note": "BYU list priced at Church Home Storage Center US prices, Jan 2026 (already sealed in #10 cans and pouches), with oil, salt and butter from bulk and retail sources = 1,228 (peanut butter unpriced). Low: bulk sacks (WebstaurantStore 2026-11, BLS retail for pasta and butter, Church cans for wheat and dried produce) = 923 before packing. High: bulk plus 14 screw-top pails at 32.99 and 28 oxygen absorbers = 1,387; open-head pails at 18.99 give 1,191. Excludes shipping.",
+    "sources": [
+      "byu2024storage",
+      "church2026hscus",
+      "webstaurant2026bulk",
+      "bls2026avgprice"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_wheat_usd_per_kg",
+    "value": 2.81,
+    "low": 0.23,
+    "high": 2.81,
+    "unit": "USD/kg",
+    "kind": "price",
+    "note": "Hard red wheat in sealed #10 cans, Church Home Storage Center US, $7.00 per 5.5 lb = 2.81/kg (Jan 2026). No US bulk-sack retail price found; farm-gate all wheat $6.30/bu (60 lb) = 0.23/kg (NASS, Sept 2026) is the floor for buying direct from a grower and cleaning it yourself.",
+    "sources": [
+      "church2026hscus",
+      "nass2026agpr"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_white_rice_usd_per_kg",
+    "value": 1.96,
+    "low": 1.45,
+    "high": 3.54,
+    "unit": "USD/kg",
+    "kind": "price",
+    "note": "Long-grain white rice: Riceland 50 lb $44.49 (1.96/kg) and Lucky 50 lb $32.99 (1.45/kg) at WebstaurantStore (2026-11); BLS US retail average $1.101/lb (2.43/kg, Oct 2026); Church #10 can $8.67 per 5.4 lb (3.54/kg).",
+    "sources": [
+      "webstaurant2026bulk",
+      "bls2026avgprice",
+      "church2026hscus"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_rolled_oats_usd_per_kg",
+    "value": 1.5,
+    "low": 1.5,
+    "high": 5.65,
+    "unit": "USD/kg",
+    "kind": "price",
+    "note": "Regular rolled oats 50 lb $33.99 (1.50/kg) and Bob's Red Mill 50 lb $72.49 (3.20/kg) at WebstaurantStore (2026-11); Church #10 can $7.17 per 2.8 lb (5.65/kg, Jan 2026).",
+    "sources": [
+      "webstaurant2026bulk",
+      "church2026hscus"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_dry_beans_usd_per_kg",
+    "value": 2.34,
+    "low": 0.8,
+    "high": 3.74,
+    "unit": "USD/kg",
+    "kind": "price",
+    "note": "Pinto beans 50 lb $52.99 (2.34/kg) at WebstaurantStore (2026-11); BLS US retail dried beans $1.680/lb (3.70/kg, Oct 2026); Church #10 can $8.83 per 5.2 lb (3.74/kg). Farm-gate dry beans $36.10/cwt (0.80/kg, NASS Sept 2026).",
+    "sources": [
+      "webstaurant2026bulk",
+      "bls2026avgprice",
+      "church2026hscus",
+      "nass2026agpr"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_split_peas_lentils_usd_per_kg",
+    "value": 2.37,
+    "low": 0.23,
+    "high": 3.2,
+    "unit": "USD/kg",
+    "kind": "price",
+    "note": "WebstaurantStore 20 lb bags (2026-11): green split peas $21.49 (2.37/kg), yellow split peas $18.99 (2.09/kg), green lentils $25.49 (2.81/kg), red split lentils $28.99 (3.20/kg). Farm-gate dry peas $10.30/cwt (0.23/kg) and lentils $19.80/cwt (0.44/kg), NASS Sept 2026.",
+    "sources": [
+      "webstaurant2026bulk",
+      "nass2026agpr"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_vegetable_oil_usd_per_kg",
+    "value": 3.18,
+    "low": 3.18,
+    "high": 5.04,
+    "unit": "USD/kg",
+    "kind": "price",
+    "note": "Soybean salad oil 35 lb $50.49 (3.18/kg), non-GMO expeller soybean $53.99 (3.40/kg), organic soybean $79.99 (5.04/kg) at WebstaurantStore (2026-11). One seller only.",
+    "sources": [
+      "webstaurant2026bulk"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_sugar_usd_per_kg",
+    "value": 2.03,
+    "low": 2.03,
+    "high": 3.94,
+    "unit": "USD/kg",
+    "kind": "price",
+    "note": "Granulated sugar 50 lb $45.99 (2.03/kg) and Domino cane 50 lb $50.49 (2.23/kg) at WebstaurantStore (2026-11); BLS US retail $1.001/lb (2.21/kg, Oct 2026); Church #10 can $10.00 per 5.6 lb (3.94/kg).",
+    "sources": [
+      "webstaurant2026bulk",
+      "bls2026avgprice",
+      "church2026hscus"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_honey_usd_per_kg",
+    "value": 5.46,
+    "low": 4.96,
+    "high": 9.74,
+    "unit": "USD/kg",
+    "kind": "price",
+    "note": "60 lb pails at WebstaurantStore (2026-11): clover $148.49 (5.46/kg), baker's grade $134.99 (4.96/kg), wildflower $138.99 (5.11/kg), premium raw or blends up to $264.99 (9.74/kg). One seller only.",
+    "sources": [
+      "webstaurant2026bulk"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_salt_usd_per_kg",
+    "value": 1.01,
+    "low": null,
+    "high": null,
+    "unit": "USD/kg",
+    "kind": "price",
+    "note": "Morton bulk iodized table salt 25 lb $11.49 at WebstaurantStore (2026-11). One seller only.",
+    "sources": [
+      "webstaurant2026bulk"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_nonfat_dry_milk_usd_per_kg",
+    "value": 8.05,
+    "low": 6.28,
+    "high": 9.04,
+    "unit": "USD/kg",
+    "kind": "price",
+    "note": "Low-heat nonfat milk powder 50 lb $182.49 (8.05/kg) and a nonfat blend $142.49 (6.28/kg) at WebstaurantStore (2026-11); Church pouch $6.92 per 27 oz (9.04/kg, Jan 2026, 15-year storage life).",
+    "sources": [
+      "webstaurant2026bulk",
+      "church2026hscus"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_price_wheat_bulk_cad_per_kg",
+    "value": 0.75,
+    "low": null,
+    "high": null,
+    "unit": "CAD/kg",
+    "kind": "price",
+    "note": "Hard red wheat, 25 lb bulk bag, Church Home Storage Center Canada, CAD 8.50 (Jan 2026) = 0.75 CAD/kg. Canadian sites only.",
+    "sources": [
+      "church2026hscca"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "store_container_pail_usd_each",
+    "value": 32.99,
+    "low": 18.99,
+    "high": 32.99,
+    "unit": "USD/pail",
+    "kind": "price",
+    "note": "White HDPE 5 gallon pails at WebstaurantStore (2026-11): screw-top pail with lid $32.99; open-head pail with handle $18.99 (lid not stated). Food-grade status not stated on the listing; buy pails rated for food. Mylar bags: no current price found. Capacity: 18.93 L x 0.772 kg/L (60 lb wheat per 35.24 L bushel, AH697) = 14.6 kg of wheat per pail, so about 14 pails per person-year of dry staples.",
+    "sources": [
+      "webstaurant2026bulk",
+      "usda1992ah697"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_container_oxygen_absorber_usd_each",
+    "value": 0.066,
+    "low": 0.066,
+    "high": null,
+    "unit": "USD/absorber",
+    "kind": "price",
+    "note": "Clariant Oxy-Guard 300cc oxygen absorbers, $132.49 per 2,000 at WebstaurantStore (2026-11).",
+    "sources": [
+      "webstaurant2026bulk"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_container_mylar_bag_usd_each",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD/bag",
+    "kind": "price",
+    "note": "Not found: no current price for 5 gallon mylar liners was opened this round. USU recommends mylar-type bags or #10 cans with oxygen absorbers; buckets alone do not hold an oxygen-free atmosphere.",
+    "sources": [
+      "usu2026wheat"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "store_shelf_life_wheat_years",
+    "value": 30,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "Church HSC: wheat 30 years; BYU 30+. USU still advises rotating within 5 years as a rule of thumb, and reports BYU taste tests of wheat stored 32 years in #10 cans as acceptable. Applies when packed airtight with low oxygen and kept dry below 24 C.",
+    "sources": [
+      "church2026hscus",
+      "byu2024storage",
+      "usu2026wheat"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "store_shelf_life_white_rice_years",
+    "value": 30,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "Church HSC 30 years; BYU 30+. Applies when packed airtight with low oxygen and kept dry below 24 C.",
+    "sources": [
+      "church2026hscus",
+      "byu2024storage"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "store_shelf_life_dry_beans_years",
+    "value": 25,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "Church HSC pinto, black and great northern beans 25 years; BYU legumes 25. Old beans harden; BYU suggests 1/8 tsp baking soda per cup to soften. Applies when packed airtight with low oxygen and kept dry below 24 C.",
+    "sources": [
+      "church2026hscus",
+      "byu2024storage"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "store_shelf_life_rolled_oats_years",
+    "value": 20,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "Church HSC regular and quick oats 20 years; BYU 20. Applies when packed airtight with low oxygen and kept dry below 24 C. Church HSC also: macaroni and spaghetti 25, potato flakes 20, apple slices 30, dried carrots 10 years.",
+    "sources": [
+      "church2026hscus",
+      "byu2024storage"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "store_shelf_life_nonfat_dry_milk_years",
+    "value": 15,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "Church HSC 2026 pouch and BYU 2024 both 15 years. Applies when packed airtight with low oxygen and kept dry below 24 C.",
+    "sources": [
+      "church2026hscus",
+      "byu2024storage"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "store_shelf_life_sugar_years",
+    "value": 30,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "Church HSC granulated sugar 30 years; BYU sugar or other sweeteners 30+ (honey not rated separately). Applies when packed airtight with low oxygen and kept dry below 24 C. BYU also gives iodized salt 30+ years; honey is not rated separately (BYU groups it with sugar under sweeteners at 30+), so no honey figure is given.",
+    "sources": [
+      "church2026hscus",
+      "byu2024storage"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "store_shelf_life_cooking_oil_years",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "BYU: cooking and salad oils, butter (frozen) and peanut butter about 1 year; must be rotated. Applies when packed airtight with low oxygen and kept dry below 24 C.",
+    "sources": [
+      "byu2024storage"
+    ],
+    "date": "2024-06"
+  },
+  {
+    "id": "store_max_temp_c",
+    "value": 24,
+    "low": 4,
+    "high": 24,
+    "unit": "deg C",
+    "kind": "spec",
+    "note": "Church shelf lives assume a dry place below 75 F (24 C). USU: 40-60 F (4-16 C) is optimal for home-stored grain; above 60 F seed viability falls faster. A cool basement in the site climates meets this without power.",
+    "sources": [
+      "church2026hscus",
+      "usu2026wheat"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "store_grain_max_moisture_fraction",
+    "value": 0.12,
+    "low": 0.1,
+    "high": 0.12,
+    "unit": "fraction",
+    "kind": "spec",
+    "note": "USU: above 12 percent moisture grain molds and degrades; above 15 percent molds grow. FAO Quality Declared Seed caps seed moisture at 13 percent for cereals and 10 percent for food legumes.",
+    "sources": [
+      "usu2026wheat",
+      "fao2010seeds"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "cellar_bulk_density_potato_kg_m3",
+    "value": 772,
+    "low": null,
+    "high": null,
+    "unit": "kg/m3",
+    "kind": "spec",
+    "note": "Legal 60 lb bushel of white potatoes / 2,150.42 cubic inches (35.24 L) = 772 kg/m3 in a filled container.",
+    "sources": [
+      "usda1992ah697"
+    ],
+    "date": "1992"
+  },
+  {
+    "id": "cellar_bulk_density_roots_kg_m3",
+    "value": 644,
+    "low": null,
+    "high": null,
+    "unit": "kg/m3",
+    "kind": "spec",
+    "note": "Parsnips 50 lb per bushel = 644 kg/m3; used for carrots, beets and other roots. Cabbage ships in 50 lb sacks with no volume given.",
+    "sources": [
+      "usda1992ah697"
+    ],
+    "date": "1992"
+  },
+  {
+    "id": "cellar_bulk_density_apple_kg_m3",
+    "value": 618,
+    "low": 514,
+    "high": 618,
+    "unit": "kg/m3",
+    "kind": "spec",
+    "note": "48 lb bushel of apples = 618 kg/m3; a 40 lb bushel basket or carton = 514 kg/m3.",
+    "sources": [
+      "usda1992ah697"
+    ],
+    "date": "1992"
+  },
+  {
+    "id": "cellar_produce_kg_per_person",
+    "value": 193,
+    "low": 92,
+    "high": 323,
+    "unit": "kg/person/winter",
+    "kind": "design",
+    "note": "Cellar stock for 180 days at 2,830 kcal/day: potatoes 10 percent of energy (66 kg at 770 kcal/kg), vegetables 4.7 percent as roots and cabbage (68 kg at about 350 kcal/kg), fruit 4.2 percent as apples (41 kg at 520 kcal/kg), plus 10 percent for shrink = 193 kg. Low uses today's diet shares (potatoes 3, vegetables 3.2, fruit 2.1 percent) and 6 percent shrink; high uses potatoes 15, vegetables 9, fruit 6.2 percent and 11 percent shrink. Diet shares and energy need from the food-a track.",
+    "sources": [
+      "usda1992ah697",
+      "usda2016ah66"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "cellar_m3_per_person",
+    "value": 0.85,
+    "low": 0.28,
+    "high": 1.91,
+    "unit": "m3 room volume/person",
+    "kind": "design",
+    "note": "Produce volume 193 kg at 772 (potatoes), 644 (roots) and 618 (apples) kg/m3 = 0.284 m3, times 3 for bins, slatted crates, air gaps and an aisle = 0.85 m3 per person. Low 0.139 m3 x 2 = 0.28; high 0.478 x 4 = 1.91. The x3 gross-up is a design assumption, not sourced. A 30-person village needs a cellar of about 25 m3, for example 4 x 3 m floor at 2.1 m height, ideally in two rooms (cold-moist for roots, cool-drier for squash and onions).",
+    "sources": [
+      "usda1992ah697"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "cellar_roots_temp_c",
+    "value": 0.5,
+    "low": 0,
+    "high": 2,
+    "unit": "deg C",
+    "kind": "spec",
+    "note": "Carrots, parsnips, rutabagas, turnips and cabbage keep best at 0-1 C (topped beets 1-2 C) with 95-100 percent RH (AH66 chapters). Freezing starts near -1 C. Relative humidity 95-100 percent (carrots 98-100, parsnip 98, rutabaga and cabbage 98-100, turnip 90-95). Onions want 65-75 percent and winter squash 50-70 percent at 10-13 C, so they need a separate drier room.",
+    "sources": [
+      "usda2016ah66"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "cellar_potato_temp_c",
+    "value": 8,
+    "low": 4,
+    "high": 10,
+    "unit": "deg C",
+    "kind": "spec",
+    "note": "AH66: potatoes for eating at 7-10 C (colder storage sweetens them); seed tubers at 4-5 C to limit sprouting; cure 1-2 weeks at about 15-20 C and high RH first; keep dark.",
+    "sources": [
+      "usda2016ah66"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "cellar_storage_months_potato",
+    "value": 8,
+    "low": 2,
+    "high": 12,
+    "unit": "months",
+    "kind": "spec",
+    "note": "AH66: quality tubers store 2-12 months depending on quality at harvest, storage conditions, cultivar and sprout control.",
+    "sources": [
+      "usda2016ah66"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "cellar_storage_months_carrot",
+    "value": 8,
+    "low": 7,
+    "high": 9,
+    "unit": "months",
+    "kind": "spec",
+    "note": "AH66: mature topped carrots 7-9 months at 0 C and 98-100 percent RH. Other roots (AH66): topped beets 4-6 months in ventilated storage (8-10 refrigerated); parsnips 4-6 at 0-1 C, 98 percent RH; rutabagas 4-6 at 0 C, 98-100 percent; turnips 4-5 at 0 C, 90-95 percent.",
+    "sources": [
+      "usda2016ah66"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "cellar_storage_months_onion",
+    "value": 7.5,
+    "low": 6,
+    "high": 9,
+    "unit": "months",
+    "kind": "spec",
+    "note": "AH66: pungent dry onions 6-9 months at 0 C and 65-75 percent RH; in common (ambient-air) storage usually only to end of March.",
+    "sources": [
+      "usda2016ah66"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "cellar_storage_months_apple",
+    "value": 4.5,
+    "low": 3,
+    "high": 6,
+    "unit": "months",
+    "kind": "spec",
+    "note": "AH66: regular air storage gives good to medium quality after 3-6 months (variety dependent; controlled atmosphere longer).",
+    "sources": [
+      "usda2016ah66"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "cellar_shrink_6mo_fraction",
+    "value": 0.06,
+    "low": 0.06,
+    "high": 0.11,
+    "unit": "fraction of weight",
+    "kind": "measured",
+    "note": "AH66: rutabagas held 6 months lose up to 6 percent of weight at 2 C and 95 percent RH, and 11 percent at 5 C and 90 percent RH. A warmer, drier home cellar sits at the high end; rot losses come on top.",
+    "sources": [
+      "usda2016ah66"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "seed_isolation_m_insect_outcrossers",
+    "value": 488,
+    "low": 488,
+    "high": 3219,
+    "unit": "m",
+    "kind": "spec",
+    "note": "Organic Seed Alliance minimum isolation for insect-pollinated outcrossers (brassicas, carrot, onion, leek, squash, cucumber, parsnip): 1,600 ft (488 m) for home use; 1-2 miles (1.6-3.2 km) for commercial seed.",
+    "sources": [
+      "osa2010seedsaving"
+    ],
+    "date": "2010-04"
+  },
+  {
+    "id": "seed_isolation_m_wind_beet",
+    "value": 975,
+    "low": 975,
+    "high": 4828,
+    "unit": "m",
+    "kind": "spec",
+    "note": "Beets and chard (wind-pollinated, cross with each other and sugar beets): 3,200 ft (975 m) home, 1-3 miles commercial. Corn: 1,600 ft home, 1-2 miles commercial.",
+    "sources": [
+      "osa2010seedsaving"
+    ],
+    "date": "2010-04"
+  },
+  {
+    "id": "seed_isolation_m_selfers",
+    "value": 3,
+    "low": 3,
+    "high": 6,
+    "unit": "m",
+    "kind": "spec",
+    "note": "Self-pollinating beans, peas, lettuce, endive and most tomatoes: 10 ft (3 m) home, 20 ft (6 m) commercial. Fava and runner beans cross by insects: 800 ft.",
+    "sources": [
+      "osa2010seedsaving"
+    ],
+    "date": "2010-04"
+  },
+  {
+    "id": "seed_min_population_outcrossers",
+    "value": 80,
+    "low": 80,
+    "high": 200,
+    "unit": "plants/variety",
+    "kind": "spec",
+    "note": "Minimum population to maintain genetic diversity: 80 for most outcrossers (brassicas, beets, chard, parsnip, leek); 200 for carrot, onion and corn. FAO genebanks sample 30-60 plants per collection.",
+    "sources": [
+      "osa2010seedsaving",
+      "fao2014genebank"
+    ],
+    "date": "2010-04"
+  },
+  {
+    "id": "seed_min_population_selfers",
+    "value": 15,
+    "low": 10,
+    "high": 20,
+    "unit": "plants/variety",
+    "kind": "spec",
+    "note": "Self-pollinating beans, peas, lettuce, tomato: 10-20 plants. Squash and cucumber also 10-20 despite outcrossing.",
+    "sources": [
+      "osa2010seedsaving"
+    ],
+    "date": "2010-04"
+  },
+  {
+    "id": "seed_viability_years_cool_dry",
+    "value": 4,
+    "low": 3,
+    "high": 5,
+    "unit": "years",
+    "kind": "spec",
+    "note": "Good-quality seed of most vegetables keeps good germination and vigor for 3-5 years in cool dry storage, often longer at lower germination. Onion, leek and parsnip only 1-2 years. Rule of thumb: storage temperature in F plus RH percent below 100. Seed bank and regrowing plans should cycle onion, leek and parsnip every 1-2 years unless frozen.",
+    "sources": [
+      "osa2010seedsaving"
+    ],
+    "date": "2010-04"
+  },
+  {
+    "id": "seed_genebank_temp_c",
+    "value": -18,
+    "low": -21,
+    "high": -15,
+    "unit": "deg C",
+    "kind": "spec",
+    "note": "FAO base collections: -18 +/- 3 C at 15 +/- 3 percent RH in airtight containers, after drying at 5-20 C and 10-25 percent RH. Medium-term (active) collections at 5-10 C are adequate for about 30 years; short-term ambient storage below 25 C for at least 8 years.",
+    "sources": [
+      "fao2014genebank"
+    ],
+    "date": "2014"
+  },
+  {
+    "id": "seed_genebank_seeds_per_accession",
+    "value": 1500,
+    "low": 1500,
+    "high": 3000,
+    "unit": "seeds/accession",
+    "kind": "spec",
+    "note": "FAO minimum for long-term storage: 1,500 seeds for self-pollinating, 3,000 for cross-pollinating species. Regenerate when viability falls below 85 percent of initial; test viability at one-third of the predicted time to that point, at most every 40 years (10 years at -18 C for long-lived species).",
+    "sources": [
+      "fao2014genebank"
+    ],
+    "date": "2014"
+  },
+  {
+    "id": "seed_rate_potato_kg_ha",
+    "value": 3231,
+    "low": 1780,
+    "high": 4154,
+    "unit": "kg seed tubers/ha",
+    "kind": "spec",
+    "note": "UMaine table: 28.8 cwt/acre at 34-inch rows, 8-inch spacing, 2 oz pieces = 3,231 kg/ha. Range computed from the table's span: 36 in x 12 in with 1.75 oz (15.9 cwt) to 34 in x 7 in with 2.25 oz (37.1 cwt). 1 cwt/acre = 112.085 kg/ha. Seed tubers live in the cellar, not the seed bank.",
+    "sources": [
+      "umaine2021potatoseed"
+    ],
+    "date": "2021"
+  },
+  {
+    "id": "seed_rate_rye_kg_ha",
+    "value": 64.5,
+    "low": 61.6,
+    "high": 67.3,
+    "unit": "kg/ha",
+    "kind": "spec",
+    "note": "Grain rye seeding rates average 55-60 lb/acre (NRCS citing Alberta) = 61.6-67.3 kg/ha. No opened source gave wheat, oats or barley rates (null).",
+    "sources": [
+      "nrcs2012rye"
+    ],
+    "date": "2012-05"
+  },
+  {
+    "id": "seed_rate_wheat_kg_ha",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "kg/ha",
+    "kind": "spec",
+    "note": "Not found in an opened source this round (web search budget exhausted). The rye figure (61.6-67.3 kg/ha) is the nearest sourced small-grain rate; use it as a placeholder only with care.",
+    "sources": [
+      "nrcs2012rye"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "seed_rate_pea_kg_ha",
+    "value": 73,
+    "low": 56,
+    "high": 90,
+    "unit": "kg/ha",
+    "kind": "spec",
+    "note": "NRCS pea plant guide: 50-80 lb/acre drilled (56-90 kg/ha), 90-100 broadcast; written for cover crops of small-seeded peas, so large-seeded dry peas for food need more. 1,000-3,000 seeds per lb.",
+    "sources": [
+      "nrcs2012pea"
+    ],
+    "date": "2012-06"
+  },
+  {
+    "id": "seed_rate_fava_kg_ha",
+    "value": 112,
+    "low": 90,
+    "high": 134,
+    "unit": "kg/ha",
+    "kind": "spec",
+    "note": "NRCS fava bean plant guide: typical 80-120 lb/acre (90-134 kg/ha).",
+    "sources": [
+      "nrcs2020fava"
+    ],
+    "date": "2020-01"
+  },
+  {
+    "id": "seed_rate_carrot_kg_ha",
+    "value": 4.5,
+    "low": null,
+    "high": null,
+    "unit": "kg/ha",
+    "kind": "spec",
+    "note": "FAO Seeds in Emergencies, Annex 2 (from East Africa Seed Co., 2002): 4.5 g per 10 m2 direct seeded; 8,000-10,000 seeds per 10 g. Scaled to kg/ha. Same annex: beets 11 g per 10 m2 (11 kg/ha), onion 6 g per 10 m2 direct (6 kg/ha), cabbage 3 g per 100 m2 transplanted (0.3 kg/ha).",
+    "sources": [
+      "fao2010seeds"
+    ],
+    "date": "2010"
+  },
+  {
+    "id": "seedbank_kg_village",
+    "value": 20,
+    "low": 14,
+    "high": 28,
+    "unit": "kg seed",
+    "kind": "estimate",
+    "note": "For 60 varieties held as an FAO-style base collection plus one safety duplicate (x2): 40 small-seeded vegetables at 3,000 seeds x 0.0062 g mean seed mass (13 crops, FAO Annex 2) = 1.5 kg; 8 squash and pumpkin at 3,000 x 0.167 g = 8.0 kg; 12 grain and legume varieties at 1,500 x 0.30 g (pea 0.15-0.45 g, NRCS; cereals lighter) = 10.8 kg; total 20 kg. Range from seed-size spread. Field-scale replanting seed (about 60-130 kg/ha for grains and legumes) is extra and is stored as food grain.",
+    "sources": [
+      "fao2014genebank",
+      "fao2010seeds",
+      "nrcs2012pea"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "seedbank_volume_l",
+    "value": 26,
+    "low": 18,
+    "high": 36,
+    "unit": "L",
+    "kind": "estimate",
+    "note": "20 kg (14-28) of seed at about 0.77 kg/L (wheat bulk density, 60 lb per 35.24 L bushel) = 26 L: one shelf of a small chest freezer at -18 C, plus the same again for a duplicate kept off site.",
+    "sources": [
+      "usda1992ah697"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "loss_pest_wheat_fraction",
+    "value": 0.215,
+    "low": 0.101,
+    "high": 0.281,
+    "unit": "fraction of attainable yield",
+    "kind": "measured",
+    "note": "Savary et al. 2019 expert survey: global wheat yield loss to pathogens and pests 21.5 percent (10.1-28.1 across food-security hotspots, incl. northwest Europe and North America). Already reflected in observed yields.",
+    "sources": [
+      "savary2019burden"
+    ],
+    "date": "2019-03"
+  },
+  {
+    "id": "loss_pest_potato_fraction",
+    "value": 0.172,
+    "low": 0.081,
+    "high": 0.21,
+    "unit": "fraction of attainable yield",
+    "kind": "measured",
+    "note": "Savary et al. 2019: potato 17.2 percent (8.1-21.0). Late blight is the main risk in cool wet summers.",
+    "sources": [
+      "savary2019burden"
+    ],
+    "date": "2019-03"
+  },
+  {
+    "id": "loss_pest_maize_fraction",
+    "value": 0.225,
+    "low": 0.195,
+    "high": 0.411,
+    "unit": "fraction of attainable yield",
+    "kind": "measured",
+    "note": "Savary et al. 2019: maize 22.5 percent (19.5-41.1). Soybean 21.4 (11.0-32.4), rice 30.0 (24.6-40.9).",
+    "sources": [
+      "savary2019burden"
+    ],
+    "date": "2019-03"
+  },
+  {
+    "id": "loss_postharvest_fraction",
+    "value": 0.138,
+    "low": 0.055,
+    "high": 0.156,
+    "unit": "fraction of production",
+    "kind": "measured",
+    "note": "FAO Food Loss Index: 13.8 percent of food lost from post-harvest up to (not including) retail in 2016, world. Australia and New Zealand 5-6 percent; Northern America and Europe about 15.6 percent (read from SOFA 2019 Figure 3). Household and retail waste are extra.",
+    "sources": [
+      "fao2019sofa"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "loss_postharvest_cereals_pulses_fraction",
+    "value": 0.086,
+    "low": null,
+    "high": null,
+    "unit": "fraction of production",
+    "kind": "measured",
+    "note": "FAO SOFA 2019 Figure 4, world food loss post-harvest to distribution in 2016 by commodity group: cereals and pulses about 8.6 percent; read from the bar chart (about +/- 0.5 points).",
+    "sources": [
+      "fao2019sofa"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "loss_postharvest_fruits_vegetables_fraction",
+    "value": 0.216,
+    "low": null,
+    "high": null,
+    "unit": "fraction of production",
+    "kind": "measured",
+    "note": "FAO SOFA 2019 Figure 4, world food loss post-harvest to distribution in 2016 by commodity group: fruits and vegetables about 21.6 percent; read from the bar chart (about +/- 0.5 points).",
+    "sources": [
+      "fao2019sofa"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "loss_postharvest_roots_tubers_fraction",
+    "value": 0.253,
+    "low": null,
+    "high": null,
+    "unit": "fraction of production",
+    "kind": "measured",
+    "note": "FAO SOFA 2019 Figure 4, world food loss post-harvest to distribution in 2016 by commodity group: roots, tubers and oil-bearing crops about 25.3 percent (driven by cassava and potato); read from the bar chart (about +/- 0.5 points). Meat and animal products about 11.9 percent.",
+    "sources": [
+      "fao2019sofa"
+    ],
+    "date": "2016"
+  },
+  {
+    "id": "loss_yield_cv_fraction",
+    "value": 0.098,
+    "low": 0.022,
+    "high": 0.269,
+    "unit": "coefficient of variation",
+    "kind": "measured",
+    "note": "Detrended year-to-year variation of national wheat, barley, oats and potato yields, 2000-2024, in Norway, Sweden, Finland, New Zealand and Canada (FAOSTAT, linear trend per series): median CV 0.098, range 0.022 (NZ potatoes) to 0.269 (Canada potatoes). A single village's fields vary more than a national average.",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "loss_bad_year_frequency",
+    "value": 0.074,
+    "low": null,
+    "high": null,
+    "unit": "fraction of crop-years",
+    "kind": "measured",
+    "note": "Share of crop-years at least 15 percent below trend in the same 20 series (37 of 500), about 1 year in 14 per crop. Median worst year was 27 percent below trend; worst seen 46 percent (Canadian potatoes) and 46 percent (Norwegian wheat).",
+    "sources": [
+      "fao2026qcl"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "loss_planting_margin_fraction",
+    "value": 0.4,
+    "low": 0.25,
+    "high": 0.6,
+    "unit": "fraction above need",
+    "kind": "design",
+    "note": "Plant 40 percent more than the year's food need. 1/((1 - 0.12 post-harvest and storage loss) x (1 - 0.15 bad-year allowance) x (1 - 0.05 seed set aside)) - 1 = 0.41. Loss 0.12 sits between ANZ (5-6) and North America and Europe (15.6); 0.15 covers about 1.5 CV of yield; pest losses are already in observed yields. Low 0.25 with good storage and stored-food buffer; high 0.6 for a new site with untested soils. Stored food covers the deeper bad years.",
+    "sources": [
+      "fao2019sofa",
+      "fao2026qcl",
+      "savary2019burden"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_broiler_protein_g_per_bird",
+    "value": 379,
+    "low": 254,
+    "high": 379,
+    "unit": "g protein/bird",
+    "kind": "estimate",
+    "note": "2.27 kg carcass x 167 g/kg (FAOSTAT food-balance median for poultry meat, carcass basis) = 379 g; low 1.52 kg carcass = 254 g.",
+    "sources": [
+      "psu2023poultry",
+      "fao2026fbs",
+      "fao2026qcl"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_sheep_protein_g_per_ewe_year",
+    "value": 2900,
+    "low": 1669,
+    "high": 3370,
+    "unit": "g protein/ewe/year",
+    "kind": "estimate",
+    "note": "17.9 kg carcass x 162 g/kg (FAOSTAT food-balance median, mutton and goat meat) = 2,900; low 10.3 kg = 1,669; high 20.8 kg = 3,370.",
+    "sources": [
+      "fao2026qcl",
+      "fao2026fbs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_pig_protein_g_per_pig",
+    "value": 12880,
+    "low": 10080,
+    "high": 14840,
+    "unit": "g protein/pig",
+    "kind": "estimate",
+    "note": "92 kg carcass x 140 g/kg (FAOSTAT food-balance median, pigmeat) = 12,880; low 72 kg = 10,080; high 106 kg = 14,840.",
+    "sources": [
+      "fao2026qcl",
+      "fao2026fbs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_cow_protein_g_per_year",
+    "value": 147483,
+    "low": 140742,
+    "high": 222674,
+    "unit": "g protein/cow/year",
+    "kind": "estimate",
+    "note": "4,682 kg milk x 31.5 g/kg (FDC 172217, 3.15 g/100 g) = 147,483; low 4,468 kg = 140,742; high 7,069 kg = 222,674.",
+    "sources": [
+      "fao2026qcl",
+      "usda2018srlegacy"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_rabbit_protein_g_per_doe_year",
+    "value": 13101,
+    "low": null,
+    "high": null,
+    "unit": "g protein/doe/year",
+    "kind": "estimate",
+    "note": "35 fryers x 1.97 kg carcass x 190 g/kg (FAOSTAT food-balance median for other meat incl. rabbit, carcass basis) = 13,101 g.",
+    "sources": [
+      "psu2005rabbit",
+      "fao2026qcl",
+      "fao2026fbs"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "live_pasture_dry_forage_kg_ha_alaska",
+    "value": 3363,
+    "low": null,
+    "high": null,
+    "unit": "kg/ha (dry matter, per grazing season)",
+    "kind": "measured",
+    "note": "UAF Extension: many Alaska pastures produce about 3,000 lb of dry forage per acre over a four-month grazing season; 3,000 x 1.1209 = 3,363 kg/ha. Only half should be grazed for the stand to persist, so about 1,680 kg/ha is usable. Subarctic south-central and interior Alaska.",
+    "sources": [
+      "lowder2024alaskapastures"
+    ],
+    "date": "2024-06"
+  }
+]

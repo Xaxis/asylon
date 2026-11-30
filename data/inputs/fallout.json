@@ -1,0 +1,1675 @@
+[
+  {
+    "id": "fallout_wind_us-ak-lynn-canal",
+    "region": "us-ak-lynn-canal",
+    "value": 243,
+    "low": 208,
+    "high": 294,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 15.3,
+    "speed_ms_low": 9.9,
+    "speed_ms_high": 23.6,
+    "dir_500hpa_deg": 234,
+    "speed_500hpa_ms": 6.7,
+    "dir_300hpa_deg": 247,
+    "speed_300hpa_ms": 11.4,
+    "seasonal_dir_deg": {
+      "DJF": 250,
+      "MAM": 234,
+      "JJA": 222,
+      "SON": 246
+    },
+    "frac_days_within_45_deg": 0.52,
+    "frac_days_within_30_deg": 0.36,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (9.0 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 52% of days the wind came from within 45 degrees of the daily circular mean (252 deg); seasonal means: winter 250, spring 234, summer 222, autumn 246 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-ak-matsu",
+    "region": "us-ak-matsu",
+    "value": 225,
+    "low": 174,
+    "high": 282,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 13.3,
+    "speed_ms_low": 8.3,
+    "speed_ms_high": 20.1,
+    "dir_500hpa_deg": 209,
+    "speed_500hpa_ms": 4.3,
+    "dir_300hpa_deg": 235,
+    "speed_300hpa_ms": 7.7,
+    "seasonal_dir_deg": {
+      "DJF": 226,
+      "MAM": 220,
+      "JJA": 209,
+      "SON": 232
+    },
+    "frac_days_within_45_deg": 0.42,
+    "frac_days_within_30_deg": 0.28,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (5.9 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 42% of days the wind came from within 45 degrees of the daily circular mean (230 deg); seasonal means: winter 226, spring 220, summer 209, autumn 232 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-ak-kenai",
+    "region": "us-ak-kenai",
+    "value": 225,
+    "low": 170,
+    "high": 279,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 13.8,
+    "speed_ms_low": 8.9,
+    "speed_ms_high": 21.6,
+    "dir_500hpa_deg": 207,
+    "speed_500hpa_ms": 4.1,
+    "dir_300hpa_deg": 234,
+    "speed_300hpa_ms": 7.7,
+    "seasonal_dir_deg": {
+      "DJF": 221,
+      "MAM": 218,
+      "JJA": 216,
+      "SON": 234
+    },
+    "frac_days_within_45_deg": 0.43,
+    "frac_days_within_30_deg": 0.27,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (5.7 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 43% of days the wind came from within 45 degrees of the daily circular mean (226 deg); seasonal means: winter 221, spring 218, summer 216, autumn 234 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-ak-tanana",
+    "region": "us-ak-tanana",
+    "value": 239,
+    "low": 195,
+    "high": 293,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 12.8,
+    "speed_ms_low": 7.6,
+    "speed_ms_high": 19.2,
+    "dir_500hpa_deg": 231,
+    "speed_500hpa_ms": 4.9,
+    "dir_300hpa_deg": 244,
+    "speed_300hpa_ms": 8.3,
+    "seasonal_dir_deg": {
+      "DJF": 241,
+      "MAM": 237,
+      "JJA": 235,
+      "SON": 240
+    },
+    "frac_days_within_45_deg": 0.46,
+    "frac_days_within_30_deg": 0.34,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (6.5 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 46% of days the wind came from within 45 degrees of the daily circular mean (245 deg); seasonal means: winter 241, spring 237, summer 235, autumn 240 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-wa-northeast",
+    "region": "us-wa-northeast",
+    "value": 271,
+    "low": 242,
+    "high": 306,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 19.9,
+    "speed_ms_low": 13.2,
+    "speed_ms_high": 27.3,
+    "dir_500hpa_deg": 269,
+    "speed_500hpa_ms": 11.6,
+    "dir_300hpa_deg": 273,
+    "speed_300hpa_ms": 18.1,
+    "seasonal_dir_deg": {
+      "DJF": 284,
+      "MAM": 266,
+      "JJA": 252,
+      "SON": 277
+    },
+    "frac_days_within_45_deg": 0.66,
+    "frac_days_within_30_deg": 0.46,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (14.9 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 66% of days the wind came from within 45 degrees of the daily circular mean (275 deg); seasonal means: winter 284, spring 266, summer 252, autumn 277 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-wa-olympic",
+    "region": "us-wa-olympic",
+    "value": 267,
+    "low": 237,
+    "high": 310,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 20.8,
+    "speed_ms_low": 13.5,
+    "speed_ms_high": 28.1,
+    "dir_500hpa_deg": 262,
+    "speed_500hpa_ms": 11.5,
+    "dir_300hpa_deg": 270,
+    "speed_300hpa_ms": 18.3,
+    "seasonal_dir_deg": {
+      "DJF": 273,
+      "MAM": 263,
+      "JJA": 255,
+      "SON": 272
+    },
+    "frac_days_within_45_deg": 0.59,
+    "frac_days_within_30_deg": 0.41,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (14.8 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 59% of days the wind came from within 45 degrees of the daily circular mean (273 deg); seasonal means: winter 273, spring 263, summer 255, autumn 272 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-or-umpqua",
+    "region": "us-or-umpqua",
+    "value": 271,
+    "low": 238,
+    "high": 315,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 19.9,
+    "speed_ms_low": 13.5,
+    "speed_ms_high": 27.5,
+    "dir_500hpa_deg": 267,
+    "speed_500hpa_ms": 11.3,
+    "dir_300hpa_deg": 274,
+    "speed_300hpa_ms": 17.7,
+    "seasonal_dir_deg": {
+      "DJF": 276,
+      "MAM": 272,
+      "JJA": 254,
+      "SON": 278
+    },
+    "frac_days_within_45_deg": 0.58,
+    "frac_days_within_30_deg": 0.39,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (14.5 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 58% of days the wind came from within 45 degrees of the daily circular mean (277 deg); seasonal means: winter 276, spring 272, summer 254, autumn 278 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-or-wallowa",
+    "region": "us-or-wallowa",
+    "value": 271,
+    "low": 240,
+    "high": 309,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 20.1,
+    "speed_ms_low": 13.4,
+    "speed_ms_high": 27.5,
+    "dir_500hpa_deg": 268,
+    "speed_500hpa_ms": 11.7,
+    "dir_300hpa_deg": 273,
+    "speed_300hpa_ms": 17.9,
+    "seasonal_dir_deg": {
+      "DJF": 285,
+      "MAM": 268,
+      "JJA": 249,
+      "SON": 278
+    },
+    "frac_days_within_45_deg": 0.64,
+    "frac_days_within_30_deg": 0.45,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (14.8 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 64% of days the wind came from within 45 degrees of the daily circular mean (275 deg); seasonal means: winter 285, spring 268, summer 249, autumn 278 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-id-panhandle",
+    "region": "us-id-panhandle",
+    "value": 273,
+    "low": 244,
+    "high": 308,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 19.8,
+    "speed_ms_low": 13.4,
+    "speed_ms_high": 27.3,
+    "dir_500hpa_deg": 272,
+    "speed_500hpa_ms": 11.8,
+    "dir_300hpa_deg": 274,
+    "speed_300hpa_ms": 18.3,
+    "seasonal_dir_deg": {
+      "DJF": 287,
+      "MAM": 268,
+      "JJA": 253,
+      "SON": 278
+    },
+    "frac_days_within_45_deg": 0.67,
+    "frac_days_within_30_deg": 0.47,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (15.0 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 67% of days the wind came from within 45 degrees of the daily circular mean (276 deg); seasonal means: winter 287, spring 268, summer 253, autumn 278 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-id-clearwater",
+    "region": "us-id-clearwater",
+    "value": 272,
+    "low": 242,
+    "high": 308,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 19.8,
+    "speed_ms_low": 13.9,
+    "speed_ms_high": 27.1,
+    "dir_500hpa_deg": 269,
+    "speed_500hpa_ms": 11.9,
+    "dir_300hpa_deg": 274,
+    "speed_300hpa_ms": 18.1,
+    "seasonal_dir_deg": {
+      "DJF": 287,
+      "MAM": 268,
+      "JJA": 250,
+      "SON": 278
+    },
+    "frac_days_within_45_deg": 0.66,
+    "frac_days_within_30_deg": 0.46,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (15.0 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 66% of days the wind came from within 45 degrees of the daily circular mean (275 deg); seasonal means: winter 287, spring 268, summer 250, autumn 278 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-mt-northwest",
+    "region": "us-mt-northwest",
+    "value": 274,
+    "low": 244,
+    "high": 307,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 19.9,
+    "speed_ms_low": 13.6,
+    "speed_ms_high": 27.3,
+    "dir_500hpa_deg": 272,
+    "speed_500hpa_ms": 11.9,
+    "dir_300hpa_deg": 274,
+    "speed_300hpa_ms": 18.3,
+    "seasonal_dir_deg": {
+      "DJF": 288,
+      "MAM": 268,
+      "JJA": 253,
+      "SON": 279
+    },
+    "frac_days_within_45_deg": 0.68,
+    "frac_days_within_30_deg": 0.48,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (15.1 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 68% of days the wind came from within 45 degrees of the daily circular mean (276 deg); seasonal means: winter 288, spring 268, summer 253, autumn 279 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-ca-klamath",
+    "region": "us-ca-klamath",
+    "value": 273,
+    "low": 240,
+    "high": 319,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 19.0,
+    "speed_ms_low": 12.2,
+    "speed_ms_high": 26.4,
+    "dir_500hpa_deg": 270,
+    "speed_500hpa_ms": 10.6,
+    "dir_300hpa_deg": 275,
+    "speed_300hpa_ms": 16.9,
+    "seasonal_dir_deg": {
+      "DJF": 279,
+      "MAM": 276,
+      "JJA": 252,
+      "SON": 281
+    },
+    "frac_days_within_45_deg": 0.56,
+    "frac_days_within_30_deg": 0.38,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (13.7 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 56% of days the wind came from within 45 degrees of the daily circular mean (279 deg); seasonal means: winter 279, spring 276, summer 252, autumn 281 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-co-north-fork",
+    "region": "us-co-north-fork",
+    "value": 272,
+    "low": 242,
+    "high": 300,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 17.6,
+    "speed_ms_low": 11.6,
+    "speed_ms_high": 25.4,
+    "dir_500hpa_deg": 274,
+    "speed_500hpa_ms": 10.2,
+    "dir_300hpa_deg": 271,
+    "speed_300hpa_ms": 17.3,
+    "seasonal_dir_deg": {
+      "DJF": 285,
+      "MAM": 267,
+      "JJA": 257,
+      "SON": 272
+    },
+    "frac_days_within_45_deg": 0.71,
+    "frac_days_within_30_deg": 0.51,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (13.8 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 71% of days the wind came from within 45 degrees of the daily circular mean (272 deg); seasonal means: winter 285, spring 267, summer 257, autumn 272 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_ca-bc-kootenay",
+    "region": "ca-bc-kootenay",
+    "value": 272,
+    "low": 242,
+    "high": 306,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 19.6,
+    "speed_ms_low": 12.9,
+    "speed_ms_high": 27.4,
+    "dir_500hpa_deg": 271,
+    "speed_500hpa_ms": 11.5,
+    "dir_300hpa_deg": 273,
+    "speed_300hpa_ms": 18.1,
+    "seasonal_dir_deg": {
+      "DJF": 285,
+      "MAM": 266,
+      "JJA": 253,
+      "SON": 277
+    },
+    "frac_days_within_45_deg": 0.66,
+    "frac_days_within_30_deg": 0.47,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (14.8 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 66% of days the wind came from within 45 degrees of the daily circular mean (275 deg); seasonal means: winter 285, spring 266, summer 253, autumn 277 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_ca-bc-vancouver-island",
+    "region": "ca-bc-vancouver-island",
+    "value": 264,
+    "low": 234,
+    "high": 308,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 20.5,
+    "speed_ms_low": 13.9,
+    "speed_ms_high": 28.8,
+    "dir_500hpa_deg": 259,
+    "speed_500hpa_ms": 11.1,
+    "dir_300hpa_deg": 267,
+    "speed_300hpa_ms": 18.1,
+    "seasonal_dir_deg": {
+      "DJF": 268,
+      "MAM": 259,
+      "JJA": 257,
+      "SON": 269
+    },
+    "frac_days_within_45_deg": 0.58,
+    "frac_days_within_30_deg": 0.41,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (14.6 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 58% of days the wind came from within 45 degrees of the daily circular mean (271 deg); seasonal means: winter 268, spring 259, summer 257, autumn 269 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_ca-bc-bulkley",
+    "region": "ca-bc-bulkley",
+    "value": 258,
+    "low": 227,
+    "high": 306,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 18.8,
+    "speed_ms_low": 12.2,
+    "speed_ms_high": 27.9,
+    "dir_500hpa_deg": 252,
+    "speed_500hpa_ms": 9.4,
+    "dir_300hpa_deg": 261,
+    "speed_300hpa_ms": 15.7,
+    "seasonal_dir_deg": {
+      "DJF": 265,
+      "MAM": 250,
+      "JJA": 248,
+      "SON": 261
+    },
+    "frac_days_within_45_deg": 0.56,
+    "frac_days_within_30_deg": 0.4,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (12.5 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 56% of days the wind came from within 45 degrees of the daily circular mean (266 deg); seasonal means: winter 265, spring 250, summer 248, autumn 261 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_ca-yt-southern-lakes",
+    "region": "ca-yt-southern-lakes",
+    "value": 247,
+    "low": 212,
+    "high": 295,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 14.6,
+    "speed_ms_low": 9.1,
+    "speed_ms_high": 22.4,
+    "dir_500hpa_deg": 240,
+    "speed_500hpa_ms": 6.4,
+    "dir_300hpa_deg": 250,
+    "speed_300hpa_ms": 10.9,
+    "seasonal_dir_deg": {
+      "DJF": 255,
+      "MAM": 240,
+      "JJA": 225,
+      "SON": 248
+    },
+    "frac_days_within_45_deg": 0.53,
+    "frac_days_within_30_deg": 0.36,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (8.6 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 53% of days the wind came from within 45 degrees of the daily circular mean (257 deg); seasonal means: winter 255, spring 240, summer 225, autumn 248 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-vt-nek",
+    "region": "us-vt-nek",
+    "value": 268,
+    "low": 249,
+    "high": 289,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 27.7,
+    "speed_ms_low": 18.6,
+    "speed_ms_high": 36.8,
+    "dir_500hpa_deg": 270,
+    "speed_500hpa_ms": 17.1,
+    "dir_300hpa_deg": 267,
+    "speed_300hpa_ms": 26.4,
+    "seasonal_dir_deg": {
+      "DJF": 266,
+      "MAM": 274,
+      "JJA": 272,
+      "SON": 264
+    },
+    "frac_days_within_45_deg": 0.81,
+    "frac_days_within_30_deg": 0.65,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (21.7 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 81% of days the wind came from within 45 degrees of the daily circular mean (269 deg); seasonal means: winter 266, spring 274, summer 272, autumn 264 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-nh-coos",
+    "region": "us-nh-coos",
+    "value": 268,
+    "low": 249,
+    "high": 289,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 27.9,
+    "speed_ms_low": 18.6,
+    "speed_ms_high": 36.8,
+    "dir_500hpa_deg": 269,
+    "speed_500hpa_ms": 17.2,
+    "dir_300hpa_deg": 267,
+    "speed_300hpa_ms": 26.5,
+    "seasonal_dir_deg": {
+      "DJF": 266,
+      "MAM": 273,
+      "JJA": 271,
+      "SON": 263
+    },
+    "frac_days_within_45_deg": 0.81,
+    "frac_days_within_30_deg": 0.65,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (21.8 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 81% of days the wind came from within 45 degrees of the daily circular mean (269 deg); seasonal means: winter 266, spring 273, summer 271, autumn 263 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-me-north",
+    "region": "us-me-north",
+    "value": 267,
+    "low": 247,
+    "high": 290,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 27.6,
+    "speed_ms_low": 18.8,
+    "speed_ms_high": 37.1,
+    "dir_500hpa_deg": 268,
+    "speed_500hpa_ms": 16.8,
+    "dir_300hpa_deg": 266,
+    "speed_300hpa_ms": 25.9,
+    "seasonal_dir_deg": {
+      "DJF": 264,
+      "MAM": 272,
+      "JJA": 270,
+      "SON": 263
+    },
+    "frac_days_within_45_deg": 0.81,
+    "frac_days_within_30_deg": 0.65,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (21.4 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 81% of days the wind came from within 45 degrees of the daily circular mean (269 deg); seasonal means: winter 264, spring 272, summer 270, autumn 263 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-mi-up",
+    "region": "us-mi-up",
+    "value": 279,
+    "low": 256,
+    "high": 301,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 24.1,
+    "speed_ms_low": 16.3,
+    "speed_ms_high": 31.9,
+    "dir_500hpa_deg": 281,
+    "speed_500hpa_ms": 14.8,
+    "dir_300hpa_deg": 278,
+    "speed_300hpa_ms": 22.9,
+    "seasonal_dir_deg": {
+      "DJF": 280,
+      "MAM": 279,
+      "JJA": 285,
+      "SON": 274
+    },
+    "frac_days_within_45_deg": 0.81,
+    "frac_days_within_30_deg": 0.62,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (18.9 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 81% of days the wind came from within 45 degrees of the daily circular mean (278 deg); seasonal means: winter 280, spring 279, summer 285, autumn 274 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-mn-arrowhead",
+    "region": "us-mn-arrowhead",
+    "value": 283,
+    "low": 257,
+    "high": 303,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 23.0,
+    "speed_ms_low": 15.5,
+    "speed_ms_high": 29.8,
+    "dir_500hpa_deg": 285,
+    "speed_500hpa_ms": 14.2,
+    "dir_300hpa_deg": 282,
+    "speed_300hpa_ms": 21.8,
+    "seasonal_dir_deg": {
+      "DJF": 288,
+      "MAM": 281,
+      "JJA": 283,
+      "SON": 279
+    },
+    "frac_days_within_45_deg": 0.79,
+    "frac_days_within_30_deg": 0.61,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (18.0 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 79% of days the wind came from within 45 degrees of the daily circular mean (280 deg); seasonal means: winter 288, spring 281, summer 283, autumn 279 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-wv-highlands",
+    "region": "us-wv-highlands",
+    "value": 269,
+    "low": 248,
+    "high": 287,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 23.1,
+    "speed_ms_low": 13.4,
+    "speed_ms_high": 34.5,
+    "dir_500hpa_deg": 270,
+    "speed_500hpa_ms": 16.5,
+    "dir_300hpa_deg": 268,
+    "speed_300hpa_ms": 25.5,
+    "seasonal_dir_deg": {
+      "DJF": 266,
+      "MAM": 273,
+      "JJA": 275,
+      "SON": 265
+    },
+    "frac_days_within_45_deg": 0.84,
+    "frac_days_within_30_deg": 0.69,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (21.0 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 84% of days the wind came from within 45 degrees of the daily circular mean (267 deg); seasonal means: winter 266, spring 273, summer 275, autumn 265 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-tn-cumberland",
+    "region": "us-tn-cumberland",
+    "value": 269,
+    "low": 246,
+    "high": 289,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 20.9,
+    "speed_ms_low": 10.4,
+    "speed_ms_high": 33.3,
+    "dir_500hpa_deg": 270,
+    "speed_500hpa_ms": 15.0,
+    "dir_300hpa_deg": 268,
+    "speed_300hpa_ms": 23.4,
+    "seasonal_dir_deg": {
+      "DJF": 265,
+      "MAM": 272,
+      "JJA": 280,
+      "SON": 267
+    },
+    "frac_days_within_45_deg": 0.83,
+    "frac_days_within_30_deg": 0.66,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (19.2 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 83% of days the wind came from within 45 degrees of the daily circular mean (267 deg); seasonal means: winter 265, spring 272, summer 280, autumn 267 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-mo-ozarks",
+    "region": "us-mo-ozarks",
+    "value": 270,
+    "low": 246,
+    "high": 296,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 20.3,
+    "speed_ms_low": 10.9,
+    "speed_ms_high": 32.1,
+    "dir_500hpa_deg": 272,
+    "speed_500hpa_ms": 14.0,
+    "dir_300hpa_deg": 269,
+    "speed_300hpa_ms": 22.1,
+    "seasonal_dir_deg": {
+      "DJF": 267,
+      "MAM": 268,
+      "JJA": 288,
+      "SON": 269
+    },
+    "frac_days_within_45_deg": 0.77,
+    "frac_days_within_30_deg": 0.58,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (18.0 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 77% of days the wind came from within 45 degrees of the daily circular mean (271 deg); seasonal means: winter 267, spring 268, summer 288, autumn 269 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_us-nc-blue-ridge",
+    "region": "us-nc-blue-ridge",
+    "value": 268,
+    "low": 247,
+    "high": 287,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 21.3,
+    "speed_ms_low": 10.7,
+    "speed_ms_high": 33.3,
+    "dir_500hpa_deg": 269,
+    "speed_500hpa_ms": 15.3,
+    "dir_300hpa_deg": 267,
+    "speed_300hpa_ms": 23.8,
+    "seasonal_dir_deg": {
+      "DJF": 265,
+      "MAM": 272,
+      "JJA": 276,
+      "SON": 265
+    },
+    "frac_days_within_45_deg": 0.82,
+    "frac_days_within_30_deg": 0.68,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (19.6 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 82% of days the wind came from within 45 degrees of the daily circular mean (267 deg); seasonal means: winter 265, spring 272, summer 276, autumn 265 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_ca-ns-annapolis",
+    "region": "ca-ns-annapolis",
+    "value": 264,
+    "low": 243,
+    "high": 288,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 28.5,
+    "speed_ms_low": 20.0,
+    "speed_ms_high": 37.8,
+    "dir_500hpa_deg": 264,
+    "speed_500hpa_ms": 17.9,
+    "dir_300hpa_deg": 264,
+    "speed_300hpa_ms": 27.0,
+    "seasonal_dir_deg": {
+      "DJF": 262,
+      "MAM": 268,
+      "JJA": 266,
+      "SON": 261
+    },
+    "frac_days_within_45_deg": 0.81,
+    "frac_days_within_30_deg": 0.63,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (22.5 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 81% of days the wind came from within 45 degrees of the daily circular mean (266 deg); seasonal means: winter 262, spring 268, summer 266, autumn 261 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_ca-on-north",
+    "region": "ca-on-north",
+    "value": 275,
+    "low": 251,
+    "high": 295,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 25.4,
+    "speed_ms_low": 17.1,
+    "speed_ms_high": 34.5,
+    "dir_500hpa_deg": 277,
+    "speed_500hpa_ms": 15.2,
+    "dir_300hpa_deg": 274,
+    "speed_300hpa_ms": 23.4,
+    "seasonal_dir_deg": {
+      "DJF": 273,
+      "MAM": 278,
+      "JJA": 281,
+      "SON": 269
+    },
+    "frac_days_within_45_deg": 0.79,
+    "frac_days_within_30_deg": 0.62,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (19.3 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 79% of days the wind came from within 45 degrees of the daily circular mean (273 deg); seasonal means: winter 273, spring 278, summer 281, autumn 269 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_nz-nelson-tasman",
+    "region": "nz-nelson-tasman",
+    "value": 265,
+    "low": 233,
+    "high": 300,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 16.4,
+    "speed_ms_low": 10.7,
+    "speed_ms_high": 22.5,
+    "dir_500hpa_deg": 265,
+    "speed_500hpa_ms": 10.2,
+    "dir_300hpa_deg": 266,
+    "speed_300hpa_ms": 15.8,
+    "seasonal_dir_deg": {
+      "DJF": 268,
+      "MAM": 265,
+      "JJA": 264,
+      "SON": 265
+    },
+    "frac_days_within_45_deg": 0.63,
+    "frac_days_within_30_deg": 0.45,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (13.0 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 63% of days the wind came from within 45 degrees of the daily circular mean (266 deg); seasonal means: winter 268, spring 265, summer 264, autumn 265 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_nz-canterbury",
+    "region": "nz-canterbury",
+    "value": 266,
+    "low": 238,
+    "high": 304,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 17.5,
+    "speed_ms_low": 11.3,
+    "speed_ms_high": 24.4,
+    "dir_500hpa_deg": 266,
+    "speed_500hpa_ms": 11.2,
+    "dir_300hpa_deg": 266,
+    "speed_300hpa_ms": 16.3,
+    "seasonal_dir_deg": {
+      "DJF": 269,
+      "MAM": 265,
+      "JJA": 263,
+      "SON": 265
+    },
+    "frac_days_within_45_deg": 0.64,
+    "frac_days_within_30_deg": 0.45,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (13.7 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 64% of days the wind came from within 45 degrees of the daily circular mean (270 deg); seasonal means: winter 269, spring 265, summer 263, autumn 265 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_nz-otago-southland",
+    "region": "nz-otago-southland",
+    "value": 268,
+    "low": 241,
+    "high": 305,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 19.6,
+    "speed_ms_low": 12.9,
+    "speed_ms_high": 26.2,
+    "dir_500hpa_deg": 268,
+    "speed_500hpa_ms": 12.6,
+    "dir_300hpa_deg": 267,
+    "speed_300hpa_ms": 17.4,
+    "seasonal_dir_deg": {
+      "DJF": 271,
+      "MAM": 267,
+      "JJA": 264,
+      "SON": 268
+    },
+    "frac_days_within_45_deg": 0.66,
+    "frac_days_within_30_deg": 0.46,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (15.0 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 66% of days the wind came from within 45 degrees of the daily circular mean (273 deg); seasonal means: winter 271, spring 267, summer 264, autumn 268 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_nz-west-coast",
+    "region": "nz-west-coast",
+    "value": 266,
+    "low": 235,
+    "high": 303,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 16.9,
+    "speed_ms_low": 10.9,
+    "speed_ms_high": 23.6,
+    "dir_500hpa_deg": 266,
+    "speed_500hpa_ms": 10.5,
+    "dir_300hpa_deg": 265,
+    "speed_300hpa_ms": 15.8,
+    "seasonal_dir_deg": {
+      "DJF": 268,
+      "MAM": 265,
+      "JJA": 263,
+      "SON": 265
+    },
+    "frac_days_within_45_deg": 0.63,
+    "frac_days_within_30_deg": 0.44,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (13.2 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 63% of days the wind came from within 45 degrees of the daily circular mean (268 deg); seasonal means: winter 268, spring 265, summer 263, autumn 265 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_au-tas-northwest",
+    "region": "au-tas-northwest",
+    "value": 270,
+    "low": 242,
+    "high": 293,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 21.4,
+    "speed_ms_low": 13.4,
+    "speed_ms_high": 29.1,
+    "dir_500hpa_deg": 271,
+    "speed_500hpa_ms": 14.1,
+    "dir_300hpa_deg": 269,
+    "speed_300hpa_ms": 19.9,
+    "seasonal_dir_deg": {
+      "DJF": 272,
+      "MAM": 268,
+      "JJA": 268,
+      "SON": 270
+    },
+    "frac_days_within_45_deg": 0.75,
+    "frac_days_within_30_deg": 0.57,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (16.9 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 75% of days the wind came from within 45 degrees of the daily circular mean (268 deg); seasonal means: winter 272, spring 268, summer 268, autumn 270 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_au-tas-south",
+    "region": "au-tas-south",
+    "value": 271,
+    "low": 243,
+    "high": 296,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 22.4,
+    "speed_ms_low": 14.3,
+    "speed_ms_high": 30.1,
+    "dir_500hpa_deg": 272,
+    "speed_500hpa_ms": 15.0,
+    "dir_300hpa_deg": 270,
+    "speed_300hpa_ms": 20.4,
+    "seasonal_dir_deg": {
+      "DJF": 273,
+      "MAM": 270,
+      "JJA": 269,
+      "SON": 272
+    },
+    "frac_days_within_45_deg": 0.75,
+    "frac_days_within_30_deg": 0.57,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (17.7 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 75% of days the wind came from within 45 degrees of the daily circular mean (271 deg); seasonal means: winter 273, spring 270, summer 269, autumn 272 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_au-nsw-new-england",
+    "region": "au-nsw-new-england",
+    "value": 264,
+    "low": 236,
+    "high": 281,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 17.6,
+    "speed_ms_low": 10.1,
+    "speed_ms_high": 25.7,
+    "dir_500hpa_deg": 261,
+    "speed_500hpa_ms": 10.8,
+    "dir_300hpa_deg": 266,
+    "speed_300hpa_ms": 24.1,
+    "seasonal_dir_deg": {
+      "DJF": 260,
+      "MAM": 266,
+      "JJA": 266,
+      "SON": 263
+    },
+    "frac_days_within_45_deg": 0.78,
+    "frac_days_within_30_deg": 0.62,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (17.4 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 78% of days the wind came from within 45 degrees of the daily circular mean (258 deg); seasonal means: winter 260, spring 266, summer 266, autumn 263 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_cl-los-lagos",
+    "region": "cl-los-lagos",
+    "value": 272,
+    "low": 246,
+    "high": 291,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 23.2,
+    "speed_ms_low": 15.9,
+    "speed_ms_high": 30.4,
+    "dir_500hpa_deg": 272,
+    "speed_500hpa_ms": 15.4,
+    "dir_300hpa_deg": 271,
+    "speed_300hpa_ms": 22.0,
+    "seasonal_dir_deg": {
+      "DJF": 269,
+      "MAM": 272,
+      "JJA": 272,
+      "SON": 273
+    },
+    "frac_days_within_45_deg": 0.8,
+    "frac_days_within_30_deg": 0.63,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (18.7 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 80% of days the wind came from within 45 degrees of the daily circular mean (268 deg); seasonal means: winter 269, spring 272, summer 272, autumn 273 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_cl-aysen",
+    "region": "cl-aysen",
+    "value": 269,
+    "low": 243,
+    "high": 290,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 23.4,
+    "speed_ms_low": 16.7,
+    "speed_ms_high": 30.5,
+    "dir_500hpa_deg": 269,
+    "speed_500hpa_ms": 16.8,
+    "dir_300hpa_deg": 269,
+    "speed_300hpa_ms": 23.1,
+    "seasonal_dir_deg": {
+      "DJF": 267,
+      "MAM": 270,
+      "JJA": 269,
+      "SON": 270
+    },
+    "frac_days_within_45_deg": 0.8,
+    "frac_days_within_30_deg": 0.61,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (19.9 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 80% of days the wind came from within 45 degrees of the daily circular mean (266 deg); seasonal means: winter 267, spring 270, summer 269, autumn 270 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_ar-patagonia",
+    "region": "ar-patagonia",
+    "value": 271,
+    "low": 247,
+    "high": 290,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 23.8,
+    "speed_ms_low": 16.5,
+    "speed_ms_high": 30.9,
+    "dir_500hpa_deg": 272,
+    "speed_500hpa_ms": 15.9,
+    "dir_300hpa_deg": 271,
+    "speed_300hpa_ms": 22.5,
+    "seasonal_dir_deg": {
+      "DJF": 269,
+      "MAM": 272,
+      "JJA": 272,
+      "SON": 273
+    },
+    "frac_days_within_45_deg": 0.8,
+    "frac_days_within_30_deg": 0.64,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (19.2 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 80% of days the wind came from within 45 degrees of the daily circular mean (268 deg); seasonal means: winter 269, spring 272, summer 272, autumn 273 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_uy-sierras",
+    "region": "uy-sierras",
+    "value": 269,
+    "low": 248,
+    "high": 283,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 23.9,
+    "speed_ms_low": 16.6,
+    "speed_ms_high": 31.1,
+    "dir_500hpa_deg": 267,
+    "speed_500hpa_ms": 15.0,
+    "dir_300hpa_deg": 271,
+    "speed_300hpa_ms": 25.9,
+    "seasonal_dir_deg": {
+      "DJF": 265,
+      "MAM": 267,
+      "JJA": 273,
+      "SON": 270
+    },
+    "frac_days_within_45_deg": 0.87,
+    "frac_days_within_30_deg": 0.74,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (20.4 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 87% of days the wind came from within 45 degrees of the daily circular mean (264 deg); seasonal means: winter 265, spring 267, summer 273, autumn 270 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_br-serra-gaucha",
+    "region": "br-serra-gaucha",
+    "value": 269,
+    "low": 250,
+    "high": 282,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 20.8,
+    "speed_ms_low": 14.7,
+    "speed_ms_high": 27.2,
+    "dir_500hpa_deg": 269,
+    "speed_500hpa_ms": 12.8,
+    "dir_300hpa_deg": 269,
+    "speed_300hpa_ms": 23.9,
+    "seasonal_dir_deg": {
+      "DJF": 266,
+      "MAM": 266,
+      "JJA": 273,
+      "SON": 268
+    },
+    "frac_days_within_45_deg": 0.9,
+    "frac_days_within_30_deg": 0.76,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (18.4 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 90% of days the wind came from within 45 degrees of the daily circular mean (265 deg); seasonal means: winter 266, spring 266, summer 273, autumn 268 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_jp-hokkaido",
+    "region": "jp-hokkaido",
+    "value": 266,
+    "low": 249,
+    "high": 286,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 25.0,
+    "speed_ms_low": 17.8,
+    "speed_ms_high": 33.5,
+    "dir_500hpa_deg": 268,
+    "speed_500hpa_ms": 16.4,
+    "dir_300hpa_deg": 264,
+    "speed_300hpa_ms": 27.3,
+    "seasonal_dir_deg": {
+      "DJF": 270,
+      "MAM": 268,
+      "JJA": 270,
+      "SON": 258
+    },
+    "frac_days_within_45_deg": 0.86,
+    "frac_days_within_30_deg": 0.71,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (21.9 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 86% of days the wind came from within 45 degrees of the daily circular mean (268 deg); seasonal means: winter 270, spring 268, summer 270, autumn 258 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_is-north",
+    "region": "is-north",
+    "value": 248,
+    "low": 184,
+    "high": 295,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 14.6,
+    "speed_ms_low": 8.6,
+    "speed_ms_high": 22.4,
+    "dir_500hpa_deg": 246,
+    "speed_500hpa_ms": 6.4,
+    "dir_300hpa_deg": 249,
+    "speed_300hpa_ms": 10.7,
+    "seasonal_dir_deg": {
+      "DJF": 243,
+      "MAM": 255,
+      "JJA": 252,
+      "SON": 245
+    },
+    "frac_days_within_45_deg": 0.42,
+    "frac_days_within_30_deg": 0.3,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (8.5 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 42% of days the wind came from within 45 degrees of the daily circular mean (238 deg); seasonal means: winter 243, spring 255, summer 252, autumn 245 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_no-vestland",
+    "region": "no-vestland",
+    "value": 269,
+    "low": 211,
+    "high": 300,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 17.4,
+    "speed_ms_low": 11.1,
+    "speed_ms_high": 25.5,
+    "dir_500hpa_deg": 265,
+    "speed_500hpa_ms": 8.6,
+    "dir_300hpa_deg": 271,
+    "speed_300hpa_ms": 12.6,
+    "seasonal_dir_deg": {
+      "DJF": 281,
+      "MAM": 274,
+      "JJA": 246,
+      "SON": 265
+    },
+    "frac_days_within_45_deg": 0.5,
+    "frac_days_within_30_deg": 0.36,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (10.6 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 50% of days the wind came from within 45 degrees of the daily circular mean (257 deg); seasonal means: winter 281, spring 274, summer 246, autumn 265 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_no-trondelag",
+    "region": "no-trondelag",
+    "value": 271,
+    "low": 219,
+    "high": 306,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 16.4,
+    "speed_ms_low": 10.2,
+    "speed_ms_high": 24.1,
+    "dir_500hpa_deg": 269,
+    "speed_500hpa_ms": 8.2,
+    "dir_300hpa_deg": 273,
+    "speed_300hpa_ms": 12.2,
+    "seasonal_dir_deg": {
+      "DJF": 284,
+      "MAM": 276,
+      "JJA": 246,
+      "SON": 268
+    },
+    "frac_days_within_45_deg": 0.51,
+    "frac_days_within_30_deg": 0.37,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (10.2 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 51% of days the wind came from within 45 degrees of the daily circular mean (262 deg); seasonal means: winter 284, spring 276, summer 246, autumn 268 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_se-jamtland",
+    "region": "se-jamtland",
+    "value": 275,
+    "low": 222,
+    "high": 310,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 16.7,
+    "speed_ms_low": 10.3,
+    "speed_ms_high": 24.5,
+    "dir_500hpa_deg": 273,
+    "speed_500hpa_ms": 8.1,
+    "dir_300hpa_deg": 276,
+    "speed_300hpa_ms": 12.1,
+    "seasonal_dir_deg": {
+      "DJF": 289,
+      "MAM": 279,
+      "JJA": 249,
+      "SON": 272
+    },
+    "frac_days_within_45_deg": 0.51,
+    "frac_days_within_30_deg": 0.36,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (10.1 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 51% of days the wind came from within 45 degrees of the daily circular mean (266 deg); seasonal means: winter 289, spring 279, summer 249, autumn 272 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_fi-savo",
+    "region": "fi-savo",
+    "value": 280,
+    "low": 236,
+    "high": 325,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 16.9,
+    "speed_ms_low": 10.7,
+    "speed_ms_high": 23.7,
+    "dir_500hpa_deg": 279,
+    "speed_500hpa_ms": 7.6,
+    "dir_300hpa_deg": 281,
+    "speed_300hpa_ms": 11.3,
+    "seasonal_dir_deg": {
+      "DJF": 294,
+      "MAM": 281,
+      "JJA": 257,
+      "SON": 282
+    },
+    "frac_days_within_45_deg": 0.5,
+    "frac_days_within_30_deg": 0.34,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (9.5 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 50% of days the wind came from within 45 degrees of the daily circular mean (279 deg); seasonal means: winter 294, spring 281, summer 257, autumn 282 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_uk-sco-highlands",
+    "region": "uk-sco-highlands",
+    "value": 264,
+    "low": 214,
+    "high": 290,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 19.5,
+    "speed_ms_low": 11.4,
+    "speed_ms_high": 27.7,
+    "dir_500hpa_deg": 261,
+    "speed_500hpa_ms": 10.2,
+    "dir_300hpa_deg": 266,
+    "speed_300hpa_ms": 14.7,
+    "seasonal_dir_deg": {
+      "DJF": 271,
+      "MAM": 268,
+      "JJA": 253,
+      "SON": 261
+    },
+    "frac_days_within_45_deg": 0.56,
+    "frac_days_within_30_deg": 0.42,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (12.4 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 56% of days the wind came from within 45 degrees of the daily circular mean (253 deg); seasonal means: winter 271, spring 268, summer 253, autumn 261 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_ie-west",
+    "region": "ie-west",
+    "value": 267,
+    "low": 224,
+    "high": 294,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 21.2,
+    "speed_ms_low": 13.1,
+    "speed_ms_high": 29.2,
+    "dir_500hpa_deg": 264,
+    "speed_500hpa_ms": 11.4,
+    "dir_300hpa_deg": 269,
+    "speed_300hpa_ms": 16.3,
+    "seasonal_dir_deg": {
+      "DJF": 270,
+      "MAM": 269,
+      "JJA": 263,
+      "SON": 266
+    },
+    "frac_days_within_45_deg": 0.6,
+    "frac_days_within_30_deg": 0.45,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (13.8 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 60% of days the wind came from within 45 degrees of the daily circular mean (260 deg); seasonal means: winter 270, spring 269, summer 263, autumn 266 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_fo-faroe",
+    "region": "fo-faroe",
+    "value": 257,
+    "low": 200,
+    "high": 290,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 17.3,
+    "speed_ms_low": 10.4,
+    "speed_ms_high": 25.6,
+    "dir_500hpa_deg": 254,
+    "speed_500hpa_ms": 9.0,
+    "dir_300hpa_deg": 260,
+    "speed_300hpa_ms": 13.4,
+    "seasonal_dir_deg": {
+      "DJF": 262,
+      "MAM": 264,
+      "JJA": 243,
+      "SON": 254
+    },
+    "frac_days_within_45_deg": 0.51,
+    "frac_days_within_30_deg": 0.35,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (11.2 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 51% of days the wind came from within 45 degrees of the daily circular mean (246 deg); seasonal means: winter 262, spring 264, summer 243, autumn 254 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_ch-graubunden",
+    "region": "ch-graubunden",
+    "value": 285,
+    "low": 235,
+    "high": 333,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 14.4,
+    "speed_ms_low": 8.5,
+    "speed_ms_high": 22.4,
+    "dir_500hpa_deg": 283,
+    "speed_500hpa_ms": 7.3,
+    "dir_300hpa_deg": 287,
+    "speed_300hpa_ms": 11.0,
+    "seasonal_dir_deg": {
+      "DJF": 304,
+      "MAM": 288,
+      "JJA": 273,
+      "SON": 276
+    },
+    "frac_days_within_45_deg": 0.47,
+    "frac_days_within_30_deg": 0.32,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (9.1 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 47% of days the wind came from within 45 degrees of the daily circular mean (279 deg); seasonal means: winter 304, spring 288, summer 273, autumn 276 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_at-alps",
+    "region": "at-alps",
+    "value": 286,
+    "low": 229,
+    "high": 327,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 13.8,
+    "speed_ms_low": 8.8,
+    "speed_ms_high": 21.4,
+    "dir_500hpa_deg": 284,
+    "speed_500hpa_ms": 7.1,
+    "dir_300hpa_deg": 288,
+    "speed_300hpa_ms": 10.5,
+    "seasonal_dir_deg": {
+      "DJF": 302,
+      "MAM": 290,
+      "JJA": 275,
+      "SON": 276
+    },
+    "frac_days_within_45_deg": 0.47,
+    "frac_days_within_30_deg": 0.32,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (8.8 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 47% of days the wind came from within 45 degrees of the daily circular mean (276 deg); seasonal means: winter 302, spring 290, summer 275, autumn 276 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_wind_pt-centro",
+    "region": "pt-centro",
+    "value": 283,
+    "low": 243,
+    "high": 329,
+    "unit": "degrees, direction the wind blows FROM, clockwise from true north",
+    "kind": "measured",
+    "speed_ms": 15.4,
+    "speed_ms_low": 9.9,
+    "speed_ms_high": 23.9,
+    "dir_500hpa_deg": 279,
+    "speed_500hpa_ms": 8.2,
+    "dir_300hpa_deg": 285,
+    "speed_300hpa_ms": 12.1,
+    "seasonal_dir_deg": {
+      "DJF": 302,
+      "MAM": 281,
+      "JJA": 261,
+      "SON": 285
+    },
+    "frac_days_within_45_deg": 0.53,
+    "frac_days_within_30_deg": 0.36,
+    "note": "Mid and upper troposphere (mean of the 500 and 300 hPa levels, about 5.5 and 9 km) at the region's settlement point. value is the 1991-2020 annual mean vector wind direction (10.1 m/s vector-mean speed) from NCEP/NCAR Reanalysis 1 long-term monthly means, bilinearly interpolated from the 2.5 degree grid. low and high are the 25th and 75th percentiles of daily wind direction (2018-2020 daily means, 1096 days) about their circular mean, written without wrapping at 360 so the range reads clockwise from low to high (a value below 0 or above 360 means subtract or add 360). speed_ms is the median daily layer speed (p25 to p75 in speed_ms_low and speed_ms_high). On 53% of days the wind came from within 45 degrees of the daily circular mean (283 deg); seasonal means: winter 302, spring 281, summer 261, autumn 285 deg (northern-hemisphere season labels by month: DJF, MAM, JJA, SON). Fallout falls from a stabilized cloud that, for a large surface burst, spans several km to the lower stratosphere, so the effective fallout wind is a weighted average from the ground to the cloud top; these two levels are a proxy for it.",
+    "sources": [
+      "noaapsl2021ncepltm",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_shelter_distance_km",
+    "value": 290,
+    "low": 175,
+    "high": 1000,
+    "unit": "km downwind of a surface burst",
+    "kind": "estimate",
+    "note": "Downwind distance beyond which an unsheltered person in the centre of the plume would receive less than about 100 R between fallout arrival and two weeks, the level at which radiation sickness begins and below which sheltering is precautionary rather than life-saving. Computed from the Glasstone and Dolan (1977) Table 9.93 idealized unit-time (H+1) dose-rate contours (downwind distance = c x W^0.45 miles, c = 0.95, 1.8, 4.5, 8.9, 16, 24, 30, 40 for the 3000 to 1 rad/h contours), 50% fission yield (rates x 0.5), the section 9.97 wind scaling F = 1 + (v - 15)/60 for effective winds above 15 mph, arrival time = distance / wind speed, and the t^-1.2 decay law integrated from arrival to 336 hours (dose = 5 x R1 x (ta^-0.2 - 336^-0.2)). The script reproduces Glasstone's own worked example (10 Mt, 30 mph: 913, 319, 187 rad/h at 100, 200, 300 miles against the book's 900, 310, 180). Results: 300 kt at 15 mph 175 km; 500 kt at 30 mph 290 km (value); 1 Mt at 30 mph 371 km; 1 Mt at 45 mph 464 km. The FEMA Dangerous Radiation Zone criterion (10 R/h or more on arrival) gives 140 to 380 km for the same cases. high (1,000 km) is a reasoned estimate for an overlapping laydown on an ICBM field (hundreds of ground bursts upwind of each other), where doses add: reaching 100 R needs only about a tenth of a single plume's dose, which in the single-burst contours lies roughly two to three times farther out. Real patterns are irregular; rain can create hot spots far downwind (Glasstone 9.48), and terrain shielding reduces doses by about 0.7 (0.5 to 0.6 in hilly ground, Glasstone 9.95).",
+    "sources": [
+      "glasstone1977effects",
+      "fema2022planning",
+      "ota1979effects"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_caution_distance_km",
+    "value": 510,
+    "low": 310,
+    "high": 1500,
+    "unit": "km downwind of a surface burst",
+    "kind": "estimate",
+    "note": "Distance beyond which the unsheltered two-week dose in the plume centre falls below about 25 R, a level with no acute effects but worth avoiding by sheltering for the first days. Same method as fallout_shelter_distance_km: 300 kt at 15 mph 310 km; 500 kt at 30 mph 510 km (value); 1 Mt at 45 mph 820 km. high is an estimate for overlapping missile-field laydowns, consistent with the FEMA-196 (1990) sample maps, whose heavy bands run from the Plains missile fields to the Great Lakes, Ohio Valley and Northeast.",
+    "sources": [
+      "glasstone1977effects",
+      "fema1990risks"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_plume_half_angle_deg",
+    "value": 45,
+    "low": 30,
+    "high": 60,
+    "unit": "degrees either side of the mean downwind bearing",
+    "kind": "estimate",
+    "note": "Half-angle of the downwind cone used to decide whether a site lies downwind of a target in a climatological sense. A single plume under a steady wind is narrow: Glasstone's idealized 1 Mt contours are about 24 miles wide at the 100 rad/h level over 199 miles of length, a half-angle of about 3.5 degrees. What spreads the risk is day-to-day variation in the wind on the day of an attack. In the 2018-2020 daily reanalysis at the 52 candidate region points, the wind came from within 45 degrees of its mean direction on a median 66% of days (range 42% in Iceland and southcentral Alaska to 90% in southern Brazil), within 30 degrees on a median 46%, and within 60 degrees on a median 78%. 45 degrees therefore captures about two days in three; use 60 for a conservative screen.",
+    "sources": [
+      "glasstone1977effects",
+      "noaapsl2021ncepdaily"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_decay_exponent",
+    "value": 1.2,
+    "low": 1.2,
+    "high": 1.2,
+    "unit": "exponent n in dose rate R(t) = R1 t^-n (t in hours)",
+    "kind": "spec",
+    "note": "The 7:10 rule: every sevenfold increase in time cuts the dose rate tenfold (one tenth at 7 h, one hundredth at 49 h, one thousandth at about two weeks). Accurate to about 25% for two weeks and a factor of two to six months (Glasstone 9.15, 9.146 to 9.149; OTA 1979 p. 23).",
+    "sources": [
+      "glasstone1977effects",
+      "ota1979effects",
+      "kearny1987nwss"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_local_fraction_surface_burst",
+    "value": 0.6,
+    "low": 0.4,
+    "high": 0.7,
+    "unit": "fraction of radioactivity deposited as early (local) fallout",
+    "kind": "spec",
+    "note": "Land surface burst: 40 to 70 percent, 60 percent assumed (Glasstone 9.59). Water surface burst 20 to 30 percent. An air burst whose fireball does not touch the ground produces no significant local fallout unless rain brings it down (Glasstone 9.48, 9.51), which is why counterforce ground bursts on hardened silos dominate fallout maps.",
+    "sources": [
+      "glasstone1977effects"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_shelter_days",
+    "value": 14,
+    "low": 1,
+    "high": 30,
+    "unit": "days of mostly continuous shelter occupancy",
+    "kind": "spec",
+    "note": "Kearny: within two weeks most shelter occupants could safely stop using them; in the heaviest fallout areas stay several weeks or leave after two weeks or more. FEMA (2022) advises 12 to 24 hours inside for a single low-yield detonation, the low end. Design stores (water, food, sanitation) for 14 days and the structure for 30.",
+    "sources": [
+      "kearny1987nwss",
+      "fema2022planning"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_shelter_pf_target",
+    "value": 200,
+    "low": 40,
+    "high": 1000,
+    "unit": "protection factor (outside dose divided by inside dose)",
+    "kind": "design",
+    "note": "Design target for the village's fallout shelter. Kearny calls PF 200 or more a very good shelter and PF 40 inadequate in heavy fallout; FEMA counts a factor of 10 or more as adequate for a single detonation. Reference values: frame house above ground 2 to 3, home basement about 10, Glasstone partly-above-grade shelter with 2 ft of earth 50 to 200 and with 3 ft 200 to 1,000, three feet underground about 5,000. A pole-covered trench under 30 inches of earth exceeds PF 300 (Kearny).",
+    "sources": [
+      "kearny1987nwss",
+      "glasstone1977effects",
+      "fema2022planning"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "fallout_halving_thickness_earth_cm",
+    "value": 9,
+    "low": 8.9,
+    "high": 9.1,
+    "unit": "cm of packed earth that halves fallout gamma dose",
+    "kind": "spec",
+    "note": "Kearny gives a halving-thickness of packed earth of about 3.6 inches (9 cm) in chapter 1 and about 3.5 inches in chapter 15; each added layer halves the dose again, so 10 layers (about 90 cm, 3 ft) cut it about 1,000 times, and Kearny states that 3 ft of earth absorbs about 99.9% of fallout gamma rays. Initial radiation from the fireball needs about 5 inches per halving.",
+    "sources": [
+      "kearny1987nwss"
+    ],
+    "date": "2026-11"
+  }
+]
