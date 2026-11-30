@@ -8,7 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./merkle": "./src/merkle.ts",
-    "./ots": "./src/ots.ts"
+    "./ots": "./src/ots.ts",
+    "./canonical": "./src/canonical.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p .",

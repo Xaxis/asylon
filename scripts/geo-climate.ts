@@ -15,7 +15,20 @@
 import { join } from "node:path";
 import { cached, DERIVED, regions, round, writeJson } from "./lib/repo.ts";
 
-const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"] as const;
+const MONTHS = [
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MAY",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC",
+] as const;
 const DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const MODELS = ["EC_Earth3P_HR", "MRI_AGCM3_2_S", "CMCC_CM2_VHR4"];
 
@@ -26,14 +39,43 @@ async function power(id: string, lat: number, lon: number) {
   const url = `https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=${params}&community=AG&longitude=${lon}&latitude=${lat}&format=JSON`;
   const j = JSON.parse(await cached(url, `power/${id}.json`)) as {
     header: { start?: string; end?: string };
+    parameters: Record<string, { units: string }>;
     properties: { parameter: Record<string, Monthly> };
   };
-  return { header: j.header, p: j.properties.parameter };
+  // The AG community reports irradiance in MJ/m2/day; everything here uses kWh/m2/day.
+  const unit = j.parameters.ALLSKY_SFC_SW_DWN?.units;
+  const toKwh = unit === "MJ/m^2/day" ? 1 / 3.6 : unit === "kW-hr/m^2/day" ? 1 : Number.NaN;
+  if (!Number.isFinite(toKwh)) throw new Error(`Unexpected irradiance unit from POWER: ${unit}`);
+  const sw = j.properties.parameter.ALLSKY_SFC_SW_DWN as Monthly;
+  const solar = Object.fromEntries(Object.entries(sw).map(([k, v]) => [k, v * toKwh])) as Monthly;
+  const p: Record<string, Monthly> = { ...j.properties.parameter, ALLSKY_SFC_SW_DWN: solar };
+  return { header: j.header, p };
+}
+
+/**
+ * Open-Meteo weighs a 20-year, three-model daily request as many calls, so the free tier's minute
+ * and hour limits are reached quickly. On a 429 this waits and tries again, longer each time.
+ */
+async function patiently(url: string, name: string): Promise<string> {
+  const waits = [65, 120, 300, 600, 900, 1800, 3600];
+  for (let i = 0; ; i++) {
+    try {
+      return await cached(url, name);
+    } catch (e) {
+      const wait = waits[i];
+      // A 429, or a dropped connection once the limit bites harder.
+      if (!/429|fetch failed/.test(String(e)) || wait === undefined) throw e;
+      console.log(`rate limited (${String(e).slice(0, 60)}), waiting ${wait} s`);
+      await new Promise((r) => setTimeout(r, wait * 1000));
+    }
+  }
 }
 
 async function projection(id: string, lat: number, lon: number, start: string, end: string) {
   const url = `https://climate-api.open-meteo.com/v1/climate?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}&models=${MODELS.join(",")}&daily=temperature_2m_mean,precipitation_sum`;
-  const j = JSON.parse(await cached(url, `openmeteo-climate/${id}-${start.slice(0, 4)}-${end.slice(0, 4)}.json`)) as {
+  const j = JSON.parse(
+    await patiently(url, `openmeteo-climate/${id}-${start.slice(0, 4)}-${end.slice(0, 4)}.json`),
+  ) as {
     daily: Record<string, (number | null)[]>;
   };
   const mean = (xs: (number | null)[]) => {
@@ -85,16 +127,23 @@ for (const r of await regions()) {
     temp_warmest_month_c: round(Math.max(...months.map((m) => m.t)), 1),
     temp_min_coldest_c: round(Math.min(...months.map((m) => m.tmin)), 1),
     temp_max_warmest_c: round(Math.max(...months.map((m) => m.tmax)), 1),
-    precip_mm: round(months.reduce((s, m) => s + m.precip, 0), 0),
+    precip_mm: round(
+      months.reduce((s, m) => s + m.precip, 0),
+      0,
+    ),
     precip_driest_month_mm: round(Math.min(...months.map((m) => m.precip)), 0),
     solar_kwh_m2_day: round(sw.ANN, 2),
     solar_worst_month_kwh_m2_day: round(solarWorst, 2),
     gdd5: round(gdd5, 0),
     frost_free_months: frostFreeMonths,
     proj_2050_dT_c: dT.length ? round(avg(dT) ?? 0, 2) : null,
-    proj_2050_dT_spread_c: dT.length ? [round(Math.min(...dT), 2), round(Math.max(...dT), 2)] : null,
+    proj_2050_dT_spread_c: dT.length
+      ? [round(Math.min(...dT), 2), round(Math.max(...dT), 2)]
+      : null,
     proj_2050_dP_pct: dP.length ? round(avg(dP) ?? 0, 1) : null,
-    proj_2050_dP_spread_pct: dP.length ? [round(Math.min(...dP), 1), round(Math.max(...dP), 1)] : null,
+    proj_2050_dP_spread_pct: dP.length
+      ? [round(Math.min(...dP), 1), round(Math.max(...dP), 1)]
+      : null,
   };
   console.log(r.id, JSON.stringify(out[r.id]));
 }

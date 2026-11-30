@@ -1,0 +1,256 @@
+// Builds data/derived/sites.json, the ranking the Location page shows: every region's facts, its
+// score on every criterion (model/src/sites.ts), the resilience weights the threat model implies
+// (model/src/scoring.ts), and the two axes and overall score. Runs the fetch scripts first when
+// their output is missing (they cache what they download; --refresh reruns them all; --offline
+// runs none and scores what is there, filling gaps with the median).
+//
+//   node scripts/build-data.ts [--refresh | --offline]
+import { spawnSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseCsv } from "../model/src/csv.ts";
+import {
+  CRITERIA,
+  FEASIBILITY_WEIGHTS,
+  rank,
+  type Scores,
+  type Target,
+  type ThreatForWeights,
+  threatWeights,
+} from "../model/src/scoring.ts";
+import {
+  criterionScores,
+  falloutExposure,
+  fillGaps,
+  type IslandKind,
+  nearestTarget,
+  type RegionFacts,
+} from "../model/src/sites.ts";
+import { DATA, DERIVED, ROOT, regions, round, writeJson } from "./lib/repo.ts";
+
+const refresh = process.argv.includes("--refresh");
+const offline = process.argv.includes("--offline");
+for (const [script, out] of [
+  ["geo-cities.ts", "cities.json"],
+  ["geo-relief.ts", "relief.json"],
+  ["geo-hazards.ts", "hazards.json"],
+  ["geo-climate.ts", "climate.json"],
+] as const) {
+  if (offline || (!refresh && existsSync(join(DERIVED, out)))) continue;
+  console.log(`build-data: running scripts/${script}`);
+  const run = spawnSync(process.execPath, [join(ROOT, "scripts", script)], { stdio: "inherit" });
+  if (run.status !== 0) throw new Error(`scripts/${script} failed`);
+}
+
+const json = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
+const derived = <T>(name: string): Record<string, T> =>
+  existsSync(join(DERIVED, name))
+    ? json<{ regions: Record<string, T> }>(join(DERIVED, name)).regions
+    : {};
+const listFiles = (dir: string, re: RegExp) =>
+  readdirSync(join(DATA, dir))
+    .filter((f) => re.test(f))
+    .map((f) => join(DATA, dir, f));
+
+// The research files' shape is checked by scripts/check-data.ts; here they are read as plain JSON.
+// biome-ignore lint/suspicious/noExplicitAny: research JSON, validated by check-data
+type Any = Record<string, any>;
+const cities = derived<Any>("cities.json");
+const hazards = derived<Any>("hazards.json");
+const relief = derived<Any>("relief.json");
+const climate = derived<Any>("climate.json");
+const sites = new Map<string, Any>(
+  listFiles("sites", /^(?!countries-).*\.json$/).flatMap((f) =>
+    json<Any[]>(f).map((r) => [r.id as string, r]),
+  ),
+);
+const countries = new Map<string, Any>(
+  listFiles("sites", /^countries-.*\.json$/).flatMap((f) =>
+    json<Any[]>(f).map((c) => [c.code as string, c]),
+  ),
+);
+const fallout = new Map<string, Any>(
+  json<Any[]>(join(DATA, "inputs/fallout.json")).map((i) => [i.id as string, i]),
+);
+const targets: Target[] = parseCsv(readFileSync(join(DATA, "targets.csv"), "utf8")).map((t) => ({
+  id: t.id ?? "",
+  name: t.name ?? "",
+  country: t.country ?? "",
+  lat: Number(t.lat),
+  lon: Number(t.lon),
+  kind: t.kind ?? "",
+  tier: Number(t.tier),
+  radius_km: Number(t.radius_km || 0),
+}));
+const threats = listFiles("threats", /\.json$/).flatMap((f) => json<ThreatForWeights[]>(f));
+
+const param = (id: string) => {
+  const v = fallout.get(id)?.value;
+  if (typeof v !== "number") throw new Error(`data/inputs/fallout.json has no ${id}`);
+  return v;
+};
+const FALLOUT = {
+  decay_km: param("fallout_caution_distance_km"),
+  half_angle_deg: param("fallout_plume_half_angle_deg"),
+};
+
+// Whether the sea can close the border (the island criterion's rule, model/src/scoring.ts).
+const ISLAND_COUNTRIES = new Set(["NZ", "AU", "IS", "FO", "JP"]);
+const LINKED_ISLANDS = new Set(["GB", "IE"]);
+const islandOf = (id: string, country: string): IslandKind =>
+  ISLAND_COUNTRIES.has(country)
+    ? "island_country"
+    : id === "ca-bc-vancouver-island"
+      ? "island_in_country"
+      : LINKED_ISLANDS.has(country)
+        ? "linked_island"
+        : "mainland";
+
+const num = (x: unknown): number | null => (typeof x === "number" && Number.isFinite(x) ? x : null);
+const score = (x: unknown): number | null => num((x as Any | null)?.score);
+const RESEARCHED = [
+  "soil",
+  "wildfire",
+  "flood_landslide",
+  "tsunami",
+  "water",
+  "water_rights",
+  "hydro_permit",
+  "building",
+  "density_legal",
+  "tax",
+  "firearms",
+  "community",
+  "resupply",
+  "healthcare",
+  "climate_2075",
+];
+
+const all = await regions();
+const missing: string[] = [];
+const built = all.map((r) => {
+  const site = sites.get(r.id);
+  if (!site) missing.push(r.id);
+  const country = countries.get(r.country);
+  const c = cities[r.id] ?? {};
+  const h = hazards[r.id] ?? {};
+  const rel = relief[r.id] ?? {};
+  const cl = climate[r.id] ?? {};
+  const land = site?.land_cost ?? {};
+  const landMid =
+    num(land.low) !== null && num(land.high) !== null
+      ? (land.low + land.high) / 2
+      : num(land.value);
+  const facts: RegionFacts = {
+    id: r.id,
+    country: r.country,
+    lat: r.lat,
+    lon: r.lon,
+    city_500k_km: num(c.city_500k?.km),
+    pop_within_200km: num(c.pop_within_200km),
+    major_highway_km: num(c.major_highway_km),
+    quakes_m6_150km: num(h.quakes_m6_150km),
+    quakes_m7_300km: num(h.quakes_m7_300km),
+    volcano_nearest_km: num(h.volcano_nearest?.km),
+    volcanoes_within_100km: num(h.volcanoes_within_100km),
+    geomagnetic_lat: num(rel.geomagnetic_lat),
+    relief_20km_m: num(rel.relief_20km_m),
+    precip_mm: num(cl.precip_mm),
+    gdd5: num(cl.gdd5),
+    solar_kwh_m2_day: num(cl.solar_kwh_m2_day),
+    wind_from_deg: num(fallout.get(`fallout_wind_${r.id}`)?.value),
+    pop_density: num(site?.pop_density?.value),
+    land_cost_usd_acre: landMid,
+    researched: Object.fromEntries(RESEARCHED.map((k) => [k, score(site?.[k])])),
+    wjp_rule_of_law: num(country?.wjp_rule_of_law?.value),
+    wgi_political_stability: num(country?.wgi_political_stability?.value),
+    ipri_property_rights: num(country?.property_rights?.value),
+    nuclear_winter_food_pct: num(country?.nuclear_winter_food?.value),
+    country_scores: {
+      privacy: score(site?.privacy_local) ?? score(country?.privacy),
+      residency: score(country?.residency),
+      foreign_land: score(country?.foreign_land),
+    },
+    island: islandOf(r.id, r.country),
+  };
+  const nearest = nearestTarget(r, targets);
+  const plume =
+    facts.wind_from_deg === null
+      ? null
+      : falloutExposure({ ...r, wind_from_deg: facts.wind_from_deg }, targets, FALLOUT);
+  return {
+    region: r,
+    site,
+    facts,
+    scores: criterionScores(facts, targets, FALLOUT) as Scores,
+    nearest: nearest
+      ? { id: nearest.target.id, name: nearest.target.name, km: Math.round(nearest.km) }
+      : null,
+    plume: plume?.top.map((t) => ({ ...t, share: round(t.share, 3) })) ?? [],
+  };
+});
+
+const filled = fillGaps(built.map((b) => ({ id: b.region.id, scores: b.scores })));
+const { weights: resilienceWeights, contributions } = threatWeights(threats);
+const weights = { ...resilienceWeights, ...FEASIBILITY_WEIGHTS };
+const ranked = rank(
+  built.map((b) => ({ id: b.region.id, scores: b.scores })),
+  weights,
+);
+const order = new Map(ranked.map((r, i) => [r.id, { ...r, rank: i + 1 }]));
+
+// Which threats drive each resilience criterion, largest first.
+const drivers: Record<string, { threat: string; share: number }[]> = {};
+for (const c of contributions)
+  drivers[c.criterion] = [...(drivers[c.criterion] ?? []), { threat: c.threat, share: c.share }];
+for (const list of Object.values(drivers)) list.sort((a, b) => b.share - a.share);
+
+const out = {
+  computed_by: "scripts/build-data.ts",
+  built: new Date().toISOString().slice(0, 10),
+  missing_research: missing,
+  fallout: FALLOUT,
+  criteria: CRITERIA.map((c) => ({
+    ...c,
+    weight: round(weights[c.id] ?? 0, 2),
+    drivers: (drivers[c.id] ?? []).slice(0, 5).map((d) => ({ ...d, share: round(d.share, 4) })),
+  })),
+  regions: built
+    .map((b) => {
+      const o = order.get(b.region.id);
+      return {
+        id: b.region.id,
+        name: b.region.name,
+        country: b.region.country,
+        group: b.region.group,
+        lat: b.region.lat,
+        lon: b.region.lon,
+        why_considered: b.region.why_considered,
+        rank: o?.rank ?? null,
+        resilience: round(o?.resilience ?? 0, 2),
+        feasibility: round(o?.feasibility ?? 0, 2),
+        overall: round(o?.overall ?? 0, 2),
+        scores: Object.fromEntries(
+          Object.entries(b.scores).map(([k, v]) => [k, v === null ? null : round(v, 2)]),
+        ),
+        filled: filled[b.region.id] ?? [],
+        facts: b.facts,
+        nearest_target: b.nearest,
+        fallout_from: b.plume,
+        confidence: b.site?.confidence ?? null,
+        strengths: b.site?.strengths ?? [],
+        weaknesses: b.site?.weaknesses ?? [],
+      };
+    })
+    .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999)),
+};
+await writeJson(join(DERIVED, "sites.json"), out);
+
+console.log(
+  `build-data: ${out.regions.length} regions scored on ${CRITERIA.length} criteria from ${threats.length} threats and ${targets.length} targets` +
+    (missing.length ? `; no research yet for ${missing.length}: ${missing.join(", ")}` : ""),
+);
+for (const r of out.regions.slice(0, 12))
+  console.log(
+    `  ${String(r.rank).padStart(2)} ${r.id.padEnd(24)} overall ${r.overall.toFixed(2)}  resilience ${r.resilience.toFixed(2)}  feasibility ${r.feasibility.toFixed(2)}  filled ${r.filled.length}`,
+  );

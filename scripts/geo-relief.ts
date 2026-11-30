@@ -14,7 +14,8 @@ import { cached, DERIVED, regions, round, writeJson } from "./lib/repo.ts";
 // for Geomagnetism, Kyoto: 80.8 N, 72.8 W (read 2026-11-30). It drifts about 0.05 degrees a year,
 // which changes no region's latitude meaningfully.
 const POLE = { lat: 80.8, lon: -72.8 };
-const POLE_SOURCE = "IGRF-14 dipole pole, epoch 2025, WDC for Geomagnetism Kyoto, https://wdc.kugi.kyoto-u.ac.jp/poles/polesexp.html";
+const POLE_SOURCE =
+  "IGRF-14 dipole pole, epoch 2025, WDC for Geomagnetism Kyoto, https://wdc.kugi.kyoto-u.ac.jp/poles/polesexp.html";
 
 const STEPS = 9;
 const SPAN_KM = 20;
@@ -35,17 +36,21 @@ for (const r of await regions()) {
   const all = [{ lat: r.lat, lon: r.lon }, ...pts];
   const url = `https://api.open-meteo.com/v1/elevation?latitude=${all.map((p) => p.lat.toFixed(5)).join(",")}&longitude=${all.map((p) => p.lon.toFixed(5)).join(",")}`;
   // Open-Meteo counts each coordinate as a call; a pause between regions keeps under its minute limit.
-  const j = JSON.parse(await cached(url, `elevation/${r.id}.json`).catch(async () => {
-    await new Promise((res) => setTimeout(res, 65_000));
-    return cached(url, `elevation/${r.id}.json`);
-  })) as { elevation: number[] };
+  const j = JSON.parse(
+    await cached(url, `elevation/${r.id}.json`).catch(async () => {
+      await new Promise((res) => setTimeout(res, 65_000));
+      return cached(url, `elevation/${r.id}.json`);
+    }),
+  ) as { elevation: number[] };
   const [here = 0, ...grid] = j.elevation;
   // Sea cells come back as 0 or negative; relief is measured over land only.
   const land = grid.filter((e) => e > 0);
   const max = land.length ? Math.max(...land) : 0;
   const min = land.length ? Math.min(...land) : 0;
   const mean = land.length ? land.reduce((s, e) => s + e, 0) / land.length : 0;
-  const sd = land.length ? Math.sqrt(land.reduce((s, e) => s + (e - mean) ** 2, 0) / land.length) : 0;
+  const sd = land.length
+    ? Math.sqrt(land.reduce((s, e) => s + (e - mean) ** 2, 0) / land.length)
+    : 0;
   out[r.id] = {
     elevation_m: round(here, 0),
     relief_20km_m: round(max - min, 0),
@@ -58,7 +63,8 @@ for (const r of await regions()) {
 
 await writeJson(join(DERIVED, "relief.json"), {
   sources: {
-    elevation: "Copernicus DEM GLO-90 via Open-Meteo elevation API, https://open-meteo.com/en/docs/elevation-api",
+    elevation:
+      "Copernicus DEM GLO-90 via Open-Meteo elevation API, https://open-meteo.com/en/docs/elevation-api",
     geomagnetic_pole: POLE_SOURCE,
   },
   computed_by: "scripts/geo-relief.ts",

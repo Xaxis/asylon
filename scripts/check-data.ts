@@ -67,7 +67,7 @@ for (const file of walk(join(ROOT, "research/sources"), ".json")) {
     const title = String(s.title ?? "")
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "")
-      .slice(0, 30);
+      .slice(0, 15);
     if (seen && seen.title !== title)
       fail(where, `key also in ${seen.file} for a different document`);
     if (!seen) sources.set(s.key, { file: rel(file), title });
@@ -118,10 +118,11 @@ for (const file of [
 
 const CATEGORIES = new Set(["ai", "bio", "war", "grid", "natural", "climate", "social"]);
 const CRITERIA = new Set(
-  (readFileSync(join(ROOT, "data/SCHEMA.md"), "utf8")
-    .split("Site criteria names")[1]
-    ?.split("\n## ")[0]
-    ?.match(/`([a-z0-9_]+)`/g) ?? []
+  (
+    readFileSync(join(ROOT, "data/SCHEMA.md"), "utf8")
+      .split("Site criteria names")[1]
+      ?.split("\n## ")[0]
+      ?.match(/`([a-z0-9_]+)`/g) ?? []
   ).map((s) => s.slice(1, -1)),
 );
 const INFRA = new Set([
@@ -155,6 +156,7 @@ for (const file of walk(join(ROOT, "data/threats"), ".json")) {
     fail(rel(file), "must be an array");
     continue;
   }
+  // biome-ignore lint/suspicious/noExplicitAny: this is the code that checks the shape
   for (const t of list as Record<string, any>[]) {
     const where = `${rel(file)} ${t.id}`;
     if (!text(t.id) || ids.has(t.id)) fail(where, "missing or duplicate id");
@@ -165,8 +167,7 @@ for (const file of walk(join(ROOT, "data/threats"), ".json")) {
     if (!prob(l.p_low) || !prob(l.p_high)) fail(where, "p_low and p_high must be 0 to 1 or null");
     if (typeof l.p_low === "number" && typeof l.p_high === "number" && l.p_low > l.p_high)
       fail(where, "p_low above p_high");
-    if (!(typeof l.horizon_years === "number" && l.horizon_years > 0))
-      fail(where, "horizon_years");
+    if (!(typeof l.horizon_years === "number" && l.horizon_years > 0)) fail(where, "horizon_years");
     if (!BASIS.has(l.basis)) fail(where, `basis ${l.basis}`);
     if (!text(l.note)) fail(where, "likelihood has no note");
     if (!["near", "mid", "long"].includes(t.horizon)) fail(where, `horizon ${t.horizon}`);

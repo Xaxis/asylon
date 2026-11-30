@@ -34,7 +34,7 @@ export const CRITERIA: Criterion[] = [
     label: "Clear of fallout from upwind targets",
     axis: "resilience",
     basis: "computed",
-    rule: "10 x exp(-E / 2), where E sums each target's weight x exp(-distance / 600 km) x a 30 degree Gaussian on its alignment with the upper-level wind toward the site.",
+    rule: "10 x exp(-E / 2), where E sums each target's weight x exp(-distance / the 510 km caution distance) x a Gaussian, 45 degrees wide, in the angle between the target and the direction the upper-level wind comes from (data/inputs/fallout.json).",
   },
   {
     id: "city_distance",
@@ -48,7 +48,7 @@ export const CRITERIA: Criterion[] = [
     label: "Off the main transport corridors",
     axis: "resilience",
     basis: "computed",
-    rule: "Distance to the nearest motorway or trunk road: 0 at 2 km, 10 at 40 km.",
+    rule: "Distance to the nearest major highway in Natural Earth's 10 m roads (motorways and the main national routes, the same standard worldwide): 0 at 2 km, 10 at 40 km.",
   },
   {
     id: "isolation",
@@ -93,6 +93,13 @@ export const CRITERIA: Criterion[] = [
     rule: "Researched score.",
   },
   {
+    id: "island",
+    label: "A border the sea can close",
+    axis: "resilience",
+    basis: "computed",
+    rule: "10 in a country whose only borders are the sea (New Zealand, Australia, Iceland, the Faroes, Japan); 5 on an island reached only by sea in a country with land borders; 3 on an island with a land border or a fixed link to a continent; 0 on a continent.",
+  },
+  {
     id: "geomagnetic",
     label: "Geomagnetic storm exposure",
     axis: "resilience",
@@ -111,7 +118,7 @@ export const CRITERIA: Criterion[] = [
     label: "Food in a nuclear winter",
     axis: "resilience",
     basis: "researched",
-    rule: "Country food calorie change in the 150 Tg case (Xia et al. 2022): 10 x (1 + change / 100), floored at 0.",
+    rule: "Country food calorie change in the 150 Tg case (Xia et al. 2022): 10 x (1 + change / 100), held between 0 and 10.",
   },
   {
     id: "water",
@@ -313,30 +320,36 @@ export interface ThreatForWeights {
 
 /**
  * How much each resilience criterion matters, from the threats. A threat's importance is its
- * midpoint probability over the horizon x severity squared x location sensitivity / 3. Threats
- * with no credible probability use `unknownP` (stated on the site). Each threat's importance is
- * split evenly among the criteria it names; the floor weights are added; the result is scaled so
- * the resilience weights sum to 100.
+ * midpoint probability over the horizon x `severityStep` to the power (severity - 1) x location
+ * sensitivity / 3: each level of the severity scale counts `severityStep` times the one below, so
+ * rarer, worse events are not discounted against common, milder ones (the scale's levels are
+ * roughly an order of magnitude apart in harm; the default of 3 is a deliberately cautious middle).
+ * Threats with no credible probability use `unknownP` (stated on the site). Each threat's
+ * importance is split evenly among every criterion it names; the shares that fall on feasibility
+ * criteria are dropped rather than handed to the resilience ones. The floor weights are added and
+ * the result scaled so the resilience weights sum to 100.
  */
 export function threatWeights(
   threats: ThreatForWeights[],
-  opts: { unknownP?: number } = {},
+  opts: { unknownP?: number; severityStep?: number } = {},
 ): {
   weights: Record<string, number>;
   contributions: { threat: string; criterion: string; share: number }[];
 } {
   const unknownP = opts.unknownP ?? 0.05;
+  const step = opts.severityStep ?? 3;
   const raw: Record<string, number> = {};
   const contributions: { threat: string; criterion: string; share: number }[] = [];
   const resilience = new Set(CRITERIA.filter((c) => c.axis === "resilience").map((c) => c.id));
   for (const t of threats) {
-    const named = t.location_sensitivity.criteria.filter((c) => resilience.has(c));
+    const named = t.location_sensitivity.criteria;
     if (!named.length || t.location_sensitivity.level <= 0) continue;
     const { p_low, p_high } = t.likelihood;
     const p =
       p_low !== null && p_high !== null ? (p_low + p_high) / 2 : (p_high ?? p_low ?? unknownP);
-    const importance = p * t.severity ** 2 * (t.location_sensitivity.level / 3);
+    const importance = p * step ** (t.severity - 1) * (t.location_sensitivity.level / 3);
     for (const c of named) {
+      if (!resilience.has(c)) continue;
       const share = importance / named.length;
       raw[c] = (raw[c] ?? 0) + share;
       contributions.push({ threat: t.id, criterion: c, share });

@@ -23,7 +23,12 @@ type Geometry =
   | { type: "LineString"; coordinates: [number, number][] }
   | { type: "MultiLineString"; coordinates: [number, number][][] };
 
-const placesJson = JSON.parse(await cached(`${NE}/ne_10m_populated_places_simple.geojson`, "ne_10m_populated_places_simple.geojson")) as {
+const placesJson = JSON.parse(
+  await cached(
+    `${NE}/ne_10m_populated_places_simple.geojson`,
+    "ne_10m_populated_places_simple.geojson",
+  ),
+) as {
   features: { properties: Record<string, unknown>; geometry: { coordinates: [number, number] } }[];
 };
 const places: Place[] = placesJson.features.map((f) => ({
@@ -34,7 +39,9 @@ const places: Place[] = placesJson.features.map((f) => ({
   lat: f.geometry.coordinates[1],
 }));
 
-const roadsJson = JSON.parse(await cached(`${NE}/ne_10m_roads.geojson`, "ne_10m_roads.geojson")) as {
+const roadsJson = JSON.parse(
+  await cached(`${NE}/ne_10m_roads.geojson`, "ne_10m_roads.geojson"),
+) as {
   features: { properties: Record<string, unknown>; geometry: Geometry | null }[];
 };
 // Highways: the corridors where traffic, and people on the move in a crisis, concentrate. Natural
@@ -44,14 +51,23 @@ const segments: [LatLon, LatLon][] = [];
 const secondary: [LatLon, LatLon][] = [];
 for (const f of roadsJson.features) {
   const type = f.properties.type;
-  if ((type !== "Major Highway" && type !== "Beltway" && type !== "Secondary Highway") || !f.geometry) continue;
+  if (
+    (type !== "Major Highway" && type !== "Beltway" && type !== "Secondary Highway") ||
+    !f.geometry
+  )
+    continue;
   const into = type === "Secondary Highway" ? secondary : segments;
-  const lines = f.geometry.type === "LineString" ? [f.geometry.coordinates] : f.geometry.coordinates;
+  const lines =
+    f.geometry.type === "LineString" ? [f.geometry.coordinates] : f.geometry.coordinates;
   for (const line of lines) {
     for (let i = 1; i < line.length; i++) {
       const a = line[i - 1];
       const b = line[i];
-      if (a && b) into.push([{ lon: a[0], lat: a[1] }, { lon: b[0], lat: b[1] }]);
+      if (a && b)
+        into.push([
+          { lon: a[0], lat: a[1] },
+          { lon: b[0], lat: b[1] },
+        ]);
     }
   }
 }
@@ -63,7 +79,9 @@ function nearest(p: LatLon, minPop: number) {
     const km = distanceKm(p, c);
     if (!best || km < best.km) best = { ...c, km };
   }
-  return best ? { name: best.name, country: best.country, population: best.pop, km: round(best.km, 0) } : null;
+  return best
+    ? { name: best.name, country: best.country, population: best.pop, km: round(best.km, 0) }
+    : null;
 }
 
 const out: Record<string, unknown> = {};
@@ -71,7 +89,8 @@ for (const r of await regions()) {
   const p = { lat: r.lat, lon: r.lon };
   // Population of the places within 200 km: a rough measure of how many people could arrive on foot
   // or by car in a disorderly crisis. Natural Earth lists towns down to a few thousand people.
-  const within = (km: number) => places.filter((c) => distanceKm(p, c) <= km).reduce((s, c) => s + c.pop, 0);
+  const within = (km: number) =>
+    places.filter((c) => distanceKm(p, c) <= km).reduce((s, c) => s + c.pop, 0);
   const nearestOf = (list: [LatLon, LatLon][]) => {
     let km = Number.POSITIVE_INFINITY;
     for (const [a, b] of list) {
@@ -92,7 +111,10 @@ for (const r of await regions()) {
     pop_within_200km: within(200),
     major_highway_km: highwayKm,
     secondary_highway_km: secondaryKm,
-    corridor_km: Math.min(highwayKm ?? Number.POSITIVE_INFINITY, secondaryKm ?? Number.POSITIVE_INFINITY),
+    corridor_km: Math.min(
+      highwayKm ?? Number.POSITIVE_INFINITY,
+      secondaryKm ?? Number.POSITIVE_INFINITY,
+    ),
   };
 }
 
@@ -104,4 +126,6 @@ await writeJson(join(DERIVED, "cities.json"), {
   highway_segments: segments.length + secondary.length,
   regions: out,
 });
-console.log(`cities.json: ${Object.keys(out).length} regions, ${places.length} places, ${segments.length + secondary.length} highway segments`);
+console.log(
+  `cities.json: ${Object.keys(out).length} regions, ${places.length} places, ${segments.length + secondary.length} highway segments`,
+);

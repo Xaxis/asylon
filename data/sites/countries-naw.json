@@ -1,0 +1,187 @@
+[
+  {
+    "code": "US",
+    "name": "United States",
+    "wjp_rule_of_law": {
+      "value": 0.68,
+      "year": 2025,
+      "rank": "27 of 143",
+      "note": "WJP Rule of Law Index 2025 overall score; down 2.8% from the previous edition, 20th of 31 in its region [@wjp2025ruleoflawindex] [@wjp2025usprofile].",
+      "sources": [
+        "wjp2025ruleoflawindex",
+        "wjp2025usprofile"
+      ]
+    },
+    "wgi_political_stability": {
+      "value": -0.3,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": "Political Stability and Absence of Violence/Terrorism, 2025 estimate released 2026-09-25 (score 60.3 of 100); down from -0.11 in 2024 [@worldbank2026wgi].",
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 7.655,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": "International Property Rights Index 2025, rank 10 of 126 [@ipri2025us].",
+      "sources": [
+        "ipri2025us"
+      ]
+    },
+    "nuclear_weapons_state": true,
+    "alliances": "One of the nine nuclear-armed states; with Russia it holds about 90 percent of the roughly 12,241 warheads counted in January 2025 [@sipri2025yearbook]. Founding NATO member, 1949 [@nato2025members]; NORAD, the binational aerospace and maritime warning command shared with Canada [@norad2026about]; Five Eyes intelligence alliance with Australia, Canada, New Zealand and the UK [@publicsafety2026fiveeyes]; AUKUS with Australia and the UK since 2021 [@whitehouse2021aukus].",
+    "nuclear_winter_food": {
+      "value": -99.7,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish, Year 2, 150 Tg case",
+      "value_47tg": -90.2,
+      "note": "Variable: Xia et al. Table S2, percent change in national calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2 after the war, versus the control: 5 Tg -13.8, 16 Tg -50.6, 27 Tg -67.0, 37 Tg -81.2, 47 Tg -90.2, 150 Tg -99.7 (global average at 150 Tg: -81.6). Year 2 starvation deaths with no trade, millions of a 2010 population of 312.2: Table S4 Livestock case (livestock production continues) 0, 30.7, 115.2, 186.0, 240.9, 305.9; Table S5 Partial Livestock case (half of livestock feed grain eaten by people) 0, 0, 0, 106.7, 202.7, 307.4 for 5, 16, 27, 37, 47 and 150 Tg [@xia2022supplement] [@xia2022nuclearwinter]. These are national averages with trade cut off, not a forecast for a village with its own stores.",
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022supplement"
+      ]
+    },
+    "residency": {
+      "score": 10,
+      "note": "The expected members are mostly US citizens, who may settle anywhere in the country with no immigration step.",
+      "sources": []
+    },
+    "foreign_land": {
+      "score": 9,
+      "note": "Non-citizens can buy rural land in most states: Washington law gives noncitizens the same land rights as citizens, California and Colorado have permissive provisions and no prohibition, Alaska has no provision, and Oregon's prohibition covers public land only (compilation as of 2025-10-05) [@rcw2026s6416005] [@nalc2025foreignownership]. The exceptions target hostile states: Idaho bars foreign governments and foreign-adversary principals from agricultural and forest land, water rights and minerals, and Montana bars foreign adversaries from farmland, critical infrastructure and land within sight of military installations; neither restricts private Canadian buyers or other private buyers from non-adversary countries [@idaho2026s55103] [@montana2025s3530103]. Every foreign owner of farm, ranch or timber land must file an AFIDA report within 90 days (penalty up to 25% of value), enforced harder since a 2025 farm security plan and a 2026 online portal [@ecfr2026p781] [@usdafsa2026afida]; foreigners held about 46 million acres (3.6% of private farmland) at end 2024, 34% of it by Canadians [@usdafsa2026afidareport].",
+      "sources": [
+        "rcw2026s6416005",
+        "nalc2025foreignownership",
+        "idaho2026s55103",
+        "montana2025s3530103",
+        "ecfr2026p781",
+        "usdafsa2026afida",
+        "usdafsa2026afidareport"
+      ]
+    },
+    "privacy": {
+      "score": 4,
+      "note": "FISA Section 702 (reauthorized for two years in April 2024) lapsed on 2026-06-12 for the first time, but collection continues under FISA Court certifications approved 2026-03-17 until March 2027, and no reauthorization was recorded as of late November 2026 [@npr2026fisa702] [@brennan2026s702] [@wikipedia2026faa]. The Fourth Amendment requires a warrant for persistent carrier location data (Carpenter), yet the same data on millions of Americans is for sale and intelligence agencies can buy it [@odni2022cai]. Consumer privacy law is a patchwork of state comprehensive laws rather than one national statute [@iapp2026statetracker]. Five Eyes member [@publicsafety2026fiveeyes].",
+      "sources": [
+        "npr2026fisa702",
+        "brennan2026s702",
+        "wikipedia2026faa",
+        "odni2022cai",
+        "iapp2026statetracker",
+        "publicsafety2026fiveeyes"
+      ]
+    },
+    "healthcare_quality": {
+      "value": 88.7,
+      "unit": "HAQ index",
+      "year": 2016,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "English",
+    "notes": "Strong but slipping institutions: rule of law 0.68 and political stability -0.30 in 2025, both down from the year before [@wjp2025ruleoflawindex] [@worldbank2026wgi]. As a nuclear-armed state it faces the largest direct exchange risk and, in large soot cases, near-total crop calorie loss, though less completely than Canada at every soot level [@xia2022supplement]. Firearms, legal context only: federal law sets prohibited-person rules and requires licensed dealers to run a national background check before a sale (18 USC 922(g) and (t)); most other rules are set by states [@lii2026usc922]."
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "wjp_rule_of_law": {
+      "value": 0.79,
+      "year": 2025,
+      "rank": "13 of 143",
+      "note": "WJP Rule of Law Index 2025 overall score; down 0.4% from the previous edition [@wjp2025ruleoflawindex].",
+      "sources": [
+        "wjp2025ruleoflawindex"
+      ]
+    },
+    "wgi_political_stability": {
+      "value": 0.81,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": "Political Stability and Absence of Violence/Terrorism, 2025 estimate released 2026-09-25 (score 79.8 of 100); up from 0.64 in 2024 [@worldbank2026wgi].",
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 7.756,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": "International Property Rights Index 2025, rank 6 of 126 [@ipri2025ca].",
+      "sources": [
+        "ipri2025ca"
+      ]
+    },
+    "nuclear_weapons_state": false,
+    "alliances": "No nuclear weapons: not among the nine nuclear-armed states [@sipri2025yearbook]. Founding NATO member, 1949 [@nato2025members]; NORAD with the United States [@norad2026about]; Five Eyes [@publicsafety2026fiveeyes]. NORAD modernization: the 2024 defence policy calls the North Warning System radar line growing obsolete and funds 6.9 billion CAD for layered surveillance with over-the-horizon radars and satellites [@dnd2024noradannex]; Canada signed for Australian over-the-horizon radar technology on 2026-06-22, with initial Arctic capability expected by December 2029 [@dnd2026othr].",
+    "nuclear_winter_food": {
+      "value": -99.8,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish, Year 2, 150 Tg case",
+      "value_47tg": -99.5,
+      "note": "Variable: Xia et al. Table S2, percent change in national calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2 after the war, versus the control: 5 Tg -32.4, 16 Tg -80.1, 27 Tg -96.2, 37 Tg -99.4, 47 Tg -99.5, 150 Tg -99.8, a deeper loss than the US at every soot level; the paper finds the strongest losses at high northern latitudes, where cooling delays maturity and adds cold stress. Year 2 starvation deaths with no trade, millions of a 2010 population of 34.1: Table S4 Livestock case 0, 18.5, 30.2, 33.3, 33.5, 34.0; Table S5 Partial Livestock case 0, 5.7, 28.4, 33.4, 33.6, 34.0 for 5, 16, 27, 37, 47 and 150 Tg [@xia2022supplement] [@xia2022nuclearwinter]. These are national averages with trade cut off, not a forecast for a village with its own stores.",
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022supplement"
+      ]
+    },
+    "residency": {
+      "score": 3,
+      "note": "A US citizen has no right to settle: entry needs no visa or eTA and most visitors may stay up to 6 months [@ircc2026entryreq] [@ircc2026visitor], but permanent residence needs a program. Express Entry has held no all-program round since 2024-04-23 (CRS 529); 2026 rounds to 2026-11-26 went to the Canadian Experience Class (cutoffs 507 to 523, needs Canadian work experience), provincial nominees (673 to 805 including 600 nomination points), French speakers (382 to 435) and occupation categories such as healthcare (467 to 475), trades (476 to 477) and STEM (547) [@ircc2026eerounds] [@ircc2026eewho]. The workable routes are a CUSMA professional work permit (pre-arranged contract in a listed occupation such as engineer, forester or registered nurse, no LMIA, applied for at the border) that builds Canadian experience, spousal sponsorship, or a provincial nomination: BC's 2026 allocation is 6,254 with invitations limited to priority occupations and high-wage offers, and Yukon runs its own program (its site refused automated access, so its terms are unverified) [@ircc2026cusma] [@ircc2026poe] [@ircc2026spouse] [@welcomebc2026news] [@welcomebc2026ita] [@ircc2026pnp]. Permanent residents are held at 380,000 a year through 2029, including 95,000 provincial nominees, 100,000 federal high skilled and 66,000 spouses, partners and children per year in 2027 to 2029 [@ircc2025levels] [@ircc2026levels].",
+      "sources": [
+        "ircc2026entryreq",
+        "ircc2026visitor",
+        "ircc2026eerounds",
+        "ircc2026eewho",
+        "ircc2026cusma",
+        "ircc2026poe",
+        "ircc2026spouse",
+        "welcomebc2026news",
+        "welcomebc2026ita",
+        "ircc2026pnp",
+        "ircc2025levels",
+        "ircc2026levels"
+      ]
+    },
+    "foreign_land": {
+      "score": 7,
+      "note": "The federal ban on non-Canadians buying residential property (in force 2023-01-01) never applied outside census agglomerations and metropolitan areas, and its repeal takes effect 2027-01-01 after the 2024 two-year extension; the Act consolidated to 2026-11-26 still lists the repeal as pending, and no further extension appears in the budget bills C-15, C-31 or C-43 [@justice2026p252] [@justice2023sor2022250] [@justice2022bia1] [@justice2024bia1] [@parl2026c43]. BC charges foreign buyers a 20% extra transfer tax only in five southern regional districts [@bc2025apt], and its speculation and vacancy tax only in listed municipalities, none in the Kootenays or the north [@bc2025svtareas]. Prairie provinces cap non-Canadian farmland at under 10 acres (Saskatchewan), 2 parcels and 20 acres (Alberta, outside towns) and 40 acres (Manitoba), and Quebec requires 1,095 days of residence in 48 months or an authorization [@sask2026farmownership] [@skauditor2024farmland] [@alberta2021forland] [@manitoba2026farmlands] [@quebec2026a41]; no comparable cap was found for BC or Yukon, and Prince Edward Island's limits could not be read (site blocked).",
+      "sources": [
+        "justice2026p252",
+        "justice2023sor2022250",
+        "justice2022bia1",
+        "justice2024bia1",
+        "parl2026c43",
+        "bc2025apt",
+        "bc2025svtareas",
+        "sask2026farmownership",
+        "skauditor2024farmland",
+        "alberta2021forland",
+        "manitoba2026farmlands",
+        "quebec2026a41"
+      ]
+    },
+    "privacy": {
+      "score": 5,
+      "note": "PIPEDA gives a national private-sector privacy law with an independent commissioner [@opc2024pipeda], and its successor (C-36, Protecting Privacy and Consumer Data Act) is at second reading [@parl2026legisinfo]. Powers are growing: C-70 (royal assent 2024-06-20) widened CSIS dataset, disclosure, preservation and production powers [@parl2024c70]; the lawful access parts of the stalled Strong Borders Act C-2 returned as C-22, Lawful Access Act 2026, which passed the House on 2026-06-18 and was at Senate report stage on 2026-11-26, adding subscriber information demands to providers and a duty on electronic service providers to support authorized access [@parl2025c2] [@parl2026c22]. Five Eyes member [@publicsafety2026fiveeyes].",
+      "sources": [
+        "opc2024pipeda",
+        "parl2026legisinfo",
+        "parl2024c70",
+        "parl2025c2",
+        "parl2026c22",
+        "publicsafety2026fiveeyes"
+      ]
+    },
+    "healthcare_quality": {
+      "value": 93.8,
+      "unit": "HAQ index",
+      "year": 2016,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "English and French (official); English in BC and Yukon",
+    "notes": "Stronger institutions than the US on every index used here (rule of law 0.79, political stability 0.81, property rights 7.756) and no nuclear weapons of its own [@wjp2025ruleoflawindex] [@worldbank2026wgi] [@ipri2025ca] [@sipri2025yearbook]. The hard parts are permanent residence for US members and the northern food penalty in a nuclear winter [@ircc2026eerounds] [@xia2022supplement]. Firearms, legal context only: possession needs a federal licence under the Canadian Firearms Program [@rcmp2026firearms]; more than 2,500 assault-style models have been banned since 2020, with the individual buyback's collection set for spring to early fall 2026 and amnesty running until 90 days after the Supreme Court rules on the 2020 ban [@ps2026firearms] [@ps2026asfcp]; C-21 (2023) limits handgun transfers to businesses and exempted individuals [@parl2023c21]."
+  }
+]

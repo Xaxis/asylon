@@ -19,15 +19,9 @@
  * Uses node:crypto; the site, scripts/verify-receipt.ts and the receipt checker share these rules.
  */
 import { createHash } from "node:crypto";
+import { canonical } from "./canonical.ts";
 
-export function canonical(value: unknown): string {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
-  const entries = Object.entries(value as Record<string, unknown>)
-    .filter(([, v]) => v !== undefined)
-    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(",")}}`;
-}
+export { canonical };
 
 const sha256 = (data: Buffer | string) => createHash("sha256").update(data).digest();
 

@@ -6,7 +6,15 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["site/**", "model/**", "scripts/**", "tools/**", "!**/node_modules", "!**/.next", "!**/*.json"]
+    "includes": [
+      "site/**",
+      "model/**",
+      "scripts/**",
+      "tools/**",
+      "!**/node_modules",
+      "!**/.next",
+      "!**/*.json"
+    ]
   },
   "formatter": {
     "enabled": true,

@@ -52,7 +52,10 @@ export async function cached(url: string, name: string, init?: RequestInit): Pro
         signal: AbortSignal.timeout(120_000),
       });
       if (res.status === 429 || res.status >= 500) throw new Error(`${res.status} from ${url}`);
-      if (!res.ok) throw new Error(`${res.status} ${res.statusText} from ${url}: ${(await res.text()).slice(0, 300)}`);
+      if (!res.ok)
+        throw new Error(
+          `${res.status} ${res.statusText} from ${url}: ${(await res.text()).slice(0, 300)}`,
+        );
       const text = await res.text();
       await writeFile(file, text);
       return text;
