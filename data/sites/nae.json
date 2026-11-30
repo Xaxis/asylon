@@ -1,0 +1,2073 @@
+[
+  {
+    "id": "us-vt-nek",
+    "admin_area": "Orleans, Caledonia and Essex counties, Vermont",
+    "towns": "St. Johnsbury, Lyndon, Newport, Island Pond",
+    "pop_density": {
+      "value": 12.4,
+      "unit": "people/km2",
+      "note": "2024 estimate for the three counties (64,298 people) over Census land area; Caledonia 18.2, Orleans 15.4, Essex 3.5. Computed by the research script.",
+      "sources": [
+        "census2024popest",
+        "census2024gazetteer"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 22.7,
+      "unit": "km",
+      "note": "Straight-line to Northeastern Vermont Regional Hospital, St. Johnsbury, a 25-bed critical access hospital; North Country Hospital, Newport, 37.5 km. Nearest full regional centres: University of Vermont Medical Center, Burlington (562 beds, Level I trauma), 96 km; Mary Hitchcock Memorial, Lebanon NH (396 beds, Level I), 110 km. Names as in the 2017 to 2018 dataset.",
+      "sources": [
+        "hifld2018hospitals"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": 2878,
+      "high": 6000,
+      "unit": "USD/acre",
+      "note": "Interquartile range of 47 active land listings of 20 to 160 acres in the three counties (median 4,372 USD/acre; 29 mention a brook, stream, river, spring or pond, median also 4,372). Vermont farm real estate averaged 4,490 USD/acre in 2026.",
+      "date": "2026-11",
+      "sources": [
+        "redfin2026nek",
+        "usda2026landvalues"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 5,
+      "note": "Glacial drift gave the region 'its soil and its surface stones and boulders' [@wiki2026nek]: workable dairy and hay land, stony and acidic, so gardens need clearing and lime. Judgment on top of that source.",
+      "sources": [
+        "wiki2026nek"
+      ]
+    },
+    "wildfire": {
+      "score": 9,
+      "note": "FEMA's National Risk Index rates wildfire Very Low in all three counties (national scores 3.8 to 18.9, December 2025) [@fema2025nri].",
+      "sources": [
+        "fema2025nri"
+      ]
+    },
+    "flood_landslide": {
+      "score": 5,
+      "note": "Orleans and Essex each had 16 federal major disaster declarations from fiscal 2010 to November 2026 and Caledonia 9, including the July 2023 and two July 2024 flood and landslide disasters [@fema2026declarations]. Upland parcels avoid the rivers, but roads and bridges in every valley were cut.",
+      "sources": [
+        "fema2026declarations",
+        "fema2025nri"
+      ]
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland; no tsunami exposure.",
+      "sources": []
+    },
+    "seismic_note": "Low intraplate seismicity typical of northern New England; damaging earthquakes are rare. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 9,
+      "note": "Wet all year with dense streams, lakes and shallow groundwater; Vermont is warming but projected to get more total and winter precipitation [@noaa2025vt].",
+      "sources": [
+        "noaa2025vt"
+      ]
+    },
+    "water_rights": {
+      "score": 8,
+      "note": "Riparian state. A groundwater withdrawal permit is needed only above 57,600 gallons a day [@vtleg2026groundwater], but every new building needs a state potable water and wastewater permit [@vtleg2026wastewater].",
+      "sources": [
+        "vtleg2026groundwater",
+        "vtleg2026wastewater"
+      ]
+    },
+    "hydro_permit": {
+      "score": 4,
+      "note": "Any change to 'the course, current, or cross section of any watercourse' needs a state stream alteration permit [@vtleg2026streamalteration], on top of the federal step. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705].",
+      "sources": [
+        "vtleg2026streamalteration",
+        "lii2026fpa817",
+        "lii2026purpa2705"
+      ]
+    },
+    "building": {
+      "score": 3,
+      "note": "An owner-occupied single-family home is outside the state fire code, but a cooperative, condominium, rental, or any building where two or more people work is a 'public building' [@vtleg2026publicbuilding]. The energy code has an owner-builder exemption [@vtleg2026rbes]; septic and water permits are required statewide [@vtleg2026wastewater].",
+      "sources": [
+        "vtleg2026publicbuilding",
+        "vtleg2026rbes",
+        "vtleg2026wastewater"
+      ]
+    },
+    "density_legal": {
+      "score": 3,
+      "note": "Act 250 review is triggered by housing of '10 or more units' built by one person within five miles in five years, by commercial use of more than 10 acres in towns without zoning, and by any development above 2,500 feet [@vtleg2026act250]. A village of 10 to 100 is legal but means a full Act 250 permit.",
+      "sources": [
+        "vtleg2026act250"
+      ]
+    },
+    "tax": {
+      "score": 2,
+      "note": "Top income tax 8.75% (2026) [@taxfoundation2026income]; effective property tax 1.43 to 1.61% of home value, the highest in this group [@taxfoundation2026property]; combined sales tax 6.43% [@taxfoundation2026sales].",
+      "sources": [
+        "taxfoundation2026income",
+        "taxfoundation2026property",
+        "taxfoundation2026sales"
+      ]
+    },
+    "firearms": {
+      "score": 5,
+      "note": "Legal factor only. Vermont has a 72-hour waiting period on transfers [@vtleg2026waiting] and limits large capacity magazines [@vtleg2026magazines].",
+      "sources": [
+        "vtleg2026waiting",
+        "vtleg2026magazines"
+      ]
+    },
+    "community": {
+      "score": 7,
+      "note": "A small-farm and town-meeting region of 63,546 people (2020) [@wiki2026nek], home to the Bread and Puppet Theater, on a farm in Glover since the 1970s [@wiki2026breadpuppet]. Strong craft, dairy and forestry skills; judgment beyond the cited facts.",
+      "sources": [
+        "wiki2026nek",
+        "wiki2026breadpuppet"
+      ]
+    },
+    "resupply": {
+      "score": 8,
+      "note": "St. Johnsbury (7,385 people, 2024) and Lyndon (5,651) sit about 20 km from the point; Newport has 4,333 [@census2024citypop].",
+      "sources": [
+        "census2024citypop"
+      ]
+    },
+    "healthcare": {
+      "score": 5,
+      "note": "A critical access hospital 23 km away; the nearest Level I trauma centres are about 100 km away in Burlington and Lebanon [@hifld2018hospitals].",
+      "sources": [
+        "hifld2018hospitals"
+      ]
+    },
+    "climate_2075": {
+      "score": 7,
+      "note": "Warmed more than 3°F since 1900 and projected to get wetter, with more frequent and intense extreme rain [@noaa2025vt]; Lyme disease has become prevalent [@wiki2026vtclimate]. Longer seasons help farming; the cost is flooding.",
+      "sources": [
+        "noaa2025vt",
+        "wiki2026vtclimate"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Very low wildfire risk",
+      "Abundant water and a dense stream network",
+      "Small-farm culture and town-meeting democracy",
+      "Moderate land prices for New England (about 4,400 USD/acre median)",
+      "Two small hospitals within 40 km"
+    ],
+    "weaknesses": [
+      "Act 250 review at 10 or more housing units",
+      "Shared and rented buildings fall under the state fire code",
+      "Highest property and income taxes in the group",
+      "Repeated flood and landslide disasters in 2023 and 2024",
+      "Full trauma care about 100 km away"
+    ],
+    "confidence": "high",
+    "search_areas": [
+      {
+        "name": "Burke, Sutton and Lyndon, Caledonia County",
+        "why": "The region point: upland farms 15 to 25 km from St. Johnsbury's hospital and stores."
+      },
+      {
+        "name": "Glover and Barton, Orleans County",
+        "why": "Open dairy land with an established counterculture farm (Bread and Puppet) and Newport's hospital nearby."
+      },
+      {
+        "name": "Brighton and Island Pond, Essex County",
+        "why": "Lowest density in Vermont's northeast (3.5 per km2) and the cheapest listings, but more flood declarations and longer drives."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "Vermont has the highest feasible small and low-power hydro density of any state in this group, about 23.5 average kW per square mile [@doe2006lowpowerhydro], and the hill country gives many year-round brooks with tens of feet of head. The stream alteration permit, not the resource, is the limit.",
+      "sources": [
+        "doe2006lowpowerhydro",
+        "vtleg2026streamalteration"
+      ]
+    }
+  },
+  {
+    "id": "us-nh-coos",
+    "admin_area": "Coos County, New Hampshire",
+    "towns": "Berlin, Gorham, Lancaster, Colebrook",
+    "pop_density": {
+      "value": 6.7,
+      "unit": "people/km2",
+      "note": "Coos County, 31,094 people (2024 estimate) over Census land area. Computed by the research script.",
+      "sources": [
+        "census2024popest",
+        "census2024gazetteer"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 17.0,
+      "unit": "km",
+      "note": "Straight-line to Androscoggin Valley Hospital, Berlin (25 beds); Weeks Medical Center, Lancaster, 23.8 km; Upper Connecticut Valley Hospital, Colebrook (16 beds), 36.7 km. Nearest full regional centres: Mary Hitchcock Memorial, Lebanon (Level I), 129 km; Maine Medical Center, Portland (637 beds), 133 km.",
+      "sources": [
+        "hifld2018hospitals"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": 4960,
+      "high": 12321,
+      "unit": "USD/acre",
+      "note": "Interquartile range of 17 active land listings of 20 to 160 acres (median 9,020 USD/acre; 7 with water features, median 7,255). New Hampshire farm real estate averaged 6,670 USD/acre in 2026.",
+      "date": "2026-11",
+      "sources": [
+        "redfin2026coos",
+        "usda2026landvalues"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 4,
+      "note": "Mostly forested granite uplands with thin, stony, acidic soils; the Connecticut River valley around Lancaster and Colebrook has the better farmland. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 9,
+      "note": "Wildfire risk Very Low (national score 16.4, December 2025) [@fema2025nri].",
+      "sources": [
+        "fema2025nri"
+      ]
+    },
+    "flood_landslide": {
+      "score": 6,
+      "note": "Nine major disaster declarations since fiscal 2010, including the July 2023 and July 2024 floods [@fema2026declarations]; inland flooding is rated Relatively Moderate (national score 77.6) [@fema2025nri]. Benches above the valleys are safe; roads follow the rivers.",
+      "sources": [
+        "fema2026declarations",
+        "fema2025nri"
+      ]
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland; no tsunami exposure.",
+      "sources": []
+    },
+    "seismic_note": "Low to moderate intraplate seismicity typical of northern New England; damaging earthquakes are rare. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 9,
+      "note": "Wet mountains with dense streams; New Hampshire is projected to get more annual and winter precipitation [@noaa2025nh].",
+      "sources": [
+        "noaa2025nh"
+      ]
+    },
+    "water_rights": {
+      "score": 9,
+      "note": "Riparian. Registration starts only above 20,000 gallons a day averaged over 7 days [@nhrsa2026wateruse].",
+      "sources": [
+        "nhrsa2026wateruse"
+      ]
+    },
+    "hydro_permit": {
+      "score": 5,
+      "note": "A barrier 6 feet or higher is a regulated 'dam' [@nhrsa2026dams], so low run-of-river intakes stay outside dam safety rules; wetlands rules for stream work were not opened this session. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705].",
+      "sources": [
+        "nhrsa2026dams",
+        "lii2026fpa817",
+        "lii2026purpa2705"
+      ]
+    },
+    "building": {
+      "score": 6,
+      "note": "The state building code is 'effective in all municipalities', but where a town has no enforcement, notice to the fire marshal is required 'excluding one- and 2-family dwellings', and a homeowner may wire their own single-family house [@nhrsa2026buildingcode]. Larger common buildings are inspected.",
+      "sources": [
+        "nhrsa2026buildingcode"
+      ]
+    },
+    "density_legal": {
+      "score": 5,
+      "note": "Zoning is set town by town; the Free Town Project chose Grafton (outside Coos) for its 'absence of zoning laws' [@wikipedia2026fsp]. Which Coos towns lack zoning was not verified.",
+      "sources": [
+        "wikipedia2026fsp"
+      ]
+    },
+    "tax": {
+      "score": 7,
+      "note": "No income tax and no sales tax (2026) [@taxfoundation2026income] [@taxfoundation2026sales], but Coos has the highest effective property tax in this group, 1.64% of home value [@taxfoundation2026property].",
+      "sources": [
+        "taxfoundation2026income",
+        "taxfoundation2026sales",
+        "taxfoundation2026property"
+      ]
+    },
+    "firearms": {
+      "score": 9,
+      "note": "Legal factor only. Constitutional carry since February 2017; no state checks on private sales [@wiki2026nhguns].",
+      "sources": [
+        "wiki2026nhguns"
+      ]
+    },
+    "community": {
+      "score": 6,
+      "note": "Old mill and logging towns. About 6,232 Free State Project participants had moved to New Hampshire by May 2022 [@wikipedia2026fsp], mostly to southern counties. Judgment beyond the cited facts.",
+      "sources": [
+        "wikipedia2026fsp"
+      ]
+    },
+    "resupply": {
+      "score": 8,
+      "note": "Berlin (9,248 people, 2024) is about 17 km away [@census2024citypop].",
+      "sources": [
+        "census2024citypop"
+      ]
+    },
+    "healthcare": {
+      "score": 5,
+      "note": "Three small hospitals within 40 km; Level I trauma about 130 km [@hifld2018hospitals].",
+      "sources": [
+        "hifld2018hospitals"
+      ]
+    },
+    "climate_2075": {
+      "score": 7,
+      "note": "Warmed almost 3.5°F since 1900, most in winter; more precipitation projected [@noaa2025nh]. A longer season helps; heavier rain hurts.",
+      "sources": [
+        "noaa2025nh"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "No income or sales tax",
+      "Permitless carry",
+      "Very low wildfire risk",
+      "Light inspection for one- and two-family homes where towns do not enforce",
+      "Abundant water"
+    ],
+    "weaknesses": [
+      "Highest land prices in the northern group (median about 9,000 USD/acre in listings)",
+      "Highest property tax rate in the group",
+      "Thin, stony soils outside the river valleys",
+      "Recent flood disasters",
+      "Full trauma care about 130 km away"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Colebrook, Columbia and Stewartstown, upper Connecticut River valley",
+        "why": "The best farmland in Coos with a small hospital in Colebrook."
+      },
+      {
+        "name": "Lancaster and Jefferson",
+        "why": "Valley farms beside Weeks Medical Center, 25 km from the point."
+      },
+      {
+        "name": "Milan and Dummer, Androscoggin valley",
+        "why": "Close to Berlin's stores and hospital, with forested benches above the river."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "New Hampshire's feasible small and low-power hydro is about 19.4 average kW per square mile [@doe2006lowpowerhydro], second in this group; the White Mountains give steep perennial brooks. A 6-foot dam threshold [@nhrsa2026dams] leaves room for low intakes.",
+      "sources": [
+        "doe2006lowpowerhydro",
+        "nhrsa2026dams"
+      ]
+    }
+  },
+  {
+    "id": "us-me-north",
+    "admin_area": "Northern Penobscot, Piscataquis and southern Aroostook counties, Maine",
+    "towns": "Patten, Millinocket, Houlton, Presque Isle",
+    "pop_density": {
+      "value": 6.6,
+      "unit": "people/km2",
+      "note": "Penobscot, Piscataquis and Aroostook counties together, 2024 estimate over Census land area; Piscataquis 1.7, Aroostook 3.9, Penobscot 17.8 (most of it around Bangor, far south of the point). Computed by the research script.",
+      "sources": [
+        "census2024popest",
+        "census2024gazetteer"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 28.9,
+      "unit": "km",
+      "note": "Straight-line to Millinocket Regional Hospital (25-bed critical access). Houlton Regional Hospital 63.9 km; The Aroostook Medical Center, Presque Isle (89 beds), 97.8 km. Nearest full regional centre: Eastern Maine Medical Center, Bangor (411 beds, regional trauma), 122 km.",
+      "sources": [
+        "hifld2018hospitals"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": 1333,
+      "high": 3395,
+      "unit": "USD/acre",
+      "note": "Interquartile range of 65 active land listings of 20 to 160 acres across the three counties (median 1,998 USD/acre; 44 mention water, median 1,924). Aroostook alone: median 1,707. Maine farm real estate averaged 3,400 USD/acre in 2026.",
+      "date": "2026-11",
+      "sources": [
+        "redfin2026nmaine",
+        "usda2026landvalues"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 6,
+      "note": "Aroostook County 'is known for its potato cultivation' [@wiki2026aroostook]: deep, workable loams in the potato belt, thinner and stonier in the woods. Judgment beyond the cited fact.",
+      "sources": [
+        "wiki2026aroostook"
+      ]
+    },
+    "wildfire": {
+      "score": 9,
+      "note": "Wildfire risk Very Low in all three counties (national scores 9.2 to 29, December 2025) [@fema2025nri].",
+      "sources": [
+        "fema2025nri"
+      ]
+    },
+    "flood_landslide": {
+      "score": 8,
+      "note": "Only one to three major disaster declarations per county since fiscal 2010 [@fema2026declarations]. River flooding is rated Relatively Moderate in Aroostook and Penobscot [@fema2025nri], easily avoided by siting off the floodplain.",
+      "sources": [
+        "fema2026declarations",
+        "fema2025nri"
+      ]
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland; no tsunami exposure.",
+      "sources": []
+    },
+    "seismic_note": "Low intraplate seismicity; damaging earthquakes are rare. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 9,
+      "note": "Many lakes, rivers and brooks; total precipitation and extreme rain have run above the long-term average for two decades [@noaa2025me].",
+      "sources": [
+        "noaa2025me"
+      ]
+    },
+    "water_rights": {
+      "score": 9,
+      "note": "Riparian. Withdrawal reporting starts at 20,000 gallons a day from a stream, and 'ordinary household uses' are exempt [@mrsa2026withdrawal].",
+      "sources": [
+        "mrsa2026withdrawal"
+      ]
+    },
+    "hydro_permit": {
+      "score": 4,
+      "note": "'A person may not initiate construction ... of a hydropower project' without a state permit, issued by the Land Use Planning Commission in its territory [@mrsa2026hydro]. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705].",
+      "sources": [
+        "mrsa2026hydro",
+        "lii2026fpa817",
+        "lii2026purpa2705"
+      ]
+    },
+    "building": {
+      "score": 7,
+      "note": "The state building and energy code 'must be enforced' only in towns of more than 4,000 people; smaller towns are not required to enforce it [@mrsa2026mubec]. Fire Marshal permits apply to buildings used by the general public [@mrsa2026firemarshal].",
+      "sources": [
+        "mrsa2026mubec",
+        "mrsa2026firemarshal"
+      ]
+    },
+    "density_legal": {
+      "score": 5,
+      "note": "In the unorganized territory, 'three or more dwelling units on a single lot within a five-year period creates a subdivision', with 40,000 square feet per unit (20,000 on a shared sewer), and multi-family housing is allowed only in development subdistricts near roads and hubs [@lupc2026ch10]. Organized small towns set their own rules (not checked).",
+      "sources": [
+        "lupc2026ch10"
+      ]
+    },
+    "tax": {
+      "score": 4,
+      "note": "Top income tax 7.15% (2026) [@taxfoundation2026income]; effective property tax 0.78% (Piscataquis) to 1.11% (Penobscot) [@taxfoundation2026property]; sales tax 5.5% [@taxfoundation2026sales].",
+      "sources": [
+        "taxfoundation2026income",
+        "taxfoundation2026property",
+        "taxfoundation2026sales"
+      ]
+    },
+    "firearms": {
+      "score": 8,
+      "note": "Legal factor only. Constitutional carry since 2015 [@wiki2026meguns]; Maine has a statutory waiting period after sale [@mrsa2026waiting].",
+      "sources": [
+        "wiki2026meguns",
+        "mrsa2026waiting"
+      ]
+    },
+    "community": {
+      "score": 7,
+      "note": "Potato farming and Acadian culture in Aroostook [@wiki2026aroostook]; logging and small-farm self-reliance. Judgment beyond the cited facts.",
+      "sources": [
+        "wiki2026aroostook"
+      ]
+    },
+    "resupply": {
+      "score": 5,
+      "note": "Patten, near the point, has 894 people and Millinocket 4,116; Houlton (6,005) is about 64 km away and Presque Isle (8,728) about 100 km [@census2024citypop].",
+      "sources": [
+        "census2024citypop"
+      ]
+    },
+    "healthcare": {
+      "score": 3,
+      "note": "A 25-bed critical access hospital 29 km away; the regional trauma centre in Bangor is 122 km [@hifld2018hospitals].",
+      "sources": [
+        "hifld2018hospitals"
+      ]
+    },
+    "climate_2075": {
+      "score": 7,
+      "note": "Warmed more than 3.5°F since 1900, winters about twice as fast as summers [@noaa2025me]. The short season lengthens; wetter extremes are the cost.",
+      "sources": [
+        "noaa2025me"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Cheapest land in the group (median about 2,000 USD/acre in listings)",
+      "Very low wildfire and flood exposure",
+      "No building code enforcement in towns of 4,000 or fewer",
+      "Abundant water and permissive withdrawal rules",
+      "Potato-belt soils in Aroostook"
+    ],
+    "weaknesses": [
+      "Hospitals small and far; Bangor trauma centre 122 km",
+      "Long cold winters and a short season",
+      "Subdivision rules for three or more dwellings in the unorganized territory",
+      "Every hydropower project needs a state permit",
+      "Few towns of 5,000 people within an hour"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Patten, Stacyville and Sherman, northern Penobscot County",
+        "why": "The region point: organized small towns with farmland, cheap land and no required code enforcement."
+      },
+      {
+        "name": "Houlton and Hodgdon, southern Aroostook",
+        "why": "A town of 6,000 with a hospital, on the potato belt's southern edge."
+      },
+      {
+        "name": "Presque Isle to Caribou, central Aroostook",
+        "why": "The best farmland and the region's largest hospital, at the cost of a longer winter."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "Maine's feasible small and low-power hydro is about 14.0 average kW per square mile, third in this group, and its total (432 MW average) exceeds Vermont's and New Hampshire's combined [@doe2006lowpowerhydro]. The northern plateau has many lake-fed outlet streams but modest head; every hydropower project needs a state permit [@mrsa2026hydro].",
+      "sources": [
+        "doe2006lowpowerhydro",
+        "mrsa2026hydro"
+      ]
+    }
+  },
+  {
+    "id": "us-mi-up",
+    "admin_area": "Marquette and Alger counties, Michigan",
+    "towns": "Marquette, Ishpeming, Munising",
+    "pop_density": {
+      "value": 10.9,
+      "unit": "people/km2",
+      "note": "Marquette and Alger counties, 2024 estimate over Census land area; Marquette 14.5, Alger 3.7. Computed by the research script.",
+      "sources": [
+        "census2024popest",
+        "census2024gazetteer"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 17.2,
+      "unit": "km",
+      "note": "Straight-line to UP Health System Marquette (264 beds, Level II trauma), the Upper Peninsula's regional centre; Bell Hospital, Ishpeming, 24.7 km.",
+      "sources": [
+        "hifld2018hospitals"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": 1612,
+      "high": 2720,
+      "unit": "USD/acre",
+      "note": "Interquartile range of 58 active land listings of 20 to 160 acres in Marquette and Alger counties (median 2,025 USD/acre; 23 mention water, median 2,425). Michigan farm real estate averaged 7,000 USD/acre in 2026, driven by the Lower Peninsula.",
+      "date": "2026-11",
+      "sources": [
+        "redfin2026marquette",
+        "usda2026landvalues"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 4,
+      "note": "A federal report once called the peninsula a 'sterile region ... destined by soil and climate to remain forever a wilderness' [@wiki2026up]. That overstated it, but sandy and rocky soils mean gardens need building.",
+      "sources": [
+        "wiki2026up"
+      ]
+    },
+    "wildfire": {
+      "score": 7,
+      "note": "Marquette's wildfire risk is Relatively Low (national score 68.7, December 2025) [@fema2025nri]: forested, with occasional fires.",
+      "sources": [
+        "fema2025nri"
+      ]
+    },
+    "flood_landslide": {
+      "score": 8,
+      "note": "Two major disaster declarations since fiscal 2010, a 2013 flood and the April 2026 storms and flooding (DR-4925) [@fema2026declarations]; inland flood risk Relatively Low [@fema2025nri].",
+      "sources": [
+        "fema2026declarations",
+        "fema2025nri"
+      ]
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "No ocean exposure; a sensibly sited parcel is well above Lake Superior's shore.",
+      "sources": []
+    },
+    "seismic_note": "On the stable Canadian Shield; among the quietest settings in North America. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 9,
+      "note": "Lake Superior, inland lakes and many streams; Michigan is projected to get more annual, spring and winter precipitation [@noaa2025mi].",
+      "sources": [
+        "noaa2025mi"
+      ]
+    },
+    "water_rights": {
+      "score": 9,
+      "note": "Riparian. Only a 'large quantity withdrawal' of over 100,000 gallons a day triggers state review [@mcl2026withdrawal].",
+      "sources": [
+        "mcl2026withdrawal"
+      ]
+    },
+    "hydro_permit": {
+      "score": 5,
+      "note": "Placing any structure on bottomland or interfering with a stream's flow needs a Part 301 permit [@mcl2026part301]. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705].",
+      "sources": [
+        "mcl2026part301",
+        "lii2026fpa817",
+        "lii2026purpa2705"
+      ]
+    },
+    "building": {
+      "score": 3,
+      "note": "The state enforces its construction code wherever a local unit has not taken it on, so the code applies everywhere [@mcl2026constructioncode].",
+      "sources": [
+        "mcl2026constructioncode"
+      ]
+    },
+    "density_legal": {
+      "score": 4,
+      "note": "Township zoning governs rural density; the Marquette and Alger township ordinances were not checked this session. Judgment.",
+      "sources": []
+    },
+    "tax": {
+      "score": 6,
+      "note": "Flat income tax 4.25% (2026) [@taxfoundation2026income]; effective property tax 0.99% in Marquette [@taxfoundation2026property]; sales tax 6% with no local add-on [@taxfoundation2026sales].",
+      "sources": [
+        "taxfoundation2026income",
+        "taxfoundation2026property",
+        "taxfoundation2026sales"
+      ]
+    },
+    "firearms": {
+      "score": 6,
+      "note": "Legal factor only. Michigan requires a licence to purchase a pistol and regulates transfers [@mcl2026firearms].",
+      "sources": [
+        "mcl2026firearms"
+      ]
+    },
+    "community": {
+      "score": 6,
+      "note": "Mining and timber country settled by Finnish, French Canadian, Swedish and Cornish immigrants; 3% of the state's people on 29% of its land [@wiki2026up]. Judgment beyond the cited facts.",
+      "sources": [
+        "wiki2026up"
+      ]
+    },
+    "resupply": {
+      "score": 9,
+      "note": "Marquette (21,845 people, 2024) is about 17 km away [@census2024citypop].",
+      "sources": [
+        "census2024citypop"
+      ]
+    },
+    "healthcare": {
+      "score": 9,
+      "note": "A 264-bed Level II trauma centre 17 km away [@hifld2018hospitals].",
+      "sources": [
+        "hifld2018hospitals"
+      ]
+    },
+    "climate_2075": {
+      "score": 7,
+      "note": "Warmed more than 3°F since 1900, with more precipitation projected and effects on Great Lakes levels [@noaa2025mi]. Often called a climate haven; the evidence supports a longer, wetter season rather than safety from all change.",
+      "sources": [
+        "noaa2025mi"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "A Level II hospital and a city of 22,000 within 20 km",
+      "Cheap land (median about 2,000 USD/acre in listings)",
+      "Great Lakes water and permissive withdrawal rules",
+      "Low flood and moderate wildfire exposure",
+      "Moderate flat income tax"
+    ],
+    "weaknesses": [
+      "Statewide construction code enforced everywhere",
+      "Poor, sandy or rocky soils",
+      "Long, snowy winters",
+      "Low hydro potential (flat streams)",
+      "Township zoning not yet checked"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Skandia and West Branch townships, Marquette County",
+        "why": "The region point: farm clearings within 25 km of Marquette's hospital."
+      },
+      {
+        "name": "Chatham and Eben Junction, Alger County",
+        "why": "A farming pocket with Alger's cheap land (median 1,917 USD/acre)."
+      },
+      {
+        "name": "Rock and Trenary, Delta and Alger counties",
+        "why": "Further south and inland, with cheap land."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "Michigan's feasible small hydro is only about 2.3 average kW per square mile [@doe2006lowpowerhydro], second lowest in this group: most streams are low-gradient. Judgment: the Lake Superior escarpment has steeper brooks, so good sites exist but are uncommon.",
+      "sources": [
+        "doe2006lowpowerhydro"
+      ]
+    }
+  },
+  {
+    "id": "us-mn-arrowhead",
+    "admin_area": "Northern St. Louis, Lake and Cook counties, Minnesota",
+    "towns": "Ely, Tower, Virginia, Grand Marais",
+    "pop_density": {
+      "value": 8.5,
+      "unit": "people/km2",
+      "note": "St. Louis, Lake and Cook counties, 2024 estimate over Census land area; St. Louis 12.4 (mostly Duluth and the Iron Range), Lake 2.0, Cook 1.5. Computed by the research script.",
+      "sources": [
+        "census2024popest",
+        "census2024gazetteer"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 2.1,
+      "unit": "km",
+      "note": "Straight-line to Ely-Bloomenson Community Hospital (25-bed critical access, Level IV trauma); Virginia Regional Medical Center (83 beds), 63.5 km. Nearest full regional centre: St. Mary's Medical Center, Duluth (380 beds, Level II), 124 km. Names as in the 2017 to 2018 dataset.",
+      "sources": [
+        "hifld2018hospitals"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": 1686,
+      "high": 8691,
+      "unit": "USD/acre",
+      "note": "Interquartile range of 47 active land listings of 20 to 160 acres in the three counties (median 3,281 USD/acre); St. Louis County alone has a median of 1,760, Lake 3,411 and Cook 4,975, where lake frontage drives prices. Minnesota farm real estate averaged 6,950 USD/acre in 2026.",
+      "date": "2026-11",
+      "sources": [
+        "redfin2026arrowhead",
+        "usda2026landvalues"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 3,
+      "note": "Thin soils over Canadian Shield bedrock with bogs and lakes; gardens must be built. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 6,
+      "note": "Wildfire risk is Relatively Low in St. Louis County (national score 81.7) and Very Low in Lake (62.3) [@fema2025nri]; boreal forest around the Boundary Waters burns occasionally.",
+      "sources": [
+        "fema2025nri"
+      ]
+    },
+    "flood_landslide": {
+      "score": 7,
+      "note": "St. Louis County had 6 major disaster declarations since fiscal 2010 and Lake 4 [@fema2026declarations]; inland flood risk is Relatively Moderate in St. Louis (national score 91.8), much of it around Duluth [@fema2025nri].",
+      "sources": [
+        "fema2026declarations",
+        "fema2025nri"
+      ]
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "No ocean exposure; a sensibly sited parcel is well away from Lake Superior's shore.",
+      "sources": []
+    },
+    "seismic_note": "On the stable Canadian Shield; among the quietest settings in North America. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 8,
+      "note": "Lakes everywhere, but groundwater in shield bedrock is limited, and rising temperatures are projected to intensify droughts [@noaa2025mn].",
+      "sources": [
+        "noaa2025mn"
+      ]
+    },
+    "water_rights": {
+      "score": 6,
+      "note": "No water-use permit is needed below 10,000 gallons a day and 1,000,000 a year, and domestic supply is exempt only for fewer than 25 people [@mnstat2026appropriation]. A village of more than 25 should expect a state permit.",
+      "sources": [
+        "mnstat2026appropriation"
+      ]
+    },
+    "hydro_permit": {
+      "score": 5,
+      "note": "Work that changes 'the course, current, or cross section of public waters' needs a state permit [@mnstat2026publicwaters]. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705].",
+      "sources": [
+        "mnstat2026publicwaters",
+        "lii2026fpa817",
+        "lii2026purpa2705"
+      ]
+    },
+    "building": {
+      "score": 5,
+      "note": "The State Building Code 'applies statewide', but municipalities not required to enforce it 'may choose to' [@mnstat2026buildingcode]; agricultural buildings are exempt. Electrical work is inspected statewide [@mnstat2026electrical].",
+      "sources": [
+        "mnstat2026buildingcode",
+        "mnstat2026electrical"
+      ]
+    },
+    "density_legal": {
+      "score": 4,
+      "note": "County and township zoning govern rural density; the St. Louis and Lake county ordinances were not checked this session. Judgment.",
+      "sources": []
+    },
+    "tax": {
+      "score": 3,
+      "note": "Top income tax 9.85% (2026) [@mnstat2026incometax] [@taxfoundation2026income]; effective property tax 0.61 to 1.02% [@taxfoundation2026property]; combined sales tax 8.14% [@taxfoundation2026sales].",
+      "sources": [
+        "mnstat2026incometax",
+        "taxfoundation2026income",
+        "taxfoundation2026property",
+        "taxfoundation2026sales"
+      ]
+    },
+    "firearms": {
+      "score": 5,
+      "note": "Legal factor only. A transferee permit system covers pistols and some semiautomatic rifles [@mnstat2026transferee].",
+      "sources": [
+        "mnstat2026transferee"
+      ]
+    },
+    "community": {
+      "score": 6,
+      "note": "Ely is a former iron-mining town turned outfitting base for the Boundary Waters, inside the Superior National Forest [@wiki2026ely]. Strong outdoor skills; farming culture is thin. Judgment beyond the cited facts.",
+      "sources": [
+        "wiki2026ely"
+      ]
+    },
+    "resupply": {
+      "score": 6,
+      "note": "Ely (3,214 people, 2024) is at the point; Virginia (8,267) is about 63 km away [@census2024citypop].",
+      "sources": [
+        "census2024citypop"
+      ]
+    },
+    "healthcare": {
+      "score": 4,
+      "note": "A critical access hospital in Ely; the nearest Level II centre is in Duluth, 124 km away [@hifld2018hospitals].",
+      "sources": [
+        "hifld2018hospitals"
+      ]
+    },
+    "climate_2075": {
+      "score": 6,
+      "note": "Warmed more than 3°F since 1900; heavier rain and more intense droughts are projected [@noaa2025mn]. A longer season helps; the boreal forest is under stress.",
+      "sources": [
+        "noaa2025mn"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Very low density in Lake and Cook counties",
+      "Cheap inland land in St. Louis County",
+      "A small hospital in Ely",
+      "Lakes and wilderness all around",
+      "Quiet bedrock geology"
+    ],
+    "weaknesses": [
+      "Poor shield soils and a short season",
+      "Highest income tax in the group",
+      "Water permit expected for a village over 25 people",
+      "Full hospital 124 km away",
+      "Low hydro potential"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Ely, Morse and Fall Lake townships",
+        "why": "The region point, with a hospital and stores in town."
+      },
+      {
+        "name": "Embarrass and Tower, St. Louis County",
+        "why": "Farm clearings with cheaper land, 30 to 40 km from Ely."
+      },
+      {
+        "name": "Finland and Isabella, Lake County",
+        "why": "Very low density (2 people per km2) on the North Shore highlands, with steeper streams."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "Minnesota has the lowest feasible small hydro density in this group, about 1.8 average kW per square mile [@doe2006lowpowerhydro]. Judgment: around Ely the lake country drains slowly; the North Shore rivers dropping to Lake Superior are the exception.",
+      "sources": [
+        "doe2006lowpowerhydro"
+      ]
+    }
+  },
+  {
+    "id": "us-wv-highlands",
+    "admin_area": "Pocahontas County (with northern Greenbrier County), West Virginia",
+    "towns": "Marlinton, Hillsboro, Lewisburg",
+    "pop_density": {
+      "value": 3.1,
+      "unit": "people/km2",
+      "note": "Pocahontas County, 7,653 people (2024 estimate) over Census land area; Greenbrier County is 12.1. Computed by the research script.",
+      "sources": [
+        "census2024popest",
+        "census2024gazetteer"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 2.7,
+      "unit": "km",
+      "note": "Straight-line to Pocahontas Memorial Hospital, Buckeye (25-bed critical access, Level IV trauma). LewisGale Hospital Alleghany, Low Moor VA (205 beds), 51 km; Greenbrier Valley Medical Center, Ronceverte (122 beds), 59.8 km. Nearest Level I: Carilion Roanoke Memorial, 109 km.",
+      "sources": [
+        "hifld2018hospitals"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": 2583,
+      "high": 4958,
+      "unit": "USD/acre",
+      "note": "Interquartile range of 20 active land listings of 20 to 160 acres in Pocahontas and Greenbrier counties (median 3,584 USD/acre); Pocahontas alone had only 2 such listings (3,509 and 4,996). West Virginia farm real estate averaged 3,640 USD/acre in 2026.",
+      "date": "2026-11",
+      "sources": [
+        "redfin2026alleghenies",
+        "usda2026landvalues"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 5,
+      "note": "Steep forested ridges with narrower limestone valley floors that farm well. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 8,
+      "note": "Wildfire risk Very Low in Pocahontas (national score 13.2) and Greenbrier (57) [@fema2025nri].",
+      "sources": [
+        "fema2025nri"
+      ]
+    },
+    "flood_landslide": {
+      "score": 4,
+      "note": "Landslide risk is Relatively Moderate in Pocahontas (score 89.8) and Relatively High in Greenbrier (99.0, among the highest in the US) [@fema2025nri]. The June 2016 flood killed 23 people, at least 15 in Greenbrier County [@wiki2026wvflood2016]; Pocahontas had 5 major disaster declarations since fiscal 2010 [@fema2026declarations].",
+      "sources": [
+        "fema2025nri",
+        "wiki2026wvflood2016",
+        "fema2026declarations"
+      ]
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland; no tsunami exposure.",
+      "sources": []
+    },
+    "seismic_note": "Low seismicity in the Appalachian interior; moderate earthquakes are occasionally felt from zones in neighbouring Virginia. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 9,
+      "note": "Pocahontas is 'the site of the headwaters for eight rivers' [@wiki2026pocahontas]; springs and streams are plentiful. Flooding, not scarcity, is the state's costliest hazard [@noaa2025wv].",
+      "sources": [
+        "wiki2026pocahontas",
+        "noaa2025wv"
+      ]
+    },
+    "water_rights": {
+      "score": 8,
+      "note": "Riparian state; the state withdrawal registration threshold was not verified this session (the code site was unreachable). Judgment.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 6,
+      "note": "State dam-safety and stream-crossing thresholds were not verified this session. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705].",
+      "sources": [
+        "lii2026fpa817",
+        "lii2026purpa2705"
+      ]
+    },
+    "building": {
+      "score": 8,
+      "note": "The State Building Code is enforced only by local jurisdictions that adopt it [@wvsfm2022buildingcode], and the State Fire Code 'has no application to ... buildings used wholly as dwelling houses for no more than two families' or to agricultural buildings [@wvsfm2026faq]. Whether Pocahontas County has adopted the code was not verified.",
+      "sources": [
+        "wvsfm2022buildingcode",
+        "wvsfm2026faq"
+      ]
+    },
+    "density_legal": {
+      "score": 7,
+      "note": "With no state-imposed code and county-level adoption, rural density is lightly regulated; Pocahontas County's zoning status was not verified. Within 10 miles of Green Bank the Radio Astronomy Zoning Act regulates transmitters, not housing [@wiki2026nrqz].",
+      "sources": [
+        "wiki2026nrqz"
+      ]
+    },
+    "tax": {
+      "score": 8,
+      "note": "Top income tax 4.82% (2026) [@taxfoundation2026income]; effective property tax 0.35% in Pocahontas, among the lowest in the country [@taxfoundation2026property]; combined sales tax 6.60% [@taxfoundation2026sales].",
+      "sources": [
+        "taxfoundation2026income",
+        "taxfoundation2026property",
+        "taxfoundation2026sales"
+      ]
+    },
+    "firearms": {
+      "score": 9,
+      "note": "Legal factor only. No permit needed for concealed carry at 21 or older [@wiki2026wvguns].",
+      "sources": [
+        "wiki2026wvguns"
+      ]
+    },
+    "community": {
+      "score": 6,
+      "note": "A small, older county (median age 50.3 in 2020) [@wiki2026pocahontas] with farming, forestry and craft traditions. Judgment beyond the cited fact.",
+      "sources": [
+        "wiki2026pocahontas"
+      ]
+    },
+    "resupply": {
+      "score": 5,
+      "note": "Marlinton has 954 people and Lewisburg 3,765; the nearest town of 5,000 is Covington, Virginia (5,663), about 50 km away [@census2024citypop].",
+      "sources": [
+        "census2024citypop"
+      ]
+    },
+    "healthcare": {
+      "score": 4,
+      "note": "A critical access hospital 3 km away; 122 to 205-bed hospitals 50 to 60 km; Level I trauma 109 km [@hifld2018hospitals].",
+      "sources": [
+        "hifld2018hospitals"
+      ]
+    },
+    "climate_2075": {
+      "score": 6,
+      "note": "Warmed more than 1°F since 1900, with 2015 to 2024 the warmest decade; flooding from extreme rain is the costliest hazard [@noaa2025wv]. Elevation keeps summers mild.",
+      "sources": [
+        "noaa2025wv"
+      ]
+    },
+    "privacy_local": {
+      "score": 7,
+      "note": "The National Radio Quiet Zone (about 13,000 square miles) limits transmitters; the observatory polices a 20-mile radius for Wi-Fi and similar emitters but has no enforcement power and has pulled back [@wiki2026nrqz]. Fewer towers mean less ambient surveillance, and also weaker cell service.",
+      "sources": [
+        "wiki2026nrqz"
+      ]
+    },
+    "strengths": [
+      "Building code applies only where a county adopts it",
+      "Very low property tax (0.35%)",
+      "Very low density and cheap land",
+      "Headwaters of eight rivers",
+      "A small hospital close by",
+      "National Radio Quiet Zone"
+    ],
+    "weaknesses": [
+      "Landslide and flash flood exposure (2016 flood killed 23)",
+      "Few listings in Pocahontas itself",
+      "Full hospitals 50 to 60 km and Level I 109 km",
+      "No town of 5,000 within about 50 km",
+      "Local code and zoning adoption unverified"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Marlinton and Buckeye, Pocahontas County",
+        "why": "The region point, beside the hospital and the Greenbrier River."
+      },
+      {
+        "name": "Hillsboro and the Little Levels, southern Pocahontas",
+        "why": "A broad farm valley in southern Pocahontas, closer to Lewisburg."
+      },
+      {
+        "name": "Frankford and Renick, northern Greenbrier County",
+        "why": "More listings and farmland, outside the strict 10-mile zone, 20 to 30 km from Lewisburg's hospital."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "West Virginia's feasible small hydro is about 20.1 average kW per square mile, second highest in this group [@doe2006lowpowerhydro], and Pocahontas holds the headwaters of eight rivers [@wiki2026pocahontas]: steep perennial streams with good head are common. Flash floods are the design risk.",
+      "sources": [
+        "doe2006lowpowerhydro",
+        "wiki2026pocahontas"
+      ]
+    }
+  },
+  {
+    "id": "us-tn-cumberland",
+    "admin_area": "Cumberland, Fentress and Bledsoe counties, Tennessee",
+    "towns": "Crossville, Jamestown, Pikeville",
+    "pop_density": {
+      "value": 24.7,
+      "unit": "people/km2",
+      "note": "Cumberland, Fentress and Bledsoe counties, 2024 estimate over Census land area; Cumberland 37.2, Fentress 15.6, Bledsoe 14.8. Computed by the research script.",
+      "sources": [
+        "census2024popest",
+        "census2024gazetteer"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 1.0,
+      "unit": "km",
+      "note": "Straight-line to Cumberland Medical Center, Crossville (189 beds); Cookeville Regional Medical Center (247 beds), 49.5 km. Nearest Level I: University of Tennessee Medical Center, Knoxville (609 beds), 98 km.",
+      "sources": [
+        "hifld2018hospitals"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": 5250,
+      "high": 11521,
+      "unit": "USD/acre",
+      "note": "Interquartile range of 45 active land listings of 20 to 160 acres in the three counties (median 9,031 USD/acre; 27 mention water, also 9,031). Fentress is cheapest (lower quartile 2,937). Tennessee farm real estate averaged 6,500 USD/acre in 2026.",
+      "date": "2026-11",
+      "sources": [
+        "redfin2026cumberland",
+        "usda2026landvalues"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 4,
+      "note": "A sandstone plateau about 1,000 feet above its surroundings whose rough ground historically supported only 'subsistence agriculture' [@wiki2026cumberlandplateau]: thin, acidic soils; the Sequatchie Valley below is better.",
+      "sources": [
+        "wiki2026cumberlandplateau"
+      ]
+    },
+    "wildfire": {
+      "score": 6,
+      "note": "Cumberland County's wildfire risk is Relatively Low (national score 72.6, December 2025) [@fema2025nri]; fall fire seasons in the Appalachian forest are a real if moderate exposure.",
+      "sources": [
+        "fema2025nri"
+      ]
+    },
+    "flood_landslide": {
+      "score": 7,
+      "note": "Five major disaster declarations since fiscal 2010, including the January 2026 winter storm [@fema2026declarations]; inland flooding Relatively Low on the plateau top [@fema2025nri].",
+      "sources": [
+        "fema2026declarations",
+        "fema2025nri"
+      ]
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland; no tsunami exposure.",
+      "sources": []
+    },
+    "seismic_note": "The East Tennessee seismic zone, one of the more active in the eastern US, lies to the east; the New Madrid zone is far to the west. Moderate shaking possible, rarely damaging. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 6,
+      "note": "Rain is ample, but plateau streams run in deep gorges and peak 'during periods of high flow' [@wiki2026obed], and wells in sandstone vary (judgment). Droughts are frequent and projected to grow more intense [@noaa2025tn].",
+      "sources": [
+        "wiki2026obed",
+        "noaa2025tn"
+      ]
+    },
+    "water_rights": {
+      "score": 8,
+      "note": "Riparian; the state's registration threshold was not verified this session. Judgment.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 4,
+      "note": "Streams draining east through the Obed and Emory [@wiki2026obed] belong to the Tennessee River system, where no dam or obstruction may be built on the river 'or any of its tributaries' without TVA section 26a approval [@lii2026tva26a]; west-draining parcels must be checked. State permits were not verified. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705].",
+      "sources": [
+        "lii2026tva26a",
+        "wiki2026obed",
+        "lii2026fpa817",
+        "lii2026purpa2705"
+      ]
+    },
+    "building": {
+      "score": 6,
+      "note": "A county may exempt itself, outside its towns, from the one- and two-family building standards by a two-thirds vote, but the resolution expires 180 days after the next county election and must be renewed [@tncode2024buildingexempt]. Which plateau counties are currently exempt could not be read (the state list was blocked).",
+      "sources": [
+        "tncode2024buildingexempt"
+      ]
+    },
+    "density_legal": {
+      "score": 6,
+      "note": "Many Tennessee counties have little zoning outside towns, but Cumberland County's rules were not verified. The Farm, founded in 1971 in Lewis County, shows a large community can endure in Tennessee [@farm2026].",
+      "sources": [
+        "farm2026"
+      ]
+    },
+    "tax": {
+      "score": 8,
+      "note": "No income tax (2026) [@taxfoundation2026income] and the lowest effective property tax in the group, 0.29% in Cumberland County [@taxfoundation2026property]; but the combined sales tax is the highest, 9.61% [@taxfoundation2026sales].",
+      "sources": [
+        "taxfoundation2026income",
+        "taxfoundation2026property",
+        "taxfoundation2026sales"
+      ]
+    },
+    "firearms": {
+      "score": 9,
+      "note": "Legal factor only. Since July 1, 2021 no permit is needed to carry a handgun, open or concealed [@wiki2026tnguns].",
+      "sources": [
+        "wiki2026tnguns"
+      ]
+    },
+    "community": {
+      "score": 6,
+      "note": "Isolated plateau settlements with a history of subsistence farming [@wiki2026cumberlandplateau]; Crossville is the plateau's service town. Judgment beyond the cited fact.",
+      "sources": [
+        "wiki2026cumberlandplateau"
+      ]
+    },
+    "resupply": {
+      "score": 9,
+      "note": "Crossville (12,785 people, 2024) is at the point [@census2024citypop].",
+      "sources": [
+        "census2024citypop"
+      ]
+    },
+    "healthcare": {
+      "score": 9,
+      "note": "A 189-bed hospital in Crossville and a 247-bed one 50 km away; Level I trauma 98 km [@hifld2018hospitals].",
+      "sources": [
+        "hifld2018hospitals"
+      ]
+    },
+    "climate_2075": {
+      "score": 5,
+      "note": "Warmed only a little over 0.5°F since 1900, but 2015 to 2024 was the warmest decade; droughts and heat waves are projected to intensify [@noaa2025tn]. The plateau's height softens summer heat.",
+      "sources": [
+        "noaa2025tn"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "No income tax and very low property tax",
+      "A 189-bed hospital and town in Crossville",
+      "Long growing season",
+      "County opt-out from residential building standards",
+      "Permitless carry"
+    ],
+    "weaknesses": [
+      "Higher land prices (median about 9,000 USD/acre in listings)",
+      "Thin sandstone soils",
+      "TVA approval for any dam on the plateau's streams",
+      "Flashy streams and intensifying droughts",
+      "Opt-out status of each county unverified"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Crossville outskirts, Cumberland County",
+        "why": "The region point: hospital, stores and interstate access."
+      },
+      {
+        "name": "Jamestown and Allardt, Fentress County",
+        "why": "The plateau's cheapest listings (lower quartile about 2,900 USD/acre)."
+      },
+      {
+        "name": "Pikeville and the Sequatchie Valley, Bledsoe County",
+        "why": "Better valley-floor soils below the plateau's western edge."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "Tennessee's feasible small hydro is about 15.9 average kW per square mile [@doe2006lowpowerhydro], and plateau streams cut gorges so deep that the Obed is 'scarcely visible' from its bridges except at very high flow [@wiki2026obed]: head exists at gorge and escarpment edges, but flow is seasonal (judgment), and TVA section 26a approval applies on Tennessee River tributaries [@lii2026tva26a].",
+      "sources": [
+        "doe2006lowpowerhydro",
+        "wiki2026obed",
+        "lii2026tva26a"
+      ]
+    }
+  },
+  {
+    "id": "us-mo-ozarks",
+    "admin_area": "Douglas and Ozark counties (with Howell County), Missouri",
+    "towns": "Ava, Gainesville, Tecumseh, West Plains",
+    "pop_density": {
+      "value": 5.3,
+      "unit": "people/km2",
+      "note": "Douglas and Ozark counties, 2024 estimate over Census land area; Douglas 5.8, Ozark 4.7, Howell 17.0. Computed by the research script.",
+      "sources": [
+        "census2024popest",
+        "census2024gazetteer"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 38.5,
+      "unit": "km",
+      "note": "Straight-line to Ozarks Medical Center, West Plains (114 beds); Baxter Regional Medical Center, Mountain Home AR (268 beds, Level III), 51.6 km. Nearest Level I: Mercy Hospital Springfield (866 beds), 96 km. Names as in the 2017 to 2018 dataset.",
+      "sources": [
+        "hifld2018hospitals"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": 3638,
+      "high": 6000,
+      "unit": "USD/acre",
+      "note": "Interquartile range of 93 active land listings of 20 to 160 acres in Douglas, Ozark and Howell counties (median 4,616 USD/acre; 66 mention a creek, spring, river or pond, median 4,545). Missouri farm real estate averaged 5,200 USD/acre in 2026.",
+      "date": "2026-11",
+      "sources": [
+        "redfin2026ozarks",
+        "usda2026landvalues"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 4,
+      "note": "A dissected plateau of limestone and dolomite with chert [@wiki2026ozarks]: rocky upland soils good for pasture, with richer creek bottoms. Gardens need building.",
+      "sources": [
+        "wiki2026ozarks"
+      ]
+    },
+    "wildfire": {
+      "score": 6,
+      "note": "Wildfire risk Very Low in Douglas and Ozark (national scores 59 and 60.8) and Relatively Low in Howell (75.4) [@fema2025nri]; the March 2025 storm declaration DR-4867 included wildfires [@fema2026declarations].",
+      "sources": [
+        "fema2025nri",
+        "fema2026declarations"
+      ]
+    },
+    "flood_landslide": {
+      "score": 6,
+      "note": "Ozark County had 11 and Douglas 9 major disaster declarations since fiscal 2010, mostly storms and flash floods [@fema2026declarations]. Ridge and bench sites are safe; hollows and low-water crossings are not.",
+      "sources": [
+        "fema2026declarations"
+      ]
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland; no tsunami exposure.",
+      "sources": []
+    },
+    "seismic_note": "Low local seismicity; the New Madrid seismic zone lies well to the east in the Mississippi lowlands; a large event there would be felt strongly here. Damage to well-built houses is unlikely. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 7,
+      "note": "Streams have 'baseflows sustained by many seeps and springs' [@wiki2026ozarks], but karst lets surface water vanish and wells must go deep; droughts are projected to intensify [@noaa2025mo].",
+      "sources": [
+        "wiki2026ozarks",
+        "noaa2025mo"
+      ]
+    },
+    "water_rights": {
+      "score": 9,
+      "note": "Riparian. Only a 'major water user' of 100,000 gallons a day or more must register [@morev2026majorwater].",
+      "sources": [
+        "morev2026majorwater"
+      ]
+    },
+    "hydro_permit": {
+      "score": 7,
+      "note": "State dam safety rules 'shall not apply to any dam which is not ... in excess of thirty-five feet in height' [@morev2026dams]. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705].",
+      "sources": [
+        "morev2026dams",
+        "lii2026fpa817",
+        "lii2026purpa2705"
+      ]
+    },
+    "building": {
+      "score": 9,
+      "note": "Only first and second class counties may adopt a building code, and since 2001 only after a public vote [@morev2026buildingcode]; these small counties have no building code (county class not separately verified).",
+      "sources": [
+        "morev2026buildingcode"
+      ]
+    },
+    "density_legal": {
+      "score": 9,
+      "note": "Second and third class counties may plan and zone only 'after approval by vote of the people' [@morev2026zoning]. East Wind, founded in Ozark County in 1974, grew from 11 to over 30 members quickly and still operates [@eastwind2026history].",
+      "sources": [
+        "morev2026zoning",
+        "eastwind2026history"
+      ]
+    },
+    "tax": {
+      "score": 8,
+      "note": "Top income tax 4.70% (2026) [@taxfoundation2026income]; effective property tax 0.38 to 0.44% [@taxfoundation2026property]; combined sales tax 8.44% [@taxfoundation2026sales].",
+      "sources": [
+        "taxfoundation2026income",
+        "taxfoundation2026property",
+        "taxfoundation2026sales"
+      ]
+    },
+    "firearms": {
+      "score": 9,
+      "note": "Legal factor only. Permitless concealed carry since the 2016 veto override; open carry without a permit [@wiki2026moguns].",
+      "sources": [
+        "wiki2026moguns"
+      ]
+    },
+    "community": {
+      "score": 8,
+      "note": "East Wind's more than 50 years in Ozark County [@eastwind2026history] and a long homestead and back-to-the-land culture; spring-fed mills such as Hodgson Mill on Bryant Creek mark old self-reliance [@wiki2026sycamore]. Judgment beyond the cited facts.",
+      "sources": [
+        "eastwind2026history",
+        "wiki2026sycamore"
+      ]
+    },
+    "resupply": {
+      "score": 8,
+      "note": "West Plains (12,704 people, 2024) is about 40 km from the point; Ava has 3,184 [@census2024citypop].",
+      "sources": [
+        "census2024citypop"
+      ]
+    },
+    "healthcare": {
+      "score": 6,
+      "note": "A 114-bed hospital about 40 km away and a 268-bed Level III centre 52 km; Level I trauma 96 km [@hifld2018hospitals].",
+      "sources": [
+        "hifld2018hospitals"
+      ]
+    },
+    "climate_2075": {
+      "score": 5,
+      "note": "Warmed more than 1°F since 1900; heavier rain and more intense droughts are projected, and summer highs already reach the low 90s °F in the south [@noaa2025mo].",
+      "sources": [
+        "noaa2025mo"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "No building code and zoning only by public vote",
+      "A living intentional community precedent (East Wind, since 1974)",
+      "Cheap land with springs and creeks (median about 4,600 USD/acre)",
+      "Low property tax and permissive water rules",
+      "Dams under 35 feet outside state dam safety rules"
+    ],
+    "weaknesses": [
+      "Frequent flash-flood disaster declarations",
+      "Karst: deep wells and vanishing surface water",
+      "Hot summers and intensifying drought",
+      "Rocky, cherty upland soils",
+      "Hospital 40 km away"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Bryant Creek and North Fork valleys, Ozark County (Tecumseh, Sycamore)",
+        "why": "Spring-fed creeks beside the East Wind precedent."
+      },
+      {
+        "name": "Ava and southern Douglas County",
+        "why": "The region point: cheap land (median 4,580 USD/acre) and a small town."
+      },
+      {
+        "name": "Around West Plains, Howell County",
+        "why": "Hospital and a town of 12,700, at higher land prices."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "Missouri's statewide feasible small hydro is about 11.6 average kW per square mile [@doe2006lowpowerhydro], much of it on large rivers. In the Ozarks the asset is steady spring flow with modest head: historic spring-fed mills such as Hodgson Mill on Bryant Creek [@wiki2026sycamore] show where it works. Expect low-head, high-flow sites rather than steep mountain brooks.",
+      "sources": [
+        "doe2006lowpowerhydro",
+        "wiki2026sycamore"
+      ]
+    }
+  },
+  {
+    "id": "us-nc-blue-ridge",
+    "admin_area": "Yancey and Mitchell counties (with Madison County), North Carolina",
+    "towns": "Burnsville, Spruce Pine, Bakersville, Asheville",
+    "pop_density": {
+      "value": 24.6,
+      "unit": "people/km2",
+      "note": "Yancey and Mitchell counties, 2024 estimate over Census land area; Yancey 23.5, Mitchell 26.2. Computed by the research script.",
+      "sources": [
+        "census2024popest",
+        "census2024gazetteer"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 21.4,
+      "unit": "km",
+      "note": "Straight-line to Blue Ridge Regional Hospital, Spruce Pine (46 beds). Nearest full regional centres: Mission Hospital, Asheville (763 beds, Level II), 42.4 km; Johnson City Medical Center TN (514 beds, Level I), 46.0 km.",
+      "sources": [
+        "hifld2018hospitals"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": 7034,
+      "high": 17175,
+      "unit": "USD/acre",
+      "note": "Interquartile range of 36 active land listings of 20 to 160 acres in Yancey and Mitchell counties (median 9,883 USD/acre; 23 mention water, median 10,251); Madison County is a little cheaper (median 8,152). North Carolina farm real estate averaged 5,750 USD/acre in 2026.",
+      "date": "2026-11",
+      "sources": [
+        "redfin2026blueridge",
+        "usda2026landvalues"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 5,
+      "note": "Steep mountain land with fertile but narrow coves and bottoms. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 7,
+      "note": "Wildfire risk Very Low in Yancey (national score 51.8) and Mitchell (33) [@fema2025nri]; Appalachian fall fire seasons are occasional.",
+      "sources": [
+        "fema2025nri"
+      ]
+    },
+    "flood_landslide": {
+      "score": 3,
+      "note": "Helene (September 2024) dropped 30.78 inches at Busick and 26.65 at Celo; in Yancey about 1,400 homes were destroyed, more than 200 landslides struck and ten people died, and 400 roads closed across the region [@wiki2026helene]. FEMA's landslide scores are 96.7 (Yancey) and 94.5 (Mitchell) [@fema2025nri].",
+      "sources": [
+        "wiki2026helene",
+        "fema2025nri"
+      ]
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland; no tsunami exposure.",
+      "sources": []
+    },
+    "seismic_note": "Low to moderate seismicity in the southern Appalachians; moderate earthquakes are felt occasionally. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 8,
+      "note": "High rainfall, springs and steep perennial streams; the risk is too much water at once [@noaa2025nc] [@wiki2026helene].",
+      "sources": [
+        "noaa2025nc",
+        "wiki2026helene"
+      ]
+    },
+    "water_rights": {
+      "score": 9,
+      "note": "Riparian. Registration is required only at 100,000 gallons a day or more [@ncgs2026waterreg].",
+      "sources": [
+        "ncgs2026waterreg"
+      ]
+    },
+    "hydro_permit": {
+      "score": 6,
+      "note": "Dams under 25 feet or 50 acre-feet are exempt from state dam safety unless failure could endanger life [@ncgs2026dams]. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705].",
+      "sources": [
+        "ncgs2026dams",
+        "lii2026fpa817",
+        "lii2026purpa2705"
+      ]
+    },
+    "building": {
+      "score": 3,
+      "note": "The owner-builder exemption from contractor licensing covers only a building 'intended solely for occupancy by that person and his family' [@ncgs2026contractor], so shared and rented village buildings need licensed builders. County code enforcement was not checked this session.",
+      "sources": [
+        "ncgs2026contractor"
+      ]
+    },
+    "density_legal": {
+      "score": 7,
+      "note": "Strong precedents: Celo, a land trust in the South Toe valley since 1937 with 79 adult members in 2021 [@wiki2026celo], and Earthaven, about 100 people in 14 neighbourhoods [@earthaven2026home]. Ridges above 3,000 feet and 500 feet above the valley are protected [@ncgs2026ridges].",
+      "sources": [
+        "wiki2026celo",
+        "earthaven2026home",
+        "ncgs2026ridges"
+      ]
+    },
+    "tax": {
+      "score": 8,
+      "note": "Top income tax 3.99% (2026) [@taxfoundation2026income]; effective property tax 0.45 to 0.54% [@taxfoundation2026property]; combined sales tax 7.10% [@taxfoundation2026sales].",
+      "sources": [
+        "taxfoundation2026income",
+        "taxfoundation2026property",
+        "taxfoundation2026sales"
+      ]
+    },
+    "firearms": {
+      "score": 7,
+      "note": "Legal factor only. Handgun purchases require a background check through a licensed seller unless the buyer holds a concealed handgun permit [@wiki2026ncguns].",
+      "sources": [
+        "wiki2026ncguns"
+      ]
+    },
+    "community": {
+      "score": 8,
+      "note": "The deepest bench of intentional community experience in this group: Celo (1937) [@wiki2026celo] and Earthaven (1995) [@earthaven2026home], with strong craft and farming networks. Judgment beyond the cited facts.",
+      "sources": [
+        "wiki2026celo",
+        "earthaven2026home"
+      ]
+    },
+    "resupply": {
+      "score": 7,
+      "note": "Spruce Pine (2,192 people) and Burnsville (1,626) are small; Asheville (94,992) is about 45 km away [@census2024citypop], but in Helene landslides cut off access to I-40 and I-26 [@wiki2026asheville] and 400 roads closed [@wiki2026helene].",
+      "sources": [
+        "census2024citypop",
+        "wiki2026helene",
+        "wiki2026asheville"
+      ]
+    },
+    "healthcare": {
+      "score": 7,
+      "note": "A 46-bed hospital 21 km away, and two large trauma centres 42 to 46 km away [@hifld2018hospitals].",
+      "sources": [
+        "hifld2018hospitals"
+      ]
+    },
+    "climate_2075": {
+      "score": 5,
+      "note": "Warmed almost 1.5°F since 1900; hurricane rainfall rates are projected to increase [@noaa2025nc]. Helene showed that being far inland and high up does not protect from tropical rain. Elevation keeps summers mild.",
+      "sources": [
+        "noaa2025nc",
+        "wiki2026helene"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "The strongest intentional community precedents (Celo, Earthaven)",
+      "Two large trauma hospitals within about 45 km",
+      "Low income and property taxes",
+      "Abundant water and permissive water rules",
+      "Long season with mild mountain summers"
+    ],
+    "weaknesses": [
+      "Helene: record rain, over 200 landslides in Yancey alone",
+      "Highest land prices in the group (median about 10,000 USD/acre)",
+      "Owner-builder exemption only for a single family's own home",
+      "Mountain roads that can be cut for weeks",
+      "Rising hurricane rainfall rates"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "South Toe valley, Yancey County (Celo)",
+        "why": "The precedent's home and a farming valley, but where Helene's heaviest rain fell; choose benches well above the river."
+      },
+      {
+        "name": "Bakersville and the Mitchell County uplands",
+        "why": "Near Spruce Pine's hospital, on ground away from the main floodplains."
+      },
+      {
+        "name": "Mars Hill and Marshall, Madison County",
+        "why": "Cheaper listings (median 8,152 USD/acre), 30 to 40 km from Asheville."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "North Carolina's statewide figure, about 7.2 average kW per square mile [@doe2006lowpowerhydro], is diluted by the flat coastal plain; the Blue Ridge itself has abundant steep perennial streams. Dams under 25 feet are exempt from state dam safety [@ncgs2026dams]. Intakes must survive Helene-scale floods.",
+      "sources": [
+        "doe2006lowpowerhydro",
+        "ncgs2026dams"
+      ]
+    }
+  },
+  {
+    "id": "ca-ns-annapolis",
+    "admin_area": "Annapolis County (with western Kings County), Nova Scotia",
+    "towns": "Middleton, Lawrencetown, Bridgetown, Kentville",
+    "pop_density": {
+      "value": 6.7,
+      "unit": "people/km2",
+      "note": "Annapolis County census division, 21,252 people on 3,183 km2 (2021 Census).",
+      "sources": [
+        "wiki2026annapoliscounty"
+      ],
+      "date": "2021"
+    },
+    "hospital": {
+      "value": 13.9,
+      "unit": "km",
+      "note": "Straight-line to Soldiers' Memorial Hospital, Middleton (services not verified this session). Valley Regional Hospital, Kentville, the referral hospital for Kings and Annapolis counties with surgery, is 32.7 km. Coordinates from OpenStreetMap.",
+      "sources": [
+        "osm2026nominatim",
+        "nshealth2026valley"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": 3229,
+      "high": 8310,
+      "unit": "USD/acre",
+      "note": "From 30 RE/MAX listings of 20 to 160 acres in Annapolis County, most with a house: lower quartile 4,600 and median 11,839 CAD/acre, converted at 1.4247 CAD per USD. The upper half is dropped because houses inflate it; the cheapest bare parcels were about 2,750 CAD/acre (1,930 USD). FCC reported Nova Scotia farmland up 1.6% in 2025 without a public per-acre figure. Low confidence.",
+      "date": "2026-11",
+      "sources": [
+        "remax2026annapolis",
+        "boc2026fx",
+        "fcc2026farmland"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 8,
+      "note": "'Fertile glacial sedimentary soils on the valley floor' and over 1,000 farms, sheltered between North and South Mountain [@wiki2026annapolisvalley].",
+      "sources": [
+        "wiki2026annapolisvalley"
+      ]
+    },
+    "wildfire": {
+      "score": 7,
+      "note": "Nova Scotia had large fires in Canada's record 2023 season, with 16,400 people displaced around Halifax [@wiki2026canada2023]. The valley floor is farmland; the forested mountains on either side carry the risk. No Canadian equivalent of FEMA's county index was read.",
+      "sources": [
+        "wiki2026canada2023"
+      ]
+    },
+    "flood_landslide": {
+      "score": 7,
+      "note": "In July 2023 up to 250 mm of rain fell in 24 hours, damaging 500 road sections and 48 bridges across the province; one victim's remains were found in Kings County [@wiki2026nsfloods2023]. The worst flooding was east of this valley.",
+      "sources": [
+        "wiki2026nsfloods2023"
+      ]
+    },
+    "tsunami": {
+      "score": 9,
+      "note": "The valley floor lies behind North Mountain, which shelters it from the Bay of Fundy and rises over 260 m near Lawrencetown [@wiki2026annapolisvalley]; only the tidal river mouths and dykelands are low. Judgment.",
+      "sources": [
+        "wiki2026annapolisvalley"
+      ]
+    },
+    "seismic_note": "Low seismicity in a stable continental margin setting. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 8,
+      "note": "Two rivers on the valley floor and brooks off both mountains [@wiki2026annapolisvalley]; a maritime climate with year-round precipitation. Judgment beyond the cited fact.",
+      "sources": [
+        "wiki2026annapolisvalley"
+      ]
+    },
+    "water_rights": {
+      "score": 5,
+      "note": "Every watercourse and the 'sole and exclusive right to use' its water is vested in the Crown [@nsleg1995environment]; withdrawing more than 23,000 litres a day needs an approval [@ns2026activities].",
+      "sources": [
+        "nsleg1995environment",
+        "ns2026activities"
+      ]
+    },
+    "hydro_permit": {
+      "score": 4,
+      "note": "Building, modifying or maintaining any dam and altering a watercourse need provincial approval [@ns2026activities], on Crown-owned water [@nsleg1995environment].",
+      "sources": [
+        "ns2026activities",
+        "nsleg1995environment"
+      ]
+    },
+    "building": {
+      "score": 3,
+      "note": "Each municipal council must enforce the Building Code Act and appoint building officials [@nsleg1989buildingcode]: the national code is enforced everywhere.",
+      "sources": [
+        "nsleg1989buildingcode"
+      ]
+    },
+    "density_legal": {
+      "score": 4,
+      "note": "Municipal land-use bylaws govern clustered housing; Annapolis County's bylaw was not checked this session. Judgment.",
+      "sources": []
+    },
+    "tax": {
+      "score": 3,
+      "note": "A 10% non-resident deed transfer tax applies to residential property and vacant residential land bought after March 2025, refunded or exempt if the buyer moves to Nova Scotia within 12 months [@ns2026nrdtt]. Canadian income taxes were not researched in this track; judgment that they are higher than in the low-tax US states.",
+      "sources": [
+        "ns2026nrdtt"
+      ]
+    },
+    "firearms": {
+      "score": 3,
+      "note": "Legal factor only. Canada licenses all firearm owners federally; not researched in this track. Judgment.",
+      "sources": []
+    },
+    "community": {
+      "score": 7,
+      "note": "More than 1,000 mostly small family farms [@wiki2026annapolisvalley]; a settled, agricultural society. Judgment beyond the cited fact.",
+      "sources": [
+        "wiki2026annapolisvalley"
+      ]
+    },
+    "resupply": {
+      "score": 8,
+      "note": "Kentville (6,630 people; its census agglomeration 26,929) is about 33 km from the point [@wiki2026kentville].",
+      "sources": [
+        "wiki2026kentville"
+      ]
+    },
+    "healthcare": {
+      "score": 7,
+      "note": "A small hospital in Middleton 14 km away and the region's referral hospital with surgery in Kentville, 33 km [@osm2026nominatim] [@nshealth2026valley].",
+      "sources": [
+        "osm2026nominatim",
+        "nshealth2026valley"
+      ]
+    },
+    "climate_2075": {
+      "score": 6,
+      "note": "A sheltered valley microclimate [@wiki2026annapolisvalley], but 2023 brought both record fires and a 250 mm flood [@wiki2026canada2023] [@wiki2026nsfloods2023]. No provincial projection was read this session.",
+      "sources": [
+        "wiki2026annapolisvalley",
+        "wiki2026canada2023",
+        "wiki2026nsfloods2023"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "The best soils in the group",
+      "A sheltered valley microclimate and an established farm economy",
+      "Referral hospital with surgery within about 35 km",
+      "Outside census agglomerations, so the federal non-Canadian purchase ban does not apply",
+      "Maritime moderation of heat"
+    ],
+    "weaknesses": [
+      "Residency for US citizens (country track)",
+      "10% non-resident deed transfer tax unless the buyer moves in within 12 months",
+      "Crown ownership of water; approval for withdrawals over 23,000 L/day and any dam",
+      "Building code enforced in every municipality",
+      "Record fires and floods in 2023"
+    ],
+    "confidence": "low",
+    "search_areas": [
+      {
+        "name": "Middleton and Torbrook, Annapolis County",
+        "why": "Valley-floor farmland 14 km from Middleton's hospital, outside the Kentville census agglomeration."
+      },
+      {
+        "name": "Bear River and Clementsport, western Annapolis County",
+        "why": "The cheapest large parcels found (about 2,750 CAD/acre)."
+      },
+      {
+        "name": "Lawrencetown and Paradise",
+        "why": "Central valley farms under North Mountain, between Middleton and Bridgetown."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "No small hydro resource assessment for Nova Scotia was opened. The valley rivers are low-gradient; brooks off North and South Mountain have some head but small catchments. Any dam needs provincial approval [@ns2026activities]. Judgment: good sites are uncommon.",
+      "sources": [
+        "ns2026activities"
+      ]
+    }
+  },
+  {
+    "id": "ca-on-north",
+    "admin_area": "Timiskaming District, Ontario",
+    "towns": "Temiskaming Shores (New Liskeard, Haileybury), Englehart, Earlton",
+    "pop_density": {
+      "value": 2.4,
+      "unit": "people/km2",
+      "note": "Timiskaming District census division, 31,424 people on 13,247 km2 (2021 Census).",
+      "sources": [
+        "wiki2026timiskaming"
+      ],
+      "date": "2021"
+    },
+    "hospital": {
+      "value": 0.7,
+      "unit": "km",
+      "note": "Straight-line to Temiskaming Hospital, New Liskeard (coordinates from OpenStreetMap). Its beds, surgery and the nearest larger referral hospital were not verified this session.",
+      "sources": [
+        "osm2026nominatim"
+      ],
+      "date": "2026-11-30"
+    },
+    "land_cost": {
+      "low": null,
+      "high": null,
+      "unit": "USD/acre",
+      "note": "Unknown: no reachable listings or official per-acre data for Timiskaming District were found. FCC reported Ontario farmland up 2.2% in 2025 without a public regional figure.",
+      "date": "2026-11",
+      "sources": [
+        "fcc2026farmland"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched here: the computed climate normals from the region point cover the growing season.",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 7,
+      "note": "The Little Clay Belt, from Englehart to the Wabi River, is 'a vast tract of fertile soil' [@wiki2026claybelt] that settlers farmed for its 'rich soil' [@wiki2026temiskamingshores]; the short season, not the soil, is the limit.",
+      "sources": [
+        "wiki2026claybelt",
+        "wiki2026temiskamingshores"
+      ]
+    },
+    "wildfire": {
+      "score": 6,
+      "note": "Mixed boreal forest; Ontario had large fires in the record 2023 season [@wiki2026canada2023]. Farmland clearings reduce exposure.",
+      "sources": [
+        "wiki2026canada2023"
+      ]
+    },
+    "flood_landslide": {
+      "score": 7,
+      "note": "Not separately researched; judgment: flat clay farmland with spring flooding on rivers, few slopes.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland; no tsunami exposure.",
+      "sources": []
+    },
+    "seismic_note": "Lies near the western Quebec seismic zone, which produces occasional moderate earthquakes around Lake Timiskaming. Qualitative only; the computed earthquake count is authoritative.",
+    "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
+    "water": {
+      "score": 8,
+      "note": "Lake Timiskaming and many rivers; groundwater in clay can be poor. Judgment, not separately sourced.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 6,
+      "note": "A Permit to Take Water is needed above 50,000 litres a day [@ontario2026pttw].",
+      "sources": [
+        "ontario2026pttw"
+      ]
+    },
+    "hydro_permit": {
+      "score": 4,
+      "note": "Provincial dam and watercourse rules were not opened this session. Judgment: permitting is formal.",
+      "sources": []
+    },
+    "building": {
+      "score": 3,
+      "note": "Ontario's provincial building code and municipal permits were not opened this session. Judgment.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 4,
+      "note": "Municipal official plans and zoning govern clustered housing; not checked this session. Judgment.",
+      "sources": []
+    },
+    "tax": {
+      "score": 3,
+      "note": "Ontario's 25% non-resident speculation tax applies 'anywhere in Ontario' to land with one to six single-family residences, but not to agricultural land [@ontario2026nrst]. Canadian income taxes were not researched in this track; judgment.",
+      "sources": [
+        "ontario2026nrst"
+      ]
+    },
+    "firearms": {
+      "score": 3,
+      "note": "Legal factor only. Canada licenses all firearm owners federally; not researched in this track. Judgment.",
+      "sources": []
+    },
+    "community": {
+      "score": 6,
+      "note": "A bilingual farm and service region: 28.4% of Temiskaming Shores residents have French as mother tongue, and the city serves about 32,500 people around it [@wiki2026temiskamingshores].",
+      "sources": [
+        "wiki2026temiskamingshores"
+      ]
+    },
+    "resupply": {
+      "score": 8,
+      "note": "Temiskaming Shores (9,634 people, 2021) is at the point [@wiki2026temiskamingshores]; it is not a census agglomeration (the smallest has 11,372) [@wiki2026calist].",
+      "sources": [
+        "wiki2026temiskamingshores",
+        "wiki2026calist"
+      ]
+    },
+    "healthcare": {
+      "score": 5,
+      "note": "A hospital in New Liskeard at the point; its services and the nearest larger hospital were not verified [@osm2026nominatim]. Judgment.",
+      "sources": [
+        "osm2026nominatim"
+      ]
+    },
+    "climate_2075": {
+      "score": 7,
+      "note": "Clay Belt farming failed historically because of 'the short growing season' [@wiki2026claybelt]; warming lengthens it. Judgment: one of the few places where a warmer climate helps farming, with drought and fire as the counterweight.",
+      "sources": [
+        "wiki2026claybelt"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Fertile clay farmland",
+      "Very low density (2.4 per km2)",
+      "A town of nearly 10,000 with a hospital",
+      "Outside any census agglomeration, so the federal purchase ban does not apply",
+      "Warming lengthens a short season"
+    ],
+    "weaknesses": [
+      "Residency for US citizens (country track)",
+      "25% non-resident speculation tax on residential land (not farmland)",
+      "Long, cold winters",
+      "Land prices, building, zoning and hydro rules not verified",
+      "Federal firearms licensing"
+    ],
+    "confidence": "low",
+    "search_areas": [
+      {
+        "name": "Earlton and Armstrong Township",
+        "why": "The heart of the Little Clay Belt's farmland, 15 to 20 km north of the town."
+      },
+      {
+        "name": "Dymond and Harley townships around New Liskeard",
+        "why": "Farms closest to the hospital and stores."
+      },
+      {
+        "name": "Englehart",
+        "why": "The northern end of the Little Clay Belt, cheaper and quieter."
+      }
+    ],
+    "micro_hydro_note": {
+      "note": "No Ontario small hydro assessment was opened. The Clay Belt is flat and its rivers low-gradient; good small hydro sites are likely uncommon near the farmland, with more head on the Canadian Shield edges to the south and west. Judgment.",
+      "sources": []
+    }
+  }
+]

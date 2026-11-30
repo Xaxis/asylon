@@ -1,0 +1,672 @@
+# European candidate sites
+
+Research track: sites-eu. Current as of 2026-11-30.
+
+This track covers the eleven European candidate regions in `data/regions.csv` (group `eu`): North
+Iceland, two in Norway, Jamtland in Sweden, North Savo in Finland, Sutherland in the Scottish
+Highlands, the west of Ireland, the Faroe Islands, Graubunden in Switzerland, Pinzgau in Austria and
+the interior of central Portugal. The structured data is in `data/sites/eu.json` (regions) and
+`data/sites/countries-eu.json` (countries); every source is in `research/sources/sites-eu.json`.
+
+Distances to nuclear targets, cities, highways and volcanoes, earthquake counts, climate normals,
+relief and geomagnetic latitude are computed by scripts from each region's coordinates and are not
+repeated here. This write-up deals with what scripts cannot compute: law, land, hazards that need
+judgment, services and culture.
+
+Two warnings about the evidence. First, the web search budget for this track ran out partway
+through, so several facts that matter (Swiss residence rules for non-workers, Finland's residence
+routes, Scottish hill land prices, planning law in Portugal, Ireland and Switzerland) are marked
+unverified rather than filled in from memory. Second, where a score in the data file rests on
+judgment instead of an opened source, its note says so. Treat those scores as a first pass for a
+lawyer and a site visit to confirm, not as findings. Descriptions of landscape, soils and geology in
+the regional sections are background for orientation and are not separately sourced; the legal,
+price, index, hazard-event and healthcare facts are.
+
+## At a glance
+
+For a group of ordinary Americans who want to live together on one holding, the deciding question in
+Europe is not land or climate. It is whether the founders can legally live there at all, and then
+whether the law lets ten to thirty households build homes on one farm. On those two tests:
+
+| Region | Can US citizens live there? | Can they buy rural land? | Can 10 to 100 people live on one holding? | Biggest physical risk |
+|---|---|---|---|---|
+| West of Ireland | Yes, with EUR 50,000 a year each, no work | Yes | Hard, rural housing policy | AMOC tail risk, wet ground |
+| Jamtland, Sweden | Founders, via self-employment | Yes; companies need a permit | Needs a detailed plan | Cold, short season |
+| Central Portugal | Yes, cheaply (D7) | Yes | Hard on rustic land; reuse villages | Extreme wildfire |
+| North Savo, Finland | Unverified (work or business) | Yes, after defence screening | Needs a detailed plan | Proximity to Russia |
+| North Iceland | Only with an Icelandic job | Only once domiciled | Needs a plan change | Short season, AMOC |
+| Inner Trondelag, Norway | Only with a job or business | Yes, under concession rules | Very hard | Quick clay |
+| Sutherland, Scotland | Only with a sponsored job | Yes, freely | Needs planning consent | Poor soil, moor fires |
+| Sogn, Norway | Only with a job or business | Yes, under concession rules | Very hard | Slides and rockfall |
+| Pinzgau, Austria | Quota-limited, German A1 | Rarely, needs consent | Very hard | Torrents, avalanches |
+| Faroe Islands | Only with a Faroese job | After five years in the Kingdom | Hard | Almost no arable soil |
+| Graubunden, Switzerland | Unverified | Main residence only, once resident | Near impossible outside zones | Rockfall, landslides |
+
+**Strongest for a US-founded group:** the west of Ireland, Jamtland and, with strict site
+selection, central Portugal. **Weakest:** Graubunden, the Faroe Islands and Pinzgau, all for legal
+reasons. North Iceland is the most interesting physically (best modelled food security in a
+nuclear winter, best healthcare score in the world) and the hardest to enter.
+
+## 1. The legal doors
+
+### 1.1 Residency for US citizens
+
+Europe has no general right of settlement for Americans. Each country decides, and the answers
+divide into three groups.
+
+**Open to people of independent means.** Portugal's D7 passive-income visa requires income at the
+national minimum wage, EUR 920 a month in 2026, and EUR 11,040 in savings for one person; a couple
+needs EUR 1,380 a month and EUR 16,560 in savings; holders must rent or buy housing before moving
+and may work once the residence card is issued [@portugalist2026d7]. This is a secondary source,
+checked against the 2026 minimum wage decree by its author, because the official Portuguese visa and
+immigration agency sites could not be reached from this machine. Ireland's Stamp 0 for people of
+independent means asks far more: an individual income of EUR 50,000 a year, access to a lump sum
+comparable to the price of a house, full private medical insurance, no recourse to state benefits,
+and no right to work [@irishimmigration2025retire]. Austria's "settlement permit, gainful
+employment excepted" is quota-limited each year and in 2026 requires a regular monthly income of EUR
+2,616.78 for a single person or EUR 4,128.24 for a couple, plus EUR 403.76 per child, German at
+level A1 before arrival, and a lease or deed [@migrationgvat2026settlement].
+
+**Open to founders of a real business.** Sweden grants a self-employment residence permit to a
+non-EU citizen who owns at least 51 percent of a viable business, with maintenance funds of SEK
+200,000 for the applicant (about USD 19,600 at the ECB rate of 2026-11-27 [@ecb2026fx]), SEK
+100,000 for a spouse and SEK 50,000 per child; the first permit lasts at most two years
+[@migrationsverket2025selfemployed]. Norway's immigration service lists permits for skilled workers,
+seasonal workers, self-employed persons and staff of non-profit organisations and nothing for people
+who simply want to live there [@udi2026work]. Norway's self-employed income test was not retrieved.
+
+**Open only through a local employer.** Iceland's work-based residence permits all start from "a job
+offer on the Icelandic labour market" [@island2026workpermit]. The Faroe Islands give free movement
+to Nordic citizens only; everyone else, EU citizens included, needs a work and residence permit
+before moving [@faroegov2026permits]. The United Kingdom has no retirement or passive-income visa;
+the Skilled Worker route needs a licensed sponsor and a salary of at least GBP 41,700 or the going
+rate [@govuk2026skilledworker], and the government's response to its earned-settlement consultation
+raises the baseline wait for permanent settlement from 5 to 10 years
+[@homeoffice2026earnedsettlement].
+
+Switzerland and Finland are gaps: the Swiss cantonal permit for financially independent non-EU
+persons and Finland's routes for non-workers could not be verified this session (the Finnish
+immigration site was behind a bot wall). Nothing in either is assumed.
+
+Portugal's citizenship rules are moving: the reform passed in 2025 proposes 10 years of legal
+residence for most nationals and 7 for Portuguese-speaking and EU citizens, while the old 5-year rule
+remained in force after the Constitutional Court ruling and presidential veto of December 2025
+[@chambers2026ptnationality]. Whether a revised law is now in force was not confirmed by a primary
+source. For Asylon this matters less than it seems: a resident does not need citizenship to live in
+the village, but a citizen cannot lose the right to live there.
+
+### 1.2 Buying rural land
+
+The countries where residency is hard are also the ones that restrict land, and the logic is the
+same: land follows people who live there and farm it.
+
+- **Norway.** The concession act has no nationality test. A built property of up to 100 decares (10
+  ha) with no more than 35 decares (3.5 ha) cultivated can be bought without concession. Anything
+  larger needs municipal concession, with price control on farmland and weight on settlement and
+  farming competence. Concession "should generally not be granted" where co-ownership arises or the
+  number of co-owners increases, though limited companies and foundations can receive it
+  [@lovdata2025konsesjonsloven]. The Land Act adds a duty to farm, protection of cultivated land, and
+  consent for any division of a farm [@lovdata2025jordlova].
+- **Sweden.** No nationality test. The Land Acquisition Act requires a permit for agricultural
+  property in designated sparsely populated areas, unless the buyer has been registered in such an
+  area in the same municipality for a year, and whenever a legal person buys from a private person or
+  estate. Until 2027 a legal person usually gets the permit only by giving up comparable farmland
+  [@riksdagen2026jordforvarvslag]. In practice individuals can buy; a cooperative buying a farm from a
+  family faces a permit test it will often fail.
+- **Finland.** Every purchase by a non-EU or non-EEA buyer needs a permit from the Ministry of
+  Defence, refused if it could threaten national security, defence, border control or security of
+  supply. Since 15 July 2025 citizens of states named by government decree are barred outright unless
+  they hold permanent residence [@finlex2025kiinteistonhankinta]. Americans are not in that group,
+  but each purchase is screened.
+- **Iceland.** Citizens and foreign nationals domiciled in Iceland may own real property; anyone
+  else from outside the EEA needs a permit from the Minister of Justice for a specific property
+  [@govis2026realproperty].
+- **Faroe Islands.** Since a 2021 law, a foreign buyer needs government permission unless they have
+  lived in the Kingdom of Denmark for at least five years in total [@kvf2021propertyties].
+- **Switzerland.** Under Lex Koller, a non-EU national living in Switzerland without a C settlement
+  permit may buy a home at their actual place of residence without authorisation; everyone else
+  outside the EU is a "person abroad" who needs authorisation, and holiday homes may be bought only in
+  one's own name, not through a company [@gr2025lexkoller] [@bj2026lexkollerfaq]. Swiss farmland is
+  further reserved for self-cultivating farmers under the federal rural land law; that rule was not
+  opened this session.
+- **Austria (Salzburg).** Every transfer of farm or forest land needs the consent of the land
+  transfer authority, normally given only to a working farmer who keeps it as a farm, and refused for
+  large-estate formation or speculation. Non-EU foreigners need separate consent, available only for
+  purposes such as permanently establishing a business [@ris2025sbggvg].
+- **Scotland.** No nationality restriction. The Land Reform (Scotland) Act 2025 adds management
+  obligations, prior notice and possible lotting only for holdings over 1,000 hectares
+  [@lra2025scotland], far above any village holding.
+- **Ireland and Portugal.** No restriction on foreign buyers was found, but the statutes were not
+  opened this session, so this is a judgment to confirm.
+
+### 1.3 Building a village on one holding
+
+Every European country here zones rural land far more tightly than a typical rural US county.
+Ownership is only half of feasibility; the other half is permission for ten to thirty homes.
+
+Wales is the instructive contrast. Its One Planet Development policy, which grew out of the Lammas
+ecovillage in Pembrokeshire, gives low-impact, land-based smallholdings and ecovillages a defined
+route to planning consent in open countryside [@wikipedia2026lammas]. Wales is not a candidate
+region, and Scotland, Ireland and the other countries here have no equivalent route that this
+session found. Ireland's Cloughjordan ecovillage shows a different path: buy land beside an existing
+village and build under a normal plan. Its land was bought in 2005 and its first residents arrived in
+December 2009 [@wikipedia2026cloughjordan]. Four years from purchase to first homes is a realistic
+expectation for any European site.
+
+Norway is the hardest case: agricultural zoning, protection of cultivated land and consent for any
+farm division [@lovdata2025jordlova], plus a concession act that leans against co-ownership
+[@lovdata2025konsesjonsloven]. A Norwegian village would need a municipal zoning plan and a willing
+municipality, and would likely be owned by a company or foundation rather than by members together.
+Switzerland's rule that only farm-related building is allowed outside building zones (not opened
+this session) makes a new village there close to impossible. Austria's Salzburg regime reserves
+farmland for farmers [@ris2025sbggvg]. Scotland's crofting system is a partial model for a
+settlement of smallholdings with shared grazings, and requires crofters to live within 32 km of the
+croft [@wikipedia2026crofting].
+
+The practical European pattern is not a new village on a greenfield farm. It is the restoration of
+an existing hamlet, a group of houses bought one by one in a settled valley, or a plan agreed with a
+small municipality that wants people. Central Portugal and inland Sweden have the most empty houses
+to work with.
+
+## 2. Risks that cut across the regions
+
+### 2.1 The AMOC question for the North Atlantic sites
+
+Seven of the eleven regions (Iceland, both Norwegian sites, Scotland, Ireland, the Faroes, and to a
+lesser degree Jamtland) owe their mild climate for their latitude partly to the Atlantic Meridional
+Overturning Circulation, the ocean circulation that carries warm water north. The question is
+whether it could weaken or collapse within the life of a village built now, roughly to 2075.
+
+The literature from 2023 to 2025 does not agree, and it is honest to say so.
+
+- The IPCC's 2021 assessment judged the AMOC very likely to weaken over this century under all
+  emissions scenarios, with medium confidence that it will not collapse abruptly before 2100, and
+  said a collapse would very likely bring abrupt shifts in weather patterns and drying in Europe
+  [@ipcc2021spm].
+- Ditlevsen and Ditlevsen (2023), using early-warning statistics on a sea-surface temperature
+  fingerprint, estimated a transition most likely between 2037 and 2109 (95 percent interval),
+  "around mid-century" under current emissions; the paper's numbers were corrected in August 2025
+  [@ditlevsen2023amoc].
+- Van Westen and colleagues (2024) produced a collapse in a full climate model and found surface
+  temperatures over a broad area of north-western Europe falling by more than 1 C per decade, with
+  some European cities cooling by 5 to 15 C, and February in Bergen cooling by about 3.5 C per
+  decade [@vanwesten2024amoc]. That experiment ran on a pre-industrial background, without the
+  greenhouse warming that would partly offset it.
+- Baker and colleagues (2025) found the AMOC resilient across 34 climate models even under extreme
+  forcing, because upwelling in the Southern Ocean keeps a weakened circulation going, and concluded
+  that a collapse is unlikely this century [@baker2025amoc].
+- Drijfhout and colleagues (2025), extending models beyond 2100, found a weak and shallow AMOC in all
+  high-emission runs and in some moderate ones, with northward heat transport falling to 20 to 40
+  percent of today's and strong cooling of the subpolar North Atlantic and north-western Europe;
+  this was preceded, around mid-century, by a collapse of deep winter mixing in the Labrador,
+  Irminger and Nordic Seas [@drijfhout2025amoc].
+
+Governments are treating the tail seriously. In November 2025 Iceland's National Security Council
+formally listed a possible AMOC collapse as an existential threat, the first time a specific climate
+phenomenon had been brought before it, citing energy, food security, infrastructure and transport;
+Ireland's weather service briefed the prime minister and Norway's government said it was deepening
+its understanding [@reuters2025icelandamoc].
+
+What this means for site choice. The central expectation for 2075 is a weakened AMOC whose cooling
+is outweighed by greenhouse warming, so the Atlantic sites stay roughly as they are or get milder and
+wetter. The tail, a collapse or near-collapse within the century, would hit Iceland, the Faroes,
+western Norway, Scotland and Ireland harder than anywhere else in this study: colder winters, more sea
+ice to the north, shorter seasons and possibly drier summers. A village on the Atlantic edge should
+be designed for that tail (greenhouses, heat from hydro or wood, stored grain, livestock that can
+winter indoors) rather than bet against it. Jamtland and North Savo, inland and more continental,
+are less exposed; Graubunden, Pinzgau and Portugal face the opposite problem, heat and drought, with
+the IPCC listing the Mediterranean and Western and Central Europe among regions where agricultural
+and ecological drought is projected to increase [@ipcc2021spm].
+
+### 2.2 Food in a nuclear winter
+
+Xia and colleagues (2022) modelled national food production after nuclear wars that loft from 5 to
+150 teragrams (Tg) of soot [@xia2022nuclearwinter]. Their supplementary tables give each country's
+change in calorie production in the second year from maize, rice, soybean, spring wheat and marine
+fish [@xia2022si]. For this track:
+
+| Country | 47 Tg case | 150 Tg case |
+|---|---|---|
+| Iceland | -35.6% | -64.5% |
+| Norway | -53.6% | -74.7% |
+| Portugal | -62.0% | -96.5% |
+| Ireland | -68.3% | -97.4% |
+| Switzerland | -75.5% | -99.9% |
+| United Kingdom | -82.0% | -99.6% |
+| Austria | -91.9% | -100.0% |
+| Denmark (proxy for the Faroes) | -97.4% | -98.5% |
+| Finland | -97.3% | -98.5% |
+| Sweden | -98.6% | -99.2% |
+| Global average | -48.0% | -81.6% |
+
+Source: [@xia2022si], Table S2.
+
+Iceland is the outlier: it shows zero modelled starvation deaths in every scenario and trade
+assumption, because its food is fish [@xia2022si]. Norway does better than its neighbours for the
+same reason. Inland Nordic and Alpine countries lose almost all modelled crop production even in the
+47 Tg case.
+
+Three cautions. These are national figures for four staple crops plus marine fish; they leave out
+potatoes, grass and hay for livestock, greenhouses and stored food. A village of 100 people is not a
+country, and what keeps it alive through two bad years is stored grain, greenhouses with heat and
+light, livestock it can feed, and fish if it has access to them. And the tables say nothing about
+the Faroe Islands, whose fish-based diet is closer to Iceland's than to Denmark's. The lesson for
+site choice is narrower than it looks: maritime sites with fish, hydro and geothermal heat hold up
+best, and continental sites need deeper stores.
+
+### 2.3 Military targets: Kola, Kaliningrad, the Clyde and closer to home
+
+The scripts compute each region's distance to known targets. The qualitative picture:
+
+- **The Kola Peninsula** holds the Russian Northern Fleet, with its headquarters at Severomorsk and
+  its ballistic-missile submarine division at Yagelnaya Bay and Sayda Inlet near Gadzhiyevo
+  [@wikipedia2026northernfleet]. In our judgment Kola would be among the first targets in any NATO
+  and Russia nuclear exchange. None of the eleven regions is near it, but Norway and Finland would be front-line states in such a war,
+  and their own bases near the candidate regions matter more than distance to Kola.
+- **Kaliningrad**, the Russian exclave on the Baltic, has had Russian missiles installed since
+  October 2016, after Russian officials said from 2007 that nuclear weapons might be deployed there
+  [@wikipedia2026kaliningrad]. It is far from every candidate here; its significance is for the
+  Baltic as a whole and for Swedish and Finnish mobilisation.
+- **Faslane and Coulport** on the Firth of Clyde are the home of the United Kingdom's Trident
+  submarines; Coulport stores, maintains and issues the missiles [@wikipedia2026clyde]. Sutherland is
+  in the far north of Scotland, well away from the Clyde, but any nuclear exchange involving the UK
+  would include the Clyde, and fallout direction depends on the winds of the day.
+- **Closer targets.** Inner Trondelag lies near Orland, Norway's principal air base with its F-35
+  fleet, at the mouth of the Trondheimsfjord [@wikipedia2026orland], and near Vaernes, where the US
+  Marine Corps prepositions equipment [@wikipedia2026vaernes]. Kuopio's airport is home to Finland's
+  Karelian Air Command and a fighter squadron [@wikipedia2026kuopioairport]. A Savo site should be
+  well away from Kuopio itself, which is why the search areas point east and north.
+
+The non-NATO countries (Ireland, Austria and Switzerland) [@wikipedia2026neutral] and Portugal,
+which hosts no US nuclear weapons [@wikipedia2026nuclearsharing], carry the least direct military
+exposure. The United Kingdom is a nuclear-weapon state and is listed as hosting US aircraft-delivered
+nuclear weapons [@wikipedia2026nuclearsharing].
+
+### 2.4 Civil defence culture
+
+Three of these countries have something no US county has: a national culture of household and
+community preparedness that a village would join rather than build alone. Switzerland's federal
+policy is a protected shelter place for every inhabitant, backed by a duty to build shelters
+[@babs2025schutzbauten]. Sweden mailed every household the booklet "If Crisis or War Comes" in
+autumn 2024, and its civil-defence agency became the Swedish Civil Defence and Resilience Agency on
+1 January 2026 [@mcf2026booklet] [@wikipedia2026mcf]. Finland's authorities and volunteer
+organisations promote a 72-hour household preparedness standard [@72tuntia2026]. For an Asylon
+village these are assets: neighbours who already keep stores, a municipal plan that expects
+self-reliance, and a state that respects it.
+
+## 3. Region by region
+
+### 3.1 North Iceland (Eyjafjordur), `is-north`
+
+Eyjafjordur is the long fjord that runs north from Akureyri, the largest town outside the capital
+region. Its valleys hold the best dairy farms in the north. The population density of Iceland outside
+the capital region is 1.4 people per square kilometre (2024) [@eurostat2026density], so land is
+empty but services are close: Akureyri Hospital has an emergency department [@wikipedia2026akureyrihospital],
+and Iceland had the highest healthcare access and quality score of 195 countries in 2016, 97.1
+[@gbd2018haq].
+
+Physically it is one of the strongest sites in this study. Snowmelt rivers and springs give water and
+micro hydro; geothermal heat exists in parts of the region; the fjord gives fish. Soils are thin and
+volcanic and the season is short, so food means hay, livestock, greenhouses and fish rather than field
+crops. The active volcanic zones lie to the east, so lava is not a threat to the valley, though ash
+can fall anywhere downwind of an eruption. The coast faces the offshore Tjornes Fracture Zone, which
+produces occasional damaging earthquakes. In a nuclear winter Iceland is the best-placed country in
+the Xia tables [@xia2022si]. Under an AMOC collapse it is among the worst, which its own government
+now treats as a security threat [@reuters2025icelandamoc].
+
+Legally it is nearly closed. There is no residence permit without an Icelandic job offer
+[@island2026workpermit], and land ownership follows domicile [@govis2026realproperty]. A US group
+could reach North Iceland only one recruited professional at a time. Taxes are high: a top combined
+rate of 46.29 percent and 22 percent on capital income [@pwc2026iceland]. Iceland is not covered by
+the WJP index; its political stability estimate for 2025 is the highest of the ten countries, 1.32
+[@worldbank2026wgi].
+
+**Search areas:** Eyjafjardarsveit south of Akureyri for the best farmland; Horgardalur for steep
+streams; Fnjoskadalur for woodland and shelter; Svarfadardalur near Dalvik for isolation with a
+harbour.
+
+**Verdict:** the best physical refuge in Europe and the hardest legal door. Keep it on the list for
+a second-wave or partner settlement led by people who can earn Icelandic residence.
+
+### 3.2 Western Norway (Sogn), `no-vestland`
+
+Inner Sogn is a landscape of deep fjords, glacier rivers and narrow farm valleys with orchards on
+south-facing slopes. Water is effectively unlimited, and Norway licenses small hydro routinely: the
+water authority decides whether a scheme could appreciably harm public interests and, if not, it is
+handled under the planning act; withdrawals that cut flow below ordinary low flow always need a
+licence, and groundwater use above 100 cubic metres a day must be reported
+[@nve2026konsesjonsplikt]. Few places in Europe are better for micro hydro.
+
+The costs are slope hazards and distance. Rockfall, debris flows and avalanches threaten steep
+slopes and the roads along the fjord, and the main acute hospital for the old Sogn og Fjordane
+county is at Forde [@wikipedia2026forde], which from Sogndal is roughly one and a half to two hours by
+road (estimate). Statistics Norway reports an average price of NOK 3,080,000 for farm properties
+sold on the open market in Vestland in 2025, about USD 316,000 per property at the ECB rate of
+2026-11-27, with no area recorded [@ssb2026farmprices] [@ecb2026fx]. Climate change should lengthen
+the season and increase heavy rain. Western Norway is the place van Westen's collapse experiment
+singles out, with February in Bergen cooling about 3.5 C per decade during a collapse
+[@vanwesten2024amoc].
+
+The law is the larger obstacle: no residence without a job or a viable business [@udi2026work],
+concession rules that lean against co-ownership [@lovdata2025konsesjonsloven], and farmland
+protection that resists housing clusters [@lovdata2025jordlova]. Norway ranked 2nd of 143 countries
+on the WJP Rule of Law Index 2026 [@wjp2026index], and taxes include a net wealth tax
+[@pwc2026norwayother].
+
+**Search areas:** Luster (Gaupne and the Jostedalen side valleys), Sogndal (Kaupanger, Fjaerland),
+Leikanger.
+
+**Verdict:** superb water and shelter, high slope hazard, and legally among the hardest places in
+Europe to build a village.
+
+### 3.3 Inner Trondelag, `no-trondelag`
+
+The farmland around the inner Trondheimsfjord (Steinkjer, Inderoy, Verdal, Levanger, Snasa) is
+some of Norway's best, on marine clays. Trondelag has 12.3 people per square kilometre (2024)
+[@eurostat2026density]. Levanger Hospital serves the area [@wikipedia2026levanger], and the E6,
+the railway and Trondheim airport make resupply easy. Farm properties sold in Trondelag in 2025
+averaged NOK 3,340,000, about USD 343,000 per property, again with no area recorded
+[@ssb2026farmprices] [@ecb2026fx].
+
+The marine clays carry quick clay, which can liquefy and slide without warning; any parcel must be
+checked against the national quick-clay maps before purchase. The region also has two plausible
+wartime targets: Orland air base at the mouth of the fjord [@wikipedia2026orland] and the US Marine
+Corps prepositioning sites around Vaernes [@wikipedia2026vaernes]. Snasa, inland and quieter, is
+the better search area for that reason.
+
+The legal position is the same as Sogn's: no passive residence [@udi2026work] and concession and
+farmland rules that make a village hard [@lovdata2025konsesjonsloven] [@lovdata2025jordlova].
+
+**Search areas:** Snasa, Inderoy, the upper Verdal valley.
+
+**Verdict:** better farmland and services than Sogn, more military exposure, the same legal wall.
+
+### 3.4 Jamtland, `se-jamtland`
+
+Jamtland is a vast, quiet county of forest, fells and lakes, with 2.7 people per square kilometre
+(2024) [@eurostat2026density] and one real town, Ostersund, on the Great Lake Storsjon, with a county
+hospital (not verified this session), an airport and a railway. The lake plain around Storsjon is
+the county's farming core.
+
+Land is cheap. Eurostat's 2024 prices for Mellersta Norrland (Jamtland and Vasternorrland) are SEK
+16,100 per hectare for permanent pasture and SEK 30,300 for arable land [@eurostat2026landprices],
+about USD 637 and 1,199 per acre at the ECB rate of 2026-11-27 [@ecb2026fx]. Wildfire is occasional rather than frequent, though
+the 2018 fire season was severe enough that Sweden asked the EU for help and received firefighters
+and water-bombing aircraft from eight countries [@wikipedia2026mcf].
+
+The legal path is narrow but real. Founders who run a genuine business, a farm, a guest operation or
+a workshop, can apply for self-employment permits with SEK 200,000 in maintenance funds each
+[@migrationsverket2025selfemployed]. Individuals can buy farmland without nationality limits, but a
+cooperative or company buying a farm from a private seller in a sparsely populated area needs a permit
+[@riksdagen2026jordforvarvslag]. The workable structure is individual founders buying first, with a
+village entity formed later. Sweden's hydro permitting is slow and costly in practice (judgment), so
+power is more likely solar, wood and small wind than water. Taxes are high: municipal income tax
+around 32 percent plus 20 percent national tax above SEK 643,000, and 30 percent on capital income
+[@pwc2026sweden]. Sweden ranked 4th on the WJP index in 2026 [@wjp2026index].
+
+**Search areas:** Storsjobygden (Brunflo, Lit, Hallen), Krokom, Berg.
+
+**Verdict:** one of the three strongest European candidates. Cheap land, a hospital town, a
+preparedness culture [@mcf2026booklet], low density and inland distance from the Atlantic tail risk,
+offset by long winters, high tax and a residence path that only suits entrepreneurs.
+
+### 3.5 North Savo (Kuopio), `fi-savo`
+
+North Savo is Finnish lakeland: forest, water and small fields, with 14.5 people per square kilometre
+(2022) [@eurostat2026density]. Kuopio has a university hospital [@wikipedia2026kys], and Finland's
+healthcare quality score was 95.9 in 2016 [@gbd2018haq]. Arable land in Eastern and Northern Finland
+sold for EUR 5,482 per hectare in 2024 [@eurostat2026landprices], about USD 2,431 per acre
+[@ecb2026fx]. Finland ranked 3rd on the WJP index in 2026 [@wjp2026index].
+
+Finland has the most serious civil-defence culture in Europe, from the 72-hour household standard
+[@72tuntia2026] to its volunteer rescue services. It also has the longest exposure to Russia: every
+non-EU land purchase is screened by the Ministry of Defence, and since July 2025 citizens of
+designated states are barred [@finlex2025kiinteistonhankinta]. Kuopio's airport is shared with the
+Karelian Air Command [@wikipedia2026kuopioairport], so the village should be well away from the city.
+The lakeland is flat, so micro hydro is poor; wood, solar and heat storage fit better.
+
+Residence routes for non-workers could not be verified this session. Taxes include municipal income
+tax of 4.70 to 10.90 percent on top of the national scale [@pwc2026finland].
+
+**Search areas:** Tuusniemi, Nilsia, Rautavaara or Vierema.
+
+**Verdict:** strong services, cheap land and a resilient society, set against front-line geography
+and an unverified residence path.
+
+### 3.6 Sutherland, Scottish Highlands, `uk-sco-highlands`
+
+Sutherland is among the emptiest places in western Europe; the statistical region that contains it
+has 7.4 people per square kilometre (2018), and Sutherland itself far fewer [@eurostat2026density].
+It is English-speaking, rainy, and full of burns falling off the moors, ideal for small hydro.
+Soils are mostly peat and thin acidic ground, the season is short, and the nearest full acute
+hospital is Raigmore in Inverness [@wikipedia2026raigmore], roughly an hour to an hour and a half
+from Lairg (estimate). Moorland fires in dry springs are a real hazard.
+
+Land is open to anyone; the 2025 land reform touches only holdings over 1,000 hectares
+[@lra2025scotland]. Crofting, with its shared grazings and residence duty within 32 km
+[@wikipedia2026crofting], is a living model of a dispersed smallholding community. Scottish hill land
+prices could not be retrieved this session.
+
+The obstacle is residency: a sponsored job at GBP 41,700 or more [@govuk2026skilledworker] and a
+settlement wait rising to 10 years [@homeoffice2026earnedsettlement]. The UK is also the only
+nuclear-weapon state among these countries, with its Trident force on the Clyde [@wikipedia2026clyde].
+Its political stability estimate for 2025, 0.29, is the lowest of the ten [@worldbank2026wgi], and
+it slipped from 14th on the WJP index in 2025 to 18th in 2026 [@wjp2025index] [@wjp2026index].
+
+**Search areas:** Strath Oykel and Rosehall, the Kyle of Sutherland (Bonar Bridge and Ardgay),
+Strathnaver.
+
+**Verdict:** free land market, poor soils, and a residency door that is effectively shut for
+ordinary Americans.
+
+### 3.7 West of Ireland (Mayo and Galway), `ie-west`
+
+South Mayo and east Galway are green, wet, gently rolling country with lakes (Mask, Corrib, Carra)
+and small towns. The West region has 37.2 people per square kilometre (2024) [@eurostat2026density].
+Mayo University Hospital in Castlebar [@wikipedia2026mayohospital] and University Hospital Galway
+[@wikipedia2026uhg] are within reach, and Ireland's healthcare quality score was 94.6 in 2016
+[@gbd2018haq].
+
+Land in the Northern and Western region cost EUR 14,851 per hectare for grassland in 2024 and EUR
+25,919 per hectare for arable land in 2023 [@eurostat2026landprices], about USD 6,585 and 11,493 per
+acre [@ecb2026fx]. No nationality restriction on buying was found (to confirm with a solicitor).
+Ireland is neutral, outside NATO [@wikipedia2026neutral], and has no major military targets.
+
+Residency is possible for people of means through Stamp 0 [@irishimmigration2025retire], which
+suits retirees and remote-income households that do not need Irish jobs, but bars work. Planning is
+the harder problem: county development plans restrict new rural houses, often to people with local
+ties, so a cluster of new homes needs a special case. Cloughjordan's route, land next to an existing
+village developed under a plan, took four years [@wikipedia2026cloughjordan]. The climate is mild
+and likely to stay so, with the AMOC tail as the long-term risk that Ireland's weather service has
+already raised with the government [@reuters2025icelandamoc]. Ireland's modelled crop and fish
+production falls 97.4 percent in the 150 Tg case [@xia2022si], so food stores matter.
+
+Ireland ranked 8th on the WJP index in 2026 [@wjp2026index]. Income tax is 20 and 40 percent plus
+the Universal Social Charge [@pwc2026ireland].
+
+**Search areas:** south Mayo around Ballinrobe and Lough Mask, the Erriff and Doolough valleys for
+micro hydro, north-east Galway near Tuam.
+
+**Verdict:** the strongest European option for a US-founded group: English-speaking, neutral, an
+open land market and a real (if expensive) residence path. Planning and the cost of Stamp 0 are the
+constraints to solve.
+
+### 3.8 Faroe Islands, `fo-faroe`
+
+The Faroes are steep, treeless basalt islands with constant rain, tight-knit villages and an economy
+built on fish. Almost nothing grows in fields beyond grass and small potato plots; hydro and wind
+already feed the grid. The islands are self-governing within the Kingdom of Denmark and outside the
+EU [@faroegov2026permits].
+
+They are closed in both directions that matter: non-Nordic citizens need a work and residence permit
+[@faroegov2026permits], and foreign buyers need government permission unless they have lived five
+years in the Kingdom [@kvf2021propertyties]. The Faroes are not covered by the WJP index, WGI, IPRI
+or the Xia tables, and the Faroese statistics and immigration sites could not be reached from this
+machine, so confidence in this entry is low. Their position in the North Atlantic puts them at the
+centre of the AMOC tail risk [@vanwesten2024amoc] [@drijfhout2025amoc].
+
+**Search areas:** southern Streymoy, Eysturoy, Sandoy.
+
+**Verdict:** a remarkable community, not a realistic home for a US-founded village.
+
+### 3.9 Graubunden, Switzerland, `ch-graubunden`
+
+The Domleschg, Schams and Lumnezia valleys are sunny, terraced and close to Chur. Graubunden has 29.0
+people per square kilometre (2024) [@eurostat2026density]. Switzerland has the highest property-rights
+score of the ten, 8.008 in the 2025 IPRI [@pra2025ipri], a policy of a shelter place for every
+inhabitant [@babs2025schutzbauten], and long-standing armed neutrality [@wikipedia2026neutral].
+
+The mountains are moving. Above the village of Brienz/Brinzauls in the canton a large rock mass is
+sliding, and the village was evacuated in May 2023 and again in 2024 [@wikipedia2026brienz]. Rockfall,
+debris flows and landslides are a central hazard here, and warming adds glacier loss and summer
+drought in inner valleys.
+
+For a US group, Lex Koller decides it: without a C settlement permit, a non-EU resident can buy only
+a main residence where they actually live, and non-residents need authorisation
+[@gr2025lexkoller] [@bj2026lexkollerfaq]. Building outside building zones is restricted to
+agricultural use (not verified this session), and farmland goes to farmers. Cantons and the federal
+level tax income and net wealth [@pwc2026switzerland] [@pwc2026swissother].
+
+**Search areas:** Domleschg, Schams, Lumnezia.
+
+**Verdict:** an exemplary civil-defence state that a foreign group cannot practically settle in.
+
+### 3.10 Pinzgau, Austria, `at-alps`
+
+Pinzgau is an alpine district of hay meadows, dairy farms and steep side valleys around Zell am See
+and Saalfelden. Pinzgau and Pongau together have 39.8 people per square kilometre (2024)
+[@eurostat2026density]. Austria is neutral and outside NATO [@wikipedia2026neutral], and its
+healthcare quality score was 93.9 in 2016 [@gbd2018haq].
+
+Land is the most expensive in this study: grassland EUR 59,100 and arable land EUR 90,900 per hectare
+in Salzburg state in 2024 [@eurostat2026landprices], about USD 26,205 and 40,306 per acre
+[@ecb2026fx]. Every farmland transfer needs consent and usually goes to a working farmer, and non-EU
+buyers need further consent [@ris2025sbggvg]. Residency is quota-limited with German required
+[@migrationgvat2026settlement]. Taxes reach 55 percent above EUR 1 million [@pwc2026austria].
+Torrents, debris flows and avalanches are mapped hazards, and side valleys need careful checking.
+
+**Search areas:** upper Pinzgau side valleys (Hollersbach, Stuhlfelden), the Saalfelden basin, the
+Rauris valley.
+
+**Verdict:** neutral and well run, but priced and regulated for farmers, not for incoming villages.
+
+### 3.11 Central Portugal (Cova da Beira and Serra da Estrela), `pt-centro`
+
+Below the Serra da Estrela, the Cova da Beira around Covilha and Fundao is an irrigated orchard
+valley, and the mountain valleys above it (Manteigas in the Zezere glacial valley, the Gouveia
+uplands) have streams, terraces and many abandoned stone hamlets. Beiras e Serra da Estrela has 33.3
+people per square kilometre (2022) [@eurostat2026density], and the mountain parishes far fewer.
+
+Portugal is the easiest legal door in Europe for ordinary Americans: the D7 at EUR 920 a month and
+EUR 11,040 in savings [@portugalist2026d7], and no foreign-buyer restriction found. Eurostat gives only
+national land prices, EUR 36,067 per hectare for grassland and EUR 76,556 for arable land in 2024
+[@eurostat2026landprices], which overstate interior mountain land; the data file leaves the regional
+price null rather than mislead.
+
+Fire is the reason this region is not the first choice. The Pedrogao Grande fires of June 2017 killed
+66 people [@wikipedia2017pedrogao]. In August 2025 the Piodao and Arganil fire burned 64,721 hectares,
+the Sabugal fire 27,387 hectares and a Covilha fire 1,022 hectares, and over 200,000 hectares, 2.3
+percent of the country, had burned by 17 August [@wikipedia2025ptfires]. The Mediterranean is among
+the regions where drought is projected to increase [@ipcc2021spm]. A village here is viable only on
+irrigated valley-floor land with cleared, grazed surroundings, stone buildings, defensible space and
+its own water reserves, and even then evacuation plans are part of daily life.
+
+Portugal's modelled crop and fish production falls 96.5 percent in the 150 Tg case [@xia2022si];
+its healthcare quality score was 85.7 in 2016, the lowest of the ten [@gbd2018haq]. Income tax runs
+from 12.5 to 48 percent [@pwc2026portugal]. Portugal ranked 27th on the WJP index in 2026
+[@wjp2026index].
+
+**Search areas:** Manteigas, the Gouveia and Folgosinho uplands, the Cova da Beira floor toward
+Fundao.
+
+**Verdict:** the easiest place for Americans to arrive and the hardest to keep safe from fire. A
+strong second-tier option if the site is chosen for fire first.
+
+## 4. Comparison
+
+### 4.1 Country indicators
+
+| Country | WJP 2026 rank (of 143) | WGI political stability 2025 | IPRI 2025 | HAQ 2016 |
+|---|---|---|---|---|
+| Iceland | not covered | 1.32 | 7.523 | 97.1 |
+| Switzerland | not covered | 1.12 | 8.008 | 95.6 |
+| Norway | 2 | 1.08 | 7.347 | 96.6 |
+| Finland | 3 | 0.96 | 7.538 | 95.9 |
+| Sweden | 4 | 0.85 | 7.561 | 95.5 |
+| Ireland | 8 | 0.75 | 7.594 | 94.6 |
+| Portugal | 27 | 0.70 | 7.102 | 85.7 |
+| Austria | 11 | 0.53 | 7.741 | 93.9 |
+| United Kingdom | 18 | 0.29 | 7.438 | 90.5 |
+| Faroe Islands | not covered | not covered | not covered | not reported |
+
+Sources: [@wjp2026index] [@worldbank2026wgi] [@pra2025ipri] [@gbd2018haq]. For comparison, the United
+States scored 7.655 on the 2025 IPRI [@pra2025ipri]. WJP's 2026 country releases give ranks but not
+scores.
+
+On governance and healthcare all ten are strong, and the spread among them is smaller than the gap
+between any of them and most of the world. The deciding differences are elsewhere.
+
+### 4.2 Land prices
+
+| Region | Price basis | USD per acre |
+|---|---|---|
+| Jamtland | Mellersta Norrland pasture to arable, 2024 | 637 to 1,199 |
+| North Savo | Eastern and Northern Finland arable, 2024 | 2,431 |
+| West of Ireland | Northern and Western grassland (2024) to arable (2023) | 6,585 to 11,493 |
+| Pinzgau | Salzburg grassland to arable, 2024 | 26,205 to 40,306 |
+| Sogn, Trondelag | Average farm property, 2025 (no area) | about 316,000 and 343,000 per property |
+| Portugal | National only, not representative | not given |
+| Iceland, Faroes, Scotland, Switzerland | No data retrieved | unknown |
+
+Sources: [@eurostat2026landprices] [@ssb2026farmprices], converted at ECB reference rates of
+2026-11-27 [@ecb2026fx].
+
+### 4.3 Ranking for a US-founded group
+
+1. **West of Ireland.** The only English-speaking, neutral option with an open land market and a
+   residence path that does not depend on a local job. Weaknesses: Stamp 0 costs EUR 50,000 a year
+   per person and bars work, rural planning resists clusters, and the AMOC tail.
+2. **Jamtland.** Cheapest good land, a hospital town, deep preparedness culture, low density and less
+   Atlantic exposure. Weaknesses: residence only for entrepreneurs, permits for company purchases,
+   high tax and long winters.
+3. **Central Portugal.** Easiest residence and land, mild winters and many hamlets to restore.
+   Weakness: wildfire at a scale that can overwhelm any village, and a drying climate.
+4. **North Savo.** Cheap land, a university hospital and the best preparedness culture in Europe.
+   Weaknesses: defence screening of every purchase, a front-line geography and an air command in
+   Kuopio, and an unverified residence route.
+5. **North Iceland.** The best physical refuge for a nuclear winter and outstanding healthcare.
+   Weakness: residency and land both require an Icelandic job first.
+6. **Inner Trondelag** and 7. **Sogn**. Excellent state and water; residency and concession law make a
+   village very hard, and Trondelag has nearby military targets while Sogn has slope hazards.
+8. **Sutherland.** Open land, English, superb hydro; poor soils and no realistic residency route.
+9. **Pinzgau.** Expensive land reserved for farmers and quota-limited residency.
+10. **Faroe Islands.** Closed to non-Nordic settlement and purchase.
+11. **Graubunden.** Lex Koller and Swiss zoning close the door.
+
+Against the North American benchmark used across Asylon (an inland Northwest US county scoring about
+8 to 9 on building and density rules), every European region scores lower on the legal fields. The
+European sites win instead on healthcare, on rule-of-law and stability indicators, on preparedness
+culture, and in the case of Ireland, Austria and Switzerland on distance from the nuclear-weapons
+system. A US-founded group that wants a European presence should plan for one of two shapes: a small
+founding household or two in Ireland, Sweden or Portugal that grows as members secure their own
+residence, or a partnership with a European entity whose members already have the right to live
+there.
+
+## 5. Gaps and what to verify next
+
+- **Switzerland:** cantonal permits for financially independent non-EU persons, the rural land law's
+  self-cultivation rule, and the building-zone rule; Swiss farmland prices.
+- **Finland:** residence routes for non-workers (the immigration service site was unreachable).
+- **Norway:** the income test for self-employed permits (regulation section 6-18); per-hectare farm
+  prices; quick-clay and avalanche maps for the search areas.
+- **Scotland:** hill and upland land prices; NPF4 and Highland rural housing policy for clustered
+  homes; SEPA authorisation thresholds for small hydro.
+- **Ireland:** confirm that no restriction applies to foreign buyers; county development plan rules
+  for clustered rural housing in Mayo and Galway.
+- **Portugal:** regional land prices for the Centro interior; the agricultural and ecological reserve
+  rules (RAN and REN) that limit rural building; confirmation of the D7 figures on the official visa
+  site; the nationality period now in force.
+- **Iceland and the Faroes:** land prices, building and hydro rules; Faroese density and tax.
+- **All regions:** firearms and privacy entries are legal context and judgment, not researched in
+  depth; hospital distances are estimates and three hospitals (Ostersund, Chur, Torshavn) were not
+  verified from an opened source.

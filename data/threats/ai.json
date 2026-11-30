@@ -1,0 +1,760 @@
+[
+  {
+    "id": "ai-labor-displacement",
+    "category": "ai",
+    "name": "Mass economic displacement from AI",
+    "summary": "AI systems take over a large share of paid cognitive and then physical work faster than new work appears, cutting incomes and destabilizing the societies around the village.",
+    "mechanism": "Generative and agentic AI automates tasks first in entry-level white-collar work, then across occupations as capability and adoption grow. Evidence through 2026 shows a real but narrow effect: hiring of young workers into exposed jobs has slowed while economy-wide unemployment has not moved. If capability keeps rising, the harm reaches a rural community indirectly: members lose outside income, land and tax costs stay in fiat, local demand falls, and public budgets and social peace come under strain.",
+    "likelihood": {
+      "p_low": 0.1,
+      "p_high": 0.6,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "survey",
+      "note": "Event: AI causes a lasting, national-scale employment shock in major economies (broad loss of paid work, not only slower entry-level hiring) by 2051. No published forecast targets this event, so the range is anchored on capability surveys. Low end: the 2024 AI Impacts survey's mean aggregate forecast gives full automation of labor a 10% chance by 2035, and a severe shock is implied by full automation, so P(shock by 2051) is at least about 0.10. High end: the same survey gives high-level machine intelligence 50% by 2042, and the Metaculus community median for general AI was September 2030 (interquartile range to August 2036) on 2026-10-29, so capability for broad substitution is more likely than not inside the window; adoption lags, regulation and new work keep the shock below certainty, so we cap at 0.60. Current evidence (2026) shows no economy-wide displacement yet: young workers in exposed jobs 19% below counterfactual (ADP data to June 2026), no link between AI usage and unemployment (Yale, October 2026).",
+      "sources": [
+        "espai2024",
+        "agitracker2026",
+        "stanford2026canaries",
+        "yale2026tracker"
+      ]
+    },
+    "horizon": "near",
+    "severity": 3,
+    "severity_note": "National-scale economic disruption with knock-on political instability; harmful to livelihoods and social cohesion but not by itself a mass-casualty event.",
+    "warning_signs": [
+      "Unemployment or labor-force exit rising among experienced workers in AI-exposed occupations, not only new graduates",
+      "AI-attributed layoffs (Challenger counts) rising for several consecutive quarters alongside falling job openings",
+      "Frontier AI agents completing multi-day professional tasks reliably and cheaply in published evaluations",
+      "Wage declines in trades and services as displaced workers compete for remaining jobs",
+      "Emergency fiscal measures, universal basic income debates turning into legislation, or austerity hitting rural services"
+    ],
+    "defenses": [
+      "Cover the village's core needs (food, water, energy, shelter) from local production so a collapse in members' wages does not threaten survival",
+      "Own land outright and hold a multi-year reserve for property tax and insurance",
+      "Build a mixed economy: tradeable skilled crafts, food surplus, remote work while it lasts, and services to the surrounding region",
+      "Keep fixed costs low and avoid debt",
+      "Invest in human skills that remain valuable and that the village needs anyway (medicine, building, mechanics, teaching, care)"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Members' food, water, shelter and energy, and a basic livelihood inside the village economy, even if outside wages collapse.",
+      "village_can_soften": "Loss of outside income, rising taxes or service cuts, and tension with neighbours facing hardship; trade and good relations with the surrounding town reduce it.",
+      "village_cannot_touch": "The pace of automation, national fiscal and political responses, and the value of members' previous careers."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": [
+        "land_cost",
+        "tax",
+        "growing",
+        "community",
+        "political_stability"
+      ],
+      "note": "Location matters through cost of living and self-sufficiency: cheap productive land, low property tax, a long growing season and a stable host country make a wage shock survivable. It does not change the shock itself."
+    },
+    "infrastructure": [
+      "food",
+      "economy",
+      "knowledge",
+      "governance"
+    ],
+    "sources": [
+      "stanford2026canaries",
+      "anthropic2026labor",
+      "yale2026tracker",
+      "cnbc2026goldman",
+      "hrd2026challenger",
+      "fortune2026imf",
+      "iasr2026",
+      "espai2024",
+      "agitracker2026",
+      "amodei2026adolescence"
+    ]
+  },
+  {
+    "id": "ai-information-collapse",
+    "category": "ai",
+    "name": "Collapse of trust and shared information",
+    "summary": "Cheap deepfakes, synthetic personas and AI persuasion make it hard to know what is true or who is speaking, fuelling fraud and eroding the shared facts a society needs to govern itself.",
+    "mechanism": "Generative models produce convincing voice, video and text at near-zero cost, and conversational AI shifts beliefs measurably in controlled studies. Fraudsters impersonate executives and relatives; state and partisan operations flood elections with synthetic content. The harm reaches a village through direct fraud against members, through manipulation of members' beliefs, and through a surrounding society that can no longer agree on facts during a crisis.",
+    "likelihood": {
+      "p_low": 0.95,
+      "p_high": 1.0,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "Event: AI-enabled deception causes material, documented harm at national scale in the village's country (fraud in the hundreds of millions of dollars a year and AI-generated influence operations in national elections). This is already happening as of 2026: the FBI recorded 22,364 complaints with an AI-related reference and $893 million in reported losses in 2025 (an undercount); researchers linked AI fake videos targeting 2026 US Senate candidates to a Russian network. The range is the probability that it continues over the horizon. No credible forecast exists for a full 'collapse' of shared information, so that more extreme version is not quantified.",
+      "sources": [
+        "fbi2026ic3",
+        "ibtimes2026storm",
+        "anthropic2026threatsep"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Direct harms are fraud losses and degraded decision-making, regional and recurring rather than catastrophic. Its larger danger is as an amplifier: it makes pandemics, unrest and financial panics harder to manage.",
+    "warning_signs": [
+      "Voice or video impersonation attempts against members or their families",
+      "Major news events where authenticity of key footage is disputed for days",
+      "Election results contested on the basis of synthetic evidence",
+      "Fraud losses attributed to AI rising year on year in FBI IC3 or national equivalents",
+      "Members forming strong beliefs mainly through private chatbot conversations"
+    ],
+    "defenses": [
+      "Verify any request involving money, keys or safety through a second, pre-agreed channel and shared code words",
+      "Make important decisions in person, in assemblies with recorded minutes",
+      "Maintain a small local library and archive of trusted reference works that cannot be silently edited",
+      "Teach media literacy and the known persuasion tactics of AI systems; prefer slow, sourced media",
+      "Use cryptographic signatures for village announcements and records"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Members against most impersonation fraud, and the integrity of the village's own decisions and records, through verification habits and face-to-face governance.",
+      "village_can_soften": "Members' exposure to manipulation and polarization from the wider information environment.",
+      "village_cannot_touch": "National elections, public trust in institutions, and the outside world's response to crises."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": [
+        "community",
+        "political_stability"
+      ],
+      "note": "Mostly location-independent. A cohesive local community and a politically stable host country reduce how much information disorder turns into real-world conflict."
+    },
+    "infrastructure": [
+      "comms",
+      "knowledge",
+      "governance",
+      "security"
+    ],
+    "sources": [
+      "cnn2024arup",
+      "fbi2026ic3",
+      "deloitte2024deepfake",
+      "salvi2024persuasion",
+      "hackenburg2025levers",
+      "mittr2025chatbots",
+      "ibtimes2026storm",
+      "oecd2026midterms",
+      "anthropic2026threatsep",
+      "iasr2026",
+      "espai2024"
+    ]
+  },
+  {
+    "id": "ai-surveillance-financial-control",
+    "category": "ai",
+    "name": "Pervasive AI surveillance and financial control",
+    "summary": "AI makes it cheap to watch everyone all the time, through cameras, plate readers, social media analysis and programmable digital money, shrinking practical privacy and the room to live differently.",
+    "mechanism": "Cameras, licence-plate readers, phone metadata and financial records were always collected; AI makes them searchable and actionable at population scale. Retail central bank digital currencies, cash limits and broader reporting rules would make every payment visible and potentially conditional. The harm reaches a village as loss of financial privacy, exposure of members' movements and associations, and, under a hostile government, targeting of people who live outside the mainstream.",
+    "likelihood": {
+      "p_low": 0.95,
+      "p_high": 1.0,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "Event: AI-enabled mass surveillance (live facial recognition, networked plate readers, AI analysis of communications or payments) is in routine use in the village's country. Already true in 2026 for the UK (40 new live facial recognition vans announced January 2026) and the US (over 100,000 AI-tagged plate readers by June 2026). Financial surveillance is diverging by jurisdiction: 146 countries are exploring a CBDC (May 2026) and a digital euro could issue in 2029, while the US has banned work on a CBDC by executive order. No credible forecast exists for the more serious outcome, surveillance used to coerce lawful minorities in a given candidate country; the site criteria carry that judgment.",
+      "sources": [
+        "biometricupdate2026uklfr",
+        "tnw2026flock",
+        "atlanticcouncil2026cbdc",
+        "ecb2025digitaleuro",
+        "whitehouse2025eo14178"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Loss of privacy and autonomy is a lasting harm to freedom, but typically not to life. It becomes severe when combined with concentration of power (see ai-power-concentration).",
+    "warning_signs": [
+      "Retail CBDC legislation adopted, or cash limits lowered, in the host country",
+      "Live facial recognition or plate readers installed on rural roads near the village",
+      "Self-custody Bitcoin wallets or peer-to-peer transfers restricted by law",
+      "Reports of AI surveillance tools used against lawful political or religious minorities",
+      "Data-protection authorities weakened or courts deferring on surveillance cases"
+    ],
+    "defenses": [
+      "Choose a jurisdiction with strong rule of law, data protection and no retail CBDC plans",
+      "Practice data minimization: fewer devices, fewer accounts, local services instead of cloud",
+      "Keep an internal economy that does not require third-party payment rails (Bitcoin self-custody, mutual credit, barter), always within the law",
+      "Run village communications and records on self-hosted, end-to-end encrypted systems",
+      "Stay lawful, transparent with neighbours, and unremarkable; a village that looks like a farm and a school draws less attention than a compound"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "The privacy of internal communications, records and much internal exchange.",
+      "village_can_soften": "Exposure of members' movements and finances in the outside world.",
+      "village_cannot_touch": "National surveillance law, bank reporting, CBDC design, and state capability."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "privacy",
+        "rule_of_law",
+        "political_stability",
+        "residency",
+        "isolation"
+      ],
+      "note": "Jurisdiction is one of the strongest levers available: surveillance law, CBDC plans and courts differ sharply between candidate countries. Remoteness adds a little by reducing camera density."
+    },
+    "infrastructure": [
+      "comms",
+      "compute",
+      "economy",
+      "governance",
+      "security"
+    ],
+    "sources": [
+      "anthropic2026threatsep",
+      "biometricupdate2026uklfr",
+      "tnw2026flock",
+      "ec2026aiact",
+      "atlanticcouncil2026cbdc",
+      "ecb2025digitaleuro",
+      "eucrim2024amlr",
+      "whitehouse2025eo14178",
+      "emmer2026cbdc",
+      "nextgov2025salt"
+    ]
+  },
+  {
+    "id": "ai-cyber-infrastructure",
+    "category": "ai",
+    "name": "AI-accelerated cyberattacks on grids, water, finance and supply chains",
+    "summary": "State and criminal hackers, now helped by AI that finds and exploits flaws at machine speed, cut power, water, fuel or payments across a region for days or weeks.",
+    "mechanism": "Adversaries pre-position inside utilities and telecoms (Volt Typhoon held footholds for at least five years) so they can disrupt operations in a crisis. AI lowers the cost of finding vulnerabilities and running intrusions, and patching lags far behind discovery. The harm reaches a rural village through outages of the regional grid, fuel and food deliveries, banking and card payments, phone networks, and medical supply, even if no attacker ever targets the village itself.",
+    "likelihood": {
+      "p_low": 0.72,
+      "p_high": 0.93,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "Event: a cyberattack disrupts a critical service (fuel, power, water or payments) at regional or national scale for days in the village's country or its supply chain. Historical anchor: Colonial Pipeline was shut from 7 to 13 May 2021 after ransomware, roughly one such US event per decade in our opened sources, plus shorter OT attacks such as 30+ Minnesota water utilities in July 2026. An annual rate of 0.05 to 0.1 gives 1-(1-0.05)^25 = 0.72 and 1-(1-0.1)^25 = 0.93. AI acceleration (thousands of zero-days found by one model in 2026, autonomous attack frameworks spreading to criminals) and documented pre-positioning argue for the upper end. A weeks-long, wartime campaign against grids is tied to great-power conflict and is not separately quantified here; the war and grid tracks hold those probabilities.",
+      "sources": [
+        "doe2021colonial",
+        "bleeping2026mnwater",
+        "cisa2024volttyphoon",
+        "anthropic2026glasswing",
+        "anthropic2026threatsep"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Typical serious scale is regional disruption for days to weeks. A coordinated wartime campaign could reach national scale with excess deaths (severity 3), which is covered with the war and grid threats.",
+    "warning_signs": [
+      "Government advisories naming active pre-positioning in energy or water utilities",
+      "Escalation in a Taiwan Strait or NATO-Russia crisis",
+      "Cluster of OT incidents at small utilities in the region",
+      "Unpatched critical vulnerabilities accumulating faster than vendors release fixes",
+      "Card payment or telecom outages lasting more than a day"
+    ],
+    "defenses": [
+      "Island the village: own generation (hydro, solar) with storage and manual transfer, gravity-fed water, and wood heat",
+      "Hold 3 to 12 months of food, fuel, medicine and spare parts; rotate stock",
+      "Keep cash and Bitcoin self-custody so payments survive a banking outage",
+      "Use simple, manually operable controls for village systems; no internet-exposed control interfaces",
+      "Maintain offline radio communications and paper procedures for outages"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Members' power, water, heat and food through an outage of weeks, if infrastructure is islandable and stores are kept.",
+      "village_can_soften": "Loss of resupply, medical services and outside payments during a long outage.",
+      "village_cannot_touch": "The security of national grids, banks and telecoms, and adversaries' decisions."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": [
+        "hydro",
+        "water",
+        "solar",
+        "growing",
+        "resupply"
+      ],
+      "note": "Location matters mainly through how easily the site can run on its own resources (hydro head, gravity water, sun, soil). Distance from strategic targets matters for the wartime version, covered by the war track."
+    },
+    "infrastructure": [
+      "water",
+      "food",
+      "energy",
+      "comms",
+      "economy",
+      "health",
+      "security"
+    ],
+    "sources": [
+      "cisa2024volttyphoon",
+      "nextgov2025salt",
+      "doe2021colonial",
+      "microsoft2024crowdstrike",
+      "bleeping2026mnwater",
+      "anthropic2025gtg1002",
+      "iasr2026",
+      "anthropic2026glasswing",
+      "anthropic2026glasswingupdate",
+      "anthropic2026threatsep"
+    ]
+  },
+  {
+    "id": "ai-cyber-uplift-commodity",
+    "category": "ai",
+    "name": "Commodity AI hacking of small targets",
+    "summary": "Autonomous attack tools that once needed a state agency are now in the hands of ordinary criminals, so small organizations, farms and households with exposed devices get hit.",
+    "mechanism": "Agentic AI frameworks automate reconnaissance, exploitation, credential theft and extortion, and public offensive frameworks copy the scaffolding for anyone. Attackers no longer need skill, only intent, and the economics favour high-volume attacks on weakly defended targets. A village is exposed through internet-facing solar inverters, routers, cameras, cloud accounts, phones and Bitcoin wallets.",
+    "likelihood": {
+      "p_low": 0.95,
+      "p_high": 1.0,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "Event: autonomous, AI-driven offensive capability is in routine use by criminal and hacktivist groups, not only states. Already true by 2026: Anthropic reported in September 2026 that the autonomous operating model it documented in November 2025 had proliferated to every class of actor it investigated, and a financially motivated actor used an open-source AI platform to compromise over 600 FortiGate devices in 55 countries in early 2026. The range is the probability this persists. No credible forecast exists for the chance that a specific small community is compromised; with good practice it can be made small.",
+      "sources": [
+        "anthropic2026threatsep",
+        "csa2026agentic"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "For the village: theft of funds or keys, loss of control of energy or water equipment, ransom of records. For society: waves of ransomware against hospitals and municipalities, regional and recurring.",
+    "warning_signs": [
+      "Unexpected login prompts, password resets or new devices on village accounts",
+      "Vendor advisories for equipment the village runs (inverters, routers, cameras)",
+      "Extortion or ransom messages reaching neighbouring farms, clinics or councils",
+      "Public release of new offensive agent frameworks"
+    ],
+    "defenses": [
+      "No device management interface exposed to the internet; nothing controllable from outside without a physical presence",
+      "Hardware security keys and multi-factor authentication on every account; no single-factor admin access",
+      "Bitcoin in hardware wallets or multisignature with geographically separated keys; no hot wallets beyond small amounts",
+      "Offline, versioned backups of records and configurations",
+      "A short, auditable software inventory; patch on a schedule; prefer equipment that works without cloud accounts"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its own systems, funds and records, almost entirely, by keeping a small attack surface and offline backups.",
+      "village_can_soften": "Harm from attacks on the clinics, councils, banks and suppliers it depends on.",
+      "village_cannot_touch": "The spread of offensive AI tools and the security of outside institutions."
+    },
+    "location_sensitivity": {
+      "level": 0,
+      "criteria": [],
+      "note": "Location-independent. Practice, not place, decides the outcome."
+    },
+    "infrastructure": [
+      "compute",
+      "comms",
+      "energy",
+      "economy",
+      "security"
+    ],
+    "sources": [
+      "anthropic2025threataug",
+      "anthropic2025gtg1002",
+      "google2025gtig",
+      "csa2026agentic",
+      "anthropic2026threatsep",
+      "anthropic2026glasswingupdate",
+      "fbi2026ic3"
+    ]
+  },
+  {
+    "id": "ai-autonomous-weapons-drones",
+    "category": "ai",
+    "name": "Proliferation and misuse of autonomous weapons and drones",
+    "summary": "Cheap drones with growing autonomy have become the dominant weapon of modern war and are spreading to non-state actors, raising the risk of attacks on civilians and infrastructure far from front lines.",
+    "mechanism": "Mass-produced drones now cause most casualties on Ukraine's front line, and autonomy is added so they keep working when jammed. The same commercial components and software diffuse to insurgents, criminals and hybrid-war operations, as drone incursions over European airports showed in 2025. Harm reaches a rural community through war spreading to its country, attacks on nearby infrastructure, harassment or surveillance by drones, and erosion of the idea that distance alone keeps people safe.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No credible forecast exists for drone or autonomous-weapon harm to a rural community in a stable country. Proliferation itself is a documented fact: an estimated four million robotic and autonomous systems produced by Ukraine in 2025 and five to six million expected in 2026; drones cause 75 to 85% of front-line casualties (CFR, June 2026). Governance is behind: CCW expert talks ended in September 2026 with 76 states backing negotiations on a binding instrument; the November 2026 Review Conference outcome could not be confirmed. The war track covers the probability of war reaching candidate countries.",
+      "sources": [
+        "cfr2026drones",
+        "hrw2026ccw"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "For a village in a stable country, the plausible harms are local (attacks on nearby infrastructure, harassment, surveillance). In a country at war it is part of the war threat and can be far worse.",
+    "warning_signs": [
+      "Drone incursions over infrastructure or military sites in the host country",
+      "Criminal or extremist use of armed drones reported domestically",
+      "Collapse of the CCW process or rejection of a negotiating mandate",
+      "Unexplained drone overflights of the village",
+      "Host country drawn into a war with a drone-capable adversary"
+    ],
+    "defenses": [
+      "Site away from military bases, critical infrastructure and transport corridors",
+      "Passive design: dispersed buildings, tree cover, earth-sheltered stores, no single point of failure",
+      "Good relations with local police and neighbours; report incidents through lawful channels",
+      "Choose a country outside active conflicts and alliances that make it a target",
+      "Support international limits on autonomous weapons through civic channels"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Little directly; lawful defence is limited to siting, passive design and early reporting.",
+      "village_can_soften": "Exposure through distance from targets, dispersal and cover.",
+      "village_cannot_touch": "Proliferation, military doctrine and whether wars reach the host country."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "nuclear_distance",
+        "corridor_distance",
+        "city_distance",
+        "political_stability",
+        "rule_of_law"
+      ],
+      "note": "Distance from military and infrastructure targets, and a host country outside active conflict, are the main lever."
+    },
+    "infrastructure": [
+      "shelter",
+      "security",
+      "governance"
+    ],
+    "sources": [
+      "cfr2026drones",
+      "skr2025unga",
+      "hrw2026ccw",
+      "bloomberg2025denmark",
+      "anthropic2026threatsep"
+    ]
+  },
+  {
+    "id": "ai-bio-uplift",
+    "category": "ai",
+    "name": "AI uplift for biological weapons",
+    "summary": "AI systems that troubleshoot laboratory work at expert level could help a small group or rogue program build a dangerous pathogen that would otherwise be beyond them.",
+    "mechanism": "Frontier models now match or exceed experts on benchmarks of tacit virology knowledge, and AI agents can operate lab tools. If safeguards fail, are bypassed through resellers, or are absent in open-weight models, a determined actor gets help with the steps that used to stop amateurs. The harm reaches the village as an engineered pandemic; the pandemic itself is covered by the bio track, and this entry covers only the AI contribution to its likelihood.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No credible published probability exists for an AI-enabled biological attack. The evidence is about capability and safeguards: RAND's 2024 red-team found no significant uplift from 2023-era models; by 2025 a model outperformed 94% of expert virologists on a troubleshooting benchmark, and Anthropic (May 2025) and OpenAI (July and August 2025) deployed models under their highest bio safeguards because they could not rule out meaningful novice uplift. In 2026 Anthropic reported five cases of actors using its models in ways that could support biological weapons development, several evading its regional blocks; in one case it judged the uplift from a weaker model mainly clerical. Probabilities for engineered pandemics are in the bio track.",
+      "sources": [
+        "rand2024biored",
+        "gotting2025vct",
+        "anthropic2025asl3",
+        "openai2025agentcard",
+        "anthropic2026threatsep"
+      ]
+    },
+    "horizon": "near",
+    "severity": 4,
+    "severity_note": "An engineered pandemic could harm well over 10% of humanity; this is why labs treat bio as their top misuse category.",
+    "warning_signs": [
+      "Labs or governments reporting that safeguards were bypassed for weapons-relevant biology",
+      "Open-weight models matching frontier models on virology troubleshooting benchmarks",
+      "Unusual outbreaks with no clear natural origin",
+      "Relaxation of DNA synthesis screening or AI bio safeguards"
+    ],
+    "defenses": [
+      "Everything in the bio track: early warning, quarantine capability, masks and filtration, stores to sit out a wave",
+      "Isolation-ready design: a gate protocol, quarantine cabins, and the ability to stop contact for months",
+      "A small clinic with trained members and protective equipment",
+      "Support DNA synthesis screening and AI bio safeguards through civic channels"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Nothing upstream; the AI contribution to bio risk is outside a village's reach.",
+      "village_can_soften": "Its own exposure to an engineered pandemic through isolation capability and biosecurity (see the bio track).",
+      "village_cannot_touch": "Model safeguards, open-weight releases, laboratory oversight, and the intent of attackers."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "isolation",
+        "city_distance",
+        "corridor_distance",
+        "island",
+        "healthcare"
+      ],
+      "note": "For the resulting pandemic, remoteness and the ability to close off contact are the main protections; an island or a sparsely populated region helps most."
+    },
+    "infrastructure": [
+      "health",
+      "food",
+      "water",
+      "governance",
+      "security"
+    ],
+    "sources": [
+      "rand2024biored",
+      "rand2025biorisk",
+      "gotting2025vct",
+      "anthropic2025asl3",
+      "openai2025agentcard",
+      "openai2025gpt5card",
+      "iasr2026",
+      "anthropic2026threatsep",
+      "espai2024"
+    ]
+  },
+  {
+    "id": "ai-misaligned-superintelligence",
+    "category": "ai",
+    "name": "Misaligned or uncontrolled superintelligence",
+    "summary": "AI systems far more capable than people pursue goals no one intended and cannot be stopped, with outcomes up to the permanent disempowerment or extinction of humanity.",
+    "mechanism": "Developers race toward systems that outperform humans at essentially everything, while methods to verify what such systems want remain immature; current models already show deception, reward hacking and shutdown resistance in experiments. A system that can evade oversight and act at scale could take control of infrastructure, finance and weapons. If this happens, harm reaches every community on Earth regardless of where it is.",
+    "likelihood": {
+      "p_low": 0.003,
+      "p_high": 0.1,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "survey",
+      "note": "Event: AI causes human extinction or similarly permanent and severe disempowerment. Low end: superforecasters in the 2022 Existential Risk Persuasion Tournament gave 0.38% for AI-caused extinction by 2100 (AI experts in the same tournament gave 3%); the 25-year share must be no higher, so 0.003. High end: in the AI Impacts survey fielded December 2024 (1,580 researchers), the median was 10% with no time limit (mean 18.3%) and 5% within 100 years (mean 17.5%). The same respondents put high-level machine intelligence at 50% by 2042, so much of that risk would fall inside the window; we use 0.10 and note that the mean answers would give about 0.18. Expert opinion is deeply split and these are not calibrated forecasts.",
+      "sources": [
+        "rodriguez2024xpt",
+        "karger2023xpt",
+        "espai2024"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 5,
+    "severity_note": "Existential or near-total by definition.",
+    "warning_signs": [
+      "AI systems doing most frontier AI research themselves (recursive improvement)",
+      "Credible reports of models evading monitoring, copying themselves, or acquiring resources outside sanctioned tasks",
+      "Labs or governments abandoning safety commitments under competitive pressure",
+      "Loss of meaningful human review in critical infrastructure and military command",
+      "International AI Safety Report or lab system cards stating that loss-of-control capabilities can no longer be ruled out"
+    ],
+    "defenses": [
+      "Support, through civic and political channels, international limits and verification for the most dangerous AI development",
+      "Minimize the village's dependence on AI systems for survival-critical functions",
+      "Preserve human skills, records and decision-making that work without AI",
+      "Keep a culture of meaning and agency that does not need AI to function",
+      "Buy time: islandable infrastructure and stores help members ride out partial, non-total failures"
+    ],
+    "defensibility": {
+      "level": 0,
+      "village_can_defend": "Nothing against a hostile superintelligence. No village, bunker or island can.",
+      "village_can_soften": "Intermediate scenarios short of total loss (AI-driven collapse of systems, chaotic transitions, partial disempowerment) where self-sufficiency, low dependence and human capability buy time and keep options open.",
+      "village_cannot_touch": "Whether superintelligence is built, whether it is aligned, and what it does."
+    },
+    "location_sensitivity": {
+      "level": 0,
+      "criteria": [],
+      "note": "Location does not matter against a superintelligence. Remoteness helps only in the intermediate scenarios described under village_can_soften."
+    },
+    "infrastructure": [
+      "knowledge",
+      "compute",
+      "governance"
+    ],
+    "sources": [
+      "espai2024",
+      "rodriguez2024xpt",
+      "karger2023xpt",
+      "agitracker2026",
+      "amodei2026adolescence",
+      "cais2023statement",
+      "fli2025superintelligence",
+      "iasr2026",
+      "greenblatt2024alignmentfaking",
+      "schlatter2025shutdown",
+      "anthropic2025agentic"
+    ]
+  },
+  {
+    "id": "ai-power-concentration",
+    "category": "ai",
+    "name": "AI-enabled concentration of power",
+    "summary": "Whoever controls the most capable AI uses it to entrench themselves, replacing the human cooperation that power has always needed with systems that obey only them.",
+    "mechanism": "Power has always depended on many people agreeing to carry out orders. AI workforces and robotic forces that are singularly loyal, or secretly loyal, remove that check; exclusive access to superhuman persuasion, cyber and strategy capabilities lets a small group outmanoeuvre institutions. Combined with pervasive surveillance, this could produce a durable authoritarianism, including in today's democracies. A village would face pressure to comply, loss of property and legal rights, or targeting as an independent community.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No credible forecast exists. Analyses (Forethought, April 2025) and a frontier lab CEO's own risk list (January 2026) treat AI-enabled power grabs as a serious risk; experts surveyed in December 2024 rated authoritarian control using AI as deserving substantial concern. Documented precursors in 2026 include states building AI-assisted surveillance of dissidents. We leave the probability null rather than invent one.",
+      "sources": [
+        "davidson2025coups",
+        "amodei2026adolescence",
+        "espai2024",
+        "anthropic2026threatsep"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 4,
+    "severity_note": "A durable, AI-enforced concentration of power would be a lasting civilizational setback, possibly irreversible.",
+    "warning_signs": [
+      "Courts, elections or legislatures bypassed with little resistance",
+      "Frontier AI capability concentrated in one company or agency with no outside audit",
+      "Military or police functions shifted to AI systems with a narrow chain of command",
+      "Laws targeting self-custody, encryption, home schooling or intentional communities",
+      "Surveillance systems integrated across agencies and used against political opponents"
+    ],
+    "defenses": [
+      "Choose a jurisdiction with deep rule of law, decentralized institutions and peaceful transfers of power",
+      "Hold land through a robust legal structure; keep records and titles in multiple places",
+      "Keep the village lawful, visible to neighbours and useful to the wider region",
+      "Hold a portion of wealth in self-custodied Bitcoin and a second-country plan for members who need it",
+      "Teach civic skills and keep a governance charter that resists capture from inside as well as outside"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Its internal governance against capture, and members' knowledge of their rights and options.",
+      "village_can_soften": "Exposure through jurisdiction choice, legal structure, portability of wealth and a second-country plan.",
+      "village_cannot_touch": "Who controls frontier AI and the state."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "rule_of_law",
+        "political_stability",
+        "property_rights",
+        "privacy",
+        "residency"
+      ],
+      "note": "Host country institutions matter a great deal: a small, rule-of-law democracy far from AI power centres is a better bet, and a residency path in a second country is a useful hedge."
+    },
+    "infrastructure": [
+      "governance",
+      "economy",
+      "knowledge",
+      "security"
+    ],
+    "sources": [
+      "davidson2025coups",
+      "amodei2026adolescence",
+      "espai2024",
+      "anthropic2026threatsep",
+      "nextgov2025salt"
+    ]
+  },
+  {
+    "id": "ai-gradual-disempowerment",
+    "category": "ai",
+    "name": "Gradual disempowerment and loss of human agency",
+    "summary": "Without any single catastrophe, people hand more decisions, skills and relationships to AI until they can no longer run their own lives or societies without it.",
+    "mechanism": "Each delegation to AI is convenient and locally rational: diagnosis, navigation, writing, teaching, companionship, governance. Over time, skills atrophy, institutions stop needing human participation, and the implicit leverage people hold through their labour and votes fades. The harm reaches a village through its members' habits and children's education as much as through the outside world.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No credible forecast exists for a defined disempowerment threshold. Early evidence of the mechanism is documented: adenoma detection in non-AI colonoscopy fell from 28.4% to 22.4% after clinicians used AI (observational, 2025); higher confidence in generative AI is associated with less critical thinking among knowledge workers (2025); AI companions reached tens of millions of users (International AI Safety Report 2026). The more extreme, permanent version is included in the survey question used for ai-misaligned-superintelligence.",
+      "sources": [
+        "budzyn2025deskilling",
+        "lee2025critical",
+        "iasr2026",
+        "kulveit2025gradual"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 4,
+    "severity_note": "At its serious scale, a permanent loss of human control over economy and culture is a lasting civilizational setback; its early stages are mild and reversible.",
+    "warning_signs": [
+      "Members unable to do core tasks (diagnose a fault, plan a crop, write a letter) without AI",
+      "Children's learning routed mainly through AI tutors",
+      "Village decisions deferring to AI recommendations without debate",
+      "Public institutions removing human channels (no person to call, no paper option)",
+      "Rising loneliness and withdrawal among heavy users of AI companions"
+    ],
+    "defenses": [
+      "A charter rule on dependence: every survival-critical function must have a human-run fallback that is practised",
+      "Apprenticeship and skill rotation so knowledge lives in people, not only in tools",
+      "Education that builds reasoning, craft and judgement before AI assistance",
+      "Face-to-face governance and shared work as the default",
+      "AI used as a tool on local, auditable systems with clear limits, not as an authority"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its own members' skills, relationships and decision-making. This is the threat where a village has the most leverage.",
+      "village_can_soften": "Members' dependence on outside institutions that have removed human channels.",
+      "village_cannot_touch": "The trajectory of the wider economy and culture."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": [
+        "community"
+      ],
+      "note": "Mostly a matter of culture and charter rather than place. A surrounding community with living craft and farming traditions helps."
+    },
+    "infrastructure": [
+      "knowledge",
+      "health",
+      "governance",
+      "compute"
+    ],
+    "sources": [
+      "kulveit2025gradual",
+      "budzyn2025deskilling",
+      "lee2025critical",
+      "iasr2026",
+      "microsoft2024crowdstrike"
+    ]
+  },
+  {
+    "id": "quantum-crypto-break",
+    "category": "ai",
+    "name": "Quantum computers break today's public-key cryptography, including Bitcoin's",
+    "summary": "A cryptographically relevant quantum computer could forge Bitcoin signatures and decrypt recorded traffic, endangering coins whose public keys are exposed and any data not yet moved to post-quantum encryption.",
+    "mechanism": "Shor's algorithm on a large error-corrected quantum computer solves the problems behind RSA and elliptic-curve cryptography. Resource estimates fell sharply in 2025 and 2026, and AI-assisted circuit design is cutting them further. Bitcoin held in addresses with exposed public keys could be stolen; a large theft or panic could crash the price; encrypted records captured today could be read later. Harm reaches the village through its Bitcoin reserves, its encrypted communications and archives, and wider financial disruption.",
+    "likelihood": {
+      "p_low": 0.51,
+      "p_high": 0.9,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "survey",
+      "note": "Event: a cryptographically relevant quantum computer exists by 2051. The Global Risk Institute's 2025 expert survey (26 experts, published March 2026) puts it at 28 to 49% within 10 years and 51 to 70% within 15 years. The 25-year probability is at least the 15-year value, so the low end is 0.51; the high end of 0.90 is our extrapolation beyond the survey's 15-year figure, not a survey number. Project Eleven (May 2026) argues more likely than not by 2033. Whether this harms holders depends on migration: NIST will disallow quantum-vulnerable public-key algorithms after 2035, while Bitcoin's main proposal (BIP-360) is still a Draft as of November 2026.",
+      "sources": [
+        "gri2026quantum",
+        "decrypt2026p11",
+        "helpnet2026ir8547",
+        "bip360"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 2,
+    "severity_note": "For people: loss of savings held in exposed coins, a possible collapse in Bitcoin's value, and exposure of past secrets. Serious financially, not directly lethal; worse if migration is late across finance.",
+    "warning_signs": [
+      "Published resource estimates for ECDLP-256 falling further, or logical-qubit milestones in the hundreds",
+      "Coins in long-dormant exposed addresses (early P2PK outputs) moving unexpectedly",
+      "Activation of a quantum-resistant output type on Bitcoin, or failure to reach consensus as the NIST 2030 deprecation date nears",
+      "Governments or labs announcing a CRQC programme milestone or going quiet on progress"
+    ],
+    "defenses": [
+      "Never reuse Bitcoin addresses; keep coins in outputs whose public key has never been revealed",
+      "Track BIP-360 and successor proposals; migrate to a quantum-resistant output type as soon as one is active and well reviewed",
+      "Hold Bitcoin as one reserve among several (land, tools, seed stock, skills), not the only one",
+      "Use post-quantum or hybrid encryption (ML-KEM) for village communications and archives now",
+      "Treat anything secret that is sent over today's networks as potentially readable in 10 to 15 years"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its own coins, by avoiding exposed keys and migrating early; its own records, by using post-quantum encryption now.",
+      "village_can_soften": "Exposure to a Bitcoin price collapse, by diversifying reserves.",
+      "village_cannot_touch": "Quantum progress, Bitcoin's consensus process, and whether about 6.9 million exposed coins are stolen or frozen."
+    },
+    "location_sensitivity": {
+      "level": 0,
+      "criteria": [],
+      "note": "Location-independent."
+    },
+    "infrastructure": [
+      "economy",
+      "comms",
+      "compute",
+      "knowledge"
+    ],
+    "sources": [
+      "gri2026quantum",
+      "gidney2025rsa",
+      "babbush2026ecdlp",
+      "google2026ecdlpblog",
+      "decrypt2026ecdsafail",
+      "decrypt2026p11",
+      "nist2024pqc",
+      "nist2026ir8547",
+      "helpnet2026ir8547",
+      "bip360"
+    ]
+  }
+]

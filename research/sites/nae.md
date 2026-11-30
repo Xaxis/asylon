@@ -1,0 +1,810 @@
+# North American candidate sites
+
+Research track: sites-nae. Current as of 2026-11-30.
+
+This track covers the eleven candidate regions in `data/regions.csv` with group `nae`: the Northeast
+Kingdom of Vermont, Coos County in New Hampshire, northern Maine, the Upper Peninsula of Michigan,
+the Arrowhead of Minnesota, the Allegheny Highlands of West Virginia, the Cumberland Plateau of
+Tennessee, the Missouri Ozarks, the Blue Ridge of western North Carolina, the Annapolis Valley of
+Nova Scotia and the Temiskaming clay belt of northern Ontario. The structured data is in
+`data/sites/nae.json`, and every source is in `research/sources/sites-nae.json`.
+
+Distances to nuclear targets, cities, highways and volcanoes, earthquake counts, climate normals,
+relief and geomagnetic latitude are computed by scripts from each region's point and are not
+repeated here. This write-up covers what scripts cannot compute: law, land, hazard history,
+hospitals, taxes and the people already living there.
+
+Three notes on the evidence:
+
+- **Search ran out.** The web search budget ran out early in this track. Most facts therefore come
+  from primary sources opened directly: state statutes, federal datasets queried through their
+  public APIs, Redfin's listing map, NOAA's state climate summaries and Wikipedia's dated pages.
+  Several facts that matter could not be read. The biggest are Tennessee's list of counties that
+  have opted out of residential building standards, West Virginia county code adoption, and most
+  Canadian building and hydro rules. Those gaps are marked unverified, not filled from memory.
+- **Some scores are judgment.** Where a score rests on judgment and not on an opened source, its
+  note in the data file says so.
+- **Background is unsourced.** Descriptions of landscape and soils are background for orientation
+  and are not separately sourced. The legal, price, hazard and healthcare facts are sourced.
+
+## At a glance
+
+For a group of ordinary Americans who want 10 to 100 people on one holding, the deciding questions
+in this group are not climate or water. Every region here has water. What decides is how the law
+treats a village of shared buildings, and how often the valley floods.
+
+- **Strongest: the Missouri Ozarks.** It is the only region where both the building code and county
+  zoning need a public vote before they can exist [@morev2026buildingcode] [@morev2026zoning]. An
+  intentional community, East Wind, has lived there since 1974 [@eastwind2026history]. Land is about
+  4,600 USD an acre [@redfin2026ozarks].
+- **Close behind: the Allegheny Highlands of West Virginia and northern Maine.**
+  - In West Virginia the state building code reaches only where a county adopts it
+    [@wvsfm2022buildingcode], and property tax is 0.35% [@taxfoundation2026property]. Landslides
+    and flash floods are the price [@fema2025nri].
+  - In Maine towns of 4,000 or fewer need not enforce the code [@mrsa2026mubec], and land is the
+    cheapest in the group, about 2,000 USD an acre [@redfin2026nmaine]. Hospitals are far.
+- **Good, with one hard constraint each: the Cumberland Plateau of Tennessee and western North
+  Carolina.**
+  - Tennessee has no income tax and a full hospital in Crossville [@hifld2018hospitals]. Its
+    building opt-out has to be renewed after every county election [@tncode2024buildingexempt],
+    and its streams fall under TVA's approval rule [@lii2026tva26a].
+  - North Carolina has the best intentional community precedents in the country nearby
+    [@wiki2026celo] [@earthaven2026home]. Helene showed what its valleys can do [@wiki2026helene].
+- **Harder:**
+  - Vermont: Act 250 starts at 10 housing units [@vtleg2026act250], and the fire code treats a
+    cooperative as a public building [@vtleg2026publicbuilding].
+  - Michigan: the state enforces its construction code everywhere [@mcl2026constructioncode].
+  - Minnesota: a village of more than 25 people should expect a water permit
+    [@mnstat2026appropriation].
+- **Hardest for US founders: the two Canadian regions.** They have the best soils and a calm
+  society. But they add residency, Crown ownership of water [@nsleg1995environment], non-resident
+  property taxes [@ns2026nrdtt] [@ontario2026nrst] and codes enforced everywhere
+  [@nsleg1989buildingcode].
+
+## 1. What runs across the regions
+
+### 1.1 Small hydro: the federal layer and the state layer
+
+Every US region shares the same federal layer for a micro hydro plant:
+
+- **Non-navigable streams.** Federal Power Act section 23(b) requires anyone building a dam on a
+  non-navigable stream that Congress can reach under the Commerce Clause to file a Declaration of
+  Intention with FERC. If FERC finds no effect on interstate commerce, and no public lands are
+  involved, "permission is granted to construct such dam or other project works in such stream upon
+  compliance with State laws" [@lii2026fpa817]. That is the normal route for an off-grid plant on a
+  private brook.
+- **Larger projects.** A case-by-case exemption from licensing is available up to 10,000 kW
+  [@lii2026purpa2705].
+
+The state layer is what differs:
+
+| Region | State or provincial rule for a small hydro plant |
+|---|---|
+| Vermont | Any change to a watercourse needs a stream alteration permit [@vtleg2026streamalteration]. |
+| New Hampshire | Dam safety starts at 6 feet [@nhrsa2026dams]. |
+| Maine | Every hydropower project needs a state permit [@mrsa2026hydro]. |
+| Michigan | Any structure on a stream bottom needs a permit [@mcl2026part301]. |
+| Minnesota | Any change to public waters needs a permit [@mnstat2026publicwaters]. |
+| Tennessee | TVA must approve any obstruction on a Tennessee River tributary [@lii2026tva26a]. |
+| Missouri | Dam safety law does not apply below 35 feet [@morev2026dams]. |
+| North Carolina | Dams under 25 feet or 50 acre-feet are exempt unless failure could cost lives [@ncgs2026dams]. |
+| Nova Scotia | Any dam and any watercourse alteration needs approval, on water owned by the Crown [@ns2026activities] [@nsleg1995environment]. |
+
+The resource itself varies by an order of magnitude. A 2006 Department of Energy assessment of
+feasible small and low-power hydro gives, per state and divided by land area by this track's
+script, about these figures in average kW per square mile [@doe2006lowpowerhydro]
+[@census2024gazetteer]:
+
+| State | Average kW per square mile |
+|---|---|
+| Vermont | 23.5 |
+| West Virginia | 20.1 |
+| New Hampshire | 19.4 |
+| Tennessee | 15.9 |
+| Maine | 14.0 |
+| Missouri | 11.6 |
+| North Carolina | 7.2 |
+| Michigan | 2.3 |
+| Minnesota | 1.8 |
+
+Statewide totals include big rivers and flat lowlands, so they are a coarse guide to small streams.
+They still separate the mountain states from the Great Lakes states.
+
+### 1.2 How the numbers were gathered
+
+**Land prices.**
+
+- **What was counted.** Active Redfin land listings of 20 to 160 acres, read on 2026-11-30 from
+  Redfin's map search (up to 350 listings per county) for the counties around each region point.
+- **How they are reported.** As the interquartile range in USD per acre, with the median. A count
+  of listings that mention a brook, creek, river, spring or pond is given separately.
+- **Benchmark.** USDA's 2026 state farm real estate averages [@usda2026landvalues].
+- **Canada.** Nova Scotia comes from RE/MAX listings, most of which include a house
+  [@remax2026annapolis], converted at the Bank of Canada rate of 1.4247 CAD per USD for 2026-11-27
+  [@boc2026fx]. No listing data could be read for Timiskaming.
+
+**Hazards.**
+
+- **Risk ratings.** FEMA's National Risk Index, December 2025 release [@fema2025nri].
+- **Disaster history.** The count of major disaster declarations naming each county from fiscal
+  2010 to November 2026, from OpenFEMA [@fema2026declarations].
+- **Wildfire Risk to Communities.** The USDA Forest Service site could not be read by script, so
+  FEMA's wildfire rating stands in for it.
+
+**Hospitals.**
+
+- **Source.** Hospitals, beds and trauma levels come from the HIFLD hospital layer (source dates
+  2017 to 2018, so some names have changed) [@hifld2018hospitals].
+- **Distances.** These are straight-line from the region point. Drive times are longer, often by
+  half again in the mountains.
+
+**Taxes.** Tax figures are the Tax Foundation's 2026 tables [@taxfoundation2026income]
+[@taxfoundation2026sales] [@taxfoundation2026property].
+
+### 1.3 The climate haven question
+
+Several of these regions are often called climate havens, the Upper Peninsula and the Arrowhead
+most of all. NOAA's 2025 state climate summaries support part of the claim and undercut the rest.
+
+The northern states have warmed the most since 1900:
+
+| State | Warming since 1900 |
+|---|---|
+| Maine | more than 3.5°F |
+| New Hampshire | almost 3.5°F |
+| Vermont | more than 3°F |
+| Michigan | more than 3°F |
+| Minnesota | more than 3°F |
+
+Sources: [@noaa2025me] [@noaa2025nh] [@noaa2025vt] [@noaa2025mi] [@noaa2025mn].
+
+The southern states have warmed less: Tennessee a little over 0.5°F, West Virginia and Missouri
+more than 1°F, and North Carolina almost 1.5°F [@noaa2025tn] [@noaa2025wv] [@noaa2025mo]
+[@noaa2025nc]. The southern states face more intense droughts and heat waves, and in North Carolina
+rising hurricane rainfall [@noaa2025tn] [@noaa2025mo] [@noaa2025nc].
+
+**What holds up.** The northern regions will keep their water, and their short seasons will
+lengthen. For farming that is mostly a gain.
+
+**What does not.** Haven does not mean safe from extreme rain:
+
+- Vermont and New Hampshire had federal flood and landslide disasters in July 2023 and twice in
+  July 2024 [@fema2026declarations].
+- Helene dropped more than 30 inches on a North Carolina mountain county far from the coast
+  [@wiki2026helene].
+- Minnesota's summary warns that rising temperatures will make droughts more intense
+  [@noaa2025mn].
+
+The honest reading is that the north gets a longer, wetter season with heavier storms, and the
+south gets hotter, drier summers with heavier storms.
+
+## 2. Region by region
+
+### 2.1 Northeast Kingdom, Vermont (`us-vt-nek`)
+
+**The land.** The Kingdom is Orleans, Caledonia and Essex counties, with 63,546 people in 2020
+[@wiki2026nek], or 12.4 people per km2 in 2024 [@census2024popest] [@census2024gazetteer]. Glacial
+drift gave it "its soil and its surface stones and boulders" [@wiki2026nek]. That means workable
+dairy and hay land that must be cleared of stone and limed.
+
+**Strengths.**
+
+- **Land prices.** They are moderate for New England. The middle half of 47 listings ran 2,878 to
+  6,000 USD an acre, with a median of 4,372; 29 of them mention water [@redfin2026nek].
+- **Wildfire.** Risk is Very Low in all three counties [@fema2025nri].
+- **Services.** St. Johnsbury (7,385 people) and Lyndon (5,651) are about 20 km from the point
+  [@census2024citypop]. Northeastern Vermont Regional Hospital, a 25-bed critical access hospital,
+  is 23 km away [@hifld2018hospitals].
+- **Culture.** The Bread and Puppet Theater moved to a farm in Glover in the 1970s
+  [@wiki2026breadpuppet].
+
+**Weaknesses.** The law is the problem.
+
+- **Act 250.** It applies to housing of "10 or more units" built by one person within five miles in
+  five years. It also applies to commercial use of more than 10 acres in towns without zoning, and
+  to any development above 2,500 feet [@vtleg2026act250]. A village is possible, but it needs a
+  full Act 250 permit.
+- **The fire code.** It treats "a cooperative or condominium", any building where people rent
+  accommodations, and any building where two or more people are employed as a "public building"
+  [@vtleg2026publicbuilding]. The common house, the workshop and any shared dwelling would all be
+  inspected.
+- **Water and septic.** Every new building needs a state potable water and wastewater permit
+  [@vtleg2026wastewater].
+- **What is lighter.** The energy code has an owner-builder exemption [@vtleg2026rbes], and
+  groundwater permits start only at 57,600 gallons a day [@vtleg2026groundwater].
+- **Taxes.** They are the heaviest in the group: a top income tax of 8.75%, effective property tax
+  of 1.43 to 1.61%, and a 6.43% combined sales tax [@taxfoundation2026income]
+  [@taxfoundation2026property] [@taxfoundation2026sales].
+- **Firearms.** Vermont has a 72-hour waiting period [@vtleg2026waiting] and a magazine limit
+  [@vtleg2026magazines]. This is recorded as a legal factor only.
+- **Disease.** Lyme disease, once rare in Vermont, is now prevalent [@wiki2026vtclimate].
+
+**The decisive fact: flood history.** Orleans and Essex counties each had 16 federal major disaster
+declarations from fiscal 2010 to November 2026, more than any other county in this group, and
+Caledonia had 9. These include the July 2023 floods and two separate July 2024 flood and landslide
+disasters [@fema2026declarations]. A parcel on a hillside bench is safe from the rivers, but the
+roads to it are not.
+
+**Small hydro.** Vermont has the best small hydro resource density in the group
+[@doe2006lowpowerhydro]. Permitting, not water, is the limit.
+
+**Search areas.**
+
+- **Burke, Sutton and Lyndon (Caledonia).** The region point, close to St. Johnsbury.
+- **Glover and Barton (Orleans).** Dairy land, near Newport's hospital.
+- **Brighton and Island Pond (Essex).** The cheapest and emptiest part, at 3.5 people per km2
+  [@census2024popest], but more flood exposure and longer drives.
+
+### 2.2 Coos County, New Hampshire (`us-nh-coos`)
+
+**The land.** Coos is New Hampshire's northern county: 31,094 people (2024) at 6.7 per km2
+[@census2024popest] [@census2024gazetteer]. It is forest and granite, with farmland mainly in the
+upper Connecticut River valley.
+
+**Strengths.**
+
+- **Taxes and firearms.** There is no income tax and no sales tax [@taxfoundation2026income]
+  [@taxfoundation2026sales]. Constitutional carry has been law since February 2017
+  [@wiki2026nhguns].
+- **Building.** The state building code is "effective in all municipalities", but where a town has
+  no enforcement, the notice to the fire marshal is required "excluding one- and 2-family
+  dwellings". A homeowner may also wire their own single-family house [@nhrsa2026buildingcode]. In
+  practice a village of one- and two-family houses in a town without an inspector sees light
+  oversight. Larger shared buildings do not.
+- **Water.** Rights are easy. Registration starts above 20,000 gallons a day averaged over a week
+  [@nhrsa2026wateruse], and a regulated dam begins at 6 feet [@nhrsa2026dams].
+- **Services.** Berlin (9,248 people) and Androscoggin Valley Hospital are about 17 km away
+  [@census2024citypop] [@hifld2018hospitals].
+
+**Weaknesses.**
+
+- **Land prices.** Land is the dearest in the north: an interquartile range of 4,960 to 12,321 USD
+  an acre, median 9,020, from 17 listings [@redfin2026coos].
+- **Property tax.** It is 1.64% of home value, the highest rate in the group
+  [@taxfoundation2026property].
+- **Floods.** Coos had 9 major disaster declarations since fiscal 2010, including July 2023 and July
+  2024 [@fema2026declarations].
+- **Trauma care.** The nearest Level I centre is about 130 km away [@hifld2018hospitals].
+- **Community.** The Free State Project brought about 6,232 participants to New Hampshire by May
+  2022 [@wikipedia2026fsp], mostly to the south. Its "Free Town" splinter chose Grafton for its "absence
+  of zoning laws". Which Coos towns lack zoning was not verified.
+
+**Small hydro.** The White Mountains give New Hampshire the second-best resource density in the
+group [@doe2006lowpowerhydro].
+
+**Search areas.**
+
+- **Colebrook, Columbia and Stewartstown.** Valley farmland and a small hospital.
+- **Lancaster and Jefferson.** Next to Weeks Medical Center.
+- **Milan and Dummer.** On the Androscoggin, near Berlin.
+
+### 2.3 Northern Maine (`us-me-north`)
+
+**The land.** The point lies in northern Penobscot County near Patten, between the Katahdin woods
+and the potato country of southern Aroostook. Piscataquis County has 1.7 people per km2 and
+Aroostook 3.9 [@census2024popest] [@census2024gazetteer]. Aroostook "is known for its potato
+cultivation" and for its Acadian culture [@wiki2026aroostook].
+
+**Strengths.**
+
+- **Land prices.** The cheapest in the group. Across 65 listings the middle half ran 1,333 to 3,395
+  USD an acre, median 1,998, and 44 mention water. Aroostook alone had a median of 1,707
+  [@redfin2026nmaine]. Maine's farm real estate averaged 3,400 USD an acre in 2026
+  [@usda2026landvalues].
+- **Hazards.** They are among the lowest. Wildfire is Very Low in all three counties [@fema2025nri],
+  and Aroostook had one major disaster declaration since fiscal 2010, Penobscot two and Piscataquis
+  three [@fema2026declarations].
+- **Water.** It is plentiful and lightly regulated. Reporting starts at 20,000 gallons a day from a
+  stream, and "ordinary household uses" are exempt [@mrsa2026withdrawal].
+- **Firearms.** Constitutional carry since 2015 [@wiki2026meguns], with a statutory waiting period
+  after sale [@mrsa2026waiting].
+
+**The decisive fact: building law.** The state building and energy code "must be enforced in a
+municipality that has more than 4,000 residents", and smaller towns are not required to enforce it
+[@mrsa2026mubec]. Patten, near the point, has 894 people [@census2024citypop]. The Fire Marshal's
+construction permits reach buildings used by the general public, such as schools, hospitals,
+assembly halls and hotels [@mrsa2026firemarshal]. A village's own houses and barns fall outside
+that list.
+
+**Weaknesses.**
+
+- **The unorganized territory.** Much of the woods is under the Land Use Planning Commission. There,
+  "three or more dwelling units on a single lot within a five-year period creates a subdivision",
+  lots need 40,000 square feet per dwelling (20,000 on a shared sewer), and multi-family housing is
+  allowed only in development subdistricts near roads and hubs [@lupc2026ch10].
+  - A village is still possible, but it is easier in an organized small town.
+- **Hydro permits.** Every hydropower project needs a state permit [@mrsa2026hydro].
+- **Healthcare.**
+  - The nearest hospital is Millinocket Regional, a 25-bed critical access hospital 29 km away.
+  - The regional trauma centre in Bangor is 122 km away [@hifld2018hospitals].
+- **Towns.** Millinocket has 4,116 people; Houlton (6,005) is about 64 km away
+  [@census2024citypop].
+- **Taxes.** They are middling: 7.15% top income tax and 0.78 to 1.11% property tax
+  [@taxfoundation2026income] [@taxfoundation2026property].
+
+**Climate.** Maine warmed more than 3.5°F since 1900, with winters warming about twice as fast as
+summers [@noaa2025me]. The season is lengthening from a short base.
+
+**Search areas.**
+
+- **Patten, Stacyville and Sherman.** The point: organized small towns.
+- **Houlton and Hodgdon.** A town with a hospital.
+- **Presque Isle to Caribou.** The best potato soils and the largest hospital in the county, The
+  Aroostook Medical Center with 89 beds [@hifld2018hospitals].
+
+### 2.4 Upper Peninsula, Michigan (`us-mi-up`)
+
+**The land.** The UP holds 29% of Michigan's land and 3% of its people [@wiki2026up]. An early
+federal report called it a "sterile region ... destined by soil and climate to remain forever a
+wilderness" [@wiki2026up]. It was wrong about the minerals and only half wrong about the soil.
+
+**Strengths.**
+
+- **Healthcare and supplies.** UP Health System Marquette, a 264-bed Level II trauma centre, is 17
+  km from the point [@hifld2018hospitals]. The city of Marquette (21,845 people) supplies everything
+  [@census2024citypop]. That is the best combination in the northern group.
+- **Land prices.** Cheap: an interquartile range of 1,612 to 2,720 USD an acre, median 2,025, from
+  58 listings in Marquette and Alger counties [@redfin2026marquette].
+- **Water.** Rules are permissive. Only withdrawals over 100,000 gallons a day get state review
+  [@mcl2026withdrawal].
+- **Hazards.** Low. There were two major disaster declarations since fiscal 2010, the latest the
+  April 2026 storms and flooding [@fema2026declarations]. Wildfire is Relatively Low
+  [@fema2025nri].
+
+**Weaknesses.**
+
+- **Building law.** Michigan's state director enforces the construction code wherever a local unit
+  has not taken it on [@mcl2026constructioncode]. There is no unenforced county.
+- **Hydro.** Any structure on a stream bottom needs a permit [@mcl2026part301]. Michigan's feasible
+  small hydro density is the second lowest in the group [@doe2006lowpowerhydro].
+- **Soils.** Sandy or rocky.
+- **Zoning.** Township zoning was not checked.
+- **Firearms.** Michigan requires a licence to purchase a pistol [@mcl2026firearms]. Legal factor
+  only.
+- **Climate.** The climate-haven case is real but modest. Michigan warmed more than 3°F and is
+  projected to get more precipitation, with effects on Great Lakes levels [@noaa2025mi].
+
+**Community.** Finnish, French Canadian, Swedish and Cornish immigrants built the mining and timber
+towns [@wiki2026up]. It is a self-reliant culture with a small farming base.
+
+**Search areas.**
+
+- **Skandia and West Branch townships.** Near the point.
+- **Chatham and Eben Junction in Alger County.** Alger's median listing is 1,917 USD an acre
+  [@redfin2026marquette].
+- **Rock and Trenary.** Further south, away from the lakeshore.
+
+### 2.5 Arrowhead, Minnesota (`us-mn-arrowhead`)
+
+**The land.** The point is at Ely. It is a former iron town, now the outfitting base for the
+Boundary Waters, inside the Superior National Forest and 16 miles from Canada [@wiki2026ely]. Lake
+and Cook counties have 2.0 and 1.5 people per km2 [@census2024popest] [@census2024gazetteer].
+
+**Strengths.**
+
+- **Emptiness and quiet geology.**
+- **Land prices.** St. Louis County's inland land is cheap: median 1,760 USD an acre. Lake County's
+  median is 3,411 and Cook County's 4,975, where lake frontage drives prices
+  [@redfin2026arrowhead].
+- **A hospital in town.** Ely has a 25-bed critical access hospital (Level IV trauma), 2 km from the
+  point [@hifld2018hospitals].
+
+**Weaknesses.**
+
+- **Full hospital.** The nearest is St. Mary's in Duluth, 124 km away [@hifld2018hospitals].
+- **Towns.** Virginia (8,267 people) is the nearest town of 5,000, about 63 km away
+  [@census2024citypop].
+- **Taxes.** Minnesota's top income tax is 9.85% [@mnstat2026incometax], the highest in the group.
+- **Firearms.** A transferee permit covers pistols and some semiautomatic rifles
+  [@mnstat2026transferee]. Legal factor only.
+- **Water permits.** A permit is not needed below 10,000 gallons a day and 1,000,000 gallons a
+  year. Domestic supply is exempt only for "less than 25 persons" [@mnstat2026appropriation], so a
+  village of more than 25 should expect to apply.
+- **Building.** The building code "applies statewide". Small municipalities not required to enforce
+  it "may choose to" [@mnstat2026buildingcode]. The state inspects electrical work everywhere
+  [@mnstat2026electrical].
+- **Soils.** Thin soils over shield bedrock.
+- **Wildfire.** Relatively Low in St. Louis County, with a national score of 81.7 [@fema2025nri].
+- **Hydro.** The lowest small hydro density in the group [@doe2006lowpowerhydro].
+- **Drought.** Minnesota's climate summary projects more intense droughts [@noaa2025mn], which
+  matters for a boreal forest.
+
+**Search areas.**
+
+- **Ely and the townships around it.** Hospital and stores.
+- **Embarrass and Tower.** Cheaper farm clearings.
+- **Finland and Isabella in Lake County.** Very low density and steeper North Shore streams.
+
+### 2.6 Allegheny Highlands, West Virginia (`us-wv-highlands`)
+
+**The land.** Pocahontas County has 7,653 people (2024) at 3.1 per km2 [@census2024popest]
+[@census2024gazetteer]. It is "the site of the headwaters for eight rivers", and much of it lies in
+the Monongahela National Forest [@wiki2026pocahontas]. Its median age was 50.3 in 2020
+[@wiki2026pocahontas].
+
+**The decisive fact: building law.** West Virginia's State Building Code is enforced only by local
+jurisdictions that adopt it [@wvsfm2022buildingcode]. The State Fire Code "has no application to ...
+buildings used wholly as dwelling houses for no more than two families" or to agricultural buildings
+[@wvsfm2026faq]. Whether Pocahontas County has adopted the building code could not be verified (the
+state code site refused connections). It is the first thing to confirm.
+
+**Strengths.**
+
+- **Taxes and firearms.**
+  - Property tax is 0.35% of home value, among the lowest anywhere [@taxfoundation2026property].
+  - The top income tax is 4.82% [@taxfoundation2026income].
+  - No permit is needed for concealed carry at 21 [@wiki2026wvguns].
+- **Land prices.** Cheap but scarce. Pocahontas had only two qualifying listings (3,509 and 4,996
+  USD an acre). With Greenbrier County the middle half ran 2,583 to 4,958, median 3,584
+  [@redfin2026alleghenies].
+- **Small hydro.** The resource density is second in the group [@doe2006lowpowerhydro], and steep
+  perennial headwater streams are everywhere.
+
+**The National Radio Quiet Zone.** This is the local fact no other region has.
+
+- It covers about 13,000 square miles. The strictest rules apply within ten miles of the Green Bank
+  observatory, which polices a 20-mile radius for Wi-Fi and similar emitters [@wiki2026nrqz].
+- The observatory has no enforcement power and has pulled back on enforcement [@wiki2026nrqz].
+- Fewer towers mean less ambient surveillance. They also mean weaker cell service. The data file
+  records this as a local privacy factor.
+
+**Weaknesses: water moving fast.**
+
+- **Landslides.** Greenbrier County's landslide score is 99.0, rated Relatively High and among the
+  highest in the country. Pocahontas's is 89.8 [@fema2025nri].
+- **The 2016 flood.** The June 2016 flood killed 23 people, at least 15 of them in Greenbrier County
+  [@wiki2026wvflood2016].
+- **State outlook.** West Virginia's climate summary names flooding from extreme rain as its costliest
+  hazard [@noaa2025wv].
+- **Healthcare.**
+  - Pocahontas Memorial Hospital is a 25-bed critical access hospital 3 km from the point.
+  - Larger hospitals of 122 to 205 beds are 50 to 60 km away, and Level I trauma in Roanoke is 109
+    km away [@hifld2018hospitals].
+- **Towns.** Marlinton has 954 people [@census2024citypop].
+
+**Search areas.**
+
+- **Marlinton and Buckeye.** The point.
+- **Hillsboro and the Little Levels.** Farmland toward Lewisburg.
+- **Frankford and Renick in northern Greenbrier.** More listings, outside the strict 10-mile zone.
+
+### 2.7 Cumberland Plateau, Tennessee (`us-tn-cumberland`)
+
+**The land.** The plateau rises about 1,000 feet above its surroundings. Its rough ground
+historically supported only "subsistence agriculture" [@wiki2026cumberlandplateau]. The point is at
+Crossville (12,785 people) [@census2024citypop].
+
+**Strengths.**
+
+- **Services.** Cumberland Medical Center (189 beds) is 1 km away. Cookeville Regional (247 beds)
+  is 50 km away, and Level I trauma in Knoxville is 98 km away [@hifld2018hospitals]. Only Marquette
+  matches this in the group.
+- **Taxes.**
+  - No income tax [@taxfoundation2026income].
+  - Cumberland County's effective property tax is 0.29% [@taxfoundation2026property].
+  - The combined sales tax is 9.61%, the highest in the group [@taxfoundation2026sales].
+- **Firearms.** Permitless carry since July 2021 [@wiki2026tnguns].
+
+**The decisive fact: the opt-out has to be renewed.** Tennessee lets a county exempt itself, outside
+its towns, from the one- and two-family building standards. It takes a two-thirds vote of the county
+commission and a notice to the state fire marshal. But the resolution "shall expire one hundred
+eighty (180) days following the date of the election for the local legislative body next occurring"
+[@tncode2024buildingexempt].
+
+- An exemption must be renewed after every county election.
+- The state's current list of exempt counties could not be read.
+- So the plateau's building freedom is real but must be checked county by county and cannot be
+  counted on forever.
+
+**Weaknesses.**
+
+- **Hydro.** Streams that drain east through the Obed and Emory [@wiki2026obed] belong to the
+  Tennessee River system. There no dam or obstruction may be built on the river "or any of its
+  tributaries" without TVA section 26a approval [@lii2026tva26a].
+- **Stream flow.** Plateau streams cut gorges so deep that the Obed is "scarcely visible" from its
+  bridges except at very high flow, and its tributaries are whitewater runs "during periods of high
+  flow" [@wiki2026obed]. Head is good, but summer flow is uncertain.
+- **Land prices.** Higher than the plateau's reputation suggests. The middle half of 45 listings
+  ran 5,250 to 11,521 USD an acre, median 9,031. Fentress County is the cheapest, with a lower
+  quartile of 2,937 [@redfin2026cumberland].
+- **Wildfire.** Relatively Low in Cumberland County [@fema2025nri].
+- **Climate.** Tennessee has warmed only a little over 0.5°F since 1900. But droughts and heat
+  waves are projected to intensify [@noaa2025tn].
+
+**Precedent.** The Farm in Lewis County, founded in 1971 and still running as an ecovillage
+[@farm2026], shows that a large community can endure in Tennessee.
+
+**Search areas.**
+
+- **Crossville's outskirts.** Hospital and stores.
+- **Jamestown and Allardt in Fentress County.** Cheaper land.
+- **Pikeville in the Sequatchie Valley.** Better soil below the escarpment.
+
+### 2.8 Missouri Ozarks (`us-mo-ozarks`)
+
+**The land.** Douglas and Ozark counties have 5.3 people per km2 [@census2024popest]
+[@census2024gazetteer]. They sit on "a dissected plateau of limestone and dolomite, with some shale,
+sandstone and chert", whose streams have "baseflows sustained by many seeps and springs"
+[@wiki2026ozarks].
+
+**The decisive facts: the law, twice over.**
+
+- **Building codes.** Only first and second class counties may adopt one. A county that had not
+  adopted one by August 28, 2001 needs voter approval first, and the vote is held only outside
+  incorporated towns [@morev2026buildingcode].
+- **Zoning.** Second and third class counties may plan and zone only "after approval by vote of the
+  people" [@morev2026zoning].
+- **Caveat.** These small counties' classification was not separately verified. In practice there
+  is no county code and no county zoning to apply for.
+- **Precedent.** East Wind was founded in Ozark County on May 1, 1974. It grew "from eleven to over
+  thirty in a small amount of time" and has run a nut butter business since 1981
+  [@eastwind2026history]. A village of dozens on one holding has been lawful there for over 50
+  years.
+
+**Water and hydro are just as light.**
+
+- **Water.** Only a "major water user" of 100,000 gallons a day must register
+  [@morev2026majorwater].
+- **Dams.** The state dam safety law "shall not apply to any dam which is not or will not be in
+  excess of thirty-five feet in height" [@morev2026dams].
+- **Hydro resource.** Statewide small hydro density is middling [@doe2006lowpowerhydro]. The asset
+  here is steady spring flow at low head, the kind that once turned mills like Hodgson Mill on
+  Bryant Creek [@wiki2026sycamore].
+
+**Taxes and firearms.**
+
+- Taxes are low: a 4.70% top income tax, 0.38 to 0.44% property tax and 8.44% combined sales tax
+  [@taxfoundation2026income] [@taxfoundation2026property] [@taxfoundation2026sales].
+- Permitless carry is law [@wiki2026moguns].
+
+**Land.** The middle half of 93 listings across Douglas, Ozark and Howell counties ran 3,638 to
+6,000 USD an acre, median 4,616. 66 of them mention a creek, spring, river or pond
+[@redfin2026ozarks].
+
+**Weaknesses.**
+
+- **Flash floods.** Ozark County had 11 major disaster declarations since fiscal 2010 and Douglas
+  9, mostly storms and flash floods. The March 2025 declaration included wildfires
+  [@fema2026declarations].
+  - Ridge and bench sites are safe; hollows and low-water crossings are not.
+- **Karst.** It swallows surface water and makes wells deep.
+- **Climate.** Summers already reach the low 90s °F in southern Missouri, and droughts are
+  projected to intensify [@noaa2025mo].
+- **Healthcare.**
+  - The nearest hospital is in West Plains (114 beds), about 40 km away.
+  - Baxter Regional in Mountain Home, Arkansas (268 beds, Level III) is 52 km away, and Level I
+    trauma in Springfield is 96 km away [@hifld2018hospitals].
+
+**Search areas.**
+
+- **Bryant Creek and North Fork valleys around Tecumseh.**
+- **Ava and southern Douglas County.**
+- **The West Plains area.** For the hospital.
+
+### 2.9 Blue Ridge, western North Carolina (`us-nc-blue-ridge`)
+
+**The precedents.** No region has better ones.
+
+- **Celo Community.** A land trust in the South Toe valley of Yancey County since 1937. Members own
+  their homes and the community owns the land, and it had 79 adult members in 2021
+  [@wiki2026celo].
+- **Earthaven Ecovillage.** About 75 adult members and residents plus about 25 children in 14
+  neighbourhoods since 1995 [@earthaven2026home].
+
+**Strengths.**
+
+- **Healthcare.** Blue Ridge Regional in Spruce Pine (46 beds) is 21 km from the point. Mission
+  Hospital in Asheville (763 beds, Level II) and Johnson City Medical Center (514 beds, Level I) are
+  42 to 46 km away [@hifld2018hospitals].
+- **Taxes.** Low: a 3.99% top income tax, 0.45 to 0.54% property tax and 7.10% combined sales tax
+  [@taxfoundation2026income] [@taxfoundation2026property] [@taxfoundation2026sales].
+- **Water.** Registration starts only at 100,000 gallons a day [@ncgs2026waterreg].
+- **Dams.** Dams under 25 feet are exempt from dam safety unless failure could cost lives
+  [@ncgs2026dams].
+- **Firearms.** Handgun purchases need a background check through a licensed seller unless the
+  buyer holds a concealed handgun permit [@wiki2026ncguns]. Legal factor only.
+
+**The decisive fact: Helene.** In September 2024 Helene dropped 30.78 inches of rain at Busick and
+26.65 at Celo itself [@wiki2026helene].
+
+- In Yancey County about 1,400 homes were destroyed and 2,300 badly damaged. More than 200
+  landslides struck, and ten people died. Across the region 400 roads closed [@wiki2026helene].
+- Landslides cut off access to I-40 and I-26, leaving Asheville "largely isolated", and its municipal water system was "catastrophically damaged" [@wiki2026asheville].
+- FEMA's landslide scores for Yancey (96.7) and Mitchell (94.5) are among the highest in the
+  country [@fema2025nri].
+- North Carolina's climate summary projects rising hurricane rainfall rates [@noaa2025nc].
+- A village here must be sited on stable benches well above streams, and must plan to be cut off
+  for weeks.
+
+**Other weaknesses.**
+
+- **Land prices.** The highest in the group. The middle half of 36 listings in Yancey and Mitchell
+  ran 7,034 to 17,175 USD an acre, median 9,883. Madison County is a little cheaper, median 8,152
+  [@redfin2026blueridge].
+- **Building law.** The owner-builder exemption from contractor licensing covers only a building
+  "intended solely for occupancy by that person and his family" [@ncgs2026contractor]. Shared or
+  rented village buildings need licensed builders.
+- **Ridges.** Ridges above 3,000 feet and 500 feet above the valley floor are protected
+  [@ncgs2026ridges]. The Black Mountains rise to Mount Mitchell's 6,684 feet [@wiki2026yancey].
+
+**Search areas.**
+
+- **The South Toe valley.** Beside Celo, but on high ground.
+- **The Bakersville uplands.**
+- **Mars Hill and Marshall in Madison County.**
+
+### 2.10 Annapolis Valley, Nova Scotia (`ca-ns-annapolis`)
+
+**The land.** The valley floor has "fertile glacial sedimentary soils" and more than 1,000 mostly
+small family farms. It is sheltered between North Mountain and South Mountain
+[@wiki2026annapolisvalley]. Annapolis County has 6.7 people per km2 (2021)
+[@wiki2026annapoliscounty]. It has the best soils of any region in this group.
+
+**Services.**
+
+- Soldiers' Memorial Hospital in Middleton is 14 km from the point [@osm2026nominatim].
+- Valley Regional Hospital in Kentville, the referral hospital for Kings and Annapolis with surgery,
+  is 33 km away [@nshealth2026valley].
+- Kentville has 6,630 people [@wiki2026kentville].
+
+**The legal doors are what hold it back.**
+
+- **The federal purchase ban.** It is still in force (its repeal is listed as not yet in force,
+  current to 2026-11-12). But it excludes property outside census agglomerations and metropolitan
+  areas [@canada2023nonres]. Kentville is a census agglomeration [@wiki2026kentville],
+  while rural Annapolis County near Middleton is outside it.
+- **Deed transfer tax.** Nova Scotia charges a 10% non-resident deed transfer tax on residential
+  property and vacant residential land. It is exempt if the buyer moves to the province within 12
+  months, for transfers from 6 August 2026 [@ns2026nrdtt].
+- **Water.** Every watercourse and its water belong to the Crown [@nsleg1995environment].
+  Withdrawals over 23,000 litres a day, any dam, and any watercourse alteration need provincial
+  approval [@ns2026activities].
+- **Building code.** Every municipal council must enforce it and appoint building officials
+  [@nsleg1989buildingcode].
+- **Residency.** Residency for US citizens belongs to the country track.
+
+**Hazards.**
+
+- **Wildfire.** Nova Scotia had large fires in Canada's record 2023 season, with 16,400 people
+  displaced around Halifax [@wiki2026canada2023].
+- **Floods.** In July 2023 up to 250 mm of rain fell in 24 hours, damaging 500 road sections and 48
+  bridges [@wiki2026nsfloods2023].
+
+**Land.** Prices are uncertain. Most of the 30 listings of 20 to 160 acres include a house: lower
+quartile 4,600 and median 11,839 CAD an acre [@remax2026annapolis], or about 3,229 and 8,310 USD
+[@boc2026fx]. The cheapest bare parcel, 72.7 acres at Bear River East, was about 2,750 CAD an acre. Farm Credit
+Canada reported Nova Scotia farmland values up 1.6% in 2025, with no public per-acre figure
+[@fcc2026farmland].
+
+**Search areas.**
+
+- **Middleton and Torbrook.**
+- **Bear River and Clementsport.**
+- **Lawrencetown and Paradise.**
+
+### 2.11 Temiskaming, northern Ontario (`ca-on-north`)
+
+**The land.** The Little Clay Belt runs from Englehart to the Wabi River and is "a vast tract of
+fertile soil" [@wiki2026claybelt]. Settlers at New Liskeard took "advantage of the rich soil"
+[@wiki2026temiskamingshores]. Farming in the Clay Belt failed historically "because of the short
+growing season" [@wiki2026claybelt]. That is the one constraint a warming climate relaxes, which
+makes this one of the few regions where climate change may help farming.
+
+**People and services.**
+
+- The district has 2.4 people per km2 (2021) [@wiki2026timiskaming].
+- Temiskaming Shores (9,634 people) serves about 32,500 in the region, and 28.4% of its residents
+  have French as their mother tongue [@wiki2026temiskamingshores].
+- A hospital stands in New Liskeard at the point [@osm2026nominatim]. Its services were not
+  verified.
+
+**Legal doors.**
+
+- Ontario's 25% non-resident speculation tax applies "anywhere in Ontario" to land with one to six
+  single-family residences, but not to agricultural land [@ontario2026nrst].
+- A permit to take water is needed above 50,000 litres a day [@ontario2026pttw].
+- Temiskaming Shores is not a census agglomeration [@wiki2026calist], so the federal purchase ban
+  does not reach it [@canada2023nonres].
+
+**What is unknown.** Land prices, building rules, zoning and hydro rules here were not verified.
+This region's scores are the least certain in the group.
+
+**Search areas.**
+
+- **Earlton and Armstrong Township.**
+- **The townships around New Liskeard.**
+- **Englehart.**
+
+## 3. Comparison
+
+### 3.1 The numbers side by side
+
+Land is the interquartile range of listings in USD per acre; the other columns are the researched
+scores from the data file (10 best).
+
+| Region | Land, middle half | Building | Village legal | Flood and landslide | Tax | Healthcare | Hydro permit |
+|---|---|---|---|---|---|---|---|
+| Vermont NEK | 2,878 to 6,000 | 3 | 3 | 5 | 2 | 5 | 4 |
+| Coos NH | 4,960 to 12,321 | 6 | 5 | 6 | 7 | 5 | 5 |
+| Northern Maine | 1,333 to 3,395 | 7 | 5 | 8 | 4 | 3 | 4 |
+| Upper Peninsula | 1,612 to 2,720 | 3 | 4 | 8 | 6 | 9 | 5 |
+| Arrowhead MN | 1,686 to 8,691 | 5 | 4 | 7 | 3 | 4 | 5 |
+| Allegheny WV | 2,583 to 4,958 | 8 | 7 | 4 | 8 | 4 | 6 |
+| Cumberland TN | 5,250 to 11,521 | 6 | 6 | 7 | 8 | 9 | 4 |
+| Missouri Ozarks | 3,638 to 6,000 | 9 | 9 | 6 | 8 | 6 | 7 |
+| Blue Ridge NC | 7,034 to 17,175 | 3 | 7 | 3 | 8 | 7 | 6 |
+| Annapolis NS | about 3,229 to 8,310 | 3 | 4 | 7 | 3 | 7 | 4 |
+| Temiskaming ON | unknown | 3 | 4 | 7 | 3 | 5 | 4 |
+
+### 3.2 Ranking on the researched criteria
+
+This ranking uses only what this track researched. Fallout, distance to targets and the computed
+climate normals will move it.
+
+1. **Missouri Ozarks.** It is the only region where both a code and zoning need a public vote, with
+   a 50-year intentional community precedent, cheap watered land and permissive water and dam law.
+   Plan for flash floods, karst and hotter summers.
+2. **Allegheny Highlands, West Virginia.** It has code-optional counties, the lowest property tax,
+   cheap land, the best hydro streams after Vermont, and the Quiet Zone. Plan around landslides and
+   floods, and confirm the county's code status first.
+3. **Northern Maine.** It has the cheapest land, the lowest hazards and no required code enforcement
+   in small towns. The costs are distance from hospitals and a short season. Choose an organized
+   town to avoid the unorganized territory's subdivision rules.
+4. **Cumberland Plateau, Tennessee.** It has the best services and taxes of the southern regions.
+   But its building freedom must be renewed by each county commission, TVA governs dams, and land
+   costs about twice as much as in the Ozarks.
+5. **Coos County, New Hampshire.** It has no income or sales tax and light oversight of small
+   houses, but costly land and high property tax.
+6. **Blue Ridge, North Carolina.** It has the strongest precedents and hospitals, but Helene-scale
+   rain, the dearest land and a narrow owner-builder exemption.
+7. **Upper Peninsula, Michigan.** It has a city and trauma hospital close by and cheap land, but the
+   state code applies everywhere.
+8. **Northeast Kingdom, Vermont.** It has good water and culture, but Act 250, a fire code that
+   covers co-ops, the highest taxes and the worst recent flood record.
+9. **Arrowhead, Minnesota.** It offers emptiness and lakes, but poor soil, high taxes, a water
+   permit for a village of more than 25, and a full hospital 124 km away.
+10. **Annapolis Valley, Nova Scotia.** It has the best soil and a calm valley, but Crown water,
+    codes enforced everywhere and the legal doors of another country.
+11. **Temiskaming, Ontario.** It has fertile clay and a climate that improves for farming, but the
+    most unknowns.
+
+### 3.3 Facts that surprised this track
+
+- **Missouri's codes and zoning need a public vote.** A Missouri county cannot even adopt a
+  building code without a public vote [@morev2026buildingcode].
+- **Tennessee's opt-out lapses.** Tennessee's opt-out lapses after each county election
+  [@tncode2024buildingexempt].
+- **Vermont's flood record.** Vermont's two most rural counties had 16 federal major disasters each
+  since fiscal 2010 [@fema2026declarations]. That is more than any county in the Ozarks or in
+  Helene's path in this group.
+- **Coos land costs.** Coos land costs about twice as much an acre as the Northeast Kingdom's,
+  across the river [@redfin2026coos] [@redfin2026nek].
+- **Minnesota's 25-person line.** Minnesota's domestic water exemption ends at 25 people
+  [@mnstat2026appropriation], which happens to fall inside the village's planned size.
+- **Greenbrier's landslide score.** Greenbrier County's landslide score of 99.0 is higher than
+  either Helene county's [@fema2025nri].
+
+## 4. Gaps and what to verify next
+
+- **Tennessee.** The current list of counties exempt from one- and two-family building standards.
+  Cumberland, Fentress and Bledsoe county zoning, the state water registration threshold, and state
+  stream permits.
+- **West Virginia.** Whether Pocahontas and Greenbrier counties have adopted the State Building Code
+  or any zoning, the state water withdrawal threshold, and state dam and stream rules (the state
+  code site refused connections).
+- **County and town zoning.** Unchecked in the Northeast Kingdom, Coos, Marquette and Alger, St.
+  Louis and Lake, Yancey and Mitchell. North Carolina county building code enforcement was not
+  opened.
+- **Canada.**
+  - Land prices in Timiskaming.
+  - Ontario building, planning and dam rules.
+  - Annapolis County's land-use bylaw.
+  - Hospital services at Soldiers' Memorial and Temiskaming Hospital.
+  - Canadian income tax and firearms licensing (scored by judgment and labelled).
+- **Wildfire Risk to Communities.** It could not be read; FEMA's National Risk Index is used
+  instead.
+- **Frost-free days.** Left null, since the computed climate normals cover them.
+- **Soils.** Most soil scores rest on judgment plus a dated encyclopedia fact. County soil surveys
+  would sharpen them.
+- **Hospital names.** These come from a 2017 to 2018 dataset, and several have since been renamed
+  or merged.

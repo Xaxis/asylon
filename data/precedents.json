@@ -1,0 +1,1121 @@
+[
+  {
+    "id": "hutterites",
+    "name": "Hutterite colonies",
+    "location": "Canadian prairies and northern US plains (point: southern Alberta, approximate)",
+    "lat": 49.69,
+    "lon": -112.84,
+    "founded": 1528,
+    "ended": null,
+    "peak_size": 58392,
+    "size_now": 58392,
+    "size_note": "58,392 people in 544 colonies in the 2024 directory, reported 2026; typical colony 75 to 150. Founding year is the movement's (1528); North American colonies from 1874.",
+    "type": "religious income-sharing colonies",
+    "legal_form": "Communal colony property held in common trust; members own no private property",
+    "economy": "Common treasury, no salaries; collective farms",
+    "governance": "Colony leadership within one of three Leut branches; women cannot vote or hold colony office",
+    "outcome": "thriving",
+    "worked": [
+      "Planned fission near 150 people, with half the members moving to a prepared daughter colony",
+      "Shared faith that makes commitment costly to fake",
+      "Common treasury removes money conflict inside the colony",
+      "High birth rates and steady growth from 483 colonies (2009) to 544"
+    ],
+    "failed": [
+      "Women excluded from colony votes and office",
+      "Expelled members leave with no share of assets built over a lifetime (Hofer v. Hofer, 1970)",
+      "Schisms: the Schmiedeleut split in 1992"
+    ],
+    "lessons": [
+      "Plan for the split before the community reaches about 150",
+      "Write exit and asset rules in advance and apply them with fair process"
+    ],
+    "sources": [
+      "huber2026hutterites",
+      "unl2011hutterites",
+      "dunbar2018communitysize",
+      "esau2003hutterite"
+    ]
+  },
+  {
+    "id": "amish",
+    "name": "Old Order Amish",
+    "location": "United States and Canada; 33 states and 3 provinces (point: Lancaster County, Pennsylvania, approximate)",
+    "lat": 40.04,
+    "lon": -76.25,
+    "founded": 1693,
+    "ended": null,
+    "peak_size": 421200,
+    "size_now": 421200,
+    "size_note": "421,200 in June 2026, doubling about every 20 years.",
+    "type": "religious agrarian settlements (households own property)",
+    "legal_form": "Church districts (congregations); households own their farms and businesses",
+    "economy": "Private household economy with strong mutual aid",
+    "governance": "Church districts of 20 to 40 households with deacons and other church leaders; a national steering committee handles friction with the state",
+    "outcome": "thriving",
+    "worked": [
+      "Small districts of 20 to 40 households that divide as they grow",
+      "Mutual aid in place of commercial insurance",
+      "Retention of 85 percent or more of children",
+      "Taxpaying, negotiated relationship with the state, including school and Social Security exemptions",
+      "New settlements used to resolve church conflicts"
+    ],
+    "failed": [],
+    "lessons": [
+      "Nest small units inside a larger federation",
+      "Mutual aid is a working form of insurance",
+      "Negotiate lawful exemptions rather than defy the state",
+      "Formal schooling ends after the eighth grade under Wisconsin v. Yoder; Asylon should not copy that limit"
+    ],
+    "sources": [
+      "youngcenter2026amish",
+      "youngcenter2026government",
+      "youngcenter2026mutualaid",
+      "youngcenter2026origins",
+      "scotus1972yoder"
+    ]
+  },
+  {
+    "id": "bruderhof",
+    "name": "Bruderhof",
+    "location": "Communities in the US, UK, Germany, Austria, Paraguay, Australia and South Korea (point: Woodcrest, Rifton, New York, approximate)",
+    "lat": 41.84,
+    "lon": -74.04,
+    "founded": 1920,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 2900,
+    "size_note": "About 2,900 members (Wikipedia estimate, undated). Large communities of 150 to 300 people and house communities of 10 to 25.",
+    "type": "religious income-sharing communities",
+    "legal_form": "Incorporated as Church Communities International",
+    "economy": "Common purse, no wages; Community Playthings and Rifton Equipment manufacture",
+    "governance": "Church community; members take lifelong vows from age 21",
+    "outcome": "stable",
+    "worked": [
+      "Durable manufacturing businesses since 1947",
+      "Two community sizes: large communities of 150 to 300 and house communities of 10 to 25",
+      "No wages, debt or homelessness inside the community"
+    ],
+    "failed": [
+      "A 1942 leadership conflict and banishments, and a crisis around 1960 after which the Paraguay communities closed (1961)",
+      "Novices and members have no right to the return of contributed property",
+      "Allegations from former members aired by the BBC in 2020, disputed by the Bruderhof"
+    ],
+    "lessons": [
+      "Separate a member's own assets from the commons in writing",
+      "Give leavers a fair and dignified exit"
+    ],
+    "sources": [
+      "wikipedia2026bruderhof",
+      "bruderhof2026locations",
+      "bruderhof2026vows",
+      "communityplaythings2026history",
+      "bbc2020bruderhof"
+    ]
+  },
+  {
+    "id": "kibbutzim",
+    "name": "Kibbutzim",
+    "location": "Israel (point: Degania Alef, approximate)",
+    "lat": 32.71,
+    "lon": 35.57,
+    "founded": 1910,
+    "ended": null,
+    "peak_size": 129000,
+    "size_now": 126000,
+    "size_note": "Peak 129,000 in 1989; 126,000 in 270 kibbutzim in 2010; 120,000 in 268 (Abramitzky 2011).",
+    "type": "secular (and some religious) collective settlements",
+    "legal_form": null,
+    "economy": "Collective agriculture and industry; most kibbutzim have moved to mixed or renewed (privatised) models",
+    "governance": null,
+    "outcome": "declined",
+    "worked": [
+      "Movement has lasted more than a century",
+      "Early kvutzot stayed small (200 members or fewer) to keep trust"
+    ],
+    "failed": [
+      "Brain drain, adverse selection and shirking strained equal sharing",
+      "Children's houses were ended by the second generation",
+      "Most kibbutzim privatized; only a few dozen remain traditional"
+    ],
+    "lessons": [
+      "Pure equality needs explicit answers to free riding and talent exit",
+      "Let parents raise their own children"
+    ],
+    "sources": [
+      "abramitzky2011kibbutz",
+      "wikipedia2026kibbutz",
+      "dunbar2018communitysize"
+    ]
+  },
+  {
+    "id": "mennonites-paraguay",
+    "name": "Mennonite colonies of Paraguay (Menno, Fernheim and others)",
+    "location": "Paraguayan Chaco (point: Filadelfia, approximate)",
+    "lat": -22.33,
+    "lon": -60.02,
+    "founded": 1927,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 38731,
+    "size_note": "38,731 Mennonites in Paraguay in 2022.",
+    "type": "religious agrarian colonies",
+    "legal_form": null,
+    "economy": "Agriculture in the Chaco",
+    "governance": null,
+    "outcome": "thriving",
+    "worked": [
+      "Migrated from Canada as whole communities after compulsory English-language schooling (1917) threatened church schools",
+      "Turned the arid Chaco into farmland over the years"
+    ],
+    "failed": [
+      "Without medical care, 121 pioneers died and some 60 families returned to Canada"
+    ],
+    "lessons": [
+      "Plan for hard early years; medical care is a founding need"
+    ],
+    "sources": [
+      "wikipedia2026menparaguay"
+    ]
+  },
+  {
+    "id": "mennonites-bolivia",
+    "name": "Mennonite colonies of Bolivia (including Manitoba Colony)",
+    "location": "Santa Cruz department, Bolivia (point: Santa Cruz, approximate)",
+    "lat": -17.8,
+    "lon": -63.18,
+    "founded": 1954,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 75852,
+    "size_note": "75,852 German speakers aged 4 and over in the 2024 census; 28,567 in 25 colonies in 1995.",
+    "type": "religious agrarian colonies",
+    "legal_form": "Colonies under a 1930s state privilege (religion, private schools, no military service)",
+    "economy": "Agriculture",
+    "governance": "Bishops and colony leaders",
+    "outcome": "thriving",
+    "worked": [
+      "Rapid demographic growth",
+      "Negotiated legal privileges"
+    ],
+    "failed": [
+      "Manitoba Colony: men convicted in 2011 of raping and sexually assaulting 151 women and girls",
+      "Bishop rejected counselling; leaders later lobbied for the convicted men's release"
+    ],
+    "lessons": [
+      "Closed communities can hide abuse; outside reporting channels are essential",
+      "Growth alone is not success"
+    ],
+    "sources": [
+      "wikipedia2026menbolivia",
+      "pressly2019mennonite"
+    ]
+  },
+  {
+    "id": "twin-oaks",
+    "name": "Twin Oaks Community",
+    "location": "Louisa County, Virginia, USA (point approximate)",
+    "lat": 37.99,
+    "lon": -77.96,
+    "founded": 1967,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 100,
+    "size_note": "Around 85 adult members and 15 children (2026).",
+    "type": "secular income-sharing commune",
+    "legal_form": "Twin Oaks Community, Inc., recognised under IRC 501(d) as keeping a common treasury",
+    "economy": "Common treasury; tofu, indexing and seeds; hammocks until the 2024 fire",
+    "governance": "Three rotating planners, managers and teams; Membership Team admits members",
+    "outcome": "stable",
+    "worked": [
+      "Labor credit system of 38.5 hours a week counts all work equally",
+      "Members' prior assets are frozen, not taken, during membership",
+      "Several businesses rather than one",
+      "Lasted more than 55 years"
+    ],
+    "failed": [
+      "Communal child house modelled on kibbutzim dropped as unsatisfactory to parents",
+      "Some members round up or misreport hours",
+      "March 2024 fire destroyed the hammock facility; the community had chosen a rainy-day fund over insurance and the fund was too small"
+    ],
+    "lessons": [
+      "Insure or self-insure fully before relying on one facility",
+      "Count all work, including care work"
+    ],
+    "sources": [
+      "twinoaks2026home",
+      "twinoaks2026faq",
+      "irs1987twinoaks",
+      "monroe2013salon",
+      "hollins2024cville",
+      "wvtf2025twinoaks"
+    ]
+  },
+  {
+    "id": "east-wind",
+    "name": "East Wind Community",
+    "location": "Ozark County, Missouri, USA",
+    "lat": 36.56,
+    "lon": -92.31,
+    "founded": 1974,
+    "ended": null,
+    "peak_size": 70,
+    "size_now": 35,
+    "size_note": "Around 70 members for much of its history; fewer than 40 residents and 29 full members by February 2025; about 35 (2026).",
+    "type": "secular income-sharing commune",
+    "legal_form": "Members hold all community assets in common",
+    "economy": "Nut butters (about $500,000 a year), earlier hammocks",
+    "governance": "Managers elected annually",
+    "outcome": "declined",
+    "worked": [
+      "Spun off from Twin Oaks with experienced members",
+      "Nut butter business since 1981"
+    ],
+    "failed": [
+      "Membership roughly halved after 2022"
+    ],
+    "lessons": [
+      "Income sharing alone does not guarantee recruitment and renewal"
+    ],
+    "sources": [
+      "eastwind2026history",
+      "wikipedia2026eastwind"
+    ]
+  },
+  {
+    "id": "dancing-rabbit",
+    "name": "Dancing Rabbit Ecovillage",
+    "location": "Rutledge, Missouri, USA",
+    "lat": 40.31,
+    "lon": -92.09,
+    "founded": 1997,
+    "ended": null,
+    "peak_size": null,
+    "size_now": null,
+    "size_note": "4 members in 1998, 20 in 2004, 40 in 2007; a current count was not confirmed.",
+    "type": "ecovillage with land trust and leases",
+    "legal_form": "Land trust owns 280 acres; members lease plots",
+    "economy": "Members' own incomes; 2% income dues; low cost of living",
+    "governance": "Elected seven-member Village Council since 2013, deciding by consensus",
+    "outcome": "stable",
+    "worked": [
+      "Bought land with loans from members, family and friends before recruiting",
+      "Written ecological covenants",
+      "Moved from whole-village consensus to an elected council when it grew"
+    ],
+    "failed": [
+      "Fell to four members in 1998",
+      "Housing shortage limited growth"
+    ],
+    "lessons": [
+      "Hold land in a trust and lease plots",
+      "Change governance as numbers grow"
+    ],
+    "sources": [
+      "dancingrabbit2026history",
+      "dancingrabbit2026covenants",
+      "dancingrabbit2026faq",
+      "christian2014governance"
+    ]
+  },
+  {
+    "id": "earthaven",
+    "name": "Earthaven Ecovillage",
+    "location": "Western North Carolina, about 45 minutes southeast of Asheville, USA",
+    "lat": null,
+    "lon": null,
+    "founded": 1995,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 100,
+    "size_note": "About 75 adults and 25 children (2026); hopes to reach 150.",
+    "type": "ecovillage with homeowners association",
+    "legal_form": "Common land held by a homeowners association; residential parcels held by pods",
+    "economy": "Members' own incomes and on-site businesses; joining fee $3,900 and commons fee $6,500",
+    "governance": "Modified consensus with council, guilds and an HOA board; 85% vote with 66% fallback since 2014",
+    "outcome": "stable",
+    "worked": [
+      "Reformed decision rules in 2012 to 2014 to end chronic blocking",
+      "Clear published joining costs and refund rules"
+    ],
+    "failed": [
+      "Under unanimity, one member blocked 10 times in five years and young people dropped out"
+    ],
+    "lessons": [
+      "Use supermajority with fallbacks, not unanimity"
+    ],
+    "sources": [
+      "earthaven2026home",
+      "earthaven2026faqs",
+      "earthaven2026costs",
+      "christian2014governance"
+    ]
+  },
+  {
+    "id": "findhorn",
+    "name": "Findhorn Foundation and Ecovillage",
+    "location": "Moray, Scotland, UK",
+    "lat": 57.65,
+    "lon": -3.59,
+    "founded": 1962,
+    "ended": null,
+    "peak_size": 450,
+    "size_now": null,
+    "size_note": "About 450 residents by 2005; Foundation programmes ended 2023; current resident count not found.",
+    "type": "spiritual community and ecovillage",
+    "legal_form": "Registered charity (1972) plus about 40 community businesses",
+    "economy": "Workshops and guests; staff long paid in housing, food and minimal wages",
+    "governance": "Foundation trustees and management",
+    "outcome": "declined",
+    "worked": [
+      "Ecological footprint about half the UK average in a 2006 study",
+      "Local currency and horticulture"
+    ],
+    "failed": [
+      "Restructuring of staff who depended on it for housing and income; a manager set fire to the community centre in 2021",
+      "Educational programmes ended in 2023 and property was sold"
+    ],
+    "lessons": [
+      "Do not tie members' housing to employment by the institution",
+      "Diversify income away from visitors"
+    ],
+    "sources": [
+      "wikipedia2026findhorn",
+      "wikipedia2026findhorneco",
+      "bbc2021findhorn"
+    ]
+  },
+  {
+    "id": "sieben-linden",
+    "name": "Okodorf Sieben Linden",
+    "location": "Beetzendorf, Saxony-Anhalt, Germany",
+    "lat": 52.69,
+    "lon": 11.14,
+    "founded": 1997,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 145,
+    "size_note": "About 145 people including about 40 children (2019).",
+    "type": "ecovillage with cooperatives",
+    "legal_form": "Settlement cooperative (1993) owns 115 ha; separate housing cooperative",
+    "economy": "Members' own work, webinars and seminars, small businesses",
+    "governance": "Elected councils of about five decide by consensus; any decision can be challenged by 20% of residents",
+    "outcome": "stable",
+    "worked": [
+      "Cooperative land ownership with equal shares",
+      "No single-person veto; councils with a recall threshold"
+    ],
+    "failed": [],
+    "lessons": [
+      "Delegate to small elected councils with a clear challenge rule"
+    ],
+    "sources": [
+      "dewiki2026siebenlinden"
+    ]
+  },
+  {
+    "id": "tamera",
+    "name": "Tamera",
+    "location": "Odemira, Alentejo, Portugal",
+    "lat": 37.72,
+    "lon": -8.52,
+    "founded": 1995,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 200,
+    "size_note": "About 200 people (undated).",
+    "type": "spiritual and ecological research community",
+    "legal_form": "Land held through a company and two associations",
+    "economy": null,
+    "governance": null,
+    "outcome": "stable",
+    "worked": [
+      "Ponds and a water retention landscape developed with Sepp Holzer; about 20,000 trees planted"
+    ],
+    "failed": [],
+    "lessons": [
+      "Examine where a community's ideas about sex and relationships come from: co-founder Dieter Duhm lived for a time in Otto Muehl's AAO commune, and Muehl was convicted of sexual offences with minors in 1991"
+    ],
+    "sources": [
+      "dewiki2026tamera",
+      "wikipedia2026tamera",
+      "wikipedia2026muehl"
+    ]
+  },
+  {
+    "id": "auroville",
+    "name": "Auroville",
+    "location": "Near Puducherry, Tamil Nadu, India",
+    "lat": 12.01,
+    "lon": 79.81,
+    "founded": 1968,
+    "ended": null,
+    "peak_size": 3527,
+    "size_now": 3527,
+    "size_note": "3,527 residents in Census 2026 (3,296 in March 2025); designed for up to 50,000.",
+    "type": "spiritual international township",
+    "legal_form": "Government of India statutory foundation (Auroville Foundation Act 1988)",
+    "economy": "Commercial units give 33% of profits to the central fund; maintenance allowances",
+    "governance": "Governing Board appointed by the Government of India, alongside residents' bodies",
+    "outcome": "stable",
+    "worked": [
+      "Draws residents from 60 nationalities",
+      "Grew to 3,527 residents by 2026"
+    ],
+    "failed": [
+      "Government took over management in 1980 after disputes with the founding society",
+      "Owns about half the land it needs",
+      "December 2021 clearing of more than 900 trees for a road, halted by a green tribunal stay"
+    ],
+    "lessons": [
+      "Secure the whole land base early",
+      "Do not let a remote authority hold final control"
+    ],
+    "sources": [
+      "auroville2026census",
+      "auroville2026brief",
+      "auroville2026act",
+      "wikipedia2026auroville"
+    ]
+  },
+  {
+    "id": "damanhur",
+    "name": "Federation of Damanhur",
+    "location": "Valchiusella, Piedmont, Italy",
+    "lat": 45.42,
+    "lon": 7.75,
+    "founded": 1975,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 400,
+    "size_note": "Just under 400 vowed citizens plus an outer circle of 500 to 600 (2018).",
+    "type": "esoteric spiritual federation",
+    "legal_form": "Own constitution; legal entities not reviewed",
+    "economy": "Community businesses plus members' outside jobs; local currency (Credito)",
+    "governance": "Founder-led until his death in 2013",
+    "outcome": "stable",
+    "worked": [
+      "Houses of 10 to 20 people nested in a federation"
+    ],
+    "failed": [
+      "Secret underground temple exposed in 1992 and threatened with demolition",
+      "Leaving often took ex-members several years"
+    ],
+    "lessons": [
+      "Build in the open, with permits",
+      "Make leaving simple"
+    ],
+    "sources": [
+      "cardano2018damanhur",
+      "wikipedia2026damanhur"
+    ]
+  },
+  {
+    "id": "christiania",
+    "name": "Freetown Christiania",
+    "location": "Copenhagen, Denmark",
+    "lat": 55.67,
+    "lon": 12.6,
+    "founded": 1971,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 850,
+    "size_note": "850 to 1,000 residents on 7.7 ha (lower bound shown).",
+    "type": "squatted urban commune, later legalised",
+    "legal_form": "Resident foundation that bought part of the land after a 2011 agreement",
+    "economy": "Not reviewed; long home to an open cannabis market",
+    "governance": "Common meeting by consensus",
+    "outcome": "stable",
+    "worked": [
+      "Has lasted more than five decades",
+      "Residents chose to buy land through a foundation"
+    ],
+    "failed": [
+      "Open cannabis market brought violence; shootings in 2016 and 2023",
+      "Residents closed Pusher Street in 2024 after asking for help"
+    ],
+    "lessons": [
+      "Legal title matters more than symbolic autonomy",
+      "An internal market a community cannot police will overrun it"
+    ],
+    "sources": [
+      "wikipedia2026christiania"
+    ]
+  },
+  {
+    "id": "svanholm",
+    "name": "Svanholm",
+    "location": "Zealand, Denmark",
+    "lat": 55.78,
+    "lon": 11.94,
+    "founded": 1978,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 135,
+    "size_note": "80 adults and 55 children (undated, about 2017).",
+    "type": "secular income-sharing estate commune",
+    "legal_form": "Collectively owned estate of 400 ha (legal form not reviewed)",
+    "economy": "Common economy; organic farm supplies about half the diet; wind and wood chip energy",
+    "governance": "Monthly common meeting decides by consensus without voting; no formal leaders",
+    "outcome": "stable",
+    "worked": [
+      "Organic since 1990; produces much of its own food and energy",
+      "Common economy has lasted more than four decades"
+    ],
+    "failed": [
+      "Purchase left an enormous debt",
+      "Still imports feed, fertiliser and fuel"
+    ],
+    "lessons": [
+      "Budget for debt service from the start"
+    ],
+    "sources": [
+      "kamp2017svanholm"
+    ]
+  },
+  {
+    "id": "lammas",
+    "name": "Lammas (Tir-y-Gafel)",
+    "location": "Glandwr, Pembrokeshire, Wales, UK",
+    "lat": 51.93,
+    "lon": -4.63,
+    "founded": 2009,
+    "ended": null,
+    "peak_size": null,
+    "size_now": null,
+    "size_note": "Nine households on 76 acres; resident count not found.",
+    "type": "low-impact ecovillage",
+    "legal_form": "Agricultural leases of 1000 years",
+    "economy": null,
+    "governance": null,
+    "outcome": "stable",
+    "worked": [
+      "Won planning permission after a three-year campaign and public hearing",
+      "About 7 acres per household"
+    ],
+    "failed": [],
+    "lessons": [
+      "Work through the planning system in public"
+    ],
+    "sources": [
+      "wikipedia2026lammas"
+    ]
+  },
+  {
+    "id": "opd-wales",
+    "name": "One Planet Development (Wales planning policy)",
+    "location": "Rural Wales, UK (point: Lammas, approximate)",
+    "lat": 51.93,
+    "lon": -4.63,
+    "founded": 2010,
+    "ended": null,
+    "peak_size": null,
+    "size_now": null,
+    "size_note": "56 OPD smallholdings in 53 approvals as of 1 January 2025 (68 including Pembrokeshire low-impact plots).",
+    "type": "planning policy for land-based low-impact settlement",
+    "legal_form": "Welsh planning permission bound by a management plan and legal agreement",
+    "economy": "Land-based livelihoods must meet minimum needs within 5 years",
+    "governance": "Local planning authority monitoring",
+    "outcome": "stable",
+    "worked": [
+      "Creates a lawful route to live on rural land if the land supports the people",
+      "Annual monitoring makes claims testable"
+    ],
+    "failed": [
+      "Several approvals only on appeal"
+    ],
+    "lessons": [
+      "Seek a recognised legal route that rewards self-reliance"
+    ],
+    "sources": [
+      "welshgov2010tan6",
+      "opc2025approved"
+    ]
+  },
+  {
+    "id": "cohousing",
+    "name": "Cohousing (Denmark and United States)",
+    "location": "Denmark (point: Hillerod, home of Saettedammen, approximate) and the US",
+    "lat": 55.93,
+    "lon": 12.32,
+    "founded": 1968,
+    "ended": null,
+    "peak_size": null,
+    "size_now": null,
+    "size_note": "Counts of Danish and US cohousing communities were not confirmed.",
+    "type": "cohousing neighbourhoods",
+    "legal_form": "Mostly owner-occupied homes with shared common house; also cooperative and social housing",
+    "economy": "Private households; shared facilities and meals",
+    "governance": null,
+    "outcome": "thriving",
+    "worked": [
+      "Private homes plus a common house: low commitment cost, high social contact",
+      "Grew from Denmark to the US from 1985"
+    ],
+    "failed": [
+      "First Danish group split in two; 3 to 5 years from first meeting to move-in"
+    ],
+    "lessons": [
+      "Combine private homes with shared facilities",
+      "Expect years of process"
+    ],
+    "sources": [
+      "dawiki2026bofaellesskab",
+      "cohousingco2026"
+    ]
+  },
+  {
+    "id": "tristan-da-cunha",
+    "name": "Tristan da Cunha",
+    "location": "South Atlantic, UK overseas territory",
+    "lat": -37.12,
+    "lon": -12.29,
+    "founded": 1810,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 220,
+    "size_note": "220 islanders plus 40 others present on 18 November 2026; 264 evacuated in 1961.",
+    "type": "remote island settlement",
+    "legal_form": "UK overseas territory with an elected Island Council; land communally owned",
+    "economy": "Lobster fishery and stamps",
+    "governance": "Elected Island Council",
+    "outcome": "stable",
+    "worked": [
+      "Communal land that outsiders may not buy",
+      "Island-wide quarantine in 2020 kept COVID out",
+      "Returned after the 1961 eruption"
+    ],
+    "failed": [
+      "2026 hantavirus case exhausted medical oxygen and needed a military airdrop",
+      "No airstrip; six days by sea from Cape Town",
+      "High asthma rate and limited gene pool"
+    ],
+    "lessons": [
+      "Stock medical oxygen and plan medical evacuation",
+      "A small population can close its gates quickly"
+    ],
+    "sources": [
+      "wikipedia2026tristan",
+      "tristan2026population",
+      "tristan2026airdrop"
+    ]
+  },
+  {
+    "id": "pitcairn",
+    "name": "Pitcairn Island",
+    "location": "South Pacific, UK overseas territory",
+    "lat": -25.07,
+    "lon": -130.1,
+    "founded": 1790,
+    "ended": null,
+    "peak_size": 233,
+    "size_now": 35,
+    "size_note": "Peak 233 in 1937; 47 in 2021; about 35 estimated in 2023.",
+    "type": "remote island settlement",
+    "legal_form": "UK overseas territory",
+    "economy": null,
+    "governance": "Elected mayor",
+    "outcome": "declined",
+    "worked": [
+      "Survived more than two centuries of isolation"
+    ],
+    "failed": [
+      "Young people emigrate and few return; three working-age people projected by 2045",
+      "Six men, about a third of the island's men, convicted of sexual offences in 2004"
+    ],
+    "lessons": [
+      "Plan for youth retention and immigration",
+      "Small closed communities need outside safeguarding"
+    ],
+    "sources": [
+      "wikipedia2026pitcairn",
+      "wikipedia2026pitcairntrial",
+      "bbc2004pitcairn"
+    ]
+  },
+  {
+    "id": "antarctic-stations",
+    "name": "Antarctic and polar winter-over stations",
+    "location": "Antarctica (point: McMurdo Station, representative)",
+    "lat": -77.85,
+    "lon": 166.67,
+    "founded": null,
+    "ended": null,
+    "peak_size": null,
+    "size_now": null,
+    "size_note": "A class of cases; no single size.",
+    "type": "remote research stations",
+    "legal_form": null,
+    "economy": null,
+    "governance": null,
+    "outcome": "stable",
+    "worked": [
+      "Only about 5% of expedition members meet criteria for a psychiatric disorder",
+      "Many report positive, growth-like outcomes"
+    ],
+    "failed": [
+      "Winter-over syndrome, polar T3 syndrome and seasonal mood problems"
+    ],
+    "lessons": [
+      "Screen for temperament and train for isolation",
+      "Plan support for long dark winters"
+    ],
+    "sources": [
+      "palinkas2008polar"
+    ]
+  },
+  {
+    "id": "svalbard",
+    "name": "Longyearbyen and Ny-Alesund, Svalbard",
+    "location": "Svalbard, Norway",
+    "lat": 78.22,
+    "lon": 15.65,
+    "founded": 1906,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 2504,
+    "size_note": "2,504 people in the second half of 2026; 53 aged 67 or older.",
+    "type": "remote treaty-zone town",
+    "legal_form": "Norwegian territory under the Svalbard Treaty; community council",
+    "economy": "Formerly coal mining (last mine closed 30 June 2025); research and tourism",
+    "governance": "Elected 15-member community council",
+    "outcome": "stable",
+    "worked": [
+      "Treaty nationals may live and work there; people without income can be refused"
+    ],
+    "failed": [
+      "No care, nursing or welfare services; the terminally ill must leave",
+      "23% moved away in 2008; average residence 6.3 years",
+      "Thawing permafrost damaged water supply"
+    ],
+    "lessons": [
+      "A refuge must care for its old, sick and dying, not export them"
+    ],
+    "sources": [
+      "wikipedia2026longyearbyen",
+      "ssb2026svalbard"
+    ]
+  },
+  {
+    "id": "biosphere-2",
+    "name": "Biosphere 2 closed-system missions",
+    "location": "Oracle, Arizona, USA",
+    "lat": 32.58,
+    "lon": -110.85,
+    "founded": 1991,
+    "ended": 1994,
+    "peak_size": 8,
+    "size_now": null,
+    "size_note": "Eight crew in the 1991 to 1993 closure; facility now run by the University of Arizona.",
+    "type": "closed ecological system experiment",
+    "legal_form": "Private venture (Space Biosphere Ventures), later university research site",
+    "economy": "Funded by one investor ($150 million to 1991)",
+    "governance": "Company management outside, crew inside",
+    "outcome": "failed",
+    "worked": [
+      "Crew stayed in excellent health on 1,750 to 2,100 kcal a day",
+      "Farm supplied 83% of food"
+    ],
+    "failed": [
+      "Oxygen fell from 20.9% to 14.5% and had to be injected",
+      "Continual hunger; seed stocks eaten",
+      "Crew split into two hostile factions",
+      "Management dispute ended the second mission in 1994"
+    ],
+    "lessons": [
+      "Do not rely on a closed system; keep margins and outside links",
+      "Plan for group conflict under stress"
+    ],
+    "sources": [
+      "wikipedia2026biosphere2",
+      "walford2002biosphere"
+    ]
+  },
+  {
+    "id": "galts-gulch-chile",
+    "name": "Galt's Gulch Chile",
+    "location": "Chilean valleys about an hour from Santiago",
+    "lat": null,
+    "lon": null,
+    "founded": 2012,
+    "ended": 2014,
+    "peak_size": null,
+    "size_now": null,
+    "size_note": "No residents confirmed; lots sold to investors.",
+    "type": "libertarian expatriate enclave",
+    "legal_form": "Private company selling lots on 11,000 acres",
+    "economy": "Lot sales, some paid in Bitcoin",
+    "governance": "Founder-controlled company",
+    "outcome": "failed",
+    "worked": [],
+    "failed": [
+      "Land not zoned for the 1.25-acre lots sold",
+      "A co-founder worried lots were being sold before the land was paid for",
+      "Water rights separable from land in Chile and disputed",
+      "Twelve investors owed more than $4.3 million"
+    ],
+    "lessons": [
+      "Secure title, zoning and water rights before taking money",
+      "Escrow buyer funds"
+    ],
+    "sources": [
+      "cheadle2014galtsgulch",
+      "bodzin2014chile"
+    ]
+  },
+  {
+    "id": "rajneeshpuram",
+    "name": "Rajneeshpuram",
+    "location": "Wasco County, Oregon, USA",
+    "lat": 44.84,
+    "lon": -120.48,
+    "founded": 1981,
+    "ended": 1985,
+    "peak_size": 7000,
+    "size_now": null,
+    "size_note": "Up to 7,000 people in 1984; disbanded in 1985.",
+    "type": "guru-led religious commune and city",
+    "legal_form": "Incorporated city on a 64,281-acre ranch owned by the movement",
+    "economy": null,
+    "governance": "Guru-led movement",
+    "outcome": "failed",
+    "worked": [
+      "Built a city's infrastructure quickly"
+    ],
+    "failed": [
+      "Land-use conflict with neighbours and the state",
+      "Bused in up to 4,000 homeless people to sway an election",
+      "Leaders' 1984 salmonella attack sickened 751 people",
+      "Leaders fled in 1985; the ranch was sold at a sheriff's auction in 1988"
+    ],
+    "lessons": [
+      "Never concentrate unaccountable power in a founder",
+      "Respect neighbours and land-use law"
+    ],
+    "sources": [
+      "wikipedia2026rajneeshpuram",
+      "torok1997salmonella"
+    ]
+  },
+  {
+    "id": "commercial-shelters",
+    "name": "Vivos and the Survival Condo (commercial shelters)",
+    "location": "Kansas, South Dakota and other sites, USA (point: near Concordia, Kansas, approximate)",
+    "lat": 39.57,
+    "lon": -97.64,
+    "founded": null,
+    "ended": null,
+    "peak_size": null,
+    "size_now": null,
+    "size_note": "Survival Condo silo for about 70 people; Vivos xPoint lists 575 bunkers; Vivos claims are self-reported.",
+    "type": "commercial shelter developments",
+    "legal_form": "Private real-estate sales and leases",
+    "economy": "Unit sales (up to $3 million plus $5,000 a month at the Survival Condo; from $25,000 at Vivos xPoint)",
+    "governance": "Developer-run",
+    "outcome": "stable",
+    "worked": [
+      "Sold out units at the Survival Condo",
+      "About five years of food, by the developer's account"
+    ],
+    "failed": [
+      "Vivos dropped its 5,000-person Kansas bunker in 2014 over safety and cost",
+      "No shelter has been tested by a real long emergency"
+    ],
+    "lessons": [
+      "A bunker is a product, not a community",
+      "Capacity sold is not resilience proven"
+    ],
+    "sources": [
+      "rosenfeld2014vivos",
+      "morris2017kcur",
+      "wikipedia2026vivos"
+    ]
+  },
+  {
+    "id": "fortitude-ranch",
+    "name": "Fortitude Ranch",
+    "location": "West Virginia and Colorado, USA",
+    "lat": null,
+    "lon": null,
+    "founded": null,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 150,
+    "size_note": "About 150 members (2020); each site designed for up to 500.",
+    "type": "membership survival retreat",
+    "legal_form": "Private company",
+    "economy": "About $1,000 per person per year; ten days' use a year",
+    "governance": "Company-run",
+    "outcome": "stable",
+    "worked": [
+      "Low cost by sharing sites",
+      "Members can use sites as vacation retreats"
+    ],
+    "failed": [
+      "Members do not live there, so no community forms before a crisis"
+    ],
+    "lessons": [
+      "A retreat no one lives in will not have working relationships when needed"
+    ],
+    "sources": [
+      "boyce2020npr"
+    ]
+  },
+  {
+    "id": "american-redoubt",
+    "name": "American Redoubt migration",
+    "location": "Idaho, Montana, Wyoming, eastern Oregon and Washington (point: Boundary County, Idaho, approximate)",
+    "lat": 48.79,
+    "lon": -116.45,
+    "founded": 2011,
+    "ended": null,
+    "peak_size": null,
+    "size_now": null,
+    "size_note": "Estimates of movers range from hundreds to a few thousand.",
+    "type": "political and religious migration movement",
+    "legal_form": "None; individuals relocate",
+    "economy": "Private households",
+    "governance": "None; influence through local elections",
+    "outcome": "stable",
+    "worked": [
+      "Small numbers can change local politics in a county of about 11,000"
+    ],
+    "failed": [
+      "Pushed North Idaho politics to the far right, according to local reporting"
+    ],
+    "lessons": [
+      "Arrive as neighbours, not as a bloc"
+    ],
+    "sources": [
+      "wikipedia2026redoubt",
+      "russell2016redoubt"
+    ]
+  },
+  {
+    "id": "free-state-project",
+    "name": "Free State Project",
+    "location": "New Hampshire, USA",
+    "lat": 42.99,
+    "lon": -71.46,
+    "founded": 2001,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 6232,
+    "size_note": "About 6,232 people had moved by May 2022.",
+    "type": "political migration movement",
+    "legal_form": "Nonprofit organisation; individuals relocate",
+    "economy": "Private households",
+    "governance": "Participants run for office and organise locally",
+    "outcome": "stable",
+    "worked": [
+      "Concentrated migration elected members to the state legislature"
+    ],
+    "failed": [
+      "Only a fraction of the 20,000 signers moved"
+    ],
+    "lessons": [
+      "Pledges are not arrivals"
+    ],
+    "sources": [
+      "wikipedia2026fsp"
+    ]
+  },
+  {
+    "id": "grafton-free-town",
+    "name": "Grafton Free Town Project",
+    "location": "Grafton, New Hampshire, USA",
+    "lat": 43.58,
+    "lon": -71.97,
+    "founded": 2004,
+    "ended": 2016,
+    "peak_size": null,
+    "size_now": null,
+    "size_note": "Town grew from 1,138 (2000) to 1,340 (2010); newcomers nearly all men.",
+    "type": "libertarian takeover of a town",
+    "legal_form": "Existing New Hampshire town government",
+    "economy": "Town budget cut about 30%",
+    "governance": "Town meeting",
+    "outcome": "failed",
+    "worked": [],
+    "failed": [
+      "Police reduced to one officer, offices unheated, roads unrepaired",
+      "Lawsuits and rising crime; project ended in 2016"
+    ],
+    "lessons": [
+      "Fund shared services; do not starve the commons"
+    ],
+    "sources": [
+      "wikipedia2026fsp",
+      "wikipedia2026grafton",
+      "illing2020vox"
+    ]
+  },
+  {
+    "id": "liberstad",
+    "name": "Liberstad",
+    "location": "Marnardal (now Lindesnes), Agder, Norway",
+    "lat": 58.24,
+    "lon": 7.5,
+    "founded": 2017,
+    "ended": 2025,
+    "peak_size": null,
+    "size_now": null,
+    "size_note": "108 plot buyers from 28 countries in 2018; resident count not found.",
+    "type": "private libertarian city",
+    "legal_form": "Private company owning a farm of about 1,500 dekar",
+    "economy": "Plot pre-sales; own token",
+    "governance": "Company-run",
+    "outcome": "failed",
+    "worked": [
+      "Raised money from plot pre-sales to buy land"
+    ],
+    "failed": [
+      "Municipality cited planning-law breaches and fines",
+      "Owner announced the end of the city in May 2025; land to return to farming"
+    ],
+    "lessons": [
+      "Planning law applies to private cities too"
+    ],
+    "sources": [
+      "ditlefsen2018nrk",
+      "nowiki2026liberstad",
+      "liberstad2026"
+    ]
+  },
+  {
+    "id": "prospera",
+    "name": "Prospera ZEDE",
+    "location": "Roatan, Honduras",
+    "lat": 16.37,
+    "lon": -86.46,
+    "founded": 2020,
+    "ended": null,
+    "peak_size": null,
+    "size_now": 2000,
+    "size_note": "About 2,000 (2024, Wikipedia infobox; scope unclear).",
+    "type": "charter city in a special economic zone",
+    "legal_form": "ZEDE under a 2013 constitutional amendment, later repealed and ruled unconstitutional",
+    "economy": null,
+    "governance": "Council of nine with four seats appointed by the company and a two-thirds rule that gives it a veto",
+    "outcome": "stable",
+    "worked": [
+      "Built and operates under its own regulatory code"
+    ],
+    "failed": [
+      "ZEDE law repealed unanimously in 2022 and ruled unconstitutional in 2024",
+      "Water dispute with the neighbouring Garifuna village of Crawfish Rock",
+      "$10.8 billion arbitration claim against Honduras pending"
+    ],
+    "lessons": [
+      "Legal standing that depends on one government can vanish with the next",
+      "Treat neighbours fairly over water and land"
+    ],
+    "sources": [
+      "wikipedia2026prospera",
+      "clarke2022prospera",
+      "icsid2023prospera",
+      "gatehouse2024prospera",
+      "voa2024zede"
+    ]
+  }
+]

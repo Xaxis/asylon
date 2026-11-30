@@ -1,0 +1,576 @@
+[
+  {
+    "id": "bio-natural-pandemic",
+    "category": "bio",
+    "name": "Natural pandemic at COVID-19 scale or worse",
+    "summary": "A new respiratory virus, most likely an influenza or a coronavirus, spills over from animals and spreads worldwide within weeks.",
+    "mechanism": "A virus that people have no immunity to jumps from birds, pigs, bats or another host and spreads before it is recognised, as in 1918, 1957, 1968, 2009 and 2020. It reaches a rural village through visitors, returning members and deliveries, usually within weeks of the first international spread. The wider harm arrives at the same time: full hospitals, absent workers, shortages and economic shock.",
+    "likelihood": {
+      "p_low": 0.35,
+      "p_high": 0.79,
+      "horizon_years": 25,
+      "annual_rate": 0.017,
+      "basis": "model",
+      "note": "Event: a novel pandemic at least as deadly per year as COVID-19. Marani et al. (2021), fitting epidemic records since 1600, give a mean recurrence of 59 years for a COVID-19-intensity event, about 1.7% a year: 1 - (1 - 1/59)^25 = 0.35 by 2051. The university release rounds this to about 2% a year: 1 - 0.98^25 = 0.40. The same paper says rising zoonotic emergence could raise the yearly probability of extreme epidemics up to threefold; at 6% a year, 1 - 0.94^25 = 0.79. Cross-check: the UK National Risk Register 2025 rates its reasonable worst case pandemic (half the population ill, case fatality 2.5%, up to 840,000 UK deaths) at 5 to 25% likelihood over a 5-year window, which is 1 - 0.95^5 = 0.23 to 1 - 0.75^5 = 0.76 over 25 years; the 2026 register keeps 5 to 25% for a 'disease X' pandemic. A 1918-scale event alone is 0.27% to 1.9% a year in Marani et al., or 7% to 38% by 2051. Four influenza pandemics since 1900 (1918, 1957, 1968, 2009) are consistent with these rates. The Existential Risk Persuasion Tournament put a natural-pathogen catastrophe killing over 10% of humanity by 2100 at 1% (superforecasters) and 0.85% (domain experts).",
+      "sources": [
+        "marani2021epidemics",
+        "duke2021epidemics",
+        "ukcabinet2025nrr",
+        "ukcabinet2026nrrguide",
+        "karger2023xpt",
+        "cdc2019flu1918",
+        "cdc2019flu2009"
+      ]
+    },
+    "horizon": "near",
+    "severity": 3,
+    "severity_note": "COVID-19-class pandemics cause national-scale disruption and large excess deaths in every country. A 1918-class event (at least 50 million deaths worldwide) sits near the top of level 3 and the edge of level 4.",
+    "warning_signs": [
+      "WHO Disease Outbreak News reporting clusters of severe respiratory illness with human-to-human spread",
+      "A WHO public health emergency of international concern, or the new 'pandemic emergency' alert level in force since September 2025, for a respiratory pathogen",
+      "Cases exported to several countries without travel links to the source",
+      "Rising influenza A or unexplained respiratory signals in national wastewater dashboards",
+      "Hospitals in the source region reporting staff infections"
+    ],
+    "defenses": [
+      "Close the village to unquarantined arrivals early, on the first credible signal, rather than after local cases appear",
+      "Hold a quarantine house and a written entry protocol, and rehearse it",
+      "Stock six to twelve months of food, medicines, fuel and protective equipment so nobody has to leave",
+      "Fit-tested elastomeric respirators for every member and powered respirators for carers",
+      "Clean indoor air in shared rooms: ventilation, HEPA filtration and, as a layer, far-UVC",
+      "A clinic able to manage respiratory illness, with oxygen and pulse oximetry",
+      "Vaccination once a vaccine exists, then a planned, staged reopening"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its members from infection during the first and worst waves, if it closes early, keeps crossings few and can feed itself while closed.",
+      "village_can_soften": "The eventual exposure when it reopens, illness among members caught outside, and complications that would normally need a hospital.",
+      "village_cannot_touch": "The pandemic's global course, hospital capacity in the region, and the economic shock outside."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "island",
+        "isolation",
+        "city_distance",
+        "corridor_distance",
+        "political_stability",
+        "rule_of_law",
+        "growing",
+        "healthcare"
+      ],
+      "note": "Location mattered a great deal in 1918 and in 2020 to 2022: island jurisdictions with strict, early border control (American Samoa in 1918, Tasmania in 1919, New Zealand and several Pacific nations during COVID-19) kept the virus out for months or years. A capable national government that can close a border is worth more than distance alone. Distance from cities and transport corridors lowers the number of risky contacts. Land that can feed the village makes a long closure possible. A hospital within reach still matters for the cases that get through."
+    },
+    "infrastructure": [
+      "health",
+      "food",
+      "water",
+      "shelter",
+      "energy",
+      "comms",
+      "governance",
+      "knowledge"
+    ],
+    "sources": [
+      "marani2021epidemics",
+      "ukcabinet2025nrr",
+      "who2025ihr",
+      "mcleod2008samoa",
+      "grout2021quarantine",
+      "nzrc2024covid",
+      "cdc2019flu1918"
+    ]
+  },
+  {
+    "id": "bio-h5n1-pandemic",
+    "category": "bio",
+    "name": "H5N1 avian influenza becomes a human pandemic",
+    "summary": "The bird flu now entrenched in wild birds, poultry and US dairy cattle gains the ability to spread easily between people.",
+    "mechanism": "H5N1 clade 2.3.4.4b has spread through wild birds and poultry worldwide and, since March 2024, through US dairy herds. Every human infection gives the virus another chance to acquire the changes that would let it pass efficiently between people. If that happens, the result is an influenza pandemic with no prior human immunity, reaching a village the same way any pandemic does. Before that point it is already a farm disease that can reach the village's own birds and animals.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No credible probability could be opened: Metaculus pages and its API refused automated access on 2026-11-30, and no government register quantifies H5N1 specifically. The evidence is qualitative. As of late October and November 2026 WHO, CDC and ECDC report no sustained human-to-human transmission and rate the risk to the general public as low. CDC's Influenza Risk Assessment Tool scored two 2024 H5N1 viruses in its moderate band (emergence 5.59 and 5.21, impact 5.91 and 6.00 out of 10, scored March 2025). Spread in cattle resumed in autumn 2026 and the first death after exposure to infected dairy cattle was reported on 1 November 2026. The event is covered within the natural pandemic range above; this entry exists because its warning signs and farm defenses are specific.",
+      "sources": [
+        "wpro2026avianflu",
+        "who2026don629",
+        "ecdc2026avianflu",
+        "cdc2026h5situation",
+        "cdc2025irat"
+      ]
+    },
+    "horizon": "near",
+    "severity": 3,
+    "severity_note": "Of 1,005 confirmed human cases reported to WHO from 2003 to 7 October 2026, 479 died (47.6%), but that counts confirmed cases, which skew toward severe illness, so it is not a forecast for a pandemic strain. A pandemic H5 virus would be at least a national-scale disruption and could reach level 4.",
+    "warning_signs": [
+      "Clusters of human H5 cases without animal exposure, especially among family members or health workers",
+      "WHO or CDC statements that human-to-human transmission has been identified",
+      "A rise in CDC Influenza Risk Assessment Tool scores, or a WHO emergency committee convened for H5",
+      "New mammal species or new US states with infected herds; H5 detections in wastewater not explained by milk or animals",
+      "Deaths or illness among the village's own birds, or in wild birds on the property"
+    ],
+    "defenses": [
+      "Treat any confirmed human-to-human H5 transmission as a trigger to raise the village's alert level immediately",
+      "Keep poultry away from wild birds: covered runs, covered feed, no untreated surface water",
+      "Quarantine new or returning birds for at least 30 days",
+      "Do not bring in cattle or raw milk from herds of unknown H5 status",
+      "Protective equipment (gloves, eye protection, respirator) for anyone handling sick or dead birds or animals",
+      "The general pandemic defenses in the natural pandemic entry"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its members during a human H5 pandemic, by the same early closure that works for any pandemic, and its own flock in most years through simple biosecurity.",
+      "village_can_soften": "The loss of its own birds or animals if wild birds bring the virus onto the land, and food price shocks from losses in commercial poultry.",
+      "village_cannot_touch": "Whether the virus adapts to people, which depends on its spread in animals and people worldwide."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "island",
+        "isolation",
+        "city_distance",
+        "corridor_distance",
+        "political_stability",
+        "growing"
+      ],
+      "note": "As for any pandemic, a jurisdiction that can close its border early and a site far from travel corridors buy time. For the farm risk, distance from intensive poultry and dairy operations and from wetlands that host migrating waterfowl matters, but the schema has no criterion for that yet."
+    },
+    "infrastructure": [
+      "health",
+      "food",
+      "governance",
+      "knowledge"
+    ],
+    "sources": [
+      "crs2026avianflu",
+      "medicaldaily2026oregon",
+      "cdc2026h5situation",
+      "ecdc2026avianflu",
+      "who2026don629",
+      "wpro2026avianflu",
+      "cdc2025irat",
+      "umn2025poultry",
+      "aphis2015wildbird"
+    ]
+  },
+  {
+    "id": "bio-zoonotic-outbreaks",
+    "category": "bio",
+    "name": "High-fatality zoonotic outbreaks (Nipah, MERS, Ebola-family, 'pathogen X')",
+    "summary": "Deadly viruses from animals keep causing outbreaks somewhere every year; most spread poorly between people, but a few reach international emergency scale.",
+    "mechanism": "Viruses such as Nipah (case fatality 40 to 75%), MERS (about 37%) and the Ebola family spill over from bats, camels and other animals. Most spread mainly through close contact and care of the sick, so outbreaks are regional and hospital workers are often hit. The danger to a distant village is small unless a traveller brings a case in, or unless a new virus in one of these families combines high fatality with easy spread. WHO's 2024 framework plans for that unknown 'pathogen X' across whole virus families.",
+    "likelihood": {
+      "p_low": 0.9,
+      "p_high": 1.0,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "Event: at least one high-fatality zoonotic outbreak reaches international emergency scale (a WHO public health emergency of international concern or spread to other continents). This happens repeatedly: mpox was an emergency from August 2024 to September 2025; a Bundibugyo Ebola epidemic in the Democratic Republic of the Congo and Uganda was declared an emergency in May 2026 and had reached 11,613 confirmed cases and 5,678 deaths in the DRC by 17 November 2026, with cases in five countries. Nipah caused outbreaks in India and Bangladesh in both 2025 and 2026, and MERS cases were reported every year to 2025. The range reflects that this is already a recurring pattern. A version that spreads easily between people is not forecast anywhere we could find, and would fall under the natural pandemic entry.",
+      "sources": [
+        "who2025mpox",
+        "who2026ebolapheic",
+        "who2026don630",
+        "who2026nipah",
+        "who2025don591"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Catastrophic where they strike (the 2026 Bundibugyo epidemic is the largest Ebola outbreak recorded in the DRC), but for a village far from the outbreak the typical harm is regional: travel restrictions, scares and occasional imported cases.",
+    "warning_signs": [
+      "WHO Disease Outbreak News on Nipah, MERS, Ebola-family or unexplained fatal illness",
+      "Infections among health workers, which signal spread in care settings",
+      "Imported cases on other continents",
+      "Reports of possible laboratory exposure to dangerous pathogens"
+    ],
+    "defenses": [
+      "Travel discipline: members returning from an affected region complete a 21-day quarantine for Ebola-like agents",
+      "Clinic infection control: gloves, gowns, eye protection and a rule that the sick are cared for only in the quarantine house",
+      "A watch list of outbreak sources that someone reads weekly",
+      "Members travelling in affected regions avoid hospitals except for emergencies and avoid contact with sick people and animals"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its members against imported cases, through travel rules, quarantine and basic barrier nursing.",
+      "village_can_soften": "The disruption that follows an international scare.",
+      "village_cannot_touch": "Spillover in distant regions, or a new virus that spreads easily between people."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "isolation",
+        "corridor_distance",
+        "city_distance",
+        "island"
+      ],
+      "note": "Distance from the regions where these viruses spill over and from international airports keeps the risk low. The outbreaks of 2025 and 2026 were in India and Bangladesh (Nipah), Saudi Arabia (MERS) and Central and East Africa (Bundibugyo Ebola); none of the candidate regions is near them."
+    },
+    "infrastructure": [
+      "health",
+      "governance",
+      "knowledge"
+    ],
+    "sources": [
+      "who2026nipah",
+      "who2025don591",
+      "who2026ebolapheic",
+      "who2026don630",
+      "who2024pathogens",
+      "who2025ebola",
+      "who2026don593"
+    ]
+  },
+  {
+    "id": "bio-engineered-epidemic",
+    "category": "bio",
+    "name": "Engineered or lab-origin epidemic with mass casualties",
+    "summary": "A deliberately released or accidentally escaped pathogen kills 100,000 people or more.",
+    "mechanism": "Advances in biotechnology, cheaper DNA synthesis and AI assistance lower the barriers to working with dangerous pathogens, whether by a malicious group or through a laboratory accident. In our judgment a deliberate release is more likely to start where people gather than in a farming valley, so a rural village's first exposure would usually come through the same routes as a natural epidemic, a little later. The response (lockdowns, border closures, strained hospitals) would disrupt supply for months.",
+    "likelihood": {
+      "p_low": 0.05,
+      "p_high": 0.31,
+      "horizon_years": 25,
+      "annual_rate": 0.003,
+      "basis": "survey",
+      "note": "Event: a human-caused epidemic (deliberate or accidental) with at least 100,000 deaths. In a 2025 Forecasting Research Institute survey, the median of 46 biosecurity experts put the annual risk in 2028 at 0.3%, rising to 1.5% if an AI system matched a top team of virologists on a troubleshooting benchmark, and falling to 0.4% with AI safeguards plus mandatory DNA synthesis screening. FRI reported that one AI model already matched top virologists on that benchmark. In a February 2026 follow-up, after a randomised trial found no statistically significant wet-lab uplift from AI, forecasters lowered the median from 0.3% to 0.2%. Treating these annual figures as constant: 1 - 0.998^25 = 0.05 and 1 - 0.985^25 = 0.31. The UK National Risk Register 2025 rates larger-scale chemical, biological, radiological and nuclear attacks at likelihood 1 to 5% over its 2-year window, with catastrophic impact.",
+      "sources": [
+        "fri2025llmbio",
+        "fri2026uplift",
+        "ukcabinet2025nrr"
+      ]
+    },
+    "horizon": "near",
+    "severity": 3,
+    "severity_note": "At 100,000 deaths or more, a national-scale disruption with large excess deaths, comparable to a severe natural pandemic. The catastrophic tail is a separate entry.",
+    "warning_signs": [
+      "Unusual outbreaks: an unfamiliar or out-of-season pathogen, several unconnected starting points, or a strain with unexpected laboratory traits",
+      "Official attribution statements or investigations into a release",
+      "Reports of laboratory accidents or exposures at high-containment facilities",
+      "AI evaluations showing models giving meaningful wet-lab uplift to novices",
+      "Weakening of DNA synthesis screening rules or gain-of-function restrictions"
+    ],
+    "defenses": [
+      "The natural pandemic defenses, triggered earlier: an unexplained outbreak with signs of human origin is reason to close first and confirm later",
+      "Longer entry quarantine (21 days or more) until the agent's incubation period is known",
+      "Respirators and clean indoor air, which work regardless of the pathogen",
+      "Twelve months of stores so the village can sit out the disruption",
+      "Support for screening, biosafety and AI safeguard policy through the village's public voice"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its members from infection, if it closes early and the agent spreads mainly from person to person.",
+      "village_can_soften": "Supply disruption, loss of hospital care and economic shock.",
+      "village_cannot_touch": "Whether such an attack or accident happens, or the national response."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "city_distance",
+        "corridor_distance",
+        "isolation",
+        "island",
+        "political_stability",
+        "rule_of_law"
+      ],
+      "note": "Distance from cities and transport hubs lowers the chance of being near a release and buys warning time. A country able to close its border quickly adds more time."
+    },
+    "infrastructure": [
+      "health",
+      "food",
+      "water",
+      "energy",
+      "shelter",
+      "comms",
+      "governance",
+      "security",
+      "knowledge"
+    ],
+    "sources": [
+      "fri2025llmbio",
+      "fri2026uplift",
+      "whitehouse2025eo14292",
+      "whitehouse2026nstm6",
+      "iasr2026summary",
+      "nasem2025aibio"
+    ]
+  },
+  {
+    "id": "bio-engineered-catastrophe",
+    "category": "bio",
+    "name": "Engineered pandemic catastrophe",
+    "summary": "An engineered pathogen kills more than 10% of humanity, collapsing health systems, supply chains and governments.",
+    "mechanism": "A pathogen designed or enhanced to combine traits that rarely occur together in nature, such as easy spread, a long silent period before symptoms and high lethality, is released deliberately or escapes. Such an agent could be everywhere before it is recognised. Beyond the infection itself, the harm reaches a village through the breakdown of the society around it: no hospitals, no resupply, disorder and possibly years before a vaccine.",
+    "likelihood": {
+      "p_low": 0.003,
+      "p_high": 0.017,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "forecast",
+      "note": "Event: an engineered pathogen kills more than 10% of the world's population within five years. In the Existential Risk Persuasion Tournament (held 2022, reported 2023), the median probability of this by 2100 was 0.8% for superforecasters, 3% for biosecurity domain experts and 5% for general existential-risk experts. Converted to 2026 to 2051 at a constant hazard over the roughly 77 years to 2100: 1 - (1 - 0.008)^(25/77) = 0.003, 1 - 0.97^(25/77) = 0.010, 1 - 0.95^(25/77) = 0.017. For extinction (fewer than 5,000 people left) by 2100 the medians were 0.01% (superforecasters) and 1% (domain experts). Toby Ord's 2020 estimate of existential catastrophe from engineered pandemics this century was about 1 in 30. Risk may well be concentrated in particular decades rather than constant; that would change the conversion in either direction.",
+      "sources": [
+        "karger2023xpt",
+        "ord2020precipice"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 4,
+    "severity_note": "Over 10% of humanity dying is a global catastrophe and a lasting civilizational setback. The extinction tail, which experts put far lower, would be level 5.",
+    "warning_signs": [
+      "The engineered-epidemic signs above, with high fatality and fast international spread",
+      "Governments closing borders and suspending travel within days of the first reports",
+      "Collapse of hospital staffing in affected cities",
+      "Failures of DNA synthesis screening or proliferation of unscreened benchtop synthesizers",
+      "Frontier AI evaluations reporting large uplift to non-experts for biological weapons"
+    ],
+    "defenses": [
+      "An early, pre-agreed decision rule to close the village on credible signs, accepting false alarms as the price",
+      "Entry quarantine sized to the longest plausible incubation period, and as few crossings as possible",
+      "Twelve months or more of food, seed, medicine and fuel, with food production that needs no outside inputs",
+      "Powered respirators, quarantine house and clinic for cases that get through",
+      "Robust communications to follow the outside world and coordinate with neighbours",
+      "Governance and mutual-aid agreements with the surrounding community, so the village is not an island of plenty in a desperate valley"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Its members from infection for as long as it can stay closed, if it closes before the agent arrives.",
+      "village_can_soften": "The effects of the surrounding collapse, through self-sufficiency, good relations with neighbours and long stores.",
+      "village_cannot_touch": "The pathogen's spread elsewhere, the collapse of national institutions, and a pathogen that arrives before anyone knows it exists."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "island",
+        "isolation",
+        "city_distance",
+        "corridor_distance",
+        "growing",
+        "water",
+        "political_stability",
+        "community"
+      ],
+      "note": "An island state with low connectivity gains the most warning time, and land and water that can sustain the village indefinitely make a long closure survivable. A stable country and a cohesive local community reduce the danger from disorder. Practice (closing early) matters at least as much as place."
+    },
+    "infrastructure": [
+      "health",
+      "food",
+      "water",
+      "energy",
+      "shelter",
+      "comms",
+      "governance",
+      "security",
+      "knowledge",
+      "economy"
+    ],
+    "sources": [
+      "karger2023xpt",
+      "ord2020precipice",
+      "ibbis2026benchtop",
+      "wittmann2025screening",
+      "aisi2026trends"
+    ]
+  },
+  {
+    "id": "bio-mirror-life",
+    "category": "bio",
+    "name": "Mirror bacteria",
+    "summary": "Bacteria built from mirror-image molecules, if ever created, could evade immune systems and spread through ecosystems unchecked.",
+    "mechanism": "All known life uses one chirality (handedness) of its building blocks. In December 2024, 38 scientists warned that bacteria made with the mirror-image chirality could evade the immune defenses of animals and plants and escape predators and viruses that normally keep bacteria in check. Most antibiotics would not work against them. Released, they could spread through soil, water and living things worldwide. No mirror organism exists; the technical report judged one might be possible in 15 to 30 years, sooner with a concerted effort.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No credible probability exists. The 299-page technical report says mirror bacteria might be created in the next 15 to 30 years, or around 10 with a concerted effort, and the authors called for them not to be created. Since then, meetings in Paris (June 2025, 335 participants from 31 countries), Manchester and the US National Academies (September 2025) and Singapore (September 2026) have worked on governance; the UK Government Office for Science described mirror organisms as at least decades away; and Renaissance Philanthropy (November 2025) said it will not fund work toward creating mirror organisms. The chance of creation by 2051 is therefore low but not zero, and it depends almost entirely on whether this restraint becomes binding.",
+      "sources": [
+        "adamala2024mirror",
+        "adamala2024mirrorreport",
+        "mbdf2025paris",
+        "mbdf2026events",
+        "goscience2025mirror",
+        "renaissance2025mirror"
+      ]
+    },
+    "horizon": "long",
+    "severity": 5,
+    "severity_note": "The technical report found no realistic prospect of averting irreversible, widespread environmental harm once a robust mirror bacterium was released, with immune evasion across vertebrates, invertebrates and plants. That is existential in scope.",
+    "warning_signs": [
+      "Laboratory synthesis of mirror-image ribosomes, mirror genomes or other components that bring a mirror cell closer",
+      "Funders, journals or governments retreating from the current consensus not to create mirror organisms",
+      "Absence of binding national or international rules as the technical steps get easier"
+    ],
+    "defenses": [
+      "Prevention is the only defense: support a binding international prohibition on creating mirror organisms",
+      "Make the village's voice part of the public case, as a community that takes biological risk seriously"
+    ],
+    "defensibility": {
+      "level": 0,
+      "village_can_defend": "Nothing once released.",
+      "village_can_soften": "Very little; distance might delay arrival but would not stop an organism spreading through ecosystems and food.",
+      "village_cannot_touch": "Creation, release and environmental spread."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": [
+        "island",
+        "isolation"
+      ],
+      "note": "A remote island might be reached later than a continental site, but environmental spread does not respect quarantine, so location is not a defense."
+    },
+    "infrastructure": [
+      "governance",
+      "knowledge"
+    ],
+    "sources": [
+      "adamala2024mirror",
+      "adamala2024mirrorreport",
+      "mbdf2025paris",
+      "goscience2025mirror",
+      "who2026mirror"
+    ]
+  },
+  {
+    "id": "bio-antimicrobial-resistance",
+    "category": "bio",
+    "name": "Antimicrobial resistance",
+    "summary": "Bacteria resistant to antibiotics make ordinary infections, injuries, childbirth and surgery steadily more dangerous.",
+    "mechanism": "Antibiotic use selects for resistant bacteria, which spread between people, animals and the environment. Resistance already causes over a million deaths a year directly and is rising in many drug and bug combinations, while few new drugs are coming. For a remote village the harm is personal and slow: a wound infection, a urinary infection, pneumonia or an infection after childbirth that the clinic's antibiotics no longer clear, far from a hospital that might have a reserve drug.",
+    "likelihood": {
+      "p_low": 0.95,
+      "p_high": 1.0,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "model",
+      "note": "Event: resistance continues to cause rising global deaths through 2051. The GRAM study (Lancet, 2024) estimated 1.14 million deaths attributable to bacterial AMR and 4.71 million associated with it in 2021, and forecast 1.91 million attributable and 8.22 million associated in 2050, with 39.1 million attributable deaths cumulatively from 2025 to 2050 in its reference scenario. WHO's 2025 surveillance report found one in six laboratory-confirmed bacterial infections worldwide resistant in 2023, with resistance rising in over 40% of monitored combinations from 2018 to 2023. The older figure of 10 million deaths a year by 2050 (O'Neill review, 2014) was a scenario assuming very high resistance and has been criticised; GRAM is the better central forecast.",
+      "sources": [
+        "naghavi2024gram",
+        "who2025glass",
+        "oneill2016amr",
+        "dekraker2016amr"
+      ]
+    },
+    "horizon": "near",
+    "severity": 3,
+    "severity_note": "Over a million attributable deaths a year worldwide and rising, concentrated in older adults and in regions with high resistance. Slow, not sudden, but national in scale everywhere.",
+    "warning_signs": [
+      "National surveillance showing rising resistance to first-line drugs in common infections (for example E. coli and Klebsiella resistant to third-generation cephalosporins)",
+      "Infections in members that fail a first course of antibiotics",
+      "Shortages of common antibiotics",
+      "Spread of carbapenem resistance, which WHO describes as becoming more frequent"
+    ],
+    "defenses": [
+      "Prevent infections: safe water, sanitation, hand hygiene and good wound care",
+      "Keep members' vaccinations current, which prevents infections that would need antibiotics",
+      "Safe childbirth practice with a trained midwife and clean delivery",
+      "Antibiotic stewardship: a small, well-chosen stock of WHO 'Access' antibiotics, used only for clear indications, with guidance from a prescriber",
+      "A relationship with a regional hospital laboratory for cultures and sensitivity testing",
+      "Avoid routine antibiotic use in the village's animals"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Most infections, by preventing them in the first place.",
+      "village_can_soften": "The danger of resistant infections, through stewardship, a capable clinic and fast transfer to a hospital.",
+      "village_cannot_touch": "Global resistance trends and the development of new antibiotics."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": [
+        "healthcare",
+        "water"
+      ],
+      "note": "Resistance varies a lot by region: WHO found one in three infections resistant in South-East Asia and the Eastern Mediterranean and one in five in Africa, against one in six worldwide. None of the candidate regions is in those higher-resistance WHO regions. Distance from a hospital with a laboratory and reserve antibiotics raises the stakes of any resistant infection."
+    },
+    "infrastructure": [
+      "health",
+      "water",
+      "food",
+      "knowledge"
+    ],
+    "sources": [
+      "naghavi2024gram",
+      "wellcome2024gram",
+      "who2025glass",
+      "who2025pipeline",
+      "who2024unga",
+      "pj2015teillant"
+    ]
+  },
+  {
+    "id": "bio-crop-livestock-pandemic",
+    "category": "bio",
+    "name": "Crop and livestock pandemics",
+    "summary": "Diseases of wheat, pigs, poultry and cattle cut food supply and drive price shocks, and can reach the village's own fields and animals.",
+    "mechanism": "Plant and animal diseases spread through uniform crops and dense herds and flocks, carried by wind, wild birds, insects, trade and people. African swine fever cut China's pig herd by roughly a quarter to over 40% in 2019; avian influenza drove US retail egg prices to a peak of $6.23 a dozen in March 2025; New World screwworm became established in Texas in June 2026. The harm reaches a village as price spikes and shortages, and directly if a disease reaches its own animals or a blight hits a crop it depends on.",
+    "likelihood": {
+      "p_low": 0.95,
+      "p_high": 1.0,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "Event: at least one crop or livestock epidemic causes a national-scale food supply or price shock in a major producing country. Recent instances include African swine fever in China (2018 to 2019, herd down 27.5% year on year by the end of 2019 in official statistics and more than 40% in October 2019 by USDA's reading) and still present in 76 countries since 2022; highly pathogenic avian influenza in US poultry (over 208 million birds affected since February 2022, egg prices up 21.9% at retail in 2025); foot-and-mouth disease in Germany, Hungary and Slovakia in 2025; and New World screwworm in the US from 2026. Wheat rusts and wheat blast continue to spread to new regions. The range reflects that this is already a recurring pattern.",
+      "sources": [
+        "usdaers2020asf",
+        "pigsite2020china",
+        "woah2026asf",
+        "crs2026avianflu",
+        "usdaers2026foodprice",
+        "bls2026eggs",
+        "ec2025fmd",
+        "tahc2026nws"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "In rich countries the usual result is price shocks and shortages of particular foods for months. History shows worse is possible where a population depends on one crop: the Irish famine of 1845 to 1852 killed 775,000 to 1.5 million people.",
+    "warning_signs": [
+      "WOAH and national veterinary reports of new outbreaks in the region (avian influenza, African swine fever, foot-and-mouth, screwworm)",
+      "Rust or blight alerts from agricultural extension services and rust surveillance networks",
+      "Sick or dying wild birds near the property",
+      "Sharp rises in prices of eggs, pork or grain"
+    ],
+    "defenses": [
+      "Diversity: several crops, varieties and animal species, so no single disease takes everything",
+      "Seed saving and resistant varieties, with a seed bank held in two places",
+      "On-farm biosecurity: 30-day quarantine of new birds and pigs, covered runs and feed, no untreated surface water for poultry, boot and equipment hygiene",
+      "Daily animal checks, including wounds (screwworm) and sudden deaths (avian influenza)",
+      "A year of stored staple food as a buffer against both disease and price shocks"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its food supply against price shocks and most single-crop failures, through diversity, stores and self-production.",
+      "village_can_soften": "Losses in its own flock, herd or crop if a disease arrives on the wind or with wild birds.",
+      "village_cannot_touch": "National and global outbreaks, culling orders and trade restrictions."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": [
+        "growing",
+        "isolation",
+        "climate_2075",
+        "resupply"
+      ],
+      "note": "A site with good growing conditions can feed itself through a price shock. Distance from intensive poultry and pig operations and from screwworm and African swine fever zones lowers the risk to the village's animals; the schema has no criterion for this yet."
+    },
+    "infrastructure": [
+      "food",
+      "knowledge",
+      "economy"
+    ],
+    "sources": [
+      "usdaers2020asf",
+      "woah2026asf",
+      "defra2026asf",
+      "bls2026eggs",
+      "tahc2026nws",
+      "bgri2009ug99",
+      "umn2025poultry",
+      "umn2018swine",
+      "aphis2015wildbird",
+      "wikipedia2026famine"
+    ]
+  }
+]

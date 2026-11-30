@@ -1,0 +1,1127 @@
+[
+  {
+    "id": "subduction-megaquake-tsunami",
+    "category": "natural",
+    "name": "Great subduction earthquake and tsunami",
+    "summary": "A magnitude 8 to 9 rupture on a subduction zone shakes a whole region for minutes and sends a tsunami onto the nearby coast.",
+    "mechanism": "Strain stored for centuries where one plate dives under another is released in a single rupture hundreds of kilometres long. The coast drops, the lifted sea floor sends a tsunami ashore within 15 to 20 minutes, and roads, bridges, ports, power and fuel are cut across the region. An inland village on firm ground is harmed mainly by weeks to months of isolation and the collapse of regional services; a coastal one can be destroyed outright.",
+    "likelihood": {
+      "p_low": 0.07,
+      "p_high": 0.42,
+      "horizon_years": 50,
+      "annual_rate": null,
+      "basis": "model",
+      "note": "Probability of a great earthquake on the subduction zone nearest a coastal candidate within 50 years. Cascadia: 10 to 15% for an approximately M9 (USGS, 2025) and, from the turbidite record, 7 to 12% for a full-margin rupture and 37 to 42% for a southern-segment rupture (Goldfinger et al. 2012, time-dependent). Kuril Trench off eastern Hokkaido: 7 to 40% for M8.8 or larger in 30 years (reported 2025). Alaska: one M8 or larger every 13 years somewhere in the state, so 1 - (12/13)^25 = 86% in 25 years statewide, mostly far from any candidate. Southern Chile: no published probability found; giant 1960-type ruptures recur on average several centuries apart. Kept at the sources' own 50-year horizon rather than rescaled, because the Cascadia figures are time-dependent.",
+      "sources": [
+        "usgs2025pnwprob",
+        "goldfinger2012cascadia",
+        "ang2025kuril",
+        "dggs2026quakes",
+        "cisternas2005chile"
+      ]
+    },
+    "horizon": "near",
+    "severity": 3,
+    "severity_note": "National-scale disruption in the affected country with mass casualties on the coast (1960 Chile M9.5, 1964 Alaska M9.2); not global.",
+    "warning_signs": [
+      "Revised official long-term probabilities (USGS, Japan's Earthquake Research Committee)",
+      "Post-foreshock advisories such as Japan's December 2025 Hokkaido and Sanriku advisory",
+      "At the moment: long, strong shaking near the coast or the sea drawing back, which means go to high ground at once"
+    ],
+    "defenses": [
+      "Parcel well above and inland of mapped tsunami inundation zones",
+      "Firm ground away from liquefiable fill and steep slopes",
+      "Light timber-frame low-rise buildings with anchored foundations and strapped tanks",
+      "Two to three months of stores, local water and local power for isolation",
+      "First aid, search and rescue skills and a plan that assumes the road is gone"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its own people and buildings, through siting out of inundation zones and sound low-rise construction.",
+      "village_can_soften": "Weeks to months of isolation, with stores, local power, water and medical skills.",
+      "village_cannot_touch": "The earthquake, the regional death toll, and the loss of hospitals, ports and supply lines it normally relies on."
+    },
+    "location_sensitivity": {
+      "level": 3,
+      "criteria": [
+        "tsunami",
+        "seismic",
+        "resupply",
+        "healthcare"
+      ],
+      "note": "Being out of the inundation zone is the whole defense against the tsunami; distance from the subduction zone reduces shaking. Inland candidates far from any subduction zone (New England, the Great Lakes, the Nordic countries, the Alps) carry almost none of this risk."
+    },
+    "infrastructure": [
+      "shelter",
+      "water",
+      "food",
+      "energy",
+      "health",
+      "comms"
+    ],
+    "sources": [
+      "usgs2025pnwprob",
+      "goldfinger2012cascadia",
+      "dogami2026tsunami",
+      "wadnr2026tsunami",
+      "usgs2019largest",
+      "dggs2026quakes",
+      "aec2025sandpoint",
+      "cisternas2005chile",
+      "ang2025kuril",
+      "wiki2026aomori",
+      "jma2025nankai",
+      "uchijo2025nankai",
+      "rnz2025hikurangi",
+      "rnz2022nshm"
+    ]
+  },
+  {
+    "id": "crustal-fault-earthquake",
+    "category": "natural",
+    "name": "Large crustal or transform fault earthquake",
+    "summary": "A shallow fault near the site, such as New Zealand's Alpine Fault or the Queen Charlotte-Fairweather fault in Southeast Alaska, ruptures with violent local shaking and landslides.",
+    "mechanism": "A shallow fault on land or along the coast ruptures, producing violent shaking close to the trace. Landslides dam rivers and cut the few roads into mountain and fjord country, and in fjords a quake-triggered rockslide can raise a wave hundreds of metres high. A village is harmed through building damage, slides on or above the parcel, and weeks of isolation.",
+    "likelihood": {
+      "p_low": 0.17,
+      "p_high": 0.75,
+      "horizon_years": 50,
+      "annual_rate": null,
+      "basis": "model",
+      "note": "Alpine Fault (New Zealand): 75% chance of rupture before 2068 (Howarth et al. 2021 as reported by RNZ and GNS), with about 82% of such ruptures M8 or larger, so roughly 0.75 x 0.82 = 62% for an M8 by 2068. Puget Sound crustal faults: 17% for M6.5 or larger in 50 years (USGS 2025). Queen Charlotte-Fairweather: three M7.5 or larger (1949 M8.1, 1958 M7.8, 2013 M7.5) in 77 years, a historical rate of 3/77 = 0.039 per year, so 1 - (1 - 0.039)^50 = 86% along the whole fault in 50 years; any one site sees a fraction of that. Range given as the lowest and highest published fault probability for a candidate region.",
+      "sources": [
+        "rnz2021alpine",
+        "gns2021alpine",
+        "howarth2021alpine",
+        "usgs2025pnwprob",
+        "usgs2020seak"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Regional disruption for weeks to months; deadly near the fault but not national in scale for the candidate regions.",
+    "warning_signs": [
+      "Updated fault probabilities from GNS Science or USGS",
+      "Swarms or slow-slip events reported on nearby faults",
+      "New landslide or slope-movement mapping above access roads"
+    ],
+    "defenses": [
+      "Stay off and back from mapped fault traces",
+      "Avoid slopes and valley floors a quake-triggered landslide could bury or dam",
+      "Timber-frame low-rise buildings, anchored tanks and secured shelving",
+      "Stores and local power sized for weeks without a road"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its people and buildings on a parcel set back from the fault and away from slopes.",
+      "village_can_soften": "Isolation after the road is cut.",
+      "village_cannot_touch": "The rupture, or the region's dependence on a handful of roads and bridges."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "seismic",
+        "flood_landslide",
+        "resupply"
+      ],
+      "note": "Regional hazard varies by orders of magnitude between candidates; within a region, setback from the fault and from slopes is most of the defense."
+    },
+    "infrastructure": [
+      "shelter",
+      "water",
+      "food",
+      "energy",
+      "comms"
+    ],
+    "sources": [
+      "rnz2021alpine",
+      "gns2021alpine",
+      "howarth2021alpine",
+      "rnz2022nshm",
+      "usgs2020seak",
+      "aec2018lituya",
+      "usgs2025pnwprob"
+    ]
+  },
+  {
+    "id": "regional-eruption-ashfall",
+    "category": "natural",
+    "name": "Regional volcanic eruption and ashfall",
+    "summary": "An explosive eruption within a few hundred kilometres drops ash on homes, water and pasture and may send mudflows down nearby valleys.",
+    "mechanism": "An explosive eruption lofts ash that falls downwind over thousands of square kilometres. Ash loads collapse roofs, foul rainwater and streams, smother grazing, wreck engines and filters and close airports; lahars run down valleys that drain the volcano. A village is harmed through its water, animals and machines more than its people.",
+    "likelihood": {
+      "p_low": 0.82,
+      "p_high": 0.97,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "For the Los Lagos (Chile) and Andean Patagonia (El Bolson) candidates only. Two significant eruptions in the area in 15 years: Puyehue-Cordon Caulle 2011 (VEI 5, ash on Villa La Angostura and Bariloche) and Calbuco 2015 (VEI 4). At one event per 15 years: 1 - (1 - 1/15)^25 = 82%; at two per 15 years: 1 - (1 - 2/15)^25 = 97%. Near zero for candidates far from active arcs. Not quantified for North Iceland, Hokkaido or the Cascade volcanoes (a gap).",
+      "sources": [
+        "wiki2026puyehue",
+        "wiki2026calbuco"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Regional disruption for weeks to months (ash on pasture, water, transport); deaths are rare outside lahar paths.",
+    "warning_signs": [
+      "Observatory alert level changes",
+      "Earthquake swarms, ground uplift and gas changes at nearby volcanoes",
+      "Ash advisories from aviation services"
+    ],
+    "defenses": [
+      "Site upwind of the volcanic arc and outside any valley draining a volcano",
+      "Strong or steep roofs and tools to clear them",
+      "Covered cisterns with a first-flush diversion",
+      "Stored fodder, spare air filters, masks and eye protection"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its people and buildings against ashfall of a few centimetres.",
+      "village_can_soften": "Months of contaminated pasture and water, and machinery wear.",
+      "village_cannot_touch": "A lahar if the village has built in its path, or the eruption itself."
+    },
+    "location_sensitivity": {
+      "level": 3,
+      "criteria": [
+        "volcanic",
+        "water",
+        "growing"
+      ],
+      "note": "Distance from active vents, position relative to prevailing winds (Andean ash falls mostly east of the range) and staying out of lahar valleys decide almost all of the exposure."
+    },
+    "infrastructure": [
+      "water",
+      "food",
+      "shelter",
+      "health",
+      "energy"
+    ],
+    "sources": [
+      "wiki2026puyehue",
+      "wiki2026calbuco",
+      "wiki2026sundhnukur",
+      "geonet2026taupo",
+      "wiki2026taupo"
+    ]
+  },
+  {
+    "id": "volcanic-winter",
+    "category": "natural",
+    "name": "Volcanic winter from a VEI 7 or larger eruption",
+    "summary": "A Tambora-sized or larger eruption dims sunlight worldwide for one to three years, bringing frosts into the growing season and failed harvests.",
+    "mechanism": "A very large explosive eruption puts sulfur into the stratosphere, where sulfate aerosol reflects sunlight for one to three years. Tambora in 1815 cooled the globe by 0.4 to 0.7 degrees C and caused famine across the Northern Hemisphere the next year. Harm reaches a village through lost harvests, food prices and the unrest that follows.",
+    "likelihood": {
+      "p_low": 0.045,
+      "p_high": 0.045,
+      "horizon_years": 25,
+      "annual_rate": 0.0018,
+      "basis": "model",
+      "note": "Cassidy and Mani (2022): a 1 in 6 chance of a VEI 7 eruption this century. Over 25 years: 1 - (5/6)^(25/100) = 4.5%; over 50 years 8.7%; equivalent annual rate 1 - (5/6)^(1/100) = 0.18%. VEI 8 super-eruptions add little: return period 17,000 years (95% interval 5,200 to 48,000; Rougier et al. 2018), so 1 - (1 - 1/17,000)^25 = 0.15% (0.05 to 0.48%). Yellowstone specifically: about 1 in 730,000 per year (USGS), 0.003% in 25 years. One published estimate exists for VEI 7, so p_low equals p_high.",
+      "sources": [
+        "cassidy2022volcanic",
+        "birmingham2022volcano",
+        "rougier2018eruptions",
+        "usgs2026supervolcano"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 3,
+    "severity_note": "A VEI 7 brings a global food shock and national-scale excess deaths in import-dependent countries; a VEI 8 would rate 4.",
+    "warning_signs": [
+      "Sustained unrest reported at large caldera systems",
+      "After an eruption: satellite measurements of the sulfur plume",
+      "Grain futures and export bans in the first season after"
+    ],
+    "defenses": [
+      "A year or more of stored staple food, rotated",
+      "Seed for short-season and cold-tolerant crops",
+      "Greenhouses and cold frames",
+      "Diversified livestock and the skills to switch crops quickly",
+      "A mild, ocean-buffered site"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its members' food supply for one to two lean years if it starts with stores and covered growing.",
+      "village_can_soften": "Price spikes and the local tension they bring.",
+      "village_cannot_touch": "The global harvest and famine elsewhere."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "nuclear_winter_food",
+        "growing",
+        "isolation"
+      ],
+      "note": "Ocean-buffered and Southern Hemisphere sites lose less growing season in sunlight-reduction scenarios; the nuclear track's nuclear_winter_food measure is the best available proxy."
+    },
+    "infrastructure": [
+      "food",
+      "knowledge",
+      "energy",
+      "shelter"
+    ],
+    "sources": [
+      "cassidy2022volcanic",
+      "birmingham2022volcano",
+      "rougier2018eruptions",
+      "usgs2026supervolcano",
+      "stelten2024yellowstone",
+      "wiki2026yearwithoutsummer",
+      "wiki2026tambora",
+      "denkenberger2015feeding"
+    ]
+  },
+  {
+    "id": "asteroid-comet-impact",
+    "category": "natural",
+    "name": "Large asteroid or comet impact",
+    "summary": "An object about 1 km or larger strikes Earth and dims sunlight worldwide; smaller ones devastate a region.",
+    "mechanism": "An object of about 140 m devastates a region by blast or, at sea, by tsunami. One of about 1 km or more lofts enough dust and soot to cut sunlight worldwide for months to years, causing the same food crisis as a volcanic winter, possibly worse. A village far from the impact point is harmed through the global harvest.",
+    "likelihood": {
+      "p_low": 2.6e-06,
+      "p_high": 4.8e-05,
+      "horizon_years": 25,
+      "annual_rate": 1.9e-06,
+      "basis": "model",
+      "note": "Global-scale case (1 km or larger): average interval about 520,000 years (National Academies 2019), so 25/520,000 = 0.0048% in 25 years (p_high). About 873 of roughly 923 such asteroids are found and none is on a collision course (NASA, December 2025), so the residual from undiscovered ones is about 0.0048% x 50/923 = 0.00026% (p_low). Long-period comets are not covered. Regional case (140 m): average interval 20,000 years (National Academies) or a rate of 9.1e-5 per year (Nugent et al. 2025), so 0.12% to 0.23% in 25 years anywhere on Earth.",
+      "sources": [
+        "nasem2019neo",
+        "nugent2025neo",
+        "nasa2026neas"
+      ]
+    },
+    "horizon": "long",
+    "severity": 4,
+    "severity_note": "A 1 km impact would be a global catastrophe through lost sunlight and harvests; a 140 m impact would be regional (2 to 3).",
+    "warning_signs": [
+      "Survey alerts from NASA's Planetary Defense Coordination Office and ESA",
+      "Rising impact probability for a newly found object, as with 2024 YR4 in early 2025"
+    ],
+    "defenses": [
+      "The same food stores and covered growing that defend against volcanic winter",
+      "Staying out of low-lying coastal ground for the ocean-impact tsunami case"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Little directly.",
+      "village_can_soften": "The food crisis, with stores and covered growing.",
+      "village_cannot_touch": "The impact, or a direct regional hit."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": [
+        "nuclear_winter_food",
+        "tsunami"
+      ],
+      "note": "The impact point cannot be chosen; location matters only through climate resilience and coastal exposure."
+    },
+    "infrastructure": [
+      "food",
+      "knowledge",
+      "shelter"
+    ],
+    "sources": [
+      "nasem2019neo",
+      "nugent2025neo",
+      "nasa2026neas",
+      "nasa2026yr4",
+      "rubin2025firstlook",
+      "nasa2026neosurveyor"
+    ]
+  },
+  {
+    "id": "flood-landslide",
+    "category": "natural",
+    "name": "Floods, landslides and fjord waves",
+    "summary": "Extreme rain, glacial outbursts and failing slopes flood valley floors, bury homes and cut roads, and in fjords can raise waves hundreds of metres high.",
+    "mechanism": "Heavy or prolonged rain saturates steep slopes until they fail and pushes rivers over their floodplains; glacier-dammed lakes burst; unstable fjord walls drop into the water. Climate change makes the heaviest rains heavier. A village is harmed if it builds on a floodplain, a debris fan or a runout path, and through cut access roads even when it does not.",
+    "likelihood": {
+      "p_low": 0.93,
+      "p_high": 0.99,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "Regional occurrence, not parcel risk. Southeast Alaska had four deadly landslide events in about ten years (Sitka 2015, Haines 2020, Wrangell 2023, Ketchikan 2024), killing at least a dozen people since August 2015. Even at a quarter of that rate (0.1 per year), 1 - 0.9^25 = 93%; at the observed rate, effectively certain. Comparable regional floods have hit Vermont (2023, 2024), western North Carolina (2024), Nelson-Tasman (2022, 2025) and British Columbia (2021). The probability that a well-sited parcel is hit is much lower and is not quantified by any source found.",
+      "sources": [
+        "usgs2019sitka",
+        "usgs2020haines",
+        "adn2023wrangell",
+        "cbs2024ketchikan",
+        "bentley2026landslides"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Locally deadly and regionally disruptive for weeks to months (Helene 2024 killed at least 250 in the US), but not national in scale.",
+    "warning_signs": [
+      "Rainfall above local landslide thresholds, as on Sitka's warning dashboard",
+      "Cracks, bulges and tilting trees on slopes above the site",
+      "Rising glacial lakes and agency outburst-flood forecasts",
+      "Agency alert levels for known slow-moving slides such as Barry Arm"
+    ],
+    "defenses": [
+      "Parcel above the highest recorded and modelled flood with margin, not just outside the mapped zone",
+      "Away from steep slopes, debris fans, runout paths and fjord-wave runup zones",
+      "Geotechnical review by a geologist with landslide experience before building",
+      "Drainage and slope management on the parcel",
+      "Two access routes and rain-threshold rules for leaving low ground"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its own parcel, through siting and drainage.",
+      "village_can_soften": "Cut roads, outages and regional disruption.",
+      "village_cannot_touch": "The rain and the regional damage."
+    },
+    "location_sensitivity": {
+      "level": 3,
+      "criteria": [
+        "flood_landslide",
+        "resupply",
+        "water"
+      ],
+      "note": "Parcel-scale siting is the main defense; FEMA notes almost a third of US flood claims come from outside mapped high-risk zones, so siting needs local relief and history, not just the map."
+    },
+    "infrastructure": [
+      "shelter",
+      "water",
+      "comms",
+      "security"
+    ],
+    "sources": [
+      "usgs2019sitka",
+      "usgs2020haines",
+      "adn2023wrangell",
+      "cbs2024ketchikan",
+      "bentley2026landslides",
+      "sssc2026landslide",
+      "shugar2026tracyarm",
+      "dggs2026barryarm",
+      "jacobs2025mendenhall",
+      "nws2023vermont",
+      "nhc2026helene",
+      "brunton2025nelson",
+      "fema2026floodsmart",
+      "usgs2026landslideprep",
+      "nca5ch21"
+    ]
+  },
+  {
+    "id": "wildfire",
+    "category": "natural",
+    "name": "Wildfire",
+    "summary": "Longer, hotter fire seasons bring fires that outrun suppression, burn communities and fill whole regions with smoke for weeks.",
+    "mechanism": "Heat and drought dry out fuels, and ignitions from lightning or people become fires too large to stop. Homes are lost mostly to embers and to neighbouring buildings burning; smoke harms health across whole regions. A village is harmed through structure loss, smoke, evacuation and lost forest and pasture.",
+    "likelihood": {
+      "p_low": 0.72,
+      "p_high": 0.93,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "For fire-prone candidates (inland Northwest, northern Rockies, interior British Columbia, Chile, Portugal, Tasmania): probability of at least one severe regional fire season (million-hectare class or community-destroying). Recent record: Canada's two largest seasons in 2023 (about 15 Mha) and 2025 (about 8.8 Mha); Chile 2024 (138 dead); EU 2025 over 1 Mha. At one such season per 20 years: 1 - 0.95^25 = 72%; per 10 years: 1 - 0.9^25 = 93%. UNEP projects extreme fires up 30% by 2050, so the rate is rising. Much lower for wet maritime and northeastern candidates.",
+      "sources": [
+        "jain2024canada",
+        "wells2025canada",
+        "latercera2025valparaiso",
+        "wiki2026eufires2025",
+        "unep2022wildfire"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Regional disruption for weeks to months with local deaths (Los Angeles January 2025: 31 dead); smoke affects millions.",
+    "warning_signs": [
+      "Drought indices and low snowpack",
+      "Fire-weather forecasts and red-flag days",
+      "Recent large burn scars near the site",
+      "Insurers withdrawing from the county"
+    ],
+    "defenses": [
+      "Site with low fire history and open ground, pasture or water on the windward side",
+      "Non-combustible roofs and vents, ember-resistant detailing, a clear 0 to 1.5 m zone",
+      "Defensible space to about 30 m and spacing between buildings",
+      "Gravity-fed water storage and a pump that runs without grid power",
+      "Filtered clean-air rooms for smoke and two ways out"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its buildings and people, through siting, hardening, spacing and defensible space.",
+      "village_can_soften": "Smoke, evacuations and lost forest and pasture.",
+      "village_cannot_touch": "The regional fire regime."
+    },
+    "location_sensitivity": {
+      "level": 3,
+      "criteria": [
+        "wildfire",
+        "climate_2075",
+        "resupply"
+      ],
+      "note": "Exposure varies enormously between candidates (dry interior forest against wet maritime pasture) and between parcels within a region."
+    },
+    "infrastructure": [
+      "shelter",
+      "water",
+      "health",
+      "security"
+    ],
+    "sources": [
+      "unep2022wildfire",
+      "abatzoglou2016wildfire",
+      "halofsky2020pnw",
+      "jain2024canada",
+      "wiki2026canada2023",
+      "wells2025canada",
+      "curasi2024canada",
+      "latercera2025valparaiso",
+      "calfire2025eaton",
+      "calfire2025palisades",
+      "wiki2026eufires2025",
+      "syphard2014defensible",
+      "knapp2021campfire",
+      "pohl2018codes",
+      "ibhs2026wildfire"
+    ]
+  },
+  {
+    "id": "extreme-heat",
+    "category": "climate",
+    "name": "Extreme heat wave",
+    "summary": "Days of heat far beyond local experience kill older and isolated people indoors, wilt crops and strain power.",
+    "mechanism": "A blocking high pressure system parks over a region for days, pushing temperatures far above anything local buildings and habits are designed for. Deaths fall mostly on older people alone indoors. Crops, livestock and power systems also suffer. Places that never needed cooling are the least prepared.",
+    "likelihood": {
+      "p_low": 0.025,
+      "p_high": 0.93,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "model",
+      "note": "A recurrence of a heat wave as extreme as the June 2021 Pacific Northwest heat dome in that region. Philip et al. (2022): about a 1-in-1,000-year event in today's climate, recurring roughly every 5 to 10 years at 2 degrees C of global warming. At a constant 0.1% per year: 1 - 0.999^25 = 2.5%; at 10% per year: 1 - 0.9^25 = 93%. A linear ramp from 0.1% to 10% over 25 years gives about 72% (our arithmetic). The 2 degrees C level is more likely than not by 2041 to 2060 under SSP2-4.5.",
+      "sources": [
+        "philip2022heatdome",
+        "ipcc2021ar6spm"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Regional, with hundreds to tens of thousands of excess deaths (BC 2021: 619; Europe 2022: about 61,672), but brief.",
+    "warning_signs": [
+      "Multi-day heat forecasts far above local records",
+      "Persistent blocking patterns in medium-range forecasts",
+      "Power grid conservation alerts"
+    ],
+    "defenses": [
+      "Passive cooling: shade, thermal mass, night ventilation and a cool room",
+      "Water supply that does not depend on grid power",
+      "A rule that nobody, especially older members, spends a heat wave alone",
+      "Outdoor work shifted to early morning",
+      "Shade cloth and irrigation for crops and shade and water for animals"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its people: heat deaths are among the most preventable of all.",
+      "village_can_soften": "Crop and livestock losses.",
+      "village_cannot_touch": "The heat itself."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "climate_2075",
+        "water"
+      ],
+      "note": "Maritime, high-latitude and higher-elevation sites face far fewer dangerous heat days than continental interiors."
+    },
+    "infrastructure": [
+      "shelter",
+      "water",
+      "health",
+      "energy",
+      "food"
+    ],
+    "sources": [
+      "philip2022heatdome",
+      "bccoroners2022heat",
+      "wiki2026heatwave2021",
+      "ballester2023heat",
+      "nca5ch21",
+      "ipcc2021ar6spm"
+    ]
+  },
+  {
+    "id": "regional-climate-2075",
+    "category": "climate",
+    "name": "Regional climate change to 2075",
+    "summary": "By mid-century the world is likely to pass 2 degrees C of warming, shifting rainfall, drought, fire, heat and growing seasons region by region.",
+    "mechanism": "Global warming of about 2 degrees C by 2041 to 2060 under middle emissions, more under high emissions, shifts each region's climate. Northern sites gain growing season; heavy rain, heat and fire rise almost everywhere; some regions dry. A village is harmed if its water, crops, buildings and site were chosen for the climate of 2000 rather than that of 2075.",
+    "likelihood": {
+      "p_low": 0.5,
+      "p_high": 0.9,
+      "horizon_years": 34,
+      "annual_rate": null,
+      "basis": "model",
+      "note": "Event: 20-year mean global warming reaches 2 degrees C above 1850-1900 in the 2041 to 2060 period (by 2060, 34 years from 2026). IPCC AR6: very likely (90% or more) under SSP5-8.5, likely (66% or more) under SSP3-7.0, more likely than not (over 50%) under SSP2-4.5; unlikely under SSP1-2.6 (best estimate 1.7 degrees C). The range assumes a middle-to-high emissions path. Some regional change is certain on any path.",
+      "sources": [
+        "ipcc2021ar6spm"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 3,
+    "severity_note": "National-scale shifts in water, farming and hazard with significant excess deaths, unevenly spread; not on its own a global collapse by 2075.",
+    "warning_signs": [
+      "Each decade's observed trend at the nearest long-record station against projections",
+      "Lengthening fire seasons and falling snowpack",
+      "Changing insurance availability and crop zone maps"
+    ],
+    "defenses": [
+      "A site with surplus water, moderate summers and low fire exposure",
+      "Buildings and crops designed for the 2075 climate",
+      "Diverse crops and seed, and covered growing",
+      "Water storage sized for longer dry spells"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its water, food and shelter through site choice and early adaptation.",
+      "village_can_soften": "Regional shifts in hazard and the economic costs that follow.",
+      "village_cannot_touch": "The global trajectory."
+    },
+    "location_sensitivity": {
+      "level": 3,
+      "criteria": [
+        "climate_2075",
+        "water",
+        "growing",
+        "wildfire",
+        "flood_landslide"
+      ],
+      "note": "The candidate regions diverge sharply: high-latitude and maritime valleys gain season and keep water; dry interiors and central Chile face drought and fire. No region is a haven from every hazard."
+    },
+    "infrastructure": [
+      "water",
+      "food",
+      "shelter",
+      "energy"
+    ],
+    "sources": [
+      "ipcc2021ar6spm",
+      "wmo2026sogc",
+      "copernicus2026gch",
+      "wmo2026decadal",
+      "nca5ch29",
+      "nca5ch27",
+      "nca5ch21",
+      "garreaud2017megadrought",
+      "king2018northward",
+      "hannah2020frontiers",
+      "shaw2020climatemaps",
+      "yoder2023havens",
+      "house2021duluth"
+    ]
+  },
+  {
+    "id": "amoc-collapse",
+    "category": "climate",
+    "name": "AMOC collapse",
+    "summary": "The Atlantic overturning circulation that keeps northwest Europe mild tips into a much weaker state, cooling and drying that region sharply.",
+    "mechanism": "Freshening and warming of the North Atlantic weaken the overturning circulation that carries warm water north. Past a tipping point it weakens sharply and stays weak for centuries. Northwest Europe would get far colder winters and drier summers even as the world warms; studies also point to shifted tropical rain belts and extra sea-level rise on the American Atlantic coast. A village in the affected zone would see its growing season and farming viability fall.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 50,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No defensible probability exists for collapse by 2076. The literature spans: Ditlevsen and Ditlevsen (2023, corrected 2025), central tipping time 2065, 95% interval 2037 to 2109; Drijfhout et al. (2025), CMIP6 northern shutdown by 2300 in 67% (SSP5-8.5), 30% (SSP2-4.5) and 21% (SSP1-2.6) of runs, all preceded by mid-century collapse of deep mixing; Global Tipping Points Report 2025, tipping point likely around 2 degrees C; against IPCC AR6, medium confidence of no abrupt collapse before 2100; Baker et al. (2025), collapse unlikely this century; Terhaar et al. (2025), no decline 1963 to 2017. Our reading: unlikely but not remote within 50 years, and highly uncertain.",
+      "sources": [
+        "ditlevsen2023amoc",
+        "ditlevsen2025correction",
+        "drijfhout2025amoc",
+        "lenton2025gtpr",
+        "ipcc2021ar6spm",
+        "baker2025amoc",
+        "terhaar2025amoc"
+      ]
+    },
+    "horizon": "long",
+    "severity": 3,
+    "severity_note": "Continental: northwest Europe's agriculture threatened (Great Britain's arable land 32% to 7% in one study) with global knock-on effects; rated 3 because the best-quantified harms are regional.",
+    "warning_signs": [
+      "Collapse of winter deep mixing in the Labrador and Irminger seas",
+      "Downward trend in AMOC monitoring arrays",
+      "A run of cold winters in northwest Europe while the globe warms",
+      "Government risk assessments, as Iceland's National Security Council began in 2025"
+    ],
+    "defenses": [
+      "A site outside the affected zone, or a plan that can move",
+      "For a European site: greenhouse growing, cold-hardy crops and livestock, superinsulated buildings",
+      "Stored and imported grain"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Little in place; the main defense is not being there.",
+      "village_can_soften": "Colder winters and shorter seasons, with covered growing and insulation.",
+      "village_cannot_touch": "The ocean circulation, or the regional collapse of farming it could cause."
+    },
+    "location_sensitivity": {
+      "level": 3,
+      "criteria": [
+        "climate_2075",
+        "growing"
+      ],
+      "note": "Decisive for the Norway, Iceland, Faroes, Scotland and Ireland candidates; second-order (food prices, migration) for candidates elsewhere."
+    },
+    "infrastructure": [
+      "food",
+      "energy",
+      "shelter"
+    ],
+    "sources": [
+      "ipcc2021ar6spm",
+      "ditlevsen2023amoc",
+      "ditlevsen2025correction",
+      "vanwesten2024amoc",
+      "vanwesten2025europe",
+      "keating2025carbonbrief",
+      "drijfhout2025amoc",
+      "oh2025amoc",
+      "baker2025amoc",
+      "terhaar2025amoc",
+      "lenton2025gtpr",
+      "amocletter2024",
+      "withers2025iceland",
+      "phelan2026iceland",
+      "ritchie2020amocuk"
+    ]
+  },
+  {
+    "id": "multiple-breadbasket-failure",
+    "category": "climate",
+    "name": "Multiple breadbasket failure",
+    "summary": "Drought or heat strike several of the world's grain regions in the same year, stocks fall, exporters ban sales and food prices spike everywhere.",
+    "mechanism": "Linked weather patterns, such as certain jet-stream waves, can cut yields in several major producing regions at once. Stocks fall, exporters restrict sales to protect their own consumers, and prices multiply for importers. A village is harmed through food prices, shortages of bought staples and the unrest that follows.",
+    "likelihood": {
+      "p_low": 0.12,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "model",
+      "note": "Lower bound only. Lloyd's 2015 food system shock scenario (simultaneous falls in maize 10%, soybean 11%, wheat 7%, rice 7%; wheat, maize and soybean prices up to quadruple) is described as 'a class of events with a probability thought to be well within the benchmark return period of 1:200 years'. At exactly 1 in 200 a year: 1 - (1 - 0.005)^25 = 12% over 25 years; 'well within' means more frequent, so the true figure is higher, by an amount the source does not give (p_high left null). Climate change raises it further: simultaneous climate risk to wheat rose 16.8% between 1967-1990 and 1991-2012 (Gaupp et al.), and models underestimate concurrent losses (Kornhuber et al.). Milder global food price spikes are far more frequent: the FAO index peaked in 2008, 2011 and 2022, three in fifteen years.",
+      "sources": [
+        "lloyds2015foodshock",
+        "gaupp2020breadbasket",
+        "kornhuber2023yields",
+        "fao2026ffpi"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 3,
+    "severity_note": "National-scale hunger and excess deaths in import-dependent countries; rich food-exporting countries mainly see prices.",
+    "warning_signs": [
+      "Concurrent drought or heat in two or more major grain regions",
+      "Falling global stock-to-use ratios",
+      "New export bans and FAO Food Price Index jumps"
+    ],
+    "defenses": [
+      "Grow most calories locally, including staples, not only vegetables",
+      "A year of rotated staple stores",
+      "Seed saving",
+      "A host country that grows more food than it eats"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its members' food supply.",
+      "village_can_soften": "Price shocks and local tension.",
+      "village_cannot_touch": "Hunger elsewhere."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "growing",
+        "water",
+        "nuclear_winter_food"
+      ],
+      "note": "Growing conditions on the parcel and the host country's food balance both matter; export bans in 2008 and 2022 show importers suffer first."
+    },
+    "infrastructure": [
+      "food",
+      "water",
+      "knowledge",
+      "economy"
+    ],
+    "sources": [
+      "lloyds2015foodshock",
+      "gaupp2020breadbasket",
+      "kornhuber2023yields",
+      "fao2026ffpi",
+      "glauber2023restrictions",
+      "headey2010trade"
+    ]
+  },
+  {
+    "id": "supply-chain-chokepoint",
+    "category": "social",
+    "name": "Supply chain, chokepoint and input shock",
+    "summary": "War, blockade or accident at a key strait, fab or factory cuts the flow of fuel, fertilizer, chips or food, raising prices and emptying shelves far away.",
+    "mechanism": "Global supply runs through a few straits (Hormuz, Bab el-Mandeb, Suez, Taiwan), a few fabs and a few exporters, on thin inventories. A disruption at one point raises prices and creates shortages of specific goods thousands of kilometres away within weeks. A small farm feels it first in diesel, fertilizer, spare parts, medicines and electronics.",
+    "likelihood": {
+      "p_low": 0.82,
+      "p_high": 0.99,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "At least five major global supply disruptions since 2020: the pandemic, the Ever Given Suez blockage (2021), the Black Sea (2022), the Red Sea (from late 2023, Suez transits still 39% below pre-crisis in August 2026) and the Strait of Hormuz (war since late February 2026; October 2026 transits about 18 a day against about 130 before the war). Even at one major disruption per 15 years: 1 - (1 - 1/15)^25 = 82%; at the recent rate, near certain. A US-China war over Taiwan would be larger: Bloomberg Economics estimates 9.6% of world GDP in the first year.",
+      "sources": [
+        "lloydslist2026redsea",
+        "lloydslist2026hormuz",
+        "power2026hormuz",
+        "welch2026taiwan"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "National disruption for weeks to months in importing countries; a Taiwan war would rate 3.",
+    "warning_signs": [
+      "Transit counts and war-risk insurance rates for Hormuz, Bab el-Mandeb and the Taiwan Strait",
+      "Export bans on food and fertilizer",
+      "Diesel and fertilizer price jumps",
+      "Shortages of specific goods (medicines, chips, parts)"
+    ],
+    "defenses": [
+      "Rotating stores of fuel, lubricants, medicines, filters, bearings, seed and salt",
+      "Spare parts for every critical machine, and machines simple enough to repair",
+      "Nitrogen from legumes, manure and compost rather than bought urea",
+      "Local hydro and solar power",
+      "Repair tools and skills"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its essentials for a year or more.",
+      "village_can_soften": "Price inflation and shortages of manufactured goods.",
+      "village_cannot_touch": "World trade and the wars that disrupt it."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": [
+        "resupply",
+        "island",
+        "hydro",
+        "growing"
+      ],
+      "note": "Countries that produce their own food and energy fare better; remote islands that import fuel fare worse. The parcel matters less than the plan."
+    },
+    "infrastructure": [
+      "energy",
+      "food",
+      "health",
+      "economy",
+      "knowledge"
+    ],
+    "sources": [
+      "eia2025hormuz",
+      "iea2026hormuz",
+      "ma2026fortune",
+      "power2026hormuz",
+      "siddiqui2026hormuz",
+      "lloydslist2026hormuz",
+      "imf2024redsea",
+      "lloydslist2026redsea",
+      "sia2024resilience",
+      "welch2026taiwan",
+      "welch2024taiwan",
+      "fao2022ukraine",
+      "defra2024foodsecurity",
+      "palin2017groceries",
+      "aljazeera2021evergiven",
+      "ritchie2017fertilizer",
+      "erisman2008ammonia",
+      "baffes2022fertilizer"
+    ]
+  },
+  {
+    "id": "financial-currency-debt-crisis",
+    "category": "social",
+    "name": "Banking, currency or sovereign debt crisis",
+    "summary": "Banks freeze deposits, a currency loses much of its value or a government struggles to roll over its debt, and savings and prices move faster than wages.",
+    "mechanism": "A banking panic, a collapse in confidence in the currency or a failed debt rollover spreads through credit, prices and employment. Deposits may be frozen, imports become expensive and pensions and savings lose value. A village is harmed through members' outside savings and incomes, the price of anything it buys, and the stability of the society around it.",
+    "likelihood": {
+      "p_low": 0.38,
+      "p_high": 0.46,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "Probability that a given rich candidate country has a systemic banking crisis within 25 years, from the Laeven and Valencia database (1970-2017). Eleven rich candidates checked (US, UK, Iceland, Ireland, Portugal, Sweden, Norway, Finland, Switzerland, Austria, Japan) had 10 clear crises, or 13 with borderline cases (US 1988, Sweden 2008, Switzerland 2008), in 11 x 48 = 528 country-years: 10/528 = 1.9% and 13/528 = 2.5% a year, so 1 - (1 - 0.019)^25 = 38% and 1 - (1 - 0.025)^25 = 46%. The four Latin American candidates (Argentina 4, Brazil 2, Chile 2, Uruguay 2) had 10 in 192 country-years: 5.2% a year, about 74% in 25 years. Canada, Australia, New Zealand and Denmark not checked. Crises cluster: seven of the eleven rich countries were hit in 2007-2008. Currency and sovereign debt crises (236 and 74 worldwide in the same period) would add to this; the US fiscal trend (CBO 2026: debt to 175% of GDP by 2056) adds pressure but is not a probability.",
+      "sources": [
+        "laeven2018crises",
+        "reinhart2008menace",
+        "crfb2026cbo"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 2,
+    "severity_note": "National economic disruption (Argentina 2002: output down 11%, unemployment over 20%; Iceland 2008: currency down over 70%) without the mass deaths of a famine or war.",
+    "warning_signs": [
+      "Interest rising as a share of government revenue",
+      "Weak bond auctions and credit downgrades",
+      "Bank runs and deposit limits",
+      "Capital controls",
+      "Inflation running above wage growth"
+    ],
+    "defenses": [
+      "No debt on the land",
+      "Real assets: land, tools, stores and skills",
+      "Savings split across currencies, self-custodied bitcoin and physical goods",
+      "A local exchange system among members",
+      "An economy that earns from outside while needing little from it"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its members' food, shelter and livelihoods.",
+      "village_can_soften": "Loss of outside savings, pensions and purchasing power.",
+      "village_cannot_touch": "The national economy."
+    },
+    "location_sensitivity": {
+      "level": 1,
+      "criteria": [
+        "property_rights",
+        "rule_of_law",
+        "tax",
+        "political_stability"
+      ],
+      "note": "The host country's institutions and debt matter; the parcel does not."
+    },
+    "infrastructure": [
+      "economy",
+      "governance",
+      "food"
+    ],
+    "sources": [
+      "laeven2018crises",
+      "reinhart2008menace",
+      "imf2008iceland",
+      "imfieo2004argentina",
+      "indec2026ipc",
+      "chainalysis2024latam",
+      "crfb2026cbo",
+      "pbs2025moodys",
+      "imf2026gfsr"
+    ]
+  },
+  {
+    "id": "civil-unrest-political-violence",
+    "category": "social",
+    "name": "Civil unrest and political violence",
+    "summary": "Riots, targeted political killings and troop deployments against protest disrupt cities and strain trust between neighbours.",
+    "mechanism": "Polarization, contested elections or economic shocks lead to riots, targeted killings, armed confrontation and deployment of troops domestically. Harm falls mostly on cities and on politically visible people. A rural village feels it through disrupted supply, tension among neighbours and, occasionally, armed groups.",
+    "likelihood": {
+      "p_low": 0.9,
+      "p_high": 1.0,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "historical-rate",
+      "note": "For the United States, serious episodes are already occurring: the June 2025 Minnesota legislator shootings, the September 2025 killing of Charlie Kirk, and National Guard and federal deployments to Los Angeles, Washington, Memphis, Portland, Chicago and New Orleans in 2025. CFR's expert survey rates US political violence and unrest in 2026 as high likelihood and high impact; the Global Peace Index 2026 records the largest fall in a political instability indicator since the index began. Much lower for the top-ranked candidates (Iceland, New Zealand, Switzerland, Ireland, Austria, Portugal, Finland, Japan hold the top ten GPI places in 2026); no numeric forecast found for them.",
+      "sources": [
+        "wiki2026mnshootings",
+        "wiki2026kirk",
+        "wiki2026deployments",
+        "stares2026cfr",
+        "iep2026gpi"
+      ]
+    },
+    "horizon": "near",
+    "severity": 2,
+    "severity_note": "Mostly urban and episodic; disruptive regionally for weeks, rarely reaching rural areas directly.",
+    "warning_signs": [
+      "Contested election results",
+      "Troops deployed against domestic protest",
+      "Political killings and threats against officials",
+      "Militia activity in the county",
+      "Local officials taking sides"
+    ],
+    "defenses": [
+      "Distance from cities and transport corridors",
+      "A low profile and no conspicuous wealth",
+      "Strict institutional non-partisanship",
+      "Deep ties with neighbours, local officials and volunteer services",
+      "Lawful community vigilance"
+    ],
+    "defensibility": {
+      "level": 2,
+      "village_can_defend": "Its members, in a rural setting, through distance and relationships.",
+      "village_can_soften": "Supply disruption and local tension.",
+      "village_cannot_touch": "National politics."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "city_distance",
+        "corridor_distance",
+        "political_stability",
+        "rule_of_law",
+        "community"
+      ],
+      "note": "Country choice sets the base rate; within a country, distance from cities and corridors and a good local community reduce exposure."
+    },
+    "infrastructure": [
+      "security",
+      "governance",
+      "comms",
+      "economy"
+    ],
+    "sources": [
+      "pape2025cpost",
+      "prri2026violence",
+      "prri2025avs",
+      "montanaro2025npr",
+      "montgomery2025yougov",
+      "lange2025reuters",
+      "wiki2026mnshootings",
+      "wiki2026kirk",
+      "wiki2026deployments",
+      "blw2025violence",
+      "blw2026rebound",
+      "blw2026midterms",
+      "stares2026cfr",
+      "stares2025cfr",
+      "iep2026gpi",
+      "acled2024index"
+    ]
+  },
+  {
+    "id": "state-failure-civil-conflict",
+    "category": "social",
+    "name": "State failure or civil conflict",
+    "summary": "Institutions lose the capacity or legitimacy to keep order, and organised armed conflict or prolonged emergency rule follows.",
+    "mechanism": "Courts are defied, elections are not accepted, security forces split or are used for domestic ends, and armed groups take control of territory or services. Supply, money, law and medical care stop working evenly. A village is harmed through lost legal protection of its land and people, disrupted supply and the risk of being drawn in.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No credible numeric forecast of civil war or state failure was found for the US or any other candidate; prediction-market questions could not be opened. Research finds intermediate regimes most conflict-prone and regime type the strongest predictor of instability (Hegre et al. 2001; Goldstone et al. 2010). The US has moved toward the middle: V-Dem's liberal democracy index fell from 0.75 (2024) to 0.57 (2025) and the US lost liberal-democracy status in the 2026 report; the World Bank political stability estimate fell from -0.11 to -0.30. The base rate for rich established democracies is very low, and the indicators say it fits the US less well than ten years ago.",
+      "sources": [
+        "hegre2001civilpeace",
+        "goldstone2010instability",
+        "vdem2026dr",
+        "vdem2026v16",
+        "worldbank2026wgi"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 3,
+    "severity_note": "National-scale disruption with significant excess deaths in the country concerned; global effects if the country is a great power.",
+    "warning_signs": [
+      "Courts defied by the executive",
+      "Elections not accepted by losers",
+      "Military used for domestic policing",
+      "Armed groups holding territory",
+      "Failure of basic services and capital flight"
+    ],
+    "defenses": [
+      "Choose a stable host country: the decision that matters most",
+      "Legal residency or citizenship in a second stable country",
+      "Portable skills and savings",
+      "A village small and self-reliant enough to be of no interest to anyone"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Little from inside a failing state.",
+      "village_can_soften": "Supply and service loss, through self-reliance and good local relations.",
+      "village_cannot_touch": "The state's collapse, or armed conflict that reaches it."
+    },
+    "location_sensitivity": {
+      "level": 3,
+      "criteria": [
+        "political_stability",
+        "rule_of_law",
+        "residency",
+        "property_rights",
+        "isolation"
+      ],
+      "note": "Country choice is the defense. 2026 indicators put Iceland, New Zealand, Switzerland, Ireland, Austria, Portugal, Finland and Japan at the top among candidates, and the US and Brazil at the bottom."
+    },
+    "infrastructure": [
+      "governance",
+      "security",
+      "economy"
+    ],
+    "sources": [
+      "hegre2001civilpeace",
+      "goldstone2010instability",
+      "fearon2003insurgency",
+      "vdem2026dr",
+      "vdem2026v16",
+      "schulman2026pew",
+      "fsi2025report",
+      "iep2026gpi",
+      "worldbank2026wgi"
+    ]
+  },
+  {
+    "id": "displacement-migration-pressure",
+    "category": "social",
+    "name": "Mass displacement and in-migration pressure",
+    "summary": "Conflict, disasters and slow climate change move millions of people, and the safer rural regions they move toward see prices, services and community strained.",
+    "mechanism": "Most displaced people move within their own country, toward places that look safer and have room. Receiving rural regions see land and housing prices rise, schools, clinics and roads stretched and, sometimes, friction between newcomers and locals. A refuge village is both a destination and a newcomer, so it is harmed through land costs and community relations and is tested on how it treats people who arrive in need.",
+    "likelihood": {
+      "p_low": null,
+      "p_high": null,
+      "horizon_years": 25,
+      "annual_rate": null,
+      "basis": "none",
+      "note": "No source gives a probability that a given rural region sees disruptive in-migration. Magnitudes: over 82.2 million internally displaced worldwide at end-2025 (IDMC 2026); up to 216 million internal climate migrants by 2050 (World Bank Groundswell 2021). Precedent: during the pandemic, rural US net migration turned positive and house prices rose 69.7% in Idaho, 59.7% in Montana and 46.2% in Vermont from late 2019 to mid 2022 against a 40.1% state median (our calculation from FHFA data). Climate migration projections point toward the regions on this project's shortlist.",
+      "sources": [
+        "idmc2026grid",
+        "worldbank2021groundswell",
+        "cromartie2024rural",
+        "fhfa2026hpi"
+      ]
+    },
+    "horizon": "mid",
+    "severity": 2,
+    "severity_note": "Regional pressure on prices, services and cohesion over years; harm to people in the receiving region is moderate, to the displaced far greater.",
+    "warning_signs": [
+      "Rapid land and housing price rises",
+      "Strained schools and clinics",
+      "Local resentment of newcomers",
+      "Disasters or conflict in nearby populous regions"
+    ],
+    "defenses": [
+      "Buy early, on clear title",
+      "Join the existing community rather than set up beside it",
+      "Hire and buy locally",
+      "A charter with an honest answer for people who arrive in need",
+      "Spare capacity so that generosity is possible"
+    ],
+    "defensibility": {
+      "level": 1,
+      "village_can_defend": "Its title and its place in the community, if it arrives early and behaves well.",
+      "village_can_soften": "Price pressure and friction, and help its neighbours.",
+      "village_cannot_touch": "The scale of the movement."
+    },
+    "location_sensitivity": {
+      "level": 2,
+      "criteria": [
+        "city_distance",
+        "corridor_distance",
+        "land_cost",
+        "community",
+        "climate_2075"
+      ],
+      "note": "Climate-attractive regions near large populations will see the most pressure; remote regions far from corridors the least."
+    },
+    "infrastructure": [
+      "governance",
+      "economy",
+      "security",
+      "food"
+    ],
+    "sources": [
+      "idmc2026grid",
+      "idmc2025grid",
+      "worldbank2021groundswell",
+      "lustgarten2020migration",
+      "shaw2020climatemaps",
+      "shu2023flood",
+      "census2021pop",
+      "cromartie2024rural",
+      "fhfa2026hpi"
+    ]
+  }
+]

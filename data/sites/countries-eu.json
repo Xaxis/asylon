@@ -1,0 +1,734 @@
+[
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "wjp_rule_of_law": {
+      "value": null,
+      "rank": null,
+      "rank_of": null,
+      "year": 2026,
+      "note": "Not covered by the WJP Rule of Law Index",
+      "sources": []
+    },
+    "wgi_political_stability": {
+      "value": 1.32,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": null,
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 7.523,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": null,
+      "sources": [
+        "pra2025ipri"
+      ]
+    },
+    "nuclear_weapons_state": false,
+    "alliances": "NATO founding member (1949) and the only member without a typical army [@wikipedia2026nato]; EEA and Schengen, not EU. No nuclear weapons and no nuclear-sharing role [@wikipedia2026nuclearsharing].",
+    "nuclear_winter_food": {
+      "value": -64.5,
+      "value_47tg": -35.6,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2, 150 Tg case (Xia et al. 2022, Supplementary Table S2); not per-capita intake",
+      "note": "Iceland shows zero modelled starvation deaths in every scenario and trade case, the only one of these ten countries to do so",
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022si"
+      ]
+    },
+    "residency": {
+      "score": 1,
+      "note": "No passive-income or retirement permit. The Directorate of Immigration's work permits all start from a job offer on the Icelandic labour market (expert knowledge, labour shortage, athletes, service contracts) [@island2026workpermit]. A group of ordinary US citizens cannot move here as a group; only individuals recruited by Icelandic employers can.",
+      "sources": [
+        "island2026workpermit"
+      ]
+    },
+    "foreign_land": {
+      "score": 4,
+      "note": "Citizens and foreign nationals domiciled in Iceland may own real property under Act 19/1966; a non-domiciled non-EEA buyer needs a permit from the Minister of Justice, tied to a specific property [@govis2026realproperty]. So land follows residence, and residence is the hard part. Partnerships whose members are all citizens or domiciled in Iceland for five years need no permit [@govis2026realproperty].",
+      "sources": [
+        "govis2026realproperty"
+      ]
+    },
+    "privacy": {
+      "score": 7,
+      "note": "GDPR applies through the EEA. Small state, no foreign-intelligence service of note. Not researched in depth this session (judgment).",
+      "sources": []
+    },
+    "healthcare_quality": {
+      "value": 97.1,
+      "year": 2016,
+      "unit": "HAQ index",
+      "note": null,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "Icelandic (English very widely spoken)",
+    "notes": "The best food position of the ten in the nuclear-winter tables (zero modelled starvation deaths in every Xia et al. scenario, because of fish) [@xia2022si], the best HAQ score in the world in 2016 [@gbd2018haq], and an AMOC collapse now treated as a national-security risk [@reuters2025icelandamoc]. Blocked mainly by residency."
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "wjp_rule_of_law": {
+      "value": null,
+      "rank": 2,
+      "rank_of": 143,
+      "year": 2026,
+      "note": "WJP 2026 country releases give ranks, not scores",
+      "sources": [
+        "wjp2026index"
+      ]
+    },
+    "wgi_political_stability": {
+      "value": 1.08,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": null,
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 7.347,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": null,
+      "sources": [
+        "pra2025ipri"
+      ]
+    },
+    "nuclear_weapons_state": false,
+    "alliances": "NATO founding member (1949) [@wikipedia2026nato]; EEA and Schengen, not EU; borders Russia in the far north. No nuclear weapons and no nuclear-sharing role [@wikipedia2026nuclearsharing]. Hosts US Marine Corps prepositioned equipment in Trondelag [@wikipedia2026vaernes].",
+    "nuclear_winter_food": {
+      "value": -74.7,
+      "value_47tg": -53.6,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2, 150 Tg case (Xia et al. 2022, Supplementary Table S2); not per-capita intake",
+      "note": null,
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022si"
+      ]
+    },
+    "residency": {
+      "score": 2,
+      "note": "No passive-income or retiree route. UDI lists permits for skilled workers, seasonal workers, self-employed persons and staff of non-profit organisations [@udi2026work]; the self-employed permit is a separate regulation section (utlendingsforskriften s.6-18) whose income test was not retrieved this session.",
+      "sources": [
+        "udi2026work"
+      ]
+    },
+    "foreign_land": {
+      "score": 5,
+      "note": "No nationality condition, but the concession act governs farm purchases: concession-free only for built property up to 100 decares (10 ha) with no more than 35 decares (3.5 ha) cultivated; larger holdings need municipal concession, with price control and weight on settlement and farming competence [@lovdata2025konsesjonsloven]. Concession should generally not be granted where co-ownership arises or co-owners increase, though limited companies and foundations can be granted concession [@lovdata2025konsesjonsloven]. Cultivated land is protected and farm division needs consent under the Land Act [@lovdata2025jordlova].",
+      "sources": [
+        "lovdata2025konsesjonsloven",
+        "lovdata2025jordlova"
+      ]
+    },
+    "privacy": {
+      "score": 6,
+      "note": "GDPR via EEA; a digital border-surveillance law was adopted in recent years (not verified this session, judgment).",
+      "sources": []
+    },
+    "healthcare_quality": {
+      "value": 96.6,
+      "year": 2016,
+      "unit": "HAQ index",
+      "note": null,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "Norwegian (English very widely spoken)",
+    "notes": "Strong state, high taxes including a net wealth tax [@pwc2026norwayother], strict agricultural land control. Food model result in Xia et al. is poor in the no-trade cases because the model counts only four crops plus marine fish [@xia2022si]."
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "wjp_rule_of_law": {
+      "value": null,
+      "rank": 4,
+      "rank_of": 143,
+      "year": 2026,
+      "note": "WJP 2026 country releases give ranks, not scores",
+      "sources": [
+        "wjp2026index"
+      ]
+    },
+    "wgi_political_stability": {
+      "value": 0.85,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": null,
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 7.561,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": null,
+      "sources": [
+        "pra2025ipri"
+      ]
+    },
+    "nuclear_weapons_state": false,
+    "alliances": "NATO member since 7 March 2024, having renounced its long neutrality [@wikipedia2026nato] [@wikipedia2026neutral]; EU and Schengen. No nuclear weapons and no nuclear-sharing role [@wikipedia2026nuclearsharing].",
+    "nuclear_winter_food": {
+      "value": -99.2,
+      "value_47tg": -98.6,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2, 150 Tg case (Xia et al. 2022, Supplementary Table S2); not per-capita intake",
+      "note": null,
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022si"
+      ]
+    },
+    "residency": {
+      "score": 4,
+      "note": "A self-employment residence permit exists for non-EU citizens who own at least 51 percent of a viable business with a credible budget and customer contacts; maintenance funds of SEK 200,000 for the applicant plus SEK 100,000 for a spouse and SEK 50,000 per child; first permit at most two years [@migrationsverket2025selfemployed]. Workable for a few founders running a real farm or business, not for a crowd of members.",
+      "sources": [
+        "migrationsverket2025selfemployed"
+      ]
+    },
+    "foreign_land": {
+      "score": 7,
+      "note": "No nationality condition. The Land Acquisition Act requires a permit for agricultural property in designated sparsely populated areas (glesbygd) unless the buyer has been registered in glesbygd in the same municipality for a year, and whenever a legal person buys from a private person or estate [@riksdagen2026jordforvarvslag]. Individuals can buy; a cooperative or company buying a farm faces the permit test.",
+      "sources": [
+        "riksdagen2026jordforvarvslag"
+      ]
+    },
+    "privacy": {
+      "score": 5,
+      "note": "GDPR applies; signals intelligence agency FRA has broad cable-interception powers (judgment, not researched this session).",
+      "sources": []
+    },
+    "healthcare_quality": {
+      "value": 95.5,
+      "year": 2016,
+      "unit": "HAQ index",
+      "note": null,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "Swedish (English very widely spoken)",
+    "notes": "Every household received the booklet 'If Crisis or War Comes' in autumn 2024 [@mcf2026booklet]. Jamtland has cheap land by European standards [@eurostat2026landprices]."
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "wjp_rule_of_law": {
+      "value": null,
+      "rank": 3,
+      "rank_of": 143,
+      "year": 2026,
+      "note": "WJP 2026 country releases give ranks, not scores",
+      "sources": [
+        "wjp2026index"
+      ]
+    },
+    "wgi_political_stability": {
+      "value": 0.96,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": null,
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 7.538,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": null,
+      "sources": [
+        "pra2025ipri"
+      ]
+    },
+    "nuclear_weapons_state": false,
+    "alliances": "NATO member since 2023, having renounced neutrality [@wikipedia2026nato] [@wikipedia2026neutral]; EU and Schengen; long land border with Russia. No nuclear weapons and no nuclear-sharing role [@wikipedia2026nuclearsharing].",
+    "nuclear_winter_food": {
+      "value": -98.5,
+      "value_47tg": -97.3,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2, 150 Tg case (Xia et al. 2022, Supplementary Table S2); not per-capita intake",
+      "note": null,
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022si"
+      ]
+    },
+    "residency": {
+      "score": 3,
+      "note": "Work, entrepreneur and start-up routes only; no passive-income permit was found (the Migri site could not be reached this session, so details are unverified).",
+      "sources": []
+    },
+    "foreign_land": {
+      "score": 6,
+      "note": "Non-EU/EEA buyers may acquire real estate only with a Ministry of Defence permit, applied for before or within two months of the deed; refused if national security, defence, border control or security of supply could be harmed [@finlex2025kiinteistonhankinta]. Since 15 July 2025 citizens of states named by government decree are barred outright unless they hold permanent residence [@finlex2025kiinteistonhankinta]. US citizens are not in that category, but every purchase is screened.",
+      "sources": [
+        "finlex2025kiinteistonhankinta"
+      ]
+    },
+    "privacy": {
+      "score": 5,
+      "note": "GDPR applies; 2019 civil and military intelligence laws allow network surveillance (judgment, not researched this session).",
+      "sources": []
+    },
+    "healthcare_quality": {
+      "value": 95.9,
+      "year": 2016,
+      "unit": "HAQ index",
+      "note": null,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "Finnish, Swedish (English widely spoken)",
+    "notes": "The deepest civil-defence culture in the group; the 72-hour household standard is promoted nationally [@72tuntia2026]. Cheap farmland [@eurostat2026landprices]."
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom (Scotland)",
+    "wjp_rule_of_law": {
+      "value": null,
+      "rank": 18,
+      "rank_of": 143,
+      "year": 2026,
+      "note": "WJP 2026 country releases give ranks, not scores; the UK was 14th in the 2025 index [@wjp2025index]",
+      "sources": [
+        "wjp2026index",
+        "wjp2025index"
+      ]
+    },
+    "wgi_political_stability": {
+      "value": 0.29,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": null,
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 7.438,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": null,
+      "sources": [
+        "pra2025ipri"
+      ]
+    },
+    "nuclear_weapons_state": true,
+    "alliances": "Nuclear-weapon state with its Trident submarines at Faslane and warheads at Coulport [@wikipedia2026clyde]; NATO founding member (1949) [@wikipedia2026nato]; US aircraft-delivered nuclear weapons are listed as based in the UK [@wikipedia2026nuclearsharing].",
+    "nuclear_winter_food": {
+      "value": -99.6,
+      "value_47tg": -82.0,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2, 150 Tg case (Xia et al. 2022, Supplementary Table S2); not per-capita intake",
+      "note": null,
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022si"
+      ]
+    },
+    "residency": {
+      "score": 2,
+      "note": "No retirement or passive-income visa. Skilled Worker visas need a licensed sponsor and a salary of at least GBP 41,700 or the going rate [@govuk2026skilledworker]. The government's response to the earned-settlement consultation raises the baseline wait for settlement from 5 to 10 years [@homeoffice2026earnedsettlement].",
+      "sources": [
+        "govuk2026skilledworker",
+        "homeoffice2026earnedsettlement"
+      ]
+    },
+    "foreign_land": {
+      "score": 9,
+      "note": "No nationality restriction on buying land in Scotland. The Land Reform (Scotland) Act 2025 adds obligations, prior notice and possible lotting only for holdings over 1,000 hectares [@lra2025scotland]. Crofts carry a duty to live within 32 km [@wikipedia2026crofting].",
+      "sources": [
+        "lra2025scotland",
+        "wikipedia2026crofting"
+      ]
+    },
+    "privacy": {
+      "score": 3,
+      "note": "Five Eyes member with bulk-interception powers under the Investigatory Powers Act (judgment, not researched this session).",
+      "sources": []
+    },
+    "healthcare_quality": {
+      "value": 90.5,
+      "year": 2016,
+      "unit": "HAQ index",
+      "note": null,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "English (Gaelic locally)",
+    "notes": "Easiest land, hardest residency of the English-speaking options."
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "wjp_rule_of_law": {
+      "value": null,
+      "rank": 8,
+      "rank_of": 143,
+      "year": 2026,
+      "note": "WJP 2026 country releases give ranks, not scores",
+      "sources": [
+        "wjp2026index"
+      ]
+    },
+    "wgi_political_stability": {
+      "value": 0.75,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": null,
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 7.594,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": null,
+      "sources": [
+        "pra2025ipri"
+      ]
+    },
+    "nuclear_weapons_state": false,
+    "alliances": "Neutral EU member, not in NATO [@wikipedia2026neutral] [@wikipedia2026nato]. No nuclear weapons.",
+    "nuclear_winter_food": {
+      "value": -97.4,
+      "value_47tg": -68.3,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2, 150 Tg case (Xia et al. 2022, Supplementary Table S2); not per-capita intake",
+      "note": null,
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022si"
+      ]
+    },
+    "residency": {
+      "score": 5,
+      "note": "Stamp 0 for persons of independent means: an individual income of EUR 50,000 a year, access to a lump sum comparable to the price of a house, private health insurance, no recourse to state benefits, certified by an Irish accountant; holders may not work [@irishimmigration2025retire]. Feasible for well-off retirees, not for working families.",
+      "sources": [
+        "irishimmigration2025retire"
+      ]
+    },
+    "foreign_land": {
+      "score": 9,
+      "note": "No nationality restriction on rural land was found (judgment; the statute history was not checked this session). Planning, not ownership, is the constraint.",
+      "sources": []
+    },
+    "privacy": {
+      "score": 5,
+      "note": "GDPR lead regulator for many US tech firms; EU law applies (judgment, not researched this session).",
+      "sources": []
+    },
+    "healthcare_quality": {
+      "value": 94.6,
+      "year": 2016,
+      "unit": "HAQ index",
+      "note": null,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "English (Irish in Gaeltacht areas)",
+    "notes": "Neutral, English-speaking, wet and green; famine exposure in the 150 Tg case is high in the model [@xia2022si]."
+  },
+  {
+    "code": "FO",
+    "name": "Faroe Islands",
+    "wjp_rule_of_law": {
+      "value": null,
+      "rank": null,
+      "rank_of": null,
+      "year": 2026,
+      "note": "Not covered by the WJP Rule of Law Index",
+      "sources": []
+    },
+    "wgi_political_stability": {
+      "value": null,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": "Not covered by WGI",
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": null,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": "Not covered by IPRI",
+      "sources": [
+        "pra2025ipri"
+      ]
+    },
+    "nuclear_weapons_state": false,
+    "alliances": "Self-governing part of the Kingdom of Denmark, outside the EU [@faroegov2026permits]; defence is Denmark's, a NATO founding member [@wikipedia2026nato]. No nuclear weapons.",
+    "nuclear_winter_food": {
+      "value": null,
+      "value_47tg": null,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2, 150 Tg case (Xia et al. 2022, Supplementary Table S2); not per-capita intake",
+      "note": "Not in the Xia et al. tables; Denmark is -97.4 at 47 Tg and -98.5 at 150 Tg, but the Faroes' fish-based food system is closer to Iceland's",
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022si"
+      ]
+    },
+    "residency": {
+      "score": 1,
+      "note": "Nordic citizens move freely; everyone else, EU citizens included, needs a work and residence permit, processed by the Danish Immigration Service with the Faroese Immigration Office [@faroegov2026permits]. In practice this means a Faroese job offer.",
+      "sources": [
+        "faroegov2026permits"
+      ]
+    },
+    "foreign_land": {
+      "score": 3,
+      "note": "A 2021 law requires foreign buyers to have personal or commercial ties to the Danish Kingdom: without government permission, a foreign national must have lived in the Kingdom for at least five years in total [@kvf2021propertyties].",
+      "sources": [
+        "kvf2021propertyties"
+      ]
+    },
+    "privacy": {
+      "score": 6,
+      "note": "Own data protection law; small jurisdiction (judgment, not researched this session).",
+      "sources": []
+    },
+    "healthcare_quality": {
+      "value": null,
+      "year": 2016,
+      "unit": "HAQ index",
+      "note": "Not reported separately; Denmark 92.1",
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "Faroese, Danish (English widely spoken)",
+    "notes": "Not covered by WJP, WGI, IPRI or the Xia tables; Faroese statistics sites were unreachable from this machine, so confidence is low."
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "wjp_rule_of_law": {
+      "value": null,
+      "rank": null,
+      "rank_of": null,
+      "year": 2026,
+      "note": "Not covered by the WJP Rule of Law Index",
+      "sources": []
+    },
+    "wgi_political_stability": {
+      "value": 1.12,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": null,
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 8.008,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": null,
+      "sources": [
+        "pra2025ipri"
+      ]
+    },
+    "nuclear_weapons_state": false,
+    "alliances": "Neutral under long-standing armed neutrality, recognised since the Congress of Vienna [@wikipedia2026neutral]; not EU or NATO. No nuclear weapons. A protected shelter place for every inhabitant is federal policy [@babs2025schutzbauten].",
+    "nuclear_winter_food": {
+      "value": -99.9,
+      "value_47tg": -75.5,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2, 150 Tg case (Xia et al. 2022, Supplementary Table S2); not per-capita intake",
+      "note": null,
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022si"
+      ]
+    },
+    "residency": {
+      "score": 2,
+      "note": "Non-EU nationals generally need an employer, or a cantonal retiree permit at the canton's discretion; details were not verified this session (judgment).",
+      "sources": []
+    },
+    "foreign_land": {
+      "score": 2,
+      "note": "Lex Koller: a non-EU national living in Switzerland without a C settlement permit may buy only a main residence at their actual place of residence without authorisation; non-residents need authorisation, holiday homes only in their own name, not through a company [@gr2025lexkoller] [@bj2026lexkollerfaq]. Farmland is further restricted to self-cultivating farmers under the rural land law (not verified this session).",
+      "sources": [
+        "gr2025lexkoller",
+        "bj2026lexkollerfaq"
+      ]
+    },
+    "privacy": {
+      "score": 6,
+      "note": "Outside the EU but with strong data protection; intelligence service law permits cable surveillance (judgment, not researched this session).",
+      "sources": []
+    },
+    "healthcare_quality": {
+      "value": 95.6,
+      "year": 2016,
+      "unit": "HAQ index",
+      "note": null,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "German, Romansh, Italian in Graubunden",
+    "notes": "All cantons levy a net wealth tax [@pwc2026swissother]. Highest IPRI score of the ten [@pra2025ipri]."
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "wjp_rule_of_law": {
+      "value": null,
+      "rank": 11,
+      "rank_of": 143,
+      "year": 2026,
+      "note": "WJP 2026 country releases give ranks, not scores",
+      "sources": [
+        "wjp2026index"
+      ]
+    },
+    "wgi_political_stability": {
+      "value": 0.53,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": null,
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 7.741,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": null,
+      "sources": [
+        "pra2025ipri"
+      ]
+    },
+    "nuclear_weapons_state": false,
+    "alliances": "Neutral EU member with neutrality guaranteed by its four former occupying powers and written into its constitution [@wikipedia2026neutral]; not NATO. No nuclear weapons.",
+    "nuclear_winter_food": {
+      "value": -100.0,
+      "value_47tg": -91.9,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2, 150 Tg case (Xia et al. 2022, Supplementary Table S2); not per-capita intake",
+      "note": null,
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022si"
+      ]
+    },
+    "residency": {
+      "score": 3,
+      "note": "Settlement permit, gainful employment excepted: quota-limited each year, monthly income in 2026 of EUR 2,616.78 for a single person or EUR 4,128.24 for a couple plus EUR 403.76 per child, German at A1 before arrival, and a lease or deed for housing [@migrationgvat2026settlement].",
+      "sources": [
+        "migrationgvat2026settlement"
+      ]
+    },
+    "foreign_land": {
+      "score": 2,
+      "note": "Salzburg's Land Transfer Act 2023: every transfer of agricultural or forest land needs consent, normally given only for transfer to a working farmer; non-EU foreigners need separate consent, available only for a few purposes such as permanently establishing a business [@ris2025sbggvg].",
+      "sources": [
+        "ris2025sbggvg"
+      ]
+    },
+    "privacy": {
+      "score": 6,
+      "note": "GDPR applies (judgment, not researched this session).",
+      "sources": []
+    },
+    "healthcare_quality": {
+      "value": 93.9,
+      "year": 2016,
+      "unit": "HAQ index",
+      "note": null,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "German",
+    "notes": "Top income tax 55% above EUR 1 million and 50% from EUR 104,859 [@pwc2026austria]."
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "wjp_rule_of_law": {
+      "value": null,
+      "rank": 27,
+      "rank_of": 143,
+      "year": 2026,
+      "note": "WJP 2026 country releases give ranks, not scores",
+      "sources": [
+        "wjp2026index"
+      ]
+    },
+    "wgi_political_stability": {
+      "value": 0.7,
+      "year": 2025,
+      "unit": "estimate, -2.5 to 2.5",
+      "note": null,
+      "sources": [
+        "worldbank2026wgi"
+      ]
+    },
+    "property_rights": {
+      "value": 7.102,
+      "year": 2025,
+      "unit": "IPRI 0-10",
+      "note": null,
+      "sources": [
+        "pra2025ipri"
+      ]
+    },
+    "nuclear_weapons_state": false,
+    "alliances": "NATO founding member (1949) [@wikipedia2026nato]; EU and Schengen. No nuclear weapons and no nuclear-sharing role [@wikipedia2026nuclearsharing].",
+    "nuclear_winter_food": {
+      "value": -96.5,
+      "value_47tg": -62.0,
+      "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2, 150 Tg case (Xia et al. 2022, Supplementary Table S2); not per-capita intake",
+      "note": null,
+      "sources": [
+        "xia2022nuclearwinter",
+        "xia2022si"
+      ]
+    },
+    "residency": {
+      "score": 8,
+      "note": "The D7 passive-income visa needs income at the minimum wage, EUR 920 a month in 2026, plus EUR 11,040 in savings for one person; holders may work once the card is issued (secondary source; official AIMA and MNE pages were unreachable) [@portugalist2026d7]. Naturalisation is moving from 5 to 10 years for most non-EU nationals under a 2025 to 2026 reform [@chambers2026ptnationality].",
+      "sources": [
+        "portugalist2026d7",
+        "chambers2026ptnationality"
+      ]
+    },
+    "foreign_land": {
+      "score": 9,
+      "note": "No restriction on foreign buyers was found (judgment; not checked against statute this session). Rural construction rules, not ownership, are the limit.",
+      "sources": []
+    },
+    "privacy": {
+      "score": 6,
+      "note": "GDPR applies (judgment, not researched this session).",
+      "sources": []
+    },
+    "healthcare_quality": {
+      "value": 85.7,
+      "year": 2016,
+      "unit": "HAQ index",
+      "note": null,
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "language": "Portuguese",
+    "notes": "The easiest legal door in Europe for a US group, in the region with the worst wildfire record."
+  }
+]

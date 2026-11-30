@@ -1,0 +1,129 @@
+import "server-only";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { ROOT } from "./repo";
+
+export interface ResearchDoc {
+  /** Path under research/ without .md, e.g. "threats/ai". */
+  slug: string;
+  group: string;
+  title: string;
+  /** The opening paragraph as plain text. */
+  intro: string;
+  /** The body without its title line. */
+  body: string;
+  headings: { id: string; text: string }[];
+  words: number;
+  citations: number;
+  /** "Evidence as of", "Current as of" or similar, if the write-up states one. */
+  asOf: string | null;
+}
+
+const GROUPS: [RegExp, string, number][] = [
+  [/^threats\//, "Threats", 1],
+  [/^sites?\b|^site-/, "Where", 2],
+  [/^village|^infrastructure|^capacity|^costs/, "The village", 3],
+  [/^legal|^bitcoin|^treasury|^finance/, "Law and money", 4],
+  [/^precedents|^redteam|^method/, "Lessons and checks", 5],
+];
+export const groupOrder = (g: string) => GROUPS.find(([, name]) => name === g)?.[2] ?? 9;
+
+/** What each write-up is for, in a sentence or two, for the research index. */
+const SUMMARY: Record<string, string> = {
+  "threats/ai":
+    "What advanced AI, and the quantum computers arriving alongside it, could do to the world and to a village of 10 to 100 people, and which of those dangers are already measurable.",
+  "threats/bio":
+    "Natural and engineered pandemics, and why disease is the threat where a small, well-run village that can close its doors has the most real leverage.",
+  "threats/natural-social":
+    "Earthquakes, eruptions, fire, flood, a changing climate, failing harvests and the social strains that follow them, with how much each depends on where a village stands.",
+  "sites/nae":
+    "The candidate regions in the northeastern and Great Lakes United States and eastern Canada, scored on land, water, soil, law, climate and community.",
+  "sites/eu":
+    "The candidate regions across the Nordic countries, the British Isles, the Alps and Portugal, scored on land, water, soil, law, climate and residency.",
+  "bitcoin-contracts":
+    "Every financial arrangement the village needs, with Bitcoin at the centre, and an honest line between what Bitcoin script enforces and what only a court can.",
+  "legal-governance":
+    "A land trust that owns the land forever, a cooperative that runs the village, and a charter both can be held to: the structure, its law, and where a lawyer must decide.",
+  precedents:
+    "Earlier attempts at small self-reliant communities, from religious colonies to modern ecovillages, and what separated the ones that lasted from the ones that did not.",
+};
+
+const plain = (md: string) =>
+  md
+    .replace(/\[@[^\]]+\]/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_`]/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,;:])/g, "$1")
+    .trim();
+
+/** Heading ids, the same as the Markdown component makes them. */
+function slugOf(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .slice(0, 80);
+}
+
+function walk(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
+    const p = path.join(dir, name);
+    if (name === "sources") return [];
+    if (statSync(p).isDirectory()) return walk(p);
+    return name.endsWith(".md") ? [p] : [];
+  });
+}
+
+function parse(file: string): ResearchDoc {
+  const slug = path.relative(path.join(ROOT, "research"), file).replace(/\.md$/, "");
+  const text = readFileSync(file, "utf8");
+  const title = /^#\s+(.+)$/m.exec(text)?.[1]?.trim() ?? slug;
+  // Drop the title, and the provenance line under it: the page header says the same.
+  const body = text
+    .replace(/^#\s+.+\n/m, "")
+    .replace(/^\s*\*?Research track:[^\n]*(\n[^\n]+)*\n/i, "");
+  const paragraphs = body
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter((p) => p && !p.startsWith("#") && !p.startsWith("|") && !p.startsWith("-"));
+  // The first paragraph written for a reader: not the provenance line, not a note about files.
+  const forReader = (p: string) =>
+    !/^[*_>]/.test(p) &&
+    !/^(Research track|This track)/i.test(p) &&
+    !/data\/|research\/|SCHEMA|\.json|\.csv/.test(p);
+  const prose = (p: string) =>
+    p.length > 120 && /^[A-Z][a-z]/.test(p) && !/\n\s*(-|\d+\.)\s/.test(p);
+  const intro =
+    SUMMARY[slug] ?? plain(paragraphs.find((p) => forReader(p) && prose(p)) ?? paragraphs[0] ?? "");
+  const headings = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => {
+    const t = plain(m[1] as string);
+    return { id: slugOf(t), text: t };
+  });
+  const asOf =
+    /(?:as of|current as of|evidence as of)\s+(\d{4}-\d{2}(?:-\d{2})?)/i.exec(text)?.[1] ?? null;
+  const citations = new Set([...text.matchAll(/@([a-z0-9][a-z0-9_-]*)/g)].map((m) => m[1])).size;
+  return {
+    slug,
+    group: GROUPS.find(([re]) => re.test(slug))?.[1] ?? "Research",
+    title,
+    intro,
+    body,
+    headings,
+    words: plain(body).split(" ").length,
+    citations,
+    asOf,
+  };
+}
+
+let cache: ResearchDoc[] | undefined;
+export function researchDocs(): ResearchDoc[] {
+  cache ??= walk(path.join(ROOT, "research"))
+    .map(parse)
+    .sort((a, b) => groupOrder(a.group) - groupOrder(b.group) || a.title.localeCompare(b.title));
+  return cache;
+}
+
+export const readingMinutes = (words: number) => Math.max(1, Math.round(words / 230));

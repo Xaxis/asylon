@@ -1,0 +1,1692 @@
+[
+  {
+    "id": "is-north",
+    "admin_area": "Akureyri, Eyjafjardarsveit and Horgarsveit municipalities, Northeast Region",
+    "towns": "Akureyri, Dalvik, Hrafnagil",
+    "pop_density": {
+      "value": 1.4,
+      "unit": "people/km2",
+      "note": "Iceland outside the capital region (NUTS3 IS002); the Eyjafjordur farm valleys are denser near Akureyri",
+      "sources": [
+        "eurostat2026density"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 5,
+      "unit": "km",
+      "note": "Akureyri Hospital, regional hospital with emergency department. Distance is an estimate from the representative point",
+      "sources": [
+        "wikipedia2026akureyrihospital"
+      ],
+      "date": null
+    },
+    "land_cost": {
+      "low": null,
+      "high": null,
+      "unit": "USD/acre",
+      "note": "No farmland price statistics or reachable listings were found; Icelandic farm listings sell whole farms with quotas and buildings. Unknown.",
+      "date": "2026-11",
+      "sources": []
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 4,
+      "note": "Thin volcanic soils on valley floors used mainly for hay and dairy; vegetables need greenhouses or built beds. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 9,
+      "note": "Largely treeless farmland and moor; grass fires occur but large wildfire is rare. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "flood_landslide": {
+      "score": 6,
+      "note": "Snow avalanches and debris flows threaten steep fjord slopes and some access roads; valley floors away from gullies are safer. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 8,
+      "note": "Fjord head far inside a long fjord; local earthquake or landslide waves are possible but rare. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "seismic_note": "North Iceland sits beside the Tjornes Fracture Zone, an offshore transform zone that produces occasional damaging earthquakes along the coast; inland farms are less exposed. Qualitative only.",
+    "volcanic_note": "Eyjafjordur lies outside the active volcanic zones, which run some tens of km to the east (Krafla, Askja). Ash fall from any Icelandic eruption depends on wind; lava is not a realistic threat to the valley.",
+    "water": {
+      "score": 9,
+      "note": "Snowmelt rivers, springs and groundwater are plentiful year-round. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 7,
+      "note": "Water on private land is used by the landowner for farm purposes; licensing details were not verified. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 6,
+      "note": "Farm hydro has a long history in Iceland; licensing thresholds were not verified this session. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "building": {
+      "score": 5,
+      "note": "Municipal building permits and national building regulations apply; geothermal or hydro-supplied houses off the grid are feasible. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 4,
+      "note": "Clustered housing on farmland needs a change to the municipal land-use plan; small municipalities may welcome settlers but the process is formal. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tax": {
+      "score": 4,
+      "note": "Top combined income tax 46.29% (state 31.35% plus municipal up to 14.94%), capital income 22% [@pwc2026iceland].",
+      "sources": [
+        "pwc2026iceland"
+      ]
+    },
+    "firearms": {
+      "score": 3,
+      "note": "Licensed long guns for hunting; self-defence is not a recognised reason. Legal context only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "community": {
+      "score": 7,
+      "note": "Small farming communities, a university town in Akureyri and a nationwide volunteer search-and-rescue culture. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "resupply": {
+      "score": 9,
+      "note": "Akureyri, the largest town outside the capital region, with airport and port, is minutes away. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 9,
+      "note": "Akureyri Hospital is close [@wikipedia2026akureyrihospital]; Iceland had the world's highest HAQ index in 2016 [@gbd2018haq].",
+      "sources": [
+        "wikipedia2026akureyrihospital",
+        "gbd2018haq"
+      ]
+    },
+    "climate_2075": {
+      "score": 6,
+      "note": "Warming should lengthen the short hay season, but an AMOC collapse would hit Iceland first; the government now treats it as a national-security risk [@reuters2025icelandamoc]. Model collapses cool the northern North Atlantic sharply [@vanwesten2024amoc] [@drijfhout2025amoc].",
+      "sources": [
+        "reuters2025icelandamoc",
+        "vanwesten2024amoc",
+        "drijfhout2025amoc"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Best modelled food security of any European candidate in a nuclear winter: Iceland has zero starvation deaths in every Xia et al. scenario [@xia2022si]",
+      "Geothermal heat, hydro and fish: energy and protein without imports",
+      "Highest healthcare quality score in the world (2016) [@gbd2018haq]",
+      "Mid-Atlantic island far from continental front lines"
+    ],
+    "weaknesses": [
+      "No residency path for ordinary US citizens: work permits require an Icelandic job offer [@island2026workpermit]",
+      "Land ownership follows domicile; non-domiciled non-EEA buyers need ministerial permission [@govis2026realproperty]",
+      "Short, cool growing season; AMOC collapse is a direct threat [@reuters2025icelandamoc]",
+      "Small, import-dependent economy for machinery, fuel and grain (judgment)"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Eyjafjardarsveit (Eyjafjordur valley south of Akureyri)",
+        "why": "The best dairy farmland in the north, sheltered inland valley, 15 to 30 minutes from the hospital and airport"
+      },
+      {
+        "name": "Horgardalur (Horgarsveit)",
+        "why": "Side valley with farms and steep streams for micro hydro, close to Akureyri"
+      },
+      {
+        "name": "Fnjoskadalur",
+        "why": "Birch woodland valley east of the fjord, firewood and shelter, through the Vadlaheidi tunnel to Akureyri"
+      },
+      {
+        "name": "Svarfadardalur (Dalvik)",
+        "why": "Farm valley with its own small town and harbour, more isolated"
+      }
+    ],
+    "micro_hydro_note": "Steep side streams with high head are common; farm plants of tens of kW have a long tradition in Iceland. Winter ice and low winter flow on small streams mean intakes must be buried or protected; geothermal supplies heat in some valleys."
+  },
+  {
+    "id": "no-vestland",
+    "admin_area": "Sogndal, Luster, Aurland and Vik municipalities, Vestland county",
+    "towns": "Sogndal, Leikanger, Gaupne, Laerdal",
+    "pop_density": {
+      "value": null,
+      "unit": "people/km2",
+      "note": "Vestland county was not returned by the Eurostat query; the inner Sogn valleys are sparsely settled. Unknown here.",
+      "sources": [],
+      "date": null
+    },
+    "hospital": {
+      "value": 100,
+      "unit": "km",
+      "note": "Forde Central Hospital is the main acute hospital for the former Sogn og Fjordane county [@wikipedia2026forde]; road distance from Sogndal is an estimate, about 1.5 to 2 hours. Smaller local hospitals exist nearer (not verified).",
+      "sources": [
+        "wikipedia2026forde"
+      ],
+      "date": null
+    },
+    "land_cost": {
+      "low": null,
+      "high": null,
+      "unit": "USD/acre",
+      "note": "Statistics Norway reports the average price of agricultural properties sold on the open market in Vestland at NOK 3,080,000 in 2025 (about USD 316000 per property at ECB reference rates of 2026-11-27 [@ecb2026fx]) [@ssb2026farmprices]. Area is not reported, so a per-acre figure is not given.",
+      "date": "2025",
+      "sources": [
+        "ssb2026farmprices",
+        "ecb2026fx"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 5,
+      "note": "Narrow alluvial and moraine valley floors; the inner Sogn fjord is a known fruit-growing district. Good but scarce flat land. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 8,
+      "note": "Wet coastal climate; drought-year fires in pine and heath are possible. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "flood_landslide": {
+      "score": 3,
+      "note": "Rockfall, debris flow and snow avalanches threaten steep slopes, and roads run along the fjord and through tunnels; whole-valley exposure. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 6,
+      "note": "Rockslide-generated waves are a known fjord hazard in Norway; Sogn-specific mapping was not checked. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "seismic_note": "Low to moderate intraplate seismicity in western Norway; earthquakes are rarely damaging. Qualitative only.",
+    "volcanic_note": "No volcanoes. Ash from a large Icelandic eruption can reach Norway with westerly winds.",
+    "water": {
+      "score": 10,
+      "note": "Among the wettest districts in Europe, with glacier-fed rivers and countless streams. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 7,
+      "note": "Landowners hold rights to water on their land; withdrawals that cut flow below ordinary low flow always need a licence, and groundwater above 100 m3 a day must be reported [@nve2026konsesjonsplikt].",
+      "sources": [
+        "nve2026konsesjonsplikt"
+      ]
+    },
+    "hydro_permit": {
+      "score": 7,
+      "note": "NVE assesses whether a watercourse measure could appreciably harm public interests; minor schemes can be handled under the planning act instead of a full licence [@nve2026konsesjonsplikt]. Norway has a large small-hydro sector.",
+      "sources": [
+        "nve2026konsesjonsplikt"
+      ]
+    },
+    "building": {
+      "score": 4,
+      "note": "National building code with municipal approval; self-build is possible but inspected. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 2,
+      "note": "Rural land is zoned for agriculture, nature and outdoor life; cultivated land is protected and farm division needs consent [@lovdata2025jordlova]; concession is generally refused where co-ownership increases [@lovdata2025konsesjonsloven]. A 30-household cluster would need a zoning plan.",
+      "sources": [
+        "lovdata2025jordlova",
+        "lovdata2025konsesjonsloven"
+      ]
+    },
+    "tax": {
+      "score": 3,
+      "note": "22% general income tax plus bracket tax, 25% VAT, and municipal plus state net wealth tax [@pwc2026norway] [@pwc2026norwayother].",
+      "sources": [
+        "pwc2026norway",
+        "pwc2026norwayother"
+      ]
+    },
+    "firearms": {
+      "score": 3,
+      "note": "Licensed hunting and sport firearms; self-defence is not an accepted reason. Legal context only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "community": {
+      "score": 7,
+      "note": "Strong cooperative and volunteer tradition (dugnad), farm and fruit culture, Norwegian language expected. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "resupply": {
+      "score": 7,
+      "note": "Sogndal is a small regional centre with a regional airport; larger cities are 3 to 5 hours away by road. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 4,
+      "note": "The main acute hospital is roughly 1.5 to 2 hours away (estimate) [@wikipedia2026forde]; Norway's HAQ was 96.6 in 2016 [@gbd2018haq].",
+      "sources": [
+        "wikipedia2026forde",
+        "gbd2018haq"
+      ]
+    },
+    "climate_2075": {
+      "score": 7,
+      "note": "Warming lengthens the season; heavier rain raises slide risk. AMOC collapse in models cools western Norway fastest: February in Bergen by about 3.5 C per decade during a collapse [@vanwesten2024amoc].",
+      "sources": [
+        "vanwesten2024amoc"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Abundant water and some of the best micro-hydro terrain in Europe",
+      "Strong, stable state and rule of law (WJP rank 2 of 143 in 2026) [@wjp2026index]",
+      "Deep fjord valleys give shelter and isolation"
+    ],
+    "weaknesses": [
+      "No residency route without a job or a viable business [@udi2026work]",
+      "Concession, co-ownership and farmland rules make a 30-household village very hard [@lovdata2025konsesjonsloven]",
+      "Slides, rockfall and avalanche exposure along roads",
+      "Far from a full hospital"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Luster (Gaupne, Jostedalen side valleys)",
+        "why": "Farm valleys with glacier rivers and steep side streams for micro hydro; check avalanche maps"
+      },
+      {
+        "name": "Sogndal (Kaupanger, Fjaerland)",
+        "why": "Fruit and dairy farms near the regional airport and services"
+      },
+      {
+        "name": "Leikanger and Hermansverk",
+        "why": "South-facing fjord slopes with orchards and the longest season in Sogn"
+      }
+    ],
+    "micro_hydro_note": "Excellent: high-head streams with heavy precipitation and glacier melt; summer peak, low winter flow and ice on small streams. Norway has thousands of small private hydro plants; NVE decides whether a scheme needs a licence [@nve2026konsesjonsplikt]."
+  },
+  {
+    "id": "no-trondelag",
+    "admin_area": "Steinkjer, Snasa, Inderoy, Verdal and Levanger municipalities, Trondelag county",
+    "towns": "Steinkjer, Levanger, Verdal, Snasa",
+    "pop_density": {
+      "value": 12.3,
+      "unit": "people/km2",
+      "note": "Trondelag county as a whole (NUTS3 NO060)",
+      "sources": [
+        "eurostat2026density"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 45,
+      "unit": "km",
+      "note": "Levanger Hospital, acute hospital for Nord-Trondelag [@wikipedia2026levanger]; distance from Steinkjer is an estimate. St. Olavs in Trondheim is the university hospital further south.",
+      "sources": [
+        "wikipedia2026levanger"
+      ],
+      "date": null
+    },
+    "land_cost": {
+      "low": null,
+      "high": null,
+      "unit": "USD/acre",
+      "note": "Statistics Norway: average price of agricultural properties sold on the open market in Trondelag NOK 3,340,000 in 2025 (about USD 343000 per property at ECB reference rates of 2026-11-27 [@ecb2026fx]) [@ssb2026farmprices]. Area is not reported, so a per-acre figure is not given.",
+      "date": "2025",
+      "sources": [
+        "ssb2026farmprices",
+        "ecb2026fx"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 7,
+      "note": "Marine clay lowlands around the Trondheimsfjord are among Norway's best grain and dairy land. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 8,
+      "note": "Moist boreal climate; forest fires are occasional. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "flood_landslide": {
+      "score": 5,
+      "note": "Marine clays include quick clay that can fail suddenly; sites must be checked against NVE quick-clay maps. River floods along the valley floors. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 9,
+      "note": "Inland of the fjord; only shoreline sites face slide-generated waves. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "seismic_note": "Low seismicity. Qualitative only.",
+    "volcanic_note": "No volcanoes; distant Icelandic ash is the only volcanic hazard.",
+    "water": {
+      "score": 9,
+      "note": "Rivers, lakes and reliable rainfall. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 7,
+      "note": "As for Norway generally: landowner rights, with licences when flow falls below ordinary low flow [@nve2026konsesjonsplikt].",
+      "sources": [
+        "nve2026konsesjonsplikt"
+      ]
+    },
+    "hydro_permit": {
+      "score": 7,
+      "note": "NVE licensing assessment; small schemes are common [@nve2026konsesjonsplikt].",
+      "sources": [
+        "nve2026konsesjonsplikt"
+      ]
+    },
+    "building": {
+      "score": 4,
+      "note": "National building code with municipal approval. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 2,
+      "note": "Same barriers as all of Norway: agricultural zoning, protection of cultivated land [@lovdata2025jordlova] and concession rules on co-ownership [@lovdata2025konsesjonsloven].",
+      "sources": [
+        "lovdata2025jordlova",
+        "lovdata2025konsesjonsloven"
+      ]
+    },
+    "tax": {
+      "score": 3,
+      "note": "As Norway: 22% general income tax plus bracket tax and a net wealth tax [@pwc2026norway] [@pwc2026norwayother].",
+      "sources": [
+        "pwc2026norway",
+        "pwc2026norwayother"
+      ]
+    },
+    "firearms": {
+      "score": 3,
+      "note": "Licensed hunting firearms common; no self-defence reason. Legal context only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "community": {
+      "score": 7,
+      "note": "Farming district with cooperative traditions; Norwegian language expected. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "resupply": {
+      "score": 9,
+      "note": "Steinkjer and Levanger are towns on the E6 and the railway; Trondheim airport at Vaernes is about an hour away. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 7,
+      "note": "Acute hospital at Levanger, roughly 40 to 50 minutes (estimate) [@wikipedia2026levanger].",
+      "sources": [
+        "wikipedia2026levanger"
+      ]
+    },
+    "climate_2075": {
+      "score": 7,
+      "note": "Longer growing season expected with warming; AMOC tail risk as for all Norway [@drijfhout2025amoc].",
+      "sources": [
+        "drijfhout2025amoc"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Good farmland on marine clays",
+      "Road, rail and airport access",
+      "Strong state and services"
+    ],
+    "weaknesses": [
+      "Same Norwegian residency and land-concession barriers [@udi2026work] [@lovdata2025konsesjonsloven]",
+      "Quick-clay landslide hazard on clay lowlands",
+      "Norway's principal air base, Orland, sits at the mouth of the Trondheimsfjord [@wikipedia2026orland] and US Marine Corps equipment is prepositioned around Vaernes [@wikipedia2026vaernes]; both are plausible wartime targets"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Snasa",
+        "why": "Large, quiet inland municipality with farms, forest and lakes, further from the coast and the E6 corridor"
+      },
+      {
+        "name": "Inderoy",
+        "why": "Peninsula farmland with a strong local food culture, close to Steinkjer"
+      },
+      {
+        "name": "Verdal upper valley (Vera, Vuku)",
+        "why": "Farm and forest valley with streams toward the Swedish border; check quick-clay maps"
+      }
+    ],
+    "micro_hydro_note": "Moderate: rolling farmland has low head, but side valleys toward the mountains have usable streams. Spring snowmelt peak, winter ice. Licensing as for Norway [@nve2026konsesjonsplikt]."
+  },
+  {
+    "id": "se-jamtland",
+    "admin_area": "Ostersund, Krokom, Are and Berg municipalities, Jamtland county",
+    "towns": "Ostersund, Krokom, Are, Svenstavik",
+    "pop_density": {
+      "value": 2.7,
+      "unit": "people/km2",
+      "note": "Jamtland county (NUTS3 SE322)",
+      "sources": [
+        "eurostat2026density"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 3,
+      "unit": "km",
+      "note": "Ostersund Hospital, the county hospital, is in Ostersund (not verified this session); distance is an estimate from the town-centre point.",
+      "sources": [],
+      "date": null
+    },
+    "land_cost": {
+      "low": 637,
+      "high": 1199,
+      "unit": "USD/acre",
+      "note": "Eurostat 2024 regional prices for Mellersta Norrland (Jamtland and Vasternorrland): permanent pasture SEK 16,100/ha, arable SEK 30,300/ha [@eurostat2026landprices], converted at ECB reference rates of 2026-11-27 [@ecb2026fx]. Forest land is priced separately and was not retrieved.",
+      "date": "2024",
+      "sources": [
+        "eurostat2026landprices",
+        "ecb2026fx"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 6,
+      "note": "The Storsjon lake plain around Ostersund is the county's farming core; elsewhere forest soils. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 7,
+      "note": "Boreal forest; Sweden's 2018 fire season needed EU assistance [@wikipedia2026mcf]. Occasional rather than frequent large fires.",
+      "sources": [
+        "wikipedia2026mcf"
+      ]
+    },
+    "flood_landslide": {
+      "score": 8,
+      "note": "Spring floods along rivers; little slope hazard on the lake plain. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland.",
+      "sources": []
+    },
+    "seismic_note": "Very low seismicity. Qualitative only.",
+    "volcanic_note": "No volcanoes.",
+    "water": {
+      "score": 9,
+      "note": "Great Lake Storsjon, rivers and groundwater. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 6,
+      "note": "Water works in Sweden generally need notification or a permit under the Environmental Code; details not verified. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 3,
+      "note": "Sweden's environmental courts make new hydro, even small, slow and costly to permit. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "building": {
+      "score": 6,
+      "note": "Building permit from the municipality; outside detailed plans, scattered houses are often allowed, and shoreline protection limits building near water. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 5,
+      "note": "A cluster of many homes normally needs a detailed plan; companies buying farmland from private sellers need an acquisition permit [@riksdagen2026jordforvarvslag].",
+      "sources": [
+        "riksdagen2026jordforvarvslag"
+      ]
+    },
+    "tax": {
+      "score": 3,
+      "note": "2026: average municipal income tax 32% plus 20% national tax above SEK 643,000; capital income 30% [@pwc2026sweden].",
+      "sources": [
+        "pwc2026sweden"
+      ]
+    },
+    "firearms": {
+      "score": 3,
+      "note": "Licensed hunting firearms are common; self-defence is not a reason; rules were tightened after 2025. Legal context only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "community": {
+      "score": 6,
+      "note": "Sparse rural communities with hunting, forestry and village associations; total-defence preparedness culture renewed with the 2024 booklet [@mcf2026booklet].",
+      "sources": [
+        "mcf2026booklet"
+      ]
+    },
+    "resupply": {
+      "score": 9,
+      "note": "Ostersund is a regional town with an airport and rail. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 9,
+      "note": "County hospital in Ostersund (not verified this session); Sweden HAQ 95.5 in 2016 [@gbd2018haq].",
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "climate_2075": {
+      "score": 8,
+      "note": "Warming lengthens a short inland season; inland position limits AMOC exposure compared with the coast. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Very cheap agricultural land by European standards [@eurostat2026landprices]",
+      "Very low density with a full town nearby",
+      "No nationality restriction on land [@riksdagen2026jordforvarvslag]",
+      "National preparedness culture [@mcf2026booklet]"
+    ],
+    "weaknesses": [
+      "Residency only through self-employment or work [@migrationsverket2025selfemployed]",
+      "Hard hydro permitting",
+      "Long dark winters, short season"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Storsjobygden (Brunflo, Lit, Hallen)",
+        "why": "The lake-plain farmland around Storsjon, close to Ostersund's hospital and airport"
+      },
+      {
+        "name": "Krokom (Alsen, Nalden)",
+        "why": "Farm villages north-west of Ostersund with lakes and forest"
+      },
+      {
+        "name": "Berg (Myssjo, Oviken)",
+        "why": "Southern lake shore farmland, cheaper and quieter"
+      }
+    ],
+    "micro_hydro_note": "Rivers are large and permitting is the barrier, not water. Small streams from the fells have head; spring melt peak and winter ice."
+  },
+  {
+    "id": "fi-savo",
+    "admin_area": "Kuopio, Siilinjarvi and Tuusniemi municipalities, North Savo (Pohjois-Savo)",
+    "towns": "Kuopio, Siilinjarvi, Nilsia",
+    "pop_density": {
+      "value": 14.5,
+      "unit": "people/km2",
+      "note": "North Savo region (NUTS3 FI1D2)",
+      "sources": [
+        "eurostat2026density"
+      ],
+      "date": "2022"
+    },
+    "hospital": {
+      "value": 3,
+      "unit": "km",
+      "note": "Kuopio University Hospital [@wikipedia2026kys]; distance is an estimate from the city point.",
+      "sources": [
+        "wikipedia2026kys"
+      ],
+      "date": null
+    },
+    "land_cost": {
+      "low": 2431,
+      "high": 2431,
+      "unit": "USD/acre",
+      "note": "Single value (low and high equal): Eurostat 2024 arable land price for Pohjois- ja Ita-Suomi, EUR 5,482/ha (national EUR 8,670) [@eurostat2026landprices], converted at ECB reference rates of 2026-11-27 [@ecb2026fx]. Forest land was not retrieved.",
+      "date": "2024",
+      "sources": [
+        "eurostat2026landprices",
+        "ecb2026fx"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 6,
+      "note": "Glacial till and clay fields among lakes and forest; dairy and grass farming. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 8,
+      "note": "Boreal forest with an effective rescue service; large fires are uncommon. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "flood_landslide": {
+      "score": 9,
+      "note": "Low relief; lake levels rise in spring. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland.",
+      "sources": []
+    },
+    "seismic_note": "Very low seismicity. Qualitative only.",
+    "volcanic_note": "No volcanoes.",
+    "water": {
+      "score": 9,
+      "note": "Lakeland with abundant surface and groundwater. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 6,
+      "note": "Water permits come from the regional permitting authority; details not verified. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 4,
+      "note": "Low relief gives little head; any dam needs a water permit. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "building": {
+      "score": 6,
+      "note": "Municipal building permit; rural building outside plans is possible with planning-need consideration. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 5,
+      "note": "Clusters normally need a local detailed plan; shoreline plans govern lake frontage. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tax": {
+      "score": 3,
+      "note": "National progressive tax plus municipal tax of 4.70% to 10.90% [@pwc2026finland].",
+      "sources": [
+        "pwc2026finland"
+      ]
+    },
+    "firearms": {
+      "score": 3,
+      "note": "Hunting licences widespread; self-defence not a reason. Legal context only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "community": {
+      "score": 8,
+      "note": "Strong preparedness culture: the authorities' 72-hour household standard [@72tuntia2026]; volunteer fire brigades and village talkoot work. Finnish language matters.",
+      "sources": [
+        "72tuntia2026"
+      ]
+    },
+    "resupply": {
+      "score": 10,
+      "note": "Kuopio is a city with an airport and rail. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 10,
+      "note": "University hospital in Kuopio [@wikipedia2026kys]; Finland HAQ 95.9 in 2016 [@gbd2018haq].",
+      "sources": [
+        "wikipedia2026kys",
+        "gbd2018haq"
+      ]
+    },
+    "climate_2075": {
+      "score": 8,
+      "note": "Warming lengthens the season; continental position buffers AMOC effects compared with Atlantic coasts. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Cheap land [@eurostat2026landprices]",
+      "University hospital and city services",
+      "Best civil-defence culture in Europe [@72tuntia2026]"
+    ],
+    "weaknesses": [
+      "Every non-EU purchase is screened by the Ministry of Defence [@finlex2025kiinteistonhankinta]",
+      "Kuopio airport shares runways with the Karelia Air Command [@wikipedia2026kuopioairport], a likely military target",
+      "Closer to Russia than any other candidate",
+      "Low hydro head"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Tuusniemi",
+        "why": "Quiet lake and forest municipality east of Kuopio, cheaper land, farther from the air base"
+      },
+      {
+        "name": "Nilsia (Kuopio north-east)",
+        "why": "Hills with some head for small hydro, farmland and forest"
+      },
+      {
+        "name": "Rautavaara or Vierema",
+        "why": "More remote North Savo municipalities with low density; longer hospital drive"
+      }
+    ],
+    "micro_hydro_note": "Poor: lakeland rivers have little head. Rapids exist between lakes but are often protected; solar plus wood and biomass fit better."
+  },
+  {
+    "id": "uk-sco-highlands",
+    "admin_area": "Sutherland, Highland Council area",
+    "towns": "Lairg, Bonar Bridge, Golspie, Dornoch",
+    "pop_density": {
+      "value": 7.4,
+      "unit": "people/km2",
+      "note": "Caithness and Sutherland and Ross and Cromarty (NUTS3 UKM61); Sutherland itself is much emptier",
+      "sources": [
+        "eurostat2026density"
+      ],
+      "date": "2018"
+    },
+    "hospital": {
+      "value": 85,
+      "unit": "km",
+      "note": "Raigmore Hospital, Inverness, the main acute hospital for the Highlands [@wikipedia2026raigmore]; distance from Lairg is an estimate. Small community hospitals are closer (not verified).",
+      "sources": [
+        "wikipedia2026raigmore"
+      ],
+      "date": null
+    },
+    "land_cost": {
+      "low": null,
+      "high": null,
+      "unit": "USD/acre",
+      "note": "Scottish hill-land survey prices could not be retrieved this session (search budget exhausted). Unknown.",
+      "date": "2026-11",
+      "sources": []
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 3,
+      "note": "Peat and thin acidic soils over much of Sutherland; crofts improve small in-bye fields. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 6,
+      "note": "Moorland and heather fires are frequent in dry springs; recent Highland fires were large. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "flood_landslide": {
+      "score": 7,
+      "note": "River floods in straths; few slope hazards on gentle ground. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 9,
+      "note": "Inland strath sites are safe; coasts face distant North Atlantic events only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "seismic_note": "Low seismicity. Qualitative only.",
+    "volcanic_note": "No volcanoes; Icelandic ash can reach Scotland.",
+    "water": {
+      "score": 10,
+      "note": "High rainfall, lochs and rivers. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 7,
+      "note": "SEPA regulates abstraction under a tiered authorisation system; small domestic use is light-touch (not verified this session). Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 5,
+      "note": "Small hydro needs SEPA authorisation and planning permission; many Highland schemes exist. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "building": {
+      "score": 6,
+      "note": "Scottish building warrants and planning permission; remote self-build is common in the Highlands. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 4,
+      "note": "New clustered homes in open countryside need planning permission against national and Highland policy; Scotland has no equivalent of Wales's One Planet Development route [@wikipedia2026lammas] (judgment on the absence).",
+      "sources": [
+        "wikipedia2026lammas"
+      ]
+    },
+    "tax": {
+      "score": 4,
+      "note": "UK rates of 20/40/45% for savings and dividends, with Scottish Income Tax bands on other income [@pwc2026uk].",
+      "sources": [
+        "pwc2026uk"
+      ]
+    },
+    "firearms": {
+      "score": 2,
+      "note": "UK certificates for sporting use only; self-defence is not a reason. Legal context only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "community": {
+      "score": 6,
+      "note": "Crofting townships with shared grazings and a duty to live near the croft [@wikipedia2026crofting]; English-speaking; depopulating.",
+      "sources": [
+        "wikipedia2026crofting"
+      ]
+    },
+    "resupply": {
+      "score": 5,
+      "note": "Lairg is a village; towns of 5,000 or more (Inverness) are well over an hour away. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 4,
+      "note": "Full hospital about 1 to 1.5 hours away (estimate) [@wikipedia2026raigmore].",
+      "sources": [
+        "wikipedia2026raigmore"
+      ]
+    },
+    "climate_2075": {
+      "score": 6,
+      "note": "Mild, wet maritime climate likely to stay farmable with warming, but an AMOC collapse would cool north-west Europe strongly [@drijfhout2025amoc].",
+      "sources": [
+        "drijfhout2025amoc"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Land can be bought by anyone, and reform only bites above 1,000 ha [@lra2025scotland]",
+      "English-speaking",
+      "Very low density, abundant water"
+    ],
+    "weaknesses": [
+      "No residency route for most US citizens; settlement moving to 10 years [@homeoffice2026earnedsettlement]",
+      "Poor soils and short season",
+      "UK is a nuclear-weapon state; Faslane and Coulport hold Trident [@wikipedia2026clyde]",
+      "Far from a full hospital"
+    ],
+    "confidence": "low",
+    "search_areas": [
+      {
+        "name": "Strath Oykel and Rosehall",
+        "why": "Sheltered strath with farmland, forestry and streams, 20 minutes from Lairg and Bonar Bridge"
+      },
+      {
+        "name": "Kyle of Sutherland (Bonar Bridge, Ardgay)",
+        "why": "Best soils and shortest drive to services and the A9"
+      },
+      {
+        "name": "Strathnaver",
+        "why": "Remote north-coast strath with crofting history; very isolated"
+      }
+    ],
+    "micro_hydro_note": "Very good: wet hills with burns falling steeply off the moors; dozens of small schemes were built under past feed-in tariffs. Flows are high in winter, which matches demand."
+  },
+  {
+    "id": "ie-west",
+    "admin_area": "Counties Mayo and Galway",
+    "towns": "Castlebar, Westport, Ballinrobe, Tuam",
+    "pop_density": {
+      "value": 37.2,
+      "unit": "people/km2",
+      "note": "West region (Galway, Mayo, Roscommon; NUTS3 IE042)",
+      "sources": [
+        "eurostat2026density"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 20,
+      "unit": "km",
+      "note": "Mayo University Hospital, Castlebar [@wikipedia2026mayohospital]; University Hospital Galway further south [@wikipedia2026uhg]. Distance is an estimate.",
+      "sources": [
+        "wikipedia2026mayohospital",
+        "wikipedia2026uhg"
+      ],
+      "date": null
+    },
+    "land_cost": {
+      "low": 6585,
+      "high": 11493,
+      "unit": "USD/acre",
+      "note": "Eurostat regional prices for Northern and Western Ireland: permanent grassland EUR 14,851/ha (2024), arable EUR 25,919/ha (2023) [@eurostat2026landprices], converted at ECB reference rates of 2026-11-27 [@ecb2026fx].",
+      "date": "2024",
+      "sources": [
+        "eurostat2026landprices",
+        "ecb2026fx"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 5,
+      "note": "Wet grassland and peat in the west; better limestone soils in south Mayo and east Galway. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 8,
+      "note": "Gorse and bog fires in dry springs; no large forest fire regime. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "flood_landslide": {
+      "score": 6,
+      "note": "River and lake flooding around the Corrib and Moy systems; occasional bog slides. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 8,
+      "note": "Atlantic coast was reached by the 1755 Lisbon tsunami historically; inland sites are safe. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "seismic_note": "Very low seismicity. Qualitative only.",
+    "volcanic_note": "No volcanoes; Icelandic ash possible.",
+    "water": {
+      "score": 10,
+      "note": "Very wet, with lakes and rivers. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 8,
+      "note": "Small domestic and farm abstractions are light-touch (not verified this session). Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 5,
+      "note": "Small hydro needs planning permission and environmental consent; low-head rivers dominate. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "building": {
+      "score": 6,
+      "note": "Planning permission and building regulations; rural one-off houses are common. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 4,
+      "note": "County development plans restrict new rural housing, often to people with local need; a 30-home cluster would need a special zoning case. Cloughjordan shows an ecovillage can be built in Ireland [@wikipedia2026cloughjordan].",
+      "sources": [
+        "wikipedia2026cloughjordan"
+      ]
+    },
+    "tax": {
+      "score": 4,
+      "note": "Income tax at 20% and 40% plus Universal Social Charge [@pwc2026ireland].",
+      "sources": [
+        "pwc2026ireland"
+      ]
+    },
+    "firearms": {
+      "score": 2,
+      "note": "Strict licensing; self-defence not a reason. Legal context only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "community": {
+      "score": 7,
+      "note": "English-speaking rural communities with a tradition of mutual help; welcoming to incomers. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "resupply": {
+      "score": 9,
+      "note": "Castlebar and Westport are towns with an international airport at Knock nearby; Galway city about an hour. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 8,
+      "note": "Acute hospital in Castlebar within about 30 minutes (estimate) [@wikipedia2026mayohospital].",
+      "sources": [
+        "wikipedia2026mayohospital"
+      ]
+    },
+    "climate_2075": {
+      "score": 7,
+      "note": "Mild and wet; warming is moderate, but AMOC weakening is taken seriously enough that the weather service briefed the Taoiseach [@reuters2025icelandamoc].",
+      "sources": [
+        "reuters2025icelandamoc"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Neutral country with no major military targets",
+      "English-speaking, US-familiar culture",
+      "Open land market",
+      "Stamp 0 route for people with independent means [@irishimmigration2025retire]"
+    ],
+    "weaknesses": [
+      "Stamp 0 needs EUR 50,000 income per person and bars work [@irishimmigration2025retire]",
+      "Rural housing policy resists clusters",
+      "High modelled famine exposure in the 150 Tg case [@xia2022si]"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "South Mayo (Ballinrobe, Partry, Lough Mask shore)",
+        "why": "Better limestone soils, lake water, 20 to 30 minutes to Castlebar hospital"
+      },
+      {
+        "name": "Erriff and Doolough valleys (south-west Mayo)",
+        "why": "Mountain streams with head for micro hydro; remote but near Westport"
+      },
+      {
+        "name": "North-east Galway (around Tuam)",
+        "why": "Good grassland, flatter, near Galway city services"
+      }
+    ],
+    "micro_hydro_note": "Mixed: the lowland rivers have little head, but the mountains of west Mayo and Connemara have short steep streams. Winter flows peak, matching demand."
+  },
+  {
+    "id": "fo-faroe",
+    "admin_area": "Faroe Islands (Streymoy, Eysturoy and outer islands)",
+    "towns": "Torshavn, Klaksvik, Runavik",
+    "pop_density": {
+      "value": null,
+      "unit": "people/km2",
+      "note": "Faroese statistics sites were unreachable from this machine. Unknown here.",
+      "sources": [],
+      "date": null
+    },
+    "hospital": {
+      "value": 2,
+      "unit": "km",
+      "note": "National Hospital of the Faroe Islands in Torshavn (not verified this session); distance is an estimate from the Torshavn point.",
+      "sources": [],
+      "date": null
+    },
+    "land_cost": {
+      "low": null,
+      "high": null,
+      "unit": "USD/acre",
+      "note": "No data found; most land is in long-held family or crown holdings. Unknown.",
+      "date": "2026-11",
+      "sources": []
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 2,
+      "note": "Thin soils on basalt with almost no arable farming; sheep grazing and small potato plots. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 10,
+      "note": "Treeless, very wet.",
+      "sources": []
+    },
+    "flood_landslide": {
+      "score": 5,
+      "note": "Steep slopes with landslides and rockfall onto roads and villages in heavy rain. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 7,
+      "note": "Coastal villages; North Atlantic slide tsunamis are rare. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "seismic_note": "Very low seismicity. Qualitative only.",
+    "volcanic_note": "No active volcanoes; downwind of Iceland for ash.",
+    "water": {
+      "score": 9,
+      "note": "Rain nearly every day; streams everywhere. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 5,
+      "note": "Not researched this session.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 5,
+      "note": "Not researched this session; the islands already run hydro alongside wind.",
+      "sources": []
+    },
+    "building": {
+      "score": 5,
+      "note": "Not researched this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 3,
+      "note": "Village land is scarce and tightly held; not researched in detail.",
+      "sources": []
+    },
+    "tax": {
+      "score": 4,
+      "note": "Not researched this session; Nordic-level taxation assumed (judgment).",
+      "sources": []
+    },
+    "firearms": {
+      "score": 3,
+      "note": "Not researched; legal context only.",
+      "sources": []
+    },
+    "community": {
+      "score": 8,
+      "note": "Tight-knit fishing and farming villages with strong mutual aid; outsiders integrate slowly and Faroese matters. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "resupply": {
+      "score": 7,
+      "note": "Torshavn with ferry links and Vagar airport; everything else is imported by sea. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 8,
+      "note": "National hospital in Torshavn (not verified this session).",
+      "sources": []
+    },
+    "climate_2075": {
+      "score": 5,
+      "note": "Oceanic and stable under warming, but squarely in the region that cools hardest if the AMOC collapses [@vanwesten2024amoc] [@drijfhout2025amoc].",
+      "sources": [
+        "vanwesten2024amoc",
+        "drijfhout2025amoc"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Remote island society with very low crime",
+      "Fish, wind and hydro",
+      "Not an obvious target"
+    ],
+    "weaknesses": [
+      "No residency route without a Faroese job [@faroegov2026permits]",
+      "Foreign buyers need five years' residence in the Kingdom or permission [@kvf2021propertyties]",
+      "Almost no arable soil",
+      "Sits in the Greenland, Iceland and UK gap that navies watch in wartime (judgment)"
+    ],
+    "confidence": "low",
+    "search_areas": [
+      {
+        "name": "Southern Streymoy (Kirkjubour, Velbastadur)",
+        "why": "Close to Torshavn's hospital and port with old farm land"
+      },
+      {
+        "name": "Eysturoy (Gota, Leirvik)",
+        "why": "Sheltered fjord villages linked by subsea tunnels"
+      },
+      {
+        "name": "Sandoy",
+        "why": "The flattest island, with the most grazing and some cultivable ground"
+      }
+    ],
+    "micro_hydro_note": "Good: constant rain and steep streams; the national grid already uses hydro. Winter storms and ice are the operational issue."
+  },
+  {
+    "id": "ch-graubunden",
+    "admin_area": "Viamala region (Thusis, Domleschg) and Surselva, canton of Graubunden",
+    "towns": "Thusis, Chur, Ilanz, Andeer",
+    "pop_density": {
+      "value": 29.0,
+      "unit": "people/km2",
+      "note": "Canton of Graubunden (NUTS3 CH056)",
+      "sources": [
+        "eurostat2026density"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 30,
+      "unit": "km",
+      "note": "Kantonsspital Graubunden in Chur, with a regional hospital in Thusis (not verified this session); distances are estimates.",
+      "sources": [],
+      "date": null
+    },
+    "land_cost": {
+      "low": null,
+      "high": null,
+      "unit": "USD/acre",
+      "note": "Swiss agricultural land prices were not retrieved; farmland prices are capped by the rural land law (not verified). Unknown.",
+      "date": "2026-11",
+      "sources": []
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 5,
+      "note": "Valley-floor alluvium and terraces in the Domleschg (orchards); alpine pasture above. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 8,
+      "note": "Dry southern valleys can burn; rare in the north. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "flood_landslide": {
+      "score": 3,
+      "note": "Rockfall, debris flows and deep-seated landslides; the village of Brienz/Brinzauls in the canton was evacuated in May 2023 and again in 2024 because of a moving rock mass above it [@wikipedia2026brienz].",
+      "sources": [
+        "wikipedia2026brienz"
+      ]
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland.",
+      "sources": []
+    },
+    "seismic_note": "Moderate seismicity for Switzerland; the Engadin and Chur area see occasional felt earthquakes. Qualitative only.",
+    "volcanic_note": "No volcanoes.",
+    "water": {
+      "score": 9,
+      "note": "Snow and glacier-fed rivers; summer low flows rising as glaciers shrink. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 4,
+      "note": "Water use rights are granted by cantons and communes as concessions with residual-flow rules (not verified). Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 3,
+      "note": "Even small plants need a concession and residual-flow assessment. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "building": {
+      "score": 3,
+      "note": "Strict cantonal and communal building law. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 1,
+      "note": "Outside building zones only farm-related building is generally allowed (not verified); non-EU residents without a C permit may buy only a main residence [@gr2025lexkoller].",
+      "sources": [
+        "gr2025lexkoller"
+      ]
+    },
+    "tax": {
+      "score": 6,
+      "note": "Income tax at three levels and a cantonal net wealth tax [@pwc2026switzerland] [@pwc2026swissother]; overall burden moderate.",
+      "sources": [
+        "pwc2026switzerland",
+        "pwc2026swissother"
+      ]
+    },
+    "firearms": {
+      "score": 6,
+      "note": "Militia tradition with permits for acquisition; legal context only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "community": {
+      "score": 7,
+      "note": "Shelter place for every inhabitant as policy [@babs2025schutzbauten]; communal and alpine cooperative traditions; German, Romansh and Italian.",
+      "sources": [
+        "babs2025schutzbauten"
+      ]
+    },
+    "resupply": {
+      "score": 9,
+      "note": "Chur within about 30 minutes. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 9,
+      "note": "Cantonal hospital in Chur (not verified); Switzerland HAQ 95.6 in 2016 [@gbd2018haq].",
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "climate_2075": {
+      "score": 6,
+      "note": "Glacier loss, summer drought in inner valleys and slope instability rise with warming; Western and Central Europe is among regions with projected increases in agricultural drought [@ipcc2021spm].",
+      "sources": [
+        "ipcc2021spm"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Neutral, stable, wealthy, with universal shelter coverage [@babs2025schutzbauten]",
+      "Highest property-rights score of the ten [@pra2025ipri]",
+      "Hydro and water"
+    ],
+    "weaknesses": [
+      "Lex Koller blocks land purchase by non-resident Americans [@bj2026lexkollerfaq]",
+      "Building outside zones is close to impossible",
+      "Rockfall and landslide exposure [@wikipedia2026brienz]",
+      "Very expensive"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Domleschg",
+        "why": "Sunny terraced valley with orchards and farms between Thusis and Chur"
+      },
+      {
+        "name": "Schams (Andeer, Zillis)",
+        "why": "Higher farm valley with hay meadows and streams, quieter"
+      },
+      {
+        "name": "Lumnezia (Surselva)",
+        "why": "South-facing side valley of farming villages above Ilanz"
+      }
+    ],
+    "micro_hydro_note": "Physically excellent (high head everywhere), legally hard: water rights belong to cantons and communes and new plants need concessions and residual-flow rules (not verified)."
+  },
+  {
+    "id": "at-alps",
+    "admin_area": "Pinzgau (Zell am See district), state of Salzburg",
+    "towns": "Zell am See, Saalfelden, Mittersill, Bruck an der Grossglocknerstrasse",
+    "pop_density": {
+      "value": 39.8,
+      "unit": "people/km2",
+      "note": "Pinzgau-Pongau (NUTS3 AT322)",
+      "sources": [
+        "eurostat2026density"
+      ],
+      "date": "2024"
+    },
+    "hospital": {
+      "value": 5,
+      "unit": "km",
+      "note": "Tauernklinikum in Zell am See (not verified this session); distance is an estimate.",
+      "sources": [],
+      "date": null
+    },
+    "land_cost": {
+      "low": 26205,
+      "high": 40306,
+      "unit": "USD/acre",
+      "note": "Eurostat 2024 prices for Salzburg state: permanent grassland EUR 59,100/ha, arable EUR 90,900/ha [@eurostat2026landprices], converted at ECB reference rates of 2026-11-27 [@ecb2026fx]. Alpine pasture and forest sell far lower but were not retrieved.",
+      "date": "2024",
+      "sources": [
+        "eurostat2026landprices",
+        "ecb2026fx"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 5,
+      "note": "Valley-floor grassland soils for hay and dairy; little arable land. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 9,
+      "note": "Wet alpine climate. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "flood_landslide": {
+      "score": 4,
+      "note": "Torrents, debris flows and avalanches are mapped in hazard zone plans; valley floors flood. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland.",
+      "sources": []
+    },
+    "seismic_note": "Low to moderate seismicity. Qualitative only.",
+    "volcanic_note": "No volcanoes.",
+    "water": {
+      "score": 9,
+      "note": "Snow and glacier-fed streams and lakes. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 5,
+      "note": "Water use needs a permit under the federal water law from the district authority (not verified). Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 5,
+      "note": "Small hydro is widespread in Salzburg but needs a water-law permit (not verified). Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "building": {
+      "score": 3,
+      "note": "Strict state planning and building rules. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 2,
+      "note": "Farmland transfers need consent and normally go to working farmers [@ris2025sbggvg]; new housing outside building land is restricted (not verified).",
+      "sources": [
+        "ris2025sbggvg"
+      ]
+    },
+    "tax": {
+      "score": 2,
+      "note": "Progressive tax to 50%, and 55% above EUR 1 million [@pwc2026austria].",
+      "sources": [
+        "pwc2026austria"
+      ]
+    },
+    "firearms": {
+      "score": 5,
+      "note": "Category C rifles and shotguns are registrable; handguns need a licence with a justified reason. Legal context only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "community": {
+      "score": 7,
+      "note": "Alpine farming villages with cooperatives and volunteer fire brigades; German expected. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "resupply": {
+      "score": 9,
+      "note": "Zell am See and Saalfelden are towns; Salzburg city about 1.5 hours. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 9,
+      "note": "Hospital in Zell am See (not verified); Austria HAQ 93.9 in 2016 [@gbd2018haq].",
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "climate_2075": {
+      "score": 7,
+      "note": "Warming shortens snow cover and lengthens grazing; inner-alpine drought risk rises [@ipcc2021spm].",
+      "sources": [
+        "ipcc2021spm"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "Neutral country with no major targets",
+      "Water and hydro",
+      "Strong alpine farming culture"
+    ],
+    "weaknesses": [
+      "Very expensive land [@eurostat2026landprices]",
+      "Foreign and farmland purchase need consent rarely given to non-farmers [@ris2025sbggvg]",
+      "Quota-limited residency with German required [@migrationgvat2026settlement]",
+      "Torrent and avalanche hazard"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Upper Pinzgau side valleys (Hollersbach, Stuhlfelden)",
+        "why": "Farm valleys with steep streams, away from the main tourist centres"
+      },
+      {
+        "name": "Saalfelden basin (Maria Alm, Leogang)",
+        "why": "Broad farmland basin with town services"
+      },
+      {
+        "name": "Rauris valley",
+        "why": "Remote farming valley with hydro potential; check avalanche zones"
+      }
+    ],
+    "micro_hydro_note": "Physically excellent: steep streams with snowmelt peaks; Kleinwasserkraft is common in Salzburg. Legally it needs a water-law permit (not verified)."
+  },
+  {
+    "id": "pt-centro",
+    "admin_area": "Covilha, Fundao, Manteigas, Seia and Gouveia municipalities (Cova da Beira and Serra da Estrela), Centro region",
+    "towns": "Covilha, Fundao, Manteigas, Belmonte, Guarda",
+    "pop_density": {
+      "value": 33.3,
+      "unit": "people/km2",
+      "note": "Beiras e Serra da Estrela (NUTS3 PT16J); the mountain parishes are far emptier",
+      "sources": [
+        "eurostat2026density"
+      ],
+      "date": "2022"
+    },
+    "hospital": {
+      "value": 30,
+      "unit": "km",
+      "note": "Hospitals in Covilha, Guarda and Seia (not verified this session); distance is an estimate across mountain roads.",
+      "sources": [],
+      "date": null
+    },
+    "land_cost": {
+      "low": null,
+      "high": null,
+      "unit": "USD/acre",
+      "note": "Eurostat gives only national Portuguese prices (2024 permanent grassland EUR 36,067/ha, arable EUR 76,556/ha) [@eurostat2026landprices], which overstate interior mountain land; regional data and listings were not retrievable (the main listings site blocked access). Left null rather than mislead.",
+      "date": "2024",
+      "sources": [
+        "eurostat2026landprices"
+      ]
+    },
+    "frost_free_days": {
+      "value": null,
+      "unit": "days",
+      "note": "Not researched; computed climate normals cover this",
+      "sources": [],
+      "date": null
+    },
+    "soil": {
+      "score": 4,
+      "note": "Thin granite and schist soils on terraces; valley floors and old irrigated terraces are better. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "wildfire": {
+      "score": 1,
+      "note": "Extreme. The June 2017 Pedrogao Grande fires killed 66 people [@wikipedia2017pedrogao]; in August 2025 the Piodao and Arganil fire burned 64,721 ha and the Sabugal fire 27,387 ha, and over 200,000 ha burned nationally by 17 August [@wikipedia2025ptfires].",
+      "sources": [
+        "wikipedia2017pedrogao",
+        "wikipedia2025ptfires"
+      ]
+    },
+    "flood_landslide": {
+      "score": 7,
+      "note": "Flash floods and post-fire erosion on steep slopes. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tsunami": {
+      "score": 10,
+      "note": "Inland.",
+      "sources": []
+    },
+    "seismic_note": "Low to moderate seismicity inland; the 1755 Lisbon earthquake source is offshore to the south-west. Qualitative only.",
+    "volcanic_note": "No volcanoes.",
+    "water": {
+      "score": 6,
+      "note": "The Serra is the headwater of the Mondego and Zezere with springs, but summers are dry and droughts recur. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "water_rights": {
+      "score": 6,
+      "note": "Water use titles are issued by the environment agency; small domestic wells are light-touch (not verified). Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "hydro_permit": {
+      "score": 5,
+      "note": "Small hydro needs a water use title; many old mill sites exist (not verified). Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "building": {
+      "score": 4,
+      "note": "Agricultural and ecological reserves and municipal plans limit building on rustic land (not verified). Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "density_legal": {
+      "score": 4,
+      "note": "Clusters usually need rehabilitation of existing villages rather than new building; abandoned hamlets are common. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "tax": {
+      "score": 4,
+      "note": "Progressive income tax from 12.5% to 48% for 2026 [@pwc2026portugal].",
+      "sources": [
+        "pwc2026portugal"
+      ]
+    },
+    "firearms": {
+      "score": 3,
+      "note": "Licensed hunting firearms; legal context only. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "community": {
+      "score": 5,
+      "note": "Ageing, depopulating mountain villages with communal land traditions; welcoming to newcomers who restore houses. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "resupply": {
+      "score": 7,
+      "note": "Covilha and Guarda are towns within an hour; no nearby airport. Judgment, not separately sourced this session.",
+      "sources": []
+    },
+    "healthcare": {
+      "score": 6,
+      "note": "District hospitals within about 30 to 45 minutes (estimate, not verified); Portugal HAQ 85.7 in 2016 [@gbd2018haq].",
+      "sources": [
+        "gbd2018haq"
+      ]
+    },
+    "climate_2075": {
+      "score": 3,
+      "note": "The Mediterranean is among regions with projected increases in agricultural and ecological drought [@ipcc2021spm]; hotter, drier summers and longer fire seasons.",
+      "sources": [
+        "ipcc2021spm"
+      ]
+    },
+    "privacy_local": null,
+    "strengths": [
+      "The easiest residency door in this group for ordinary Americans [@portugalist2026d7]",
+      "Open land market and abandoned villages to restore",
+      "Mild winters and long season"
+    ],
+    "weaknesses": [
+      "Extreme wildfire exposure [@wikipedia2025ptfires]",
+      "Drying climate [@ipcc2021spm]",
+      "Naturalisation moving to 10 years [@chambers2026ptnationality]",
+      "High modelled famine exposure at 150 Tg [@xia2022si]"
+    ],
+    "confidence": "medium",
+    "search_areas": [
+      {
+        "name": "Manteigas (Zezere glacial valley)",
+        "why": "The greenest valley of the Serra, irrigated meadows and streams, but fire still reaches it; choose cleared pasture land"
+      },
+      {
+        "name": "Gouveia and Folgosinho uplands",
+        "why": "North-facing slopes with springs and old terraces near a town"
+      },
+      {
+        "name": "Covilha valley floor toward Fundao (Cova da Beira)",
+        "why": "Irrigated orchards and the region's hospital; flatter and easier to defend against fire"
+      }
+    ],
+    "micro_hydro_note": "Steep streams with good head in winter and spring, but summer flows collapse; old mill sites can be reused. Pair with solar, which is excellent here."
+  }
+]

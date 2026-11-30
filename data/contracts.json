@@ -1,0 +1,971 @@
+[
+  {
+    "id": "membership-charter",
+    "name": "Membership, key registration and charter acceptance",
+    "purpose": "Admit a member, bind them to the charter by its version and hash, and register a key for later signatures.",
+    "parties": [
+      "member",
+      "cooperative (or founding LLC before land)"
+    ],
+    "phase": 0,
+    "onchain": {
+      "mechanism": "BIP-322 signature from a single-key identity address over a portal challenge and over a statement naming the charter version and SHA-256 hash; the record is anchored in the register (OpenTimestamps).",
+      "policy": null,
+      "miniscript": null,
+      "enforces": "Nothing about membership. Proves the registered key signed the exact text, and that the record existed by a given block."
+    },
+    "legal": {
+      "document": "Charter; occupancy agreement; cooperative bylaws",
+      "clause": "The Charter, identified by its version number and SHA-256 hash recorded in the Register, is incorporated in this agreement by reference. If the text and any code, transaction or automated process differ, the text controls. A record signed with a member's registered key, or through the member's verified email sign-in, is that member's signature for all purposes permitted by law.",
+      "enforces": "Membership, rights and duties; validity of electronic signatures under E-SIGN and state law."
+    },
+    "records": [
+      "Agreement register (Merkle log with daily OpenTimestamps anchoring)",
+      "Public Git mirror of roots and proofs",
+      "Copies held by at least three members",
+      "Statutory member register kept conventionally"
+    ],
+    "failure_modes": [
+      "Identity key lost",
+      "Identity key stolen",
+      "BIP-322 verifier version mismatch after the 2026 breaking change",
+      "Email account takeover used to sign"
+    ],
+    "mitigations": [
+      "Re-registration through email sign-in plus a live identity check, with a revocation entry",
+      "Signatures after a revocation entry are void under the charter",
+      "Pin one verifier version and record it with each signature",
+      "Key-based signatures required for anything involving money"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Sparrow, Coldcard or Ledger (2.6.0+) for BIP-322 signing",
+      "bip322-js (pinned) for verification",
+      "OpenTimestamps client"
+    ],
+    "sources": [
+      "bip322",
+      "optech2026bip322",
+      "acken2026bip322js",
+      "sparrow2026releases",
+      "ledger2026btcapp",
+      "esign7001",
+      "grigg_ricardian",
+      "ots2026client"
+    ]
+  },
+  {
+    "id": "founding-pledge-assurance",
+    "name": "Founding pledge as a Lighthouse-style assurance contract",
+    "purpose": "Collect revocable, all-or-nothing pledges toward a dollar target in an early informal round: nothing moves unless the target is met.",
+    "parties": [
+      "pledging members",
+      "coordinator (founding LLC)"
+    ],
+    "phase": 1,
+    "onchain": {
+      "mechanism": "Each pledger creates an output of exactly the pledge amount and signs it SIGHASH_ALL|SIGHASH_ANYONECANPAY against one fixed output (the target amount to the founding LLC's escrow or purchase account), with no change. Anyone can combine pledges; the transaction is valid only once inputs cover the output.",
+      "policy": "pk(member)",
+      "miniscript": "pk(member)",
+      "enforces": "All-or-nothing: no pledge moves unless the whole target is funded in one transaction. Pledges remain revocable until then (the pledger can spend the input).",
+      "descriptor_wsh": "wsh(pk(member))",
+      "taproot": "tr(member)",
+      "paths": [
+        {
+          "signers": "member alone (signature made with ALL|ANYONECANPAY against the target output)",
+          "timelock": null
+        }
+      ],
+      "compile": {
+        "rust_miniscript": "13.2.0",
+        "bitcoinerlab_miniscript": "2.0.1",
+        "sane": true,
+        "equivalent_to_policy": true,
+        "wsh_script_bytes": 35,
+        "wsh_max_witness_wu": 109,
+        "tr_max_witness_wu": 66,
+        "spending_paths": 1
+      },
+      "note": "The pledge output is an ordinary single-key output; the contract lives in the sighash flags, which descriptors do not express."
+    },
+    "legal": {
+      "document": "Pledge terms (Ricardian)",
+      "clause": "A pledge signed under these terms is a non-binding offer that becomes a contribution only if the combined transaction confirms. Any amount in excess of the target is returned under the escrow terms, not paid as a fee.",
+      "enforces": "What the contribution buys, the dollar target, and treatment of price moves and excess."
+    },
+    "records": [
+      "Pledge terms hash and each signed pledge in the register",
+      "The combined transaction id"
+    ],
+    "failure_modes": [
+      "Pledger spends the input before completion (revocation)",
+      "Over-funding becomes miners' fee",
+      "Signer refuses non-default sighash",
+      "Bitcoin price falls before completion"
+    ],
+    "mitigations": [
+      "Treat revocation as a feature of an informal round; use the escrow design for commitments",
+      "Coordinator combines only enough inputs; excess pledges simply stay unspent",
+      "Test every signer on signet; Bitcoin Core walletprocesspsbt accepts ALL|ANYONECANPAY; Ledger needs a setting",
+      "Dollar target with top-up rule"
+    ],
+    "maturity": "experimental",
+    "tools": [
+      "Bitcoin Core (walletprocesspsbt with sighashtype)",
+      "Ledger or Coldcard with non-default sighash enabled"
+    ],
+    "sources": [
+      "bitcoinwiki2026contract",
+      "hearn2016lighthouse",
+      "core31rpcwpp",
+      "ledger2026btcapp",
+      "coinkite2026historyq"
+    ]
+  },
+  {
+    "id": "founding-escrow",
+    "name": "Founding capital escrow with refund timelock",
+    "purpose": "Hold each member's contribution toward the land purchase so that no party, the village included, controls it alone, and the member gets it back if the deal does not happen.",
+    "parties": [
+      "member",
+      "cooperative or founding LLC",
+      "independent escrow agent"
+    ],
+    "phase": 1,
+    "onchain": {
+      "mechanism": "Per-member P2WSH output: any 2 of member, cooperative and agent; member alone after the refund date. Closing spends all escrows in one transaction, signed SIGHASH_ALL by every member (known circle) or SIGHASH_ALL|ANYONECANPAY per input (open pledging), so closing is all-or-nothing.",
+      "policy": "or(95@thresh(2,pk(member),pk(coop),pk(agent)),5@and(pk(member_r),after(1822348800)))",
+      "miniscript": "or_d(multi(2,member,coop,agent),and_v(v:pkh(member_r),after(1822348800)))",
+      "enforces": "No single party can move the funds before the refund date; the member alone can reclaim after it; the closing is all-or-nothing.",
+      "descriptor_wsh": "wsh(or_d(multi(2,member,coop,agent),and_v(v:pkh(member_r),after(1822348800))))",
+      "taproot": "tr(NUMS,{and_v(v:pk(member_r),after(1822348800)),multi_a(2,member,coop,agent)})",
+      "paths": [
+        {
+          "signers": "any 2 of member, coop, agent",
+          "timelock": null
+        },
+        {
+          "signers": "member_r alone",
+          "timelock": "after 1822348800 (2027-10-01 00:00 UTC, median time past)"
+        }
+      ],
+      "compile": {
+        "rust_miniscript": "13.2.0",
+        "bitcoinerlab_miniscript": "2.0.1",
+        "sane": true,
+        "equivalent_to_policy": true,
+        "wsh_script_bytes": 139,
+        "wsh_max_witness_wu": 287,
+        "tr_max_witness_wu": 304,
+        "spending_paths": 4
+      }
+    },
+    "legal": {
+      "document": "Escrow agreement (Ricardian), referenced by the occupancy agreement",
+      "clause": "The Agent shall co-sign release to the Seller's closing account only on delivery of a signed purchase contract, title commitment and the inspection report named in Schedule A; shall co-sign a refund to the Member if those conditions fail by the Refund Date; and acts only under this agreement. Contributions are valued in dollars at the rate on the closing date; if the dollar target is not met the round fails and every escrow is refunded.",
+      "enforces": "Conditions for release, agent duties and fee, dollar target, refund date and price-move rules."
+    },
+    "records": [
+      "Escrow agreement hash and signed acceptances in the register",
+      "Descriptor held by member, cooperative and agent",
+      "Closing PSBT and transaction id"
+    ],
+    "failure_modes": [
+      "Member loses keys",
+      "Agent disappears",
+      "Fee spike at closing",
+      "Bitcoin price falls before closing",
+      "Signer lacks non-default sighash support",
+      "Coercion of a member"
+    ],
+    "mitigations": [
+      "Coop and agent can still release or refund by agreement; separate refund key backed up",
+      "Member plus coop still release",
+      "Sign with a fee margin; keep a CPFP-able output",
+      "Convert the purchase amount to dollars when the purchase contract is signed",
+      "Use SIGHASH_ALL closing for a known circle",
+      "A coerced member alone cannot release before the refund date"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Liana",
+      "Bitcoin Core",
+      "Ledger, BitBox02 or Jade signers"
+    ],
+    "sources": [
+      "bip65",
+      "bip113",
+      "bitcoinwiki2026contract",
+      "core31rpcwpp",
+      "wizardsardine2026web",
+      "rustminiscript2026crate",
+      "bitcoinerlab2026miniscript"
+    ]
+  },
+  {
+    "id": "treasury",
+    "name": "Village treasury: decaying multisig with recovery",
+    "purpose": "Hold the cooperative's working funds so no person, vendor or single disaster can lose or steal them.",
+    "parties": [
+      "five council signers",
+      "three recovery key holders outside the village"
+    ],
+    "phase": 1,
+    "onchain": {
+      "mechanism": "P2WSH Miniscript: 3-of-5 council; 2-of-5 council after about 180 days unmoved; 2-of-3 recovery after about a year unmoved. Coins are refreshed by self-transfer before 180 days.",
+      "policy": "or(90@thresh(3,pk(C1),pk(C2),pk(C3),pk(C4),pk(C5)),10@or(7@and(thresh(2,pk(C1d),pk(C2d),pk(C3d),pk(C4d),pk(C5d)),older(25920)),3@and(thresh(2,pk(R1),pk(R2),pk(R3)),older(52560))))",
+      "miniscript": "or_d(multi(3,C1,C2,C3,C4,C5),or_i(and_v(v:thresh(2,pkh(R1),a:pkh(R2),a:pkh(R3)),older(52560)),and_v(v:thresh(2,pkh(C1d),a:pkh(C2d),a:pkh(C3d),a:pkh(C4d),a:pkh(C5d)),older(25920))))",
+      "enforces": "The spending quorum; survival of the loss of two council keys at no cost and three after a wait; an outside recovery path that opens only if the council stops refreshing.",
+      "descriptor_wsh": "wsh(or_d(multi(3,C1,C2,C3,C4,C5),or_i(and_v(v:thresh(2,pkh(R1),a:pkh(R2),a:pkh(R3)),older(52560)),and_v(v:thresh(2,pkh(C1d),a:pkh(C2d),a:pkh(C3d),a:pkh(C4d),a:pkh(C5d)),older(25920)))))",
+      "taproot": "tr(NUMS,{{and_v(v:multi_a(2,R1,R2,R3),older(52560)),and_v(v:multi_a(2,C1d,C2d,C3d,C4d,C5d),older(25920))},multi_a(3,C1,C2,C3,C4,C5)})",
+      "paths": [
+        {
+          "signers": "any 3 of C1..C5",
+          "timelock": null
+        },
+        {
+          "signers": "any 2 of C1d..C5d",
+          "timelock": "older 25920 blocks (about 180 days)"
+        },
+        {
+          "signers": "any 2 of R1..R3",
+          "timelock": "older 52560 blocks (about 1 year)"
+        }
+      ],
+      "compile": {
+        "rust_miniscript": "13.2.0",
+        "bitcoinerlab_miniscript": "2.0.1",
+        "sane": true,
+        "equivalent_to_policy": true,
+        "wsh_script_bytes": 410,
+        "wsh_max_witness_wu": 809,
+        "tr_max_witness_wu": 439,
+        "spending_paths": 23
+      }
+    },
+    "legal": {
+      "document": "Treasury policy; bylaws (stewards' duties); recovery holders' agreement",
+      "clause": "No transaction may be signed from the Treasury unless it implements a resolution recorded in the Register. Recovery key holders may sign only on written evidence that the Council cannot act, or on court order, and only to transfer funds to a wallet named by the Cooperative's successor stewards.",
+      "enforces": "Who may authorize spends and for what; signer duties and liability; when recovery holders may act."
+    },
+    "records": [
+      "Descriptor and wallet-policy backups stored with each seed",
+      "Encrypted descriptor copy in the register",
+      "Resolution hash for every spend"
+    ],
+    "failure_modes": [
+      "Refresh missed, opening the decay or recovery path",
+      "Fee spike at refresh time",
+      "Vendor firmware or RNG bug",
+      "Shared coordinator software bug",
+      "Signer coerced",
+      "Recovery holders collude",
+      "Descriptor lost",
+      "Quantum attack on exposed keys"
+    ],
+    "mitigations": [
+      "Portal alerts at 120, 150 and 165 days",
+      "Refresh early with fee margin",
+      "At most two keys per vendor; dice entropy at seed creation",
+      "Check every PSBT in two coordinators (Liana and Bitcoin Core)",
+      "Three-person quorum; publish that no one person can spend",
+      "Recovery path needs a year of council inactivity",
+      "Descriptor stored with every seed backup",
+      "P2WSH outputs; xpubs kept off public servers"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Liana",
+      "Bitcoin Core",
+      "Ledger, BitBox02, Jade signers"
+    ],
+    "sources": [
+      "bip112",
+      "bip68",
+      "honzik2025timelock",
+      "wizardsardine2026signers",
+      "coinkite2026entropy",
+      "trm2026liquid",
+      "nunchuk2025recovery",
+      "bip360"
+    ]
+  },
+  {
+    "id": "reserve",
+    "name": "Long-term reserve: higher threshold, longer delay",
+    "purpose": "Hold bitcoin the village does not expect to touch for four years or more.",
+    "parties": [
+      "five council signers (separate keys)",
+      "three recovery key holders"
+    ],
+    "phase": 2,
+    "onchain": {
+      "mechanism": "P2WSH Miniscript: 4-of-5 council; 3-of-5 after about a year unmoved; 2-of-3 recovery after 65,535 blocks (about 455 days, the BIP-68 maximum). Longer delays need absolute timelocks rolled forward yearly.",
+      "policy": "or(95@thresh(4,pk(C1),pk(C2),pk(C3),pk(C4),pk(C5)),5@or(3@and(thresh(3,pk(C1d),pk(C2d),pk(C3d),pk(C4d),pk(C5d)),older(52560)),2@and(thresh(2,pk(R1),pk(R2),pk(R3)),older(65535))))",
+      "miniscript": "or_d(multi(4,C1,C2,C3,C4,C5),or_i(and_v(v:thresh(2,pkh(R1),a:pkh(R2),a:pkh(R3)),older(65535)),and_v(v:thresh(3,pkh(C1d),a:pkh(C2d),a:pkh(C3d),a:pkh(C4d),a:pkh(C5d)),older(52560))))",
+      "enforces": "A four-person quorum and long recovery delays. It cannot enforce a notice period before a deliberate spend; that needs a covenant.",
+      "descriptor_wsh": "wsh(or_d(multi(4,C1,C2,C3,C4,C5),or_i(and_v(v:thresh(2,pkh(R1),a:pkh(R2),a:pkh(R3)),older(65535)),and_v(v:thresh(3,pkh(C1d),a:pkh(C2d),a:pkh(C3d),a:pkh(C4d),a:pkh(C5d)),older(52560)))))",
+      "taproot": "tr(NUMS,{{and_v(v:multi_a(2,R1,R2,R3),older(65535)),and_v(v:multi_a(3,C1d,C2d,C3d,C4d,C5d),older(52560))},multi_a(4,C1,C2,C3,C4,C5)})",
+      "paths": [
+        {
+          "signers": "any 4 of C1..C5",
+          "timelock": null
+        },
+        {
+          "signers": "any 3 of C1d..C5d",
+          "timelock": "older 52560 blocks (about 1 year)"
+        },
+        {
+          "signers": "any 2 of R1..R3",
+          "timelock": "older 65535 blocks (about 455 days)"
+        }
+      ],
+      "compile": {
+        "rust_miniscript": "13.2.0",
+        "bitcoinerlab_miniscript": "2.0.1",
+        "sane": true,
+        "equivalent_to_policy": true,
+        "wsh_script_bytes": 411,
+        "wsh_max_witness_wu": 883,
+        "tr_max_witness_wu": 504,
+        "spending_paths": 18
+      }
+    },
+    "legal": {
+      "document": "Treasury policy (reserve section); charter",
+      "clause": "Any spend from the Reserve must be proposed in the Register at least 30 days before signing and approved by the vote the Charter requires; signers shall refuse any transaction whose resolution is younger.",
+      "enforces": "The 30-day notice, permitted uses and the required vote."
+    },
+    "records": [
+      "As treasury",
+      "Annual refresh transaction and drill results"
+    ],
+    "failure_modes": [
+      "As treasury",
+      "Longer exposure to quantum risk",
+      "A willing quorum ignores the notice rule"
+    ],
+    "mitigations": [
+      "As treasury",
+      "Keep in P2WSH, xpubs secret, migrate to a post-quantum output type when one activates",
+      "Notice rule enforced by each signer's procedure; adopt a covenant vault if one activates"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Liana",
+      "Bitcoin Core",
+      "Ledger, BitBox02, Jade signers"
+    ],
+    "sources": [
+      "bip68",
+      "bip360",
+      "babbush2026ecdlp",
+      "bip119",
+      "bip443",
+      "honzik2025timelock"
+    ]
+  },
+  {
+    "id": "operating-account",
+    "name": "Operating account",
+    "purpose": "Pay bills and receive dues without convening the council; holds one to two months of spending.",
+    "parties": [
+      "three operators",
+      "council (recovery)"
+    ],
+    "phase": 1,
+    "onchain": {
+      "mechanism": "2-of-3 operators; 3-of-5 council after about 30 days unmoved.",
+      "policy": "or(95@thresh(2,pk(O1),pk(O2),pk(O3)),5@and(thresh(3,pk(C1),pk(C2),pk(C3),pk(C4),pk(C5)),older(4320)))",
+      "miniscript": "or_d(multi(2,O1,O2,O3),and_v(v:thresh(3,pkh(C1),a:pkh(C2),a:pkh(C3),a:pkh(C4),a:pkh(C5)),older(4320)))",
+      "enforces": "Two operators per payment; council recovery if operators vanish.",
+      "descriptor_wsh": "wsh(or_d(multi(2,O1,O2,O3),and_v(v:thresh(3,pkh(C1),a:pkh(C2),a:pkh(C3),a:pkh(C4),a:pkh(C5)),older(4320))))",
+      "taproot": "tr(NUMS,{and_v(v:multi_a(3,C1,C2,C3,C4,C5),older(4320)),multi_a(2,O1,O2,O3)})",
+      "paths": [
+        {
+          "signers": "any 2 of O1..O3",
+          "timelock": null
+        },
+        {
+          "signers": "any 3 of C1..C5",
+          "timelock": "older 4320 blocks (about 30 days)"
+        }
+      ],
+      "compile": {
+        "rust_miniscript": "13.2.0",
+        "bitcoinerlab_miniscript": "2.0.1",
+        "sane": true,
+        "equivalent_to_policy": true,
+        "wsh_script_bytes": 251,
+        "wsh_max_witness_wu": 718,
+        "tr_max_witness_wu": 443,
+        "spending_paths": 13
+      }
+    },
+    "legal": {
+      "document": "Treasury policy (operating limits)",
+      "clause": "The Operating Account shall not hold more than two months of budgeted spending; operators reconcile it monthly in the Register.",
+      "enforces": "Balance cap, spending limits and monthly reconciliation."
+    },
+    "records": [
+      "Monthly reconciliation in the register",
+      "Watch-only descriptor on village infrastructure"
+    ],
+    "failure_modes": [
+      "Operator collusion",
+      "Signer compromise",
+      "Watch-only xpub leak"
+    ],
+    "mitigations": [
+      "Balance cap and monthly reconciliation",
+      "Hardware signers for operators",
+      "Acceptable exposure for a small, short-lived balance"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Liana or Bitcoin Core",
+      "Hardware signers"
+    ],
+    "sources": [
+      "wizardsardine2026web",
+      "bip112"
+    ]
+  },
+  {
+    "id": "exit-buyback",
+    "name": "Exit buyback in timelocked tranches",
+    "purpose": "Pay a leaving member the formula buyout in installments the village can afford, in a form the member can rely on.",
+    "parties": [
+      "leaving member",
+      "council"
+    ],
+    "phase": 2,
+    "onchain": {
+      "mechanism": "One output per installment, funded when the buyout is agreed: the leaver alone after the installment date; leaver plus 2 council at any time (early release); 3 council after the date plus one year (unclaimed, held for the estate).",
+      "policy": "or(80@and(pk(leaver),after(1830297600)),20@or(15@and(pk(leaver_e),thresh(2,pk(C1),pk(C2),pk(C3),pk(C4),pk(C5))),5@and(thresh(3,pk(C1r),pk(C2r),pk(C3r),pk(C4r),pk(C5r)),after(1861920000))))",
+      "miniscript": "andor(pk(leaver),after(1830297600),or_i(and_v(v:thresh(3,pkh(C1r),a:pkh(C2r),a:pkh(C3r),a:pkh(C4r),a:pkh(C5r)),after(1861920000)),and_v(v:pkh(leaver_e),thresh(2,pkh(C1),a:pkh(C2),a:pkh(C3),a:pkh(C4),a:pkh(C5)))))",
+      "enforces": "Once funded, the village cannot take an installment back before its reclaim date, and the member can take it alone on its date.",
+      "descriptor_wsh": "wsh(andor(pk(leaver),after(1830297600),or_i(and_v(v:thresh(3,pkh(C1r),a:pkh(C2r),a:pkh(C3r),a:pkh(C4r),a:pkh(C5r)),after(1861920000)),and_v(v:pkh(leaver_e),thresh(2,pkh(C1),a:pkh(C2),a:pkh(C3),a:pkh(C4),a:pkh(C5))))))",
+      "taproot": "tr(NUMS,{{and_v(v:multi_a(3,C1r,C2r,C3r,C4r,C5r),after(1861920000)),and_v(v:pk(leaver_e),multi_a(2,C1,C2,C3,C4,C5))},and_v(v:pk(leaver),after(1830297600))})",
+      "paths": [
+        {
+          "signers": "leaver alone",
+          "timelock": "after 1830297600 (2028-01-01)"
+        },
+        {
+          "signers": "leaver_e + any 2 of C1..C5",
+          "timelock": null
+        },
+        {
+          "signers": "any 3 of C1r..C5r",
+          "timelock": "after 1861920000 (2029-01-01)"
+        }
+      ],
+      "compile": {
+        "rust_miniscript": "13.2.0",
+        "bitcoinerlab_miniscript": "2.0.1",
+        "sane": true,
+        "equivalent_to_policy": true,
+        "wsh_script_bytes": 356,
+        "wsh_max_witness_wu": 859,
+        "tr_max_witness_wu": 506,
+        "spending_paths": 21
+      },
+      "note": "Presigned transactions from the treasury with future nLockTime are a convenience only: the treasury can spend the same coins first."
+    },
+    "legal": {
+      "document": "Occupancy agreement (buyout formula); buyout agreement (Ricardian)",
+      "clause": "The buyout amount is set by the formula in the Occupancy Agreement. If the Member elects payment in bitcoin, funding an installment output whose payout path the Member alone controls on its date is payment in full of that installment, and the Member bears price changes after funding.",
+      "enforces": "Buyout amount, currency election, schedule and the effect of funding."
+    },
+    "records": [
+      "Buyout agreement hash and signatures in the register",
+      "Tranche outputs and their descriptors given to the member"
+    ],
+    "failure_modes": [
+      "Member dies or loses keys",
+      "Village cannot fund all tranches at once",
+      "Price moves after funding"
+    ],
+    "mitigations": [
+      "Council reclaims after a year and pays the estate under the agreement",
+      "Fund tranches as cash allows; the agreement carries the rest",
+      "Member elects bitcoin knowingly or is paid in dollars"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Bitcoin Core or Liana for the descriptor",
+      "Member's own signer"
+    ],
+    "sources": [
+      "bip65",
+      "bip113"
+    ]
+  },
+  {
+    "id": "dues",
+    "name": "Dues and fees",
+    "purpose": "Collect members' recurring dues and service fees.",
+    "parties": [
+      "member",
+      "cooperative"
+    ],
+    "phase": 1,
+    "onchain": {
+      "mechanism": "Invoices: a unique on-chain address per invoice derived from the operating account descriptor, or a Lightning invoice from the village node; dollars remain an option. Receiving policy is the operating account's.",
+      "policy": null,
+      "miniscript": null,
+      "enforces": "Only that a payment reached the village's address."
+    },
+    "legal": {
+      "document": "Charter and occupancy agreement (dues schedule)",
+      "clause": "Dues are set by the Charter's schedule in dollars and may be paid in bitcoin at the rate published by the named price source at the time of payment.",
+      "enforces": "The obligation to pay, amounts, late fees and consequences."
+    },
+    "records": [
+      "Invoice, txid or payment hash, date and dollar value at receipt in the register"
+    ],
+    "failure_modes": [
+      "Watch-only xpub on the server leaks payment history",
+      "Lightning node offline or channel failure",
+      "Fee spikes make small on-chain payments uneconomic"
+    ],
+    "mitigations": [
+      "Use the operating account only, never treasury or reserve xpubs",
+      "Fall back to on-chain or dollars",
+      "Batch dues quarterly on-chain or use Lightning"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Bitcoin Core or an Electrum server (watch-only)",
+      "LND or Core Lightning"
+    ],
+    "sources": [
+      "mempool2026lnstats",
+      "lnd2026releases",
+      "mempool2026api"
+    ]
+  },
+  {
+    "id": "mutual-credit",
+    "name": "Internal exchange: mutual credit (labor-hours) ledger",
+    "purpose": "Let members trade labor, food and goods day to day without dollars, including during outages.",
+    "parties": [
+      "all members"
+    ],
+    "phase": 2,
+    "onchain": {
+      "mechanism": "Signed ledger entries (BIP-322 or email sign-in) recorded in the register; balances start at zero and sum to zero; negative limits per member. Paper book during outages, reconciled later.",
+      "policy": null,
+      "miniscript": null,
+      "enforces": "Nothing; the register timestamps entries."
+    },
+    "legal": {
+      "document": "Charter (internal exchange rules)",
+      "clause": "Hour credits are a record of reciprocal obligations among members, are not money, and are not redeemable for bitcoin, dollars or property of the Cooperative.",
+      "enforces": "The rules of the ledger and that it is not a redeemable balance."
+    },
+    "records": [
+      "Register entries",
+      "Paper ledger during outages"
+    ],
+    "failure_modes": [
+      "Free riding (persistent negative balances)",
+      "Disputes over entries",
+      "Drift into a redeemable balance"
+    ],
+    "mitigations": [
+      "Negative limits and periodic review",
+      "Both parties sign every entry",
+      "Charter clause forbidding redemption"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Portal ledger",
+      "Paper book"
+    ],
+    "sources": [
+      "ietf2021rfc9162",
+      "ots2026client"
+    ]
+  },
+  {
+    "id": "fedimint-pilot",
+    "name": "Internal e-cash (Fedimint) pilot",
+    "purpose": "Bitcoin-backed e-cash for daily payments that keeps working on the village network if the internet fails.",
+    "parties": [
+      "four or more member guardians",
+      "users",
+      "Lightning gateway operator"
+    ],
+    "phase": 3,
+    "onchain": {
+      "mechanism": "Guardian threshold multisig holds deposits (majority threshold, for example 3-of-4); notes are blind-signed; AlephBFT consensus; Lightning gateway.",
+      "policy": "thresh(3,pk(G1),pk(G2),pk(G3),pk(G4))",
+      "miniscript": "multi(3,G1,G2,G3,G4)",
+      "enforces": "Guardians need a quorum to move the deposit.",
+      "descriptor_wsh": "wsh(multi(3,G1,G2,G3,G4))",
+      "taproot": "tr(NUMS,multi_a(3,G1,G2,G3,G4))",
+      "paths": [
+        {
+          "signers": "any 3 of G1..G4",
+          "timelock": null
+        }
+      ],
+      "compile": {
+        "rust_miniscript": "13.2.0",
+        "bitcoinerlab_miniscript": "2.0.1",
+        "sane": true,
+        "equivalent_to_policy": true,
+        "wsh_script_bytes": 139,
+        "wsh_max_witness_wu": 360,
+        "tr_max_witness_wu": 372,
+        "spending_paths": 4
+      },
+      "note": "Shows the threshold shape only; Fedimint builds and tweaks its own wallet descriptors."
+    },
+    "legal": {
+      "document": "Federation terms; legal review of custody and money transmission",
+      "clause": "Pilot only after counsel confirms the arrangement in the chosen state; balances capped; members acknowledge they trust the guardians with their deposits.",
+      "enforces": "What users are owed if the federation fails; guardian duties."
+    },
+    "records": [
+      "Federation configuration and guardian list in the register"
+    ],
+    "failure_modes": [
+      "Guardian collusion",
+      "Shared software bug (one dominant implementation)",
+      "Majority of guardians offline halts consensus",
+      "Custody of members' bitcoin is likely money transmission"
+    ],
+    "mitigations": [
+      "Independent guardians in different places",
+      "Small balances; follow multi-implementation work",
+      "Guardians on the village network; minimum four",
+      "Do not launch without legal clearance; prefer the mutual credit ledger"
+    ],
+    "maturity": "experimental",
+    "tools": [
+      "Fedimint 0.13.x",
+      "Fedi or other Fedimint clients",
+      "LND or Core Lightning gateway"
+    ],
+    "sources": [
+      "fedimint2026federations",
+      "fedimint2026setup",
+      "fedimint2026wallet",
+      "fedimint2026releases",
+      "tftc2026fedimint",
+      "trm2026liquid",
+      "cashu2026nuts"
+    ]
+  },
+  {
+    "id": "votes",
+    "name": "Votes and decisions",
+    "purpose": "Make every decision traceable: proposal, ballots, tally and adopted resolution.",
+    "parties": [
+      "members",
+      "council"
+    ],
+    "phase": 1,
+    "onchain": {
+      "mechanism": "Proposal as a Ricardian document; ballots as salted canonical JSON signed with BIP-322 (or email sign-in); tally and resolution as register entries; treasury spends cite the resolution hash and may carry it in an OP_RETURN output.",
+      "policy": null,
+      "miniscript": null,
+      "enforces": "Nothing about the outcome; timestamps the record."
+    },
+    "legal": {
+      "document": "Bylaws and charter (decision rules)",
+      "clause": "A decision is adopted when the Register records a tally meeting the quorum and consent rules of the Bylaws; ballots signed with registered keys or through verified email sign-in are valid.",
+      "enforces": "Quorum, consent rules and eligibility."
+    },
+    "records": [
+      "Register entries for proposal, ballots, tally and resolution"
+    ],
+    "failure_modes": [
+      "Ballots are not secret",
+      "Stolen key casts a ballot",
+      "Disputed tally"
+    ],
+    "mitigations": [
+      "Paper secret ballots for elections",
+      "Revocation entries; key-based votes for money decisions",
+      "Anyone can recount from the published records"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Portal",
+      "BIP-322 signers"
+    ],
+    "sources": [
+      "bip322",
+      "ietf2021rfc9162",
+      "ots2026client"
+    ]
+  },
+  {
+    "id": "agreement-register",
+    "name": "Agreement register: Ricardian contracts, Merkle log, OpenTimestamps",
+    "purpose": "One tamper-evident record of every agreement, signature, vote, key registration, revocation and resolution.",
+    "parties": [
+      "all members",
+      "cooperative",
+      "land trust"
+    ],
+    "phase": 0,
+    "onchain": {
+      "mechanism": "Plain-text Ricardian documents identified by SHA-256 after normalization; salted canonical event records as leaves of an RFC 9162-style append-only Merkle log with signed tree heads; daily OpenTimestamps of the root via at least three calendars, proofs upgraded after confirmation.",
+      "policy": null,
+      "miniscript": null,
+      "enforces": "That each root, and every record under it, existed by a given block and has not been altered or removed without breaking later roots."
+    },
+    "legal": {
+      "document": "Bylaws",
+      "clause": "The Register is the official index of the Cooperative's agreements and records. Each document is identified by its version and SHA-256 hash; where a document's text and any code or automated process differ, the text controls.",
+      "enforces": "The register's status as the record index; statutory records stay conventional."
+    },
+    "records": [
+      "Portal database",
+      "Public Git repository of roots and proofs",
+      "Full copies with at least three members",
+      "Printed monthly sheet of roots kept with the bylaws"
+    ],
+    "failure_modes": [
+      "Server compromise",
+      "Calendar outage",
+      "Loss of the portal",
+      "Guessable low-entropy records"
+    ],
+    "mitigations": [
+      "Published roots and members' copies detect rewriting",
+      "Several calendars; upgraded proofs need none",
+      "Any member's copy rebuilds it",
+      "Random salt in every record"
+    ],
+    "maturity": "production",
+    "tools": [
+      "OpenTimestamps client or JavaScript library",
+      "Merkle log library",
+      "Git"
+    ],
+    "sources": [
+      "grigg_ricardian",
+      "ietf2021rfc9162",
+      "ots2026client",
+      "ots2026calendars",
+      "esign7001"
+    ]
+  },
+  {
+    "id": "inheritance",
+    "name": "Inheritance (members) and succession (village signers)",
+    "purpose": "Let a member's own bitcoin pass to heirs without giving anyone access while the member lives; keep village funds controllable when signers die or leave.",
+    "parties": [
+      "owner",
+      "two heirs",
+      "executor",
+      "village backup key (optional)"
+    ],
+    "phase": 0,
+    "onchain": {
+      "mechanism": "Owner alone; any 2 of heirs and executor after about a year unmoved; executor plus a village-held backup key after about 455 days. In Taproot the owner's key is the key path.",
+      "policy": "or(95@pk(owner),5@or(4@and(thresh(2,pk(H1),pk(H2),pk(X)),older(52560)),1@and(and(pk(X2),pk(V)),older(65535))))",
+      "miniscript": "or_d(pk(owner),or_i(and_v(v:and_v(v:pkh(X2),pkh(V)),older(65535)),and_v(v:thresh(2,pkh(H1),a:pkh(H2),a:pkh(X)),older(52560))))",
+      "enforces": "No heir can spend while the owner keeps refreshing; heirs can spend after the delay without the owner.",
+      "descriptor_wsh": "wsh(or_d(pk(owner),or_i(and_v(v:and_v(v:pkh(X2),pkh(V)),older(65535)),and_v(v:thresh(2,pkh(H1),a:pkh(H2),a:pkh(X)),older(52560)))))",
+      "taproot": "tr(owner,{and_v(v:and_v(v:pk(X2),pk(V)),older(65535)),and_v(v:multi_a(2,H1,H2,X),older(52560))})",
+      "paths": [
+        {
+          "signers": "owner alone",
+          "timelock": null
+        },
+        {
+          "signers": "any 2 of H1, H2, X",
+          "timelock": "older 52560 blocks (about 1 year)"
+        },
+        {
+          "signers": "X2 + V",
+          "timelock": "older 65535 blocks (about 455 days)"
+        }
+      ],
+      "compile": {
+        "rust_miniscript": "13.2.0",
+        "bitcoinerlab_miniscript": "2.0.1",
+        "sane": true,
+        "equivalent_to_policy": true,
+        "wsh_script_bytes": 184,
+        "wsh_max_witness_wu": 508,
+        "tr_max_witness_wu": 309,
+        "spending_paths": 5
+      },
+      "note": "Village signer succession uses no special script: the remaining quorum moves funds to a new descriptor; decay and recovery paths cover a lost quorum."
+    },
+    "legal": {
+      "document": "The member's will (paper; outside E-SIGN) and a letter of instruction; for village signers, the bylaws",
+      "clause": "The will names the wallet, its descriptor location and the heirs; the script carries out the will's instructions and is not itself the will.",
+      "enforces": "Who inherits; signer replacement procedure."
+    },
+    "records": [
+      "Descriptor stored with the will and with each seed backup"
+    ],
+    "failure_modes": [
+      "Owner forgets to refresh and an heir path opens",
+      "Heirs lack the descriptor",
+      "Owner coerced"
+    ],
+    "mitigations": [
+      "Portal reminders; one-year delay is long enough to notice",
+      "Descriptor kept with the will",
+      "Duress PINs on personal devices; small hot balances"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Liana",
+      "Nunchuk",
+      "Bitcoin Keeper",
+      "Bitcoin Core"
+    ],
+    "sources": [
+      "wizardsardine2026web",
+      "nunchuk2026desktop",
+      "bithyve2026keeper",
+      "nunchuk2025recovery",
+      "esign7003",
+      "coinkite2026pins"
+    ]
+  },
+  {
+    "id": "mutual-aid-pool",
+    "name": "Mutual aid pool",
+    "purpose": "Help a member through illness, injury or loss from member contributions.",
+    "parties": [
+      "contributing members",
+      "five elected stewards",
+      "council (recovery)"
+    ],
+    "phase": 3,
+    "onchain": {
+      "mechanism": "3-of-5 stewards; 3-of-5 council after about a year unmoved. Most of the pool is held in dollars because payouts are near-term.",
+      "policy": "or(90@thresh(3,pk(S1),pk(S2),pk(S3),pk(S4),pk(S5)),10@and(thresh(3,pk(C1),pk(C2),pk(C3),pk(C4),pk(C5)),older(52560)))",
+      "miniscript": "or_d(multi(3,S1,S2,S3,S4,S5),and_v(v:thresh(3,pkh(C1),a:pkh(C2),a:pkh(C3),a:pkh(C4),a:pkh(C5)),older(52560)))",
+      "enforces": "Custody only.",
+      "descriptor_wsh": "wsh(or_d(multi(3,S1,S2,S3,S4,S5),and_v(v:thresh(3,pkh(C1),a:pkh(C2),a:pkh(C3),a:pkh(C4),a:pkh(C5)),older(52560))))",
+      "taproot": "tr(NUMS,{and_v(v:multi_a(3,C1,C2,C3,C4,C5),older(52560)),multi_a(3,S1,S2,S3,S4,S5)})",
+      "paths": [
+        {
+          "signers": "any 3 of S1..S5",
+          "timelock": null
+        },
+        {
+          "signers": "any 3 of C1..C5",
+          "timelock": "older 52560 blocks (about 1 year)"
+        }
+      ],
+      "compile": {
+        "rust_miniscript": "13.2.0",
+        "bitcoinerlab_miniscript": "2.0.1",
+        "sane": true,
+        "equivalent_to_policy": true,
+        "wsh_script_bytes": 320,
+        "wsh_max_witness_wu": 790,
+        "tr_max_witness_wu": 444,
+        "spending_paths": 20
+      }
+    },
+    "legal": {
+      "document": "Mutual aid rules (Ricardian)",
+      "clause": "Every payout is at the stewards' discretion under published guidelines; no member has a contractual right to an indemnity.",
+      "enforces": "Eligibility, discretion and privacy of claims; keeps the pool mutual aid rather than an insurance promise (counsel to confirm)."
+    },
+    "records": [
+      "Salted hashes of claims in the register; contents kept private"
+    ],
+    "failure_modes": [
+      "Pool treated as regulated insurance",
+      "Steward bias",
+      "Health data exposure"
+    ],
+    "mitigations": [
+      "Discretionary payouts; legal review",
+      "Published guidelines and recusal",
+      "Hashes only in the log"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Liana or Bitcoin Core",
+      "Hardware signers"
+    ],
+    "sources": [
+      "bip112",
+      "ietf2021rfc9162"
+    ]
+  },
+  {
+    "id": "internal-loans",
+    "name": "Internal loans with collateral escrow",
+    "purpose": "Let the village lend to a member, optionally secured by the member's bitcoin.",
+    "parties": [
+      "borrower",
+      "lender (cooperative)",
+      "arbiter"
+    ],
+    "phase": 3,
+    "onchain": {
+      "mechanism": "Collateral in a 2-of-3 of borrower, lender and arbiter; borrower alone after maturity plus grace. No automatic liquidation (no price oracle).",
+      "policy": "or(95@thresh(2,pk(borrower),pk(lender),pk(arbiter)),5@and(pk(borrower_r),after(1861920000)))",
+      "miniscript": "or_d(multi(2,borrower,lender,arbiter),and_v(v:pkh(borrower_r),after(1861920000)))",
+      "enforces": "Nobody can take the collateral alone; the borrower recovers it if lender and arbiter vanish.",
+      "descriptor_wsh": "wsh(or_d(multi(2,borrower,lender,arbiter),and_v(v:pkh(borrower_r),after(1861920000))))",
+      "taproot": "tr(NUMS,{and_v(v:pk(borrower_r),after(1861920000)),multi_a(2,borrower,lender,arbiter)})",
+      "paths": [
+        {
+          "signers": "any 2 of borrower, lender, arbiter",
+          "timelock": null
+        },
+        {
+          "signers": "borrower_r alone",
+          "timelock": "after 1861920000 (2029-01-01)"
+        }
+      ],
+      "compile": {
+        "rust_miniscript": "13.2.0",
+        "bitcoinerlab_miniscript": "2.0.1",
+        "sane": true,
+        "equivalent_to_policy": true,
+        "wsh_script_bytes": 139,
+        "wsh_max_witness_wu": 287,
+        "tr_max_witness_wu": 304,
+        "spending_paths": 4
+      }
+    },
+    "legal": {
+      "document": "Loan agreement (Ricardian) and promissory note",
+      "clause": "On an Event of Default the Lender and Arbiter may transfer collateral sufficient to repay the outstanding balance at the rate published by the named price source, and shall return any excess to the Borrower.",
+      "enforces": "The loan, interest, default, valuation of collateral and return of excess."
+    },
+    "records": [
+      "Loan agreement hash and signatures in the register",
+      "Collateral descriptor held by all three parties"
+    ],
+    "failure_modes": [
+      "Collateral value falls below the loan",
+      "Member-to-village notes treated as securities",
+      "Arbiter unavailable"
+    ],
+    "mitigations": [
+      "Conservative loan-to-value; margin rules in the agreement",
+      "Avoid member-to-village notes unless counsel approves; prefer liens on membership shares",
+      "Any two parties can act; borrower refund path"
+    ],
+    "maturity": "production",
+    "tools": [
+      "Liana or Bitcoin Core",
+      "Hardware signers"
+    ],
+    "sources": [
+      "dlcspecs2023repo",
+      "bip65"
+    ]
+  }
+]

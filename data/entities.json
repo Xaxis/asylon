@@ -1,0 +1,439 @@
+[
+  {
+    "id": "member-llc",
+    "name": "Member-managed LLC",
+    "jurisdictions": [
+      "All US states"
+    ],
+    "holds_land": true,
+    "liability": "Members shielded from company debts; each liable for own torts.",
+    "entry_exit": "Set by the operating agreement; expulsion under the agreement dissociates a member (Wyoming example).",
+    "transfer_restrictions": "Consent requirements and right of first refusal at a formula price can be written in.",
+    "governance": "Highly flexible: consent, circles, supermajorities, membership stages.",
+    "tax": "Partnership by default with two or more members: no entity income tax, K-1 to each member; contributions generally tax-free under section 721 except to an investment-company partnership. Entity taxes in some states (Tennessee franchise and excise; Washington B&O).",
+    "securities_risk": "Low when all members manage; higher with passive funders (Howey).",
+    "financing": "Commercial or farm credit; consumer mortgages unlikely. Lender question.",
+    "bitcoin": "May hold; fair value under ASU 2023-08 if GAAP statements; gains flow to members' K-1s.",
+    "onchain_recognition": "By agreement under E-SIGN and state UETA; operating agreement can adopt Ricardian records.",
+    "cost_to_form": "Wyoming: $100 filing. Other states vary (not reviewed). Drafting cost not estimated here.",
+    "annual_cost": "Wyoming: $60 or $0.0002 per dollar of in-state assets, whichever is greater. Tennessee adds franchise tax (minimum $100) and excise tax.",
+    "examples": "Common for small land partnerships; no sourced intentional-community example in this review.",
+    "verdict": "Right vehicle for the founding circle; too exit-prone to be the permanent landholder.",
+    "sources": [
+      "cfr7701",
+      "usc26s721",
+      "wyoleg2026title17",
+      "wysos2026fees",
+      "tndor2026fe",
+      "wador2026bo",
+      "howey1946",
+      "rsm2023asu",
+      "esign7001"
+    ]
+  },
+  {
+    "id": "wy-dao-llc",
+    "name": "Wyoming DAO LLC (W.S. 17-31)",
+    "jurisdictions": [
+      "Wyoming"
+    ],
+    "holds_land": true,
+    "liability": "LLC shield (Wyoming LLC Act applies where not inconsistent).",
+    "entry_exit": "Defaults: membership by acquiring a voting interest; withdrawn member forfeits all interests unless documents say otherwise.",
+    "transfer_restrictions": "Articles, smart contracts and agreement may restrict transfer and withdrawal (statutory notice required).",
+    "governance": "Members, or members plus smart contracts; smart contracts must be upgradeable; articles must list public smart contract identifiers.",
+    "tax": "As an LLC: partnership by default.",
+    "securities_risk": "Low to medium; token-based membership invites trading and passive holders.",
+    "financing": "Unfamiliar to lenders and title insurers; expect difficulty.",
+    "bitcoin": "Native fit for on-chain treasury.",
+    "onchain_recognition": "Statutory: operating agreement may be a smart contract.",
+    "cost_to_form": "$100 Wyoming filing plus registered agent; foreign registration needed in the land's state.",
+    "annual_cost": "Wyoming license tax $60 minimum plus the land state's fees.",
+    "examples": "None found for a residential community.",
+    "verdict": "Statutory dissolution after a year with no approved proposal makes it a poor landholder.",
+    "sources": [
+      "wyoleg2026title17",
+      "wysos2026fees"
+    ]
+  },
+  {
+    "id": "wy-duna",
+    "name": "Wyoming DUNA (W.S. 17-32, 2024; amended 2026)",
+    "jurisdictions": [
+      "Wyoming"
+    ],
+    "holds_land": true,
+    "liability": "Separate legal entity for contract and tort; members not liable merely as members.",
+    "entry_exit": "Admission, suspension and expulsion per governing principles; resignation by disposing of voting interests by default.",
+    "transfer_restrictions": "Set by governing principles.",
+    "governance": "Governing principles may use consensus algorithms and distributed ledgers.",
+    "tax": "Nonprofit purpose; no distributions of profit. Federal exemption is not automatic.",
+    "securities_risk": "Low (no profit distributions).",
+    "financing": "Very unfamiliar to lenders.",
+    "bitcoin": "Native fit.",
+    "onchain_recognition": "Statutory recognition of distributed ledger governance.",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Not reviewed.",
+    "examples": "Nouns DAO adopted the DUNA in early 2024 (not a village).",
+    "verdict": "Requires at least 100 members; below that it converts to an ordinary nonprofit association (2026 amendment). Not for the landholder.",
+    "sources": [
+      "wyoleg2024duna",
+      "wyoleg2026duna",
+      "wyoleg2026title17",
+      "nouns2025duna"
+    ]
+  },
+  {
+    "id": "ut-lld",
+    "name": "Utah limited liability DAO (Utah Code 48-5)",
+    "jurisdictions": [
+      "Utah"
+    ],
+    "holds_land": true,
+    "liability": "Members liable only for on-chain contributions, except members who vote against complying with a judgment.",
+    "entry_exit": "By bylaws and tokens.",
+    "transfer_restrictions": "By bylaws; token redemption limits shown on a public interface.",
+    "governance": "On-chain; must be deployed on a permissionless blockchain with public, quality-assured code and a public interface.",
+    "tax": "Unclear; not reviewed.",
+    "securities_risk": "Medium: token-based economic rights.",
+    "financing": "Very unfamiliar to lenders.",
+    "bitcoin": "Native fit, but requires a permissionless smart contract platform.",
+    "onchain_recognition": "Entity is defined by its on-chain deployment.",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Not reviewed.",
+    "examples": "None found for a residential community.",
+    "verdict": "Built for software protocols; unsuited to a village.",
+    "sources": [
+      "utah2023hb357",
+      "utahcommerce2024lld"
+    ]
+  },
+  {
+    "id": "tn-do-llc",
+    "name": "Tennessee decentralized organization LLC (T.C.A. 48-250)",
+    "jurisdictions": [
+      "Tennessee"
+    ],
+    "holds_land": true,
+    "liability": "LLC shield.",
+    "entry_exit": "By articles, operating agreement and smart contracts.",
+    "transfer_restrictions": "By agreement.",
+    "governance": "Member-managed or smart-contract-managed.",
+    "tax": "As an LLC; Tennessee franchise and excise taxes apply to LLCs.",
+    "securities_risk": "Low to medium.",
+    "financing": "Unfamiliar to lenders.",
+    "bitcoin": "Native fit.",
+    "onchain_recognition": "Statutory; Tennessee also recognizes ledger signatures and smart contracts (47-10-202).",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Includes franchise tax (minimum $100) and excise tax.",
+    "examples": "None found for a residential community.",
+    "verdict": "Same caveats as Wyoming's DAO LLC, inside a candidate state.",
+    "sources": [
+      "klgates2022tndao",
+      "tn4710202",
+      "tndor2026fe"
+    ]
+  },
+  {
+    "id": "vt-bbllc",
+    "name": "Vermont blockchain-based LLC (11 V.S.A. 4171 and following)",
+    "jurisdictions": [
+      "Vermont"
+    ],
+    "holds_land": true,
+    "liability": "LLC shield.",
+    "entry_exit": "Operating agreement must say how a person becomes a member.",
+    "transfer_restrictions": "By agreement.",
+    "governance": "May govern in whole or part through blockchain technology; agreement must describe the ledger, voting procedures and breach protocols.",
+    "tax": "As an LLC: partnership by default.",
+    "securities_risk": "Low if all members manage.",
+    "financing": "As an LLC.",
+    "bitcoin": "Good fit.",
+    "onchain_recognition": "Statutory; Vermont also makes blockchain records self-authenticating (12 V.S.A. 1913).",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Not reviewed.",
+    "examples": "None found for a residential community.",
+    "verdict": "Gentlest blockchain LLC: an ordinary LLC that documents its on-chain governance.",
+    "sources": [
+      "vt4173",
+      "vt1913",
+      "cfr7701"
+    ]
+  },
+  {
+    "id": "housing-coop",
+    "name": "Housing cooperative corporation",
+    "jurisdictions": [
+      "All US states (statutes vary; Vermont has a dedicated act)"
+    ],
+    "holds_land": true,
+    "liability": "Corporate shield.",
+    "entry_exit": "Cooperative admits members; buys shares back on exit at a set or formula price; expulsion upheld under business judgment rule when done in good faith under the documents (New York).",
+    "transfer_restrictions": "Shares tied to occupancy; no transfer to non-residents.",
+    "governance": "One member, one vote; board plus member meetings; consent methods can be adopted in bylaws.",
+    "tax": "Corporation; section 216 passes property tax and mortgage interest deductions to tenant-stockholders if one of three 80/80/90 tests is met; Subchapter T may apply (tax adviser).",
+    "securities_risk": "Low: Forman held housing cooperative shares bought for use are not securities.",
+    "financing": "Blanket loan to the cooperative; share loans possible; rural availability is a lender question.",
+    "bitcoin": "May hold; fair value accounting; corporate tax on realized gains.",
+    "onchain_recognition": "By bylaws and occupancy agreements (Ricardian records).",
+    "cost_to_form": "State filing plus specialized drafting (not estimated here).",
+    "annual_cost": "State report fees plus audit or review (not reviewed).",
+    "examples": "Co-op City, New York (Forman).",
+    "verdict": "Best fit for the residential community.",
+    "sources": [
+      "forman1975",
+      "usc26s216",
+      "usc26s1381",
+      "pullman2003",
+      "vt11coop"
+    ]
+  },
+  {
+    "id": "limited-equity-coop",
+    "name": "Limited-equity housing cooperative",
+    "jurisdictions": [
+      "All US states (by bylaws and, in some states, statute)"
+    ],
+    "holds_land": true,
+    "liability": "Corporate shield.",
+    "entry_exit": "Resale capped by formula; cooperative repurchases.",
+    "transfer_restrictions": "Strong: formula price, eligibility rules.",
+    "governance": "As a housing cooperative.",
+    "tax": "As a housing cooperative.",
+    "securities_risk": "Lowest: no appreciation expected (Forman facts).",
+    "financing": "As a housing cooperative.",
+    "bitcoin": "As a housing cooperative.",
+    "onchain_recognition": "By contract.",
+    "cost_to_form": "As a housing cooperative.",
+    "annual_cost": "As a housing cooperative.",
+    "examples": "Co-op City shares were resold to the cooperative at the original price.",
+    "verdict": "The model for Asylon's membership share and buyout.",
+    "sources": [
+      "forman1975"
+    ]
+  },
+  {
+    "id": "lca",
+    "name": "Limited cooperative association (ULC act)",
+    "jurisdictions": [
+      "Washington (2019)",
+      "Other enacting states not fully reviewed"
+    ],
+    "holds_land": true,
+    "liability": "Entity shield.",
+    "entry_exit": "Patron and investor member interests; transfer and security rights addressed by statute and organic rules.",
+    "transfer_restrictions": "By organic rules.",
+    "governance": "Cooperative governance with LLC-like flexibility; may pursue any lawful purpose.",
+    "tax": "Cooperative or partnership treatment depending on structure (tax adviser).",
+    "securities_risk": "Low with patron members only; investor members raise Howey risk.",
+    "financing": "Commercial; lender question.",
+    "bitcoin": "May hold.",
+    "onchain_recognition": "By contract.",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Not reviewed.",
+    "examples": "None sourced for a residential community.",
+    "verdict": "Best member body where enacted, with patron members only.",
+    "sources": [
+      "wa2019lca",
+      "uwcc2008lca",
+      "howey1946",
+      "forman1975"
+    ]
+  },
+  {
+    "id": "clt",
+    "name": "Community land trust model with ground leases",
+    "jurisdictions": [
+      "All US states (nonprofit corporation law)"
+    ],
+    "holds_land": true,
+    "liability": "Nonprofit corporate shield.",
+    "entry_exit": "Not a membership vehicle for residents' equity; residents hold ground leases or cooperative shares.",
+    "transfer_restrictions": "Land held permanently; ground lease and covenants bind improvements; preemptive purchase options.",
+    "governance": "Board design is a choice; Asylon proposes thirds of residents, non-resident supporters and independent members.",
+    "tax": "Nonprofit; 501(c)(3) only if it serves a public rather than private interest. Federal CLT label (42 U.S.C. 12704) requires low- and moderate-income affordability.",
+    "securities_risk": "None at the trust level.",
+    "financing": "Homes on ground leases can be financed when lenders accept the lease; confirm locally.",
+    "bitcoin": "May hold reserves; fair value accounting.",
+    "onchain_recognition": "By contract.",
+    "cost_to_form": "Nonprofit filing (Wyoming example $50) plus lease and covenant drafting.",
+    "annual_cost": "Nonprofit annual report (Wyoming example $25) plus ground lease administration.",
+    "examples": "The Farm, Tennessee: 1,750 acres preserved in a trust.",
+    "verdict": "Best landholder: permanent, capture-resistant, familiar to recorders and title insurers.",
+    "sources": [
+      "usc42s12704",
+      "cfr501c3",
+      "farm2026",
+      "wysos2026fees"
+    ]
+  },
+  {
+    "id": "501c3",
+    "name": "501(c)(3) charity (education, research, conservation)",
+    "jurisdictions": [
+      "Federal; state nonprofit law"
+    ],
+    "holds_land": true,
+    "liability": "Nonprofit corporate shield.",
+    "entry_exit": "No owners; members, if any, are governance members only.",
+    "transfer_restrictions": "Assets dedicated to exempt purposes.",
+    "governance": "Board; must avoid private benefit.",
+    "tax": "Exempt; donors deduct gifts; donated bitcoin held over one year deducted at fair market value with no gain; appraisal above $5,000; gains on non-inventory property generally excluded from UBTI.",
+    "securities_risk": "None.",
+    "financing": "Conventional for conservation or program property.",
+    "bitcoin": "Good fit for receiving gifts.",
+    "onchain_recognition": "By contract.",
+    "cost_to_form": "State filing plus IRS application (fees not reviewed).",
+    "annual_cost": "Form 990 series and state report.",
+    "examples": "None sourced here for an intentional community.",
+    "verdict": "For Asylon's public research, education and conservation work, not for housing members.",
+    "sources": [
+      "usc26s501",
+      "cfr501c3",
+      "irsvcfaq",
+      "irs2023cca",
+      "usc26s512"
+    ]
+  },
+  {
+    "id": "501c2",
+    "name": "501(c)(2) title-holding corporation",
+    "jurisdictions": [
+      "Federal"
+    ],
+    "holds_land": true,
+    "liability": "Corporate shield.",
+    "entry_exit": "Not applicable.",
+    "transfer_restrictions": "Holds title and turns income over to an exempt parent.",
+    "governance": "Controlled by the exempt parent.",
+    "tax": "Exempt if it meets 501(c)(2).",
+    "securities_risk": "None.",
+    "financing": "As a corporation.",
+    "bitcoin": "Not its role.",
+    "onchain_recognition": "By contract.",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Not reviewed.",
+    "examples": "None sourced.",
+    "verdict": "Useful only if a 501(c)(3) parent should own land.",
+    "sources": [
+      "usc26s501"
+    ]
+  },
+  {
+    "id": "501d",
+    "name": "501(d) religious or apostolic association",
+    "jurisdictions": [
+      "Federal"
+    ],
+    "holds_land": true,
+    "liability": "Depends on the underlying entity.",
+    "entry_exit": "Members join a common treasury.",
+    "transfer_restrictions": "Common treasury; members hold undivided interests with no claim to title.",
+    "governance": "Any; Twin Oaks uses managers, planners and committees.",
+    "tax": "Entity exempt; members include their pro rata share of income whether distributed or not. Common treasury does not require a vow of poverty (Twin Oaks, 1986).",
+    "securities_risk": "None.",
+    "financing": "Conventional for an established community.",
+    "bitcoin": "May hold in the common treasury.",
+    "onchain_recognition": "By contract.",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Not reviewed.",
+    "examples": "Twin Oaks, Virginia (about 85 adults and 15 children; income-sharing since 1967).",
+    "verdict": "Only for a full income-sharing community with a religious or apostolic character.",
+    "sources": [
+      "usc26s501",
+      "irs1987cpe",
+      "twinoaks2026"
+    ]
+  },
+  {
+    "id": "tic",
+    "name": "Tenancy in common",
+    "jurisdictions": [
+      "All US states"
+    ],
+    "holds_land": true,
+    "liability": "None: owners hold directly.",
+    "entry_exit": "Sale of an undivided share; partition typically available under state law.",
+    "transfer_restrictions": "Only by a separate co-ownership agreement.",
+    "governance": "Co-ownership agreement only.",
+    "tax": "Individual; each owner reports own share.",
+    "securities_risk": "Low unless sold as passive investment interests.",
+    "financing": "Hard: lenders dislike fractional interests.",
+    "bitcoin": "Not applicable.",
+    "onchain_recognition": "None.",
+    "cost_to_form": "Deed only.",
+    "annual_cost": "None beyond property tax.",
+    "examples": "Common accidental structure; no sourced example.",
+    "verdict": "Avoid except for a two-household Phase 0.",
+    "sources": []
+  },
+  {
+    "id": "condominium",
+    "name": "Condominium or common interest community",
+    "jurisdictions": [
+      "All US states (state condominium acts)"
+    ],
+    "holds_land": true,
+    "liability": "Association shield for common matters; owners hold units directly.",
+    "entry_exit": "Open-market resale of units.",
+    "transfer_restrictions": "Weak; limited rights of first refusal at most.",
+    "governance": "Owners' association under declaration and bylaws.",
+    "tax": "Individual ownership; association often taxed separately.",
+    "securities_risk": "Low unless units are sold with rental pools.",
+    "financing": "Familiar to mortgage lenders.",
+    "bitcoin": "Association may hold reserves.",
+    "onchain_recognition": "By contract.",
+    "cost_to_form": "Declaration, plats and state filings (not estimated).",
+    "annual_cost": "Association administration.",
+    "examples": "No sourced example.",
+    "verdict": "Lender-friendly but gives up control over who joins; poor fit.",
+    "sources": []
+  },
+  {
+    "id": "private-land-trust",
+    "name": "Private (nominee) land trust",
+    "jurisdictions": [
+      "Varies sharply by state"
+    ],
+    "holds_land": true,
+    "liability": "Trustee holds title; beneficiaries' liability depends on state law.",
+    "entry_exit": "Assignment of beneficial interest.",
+    "transfer_restrictions": "By trust agreement.",
+    "governance": "Beneficiaries direct the trustee.",
+    "tax": "Usually disregarded; beneficiaries taxed.",
+    "securities_risk": "Low.",
+    "financing": "Varies by state.",
+    "bitcoin": "Not applicable.",
+    "onchain_recognition": "By contract.",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Trustee fees.",
+    "examples": "No sourced example.",
+    "verdict": "A privacy tool, not a governance or permanence structure.",
+    "sources": []
+  },
+  {
+    "id": "unincorporated-group",
+    "name": "No entity (unincorporated group or unwrapped DAO)",
+    "jurisdictions": [
+      "All"
+    ],
+    "holds_land": false,
+    "liability": "Members may be personally liable; an unwrapped DAO was held a liable person and its founders liable as members.",
+    "entry_exit": "Undefined.",
+    "transfer_restrictions": "None.",
+    "governance": "Informal.",
+    "tax": "Likely a partnership by default if it does business.",
+    "securities_risk": "Unclear.",
+    "financing": "None.",
+    "bitcoin": "Keys held personally.",
+    "onchain_recognition": "None.",
+    "cost_to_form": "None.",
+    "annual_cost": "None.",
+    "examples": "Ooki DAO (CFTC enforcement, 2023).",
+    "verdict": "Do not hold money or sign contracts without an entity.",
+    "sources": [
+      "cftc2023ooki",
+      "cfr7701"
+    ]
+  }
+]

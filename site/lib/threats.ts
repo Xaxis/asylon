@@ -1,0 +1,127 @@
+import "server-only";
+import { list, readJson } from "./repo";
+
+export interface Threat {
+  id: string;
+  category: string;
+  name: string;
+  summary: string;
+  mechanism: string;
+  likelihood: {
+    p_low: number | null;
+    p_high: number | null;
+    horizon_years: number;
+    annual_rate?: number | null;
+    basis: string;
+    note: string;
+    sources: string[];
+  };
+  horizon: "near" | "mid" | "long";
+  severity: number;
+  defensibility: {
+    level: number;
+    village_can_defend: string;
+    village_can_soften: string;
+    village_cannot_touch: string;
+  };
+  location_sensitivity: { level: number; criteria: string[]; note: string };
+  infrastructure: string[];
+  sources: string[];
+  /** The research file it came from, for linking. */
+  track: string;
+}
+
+export const CATEGORY: Record<string, { label: string; order: number }> = {
+  ai: { label: "Advanced AI", order: 1 },
+  bio: { label: "Pandemics and biology", order: 2 },
+  war: { label: "Nuclear war", order: 3 },
+  grid: { label: "Grid and space weather", order: 4 },
+  natural: { label: "Natural hazards", order: 5 },
+  climate: { label: "Climate", order: 6 },
+  social: { label: "Social and economic", order: 7 },
+};
+export const categoryLabel = (c: string) => CATEGORY[c]?.label ?? c;
+
+/** The scales as data/SCHEMA.md defines them. */
+export const SEVERITY: Record<number, string> = {
+  1: "Local or brief disruption",
+  2: "Regional disruption for weeks to months",
+  3: "National disruption with many deaths",
+  4: "Global catastrophe or lasting setback",
+  5: "Existential or near-total",
+};
+
+export const DEFENSIBILITY: Record<number, { label: string; short: string; tag: string }> = {
+  0: {
+    label: "A village cannot change the harm to its members",
+    short: "Cannot touch",
+    tag: "cannot",
+  },
+  1: { label: "A village can soften the harm to its members", short: "Can soften", tag: "soften" },
+  2: { label: "A village can largely defend its members", short: "Largely defends", tag: "defend" },
+  3: { label: "A village can fully defend its members", short: "Fully defends", tag: "defend" },
+};
+
+export const HORIZON: Record<string, string> = {
+  near: "Now to 2036",
+  mid: "2036 to 2051",
+  long: "2051 to 2076",
+};
+
+export const BASIS: Record<string, string> = {
+  forecast: "Forecasting platforms",
+  survey: "Expert survey",
+  register: "Government risk register",
+  "historical-rate": "Historical rate",
+  model: "Published model",
+  "expert-judgment": "Expert judgment",
+  none: "No credible estimate",
+};
+
+let cache: Threat[] | undefined;
+export function threats(): Threat[] {
+  if (cache) return cache;
+  const out: Threat[] = [];
+  for (const file of list("data/threats", ".json")) {
+    const track = file.replace(/\.json$/, "");
+    for (const t of readJson<Omit<Threat, "track">[]>(`data/threats/${file}`))
+      out.push({ ...t, track });
+  }
+  out.sort(
+    (a, b) =>
+      (CATEGORY[a.category]?.order ?? 99) - (CATEGORY[b.category]?.order ?? 99) ||
+      b.severity - a.severity ||
+      a.name.localeCompare(b.name),
+  );
+  cache = out;
+  return out;
+}
+
+/** A probability over `years` restated over 25, assuming a constant yearly rate. */
+export function over25(p: number | null, years: number): number | null {
+  if (p === null || !Number.isFinite(p)) return null;
+  if (years === 25) return p;
+  return 1 - (1 - p) ** (25 / years);
+}
+
+export function pct(p: number | null): string {
+  if (p === null) return "unknown";
+  if (p >= 0.995) return "near certain";
+  if (p >= 0.1) return `${Math.round(p * 100)}%`;
+  if (p >= 0.01) return `${(p * 100).toFixed(1).replace(/\.0$/, "")}%`;
+  if (p >= 0.001) return `${(p * 100).toFixed(2).replace(/0$/, "")}%`;
+  return `1 in ${Math.round(1 / p).toLocaleString("en-US")}`;
+}
+
+export function rangeText(t: Threat): string {
+  const lo = over25(t.likelihood.p_low, t.likelihood.horizon_years);
+  const hi = over25(t.likelihood.p_high, t.likelihood.horizon_years);
+  if (lo === null && hi === null) return "No credible estimate";
+  if (hi === null) return `At least ${pct(lo)}`;
+  if (lo === null) return `Up to ${pct(hi)}`;
+  if (Math.abs(lo - hi) < 1e-9) return pct(lo);
+  return `${pct(lo)} to ${pct(hi)}`;
+}
+
+/** The research write-up for a threat track. */
+export const trackDoc = (track: string) => `/research/threats/${track}`;

@@ -229,6 +229,9 @@ p {
 .prose h2 {
   margin: 2.6em 0 0.6em;
 }
+.prose > :first-child {
+  margin-top: 0;
+}
 .prose h3 {
   margin: 2em 0 0.5em;
 }
@@ -616,14 +619,16 @@ a.card:hover {
   transform: translateY(-1px);
 }
 
+/* The scroller stays transparent and the table carries the colour: an opaque scroller stalls a
+   full-page capture under SwiftShader (tools/lib/scrollers.ts). */
 .table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: var(--bg-raised);
 }
 table.data {
+  background: var(--bg-raised);
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
@@ -724,6 +729,9 @@ table.data th.r {
 }
 .page-head h1 {
   max-width: 18ch;
+}
+.page-head + .section {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
 }
 .page-head .lede {
   max-width: 40rem;
@@ -1406,4 +1414,378 @@ tr.is-withdrawn td {
 }
 tr.is-withdrawn td:last-child {
   text-decoration: none;
+}
+
+/* Threat matrix -------------------------------------------------------------------------------- */
+/* Defensibility ramp: one hue, light to dark in light mode and dark to light in dark mode, each
+   validated against its own surface (adjacent steps CVD dE >= 14, normal-vision dE >= 15.9). The
+   fill shape carries the same levels, so colour never works alone, and the table repeats it all. */
+
+.tm {
+  --d0: #c4e0b9;
+  --d1: #7db973;
+  --d2: #368242;
+  --d3: #174a29;
+  margin-top: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .tm {
+    --d0: #2c4733;
+    --d1: #4c7f56;
+    --d2: #80bb88;
+    --d3: #c4e7c3;
+  }
+}
+:root[data-theme="dark"] .tm {
+  --d0: #2c4733;
+  --d1: #4c7f56;
+  --d2: #80bb88;
+  --d3: #c4e7c3;
+}
+.tm-filters {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.chip-toggle {
+  font: 500 0.8rem / 1 var(--sans);
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-raised);
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.chip-toggle[aria-pressed="true"] {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.tm-scroll {
+  overflow-x: auto;
+}
+.tm-canvas {
+  position: relative;
+  min-width: 640px;
+}
+.tm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--sans);
+}
+.tm-band {
+  fill: transparent;
+}
+.tm-band[data-odd] {
+  fill: var(--bg-sunk);
+  opacity: 0.45;
+}
+.tm-grid,
+.tm-divider {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.tm-divider {
+  stroke-dasharray: 3 4;
+}
+.tm-axis {
+  fill: var(--ink-3);
+  font-size: 11px;
+}
+.tm-axis-title {
+  fill: var(--ink-2);
+  font-size: 12px;
+  font-weight: 560;
+}
+.tm-label {
+  fill: var(--ink-2);
+  font-size: 11px;
+  pointer-events: none;
+}
+.tm-range {
+  stroke: var(--ink-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0.55;
+}
+.tm-hit {
+  fill: transparent;
+}
+.tm-mark circle {
+  stroke: var(--bg-raised);
+  stroke-width: 2;
+}
+.tm-d0 {
+  fill: var(--d0);
+}
+.tm-d1 {
+  fill: var(--d1);
+}
+.tm-d2 {
+  fill: var(--d2);
+}
+.tm-d3 {
+  fill: var(--d3);
+}
+.tm-mark .tm-hollow,
+.tm-hollow.tm-mark {
+  fill: var(--bg-raised);
+  stroke-width: 2;
+}
+.tm-d0.tm-hollow {
+  stroke: var(--ink-3);
+}
+.tm-d1 .tm-hollow {
+  stroke: var(--d1);
+}
+.tm-d3 .tm-hollow {
+  fill: none;
+  stroke: var(--d3);
+  stroke-width: 1.5;
+}
+.tm-point {
+  cursor: pointer;
+  transition: opacity 160ms var(--ease);
+}
+.tm-point[data-dim] {
+  opacity: 0.12;
+  pointer-events: none;
+}
+.tm-point:focus-visible {
+  outline: none;
+}
+.tm-point:focus-visible .tm-hit,
+.tm-point[data-on] .tm-hit {
+  fill: var(--accent-wash);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.tm-tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.7rem 0.85rem;
+  width: 15rem;
+  font-size: 0.8rem;
+}
+.tm-tip p:not(.tm-tip-name) {
+  margin: 0;
+}
+.tm-tip-cat {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.tm-tip-name {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.25;
+  margin-top: 0.15rem;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+}
+.tm-tip dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.6rem;
+  margin: 0;
+}
+.tm-tip dt {
+  color: var(--ink-3);
+}
+.tm-tip dd {
+  margin: 0;
+  color: var(--ink);
+}
+.tm .tm-legend {
+  display: flex;
+  max-width: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+.tm .tm-legend .label {
+  margin: 0;
+  color: var(--ink-3);
+}
+.tm-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.tm-key svg {
+  overflow: visible;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.facts > div {
+  background: var(--bg-raised);
+  padding: 1.1rem 1.25rem;
+}
+.facts dt {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.facts dd {
+  margin: 0.35rem 0 0.2rem;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+.facts .facts-note {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+.limit {
+  border-left: 2px solid var(--rule-strong);
+  padding: 0.1rem 0 0.1rem 1rem;
+}
+.limit.defend {
+  border-color: var(--accent);
+}
+.limit.soften {
+  border-color: var(--earth);
+}
+.limit.cannot {
+  border-color: var(--signal);
+}
+.limit p {
+  margin: 0.4rem 0 0;
+}
+.limit .tag {
+  margin: 0;
+}
+.threat-table {
+  table-layout: fixed;
+  min-width: 40rem;
+}
+.threat-table col.c-name {
+  width: 40%;
+}
+.threat-table col.c-chance {
+  width: 19%;
+}
+.threat-table col.c-sev {
+  width: 9%;
+}
+.threat-table col.c-def {
+  width: 18%;
+}
+.threat-table th[scope="row"] {
+  font-weight: 500;
+  text-align: left;
+}
+
+/* Research ------------------------------------------------------------------------------------- */
+
+.doc-meta {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  margin-top: 1.25rem;
+}
+.research-card p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.research-card .doc-meta {
+  margin-top: 0.85rem;
+}
+.doc-layout {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 1040px) {
+  .doc-layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 4rem;
+  }
+  .doc-toc {
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+  }
+}
+.doc-toc ol {
+  list-style: none;
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.doc-toc li {
+  margin: 0;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.doc-toc a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.doc-toc a:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+.doc-toc p {
+  font-size: 0.85rem;
+}
+.doc-body {
+  min-width: 0;
+}
+.downloads {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.downloads li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.downloads a {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+.downloads span {
+  font-size: 0.85rem;
+}
+/* In a write-up, prose keeps its reading measure and tables use the whole column. */
+.doc-body .prose {
+  max-width: none;
+}
+.doc-body .prose > :not(.table-scroll) {
+  max-width: var(--measure);
 }

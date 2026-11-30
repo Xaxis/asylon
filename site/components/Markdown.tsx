@@ -68,10 +68,17 @@ export function Markdown({ source, references = true }: { source: string; refere
               return <a href={href}>{children}</a>;
             },
             table({ children }) {
+              // A wide table scrolls on a phone; it takes focus so a keyboard can scroll it too.
               return (
-                <div className="table-scroll" style={{ margin: "1.5rem 0" }}>
+                <section
+                  className="table-scroll"
+                  style={{ margin: "1.5rem 0" }}
+                  // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be focusable (WCAG 2.1.1)
+                  tabIndex={0}
+                  aria-label="Table"
+                >
                   <table className="data">{children}</table>
-                </div>
+                </section>
               );
             },
           }}
