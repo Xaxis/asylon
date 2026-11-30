@@ -4725,7 +4725,7 @@
     "doi": null,
     "type": "law",
     "accessed": "2026-11-30",
-    "note": "Rural 2 permitted (17.6.3.1): one dwelling per site (up to two self-contained units in one building, one subsidiary), up to two sleepouts of 36 m2 each, no workers' accommodation; 17.6.3.1(r) requires a sprinkler or a firefighting water supply (at least 23,000 L stored) for dwellings without hydrants; Cooperative Living is a discretionary activity in Rural 1 (17.5.2.8A), Rural 2 (17.6.2.8A) and Rural Residential (17.8.2.6A); papakainga restricted discretionary."
+    "note": "Rural 2: 17.6.2.1(a)(viii) excludes cooperative living from permitted activities; 17.6.2.8A makes it Discretionary with ten assessment criteria (productive potential, low impact design, protection from fragmentation, an enduring legal arrangement binding members, ecology, cross-boundary effects, natural hazards, landscape, servicing, road network, physical fragmentation); also 17.5.2.8A (Rural 1) and 17.8.2.6A (Rural Residential). 17.6.3.1(c) one dwelling per site with at most two self-contained units, one clearly subsidiary; (e) no workers' accommodation; (ea), (f), (g) up to two sleepouts of 36 m2 within 20 m of a dwelling. Re-opened 2026-11-30."
   },
   {
     "key": "timesofisrael2026iranar",
@@ -4869,7 +4869,19 @@
     "doi": null,
     "type": "law",
     "accessed": "2026-11-30",
-    "note": "GRUZ-R3: permitted residential density one unit per 4 ha (one per 10 ha in Highly Productive Land overlay), plus up to 3 minor residential units per 10 ha near the principal dwelling or as worker accommodation; otherwise discretionary; papakainga rules; RLZ one unit per 1 ha."
+    "note": "Hearing panel recommended text, rule GRUZ-R3 (pp. 87-88 and 185-186): clause 3 density one unit per 4 ha net site area, one per 10 ha in the Highly Productive Land overlay, 'except' 3(i) existing compliant sites or approved subdivisions, where density is 'no more than one unit per site'; 3(ii) Community Living Precinct (Gloriavale) per Appendix Eight; clause 4 up to 3 minor residential units per 10 ha within 20 m of and sharing the driveway with the principal dwelling, or worker accommodation associated with primary production buildings; non-compliance Discretionary. GRUZ-R1 caps a residential building at 500 m2 ground floor. Paras 318, 392, 394, 398, 399 and 700 give the officer's and panel's reasoning. PDF opened and text extracted 2026-11-30."
+  },
+  {
+    "key": "ttpp2026consentorders",
+    "title": "Consent Orders Granted by the Environment Court on Te Tai o Poutini Plan",
+    "authors": "Te Tai o Poutini Plan Committee",
+    "publisher": "ttpp.nz",
+    "date": "2026-11-30",
+    "url": "https://ttpp.nz/consent-orders/",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Status table by appeal topic: topic 26, Rural Zones, has no consent order and its appeal points are not resolved as of 2026-11-30."
   },
   {
     "key": "ttpp2026plan",
@@ -4881,7 +4893,19 @@
     "doi": null,
     "type": "government",
     "accessed": "2026-11-30",
-    "note": "Combined district plan for Buller, Grey and Westland; appeals in mediation with consent orders; Variation 3 notified 2026-11-30, submissions close 2027-01-20."
+    "note": "Home page as of 2026-11-30: parts of TTPP not appealed, or with an approved consent order, are treated as operative; for the remainder the Buller, Grey and Westland District Plan rules must also be considered, and the district councils remain the consent authorities. Variation 3 notified 2026-11-30, submissions close 2027-01-20. Decisions version online at westcoast.isoplan.co.nz."
+  },
+  {
+    "key": "ttpp2026variation3summary",
+    "title": "Summary of Proposed Te Tai o Poutini Plan Variation 3: Inefficient Provisions and Minor Zoning Changes",
+    "authors": "Te Tai o Poutini Plan Committee",
+    "publisher": "ttpp.nz",
+    "date": "2026-11-30",
+    "url": "https://ttpp.nz/wp-content/uploads/2026/11/Summary-of-Proposed-TTPP-Variation-3.pdf",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Its density changes are to the Settlement Zone (SETZ-R1); it proposes no amendment to GRUZ-R3."
   },
   {
     "key": "turismoelbolson2026comollegar",

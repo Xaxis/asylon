@@ -305,7 +305,7 @@
     },
     "location_sensitivity": {
       "level": 1,
-      "criteria": ["hydro", "solar", "corridor_distance"],
+      "criteria": ["hydro", "solar"],
       "note": "Attacks hit where the grid is; remote siting does not avoid them but self-generation makes them irrelevant to the village's own supply."
     },
     "infrastructure": ["energy", "comms", "security", "water"],

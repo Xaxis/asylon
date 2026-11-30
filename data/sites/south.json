@@ -108,9 +108,10 @@
     },
     "density_legal": {
       "score": 5,
-      "note": "Rural 2 allows one dwelling per site as a permitted activity (up to two self-contained units, one subsidiary, and two sleepouts of 36 m2) [@tasman2023trmpzonerules]. Unusually, the TRMP names Cooperative Living as a discretionary activity in Rural 1 (17.5.2.8A), Rural 2 (17.6.2.8A) and Rural Residential (17.8.2.6A), judged on retained productive potential, low-impact design, no fragmentation, and an enduring legal arrangement binding members [@tasman2023trmpzonerules]. Papakainga is restricted discretionary. Consent can still be refused.",
+      "note": "Tasman Resource Management Plan, Rural 2 zone. As of right, rule 17.6.3.1(c) allows no more than one dwelling per site, holding at most two self-contained units with one clearly subsidiary; (e) bars workers' accommodation; (ea) to (g) allow up to two sleepouts of 36 m2 or less within 20 m of a dwelling [@tasman2023trmpzonerules]. Cooperative living is excluded from the permitted list (17.6.2.1(a)(viii)) and is a Discretionary activity under 17.6.2.8A (also 17.5.2.8A in Rural 1 and 17.8.2.6A in Rural Residential), with no fixed dwelling cap. Council weighs ten criteria, including retaining the land's productive potential (1), low impact design (2), long-term protection from fragmentation (3), a legal arrangement that sets out 'in an enduring manner' the purpose, management and how members are bound (4), natural hazards including wildfire and flooding (7) and servicing (9) [@tasman2023trmpzonerules]. A purpose-written consent route for an intentional community, but one that can be refused; the plan will be replaced by a regional combined plan by about 2029 [@rnz2025rmareplacement]. Scored on the same footing as the West Coast: a small as-of-right baseline and a discretionary route for the village.",
       "sources": [
-        "tasman2023trmpzonerules"
+        "tasman2023trmpzonerules",
+        "rnz2025rmareplacement"
       ]
     },
     "tax": {
@@ -686,11 +687,13 @@
       ]
     },
     "density_legal": {
-      "score": 7,
-      "note": "Under the Te Tai o Poutini Plan General Rural Zone rule GRUZ-R3, residential units are permitted at one per 4 ha net (one per 10 ha in the Highly Productive Land overlay) plus up to 3 minor residential units per 10 ha near the main dwelling or as worker accommodation; anything more is discretionary, and papakainga has its own rules [@ttpp2025ruralzonesdecision]. A 40 ha block could hold about 10 units plus 12 minor units as of right. The plan is still under appeal and Variation 3 was notified on 2026-11-30 [@ttpp2026plan].",
+      "score": 5,
+      "note": "Te Tai o Poutini Plan, General Rural Zone rule GRUZ-R3 in the hearing panel's recommended text (2025-09-10) [@ttpp2025ruralzonesdecision]. Clause 3 permits one residential unit per 4 ha net site area (one per 10 ha in the Highly Productive Land overlay) 'except' under clause 3(i): where (a) the site already exists and complied with the previous Grey, Buller or Westland density provisions, or (b) has an approved subdivision consent at the operative date, then (c) 'the residential unit density is no more than one unit per site'. Read literally, 3(i) applies to almost every existing title, a 40 ha block included, and caps it at one principal unit; read by purpose it only protects undersized titles (the officer described the similar clause in the Rural Lifestyle rule, RLZ-R3.2, as grandparenting undersized lots, para 700), which would leave 10 units on 40 ha. Clause 4 adds no more than 3 minor residential units per 10 ha net site area, each either within 20 m of and sharing the driveway with the principal dwelling (4(i)) or worker accommodation associated with primary production buildings (4(ii)); the officer said tying minor units to the main house is meant to stop them being subdivided off (para 392). So on one existing 40 ha title outside the overlay a group can rely on one house plus up to 12 minor units clustered beside it or by farm buildings, and possibly 10 houses plus 12 minor units if the council takes the purposive reading. Anything more is a Discretionary activity (the catch-all for residential units not meeting the permitted standards, non-complying only in a Rifle Range Protection Area), and GRUZ-R1 caps any residential building at 500 m2 ground floor. The plan's only Community Living Precinct (GRUZ-R3 clause 3(ii)) covers the two Gloriavale sites, about 600 people, created after they were consented (para 318). The Rural Zones topic is under appeal with no consent order as of 2026-11 [@ttpp2026consentorders], so the operative Grey District Plan rules must also be considered [@ttpp2026plan]; Variation 3, notified 2026-11-30, does not amend GRUZ-R3 [@ttpp2026variation3summary]. The text is genuinely ambiguous, so scored 5 until the council confirms its reading in writing.",
       "sources": [
         "ttpp2025ruralzonesdecision",
-        "ttpp2026plan"
+        "ttpp2026consentorders",
+        "ttpp2026plan",
+        "ttpp2026variation3summary"
       ]
     },
     "tax": {
@@ -747,7 +750,7 @@
     "privacy_local": null,
     "strengths": [
       "Abundant water and the best micro-hydro terrain of the four regions",
-      "Most permissive rural density found (TTPP: one unit per 4 ha plus minor units)",
+      "Planning that permits a clustered household as of right: one house plus up to 3 minor units per 10 ha (TTPP GRUZ-R3), possibly one house per 4 ha, discretionary beyond",
       "Cheapest land (about US$2,800 to US$5,000 per acre asking)",
       "Very low wildfire risk; surgical hospital at Greymouth"
     ],
@@ -805,8 +808,9 @@
     "land_cost": {
       "low": 5700,
       "high": 17300,
+      "value": 7175,
       "unit": "USD/acre",
-      "note": "30 to 450 acre farms with houses. Bendigo Bank Agribusiness: North West Tasmania median A$26,689/ha in 2026 H1 (7 sales, total sale price, +6.1% year on year), about A$10,801/acre or USD 7,175/acre, with competition for parcels under 40 ha [@bendigo2026farmland]. FarmBuy listings opened 2026-11-30: Rocky Cape 453.46 ac at A$3.9m (USD 5,713/ac), West Pine 172.9 ac offers over A$2.8m (USD 10,758/ac), Sassafras 311.35 ac offers over A$4.8m (USD 10,241/ac), Yolla 41.32 ac offers over A$1.025m (USD 16,479/ac), West Montagu 28.74 ac over A$750k (USD 17,336/ac); smaller lifestyle blocks at Scotchtown and Lapoinya asked USD 19,543 to 21,043/ac [@farmbuy2026tas]. AUD/USD 0.6643 on 2026-11-30 (RBA table F11) [@rba2026f11]; 1 ha = 2.471 acres.",
+      "note": "low and high are the extremes of the FarmBuy listings below (asking prices); value is the 2026 H1 sale median from Bendigo Bank Agribusiness, the better central figure. 30 to 450 acre farms with houses. Bendigo Bank Agribusiness: North West Tasmania median A$26,689/ha in 2026 H1 (7 sales, total sale price, +6.1% year on year), about A$10,801/acre or USD 7,175/acre, with competition for parcels under 40 ha [@bendigo2026farmland]. FarmBuy listings opened 2026-11-30: Rocky Cape 453.46 ac at A$3.9m (USD 5,713/ac), West Pine 172.9 ac offers over A$2.8m (USD 10,758/ac), Sassafras 311.35 ac offers over A$4.8m (USD 10,241/ac), Yolla 41.32 ac offers over A$1.025m (USD 16,479/ac), West Montagu 28.74 ac over A$750k (USD 17,336/ac); smaller lifestyle blocks at Scotchtown and Lapoinya asked USD 19,543 to 21,043/ac [@farmbuy2026tas]. AUD/USD 0.6643 on 2026-11-30 (RBA table F11) [@rba2026f11]; 1 ha = 2.471 acres.",
       "date": "2026-11",
       "sources": [
         "bendigo2026farmland",
@@ -1003,8 +1007,9 @@
     "land_cost": {
       "low": 2350,
       "high": 15000,
+      "value": 3566,
       "unit": "USD/acre",
-      "note": "30 to 90 acre bush and grazing blocks. Bendigo Bank Agribusiness: Southern Tasmania median A$13,265/ha in 2026 H1 (6 sales, total sale price), about A$5,368/acre or USD 3,566/acre, 50.3% below the North West, a gap the report attributes largely to concerns over water availability and irrigation security [@bendigo2026farmland]. FarmBuy listings opened 2026-11-30: Nicholls Rivulet vacant 90.51 ac over A$320k (USD 2,349/ac), Sandfly 29.83 ac over A$675k (USD 15,032/ac); a 57.18 ac vineyard at Cradoc at about A$2.4m (USD 27,882/ac) marks the improved top of the market [@farmbuy2026tas]. AUD/USD 0.6643 on 2026-11-30 (RBA table F11) [@rba2026f11]; 1 ha = 2.471 acres.",
+      "note": "low and high are the extremes of the FarmBuy listings below (asking prices); value is the 2026 H1 sale median from Bendigo Bank Agribusiness, the better central figure. 30 to 90 acre bush and grazing blocks. Bendigo Bank Agribusiness: Southern Tasmania median A$13,265/ha in 2026 H1 (6 sales, total sale price), about A$5,368/acre or USD 3,566/acre, 50.3% below the North West, a gap the report attributes largely to concerns over water availability and irrigation security [@bendigo2026farmland]. FarmBuy listings opened 2026-11-30: Nicholls Rivulet vacant 90.51 ac over A$320k (USD 2,349/ac), Sandfly 29.83 ac over A$675k (USD 15,032/ac); a 57.18 ac vineyard at Cradoc at about A$2.4m (USD 27,882/ac) marks the improved top of the market [@farmbuy2026tas]. AUD/USD 0.6643 on 2026-11-30 (RBA table F11) [@rba2026f11]; 1 ha = 2.471 acres.",
       "date": "2026-11",
       "sources": [
         "bendigo2026farmland",
@@ -1205,8 +1210,9 @@
     "land_cost": {
       "low": 2100,
       "high": 8700,
+      "value": 2099,
       "unit": "USD/acre",
-      "note": "60 to 1,000 acre grazing holdings. Bendigo Bank Agribusiness: New England and North West median A$7,808/ha in 2026 H1 (209 sales, total sale price, +4.5% year on year), about A$3,160/acre or USD 2,099/acre; that statistical region also covers the western slopes and plains [@bendigo2026farmland]. FarmBuy listings opened 2026-11-30: Inverell 952.59 ac offers over A$6m (USD 4,184/ac), Inverell 60 ac A$789k (USD 8,736/ac); a 20 ac lifestyle block near Armidale at A$1.15m (USD 38,197/ac) shows peri-urban prices [@farmbuy2026nsw]. AUD/USD 0.6643 on 2026-11-30 (RBA table F11) [@rba2026f11]; 1 ha = 2.471 acres.",
+      "note": "value is the 2026 H1 sale median from Bendigo Bank Agribusiness for a statistical region that also covers the western slopes and plains; low and high span that median and the FarmBuy asking prices below. 60 to 1,000 acre grazing holdings. Bendigo Bank Agribusiness: New England and North West median A$7,808/ha in 2026 H1 (209 sales, total sale price, +4.5% year on year), about A$3,160/acre or USD 2,099/acre; that statistical region also covers the western slopes and plains [@bendigo2026farmland]. FarmBuy listings opened 2026-11-30: Inverell 952.59 ac offers over A$6m (USD 4,184/ac), Inverell 60 ac A$789k (USD 8,736/ac); a 20 ac lifestyle block near Armidale at A$1.15m (USD 38,197/ac) shows peri-urban prices [@farmbuy2026nsw]. AUD/USD 0.6643 on 2026-11-30 (RBA table F11) [@rba2026f11]; 1 ha = 2.471 acres.",
       "date": "2026-11",
       "sources": [
         "bendigo2026farmland",
@@ -2055,8 +2061,9 @@
     "land_cost": {
       "low": 1658,
       "high": 5221,
+      "value": 1658,
       "unit": "USD/acre",
-      "note": "Low: official sales, DIEA first half 2025, Lavalleja averaged USD 4,097/ha over 60 sales of 10 ha or more (mean 83 ha), = US$1,658/acre (Maldonado USD 5,355/ha = US$2,167/acre; national 10 to 100 ha sales USD 5,180/ha) [@diea2025compraventas1semuy]. High: 75th percentile of 10 asking prices for 5 to 73 ha chacras and campos in Lavalleja and Aiguá on Gallito (opened 2026-11-30), USD 12,900/ha = US$5,221/acre; the range was USD 5,897 to 18,000/ha and the median USD 9,384/ha (US$3,797/acre). Examples: 61 ha with waterfall near Minas USD 480,000; 46 ha Solís de Mataojo USD 690,000; 62 ha Aiguá USD 403,000 [@gallito2026minas61hauy] [@gallito2026solis46hauy] [@gallito2026aigua62hauy]. All figures are quoted in USD, so no exchange rate; 2.471 acres per ha. Asking prices are not sales; small sierra chacras carry a recreational premium.",
+      "note": "value is the DIEA official sales figure for Lavalleja (mean of 60 sales in 2025 H1, not a median), the only transaction figure found; low and high span it and the asking prices below. Low: official sales, DIEA first half 2025, Lavalleja averaged USD 4,097/ha over 60 sales of 10 ha or more (mean 83 ha), = US$1,658/acre (Maldonado USD 5,355/ha = US$2,167/acre; national 10 to 100 ha sales USD 5,180/ha) [@diea2025compraventas1semuy]. High: 75th percentile of 10 asking prices for 5 to 73 ha chacras and campos in Lavalleja and Aiguá on Gallito (opened 2026-11-30), USD 12,900/ha = US$5,221/acre; the range was USD 5,897 to 18,000/ha and the median USD 9,384/ha (US$3,797/acre). Examples: 61 ha with waterfall near Minas USD 480,000; 46 ha Solís de Mataojo USD 690,000; 62 ha Aiguá USD 403,000 [@gallito2026minas61hauy] [@gallito2026solis46hauy] [@gallito2026aigua62hauy]. All figures are quoted in USD, so no exchange rate; 2.471 acres per ha. Asking prices are not sales; small sierra chacras carry a recreational premium.",
       "date": "2026-11",
       "sources": [
         "diea2025compraventas1semuy",

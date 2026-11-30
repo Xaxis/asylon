@@ -84,6 +84,9 @@ Scales:
 - **likelihood**: probability the event happens at least once within `horizon_years` from 2026
   (default 25, to 2051). Convert annual rates with `1 - (1 - p)^years` and show the arithmetic in
   `note`. Give the original source figures too.
+- **likelihood.scope** (optional): `"region"` when the probability is already for the most exposed
+  candidate region (a named fault, a fire-prone region's seasons) rather than for the event
+  anywhere in the world, which is the default. The site ranking can weigh the two differently.
 - **horizon**: near is 0 to 10 years, mid is 10 to 25, long is 25 to 50.
 - **severity** (harm to people if it happens, at its typical serious scale):
   1 local or brief disruption; 2 regional disruption for weeks to months; 3 national-scale
@@ -95,7 +98,7 @@ Scales:
   3 location is the main defense. `criteria` names site criteria from the list below.
 
 Site criteria names (for `location_sensitivity.criteria`): `nuclear_distance`, `fallout_upwind`,
-`city_distance`, `corridor_distance`, `seismic`, `volcanic`, `tsunami`, `flood_landslide`,
+`city_distance`, `seismic`, `volcanic`, `tsunami`, `flood_landslide`,
 `wildfire`, `climate_2075`, `nuclear_winter_food`, `water`, `water_rights`, `growing`, `hydro`,
 `solar`, `isolation`, `resupply`, `rule_of_law`, `political_stability`, `property_rights`,
 `privacy`, `building`, `density_legal`, `tax`, `firearms`, `land_cost`, `residency`,
@@ -132,7 +135,7 @@ village. Raw numbers are `{ "value": n, "unit": "...", "note": "...", "sources":
   "towns": "Bonners Ferry, Sandpoint",
   "pop_density": { "value": 3.1, "unit": "people/km2", "sources": [] },
   "hospital": { "value": 5, "unit": "km", "note": "Boundary Community Hospital, critical access, Bonners Ferry", "sources": [] },
-  "land_cost": { "low": 4000, "high": 12000, "unit": "USD/acre", "note": "20 to 160 acre rural parcels with water, listings and assessor data", "date": "2026-11", "sources": [] },
+  "land_cost": { "low": 4000, "high": 12000, "value": 7000, "unit": "USD/acre", "note": "20 to 160 acre rural parcels with water, listings and assessor data", "date": "2026-11", "sources": [] },
   "frost_free_days": { "value": 110, "unit": "days", "sources": [] },
   "soil": { "score": 6, "note": "", "sources": [] },
   "wildfire": { "score": 4, "note": "", "sources": [] },

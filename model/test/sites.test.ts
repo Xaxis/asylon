@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CRITERIA, type Target, threatWeights } from "../src/scoring.ts";
+import { CRITERIA, feasibilityScore, over25, type Target, threatWeights } from "../src/scoring.ts";
 import {
+  chooseSites,
   criterionScores,
   falloutExposure,
   fillGaps,
@@ -27,8 +28,8 @@ const facts = (over: Partial<RegionFacts> = {}): RegionFacts => ({
   lat: 47,
   lon: -100,
   city_500k_km: 175,
-  pop_within_200km: 200_000,
-  major_highway_km: 21,
+  // The geometric midpoint of the 20,000 to 20 million scale.
+  pop_within_200km: Math.sqrt(20_000 * 20_000_000),
   quakes_m6_150km: 0,
   quakes_m7_300km: 0,
   volcano_nearest_km: 300,
@@ -57,7 +58,6 @@ const close = (a: number | null | undefined, b: number, what: string) =>
 test("each rule gives the score its words promise", () => {
   const s = criterionScores(facts(), [], PARAMS);
   close(s.city_distance, 5, "175 km is halfway from 50 to 300");
-  close(s.corridor_distance, 5, "21 km is halfway from 2 to 40");
   close(s.seismic, 10, "no quakes");
   close(s.volcanic, 10, "300 km or more");
   close(s.geomagnetic, 5, "57.5 degrees is halfway from 70 to 45");
@@ -105,16 +105,19 @@ test("fallout counts a target upwind, and barely one downwind", () => {
   );
 });
 
-test("a gap is filled with the median, so it neither helps nor hurts", () => {
+test("a gap is filled with the median of countries, each country counted once", () => {
   const all = [
-    { id: "a", scores: { wildfire: 2 } },
-    { id: "b", scores: { wildfire: 8 } },
-    { id: "c", scores: { wildfire: 4 } },
-    { id: "d", scores: { wildfire: null } },
+    { id: "us1", country: "US", scores: { wildfire: 2 } },
+    { id: "us2", country: "US", scores: { wildfire: 2 } },
+    { id: "us3", country: "US", scores: { wildfire: 2 } },
+    { id: "nz", country: "NZ", scores: { wildfire: 8 } },
+    { id: "is", country: "IS", scores: { wildfire: 6 } },
+    { id: "fo", country: "FO", scores: { wildfire: null } },
   ];
   const filled = fillGaps(all);
-  assert.equal(all[3]?.scores.wildfire, 4);
-  assert.deepEqual(filled, { d: ["wildfire"] });
+  // Regions alone would give 2 (three US regions); countries give the median of 2, 8 and 6.
+  assert.equal(all[5]?.scores.wildfire, 6);
+  assert.deepEqual(filled, { fo: ["wildfire"] });
 });
 
 test("threat weights flow to the island criterion now that it exists", () => {
@@ -132,4 +135,112 @@ test("threat weights flow to the island criterion now that it exists", () => {
   );
   const total = Object.values(weights).reduce((s, x) => s + x, 0);
   assert.ok(Math.abs(total - 100) < 1e-9, "resilience weights sum to 100");
+});
+
+test("a 50-year probability is restated over 25 years at a constant yearly rate", () => {
+  close(over25(0.75, 50), 0.5, "1 - (1 - 0.75)^(25/50)");
+  assert.equal(over25(0.3), 0.3);
+  assert.equal(over25(null, 50), null);
+});
+
+test("a severity-4 threat outweighs a likelier severity-3 one at the default step", () => {
+  const t = (id: string, p: number, severity: number, criterion: string) => ({
+    id,
+    likelihood: { p_low: p, p_high: p },
+    severity,
+    location_sensitivity: { level: 3, criteria: [criterion] },
+  });
+  // A 5% global catastrophe against a 50% national-scale one: 0.05 x 10^3 = 50 vs 0.5 x 10^2 = 50.
+  const even = threatWeights([
+    t("a", 0.05, 4, "fallout_upwind"),
+    t("b", 0.5, 3, "seismic"),
+  ]).weights;
+  close(even.fallout_upwind ?? 0, even.seismic ?? 0, "equal at a tenfold step");
+  const three = threatWeights([t("a", 0.05, 4, "fallout_upwind"), t("b", 0.5, 3, "seismic")], {
+    severityStep: 3,
+  }).weights;
+  assert.ok((three.seismic ?? 0) > (three.fallout_upwind ?? 0), "the likelier one wins at 3x");
+});
+
+test("a threat with no probability carries no weight unless a value is assumed", () => {
+  const known = {
+    id: "known",
+    likelihood: { p_low: 0.1, p_high: 0.3 },
+    severity: 3,
+    location_sensitivity: { level: 2, criteria: ["seismic"] },
+  };
+  const unknown = {
+    id: "unknown",
+    likelihood: { p_low: null, p_high: null },
+    severity: 5,
+    location_sensitivity: { level: 1, criteria: ["island"] },
+  };
+  const out = threatWeights([known, unknown]);
+  assert.deepEqual(out.unweighted, ["unknown"]);
+  assert.ok(!out.contributions.some((c) => c.threat === "unknown"), "no invented share");
+  const assumed = threatWeights([known, unknown], { unknownP: 0.01 });
+  assert.deepEqual(assumed.unweighted, []);
+  assert.ok((assumed.weights.island ?? 0) > (out.weights.island ?? 0), "1% gives it weight");
+});
+
+test("a regional probability can be weighed as a severe hazard for the village", () => {
+  const quake = {
+    id: "quake",
+    likelihood: { p_low: 0.3, p_high: 0.3, scope: "region" as const },
+    severity: 2,
+    location_sensitivity: { level: 2, criteria: ["seismic"] },
+  };
+  const war = {
+    id: "war",
+    likelihood: { p_low: 0.05, p_high: 0.05 },
+    severity: 4,
+    location_sensitivity: { level: 3, criteria: ["fallout_upwind"] },
+  };
+  const base = threatWeights([quake, war]).weights;
+  const local = threatWeights([quake, war], { localSeverity: 4 }).weights;
+  assert.ok((base.seismic ?? 0) < (base.fallout_upwind ?? 0), "as published, the war weighs more");
+  assert.ok((local.seismic ?? 0) > (local.fallout_upwind ?? 0), "at severity 4 the quake does");
+});
+
+test("practicality is capped at twice the weakest legal criterion", () => {
+  const scores = {
+    residency: 10,
+    foreign_land: 10,
+    density_legal: 2,
+    land_cost: 10,
+    building: 10,
+    water_rights: 10,
+  };
+  const w = {
+    residency: 3,
+    foreign_land: 3,
+    density_legal: 3,
+    land_cost: 2,
+    building: 2,
+    water_rights: 2,
+  };
+  const free = feasibilityScore(scores, w, false);
+  const gated = feasibilityScore(scores, w);
+  assert.ok(free.feasibility > 8, `averaged, a banned village still scores ${free.feasibility}`);
+  close(gated.feasibility, 4, "capped at 2 x 2");
+  assert.equal(gated.gated, "density_legal");
+  assert.equal(feasibilityScore({ ...scores, density_legal: 9 }, w).gated, null);
+});
+
+test("the choice favours the region that holds up, and backups come from other countries", () => {
+  const r = (id: string, country: string, rank: number, variant_ranks: number[]) => ({
+    id,
+    country,
+    rank,
+    variant_ranks,
+  });
+  const choice = chooseSites([
+    r("fragile-first", "AA", 1, [1, 1, 9, 12, 8]),
+    r("steady", "BB", 2, [2, 3, 2, 4, 5]),
+    r("steady-twin", "BB", 3, [3, 2, 3, 3, 4]),
+    r("other", "CC", 4, [4, 5, 4, 6, 3]),
+    r("last", "DD", 5, [6, 7, 5, 5, 6]),
+  ]);
+  assert.equal(choice.primary, "steady", "top five in every variant beats first in two");
+  assert.deepEqual(choice.backups, ["other", "fragile-first"], "the twin shares a country");
 });

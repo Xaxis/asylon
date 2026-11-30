@@ -1,0 +1,375 @@
+{
+  "sources": {
+    "elevation": "Copernicus DEM GLO-90 via Open-Meteo elevation API, https://open-meteo.com/en/docs/elevation-api",
+    "geomagnetic_pole": "IGRF-14 dipole pole, epoch 2025, WDC for Geomagnetism Kyoto, https://wdc.kugi.kyoto-u.ac.jp/poles/polesexp.html"
+  },
+  "computed_by": "scripts/geo-relief.ts",
+  "grid": "9 x 9 points spanning 20 km, centred on the region point",
+  "fetched": "2026-11-30",
+  "regions": {
+    "us-ak-lynn-canal": {
+      "elevation_m": 30,
+      "relief_20km_m": 1455,
+      "relief_sd_m": 425,
+      "land_fraction": 0.78,
+      "geomagnetic_lat": 62.4
+    },
+    "us-ak-matsu": {
+      "elevation_m": 75,
+      "relief_20km_m": 1206,
+      "relief_sd_m": 232,
+      "land_fraction": 1,
+      "geomagnetic_lat": 62.4
+    },
+    "us-ak-kenai": {
+      "elevation_m": 70,
+      "relief_20km_m": 205,
+      "relief_sd_m": 38,
+      "land_fraction": 0.89,
+      "geomagnetic_lat": 60.8
+    },
+    "us-ak-tanana": {
+      "elevation_m": 351,
+      "relief_20km_m": 155,
+      "relief_sd_m": 38,
+      "land_fraction": 1,
+      "geomagnetic_lat": 65.2
+    },
+    "us-wa-northeast": {
+      "elevation_m": 538,
+      "relief_20km_m": 922,
+      "relief_sd_m": 220,
+      "land_fraction": 1,
+      "geomagnetic_lat": 54.5
+    },
+    "us-wa-olympic": {
+      "elevation_m": 196,
+      "relief_20km_m": 1378,
+      "relief_sd_m": 300,
+      "land_fraction": 0.79,
+      "geomagnetic_lat": 53.4
+    },
+    "us-or-umpqua": {
+      "elevation_m": 184,
+      "relief_20km_m": 443,
+      "relief_sd_m": 98,
+      "land_fraction": 1,
+      "geomagnetic_lat": 48.6
+    },
+    "us-or-wallowa": {
+      "elevation_m": 1140,
+      "relief_20km_m": 1508,
+      "relief_sd_m": 293,
+      "land_fraction": 1,
+      "geomagnetic_lat": 51.6
+    },
+    "us-id-panhandle": {
+      "elevation_m": 577,
+      "relief_20km_m": 1199,
+      "relief_sd_m": 316,
+      "land_fraction": 1,
+      "geomagnetic_lat": 54.9
+    },
+    "us-id-clearwater": {
+      "elevation_m": 479,
+      "relief_20km_m": 764,
+      "relief_sd_m": 176,
+      "land_fraction": 1,
+      "geomagnetic_lat": 52.5
+    },
+    "us-mt-northwest": {
+      "elevation_m": 634,
+      "relief_20km_m": 1304,
+      "relief_sd_m": 297,
+      "land_fraction": 1,
+      "geomagnetic_lat": 54.7
+    },
+    "us-ca-klamath": {
+      "elevation_m": 816,
+      "relief_20km_m": 1300,
+      "relief_sd_m": 296,
+      "land_fraction": 1,
+      "geomagnetic_lat": 46.2
+    },
+    "us-co-north-fork": {
+      "elevation_m": 1733,
+      "relief_20km_m": 1744,
+      "relief_sd_m": 379,
+      "land_fraction": 1,
+      "geomagnetic_lat": 46.2
+    },
+    "ca-bc-kootenay": {
+      "elevation_m": 556,
+      "relief_20km_m": 1490,
+      "relief_sd_m": 414,
+      "land_fraction": 1,
+      "geomagnetic_lat": 55.6
+    },
+    "ca-bc-vancouver-island": {
+      "elevation_m": 26,
+      "relief_20km_m": 644,
+      "relief_sd_m": 129,
+      "land_fraction": 0.74,
+      "geomagnetic_lat": 54.7
+    },
+    "ca-bc-bulkley": {
+      "elevation_m": 495,
+      "relief_20km_m": 1899,
+      "relief_sd_m": 366,
+      "land_fraction": 1,
+      "geomagnetic_lat": 59.3
+    },
+    "ca-yt-southern-lakes": {
+      "elevation_m": 637,
+      "relief_20km_m": 813,
+      "relief_sd_m": 206,
+      "land_fraction": 1,
+      "geomagnetic_lat": 63.8
+    },
+    "us-vt-nek": {
+      "elevation_m": 355,
+      "relief_20km_m": 432,
+      "relief_sd_m": 104,
+      "land_fraction": 1,
+      "geomagnetic_lat": 53.8
+    },
+    "us-nh-coos": {
+      "elevation_m": 354,
+      "relief_20km_m": 779,
+      "relief_sd_m": 169,
+      "land_fraction": 1,
+      "geomagnetic_lat": 53.8
+    },
+    "us-me-north": {
+      "elevation_m": 259,
+      "relief_20km_m": 357,
+      "relief_sd_m": 74,
+      "land_fraction": 1,
+      "geomagnetic_lat": 55.1
+    },
+    "us-mi-up": {
+      "elevation_m": 367,
+      "relief_20km_m": 238,
+      "relief_sd_m": 63,
+      "land_fraction": 1,
+      "geomagnetic_lat": 55.2
+    },
+    "us-mn-arrowhead": {
+      "elevation_m": 406,
+      "relief_20km_m": 108,
+      "relief_sd_m": 19,
+      "land_fraction": 1,
+      "geomagnetic_lat": 56.5
+    },
+    "us-wv-highlands": {
+      "elevation_m": 665,
+      "relief_20km_m": 766,
+      "relief_sd_m": 159,
+      "land_fraction": 1,
+      "geomagnetic_lat": 47.3
+    },
+    "us-tn-cumberland": {
+      "elevation_m": 561,
+      "relief_20km_m": 121,
+      "relief_sd_m": 22,
+      "land_fraction": 1,
+      "geomagnetic_lat": 44.9
+    },
+    "us-mo-ozarks": {
+      "elevation_m": 307,
+      "relief_20km_m": 173,
+      "relief_sd_m": 32,
+      "land_fraction": 1,
+      "geomagnetic_lat": 45.4
+    },
+    "us-nc-blue-ridge": {
+      "elevation_m": 883,
+      "relief_20km_m": 892,
+      "relief_sd_m": 214,
+      "land_fraction": 1,
+      "geomagnetic_lat": 45
+    },
+    "ca-ns-annapolis": {
+      "elevation_m": 27,
+      "relief_20km_m": 203,
+      "relief_sd_m": 68,
+      "land_fraction": 0.96,
+      "geomagnetic_lat": 54.1
+    },
+    "ca-on-north": {
+      "elevation_m": 263,
+      "relief_20km_m": 164,
+      "relief_sd_m": 49,
+      "land_fraction": 1,
+      "geomagnetic_lat": 56.6
+    },
+    "nz-nelson-tasman": {
+      "elevation_m": 450,
+      "relief_20km_m": 1133,
+      "relief_sd_m": 322,
+      "land_fraction": 0.96,
+      "geomagnetic_lat": -44.3
+    },
+    "nz-canterbury": {
+      "elevation_m": 397,
+      "relief_20km_m": 743,
+      "relief_sd_m": 157,
+      "land_fraction": 1,
+      "geomagnetic_lat": -46.8
+    },
+    "nz-otago-southland": {
+      "elevation_m": 147,
+      "relief_20km_m": 826,
+      "relief_sd_m": 212,
+      "land_fraction": 1,
+      "geomagnetic_lat": -48.9
+    },
+    "nz-west-coast": {
+      "elevation_m": 70,
+      "relief_20km_m": 811,
+      "relief_sd_m": 140,
+      "land_fraction": 1,
+      "geomagnetic_lat": -45.7
+    },
+    "au-tas-northwest": {
+      "elevation_m": 374,
+      "relief_20km_m": 637,
+      "relief_sd_m": 132,
+      "land_fraction": 1,
+      "geomagnetic_lat": -48.2
+    },
+    "au-tas-south": {
+      "elevation_m": 141,
+      "relief_20km_m": 798,
+      "relief_sd_m": 225,
+      "land_fraction": 1,
+      "geomagnetic_lat": -49.7
+    },
+    "au-nsw-new-england": {
+      "elevation_m": 1034,
+      "relief_20km_m": 368,
+      "relief_sd_m": 59,
+      "land_fraction": 1,
+      "geomagnetic_lat": -36.8
+    },
+    "cl-los-lagos": {
+      "elevation_m": 48,
+      "relief_20km_m": 132,
+      "relief_sd_m": 41,
+      "land_fraction": 1,
+      "geomagnetic_lat": -32
+    },
+    "cl-aysen": {
+      "elevation_m": 285,
+      "relief_20km_m": 1138,
+      "relief_sd_m": 295,
+      "land_fraction": 1,
+      "geomagnetic_lat": -36.4
+    },
+    "ar-patagonia": {
+      "elevation_m": 317,
+      "relief_20km_m": 1807,
+      "relief_sd_m": 519,
+      "land_fraction": 1,
+      "geomagnetic_lat": -32.8
+    },
+    "uy-sierras": {
+      "elevation_m": 124,
+      "relief_20km_m": 203,
+      "relief_sd_m": 48,
+      "land_fraction": 1,
+      "geomagnetic_lat": -25.6
+    },
+    "br-serra-gaucha": {
+      "elevation_m": 791,
+      "relief_20km_m": 573,
+      "relief_sd_m": 108,
+      "land_fraction": 1,
+      "geomagnetic_lat": -20.6
+    },
+    "jp-hokkaido": {
+      "elevation_m": 167,
+      "relief_20km_m": 1052,
+      "relief_sd_m": 231,
+      "land_fraction": 1,
+      "geomagnetic_lat": 35.6
+    },
+    "is-north": {
+      "elevation_m": 9,
+      "relief_20km_m": 1355,
+      "relief_sd_m": 311,
+      "land_fraction": 0.91,
+      "geomagnetic_lat": 69.6
+    },
+    "no-vestland": {
+      "elevation_m": 17,
+      "relief_20km_m": 1330,
+      "relief_sd_m": 294,
+      "land_fraction": 0.85,
+      "geomagnetic_lat": 61.5
+    },
+    "no-trondelag": {
+      "elevation_m": 7,
+      "relief_20km_m": 458,
+      "relief_sd_m": 93,
+      "land_fraction": 0.88,
+      "geomagnetic_lat": 63.4
+    },
+    "se-jamtland": {
+      "elevation_m": 320,
+      "relief_20km_m": 167,
+      "relief_sd_m": 47,
+      "land_fraction": 1,
+      "geomagnetic_lat": 62.1
+    },
+    "fi-savo": {
+      "elevation_m": 99,
+      "relief_20km_m": 98,
+      "relief_sd_m": 25,
+      "land_fraction": 1,
+      "geomagnetic_lat": 59.9
+    },
+    "uk-sco-highlands": {
+      "elevation_m": 105,
+      "relief_20km_m": 364,
+      "relief_sd_m": 76,
+      "land_fraction": 1,
+      "geomagnetic_lat": 60.3
+    },
+    "ie-west": {
+      "elevation_m": 21,
+      "relief_20km_m": 56,
+      "relief_sd_m": 15,
+      "land_fraction": 1,
+      "geomagnetic_lat": 56.9
+    },
+    "fo-faroe": {
+      "elevation_m": 19,
+      "relief_20km_m": 530,
+      "relief_sd_m": 147,
+      "land_fraction": 0.36,
+      "geomagnetic_lat": 64.4
+    },
+    "ch-graubunden": {
+      "elevation_m": 755,
+      "relief_20km_m": 2071,
+      "relief_sd_m": 481,
+      "land_fraction": 1,
+      "geomagnetic_lat": 47.3
+    },
+    "at-alps": {
+      "elevation_m": 751,
+      "relief_20km_m": 1487,
+      "relief_sd_m": 426,
+      "land_fraction": 1,
+      "geomagnetic_lat": 47.2
+    },
+    "pt-centro": {
+      "elevation_m": 481,
+      "relief_20km_m": 724,
+      "relief_sd_m": 139,
+      "land_fraction": 1,
+      "geomagnetic_lat": 43.4
+    }
+  }
+}

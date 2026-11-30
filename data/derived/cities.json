@@ -1,0 +1,1620 @@
+{
+  "source": "Natural Earth 10m populated places (pop_max) and 10m roads (Major Highway, Beltway, Secondary Highway), v5.1.2, public domain, https://www.naturalearthdata.com/",
+  "computed_by": "scripts/geo-cities.ts",
+  "places": 7342,
+  "highway_segments": 217522,
+  "regions": {
+    "us-ak-lynn-canal": {
+      "city_1m": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 1362
+      },
+      "city_500k": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 1362
+      },
+      "city_100k": {
+        "name": "Anchorage",
+        "country": "United States of America",
+        "population": 260283,
+        "km": 825
+      },
+      "town_10k": {
+        "name": "Juneau",
+        "country": "United States of America",
+        "population": 30711,
+        "km": 120
+      },
+      "pop_within_100km": 955,
+      "pop_within_200km": 55303,
+      "major_highway_km": 561,
+      "secondary_highway_km": 0,
+      "corridor_km": 0
+    },
+    "us-ak-matsu": {
+      "city_1m": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 2111
+      },
+      "city_500k": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 2111
+      },
+      "city_100k": {
+        "name": "Anchorage",
+        "country": "United States of America",
+        "population": 260283,
+        "km": 60
+      },
+      "town_10k": {
+        "name": "Palmer",
+        "country": "United States of America",
+        "population": 13111,
+        "km": 0
+      },
+      "pop_within_100km": 283180,
+      "pop_within_200km": 297948,
+      "major_highway_km": 148,
+      "secondary_highway_km": 0,
+      "corridor_km": 0
+    },
+    "us-ak-kenai": {
+      "city_1m": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 2152
+      },
+      "city_500k": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 2152
+      },
+      "city_100k": {
+        "name": "Anchorage",
+        "country": "United States of America",
+        "population": 260283,
+        "km": 130
+      },
+      "town_10k": {
+        "name": "Anchorage",
+        "country": "United States of America",
+        "population": 260283,
+        "km": 130
+      },
+      "pop_within_100km": 17070,
+      "pop_within_200km": 299162,
+      "major_highway_km": 546,
+      "secondary_highway_km": 4,
+      "corridor_km": 4
+    },
+    "us-ak-tanana": {
+      "city_1m": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 2122
+      },
+      "city_500k": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 2122
+      },
+      "city_100k": {
+        "name": "Anchorage",
+        "country": "United States of America",
+        "population": 260283,
+        "km": 379
+      },
+      "town_10k": {
+        "name": "Fairbanks",
+        "country": "United States of America",
+        "population": 56993,
+        "km": 130
+      },
+      "pop_within_100km": 591,
+      "pop_within_200km": 59962,
+      "major_highway_km": 131,
+      "secondary_highway_km": 0,
+      "corridor_km": 0
+    },
+    "us-wa-northeast": {
+      "city_1m": {
+        "name": "Seattle",
+        "country": "United States of America",
+        "population": 3074000,
+        "km": 345
+      },
+      "city_500k": {
+        "name": "Seattle",
+        "country": "United States of America",
+        "population": 3074000,
+        "km": 345
+      },
+      "city_100k": {
+        "name": "Spokane",
+        "country": "United States of America",
+        "population": 347705,
+        "km": 104
+      },
+      "town_10k": {
+        "name": "Spokane",
+        "country": "United States of America",
+        "population": 347705,
+        "km": 104
+      },
+      "pop_within_100km": 0,
+      "pop_within_200km": 581282,
+      "major_highway_km": 106,
+      "secondary_highway_km": 1,
+      "corridor_km": 1
+    },
+    "us-wa-olympic": {
+      "city_1m": {
+        "name": "Seattle",
+        "country": "United States of America",
+        "population": 3074000,
+        "km": 87
+      },
+      "city_500k": {
+        "name": "Seattle",
+        "country": "United States of America",
+        "population": 3074000,
+        "km": 87
+      },
+      "city_100k": {
+        "name": "Victoria",
+        "country": "Canada",
+        "population": 289625,
+        "km": 41
+      },
+      "town_10k": {
+        "name": "Victoria",
+        "country": "Canada",
+        "population": 289625,
+        "km": 41
+      },
+      "pop_within_100km": 4077010,
+      "pop_within_200km": 7607345,
+      "major_highway_km": 28,
+      "secondary_highway_km": 2,
+      "corridor_km": 2
+    },
+    "us-or-umpqua": {
+      "city_1m": {
+        "name": "Portland",
+        "country": "United States of America",
+        "population": 1875000,
+        "km": 264
+      },
+      "city_500k": {
+        "name": "Portland",
+        "country": "United States of America",
+        "population": 1875000,
+        "km": 264
+      },
+      "city_100k": {
+        "name": "Eugene",
+        "country": "United States of America",
+        "population": 245158,
+        "km": 98
+      },
+      "town_10k": {
+        "name": "Roseburg",
+        "country": "United States of America",
+        "population": 30479,
+        "km": 4
+      },
+      "pop_within_100km": 353802,
+      "pop_within_200km": 987728,
+      "major_highway_km": 3,
+      "secondary_highway_km": 5,
+      "corridor_km": 3
+    },
+    "us-or-wallowa": {
+      "city_1m": {
+        "name": "Portland",
+        "country": "United States of America",
+        "population": 1875000,
+        "km": 421
+      },
+      "city_500k": {
+        "name": "Vancouver",
+        "country": "United States of America",
+        "population": 525802,
+        "km": 418
+      },
+      "city_100k": {
+        "name": "Kennewick",
+        "country": "United States of America",
+        "population": 102504,
+        "km": 168
+      },
+      "town_10k": {
+        "name": "La Grande",
+        "country": "United States of America",
+        "population": 15004,
+        "km": 64
+      },
+      "pop_within_100km": 15004,
+      "pop_within_200km": 287375,
+      "major_highway_km": 60,
+      "secondary_highway_km": 67,
+      "corridor_km": 60
+    },
+    "us-id-panhandle": {
+      "city_1m": {
+        "name": "Calgary",
+        "country": "Canada",
+        "population": 1110000,
+        "km": 311
+      },
+      "city_500k": {
+        "name": "Calgary",
+        "country": "Canada",
+        "population": 1110000,
+        "km": 311
+      },
+      "city_100k": {
+        "name": "Spokane",
+        "country": "United States of America",
+        "population": 347705,
+        "km": 140
+      },
+      "town_10k": {
+        "name": "Cranbrook",
+        "country": "Canada",
+        "population": 18610,
+        "km": 100
+      },
+      "pop_within_100km": 4816,
+      "pop_within_200km": 455840,
+      "major_highway_km": 115,
+      "secondary_highway_km": 0,
+      "corridor_km": 0
+    },
+    "us-id-clearwater": {
+      "city_1m": {
+        "name": "Seattle",
+        "country": "United States of America",
+        "population": 3074000,
+        "km": 504
+      },
+      "city_500k": {
+        "name": "Seattle",
+        "country": "United States of America",
+        "population": 3074000,
+        "km": 504
+      },
+      "city_100k": {
+        "name": "Spokane",
+        "country": "United States of America",
+        "population": 347705,
+        "km": 196
+      },
+      "town_10k": {
+        "name": "Lewiston",
+        "country": "United States of America",
+        "population": 49289,
+        "km": 82
+      },
+      "pop_within_100km": 49289,
+      "pop_within_200km": 569147,
+      "major_highway_km": 135,
+      "secondary_highway_km": 1,
+      "corridor_km": 1
+    },
+    "us-mt-northwest": {
+      "city_1m": {
+        "name": "Calgary",
+        "country": "Canada",
+        "population": 1110000,
+        "km": 318
+      },
+      "city_500k": {
+        "name": "Calgary",
+        "country": "Canada",
+        "population": 1110000,
+        "km": 318
+      },
+      "city_100k": {
+        "name": "Spokane",
+        "country": "United States of America",
+        "population": 347705,
+        "km": 160
+      },
+      "town_10k": {
+        "name": "Kalispell",
+        "country": "United States of America",
+        "population": 32062,
+        "km": 94
+      },
+      "pop_within_100km": 32062,
+      "pop_within_200km": 455840,
+      "major_highway_km": 102,
+      "secondary_highway_km": 1,
+      "corridor_km": 1
+    },
+    "us-ca-klamath": {
+      "city_1m": {
+        "name": "Sacramento",
+        "country": "United States of America",
+        "population": 1604000,
+        "km": 302
+      },
+      "city_500k": {
+        "name": "Sacramento",
+        "country": "United States of America",
+        "population": 1604000,
+        "km": 302
+      },
+      "city_100k": {
+        "name": "Medford",
+        "country": "United States of America",
+        "population": 108525,
+        "km": 178
+      },
+      "town_10k": {
+        "name": "Arcata",
+        "country": "United States of America",
+        "population": 20905,
+        "km": 50
+      },
+      "pop_within_100km": 159361,
+      "pop_within_200km": 453728,
+      "major_highway_km": 48,
+      "secondary_highway_km": 3,
+      "corridor_km": 3
+    },
+    "us-co-north-fork": {
+      "city_1m": {
+        "name": "Denver",
+        "country": "United States of America",
+        "population": 2313000,
+        "km": 244
+      },
+      "city_500k": {
+        "name": "Denver",
+        "country": "United States of America",
+        "population": 2313000,
+        "km": 244
+      },
+      "city_100k": {
+        "name": "Grand Junction",
+        "country": "United States of America",
+        "population": 104214,
+        "km": 87
+      },
+      "town_10k": {
+        "name": "Montrose",
+        "country": "United States of America",
+        "population": 21789,
+        "km": 50
+      },
+      "pop_within_100km": 147331,
+      "pop_within_200km": 187549,
+      "major_highway_km": 69,
+      "secondary_highway_km": 42,
+      "corridor_km": 42
+    },
+    "ca-bc-kootenay": {
+      "city_1m": {
+        "name": "Calgary",
+        "country": "Canada",
+        "population": 1110000,
+        "km": 296
+      },
+      "city_500k": {
+        "name": "Calgary",
+        "country": "Canada",
+        "population": 1110000,
+        "km": 296
+      },
+      "city_100k": {
+        "name": "Kelowna",
+        "country": "Canada",
+        "population": 125109,
+        "km": 142
+      },
+      "town_10k": {
+        "name": "Nelson",
+        "country": "Canada",
+        "population": 11779,
+        "km": 24
+      },
+      "pop_within_100km": 16595,
+      "pop_within_200km": 205703,
+      "major_highway_km": 154,
+      "secondary_highway_km": 0,
+      "corridor_km": 0
+    },
+    "ca-bc-vancouver-island": {
+      "city_1m": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 144
+      },
+      "city_500k": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 144
+      },
+      "city_100k": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 144
+      },
+      "town_10k": {
+        "name": "Courtenay",
+        "country": "Canada",
+        "population": 32793,
+        "km": 2
+      },
+      "pop_within_100km": 165562,
+      "pop_within_200km": 2768515,
+      "major_highway_km": 129,
+      "secondary_highway_km": 5,
+      "corridor_km": 5
+    },
+    "ca-bc-bulkley": {
+      "city_1m": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 672
+      },
+      "city_500k": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 672
+      },
+      "city_100k": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 672
+      },
+      "town_10k": {
+        "name": "Terrace",
+        "country": "Canada",
+        "population": 19443,
+        "km": 96
+      },
+      "pop_within_100km": 25688,
+      "pop_within_200km": 28323,
+      "major_highway_km": 628,
+      "secondary_highway_km": 2,
+      "corridor_km": 2
+    },
+    "ca-yt-southern-lakes": {
+      "city_1m": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 1478
+      },
+      "city_500k": {
+        "name": "Vancouver",
+        "country": "Canada",
+        "population": 2313328,
+        "km": 1478
+      },
+      "city_100k": {
+        "name": "Anchorage",
+        "country": "United States of America",
+        "population": 260283,
+        "km": 800
+      },
+      "town_10k": {
+        "name": "Whitehorse",
+        "country": "Canada",
+        "population": 23276,
+        "km": 1
+      },
+      "pop_within_100km": 23276,
+      "pop_within_200km": 24231,
+      "major_highway_km": 416,
+      "secondary_highway_km": 1,
+      "corridor_km": 1
+    },
+    "us-vt-nek": {
+      "city_1m": {
+        "name": "Montréal",
+        "country": "Canada",
+        "population": 3678000,
+        "km": 156
+      },
+      "city_500k": {
+        "name": "Montréal",
+        "country": "Canada",
+        "population": 3678000,
+        "km": 156
+      },
+      "city_100k": {
+        "name": "Sherbrooke",
+        "country": "Canada",
+        "population": 139652,
+        "km": 84
+      },
+      "town_10k": {
+        "name": "Sherbrooke",
+        "country": "Canada",
+        "population": 139652,
+        "km": 84
+      },
+      "pop_within_100km": 241997,
+      "pop_within_200km": 4803786,
+      "major_highway_km": 9,
+      "secondary_highway_km": 0,
+      "corridor_km": 0
+    },
+    "us-nh-coos": {
+      "city_1m": {
+        "name": "Montréal",
+        "country": "Canada",
+        "population": 3678000,
+        "km": 206
+      },
+      "city_500k": {
+        "name": "Montréal",
+        "country": "Canada",
+        "population": 3678000,
+        "km": 206
+      },
+      "city_100k": {
+        "name": "Sherbrooke",
+        "country": "Canada",
+        "population": 139652,
+        "km": 101
+      },
+      "town_10k": {
+        "name": "Sherbrooke",
+        "country": "Canada",
+        "population": 139652,
+        "km": 101
+      },
+      "pop_within_100km": 0,
+      "pop_within_200km": 882293,
+      "major_highway_km": 50,
+      "secondary_highway_km": 5,
+      "corridor_km": 5
+    },
+    "us-me-north": {
+      "city_1m": {
+        "name": "Montréal",
+        "country": "Canada",
+        "population": 3678000,
+        "km": 390
+      },
+      "city_500k": {
+        "name": "Québec",
+        "country": "Canada",
+        "population": 624177,
+        "km": 228
+      },
+      "city_100k": {
+        "name": "Québec",
+        "country": "Canada",
+        "population": 624177,
+        "km": 228
+      },
+      "town_10k": {
+        "name": "Bangor",
+        "country": "United States of America",
+        "population": 50213,
+        "km": 123
+      },
+      "pop_within_100km": 16169,
+      "pop_within_200km": 221352,
+      "major_highway_km": 14,
+      "secondary_highway_km": 12,
+      "corridor_km": 12
+    },
+    "us-mi-up": {
+      "city_1m": {
+        "name": "Milwaukee",
+        "country": "United States of America",
+        "population": 1388000,
+        "km": 377
+      },
+      "city_500k": {
+        "name": "Milwaukee",
+        "country": "United States of America",
+        "population": 1388000,
+        "km": 377
+      },
+      "city_100k": {
+        "name": "Green Bay",
+        "country": "United States of America",
+        "population": 198611,
+        "km": 213
+      },
+      "town_10k": {
+        "name": "Marquette",
+        "country": "United States of America",
+        "population": 26591,
+        "km": 16
+      },
+      "pop_within_100km": 60092,
+      "pop_within_200km": 115099,
+      "major_highway_km": 146,
+      "secondary_highway_km": 9,
+      "corridor_km": 9
+    },
+    "us-mn-arrowhead": {
+      "city_1m": {
+        "name": "Minneapolis",
+        "country": "United States of America",
+        "population": 2616000,
+        "km": 341
+      },
+      "city_500k": {
+        "name": "Minneapolis",
+        "country": "United States of America",
+        "population": 2616000,
+        "km": 341
+      },
+      "city_100k": {
+        "name": "St. Cloud",
+        "country": "United States of America",
+        "population": 112794,
+        "km": 312
+      },
+      "town_10k": {
+        "name": "Duluth",
+        "country": "United States of America",
+        "population": 84800,
+        "km": 125
+      },
+      "pop_within_100km": 16065,
+      "pop_within_200km": 143685,
+      "major_highway_km": 126,
+      "secondary_highway_km": 1,
+      "corridor_km": 1
+    },
+    "us-wv-highlands": {
+      "city_1m": {
+        "name": "Pittsburgh",
+        "country": "United States of America",
+        "population": 1838000,
+        "km": 246
+      },
+      "city_500k": {
+        "name": "Richmond",
+        "country": "United States of America",
+        "population": 912000,
+        "km": 243
+      },
+      "city_100k": {
+        "name": "Roanoke",
+        "country": "United States of America",
+        "population": 198171,
+        "km": 106
+      },
+      "town_10k": {
+        "name": "Roanoke",
+        "country": "United States of America",
+        "population": 198171,
+        "km": 106
+      },
+      "pop_within_100km": 2407,
+      "pop_within_200km": 934744,
+      "major_highway_km": 45,
+      "secondary_highway_km": 1,
+      "corridor_km": 1
+    },
+    "us-tn-cumberland": {
+      "city_1m": {
+        "name": "Atlanta",
+        "country": "United States of America",
+        "population": 4506000,
+        "km": 253
+      },
+      "city_500k": {
+        "name": "Knoxville",
+        "country": "United States of America",
+        "population": 655400,
+        "km": 100
+      },
+      "city_100k": {
+        "name": "Chattanooga",
+        "country": "United States of America",
+        "population": 257589,
+        "km": 100
+      },
+      "town_10k": {
+        "name": "Oak Ridge",
+        "country": "United States of America",
+        "population": 33556,
+        "km": 69
+      },
+      "pop_within_100km": 946545,
+      "pop_within_200km": 2405684,
+      "major_highway_km": 3,
+      "secondary_highway_km": 0,
+      "corridor_km": 0
+    },
+    "us-mo-ozarks": {
+      "city_1m": {
+        "name": "St. Louis",
+        "country": "United States of America",
+        "population": 2199000,
+        "km": 273
+      },
+      "city_500k": {
+        "name": "St. Louis",
+        "country": "United States of America",
+        "population": 2199000,
+        "km": 273
+      },
+      "city_100k": {
+        "name": "Springfield",
+        "country": "United States of America",
+        "population": 210939,
+        "km": 100
+      },
+      "town_10k": {
+        "name": "Springfield",
+        "country": "United States of America",
+        "population": 210939,
+        "km": 100
+      },
+      "pop_within_100km": 210939,
+      "pop_within_200km": 656238,
+      "major_highway_km": 82,
+      "secondary_highway_km": 22,
+      "corridor_km": 22
+    },
+    "us-nc-blue-ridge": {
+      "city_1m": {
+        "name": "Atlanta",
+        "country": "United States of America",
+        "population": 4506000,
+        "km": 305
+      },
+      "city_500k": {
+        "name": "Knoxville",
+        "country": "United States of America",
+        "population": 655400,
+        "km": 146
+      },
+      "city_100k": {
+        "name": "Asheville",
+        "country": "United States of America",
+        "population": 142755,
+        "km": 40
+      },
+      "town_10k": {
+        "name": "Asheville",
+        "country": "United States of America",
+        "population": 142755,
+        "km": 40
+      },
+      "pop_within_100km": 404665,
+      "pop_within_200km": 3042858,
+      "major_highway_km": 21,
+      "secondary_highway_km": 2,
+      "corridor_km": 2
+    },
+    "ca-ns-annapolis": {
+      "city_1m": {
+        "name": "Boston",
+        "country": "United States of America",
+        "population": 4467000,
+        "km": 578
+      },
+      "city_500k": {
+        "name": "Québec",
+        "country": "Canada",
+        "population": 624177,
+        "km": 532
+      },
+      "city_100k": {
+        "name": "Halifax",
+        "country": "Canada",
+        "population": 359111,
+        "km": 110
+      },
+      "town_10k": {
+        "name": "Saint John",
+        "country": "Canada",
+        "population": 87857,
+        "km": 97
+      },
+      "pop_within_100km": 95670,
+      "pop_within_200km": 688117,
+      "major_highway_km": 92,
+      "secondary_highway_km": 1,
+      "corridor_km": 1
+    },
+    "ca-on-north": {
+      "city_1m": {
+        "name": "Ottawa",
+        "country": "Canada",
+        "population": 1145000,
+        "km": 384
+      },
+      "city_500k": {
+        "name": "Ottawa",
+        "country": "Canada",
+        "population": 1145000,
+        "km": 384
+      },
+      "city_100k": {
+        "name": "Sudbury",
+        "country": "Canada",
+        "population": 157857,
+        "km": 147
+      },
+      "town_10k": {
+        "name": "Rouyn-Noranda",
+        "country": "Canada",
+        "population": 24602,
+        "km": 97
+      },
+      "pop_within_100km": 31177,
+      "pop_within_200km": 316966,
+      "major_highway_km": 274,
+      "secondary_highway_km": 2,
+      "corridor_km": 2
+    },
+    "nz-nelson-tasman": {
+      "city_1m": {
+        "name": "Auckland",
+        "country": "New Zealand",
+        "population": 1377200,
+        "km": 499
+      },
+      "city_500k": {
+        "name": "Auckland",
+        "country": "New Zealand",
+        "population": 1377200,
+        "km": 499
+      },
+      "city_100k": {
+        "name": "Wellington",
+        "country": "New Zealand",
+        "population": 393400,
+        "km": 159
+      },
+      "town_10k": {
+        "name": "Nelson",
+        "country": "New Zealand",
+        "population": 60800,
+        "km": 36
+      },
+      "pop_within_100km": 94028,
+      "pop_within_200km": 712863,
+      "major_highway_km": 161,
+      "secondary_highway_km": 7,
+      "corridor_km": 7
+    },
+    "nz-canterbury": {
+      "city_1m": {
+        "name": "Auckland",
+        "country": "New Zealand",
+        "population": 1377200,
+        "km": 781
+      },
+      "city_500k": {
+        "name": "Auckland",
+        "country": "New Zealand",
+        "population": 1377200,
+        "km": 781
+      },
+      "city_100k": {
+        "name": "Christchurch",
+        "country": "New Zealand",
+        "population": 363200,
+        "km": 67
+      },
+      "town_10k": {
+        "name": "Ashburton",
+        "country": "New Zealand",
+        "population": 17700,
+        "km": 44
+      },
+      "pop_within_100km": 391100,
+      "pop_within_200km": 450550,
+      "major_highway_km": 351,
+      "secondary_highway_km": 2,
+      "corridor_km": 2
+    },
+    "nz-otago-southland": {
+      "city_1m": {
+        "name": "Auckland",
+        "country": "New Zealand",
+        "population": 1377200,
+        "km": 1037
+      },
+      "city_500k": {
+        "name": "Auckland",
+        "country": "New Zealand",
+        "population": 1377200,
+        "km": 1037
+      },
+      "city_100k": {
+        "name": "Dunedin",
+        "country": "New Zealand",
+        "population": 117700,
+        "km": 112
+      },
+      "town_10k": {
+        "name": "Queenstown",
+        "country": "New Zealand",
+        "population": 16600,
+        "km": 57
+      },
+      "pop_within_100km": 31387,
+      "pop_within_200km": 240344,
+      "major_highway_km": 617,
+      "secondary_highway_km": 1,
+      "corridor_km": 1
+    },
+    "nz-west-coast": {
+      "city_1m": {
+        "name": "Auckland",
+        "country": "New Zealand",
+        "population": 1377200,
+        "km": 671
+      },
+      "city_500k": {
+        "name": "Auckland",
+        "country": "New Zealand",
+        "population": 1377200,
+        "km": 671
+      },
+      "city_100k": {
+        "name": "Christchurch",
+        "country": "New Zealand",
+        "population": 363200,
+        "km": 158
+      },
+      "town_10k": {
+        "name": "Greymouth",
+        "country": "New Zealand",
+        "population": 10100,
+        "km": 30
+      },
+      "pop_within_100km": 17078,
+      "pop_within_200km": 471150,
+      "major_highway_km": 296,
+      "secondary_highway_km": 1,
+      "corridor_km": 1
+    },
+    "au-tas-northwest": {
+      "city_1m": {
+        "name": "Melbourne",
+        "country": "Australia",
+        "population": 4170000,
+        "km": 399
+      },
+      "city_500k": {
+        "name": "Melbourne",
+        "country": "Australia",
+        "population": 4170000,
+        "km": 399
+      },
+      "city_100k": {
+        "name": "Cranbourne",
+        "country": "Australia",
+        "population": 460491,
+        "km": 363
+      },
+      "town_10k": {
+        "name": "Devonport",
+        "country": "Australia",
+        "population": 19317,
+        "km": 23
+      },
+      "pop_within_100km": 118301,
+      "pop_within_200km": 202973,
+      "major_highway_km": 15,
+      "secondary_highway_km": 69,
+      "corridor_km": 15
+    },
+    "au-tas-south": {
+      "city_1m": {
+        "name": "Melbourne",
+        "country": "Australia",
+        "population": 4170000,
+        "km": 601
+      },
+      "city_500k": {
+        "name": "Melbourne",
+        "country": "Australia",
+        "population": 4170000,
+        "km": 601
+      },
+      "city_100k": {
+        "name": "Cranbourne",
+        "country": "Australia",
+        "population": 460491,
+        "km": 564
+      },
+      "town_10k": {
+        "name": "Kingston",
+        "country": "Australia",
+        "population": 14371,
+        "km": 25
+      },
+      "pop_within_100km": 96398,
+      "pop_within_200km": 171385,
+      "major_highway_km": 5,
+      "secondary_highway_km": 5,
+      "corridor_km": 5
+    },
+    "au-nsw-new-england": {
+      "city_1m": {
+        "name": "Brisbane",
+        "country": "Australia",
+        "population": 1860000,
+        "km": 363
+      },
+      "city_500k": {
+        "name": "Newcastle",
+        "country": "Australia",
+        "population": 540796,
+        "km": 270
+      },
+      "city_100k": {
+        "name": "Newcastle",
+        "country": "Australia",
+        "population": 540796,
+        "km": 270
+      },
+      "town_10k": {
+        "name": "Armidale",
+        "country": "Australia",
+        "population": 22673,
+        "km": 3
+      },
+      "pop_within_100km": 31234,
+      "pop_within_200km": 267947,
+      "major_highway_km": 4,
+      "secondary_highway_km": 55,
+      "corridor_km": 4
+    },
+    "cl-los-lagos": {
+      "city_1m": {
+        "name": "Santiago",
+        "country": "Chile",
+        "population": 5720000,
+        "km": 887
+      },
+      "city_500k": {
+        "name": "Concepción",
+        "country": "Chile",
+        "population": 889725,
+        "km": 486
+      },
+      "city_100k": {
+        "name": "Puerto Montt",
+        "country": "Chile",
+        "population": 174629,
+        "km": 31
+      },
+      "town_10k": {
+        "name": "Puerto Varas",
+        "country": "Chile",
+        "population": 24958,
+        "km": 14
+      },
+      "pop_within_100km": 381664,
+      "pop_within_200km": 738364,
+      "major_highway_km": 2,
+      "secondary_highway_km": 9092,
+      "corridor_km": 2
+    },
+    "cl-aysen": {
+      "city_1m": {
+        "name": "Santiago",
+        "country": "Chile",
+        "population": 5720000,
+        "km": 1354
+      },
+      "city_500k": {
+        "name": "Concepción",
+        "country": "Chile",
+        "population": 889725,
+        "km": 975
+      },
+      "city_100k": {
+        "name": "Comodoro Rivadavia",
+        "country": "Argentina",
+        "population": 140850,
+        "km": 356
+      },
+      "town_10k": {
+        "name": "Coihaique",
+        "country": "Chile",
+        "population": 45787,
+        "km": 0
+      },
+      "pop_within_100km": 53854,
+      "pop_within_200km": 65434,
+      "major_highway_km": 474,
+      "secondary_highway_km": 8665,
+      "corridor_km": 474
+    },
+    "ar-patagonia": {
+      "city_1m": {
+        "name": "Santiago",
+        "country": "Chile",
+        "population": 5720000,
+        "km": 950
+      },
+      "city_500k": {
+        "name": "Concepción",
+        "country": "Chile",
+        "population": 889725,
+        "km": 585
+      },
+      "city_100k": {
+        "name": "Puerto Montt",
+        "country": "Chile",
+        "population": 174629,
+        "km": 128
+      },
+      "town_10k": {
+        "name": "Bariloche",
+        "country": "Argentina",
+        "population": 95394,
+        "km": 92
+      },
+      "pop_within_100km": 99663,
+      "pop_within_200km": 396751,
+      "major_highway_km": 133,
+      "secondary_highway_km": 9111,
+      "corridor_km": 133
+    },
+    "uy-sierras": {
+      "city_1m": {
+        "name": "Montevideo",
+        "country": "Uruguay",
+        "population": 1513000,
+        "km": 105
+      },
+      "city_500k": {
+        "name": "Montevideo",
+        "country": "Uruguay",
+        "population": 1513000,
+        "km": 105
+      },
+      "city_100k": {
+        "name": "Punta del Este",
+        "country": "Uruguay",
+        "population": 159000,
+        "km": 72
+      },
+      "town_10k": {
+        "name": "Minas",
+        "country": "Uruguay",
+        "population": 41180,
+        "km": 1
+      },
+      "pop_within_100km": 337156,
+      "pop_within_200km": 2038040,
+      "major_highway_km": 222,
+      "secondary_highway_km": 11602,
+      "corridor_km": 222
+    },
+    "br-serra-gaucha": {
+      "city_1m": {
+        "name": "Porto Alegre",
+        "country": "Brazil",
+        "population": 3917000,
+        "km": 98
+      },
+      "city_500k": {
+        "name": "Novo Hamburgo",
+        "country": "Brazil",
+        "population": 876990,
+        "km": 60
+      },
+      "city_100k": {
+        "name": "Caxias do Sul",
+        "country": "Brazil",
+        "population": 381270,
+        "km": 1
+      },
+      "town_10k": {
+        "name": "Caxias do Sul",
+        "country": "Brazil",
+        "population": 381270,
+        "km": 1
+      },
+      "pop_within_100km": 5987102,
+      "pop_within_200km": 6914501,
+      "major_highway_km": 88,
+      "secondary_highway_km": 13116,
+      "corridor_km": 88
+    },
+    "jp-hokkaido": {
+      "city_1m": {
+        "name": "Sapporo",
+        "country": "Japan",
+        "population": 2544000,
+        "km": 91
+      },
+      "city_500k": {
+        "name": "Sapporo",
+        "country": "Japan",
+        "population": 2544000,
+        "km": 91
+      },
+      "city_100k": {
+        "name": "Asahikawa",
+        "country": "Japan",
+        "population": 356612,
+        "km": 45
+      },
+      "town_10k": {
+        "name": "Asahikawa",
+        "country": "Japan",
+        "population": 356612,
+        "km": 45
+      },
+      "pop_within_100km": 3074502,
+      "pop_within_200km": 3860479,
+      "major_highway_km": 30,
+      "secondary_highway_km": 7444,
+      "corridor_km": 30
+    },
+    "is-north": {
+      "city_1m": {
+        "name": "Glasgow",
+        "country": "United Kingdom",
+        "population": 1160000,
+        "km": 1319
+      },
+      "city_500k": {
+        "name": "Glasgow",
+        "country": "United Kingdom",
+        "population": 1160000,
+        "km": 1319
+      },
+      "city_100k": {
+        "name": "Reykjavík",
+        "country": "Iceland",
+        "population": 166212,
+        "km": 249
+      },
+      "town_10k": {
+        "name": "Akureyri",
+        "country": "Iceland",
+        "population": 16563,
+        "km": 2
+      },
+      "pop_within_100km": 19245,
+      "pop_within_200km": 21510,
+      "major_highway_km": 1212,
+      "secondary_highway_km": 3,
+      "corridor_km": 3
+    },
+    "no-vestland": {
+      "city_1m": {
+        "name": "Stockholm",
+        "country": "Sweden",
+        "population": 1264000,
+        "km": 640
+      },
+      "city_500k": {
+        "name": "Oslo",
+        "country": "Norway",
+        "population": 835000,
+        "km": 247
+      },
+      "city_100k": {
+        "name": "Bergen",
+        "country": "Norway",
+        "population": 213585,
+        "km": 134
+      },
+      "town_10k": {
+        "name": "Bergen",
+        "country": "Norway",
+        "population": 213585,
+        "km": 134
+      },
+      "pop_within_100km": 7536,
+      "pop_within_200km": 329748,
+      "major_highway_km": 117,
+      "secondary_highway_km": 0,
+      "corridor_km": 0
+    },
+    "no-trondelag": {
+      "city_1m": {
+        "name": "Stockholm",
+        "country": "Sweden",
+        "population": 1264000,
+        "km": 624
+      },
+      "city_500k": {
+        "name": "Oslo",
+        "country": "Norway",
+        "population": 835000,
+        "km": 456
+      },
+      "city_100k": {
+        "name": "Trondheim",
+        "country": "Norway",
+        "population": 147139,
+        "km": 84
+      },
+      "town_10k": {
+        "name": "Steinkjer",
+        "country": "Norway",
+        "population": 11274,
+        "km": 2
+      },
+      "pop_within_100km": 170063,
+      "pop_within_200km": 216241,
+      "major_highway_km": 327,
+      "secondary_highway_km": 2,
+      "corridor_km": 2
+    },
+    "se-jamtland": {
+      "city_1m": {
+        "name": "Stockholm",
+        "country": "Sweden",
+        "population": 1264000,
+        "km": 466
+      },
+      "city_500k": {
+        "name": "Oslo",
+        "country": "Norway",
+        "population": 835000,
+        "km": 417
+      },
+      "city_100k": {
+        "name": "Trondheim",
+        "country": "Norway",
+        "population": 147139,
+        "km": 213
+      },
+      "town_10k": {
+        "name": "Östersund",
+        "country": "Sweden",
+        "population": 46178,
+        "km": 1
+      },
+      "pop_within_100km": 46178,
+      "pop_within_200km": 147857,
+      "major_highway_km": 153,
+      "secondary_highway_km": 2,
+      "corridor_km": 2
+    },
+    "fi-savo": {
+      "city_1m": {
+        "name": "Helsinki",
+        "country": "Finland",
+        "population": 1115000,
+        "km": 336
+      },
+      "city_500k": {
+        "name": "Helsinki",
+        "country": "Finland",
+        "population": 1115000,
+        "km": 336
+      },
+      "city_100k": {
+        "name": "Vyborg",
+        "country": "Russia",
+        "population": 117201,
+        "km": 250
+      },
+      "town_10k": {
+        "name": "Kuopio",
+        "country": "Finland",
+        "population": 91900,
+        "km": 1
+      },
+      "pop_within_100km": 91900,
+      "pop_within_200km": 317327,
+      "major_highway_km": 1,
+      "secondary_highway_km": 7,
+      "corridor_km": 1
+    },
+    "uk-sco-highlands": {
+      "city_1m": {
+        "name": "Glasgow",
+        "country": "United Kingdom",
+        "population": 1160000,
+        "km": 240
+      },
+      "city_500k": {
+        "name": "Glasgow",
+        "country": "United Kingdom",
+        "population": 1160000,
+        "km": 240
+      },
+      "city_100k": {
+        "name": "Aberdeen",
+        "country": "United Kingdom",
+        "population": 189364,
+        "km": 168
+      },
+      "town_10k": {
+        "name": "Inverness",
+        "country": "United Kingdom",
+        "population": 45158,
+        "km": 62
+      },
+      "pop_within_100km": 52305,
+      "pop_within_200km": 451067,
+      "major_highway_km": 189,
+      "secondary_highway_km": 20,
+      "corridor_km": 20
+    },
+    "ie-west": {
+      "city_1m": {
+        "name": "Dublin",
+        "country": "Ireland",
+        "population": 1059000,
+        "km": 198
+      },
+      "city_500k": {
+        "name": "Dublin",
+        "country": "Ireland",
+        "population": 1059000,
+        "km": 198
+      },
+      "city_100k": {
+        "name": "Dublin",
+        "country": "Ireland",
+        "population": 1059000,
+        "km": 198
+      },
+      "town_10k": {
+        "name": "Galway",
+        "country": "Ireland",
+        "population": 75594,
+        "km": 49
+      },
+      "pop_within_100km": 100682,
+      "pop_within_200km": 1506967,
+      "major_highway_km": 47,
+      "secondary_highway_km": 14,
+      "corridor_km": 14
+    },
+    "fo-faroe": {
+      "city_1m": {
+        "name": "Glasgow",
+        "country": "United Kingdom",
+        "population": 1160000,
+        "km": 699
+      },
+      "city_500k": {
+        "name": "Glasgow",
+        "country": "United Kingdom",
+        "population": 1160000,
+        "km": 699
+      },
+      "city_100k": {
+        "name": "Aberdeen",
+        "country": "United Kingdom",
+        "population": 189364,
+        "km": 601
+      },
+      "town_10k": {
+        "name": "Tórshavn",
+        "country": "Faroe Islands",
+        "population": 14398,
+        "km": 3
+      },
+      "pop_within_100km": 19062,
+      "pop_within_200km": 19062,
+      "major_highway_km": 648,
+      "secondary_highway_km": 4,
+      "corridor_km": 4
+    },
+    "ch-graubunden": {
+      "city_1m": {
+        "name": "Zürich",
+        "country": "Switzerland",
+        "population": 1108000,
+        "km": 84
+      },
+      "city_500k": {
+        "name": "Zürich",
+        "country": "Switzerland",
+        "population": 1108000,
+        "km": 84
+      },
+      "city_100k": {
+        "name": "Luzern",
+        "country": "Switzerland",
+        "population": 250000,
+        "km": 77
+      },
+      "town_10k": {
+        "name": "Chur",
+        "country": "Switzerland",
+        "population": 38293,
+        "km": 25
+      },
+      "pop_within_100km": 1763956,
+      "pop_within_200km": 7926388,
+      "major_highway_km": 18,
+      "secondary_highway_km": 4,
+      "corridor_km": 4
+    },
+    "at-alps": {
+      "city_1m": {
+        "name": "Munich",
+        "country": "Germany",
+        "population": 1275000,
+        "km": 130
+      },
+      "city_500k": {
+        "name": "Munich",
+        "country": "Germany",
+        "population": 1275000,
+        "km": 130
+      },
+      "city_100k": {
+        "name": "Salzburg",
+        "country": "Austria",
+        "population": 206279,
+        "km": 60
+      },
+      "town_10k": {
+        "name": "Salzburg",
+        "country": "Austria",
+        "population": 206279,
+        "km": 60
+      },
+      "pop_within_100km": 299088,
+      "pop_within_200km": 4200403,
+      "major_highway_km": 37,
+      "secondary_highway_km": 1,
+      "corridor_km": 1
+    },
+    "pt-centro": {
+      "city_1m": {
+        "name": "Porto",
+        "country": "Portugal",
+        "population": 1337000,
+        "km": 147
+      },
+      "city_500k": {
+        "name": "Porto",
+        "country": "Portugal",
+        "population": 1337000,
+        "km": 147
+      },
+      "city_100k": {
+        "name": "Coimbra",
+        "country": "Portugal",
+        "population": 106582,
+        "km": 78
+      },
+      "town_10k": {
+        "name": "Covilhã",
+        "country": "Portugal",
+        "population": 24828,
+        "km": 16
+      },
+      "pop_within_100km": 238945,
+      "pop_within_200km": 2993342,
+      "major_highway_km": 2,
+      "secondary_highway_km": 32,
+      "corridor_km": 2
+    }
+  }
+}

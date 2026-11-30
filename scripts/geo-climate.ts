@@ -10,10 +10,18 @@
  *   these deltas are an upper-middle estimate for 2050; IPCC AR6 ranges for 2075 are in the research.
  * Writes data/derived/climate.json.
  *
- *   node scripts/geo-climate.ts
+ * The scores need only POWER, which answers at once. The projections are context for the region
+ * pages, and Open-Meteo weighs each 20-year request as hundreds of calls, so its free daily limit
+ * covers about 16 regions a day. A plain run uses the projections already cached; --projections
+ * also fetches the missing ones, waiting out the limits, and can take days.
+ *
+ *   node scripts/geo-climate.ts [--projections]
  */
+import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { cached, DERIVED, regions, round, writeJson } from "./lib/repo.ts";
+import { CACHE, cached, DERIVED, regions, round, writeJson } from "./lib/repo.ts";
+
+const fetchProjections = process.argv.includes("--projections");
 
 const MONTHS = [
   "JAN",
@@ -57,7 +65,8 @@ async function power(id: string, lat: number, lon: number) {
  * and hour limits are reached quickly. On a 429 this waits and tries again, longer each time.
  */
 async function patiently(url: string, name: string): Promise<string> {
-  const waits = [65, 120, 300, 600, 900, 1800, 3600];
+  // A day's limit clears within a day: keep trying hourly for up to 26 hours.
+  const waits = [65, 120, 300, 600, 900, 1800, ...Array(26).fill(3600)];
   for (let i = 0; ; i++) {
     try {
       return await cached(url, name);
@@ -73,9 +82,9 @@ async function patiently(url: string, name: string): Promise<string> {
 
 async function projection(id: string, lat: number, lon: number, start: string, end: string) {
   const url = `https://climate-api.open-meteo.com/v1/climate?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}&models=${MODELS.join(",")}&daily=temperature_2m_mean,precipitation_sum`;
-  const j = JSON.parse(
-    await patiently(url, `openmeteo-climate/${id}-${start.slice(0, 4)}-${end.slice(0, 4)}.json`),
-  ) as {
+  const name = `openmeteo-climate/${id}-${start.slice(0, 4)}-${end.slice(0, 4)}.json`;
+  if (!fetchProjections && !existsSync(join(CACHE, name))) return null;
+  const j = JSON.parse(await patiently(url, name)) as {
     daily: Record<string, (number | null)[]>;
   };
   const mean = (xs: (number | null)[]) => {
@@ -110,14 +119,17 @@ for (const r of await regions()) {
     days: DAYS[i] ?? 30,
   }));
   const gdd5 = months.reduce((s, m) => s + Math.max(0, m.t - 5) * m.days, 0);
+  // Heating degree days, base 18 C, from monthly means. Like gdd5 this undercounts: a month whose
+  // mean is near or above 18 C still has cold nights and cold spells that a monthly mean averages away.
+  const hdd18 = months.reduce((s, m) => s + Math.max(0, 18 - m.t) * m.days, 0);
   const frostFreeMonths = months.filter((m) => m.tmin > 0).length;
   const solarWorst = Math.min(...months.map((m) => m.solar));
 
   const base = await projection(r.id, r.lat, r.lon, "1991-01-01", "2010-12-31");
-  const fut = await projection(r.id, r.lat, r.lon, "2031-01-01", "2050-12-31");
-  const dT = base.map((b, i) => (fut[i]?.t ?? Number.NaN) - b.t).filter(Number.isFinite);
-  const dP = base
-    .map((b, i) => (((fut[i]?.p ?? Number.NaN) - b.p) / b.p) * 100)
+  const fut = base && (await projection(r.id, r.lat, r.lon, "2031-01-01", "2050-12-31"));
+  const dT = (base ?? []).map((b, i) => (fut?.[i]?.t ?? Number.NaN) - b.t).filter(Number.isFinite);
+  const dP = (base ?? [])
+    .map((b, i) => (((fut?.[i]?.p ?? Number.NaN) - b.p) / b.p) * 100)
     .filter(Number.isFinite);
   const avg = (xs: number[]) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null);
 
@@ -135,6 +147,7 @@ for (const r of await regions()) {
     solar_kwh_m2_day: round(sw.ANN, 2),
     solar_worst_month_kwh_m2_day: round(solarWorst, 2),
     gdd5: round(gdd5, 0),
+    hdd18: round(hdd18, 0),
     frost_free_months: frostFreeMonths,
     proj_2050_dT_c: dT.length ? round(avg(dT) ?? 0, 2) : null,
     proj_2050_dT_spread_c: dT.length
@@ -147,6 +160,13 @@ for (const r of await regions()) {
   };
   console.log(r.id, JSON.stringify(out[r.id]));
 }
+const projected = Object.values(out).filter(
+  (c) => (c as Record<string, unknown>).proj_2050_dT_c !== null,
+).length;
+if (projected < Object.keys(out).length)
+  console.log(
+    `climate: projections for ${projected} of ${Object.keys(out).length} regions; run with --projections to fetch the rest`,
+  );
 
 await writeJson(join(DERIVED, "climate.json"), {
   sources: {
@@ -157,6 +177,7 @@ await writeJson(join(DERIVED, "climate.json"), {
   computed_by: "scripts/geo-climate.ts",
   notes: [
     "Growing degree days above 5 C are computed from monthly mean temperatures, which undercounts in shoulder months.",
+    "Heating degree days below 18 C are computed from monthly mean temperatures, which undercounts: cold nights and spells inside a mild month are averaged away.",
     "POWER's grid is about 0.5 degrees, so mountain valley precipitation and temperature are smoothed.",
     "HighResMIP future runs follow a high-emissions pathway; treat the 2050 change as a high-side estimate.",
   ],

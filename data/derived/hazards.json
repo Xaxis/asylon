@@ -1,0 +1,1139 @@
+{
+  "sources": {
+    "volcanoes": "Global Volcanism Program, Smithsonian Institution, Volcanoes of the World (Holocene list), WFS https://webservices.volcano.si.edu/",
+    "earthquakes": "USGS ComCat via FDSN event web service, https://earthquake.usgs.gov/fdsnws/event/1/, events 1900-01-01 to 2026-11-01"
+  },
+  "computed_by": "scripts/geo-hazards.ts",
+  "fetched": "2026-11-30",
+  "volcanoes": 1209,
+  "regions": {
+    "us-ak-lynn-canal": {
+      "volcano_nearest": {
+        "name": "Atlin Volcanic Field",
+        "country": "Canada",
+        "km": 129,
+        "last_eruption": null,
+        "type": "Pyroclastic cone(s)"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Wrangell",
+        "km": 559,
+        "last_eruption": 1912
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 6,
+      "quakes_m6_150km": 6,
+      "quakes_m7_300km": 5,
+      "quake_largest_300km": {
+        "mag": 7.8,
+        "place": "The 1958 Lituya Bay, Alaska Earthquake and Tsunami",
+        "year": 1958
+      }
+    },
+    "us-ak-matsu": {
+      "volcano_nearest": {
+        "name": "Spurr",
+        "country": "United States",
+        "km": 170,
+        "last_eruption": 1992,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Spurr",
+        "km": 170,
+        "last_eruption": 1992
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 6,
+      "quakes_m6_150km": 19,
+      "quakes_m7_300km": 6,
+      "quake_largest_300km": {
+        "mag": 9.2,
+        "place": "The 1964 Prince William Sound, Alaska Earthquake",
+        "year": 1964
+      }
+    },
+    "us-ak-kenai": {
+      "volcano_nearest": {
+        "name": "Redoubt",
+        "country": "United States",
+        "km": 86,
+        "last_eruption": 2009,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Redoubt",
+        "km": 86,
+        "last_eruption": 2009
+      },
+      "volcanoes_within_100km": 1,
+      "volcanoes_within_300km": 12,
+      "quakes_m6_150km": 21,
+      "quakes_m7_300km": 5,
+      "quake_largest_300km": {
+        "mag": 9.2,
+        "place": "The 1964 Prince William Sound, Alaska Earthquake",
+        "year": 1964
+      }
+    },
+    "us-ak-tanana": {
+      "volcano_nearest": {
+        "name": "Buzzard Creek",
+        "country": "United States",
+        "km": 132,
+        "last_eruption": -1050,
+        "type": "Tuff ring(s)"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Wrangell",
+        "km": 242,
+        "last_eruption": 1912
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 2,
+      "quakes_m6_150km": 8,
+      "quakes_m7_300km": 4,
+      "quake_largest_300km": {
+        "mag": 7.9,
+        "place": "2002 Denali Fault, Alaska Earthquake",
+        "year": 2002
+      }
+    },
+    "us-wa-northeast": {
+      "volcano_nearest": {
+        "name": "Glacier Peak",
+        "country": "United States",
+        "km": 242,
+        "last_eruption": 1700,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 415,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 2,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 5.99,
+        "place": "3 km SW of Garrett, Washington",
+        "year": 1936
+      }
+    },
+    "us-wa-olympic": {
+      "volcano_nearest": {
+        "name": "Baker",
+        "country": "United States",
+        "km": 132,
+        "last_eruption": 1880,
+        "type": "Stratovolcano(es)"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 223,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 11,
+      "quakes_m6_150km": 5,
+      "quakes_m7_300km": 1,
+      "quake_largest_300km": {
+        "mag": 7.5,
+        "place": "The 1946 Vancouver Island, Canada Earthquake",
+        "year": 1946
+      }
+    },
+    "us-or-umpqua": {
+      "volcano_nearest": {
+        "name": "Cinnamon Butte",
+        "country": "United States",
+        "km": 105,
+        "last_eruption": null,
+        "type": "Pyroclastic cone(s)"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "North Gorda Ridge Segment",
+        "km": 281,
+        "last_eruption": 1996
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 15,
+      "quakes_m6_150km": 1,
+      "quakes_m7_300km": 4,
+      "quake_largest_300km": {
+        "mag": 7.41,
+        "place": "123 km W of Big Lagoon, California",
+        "year": 1922
+      }
+    },
+    "us-or-wallowa": {
+      "volcano_nearest": {
+        "name": "Jordan Craters",
+        "country": "United States",
+        "km": 254,
+        "last_eruption": -1250,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 389,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 2,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 6.5,
+        "place": "Stanley, Idaho",
+        "year": 2020
+      }
+    },
+    "us-id-panhandle": {
+      "volcano_nearest": {
+        "name": "Glacier Peak",
+        "country": "United States",
+        "km": 360,
+        "last_eruption": 1700,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 520,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 5.5,
+        "place": "Western Montana",
+        "year": 1952
+      }
+    },
+    "us-id-clearwater": {
+      "volcano_nearest": {
+        "name": "Jordan Craters",
+        "country": "United States",
+        "km": 359,
+        "last_eruption": -1250,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 476,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 6.9,
+        "place": "The 1983 Borah Peak Earthquake, Idaho",
+        "year": 1983
+      }
+    },
+    "us-mt-northwest": {
+      "volcano_nearest": {
+        "name": "Glacier Peak",
+        "country": "United States",
+        "km": 413,
+        "last_eruption": 1700,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 556,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 5.8,
+        "place": "11 km SE of Lincoln, Montana",
+        "year": 2017
+      }
+    },
+    "us-ca-klamath": {
+      "volcano_nearest": {
+        "name": "Shasta",
+        "country": "United States",
+        "km": 129,
+        "last_eruption": 1250,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Lassen Volcanic Center",
+        "km": 172,
+        "last_eruption": 1917
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 6,
+      "quakes_m6_150km": 24,
+      "quakes_m7_300km": 8,
+      "quake_largest_300km": {
+        "mag": 7.41,
+        "place": "123 km W of Big Lagoon, California",
+        "year": 1922
+      }
+    },
+    "us-co-north-fork": {
+      "volcano_nearest": {
+        "name": "Dotsero",
+        "country": "United States",
+        "km": 100,
+        "last_eruption": -2200,
+        "type": "Maar"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Lassen Volcanic Center",
+        "km": 1203,
+        "last_eruption": 1917
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 1,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 5.5,
+        "place": "15 km E of Colona, Colorado",
+        "year": 1960
+      }
+    },
+    "ca-bc-kootenay": {
+      "volcano_nearest": {
+        "name": "Glacier Peak",
+        "country": "United States",
+        "km": 309,
+        "last_eruption": 1700,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 512,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "ca-bc-vancouver-island": {
+      "volcano_nearest": {
+        "name": "Cayley Volcanic Field",
+        "country": "Canada",
+        "km": 132,
+        "last_eruption": null,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 442,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 8,
+      "quakes_m6_150km": 6,
+      "quakes_m7_300km": 1,
+      "quake_largest_300km": {
+        "mag": 7.5,
+        "place": "The 1946 Vancouver Island, Canada Earthquake",
+        "year": 1946
+      }
+    },
+    "ca-bc-bulkley": {
+      "volcano_nearest": {
+        "name": "Tseax River Cone",
+        "country": "Canada",
+        "km": 116,
+        "last_eruption": 1690,
+        "type": "Pyroclastic cone"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "CoAxial Segment",
+        "km": 934,
+        "last_eruption": 1993
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 5,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "ca-yt-southern-lakes": {
+      "volcano_nearest": {
+        "name": "Alligator Lake",
+        "country": "Canada",
+        "km": 39,
+        "last_eruption": null,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Wrangell",
+        "km": 498,
+        "last_eruption": 1912
+      },
+      "volcanoes_within_100km": 1,
+      "volcanoes_within_300km": 5,
+      "quakes_m6_150km": 3,
+      "quakes_m7_300km": 3,
+      "quake_largest_300km": {
+        "mag": 7.8,
+        "place": "The 1958 Lituya Bay, Alaska Earthquake and Tsunami",
+        "year": 1958
+      }
+    },
+    "us-vt-nek": {
+      "volcano_nearest": {
+        "name": "Pico Fracture Zone",
+        "country": "Undersea Features",
+        "km": 2869,
+        "last_eruption": 1865,
+        "type": "Fissure vent"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Soufriere Hills",
+        "km": 3239,
+        "last_eruption": 2013
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 5.74,
+        "place": "The 1944 Massena, New York Earthquake",
+        "year": 1944
+      }
+    },
+    "us-nh-coos": {
+      "volcano_nearest": {
+        "name": "Pico Fracture Zone",
+        "country": "Undersea Features",
+        "km": 2814,
+        "last_eruption": 1865,
+        "type": "Fissure vent"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Soufriere Hills",
+        "km": 3216,
+        "last_eruption": 2013
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 5.74,
+        "place": "The 1944 Massena, New York Earthquake",
+        "year": 1944
+      }
+    },
+    "us-me-north": {
+      "volcano_nearest": {
+        "name": "Pico Fracture Zone",
+        "country": "Undersea Features",
+        "km": 2614,
+        "last_eruption": 1865,
+        "type": "Fissure vent"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Soufriere Hills",
+        "km": 3299,
+        "last_eruption": 2013
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 6.3,
+        "place": "7 km NW of Saint-Pacôme, Canada",
+        "year": 1925
+      }
+    },
+    "us-mi-up": {
+      "volcano_nearest": {
+        "name": "Dotsero",
+        "country": "United States",
+        "km": 1757,
+        "last_eruption": -2200,
+        "type": "Maar"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 2650,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "us-mn-arrowhead": {
+      "volcano_nearest": {
+        "name": "Dotsero",
+        "country": "United States",
+        "km": 1517,
+        "last_eruption": -2200,
+        "type": "Maar"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 2287,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "us-wv-highlands": {
+      "volcano_nearest": {
+        "name": "Dotsero",
+        "country": "United States",
+        "km": 2327,
+        "last_eruption": -2200,
+        "type": "Maar"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Chichon, El",
+        "km": 2649,
+        "last_eruption": 1982
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 5.8,
+        "place": "11 km SSW of Mineral, Virginia",
+        "year": 2011
+      }
+    },
+    "us-tn-cumberland": {
+      "volcano_nearest": {
+        "name": "Carrizozo",
+        "country": "United States",
+        "km": 1918,
+        "last_eruption": -3250,
+        "type": "Pyroclastic cone(s)"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Chichon, El",
+        "km": 2220,
+        "last_eruption": 1982
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "us-mo-ozarks": {
+      "volcano_nearest": {
+        "name": "Carrizozo",
+        "country": "United States",
+        "km": 1281,
+        "last_eruption": -3250,
+        "type": "Pyroclastic cone(s)"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Popocatepetl",
+        "km": 2071,
+        "last_eruption": 2026
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "us-nc-blue-ridge": {
+      "volcano_nearest": {
+        "name": "Carrizozo",
+        "country": "United States",
+        "km": 2164,
+        "last_eruption": -3250,
+        "type": "Pyroclastic cone(s)"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Chichon, El",
+        "km": 2326,
+        "last_eruption": 1982
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "ca-ns-annapolis": {
+      "volcano_nearest": {
+        "name": "Pico Fracture Zone",
+        "country": "Undersea Features",
+        "km": 2314,
+        "last_eruption": 1865,
+        "type": "Fissure vent"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Fayal",
+        "km": 3057,
+        "last_eruption": 1958
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 5.7,
+        "place": "Passamaquoddy Bay area, Maine",
+        "year": 1904
+      }
+    },
+    "ca-on-north": {
+      "volcano_nearest": {
+        "name": "Dotsero",
+        "country": "United States",
+        "km": 2353,
+        "last_eruption": -2200,
+        "type": "Maar"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "St. Helens",
+        "km": 3193,
+        "last_eruption": 2008
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 1,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 6.17,
+        "place": "2 km ESE of Notre-Dame-du-Lac, Canada",
+        "year": 1935
+      }
+    },
+    "nz-nelson-tasman": {
+      "volcano_nearest": {
+        "name": "Taranaki",
+        "country": "New Zealand",
+        "km": 223,
+        "last_eruption": 1800,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Ruapehu",
+        "km": 304,
+        "last_eruption": 2007
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 1,
+      "quakes_m6_150km": 15,
+      "quakes_m7_300km": 7,
+      "quake_largest_300km": {
+        "mag": 7.8,
+        "place": "53 km NNE of Amberley, New Zealand",
+        "year": 2016
+      }
+    },
+    "nz-canterbury": {
+      "volcano_nearest": {
+        "name": "Taranaki",
+        "country": "New Zealand",
+        "km": 504,
+        "last_eruption": 1800,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Ruapehu",
+        "km": 565,
+        "last_eruption": 2007
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 11,
+      "quakes_m7_300km": 5,
+      "quake_largest_300km": {
+        "mag": 7.8,
+        "place": "53 km NNE of Amberley, New Zealand",
+        "year": 2016
+      }
+    },
+    "nz-otago-southland": {
+      "volcano_nearest": {
+        "name": "Taranaki",
+        "country": "New Zealand",
+        "km": 766,
+        "last_eruption": 1800,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Ruapehu",
+        "km": 836,
+        "last_eruption": 2007
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 3,
+      "quakes_m7_300km": 5,
+      "quake_largest_300km": {
+        "mag": 7.8,
+        "place": "97 km WSW of Te Anau, New Zealand",
+        "year": 2009
+      }
+    },
+    "nz-west-coast": {
+      "volcano_nearest": {
+        "name": "Taranaki",
+        "country": "New Zealand",
+        "km": 400,
+        "last_eruption": 1800,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Ruapehu",
+        "km": 480,
+        "last_eruption": 2007
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 18,
+      "quakes_m7_300km": 5,
+      "quake_largest_300km": {
+        "mag": 7.8,
+        "place": "53 km NNE of Amberley, New Zealand",
+        "year": 2016
+      }
+    },
+    "au-tas-northwest": {
+      "volcano_nearest": {
+        "name": "Newer Volcanics Province",
+        "country": "Australia",
+        "km": 499,
+        "last_eruption": -2900,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Ruapehu",
+        "km": 2498,
+        "last_eruption": 2007
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "au-tas-south": {
+      "volcano_nearest": {
+        "name": "Newer Volcanics Province",
+        "country": "Australia",
+        "km": 695,
+        "last_eruption": -2900,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Ruapehu",
+        "km": 2416,
+        "last_eruption": 2007
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "au-nsw-new-england": {
+      "volcano_nearest": {
+        "name": "Newer Volcanics Province",
+        "country": "Australia",
+        "km": 1169,
+        "last_eruption": -2900,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Gemini-Oscostar",
+        "km": 2125,
+        "last_eruption": 1996
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "cl-los-lagos": {
+      "volcano_nearest": {
+        "name": "Calbuco",
+        "country": "Chile",
+        "km": 35,
+        "last_eruption": 2015,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Calbuco",
+        "km": 35,
+        "last_eruption": 2015
+      },
+      "volcanoes_within_100km": 9,
+      "volcanoes_within_300km": 25,
+      "quakes_m6_150km": 9,
+      "quakes_m7_300km": 3,
+      "quake_largest_300km": {
+        "mag": 7.6,
+        "place": "41 km SW of Quellón, Chile",
+        "year": 2016
+      }
+    },
+    "cl-aysen": {
+      "volcano_nearest": {
+        "name": "Hudson, Cerro",
+        "country": "Chile",
+        "km": 79,
+        "last_eruption": 2011,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Hudson, Cerro",
+        "km": 79,
+        "last_eruption": 2011
+      },
+      "volcanoes_within_100km": 3,
+      "volcanoes_within_300km": 9,
+      "quakes_m6_150km": 5,
+      "quakes_m7_300km": 4,
+      "quake_largest_300km": {
+        "mag": 7.7,
+        "place": "35 km S of Puerto Chacabuco, Chile",
+        "year": 1960
+      }
+    },
+    "ar-patagonia": {
+      "volcano_nearest": {
+        "name": "Hornopiren",
+        "country": "Chile",
+        "km": 75,
+        "last_eruption": 340,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Huequi",
+        "km": 98,
+        "last_eruption": 1920
+      },
+      "volcanoes_within_100km": 6,
+      "volcanoes_within_300km": 24,
+      "quakes_m6_150km": 5,
+      "quakes_m7_300km": 2,
+      "quake_largest_300km": {
+        "mag": 7.6,
+        "place": "41 km SW of Quellón, Chile",
+        "year": 2016
+      }
+    },
+    "uy-sierras": {
+      "volcano_nearest": {
+        "name": "Payun Matru",
+        "country": "Argentina",
+        "km": 1288,
+        "last_eruption": -5050,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Maipo",
+        "km": 1340,
+        "last_eruption": 1912
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "br-serra-gaucha": {
+      "volcano_nearest": {
+        "name": "Blanco, Cerro",
+        "country": "Argentina",
+        "km": 1647,
+        "last_eruption": -2300,
+        "type": "Caldera"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Lascar",
+        "km": 1770,
+        "last_eruption": 2026
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "jp-hokkaido": {
+      "volcano_nearest": {
+        "name": "Tokachidake",
+        "country": "Japan",
+        "km": 24,
+        "last_eruption": 2026,
+        "type": "Stratovolcano(es)"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Tokachidake",
+        "km": 24,
+        "last_eruption": 2026
+      },
+      "volcanoes_within_100km": 3,
+      "volcanoes_within_300km": 20,
+      "quakes_m6_150km": 23,
+      "quakes_m7_300km": 22,
+      "quake_largest_300km": {
+        "mag": 8.2,
+        "place": "1968 Tokachi-Oki Earthquake",
+        "year": 1968
+      }
+    },
+    "is-north": {
+      "volcano_nearest": {
+        "name": "Theistareykir",
+        "country": "Iceland",
+        "km": 56,
+        "last_eruption": -900,
+        "type": "Shield"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Krafla",
+        "km": 62,
+        "last_eruption": 1984
+      },
+      "volcanoes_within_100km": 7,
+      "volcanoes_within_300km": 33,
+      "quakes_m6_150km": 5,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 6.98,
+        "place": "79 km N of Norðurþing, Iceland",
+        "year": 1910
+      }
+    },
+    "no-vestland": {
+      "volcano_nearest": {
+        "name": "Snaefell",
+        "country": "Iceland",
+        "km": 1202,
+        "last_eruption": null,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Kverkfjoll",
+        "km": 1251,
+        "last_eruption": 1968
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 5.52,
+        "place": "102 km W of Åkrehamn, Norway",
+        "year": 1927
+      }
+    },
+    "no-trondelag": {
+      "volcano_nearest": {
+        "name": "Jan Mayen",
+        "country": "Norway",
+        "km": 1138,
+        "last_eruption": 1985,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Jan Mayen",
+        "km": 1138,
+        "last_eruption": 1985
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 5.53,
+        "place": "174 km NNW of Sistranda, Norway",
+        "year": 1958
+      }
+    },
+    "se-jamtland": {
+      "volcano_nearest": {
+        "name": "Jan Mayen",
+        "country": "Norway",
+        "km": 1305,
+        "last_eruption": 1985,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Jan Mayen",
+        "km": 1305,
+        "last_eruption": 1985
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "fi-savo": {
+      "volcano_nearest": {
+        "name": "Jan Mayen",
+        "country": "Norway",
+        "km": 1766,
+        "last_eruption": 1985,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Jan Mayen",
+        "km": 1766,
+        "last_eruption": 1985
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "uk-sco-highlands": {
+      "volcano_nearest": {
+        "name": "Oraefajokull",
+        "country": "Iceland",
+        "km": 934,
+        "last_eruption": 1728,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Kverkfjoll",
+        "km": 982,
+        "last_eruption": 1968
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "ie-west": {
+      "volcano_nearest": {
+        "name": "West Eifel Volcanic Field",
+        "country": "Germany",
+        "km": 1165,
+        "last_eruption": -8300,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Katla",
+        "km": 1240,
+        "last_eruption": 1918
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "fo-faroe": {
+      "volcano_nearest": {
+        "name": "Snaefell",
+        "country": "Iceland",
+        "km": 536,
+        "last_eruption": null,
+        "type": "Stratovolcano"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Kverkfjoll",
+        "km": 573,
+        "last_eruption": 1968
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": null
+    },
+    "ch-graubunden": {
+      "volcano_nearest": {
+        "name": "West Eifel Volcanic Field",
+        "country": "Germany",
+        "km": 416,
+        "last_eruption": -8300,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Vesuvius",
+        "km": 783,
+        "last_eruption": 1944
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 1,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 6.15,
+        "place": "2 km WNW of Kandersteg, Switzerland",
+        "year": 1946
+      }
+    },
+    "at-alps": {
+      "volcano_nearest": {
+        "name": "West Eifel Volcanic Field",
+        "country": "Germany",
+        "km": 540,
+        "last_eruption": -8300,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Vesuvius",
+        "km": 732,
+        "last_eruption": 1944
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 3,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 6.5,
+        "place": "3 km SW of Prato, Italy",
+        "year": 1976
+      }
+    },
+    "pt-centro": {
+      "volcano_nearest": {
+        "name": "Calatrava Volcanic Field",
+        "country": "Spain",
+        "km": 330,
+        "last_eruption": -3600,
+        "type": "Volcanic field"
+      },
+      "volcano_nearest_active_since_1900": {
+        "name": "Tenerife",
+        "km": 1563,
+        "last_eruption": 1909
+      },
+      "volcanoes_within_100km": 0,
+      "volcanoes_within_300km": 0,
+      "quakes_m6_150km": 0,
+      "quakes_m7_300km": 0,
+      "quake_largest_300km": {
+        "mag": 6,
+        "place": "2 km SW of Alcochete, Portugal",
+        "year": 1909
+      }
+    }
+  }
+}

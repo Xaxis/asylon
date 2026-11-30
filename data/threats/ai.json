@@ -401,7 +401,6 @@
       "level": 2,
       "criteria": [
         "nuclear_distance",
-        "corridor_distance",
         "city_distance",
         "political_stability",
         "rule_of_law"
@@ -468,7 +467,6 @@
       "criteria": [
         "isolation",
         "city_distance",
-        "corridor_distance",
         "island",
         "healthcare"
       ],

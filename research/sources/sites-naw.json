@@ -2364,6 +2364,18 @@
     "note": "Co-housing and intentional communities allowed in RR 1:5, 1:10, 1:20 subject to the PRRD overlay; PRRD caps 45 units in clusters of 10, DUs and ADUs equivalent, reserve tract 55 to 70%, density bonus up to 40%."
   },
   {
+    "key": "jrc2023ghspop",
+    "title": "GHS-POP R2023A - GHS population grid multitemporal (1975-2030)",
+    "authors": "Schiavina M., Freire S., Carioli A., MacManus K.",
+    "publisher": "European Commission, Joint Research Centre (JRC)",
+    "date": "2023-05-08",
+    "url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+    "doi": "10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE",
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Residential population per grid cell as fractional counts (NoData -200): estimates for 1975 to 2020 and projections for 2025 and 2030, disaggregated from CIESIN GPWv4.11 census units by GHSL built-up volume. Used here: epoch 2025, 1 km World Mollweide (EPSG:54009) tiles, version V1-0. PID http://data.europa.eu/89h/2ff68a52-5b5b-4a22-8f40-c41da8332cfe; issued 2023-05-08 per the JRC Data Catalogue. CC BY 4.0, (c) European Union. JRC's suggested citation also lists the method paper, Pesaresi et al. 2024, International Journal of Digital Earth 17(1), doi:10.1080/17538947.2024.2390454."
+  },
+  {
     "key": "justice2022bia1",
     "title": "Budget Implementation Act, 2022, No. 1 (S.C. 2022, c. 10), sections 235 to 237",
     "authors": "Parliament of Canada",
@@ -6010,18 +6022,6 @@
     "type": "paper",
     "accessed": "2026-11-30",
     "note": "Main paper; per-country values read from its Supplementary Information"
-  },
-  {
-    "key": "xia2022supplement",
-    "title": "Supplementary Information for: Global food insecurity and famine from reduced crop, marine fishery and livestock production due to climate disruption from nuclear war soot injection",
-    "authors": "Xia, L.; Robock, A.; et al.",
-    "publisher": "Nature Food",
-    "date": "2022-08-15",
-    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43016-022-00573-0/MediaObjects/43016_2022_573_MOESM1_ESM.pdf",
-    "doi": "10.1038/s43016-022-00573-0",
-    "type": "paper",
-    "accessed": "2026-11-30",
-    "note": "Table S2: change in calorie production (%) from maize, rice, soybean, spring wheat and marine fish in Year 2: United States -90.2 (47 Tg), -99.7 (150 Tg); Canada -99.5 (47 Tg), -99.8 (150 Tg). Tables S4 and S5: starvation deaths with no trade"
   },
   {
     "key": "yh2026wgh",

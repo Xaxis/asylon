@@ -31,9 +31,10 @@ split the group cleanly.
   foreigners buy rural land freely. Both restrict housing on rural land, so the village has to be
   structured as a working farm or win a local rezoning.
 - **Hard to enter, good once inside:** New Zealand and Australia. Strong institutions, the best
-  standing in the refuge literature, and in New Zealand's West Coast the most permissive rural
-  density rule found anywhere in this group. But residence is open only to skilled workers of
-  working age or to investors with NZ$5m or more.
+  standing in the refuge literature, and in New Zealand two district plans with a real path to a
+  cluster: an as-of-right household of one house and several minor units on the West Coast, and
+  a purpose-written "Cooperative Living" consent in Tasman. But residence is open only to skilled
+  workers of working age or to investors with NZ$5m or more.
 - **Hard on several counts at once:** Argentina's Comarca Andina (border-zone land consent, a
   restored foreign land law and extreme wildfire), Japan (no residence route for ordinary people,
   and the worst national food position in nuclear winter outside the US), and Brazil's Serra Gaúcha
@@ -43,7 +44,7 @@ split the group cleanly.
 
 | Country | Residency for a US citizen | Rural land for foreigners | Clustering 10 to 100 people |
 |---|---|---|---|
-| New Zealand | 4: investors (NZ$5m+), skilled migrants, Green List | 3: consent for 5 ha+ unless resident 12 months | 3 to 7 by district; West Coast 7 |
+| New Zealand | 4: investors (NZ$5m+), skilled migrants, Green List | 3: consent for 5 ha+ unless resident 12 months | 3 to 5 by district; discretionary consent beyond a small baseline |
 | Australia | 4: skilled visas under 45, employer sponsorship | 6: US buyers of farmland need no FIRB approval | 2 to 3; Tasmania prohibits multiple dwellings |
 | Chile | 8: retiree or rentista permit, no fixed minimum | 9: open to US citizens, even at the border | 3: residential use of rural land is penalised |
 | Argentina | 8: rentista at 5 minimum wages (about US$1,242 a month) | 3: border-zone consent; 2011 law restored | 4: municipal approval, rules unverified |
@@ -160,12 +161,17 @@ averages are dominated by the drier, more populous centre.
 
 Tasman District has about 6 people per km2, much of it national park [@wikipedia2026tasmandistrict].
 Bare rural parcels of 8 to 300 ha asked NZ$12,273 to 38,509 per hectare at the quartiles, about
-US$2,700 to 8,500 per acre [@realestatenz2026rurallistings]. What sets Tasman apart is its plan: the
-Tasman Resource Management Plan names "Cooperative Living" as a discretionary activity in the
-Rural 1, Rural 2 and Rural Residential zones, judged partly on whether the legal arrangement
-establishes shared ownership "in an enduring manner" [@tasman2023trmpzonerules]. Few jurisdictions
-write intentional community into rural rules. It is still a consent that can be declined, and the
-plan will be replaced by a regional combined plan by about 2029 [@rnz2025rmareplacement].
+US$2,700 to 8,500 per acre [@realestatenz2026rurallistings]. What sets Tasman apart is its plan.
+As of right, a Rural 2 site may hold one dwelling of at most two self-contained units (one clearly
+subsidiary) and two sleepouts of 36 m2 or less, and no workers' accommodation (rule 17.6.3.1(c),
+(e) to (g)). But the Tasman Resource Management Plan names "cooperative living" as a Discretionary
+activity in Rural 1 (17.5.2.8A), Rural 2 (17.6.2.8A) and Rural Residential (17.8.2.6A), with no
+fixed dwelling cap. Council weighs ten criteria, among them keeping the land's productive
+potential, low impact design, protection from fragmentation, natural hazards, and a legal
+arrangement that sets out "in an enduring manner" the purpose, the management and how members are
+bound [@tasman2023trmpzonerules]. Few jurisdictions write intentional community into rural rules.
+It is still a consent that can be refused, and the plan will be replaced by a regional combined
+plan by about 2029 [@rnz2025rmareplacement].
 
 Water comes off steep Kahurangi catchments into the Motueka, Takaka and Aorere, with about 2,230 mm
 of district rain a year [@mfe2025nzclimateprojections]; domestic and stock takes are permitted, and
@@ -226,12 +232,22 @@ surgery.
 ### West Coast (`nz-west-coast`)
 
 The cheapest New Zealand land (bare parcels about US$2,800 to 5,000 per acre asking
-[@realestatenz2026rurallistings]) and the best planning rules found in the whole group. Under the
-Te Tai o Poutini Plan, rule GRUZ-R3 permits one residential unit per 4 ha (one per 10 ha on highly
-productive land) plus up to three minor units per 10 ha, without resource consent
-[@ttpp2025ruralzonesdecision]. A 40 ha block could hold about 10 houses and 12 minor units, enough
-for a village of 50 or more as of right. The plan is still under appeal and a variation was notified
-on 2026-11-30 [@ttpp2026plan], so the rule must be confirmed before purchase. Water is abundant:
+[@realestatenz2026rurallistings]) and a combined district plan, the Te Tai o Poutini Plan, that
+permits a clustered household without consent, though how large is unsettled. Rule GRUZ-R3
+clause 3 allows one residential unit per 4 ha net site area (one per 10 ha in the Highly Productive
+Land overlay) "except" under clause 3(i): where a site already exists and complied with the old
+Grey, Buller or Westland density rules, "the residential unit density is no more than one unit per
+site". Clause 4 adds up to three minor residential units per 10 ha, each within 20 m of and
+sharing the driveway with the principal dwelling, or worker accommodation associated with farm
+buildings [@ttpp2025ruralzonesdecision]. Read literally, clause 3(i) caps almost every existing
+title at one house, so a 40 ha block holds one house plus up to 12 minor units clustered beside it.
+Read by its purpose (the officer described the similar Rural Lifestyle clause as grandparenting
+undersized lots) it would allow 10 houses plus 12 minor units. Anything more is a discretionary
+consent, not a prohibited or non-complying one. The Rural Zones topic is still under appeal with
+no consent order [@ttpp2026consentorders], so the old Grey District Plan rules also apply
+[@ttpp2026plan], and Variation 3 (notified 2026-11-30) leaves GRUZ-R3 unchanged
+[@ttpp2026variation3summary]. Until the council confirms its reading in writing, the West Coast
+scores 5 on density, level with Tasman. Water is abundant:
 about 3,800 mm of rain a year, rising 3% to 5% by 2100, with almost no evapotranspiration deficit
 [@mfe2025nzclimateprojections], and small hydro has run here for a century (Kaniere Forks 1911,
 Arnold 1932) [@wikipedia2026nzpowerstations]. Wildfire is rare.
@@ -536,7 +552,7 @@ supported government planning for extreme risks [@kerr2025nzgcrattitudes].
 | NZ Nelson-Tasman | 2,700 to 8,500 | 4 | 3 | 5 | 7 | 5 | 6 | 7 | 7 |
 | NZ Canterbury | 5,800 to 14,900 | 4 | 3 | 3 | 5 | 4 | 5 | 6 | 6 |
 | NZ Otago-Southland | 4,100 to 13,900 | 4 | 3 | 3 | 4 | 5 | 5 | 4 | 6 |
-| NZ West Coast | 2,800 to 5,000 | 4 | 3 | 7 | 10 | 6 | 9 | 7 | 7 |
+| NZ West Coast | 2,800 to 5,000 | 4 | 3 | 5 | 10 | 6 | 9 | 7 | 7 |
 | Tasmania northwest | 5,700 to 17,300 | 4 | 6 | 2 | 8 | 7 | 6 | 6 | 8 |
 | Tasmania south | 2,350 to 15,000 | 4 | 6 | 2 | 6 | 7 | 4 | 8 | 7 |
 | NSW New England | 2,100 to 8,700 | 4 | 6 | 3 | 5 | 4 | 4 | 8 | 5 |
@@ -555,8 +571,9 @@ workers, not a residential condominium). Uruguay's Lavalleja hills are the easie
 group to arrive and own land, with no volcanic or seismic hazard and a national food position
 that survives nuclear winter in the models; the price is thin soils, drought, no hydro, and the
 need for a departmental decision to house a cluster. New Zealand's West Coast and Nelson-Tasman are
-the strongest places once inside: the West Coast's as-of-right density and abundant water and
-hydro, Tasman's Cooperative Living rule and sunnier farming. They are realistic only for a
+the strongest places once inside: the West Coast's as-of-right household cluster and abundant
+water and hydro, Tasman's Cooperative Living consent and sunnier farming. Neither plan settles a
+village of 30 or more without a discretionary consent. They are realistic only for a
 founding group with skilled migrants or an Active Investor Plus founder, and the West Coast sits
 on the Alpine Fault.
 
@@ -586,7 +603,8 @@ council before ruling it in.
 
 Not verified in this round: Argentine land prices (every portal refused automated access); minimum
 rural lot sizes in the Comarca and whether it lies in the mapped border security zone; Central
-Otago and Southland density rules; West Coast and Tasman water-permit rules; Tasmanian
+Otago and Southland density rules; the West Coast council's reading of GRUZ-R3 clause 3(i) and the
+operative Grey District Plan rural density rule that applies alongside it while appeals run; West Coast and Tasman water-permit rules; Tasmanian
 owner-builder thresholds and surgical services at the northwest hospitals; whether NSW's old rural
 landsharing route survives; Chile's residence processing times and current visa fee table; the
 Serra municipal rural-zone rules and Rio Grande do Sul water thresholds; Uruguay's residence

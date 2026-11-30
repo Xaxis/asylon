@@ -1,0 +1,270 @@
+{
+  "source": "JRC GHS-POP R2023A, epoch 2025, 1 km World Mollweide tiles, CC BY 4.0: Schiavina, Freire, Carioli, MacManus (2023), doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE, https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+  "source_key": "jrc2023ghspop",
+  "computed_by": "scripts/geo-population.ts",
+  "built": "2026-11-30",
+  "method": "Sum of the grid cells whose centres lie within 50, 100 and 200 km (great circle) of the region point.",
+  "tiles": 49,
+  "regions": {
+    "us-ak-lynn-canal": {
+      "pop_50km": 4122,
+      "pop_100km": 5179,
+      "pop_200km": 80163
+    },
+    "us-ak-matsu": {
+      "pop_50km": 157126,
+      "pop_100km": 462078,
+      "pop_200km": 517193
+    },
+    "us-ak-kenai": {
+      "pop_50km": 40819,
+      "pop_100km": 58731,
+      "pop_200km": 521984
+    },
+    "us-ak-tanana": {
+      "pop_50km": 5708,
+      "pop_100km": 10873,
+      "pop_200km": 129239
+    },
+    "us-wa-northeast": {
+      "pop_50km": 37391,
+      "pop_100km": 295014,
+      "pop_200km": 1539890
+    },
+    "us-wa-olympic": {
+      "pop_50km": 476330,
+      "pop_100km": 3619234,
+      "pop_200km": 9457468
+    },
+    "us-or-umpqua": {
+      "pop_50km": 112482,
+      "pop_100km": 579648,
+      "pop_200km": 1836814
+    },
+    "us-or-wallowa": {
+      "pop_50km": 10055,
+      "pop_100km": 65757,
+      "pop_200km": 897245
+    },
+    "us-id-panhandle": {
+      "pop_50km": 48536,
+      "pop_100km": 152089,
+      "pop_200km": 1244571
+    },
+    "us-id-clearwater": {
+      "pop_50km": 31256,
+      "pop_100km": 146392,
+      "pop_200km": 1146491
+    },
+    "us-mt-northwest": {
+      "pop_50km": 16582,
+      "pop_100km": 166303,
+      "pop_200km": 1278986
+    },
+    "us-ca-klamath": {
+      "pop_50km": 36128,
+      "pop_100km": 263200,
+      "pop_200km": 1169427
+    },
+    "us-co-north-fork": {
+      "pop_50km": 57949,
+      "pop_100km": 348502,
+      "pop_200km": 709119
+    },
+    "ca-bc-kootenay": {
+      "pop_50km": 47110,
+      "pop_100km": 106735,
+      "pop_200km": 864513
+    },
+    "ca-bc-vancouver-island": {
+      "pop_50km": 162185,
+      "pop_100km": 363912,
+      "pop_200km": 3837626
+    },
+    "ca-bc-bulkley": {
+      "pop_50km": 15311,
+      "pop_100km": 48112,
+      "pop_200km": 77208
+    },
+    "ca-yt-southern-lakes": {
+      "pop_50km": 34906,
+      "pop_100km": 36942,
+      "pop_200km": 44743
+    },
+    "us-vt-nek": {
+      "pop_50km": 115727,
+      "pop_100km": 856079,
+      "pop_200km": 8648671
+    },
+    "us-nh-coos": {
+      "pop_50km": 54266,
+      "pop_100km": 470760,
+      "pop_200km": 4925607
+    },
+    "us-me-north": {
+      "pop_50km": 16364,
+      "pop_100km": 106437,
+      "pop_200km": 1112957
+    },
+    "us-mi-up": {
+      "pop_50km": 76532,
+      "pop_100km": 182063,
+      "pop_200km": 492968
+    },
+    "us-mn-arrowhead": {
+      "pop_50km": 18126,
+      "pop_100km": 101694,
+      "pop_200km": 503362
+    },
+    "us-wv-highlands": {
+      "pop_50km": 43669,
+      "pop_100km": 450910,
+      "pop_200km": 3921470
+    },
+    "us-tn-cumberland": {
+      "pop_50km": 263162,
+      "pop_100km": 1658633,
+      "pop_200km": 7070545
+    },
+    "us-mo-ozarks": {
+      "pop_50km": 93551,
+      "pop_100km": 677845,
+      "pop_200km": 3017039
+    },
+    "us-nc-blue-ridge": {
+      "pop_50km": 529510,
+      "pop_100km": 2158600,
+      "pop_200km": 9598655
+    },
+    "ca-ns-annapolis": {
+      "pop_50km": 79418,
+      "pop_100km": 383205,
+      "pop_200km": 1494781
+    },
+    "ca-on-north": {
+      "pop_50km": 37046,
+      "pop_100km": 95837,
+      "pop_200km": 558054
+    },
+    "nz-nelson-tasman": {
+      "pop_50km": 113355,
+      "pop_100km": 149941,
+      "pop_200km": 719071
+    },
+    "nz-canterbury": {
+      "pop_50km": 96295,
+      "pop_100km": 609434,
+      "pop_200km": 723564
+    },
+    "nz-otago-southland": {
+      "pop_50km": 20327,
+      "pop_100km": 82272,
+      "pop_200km": 423448
+    },
+    "nz-west-coast": {
+      "pop_50km": 17726,
+      "pop_100km": 35320,
+      "pop_200km": 760618
+    },
+    "au-tas-northwest": {
+      "pop_50km": 107623,
+      "pop_100km": 253900,
+      "pop_200km": 381709
+    },
+    "au-tas-south": {
+      "pop_50km": 256723,
+      "pop_100km": 280666,
+      "pop_200km": 427205
+    },
+    "au-nsw-new-england": {
+      "pop_50km": 33867,
+      "pop_100km": 94229,
+      "pop_200km": 531950
+    },
+    "cl-los-lagos": {
+      "pop_50km": 498341,
+      "pop_100km": 842428,
+      "pop_200km": 1673623
+    },
+    "cl-aysen": {
+      "pop_50km": 74126,
+      "pop_100km": 106489,
+      "pop_200km": 148181
+    },
+    "ar-patagonia": {
+      "pop_50km": 50658,
+      "pop_100km": 211791,
+      "pop_200km": 1141197
+    },
+    "uy-sierras": {
+      "pop_50km": 85602,
+      "pop_100km": 1323214,
+      "pop_200km": 2599297
+    },
+    "br-serra-gaucha": {
+      "pop_50km": 1090582,
+      "pop_100km": 5090843,
+      "pop_200km": 8660118
+    },
+    "jp-hokkaido": {
+      "pop_50km": 476921,
+      "pop_100km": 3483739,
+      "pop_200km": 4716782
+    },
+    "is-north": {
+      "pop_50km": 26413,
+      "pop_100km": 35537,
+      "pop_200km": 52624
+    },
+    "no-vestland": {
+      "pop_50km": 28969,
+      "pop_100km": 120022,
+      "pop_200km": 1108821
+    },
+    "no-trondelag": {
+      "pop_50km": 70582,
+      "pop_100km": 395947,
+      "pop_200km": 617722
+    },
+    "se-jamtland": {
+      "pop_50km": 82500,
+      "pop_100km": 117341,
+      "pop_200km": 514167
+    },
+    "fi-savo": {
+      "pop_50km": 158076,
+      "pop_100km": 309215,
+      "pop_200km": 1040046
+    },
+    "uk-sco-highlands": {
+      "pop_50km": 51039,
+      "pop_100km": 301273,
+      "pop_200km": 1356288
+    },
+    "ie-west": {
+      "pop_50km": 296414,
+      "pop_100km": 696533,
+      "pop_200km": 4321894
+    },
+    "fo-faroe": {
+      "pop_50km": 49652,
+      "pop_100km": 53623,
+      "pop_200km": 53623
+    },
+    "ch-graubunden": {
+      "pop_50km": 395681,
+      "pop_100km": 4898001,
+      "pop_200km": 27259866
+    },
+    "at-alps": {
+      "pop_50km": 323672,
+      "pop_100km": 2099995,
+      "pop_200km": 16104576
+    },
+    "pt-centro": {
+      "pop_50km": 232873,
+      "pop_100km": 1167419,
+      "pop_200km": 7075914
+    }
+  }
+}

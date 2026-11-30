@@ -20,7 +20,6 @@ export interface RegionFacts {
   /** Computed by scripts/ (data/derived/). */
   city_500k_km: number | null;
   pop_within_200km: number | null;
-  major_highway_km: number | null;
   quakes_m6_150km: number | null;
   quakes_m7_300km: number | null;
   volcano_nearest_km: number | null;
@@ -125,9 +124,8 @@ export function criterionScores(f: RegionFacts, targets: Target[], fallout: Fall
         )
       : null,
     city_distance: or(f.city_500k_km, (v) => linear(v, 50, 300)),
-    corridor_distance: or(f.major_highway_km, (v) => linear(v, 2, 40)),
     isolation: mean([
-      or(f.pop_within_200km, (v) => logScale(Math.max(v, 1), 2_000_000, 20_000)),
+      or(f.pop_within_200km, (v) => logScale(Math.max(v, 1), 20_000_000, 20_000)),
       or(f.pop_density, (v) => logScale(Math.max(v, 0.01), 200, 2)),
     ]),
     seismic:
@@ -172,23 +170,32 @@ export function criterionScores(f: RegionFacts, targets: Target[], fallout: Fall
   };
 }
 
+const median = (xs: number[]): number => {
+  const v = [...xs].sort((a, b) => a - b);
+  const h = v.length / 2;
+  return v.length % 2
+    ? (v[Math.floor(h)] as number)
+    : ((v[h - 1] as number) + (v[h] as number)) / 2;
+};
+
 /**
- * Fills each missing score with the median of the regions that have one, so a gap in the research
- * neither helps nor hurts a region. Returns which were filled.
+ * Fills each missing score with the median across countries, each country counted once (the
+ * median of its own regions), so a gap in the research neither helps nor hurts a region and the
+ * many United States regions do not set the value for everyone else. Returns which were filled.
  */
-export function fillGaps(all: { id: string; scores: Scores }[]): Record<string, string[]> {
+export function fillGaps(
+  all: { id: string; country: string; scores: Scores }[],
+): Record<string, string[]> {
   const filled: Record<string, string[]> = {};
   const ids = new Set(all.flatMap((r) => Object.keys(r.scores)));
   for (const c of ids) {
-    const have = all
-      .map((r) => r.scores[c])
-      .filter(n)
-      .sort((a, b) => a - b);
-    if (!have.length) continue;
-    const mid =
-      have.length % 2
-        ? (have[(have.length - 1) / 2] as number)
-        : ((have[have.length / 2 - 1] as number) + (have[have.length / 2] as number)) / 2;
+    const byCountry = new Map<string, number[]>();
+    for (const r of all) {
+      const s = r.scores[c];
+      if (n(s)) byCountry.set(r.country, [...(byCountry.get(r.country) ?? []), s]);
+    }
+    if (!byCountry.size) continue;
+    const mid = median([...byCountry.values()].map(median));
     for (const r of all) {
       if (n(r.scores[c])) continue;
       r.scores[c] = mid;
@@ -196,4 +203,33 @@ export function fillGaps(all: { id: string; scores: Scores }[]): Record<string, 
     }
   }
   return filled;
+}
+
+/** How many of the variant rankings put a region in the top `n`. */
+export const topCount = (ranks: (number | null)[], n = 5) =>
+  ranks.filter((r) => r !== null && r <= n).length;
+
+/**
+ * The choice rule, fixed before the last data corrections came in. The primary is the region in
+ * the top five under the most variants, ties broken by the published rank. Each backup is the next
+ * by the same count from a country not yet chosen: a backup in the same country fails for the same
+ * national reasons (food in a nuclear winter, political stability, residency law).
+ */
+export function chooseSites(
+  regions: { id: string; country: string; rank: number | null; variant_ranks: (number | null)[] }[],
+  backups = 2,
+): { primary: string; backups: string[] } {
+  const order = [...regions].sort(
+    (a, b) =>
+      topCount(b.variant_ranks) - topCount(a.variant_ranks) || (a.rank ?? 999) - (b.rank ?? 999),
+  );
+  const chosen: typeof order = [];
+  for (const r of order) {
+    if (chosen.length > backups) break;
+    if (chosen.some((c) => c.country === r.country)) continue;
+    chosen.push(r);
+  }
+  const [primary, ...rest] = chosen;
+  if (!primary) throw new Error("chooseSites: no regions");
+  return { primary: primary.id, backups: rest.map((r) => r.id) };
 }

@@ -465,7 +465,7 @@ or a provincial nomination [@ircc2026cusma] [@ircc2026spouse] [@welcomebc2026new
 
 **Food after a nuclear war cuts the other way.** In the Xia et al. model, Canada's calories from the
 main crops and marine fish fall further than those of the United States at every soot level: 32.4%
-against 13.8% at 5 Tg, and 99.5% against 90.2% at 47 Tg [@xia2022supplement]. The paper finds the
+against 13.8% at 5 Tg, and 99.5% against 90.2% at 47 Tg [@xia2022si]. The paper finds the
 worst losses at high latitudes, where cooling delays maturity and adds cold stress
 [@xia2022nuclearwinter]. These are national averages with trade cut off, not a verdict on a village
 with stores and greenhouses, but they set how much of both a northern site must plan for, in Canada
@@ -562,7 +562,7 @@ strong farm culture, but its village size is set by the water it can buy, and it
 the worst here [@delta2024luc] [@csu2026wateryear]. The **Bulkley Valley** has a lawful village
 path, moderate fire history and real remoteness, but most creeks are fully recorded, US members face
 Canada's residence gate, and the northern food penalty applies [@rdbn2020zoningbylaw]
-[@databc2026notations] [@xia2022supplement].
+[@databc2026notations] [@xia2022si].
 
 ### The weakest regions
 

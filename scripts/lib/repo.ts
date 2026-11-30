@@ -43,6 +43,20 @@ export async function cached(url: string, name: string, init?: RequestInit): Pro
   const file = join(CACHE, name);
   if (existsSync(file)) return readFile(file, "utf8");
   await mkdir(dirname(file), { recursive: true });
+  const text = await download(url, (res) => res.text(), init);
+  await writeFile(file, text);
+  return text;
+}
+
+/**
+ * Fetches `url` and reads its body with `read`, retrying transient failures (a 429, a 5xx, a dropped
+ * connection mid-body) with backoff. For downloads that are cached in some other form than as text.
+ */
+export async function download<T>(
+  url: string,
+  read: (res: Response) => Promise<T>,
+  init?: RequestInit,
+): Promise<T> {
   let last: unknown;
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
@@ -56,9 +70,7 @@ export async function cached(url: string, name: string, init?: RequestInit): Pro
         throw new Error(
           `${res.status} ${res.statusText} from ${url}: ${(await res.text()).slice(0, 300)}`,
         );
-      const text = await res.text();
-      await writeFile(file, text);
-      return text;
+      return await read(res);
     } catch (e) {
       last = e;
       if (e instanceof Error && /^4\d\d /.test(e.message) && !e.message.startsWith("429")) throw e;

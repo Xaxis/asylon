@@ -9,6 +9,7 @@
       "p_low": 0.07,
       "p_high": 0.42,
       "horizon_years": 50,
+      "scope": "region",
       "annual_rate": null,
       "basis": "model",
       "note": "Probability of a great earthquake on the subduction zone nearest a coastal candidate within 50 years. Cascadia: 10 to 15% for an approximately M9 (USGS, 2025) and, from the turbidite record, 7 to 12% for a full-margin rupture and 37 to 42% for a southern-segment rupture (Goldfinger et al. 2012, time-dependent). Kuril Trench off eastern Hokkaido: 7 to 40% for M8.8 or larger in 30 years (reported 2025). Alaska: one M8 or larger every 13 years somewhere in the state, so 1 - (12/13)^25 = 86% in 25 years statewide, mostly far from any candidate. Southern Chile: no published probability found; giant 1960-type ruptures recur on average several centuries apart. Kept at the sources' own 50-year horizon rather than rescaled, because the Cascadia figures are time-dependent.",
@@ -86,6 +87,7 @@
       "p_low": 0.17,
       "p_high": 0.75,
       "horizon_years": 50,
+      "scope": "region",
       "annual_rate": null,
       "basis": "model",
       "note": "Alpine Fault (New Zealand): 75% chance of rupture before 2068 (Howarth et al. 2021 as reported by RNZ and GNS), with about 82% of such ruptures M8 or larger, so roughly 0.75 x 0.82 = 62% for an M8 by 2068. Puget Sound crustal faults: 17% for M6.5 or larger in 50 years (USGS 2025). Queen Charlotte-Fairweather: three M7.5 or larger (1949 M8.1, 1958 M7.8, 2013 M7.5) in 77 years, a historical rate of 3/77 = 0.039 per year, so 1 - (1 - 0.039)^50 = 86% along the whole fault in 50 years; any one site sees a fraction of that. Range given as the lowest and highest published fault probability for a candidate region.",
@@ -153,6 +155,7 @@
       "p_low": 0.82,
       "p_high": 0.97,
       "horizon_years": 25,
+      "scope": "region",
       "annual_rate": null,
       "basis": "historical-rate",
       "note": "For the Los Lagos (Chile) and Andean Patagonia (El Bolson) candidates only. Two significant eruptions in the area in 15 years: Puyehue-Cordon Caulle 2011 (VEI 5, ash on Villa La Angostura and Bariloche) and Calbuco 2015 (VEI 4). At one event per 15 years: 1 - (1 - 1/15)^25 = 82%; at two per 15 years: 1 - (1 - 2/15)^25 = 97%. Near zero for candidates far from active arcs. Not quantified for North Iceland, Hokkaido or the Cascade volcanoes (a gap).",
@@ -340,6 +343,7 @@
       "p_low": 0.93,
       "p_high": 0.99,
       "horizon_years": 25,
+      "scope": "region",
       "annual_rate": null,
       "basis": "historical-rate",
       "note": "Regional occurrence, not parcel risk. Southeast Alaska had four deadly landslide events in about ten years (Sitka 2015, Haines 2020, Wrangell 2023, Ketchikan 2024), killing at least a dozen people since August 2015. Even at a quarter of that rate (0.1 per year), 1 - 0.9^25 = 93%; at the observed rate, effectively certain. Comparable regional floods have hit Vermont (2023, 2024), western North Carolina (2024), Nelson-Tasman (2022, 2025) and British Columbia (2021). The probability that a well-sited parcel is hit is much lower and is not quantified by any source found.",
@@ -416,6 +420,7 @@
       "p_low": 0.72,
       "p_high": 0.93,
       "horizon_years": 25,
+      "scope": "region",
       "annual_rate": null,
       "basis": "historical-rate",
       "note": "For fire-prone candidates (inland Northwest, northern Rockies, interior British Columbia, Chile, Portugal, Tasmania): probability of at least one severe regional fire season (million-hectare class or community-destroying). Recent record: Canada's two largest seasons in 2023 (about 15 Mha) and 2025 (about 8.8 Mha); Chile 2024 (138 dead); EU 2025 over 1 Mha. At one such season per 20 years: 1 - 0.95^25 = 72%; per 10 years: 1 - 0.9^25 = 93%. UNEP projects extreme fires up 30% by 2050, so the rate is rising. Much lower for wet maritime and northeastern candidates.",
@@ -492,6 +497,7 @@
       "p_low": 0.025,
       "p_high": 0.93,
       "horizon_years": 25,
+      "scope": "region",
       "annual_rate": null,
       "basis": "model",
       "note": "A recurrence of a heat wave as extreme as the June 2021 Pacific Northwest heat dome in that region. Philip et al. (2022): about a 1-in-1,000-year event in today's climate, recurring roughly every 5 to 10 years at 2 degrees C of global warming. At a constant 0.1% per year: 1 - 0.999^25 = 2.5%; at 10% per year: 1 - 0.9^25 = 93%. A linear ramp from 0.1% to 10% over 25 years gives about 72% (our arithmetic). The 2 degrees C level is more likely than not by 2041 to 2060 under SSP2-4.5.",
@@ -950,7 +956,6 @@
       "level": 2,
       "criteria": [
         "city_distance",
-        "corridor_distance",
         "political_stability",
         "rule_of_law",
         "community"
@@ -1099,7 +1104,6 @@
       "level": 2,
       "criteria": [
         "city_distance",
-        "corridor_distance",
         "land_cost",
         "community",
         "climate_2075"

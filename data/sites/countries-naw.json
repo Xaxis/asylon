@@ -36,10 +36,10 @@
       "value": -99.7,
       "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish, Year 2, 150 Tg case",
       "value_47tg": -90.2,
-      "note": "Variable: Xia et al. Table S2, percent change in national calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2 after the war, versus the control: 5 Tg -13.8, 16 Tg -50.6, 27 Tg -67.0, 37 Tg -81.2, 47 Tg -90.2, 150 Tg -99.7 (global average at 150 Tg: -81.6). Year 2 starvation deaths with no trade, millions of a 2010 population of 312.2: Table S4 Livestock case (livestock production continues) 0, 30.7, 115.2, 186.0, 240.9, 305.9; Table S5 Partial Livestock case (half of livestock feed grain eaten by people) 0, 0, 0, 106.7, 202.7, 307.4 for 5, 16, 27, 37, 47 and 150 Tg [@xia2022supplement] [@xia2022nuclearwinter]. These are national averages with trade cut off, not a forecast for a village with its own stores.",
+      "note": "Variable: Xia et al. Table S2, percent change in national calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2 after the war, versus the control: 5 Tg -13.8, 16 Tg -50.6, 27 Tg -67.0, 37 Tg -81.2, 47 Tg -90.2, 150 Tg -99.7 (global average at 150 Tg: -81.6). Year 2 starvation deaths with no trade, millions of a 2010 population of 312.2: Table S4 Livestock case (livestock production continues) 0, 30.7, 115.2, 186.0, 240.9, 305.9; Table S5 Partial Livestock case (half of livestock feed grain eaten by people) 0, 0, 0, 106.7, 202.7, 307.4 for 5, 16, 27, 37, 47 and 150 Tg [@xia2022si] [@xia2022nuclearwinter]. These are national averages with trade cut off, not a forecast for a village with its own stores.",
       "sources": [
         "xia2022nuclearwinter",
-        "xia2022supplement"
+        "xia2022si"
       ]
     },
     "residency": {
@@ -81,7 +81,7 @@
       ]
     },
     "language": "English",
-    "notes": "Strong but slipping institutions: rule of law 0.68 and political stability -0.30 in 2025, both down from the year before [@wjp2025ruleoflawindex] [@worldbank2026wgi]. As a nuclear-armed state it faces the largest direct exchange risk and, in large soot cases, near-total crop calorie loss, though less completely than Canada at every soot level [@xia2022supplement]. Firearms, legal context only: federal law sets prohibited-person rules and requires licensed dealers to run a national background check before a sale (18 USC 922(g) and (t)); most other rules are set by states [@lii2026usc922]."
+    "notes": "Strong but slipping institutions: rule of law 0.68 and political stability -0.30 in 2025, both down from the year before [@wjp2025ruleoflawindex] [@worldbank2026wgi]. As a nuclear-armed state it faces the largest direct exchange risk and, in large soot cases, near-total crop calorie loss, though less completely than Canada at every soot level [@xia2022si]. Firearms, legal context only: federal law sets prohibited-person rules and requires licensed dealers to run a national background check before a sale (18 USC 922(g) and (t)); most other rules are set by states [@lii2026usc922]."
   },
   {
     "code": "CA",
@@ -119,10 +119,10 @@
       "value": -99.8,
       "unit": "% change in calorie production from maize, rice, soybean, spring wheat and marine fish, Year 2, 150 Tg case",
       "value_47tg": -99.5,
-      "note": "Variable: Xia et al. Table S2, percent change in national calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2 after the war, versus the control: 5 Tg -32.4, 16 Tg -80.1, 27 Tg -96.2, 37 Tg -99.4, 47 Tg -99.5, 150 Tg -99.8, a deeper loss than the US at every soot level; the paper finds the strongest losses at high northern latitudes, where cooling delays maturity and adds cold stress. Year 2 starvation deaths with no trade, millions of a 2010 population of 34.1: Table S4 Livestock case 0, 18.5, 30.2, 33.3, 33.5, 34.0; Table S5 Partial Livestock case 0, 5.7, 28.4, 33.4, 33.6, 34.0 for 5, 16, 27, 37, 47 and 150 Tg [@xia2022supplement] [@xia2022nuclearwinter]. These are national averages with trade cut off, not a forecast for a village with its own stores.",
+      "note": "Variable: Xia et al. Table S2, percent change in national calorie production from maize, rice, soybean, spring wheat and marine fish in Year 2 after the war, versus the control: 5 Tg -32.4, 16 Tg -80.1, 27 Tg -96.2, 37 Tg -99.4, 47 Tg -99.5, 150 Tg -99.8, a deeper loss than the US at every soot level; the paper finds the strongest losses at high northern latitudes, where cooling delays maturity and adds cold stress. Year 2 starvation deaths with no trade, millions of a 2010 population of 34.1: Table S4 Livestock case 0, 18.5, 30.2, 33.3, 33.5, 34.0; Table S5 Partial Livestock case 0, 5.7, 28.4, 33.4, 33.6, 34.0 for 5, 16, 27, 37, 47 and 150 Tg [@xia2022si] [@xia2022nuclearwinter]. These are national averages with trade cut off, not a forecast for a village with its own stores.",
       "sources": [
         "xia2022nuclearwinter",
-        "xia2022supplement"
+        "xia2022si"
       ]
     },
     "residency": {
@@ -182,6 +182,6 @@
       ]
     },
     "language": "English and French (official); English in BC and Yukon",
-    "notes": "Stronger institutions than the US on every index used here (rule of law 0.79, political stability 0.81, property rights 7.756) and no nuclear weapons of its own [@wjp2025ruleoflawindex] [@worldbank2026wgi] [@ipri2025ca] [@sipri2025yearbook]. The hard parts are permanent residence for US members and the northern food penalty in a nuclear winter [@ircc2026eerounds] [@xia2022supplement]. Firearms, legal context only: possession needs a federal licence under the Canadian Firearms Program [@rcmp2026firearms]; more than 2,500 assault-style models have been banned since 2020, with the individual buyback's collection set for spring to early fall 2026 and amnesty running until 90 days after the Supreme Court rules on the 2020 ban [@ps2026firearms] [@ps2026asfcp]; C-21 (2023) limits handgun transfers to businesses and exempted individuals [@parl2023c21]."
+    "notes": "Stronger institutions than the US on every index used here (rule of law 0.79, political stability 0.81, property rights 7.756) and no nuclear weapons of its own [@wjp2025ruleoflawindex] [@worldbank2026wgi] [@ipri2025ca] [@sipri2025yearbook]. The hard parts are permanent residence for US members and the northern food penalty in a nuclear winter [@ircc2026eerounds] [@xia2022si]. Firearms, legal context only: possession needs a federal licence under the Canadian Firearms Program [@rcmp2026firearms]; more than 2,500 assault-style models have been banned since 2020, with the individual buyback's collection set for spring to early fall 2026 and amnesty running until 90 days after the Supreme Court rules on the 2020 ban [@ps2026firearms] [@ps2026asfcp]; C-21 (2023) limits handgun transfers to businesses and exempted individuals [@parl2023c21]."
   }
 ]

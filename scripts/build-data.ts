@@ -11,14 +11,18 @@ import { join } from "node:path";
 import { parseCsv } from "../model/src/csv.ts";
 import {
   CRITERIA,
+  DEFAULT_ASSUMPTIONS,
   FEASIBILITY_WEIGHTS,
   rank,
+  rankUnder,
   type Scores,
   type Target,
   type ThreatForWeights,
   threatWeights,
+  VARIANTS,
 } from "../model/src/scoring.ts";
 import {
+  chooseSites,
   criterionScores,
   falloutExposure,
   fillGaps,
@@ -35,6 +39,7 @@ for (const [script, out] of [
   ["geo-relief.ts", "relief.json"],
   ["geo-hazards.ts", "hazards.json"],
   ["geo-climate.ts", "climate.json"],
+  ["geo-population.ts", "population.json"],
 ] as const) {
   if (offline || (!refresh && existsSync(join(DERIVED, out)))) continue;
   console.log(`build-data: running scripts/${script}`);
@@ -56,6 +61,7 @@ const listFiles = (dir: string, re: RegExp) =>
 // biome-ignore lint/suspicious/noExplicitAny: research JSON, validated by check-data
 type Any = Record<string, any>;
 const cities = derived<Any>("cities.json");
+const population = derived<Any>("population.json");
 const hazards = derived<Any>("hazards.json");
 const relief = derived<Any>("relief.json");
 const climate = derived<Any>("climate.json");
@@ -137,18 +143,18 @@ const built = all.map((r) => {
   const rel = relief[r.id] ?? {};
   const cl = climate[r.id] ?? {};
   const land = site?.land_cost ?? {};
+  // A central value the research gives (a transaction median) beats the midpoint of a listing range.
   const landMid =
-    num(land.low) !== null && num(land.high) !== null
-      ? (land.low + land.high) / 2
-      : num(land.value);
+    num(land.value) ??
+    (num(land.low) !== null && num(land.high) !== null ? (land.low + land.high) / 2 : null);
   const facts: RegionFacts = {
     id: r.id,
     country: r.country,
     lat: r.lat,
     lon: r.lon,
     city_500k_km: num(c.city_500k?.km),
-    pop_within_200km: num(c.pop_within_200km),
-    major_highway_km: num(c.major_highway_km),
+    // Gridded population (GHS-POP), one standard everywhere; Natural Earth's town list is uneven.
+    pop_within_200km: num(population[r.id]?.pop_200km),
     quakes_m6_150km: num(h.quakes_m6_150km),
     quakes_m7_300km: num(h.quakes_m7_300km),
     volcano_nearest_km: num(h.volcano_nearest?.km),
@@ -187,17 +193,31 @@ const built = all.map((r) => {
       ? { id: nearest.target.id, name: nearest.target.name, km: Math.round(nearest.km) }
       : null,
     plume: plume?.top.map((t) => ({ ...t, share: round(t.share, 3) })) ?? [],
+    // What the computed criteria were computed from, for the region's page.
+    context: {
+      cities: c,
+      hazards: h,
+      relief: rel,
+      climate: cl,
+      population: population[r.id] ?? null,
+    },
   };
 });
 
-const filled = fillGaps(built.map((b) => ({ id: b.region.id, scores: b.scores })));
-const { weights: resilienceWeights, contributions } = threatWeights(threats);
-const weights = { ...resilienceWeights, ...FEASIBILITY_WEIGHTS };
-const ranked = rank(
-  built.map((b) => ({ id: b.region.id, scores: b.scores })),
-  weights,
+const filled = fillGaps(
+  built.map((b) => ({ id: b.region.id, country: b.region.country, scores: b.scores })),
 );
+const { weights: resilienceWeights, contributions, unweighted } = threatWeights(threats);
+const weights = { ...resilienceWeights, ...FEASIBILITY_WEIGHTS };
+const scored = built.map((b) => ({ id: b.region.id, scores: b.scores }));
+const ranked = rank(scored, weights, DEFAULT_ASSUMPTIONS);
 const order = new Map(ranked.map((r, i) => [r.id, { ...r, rank: i + 1 }]));
+
+// The rank of every region under each assumption the red team varied, one at a time.
+const variantRanks = VARIANTS.map((v) => {
+  const list = rankUnder(scored, threats, { ...DEFAULT_ASSUMPTIONS, ...v.change });
+  return new Map(list.map((r, i) => [r.id, i + 1]));
+});
 
 // Which threats drive each resilience criterion, largest first.
 const drivers: Record<string, { threat: string; share: number }[]> = {};
@@ -210,6 +230,9 @@ const out = {
   built: new Date().toISOString().slice(0, 10),
   missing_research: missing,
   fallout: FALLOUT,
+  assumptions: DEFAULT_ASSUMPTIONS,
+  unweighted,
+  variants: VARIANTS.map(({ id, label, change }) => ({ id, label, change })),
   criteria: CRITERIA.map((c) => ({
     ...c,
     weight: round(weights[c.id] ?? 0, 2),
@@ -230,12 +253,15 @@ const out = {
         resilience: round(o?.resilience ?? 0, 2),
         feasibility: round(o?.feasibility ?? 0, 2),
         overall: round(o?.overall ?? 0, 2),
+        gated: o?.gated ?? null,
+        variant_ranks: variantRanks.map((m) => m.get(b.region.id) ?? null),
         scores: Object.fromEntries(
           Object.entries(b.scores).map(([k, v]) => [k, v === null ? null : round(v, 2)]),
         ),
         filled: filled[b.region.id] ?? [],
         facts: b.facts,
         nearest_target: b.nearest,
+        context: b.context,
         fallout_from: b.plume,
         confidence: b.site?.confidence ?? null,
         strengths: b.site?.strengths ?? [],
@@ -244,12 +270,14 @@ const out = {
     })
     .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999)),
 };
-await writeJson(join(DERIVED, "sites.json"), out);
+const choice = chooseSites(out.regions);
+await writeJson(join(DERIVED, "sites.json"), { ...out, choice });
 
 console.log(
   `build-data: ${out.regions.length} regions scored on ${CRITERIA.length} criteria from ${threats.length} threats and ${targets.length} targets` +
     (missing.length ? `; no research yet for ${missing.length}: ${missing.join(", ")}` : ""),
 );
+console.log(`  chosen: ${choice.primary}; backups ${choice.backups.join(", ")}`);
 for (const r of out.regions.slice(0, 12))
   console.log(
     `  ${String(r.rank).padStart(2)} ${r.id.padEnd(24)} overall ${r.overall.toFixed(2)}  resilience ${r.resilience.toFixed(2)}  feasibility ${r.feasibility.toFixed(2)}  filled ${r.filled.length}`,

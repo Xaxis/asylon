@@ -44,18 +44,11 @@ export const CRITERIA: Criterion[] = [
     rule: "Distance to the nearest metropolitan area over 500,000: 0 at 50 km, 10 at 300 km.",
   },
   {
-    id: "corridor_distance",
-    label: "Off the main transport corridors",
-    axis: "resilience",
-    basis: "computed",
-    rule: "Distance to the nearest major highway in Natural Earth's 10 m roads (motorways and the main national routes, the same standard worldwide): 0 at 2 km, 10 at 40 km.",
-  },
-  {
     id: "isolation",
     label: "Low surrounding population",
     axis: "resilience",
     basis: "both",
-    rule: "Population of towns within 200 km on a log scale (10 at 20,000 or fewer, 0 at 2 million or more), averaged with local population density on a log scale (10 at 2 per km2 or fewer, 0 at 200 or more).",
+    rule: "Everyone living within 200 km, from the GHS-POP 1 km population grid for 2025, on a log scale (10 at 20,000 or fewer, 0 at 20 million or more, the size of the largest metropolitan regions), averaged with local population density on a log scale (10 at 2 per km2 or fewer, 0 at 200 or more).",
   },
   {
     id: "seismic",
@@ -311,43 +304,92 @@ export const mean = (xs: (number | null | undefined)[]) => {
 
 // Threat-derived weights -----------------------------------------------------------------------
 
+/**
+ * A probability over `years` restated over 25, assuming a constant yearly rate:
+ * 1 - (1 - p)^(25 / years).
+ */
+export function over25(p: number | null, years = 25): number | null {
+  if (p === null || !Number.isFinite(p)) return null;
+  if (years === 25) return p;
+  return 1 - (1 - p) ** (25 / years);
+}
+
 export interface ThreatForWeights {
   id: string;
-  likelihood: { p_low: number | null; p_high: number | null };
+  likelihood: {
+    p_low: number | null;
+    p_high: number | null;
+    horizon_years?: number;
+    /** "region": the probability is already for the most exposed candidate region, not the world. */
+    scope?: "world" | "region";
+  };
   severity: number;
   location_sensitivity: { level: number; criteria: string[] };
 }
 
 /**
+ * How much each level of severity counts against the one below, by default. Severity
+ * (data/SCHEMA.md) is harm to people: regional disruption, national excess deaths, a global
+ * catastrophe, then near-total. Each level reaches roughly ten times as many people as the one
+ * below (a region 10^6 to 10^7, a nation 10^7 to 10^8, a tenth of humanity 8 x 10^8) and harms
+ * them at least as badly, so ten is the step the scale itself implies. The site offers 3 and 30.
+ */
+export const SEVERITY_STEP = 10;
+
+export interface WeightOptions {
+  /** Default SEVERITY_STEP. */
+  severityStep?: number;
+  /**
+   * The probability assumed for a threat with none published. Default null: such a threat carries
+   * no weight, because any number would be invented. The site lists them and offers 1% and 5%.
+   */
+  unknownP?: number | null;
+  /**
+   * Count threats whose probability is already regional (`likelihood.scope` "region": an
+   * earthquake on a named fault, a fire season in a fire-prone region) as at least this severity.
+   * Default none. The red team's variant uses 4: harm to the village comparable to a global event.
+   */
+  localSeverity?: number;
+}
+
+/**
  * How much each resilience criterion matters, from the threats. A threat's importance is its
- * midpoint probability over the horizon x `severityStep` to the power (severity - 1) x location
- * sensitivity / 3: each level of the severity scale counts `severityStep` times the one below, so
- * rarer, worse events are not discounted against common, milder ones (the scale's levels are
- * roughly an order of magnitude apart in harm; the default of 3 is a deliberately cautious middle).
- * Threats with no credible probability use `unknownP` (stated on the site). Each threat's
- * importance is split evenly among every criterion it names; the shares that fall on feasibility
- * criteria are dropped rather than handed to the resilience ones. The floor weights are added and
- * the result scaled so the resilience weights sum to 100.
+ * midpoint probability over 25 years x `severityStep` to the power (severity - 1) x location
+ * sensitivity / 3. Each threat's importance is split evenly among every criterion it names; the
+ * shares that fall on feasibility criteria are dropped rather than handed to the resilience ones.
+ * The floor weights are added and the result scaled so the resilience weights sum to 100.
+ * `unweighted` lists the threats left out for want of a probability.
  */
 export function threatWeights(
   threats: ThreatForWeights[],
-  opts: { unknownP?: number; severityStep?: number } = {},
+  opts: WeightOptions = {},
 ): {
   weights: Record<string, number>;
   contributions: { threat: string; criterion: string; share: number }[];
+  unweighted: string[];
 } {
-  const unknownP = opts.unknownP ?? 0.05;
-  const step = opts.severityStep ?? 3;
+  const unknownP = opts.unknownP ?? null;
+  const step = opts.severityStep ?? SEVERITY_STEP;
   const raw: Record<string, number> = {};
   const contributions: { threat: string; criterion: string; share: number }[] = [];
+  const unweighted: string[] = [];
   const resilience = new Set(CRITERIA.filter((c) => c.axis === "resilience").map((c) => c.id));
   for (const t of threats) {
     const named = t.location_sensitivity.criteria;
     if (!named.length || t.location_sensitivity.level <= 0) continue;
-    const { p_low, p_high } = t.likelihood;
+    const p_low = over25(t.likelihood.p_low, t.likelihood.horizon_years);
+    const p_high = over25(t.likelihood.p_high, t.likelihood.horizon_years);
     const p =
       p_low !== null && p_high !== null ? (p_low + p_high) / 2 : (p_high ?? p_low ?? unknownP);
-    const importance = p * step ** (t.severity - 1) * (t.location_sensitivity.level / 3);
+    if (p === null) {
+      unweighted.push(t.id);
+      continue;
+    }
+    const severity =
+      t.likelihood.scope === "region" && opts.localSeverity
+        ? Math.max(t.severity, opts.localSeverity)
+        : t.severity;
+    const importance = p * step ** (severity - 1) * (t.location_sensitivity.level / 3);
     for (const c of named) {
       if (!resilience.has(c)) continue;
       const share = importance / named.length;
@@ -362,7 +404,13 @@ export function threatWeights(
   for (const id of resilience) {
     weights[id] = ((raw[id] ?? 0) / total) * 80 + ((RESILIENCE_FLOOR[id] ?? 0) / floorTotal) * 20;
   }
-  return { weights, contributions };
+  return { weights, contributions, unweighted };
+}
+
+/** Every resilience criterion weighted the same, summing to 100: a red-team variant. */
+export function equalResilienceWeights(): Record<string, number> {
+  const ids = CRITERIA.filter((c) => c.axis === "resilience").map((c) => c.id);
+  return Object.fromEntries(ids.map((id) => [id, 100 / ids.length]));
 }
 
 // Scoring ----------------------------------------------------------------------------------------
@@ -374,6 +422,8 @@ export interface Ranked {
   resilience: number;
   feasibility: number;
   overall: number;
+  /** The legal criterion that capped practicality, when one did. */
+  gated: string | null;
 }
 
 /** Weighted mean over the criteria that have a score; missing scores drop out of both sums. */
@@ -392,6 +442,35 @@ export function axisScore(scores: Scores, weights: Record<string, number>, axis:
 }
 
 /**
+ * The criteria that decide whether a village is lawful there at all. A place where members cannot
+ * stay, cannot own the land or cannot build more than one house is not a slightly worse place for
+ * a village, so practicality is capped at GATE_FACTOR x the lowest of them rather than averaged.
+ */
+export const LEGAL_GATES = ["residency", "foreign_land", "density_legal"];
+export const GATE_FACTOR = 2;
+
+/** Practicality with the legal gate: the weighted mean, capped by the weakest legal criterion. */
+export function feasibilityScore(
+  scores: Scores,
+  weights: Record<string, number>,
+  gate = true,
+): { feasibility: number; gated: string | null } {
+  const mean = axisScore(scores, weights, "feasibility");
+  if (!gate) return { feasibility: mean, gated: null };
+  let gated: string | null = null;
+  let cap = Number.POSITIVE_INFINITY;
+  for (const c of LEGAL_GATES) {
+    const s = scores[c];
+    if (s === null || s === undefined || !Number.isFinite(s)) continue;
+    if (GATE_FACTOR * s < cap) {
+      cap = GATE_FACTOR * s;
+      if (cap < mean) gated = c;
+    }
+  }
+  return cap < mean ? { feasibility: cap, gated } : { feasibility: mean, gated: null };
+}
+
+/**
  * Overall score: a weighted geometric mean of the two axes, so a place cannot win on one axis
  * while failing the other. `balance` is the resilience share, 0 to 1.
  */
@@ -404,15 +483,62 @@ export function overall(resilience: number, feasibility: number, balance = 0.5):
 export function rank(
   all: { id: string; scores: Scores }[],
   weights: Record<string, number>,
-  balance = 0.5,
+  opts: { balance?: number; gate?: boolean } = {},
 ): Ranked[] {
+  const balance = opts.balance ?? 0.5;
   return all
     .map(({ id, scores }) => {
       const resilience = axisScore(scores, weights, "resilience");
-      const feasibility = axisScore(scores, weights, "feasibility");
-      return { id, resilience, feasibility, overall: overall(resilience, feasibility, balance) };
+      const { feasibility, gated } = feasibilityScore(scores, weights, opts.gate ?? true);
+      return {
+        id,
+        resilience,
+        feasibility,
+        overall: overall(resilience, feasibility, balance),
+        gated,
+      };
     })
     .sort((a, b) => b.overall - a.overall);
+}
+
+/** Everything that sets the ranking, so a variant can change one thing at a time. */
+export interface Assumptions extends WeightOptions {
+  balance: number;
+  gate: boolean;
+  equalResilience?: boolean;
+}
+
+export const DEFAULT_ASSUMPTIONS: Assumptions = {
+  severityStep: SEVERITY_STEP,
+  unknownP: null,
+  balance: 0.5,
+  gate: true,
+};
+
+/** The assumptions the red team varied (research/site-redteam.md), one at a time. */
+export const VARIANTS: { id: string; label: string; change: Partial<Assumptions> }[] = [
+  { id: "default", label: "As published", change: {} },
+  { id: "step3", label: "Severity step 3", change: { severityStep: 3 } },
+  { id: "step30", label: "Severity step 30", change: { severityStep: 30 } },
+  { id: "unknown1", label: "Unknown odds at 1%", change: { unknownP: 0.01 } },
+  { id: "unknown5", label: "Unknown odds at 5%", change: { unknownP: 0.05 } },
+  { id: "local4", label: "Local hazards as severity 4", change: { localSeverity: 4 } },
+  { id: "protect40", label: "Protection 40%", change: { balance: 0.4 } },
+  { id: "protect60", label: "Protection 60%", change: { balance: 0.6 } },
+  { id: "equal", label: "Equal protection weights", change: { equalResilience: true } },
+  { id: "nogate", label: "No legal gate", change: { gate: false } },
+];
+
+/** The full ranking under a set of assumptions. */
+export function rankUnder(
+  all: { id: string; scores: Scores }[],
+  threats: ThreatForWeights[],
+  a: Assumptions,
+): Ranked[] {
+  const resilience = a.equalResilience
+    ? equalResilienceWeights()
+    : threatWeights(threats, a).weights;
+  return rank(all, { ...resilience, ...FEASIBILITY_WEIGHTS }, a);
 }
 
 // Fallout exposure ---------------------------------------------------------------------------------

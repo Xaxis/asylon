@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "pnpm --filter @asylon/site dev",
     "build": "pnpm --filter @asylon/site build",
-    "data": "node scripts/build-data.ts",
+    "data": "node scripts/build-data.ts && node scripts/build-plan.ts",
     "typecheck": "pnpm -r typecheck",
     "lint": "biome check .",
     "format": "biome check --write .",
@@ -25,6 +25,7 @@
     "@orangecheck/bip322": "1.3.0",
     "@types/node": "24.19.0",
     "axe-core": "4.14.1",
+    "geotiff": "3.0.5",
     "playwright-core": "1.65.1",
     "typescript": "7.0.2"
   }
