@@ -1416,6 +1416,30 @@
     "note": "Conversion: 1 kilowatthour = 3,412 Btu."
   },
   {
+    "key": "eia2026diesel",
+    "title": "Gasoline and Diesel Fuel Update",
+    "authors": "U.S. Energy Information Administration",
+    "publisher": "U.S. Energy Information Administration",
+    "date": "2026-11-24",
+    "url": "https://www.eia.gov/petroleum/gasdiesel/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Weekly retail on-highway diesel, all taxes included, 2026-11-23: US 5.695 USD/gal (1.864 above a year earlier); New England 6.064; Lower Atlantic 5.378; Midwest 5.671; Gulf Coast 5.294; Rocky Mountain 5.772; West Coast less California 6.079; California 7.436."
+  },
+  {
+    "key": "eia2026propane",
+    "title": "Heating Oil and Propane Update",
+    "authors": "U.S. Energy Information Administration",
+    "publisher": "U.S. Energy Information Administration",
+    "date": "2026-11-23",
+    "url": "https://www.eia.gov/petroleum/heatingoilpropane/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Weekly residential propane, 2026-11-23: US average 2.813 USD/gal; Minnesota 2.173, Michigan 2.545, Montana 2.278, Idaho 2.779, Maine 3.657, New Hampshire 3.897, Vermont 3.973; Iowa 1.790 lowest and Florida 5.160 highest listed. Residential heating oil US average 5.468. Collected October through March only; Pacific states are not surveyed."
+  },
+  {
     "key": "empcommission2008infrastructures",
     "title": "Report of the Commission to Assess the Threat to the United States from Electromagnetic Pulse (EMP) Attack: Critical National Infrastructures",
     "authors": "Commission to Assess the Threat to the United States from Electromagnetic Pulse (EMP) Attack (Graham, W. R., chairman)",
@@ -1570,6 +1594,18 @@
     "type": "government",
     "accessed": "2026-11-30",
     "note": "2024: median total farm household income USD 102,748; median farm income -USD 1,830; median off-farm income USD 86,900."
+  },
+  {
+    "key": "escrowcom2026fees",
+    "title": "Fees & Calculator",
+    "authors": "Escrow.com",
+    "publisher": "Escrow.com",
+    "date": "2026-11",
+    "url": "https://www.escrow.com/fee-calculator",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Standard fee for US dollar transactions: to USD 5,000 2.6 percent (minimum 50); to 50,000 2.4 percent (minimum 130); to 200,000 1.9 percent (minimum 1,200); to 500,000 1.5 percent (minimum 3,800); to 1 million 1.2 percent (minimum 7,500); to 3 million 1.0 percent (minimum 12,000); to 5 million 0.95 percent (minimum 30,000); to 10 million 0.9 percent (minimum 47,500); above that 0.7 percent by quotation. Concierge service is double. Seen 2026-11-30; the page is undated."
   },
   {
     "key": "esd2009semanual",
@@ -1762,6 +1798,54 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Retailer description: NFPA 1140 (2022) consolidates NFPA 1051, 1141, 1143 and 1144 into one wildland fire standard and updates construction requirements for consistency with building codes. The standard itself was not opened (paywalled)."
+  },
+  {
+    "key": "fixr2022gravel",
+    "title": "Gravel Driveway Cost",
+    "authors": "Graham, A.",
+    "publisher": "Fixr",
+    "date": "2022-08-17",
+    "url": "https://www.fixr.com/costs/build-gravel-driveway",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Driveway gravel about USD 50 to 100 per cubic yard delivered and spread; most gravel driveways 8 to 12 inches deep, ideally 12 in three 4-inch layers; base stone USD 15 to 25 per cubic yard, materials only; a stabilized base adds USD 3 to 7 per square foot."
+  },
+  {
+    "key": "fixr2025perc",
+    "title": "Perc Test Cost",
+    "authors": "Graham, A.",
+    "publisher": "Fixr",
+    "date": "2025-01-31",
+    "url": "https://www.fixr.com/costs/perc-test",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Perc test national average USD 725 (range 600 to 800; up to 2,000 with a backhoe, engineer and septic designer on site)."
+  },
+  {
+    "key": "fixr2025septic",
+    "title": "Septic System Installation Cost",
+    "authors": "Graham, A.",
+    "publisher": "Fixr",
+    "date": "2025-01-31",
+    "url": "https://www.fixr.com/costs/install-septic-tank-system",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "National average USD 6,100 (range 4,500 to 9,000) for a standard anaerobic system with a 1,000-gallon tank, suited to a three-bedroom household. Installed by bedrooms: two 1,500 to 3,000; three 3,000 to 7,000; four 7,000 to 12,000; five 12,000 to 20,000. Mound and aerobic systems 10,000 to 20,000."
+  },
+  {
+    "key": "fixr2025siteprep",
+    "title": "Cost of Clearing Land to Build",
+    "authors": "Graham, A.",
+    "publisher": "Fixr",
+    "date": "2025-01-31",
+    "url": "https://www.fixr.com/costs/land-clearing-and-building-site-preparation",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Clearing per acre: lightly wooded USD 500 to 2,000, heavily forested 3,000 to 5,000. Building site preparation USD 200 to 2,000 per acre. Soil testing USD 700 to 1,800."
   },
   {
     "key": "folkschool2026tuition",
@@ -2124,6 +2208,18 @@
     "note": "Live list of 584 US exam sessions with fees; counted by fee on 2026-11-30."
   },
   {
+    "key": "harbor2026agent",
+    "title": "Registered Agent Service",
+    "authors": "Harbor Compliance",
+    "publisher": "Harbor Compliance",
+    "date": "2026-11",
+    "url": "https://www.harborcompliance.com/registered-agent-services",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "USD 99 the first year for new customers, renews at USD 159 a year. Seen 2026-11-30; the page is undated."
+  },
+  {
     "key": "harveytanks2026",
     "title": "Water Tanks (concrete): 5,000 to 22,500 L standard and underground",
     "authors": "Harvey Tanks Ltd",
@@ -2328,6 +2424,42 @@
     "note": "Offline learning hotspot on a Raspberry Pi or Linux PC serving Kiwix, Kolibri, OER2Go and more over local Wi-Fi. No content sizes stated."
   },
   {
+    "key": "iii2026homeowners",
+    "title": "Facts + Statistics: Homeowners and renters insurance",
+    "authors": "Insurance Information Institute",
+    "publisher": "Insurance Information Institute",
+    "date": "2026-11",
+    "url": "https://www.iii.org/fact-statistic/facts-statistics-homeowners-and-renters-insurance",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Average HO-3 homeowners premium by state, 2023 (NAIC, published July 2026, the latest available): US 1,737; Oregon 1,003; Michigan 1,110; Idaho 1,135; Maine 1,150; West Virginia 1,179; Vermont 1,215; Alaska 1,216; Washington 1,232; New Hampshire 1,300; Missouri 1,589; Tennessee 1,649; California 1,655; Montana 1,768; North Carolina 1,852; Minnesota 1,988; Colorado 2,492. The average premium rose 10.7 percent in 2023."
+  },
+  {
+    "key": "insureon2026do",
+    "title": "Directors and officers insurance cost",
+    "authors": "Insureon",
+    "publisher": "Insureon",
+    "date": "2026-07-07",
+    "url": "https://www.insureon.com/small-business-insurance/directors-officers/cost",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Median premium paid by Insureon's small-business customers USD 133 a month; 38 percent pay under USD 100 a month and 34 percent USD 100 to 300; most pay from about USD 525 to over 12,000 a year; average deductible USD 2,500. Customers mostly have fewer than five employees."
+  },
+  {
+    "key": "insureon2026gl",
+    "title": "General liability insurance costs",
+    "authors": "Insureon",
+    "publisher": "Insureon",
+    "date": "2026-03-30",
+    "url": "https://www.insureon.com/small-business-insurance/general-liability/cost",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Median premium USD 45 a month; annual premiums from USD 265 to 3,030; 22 percent pay under USD 30 a month and 41 percent USD 30 to 60."
+  },
+  {
     "key": "interest2026nzconsents",
     "title": "Number of new homes consented in Q1 up 14.6% with average build costs up 2.2%",
     "authors": "Ninness, Greg",
@@ -2386,6 +2518,42 @@
     "type": "report",
     "accessed": "2026-11-30",
     "note": "Small hydro (10 MW or less): weighted average installed cost by region (Europe 3,677 USD/kW for 2018-2024); global weighted average capacity factor of new small hydro 52 percent in 2024 (5th-95th percentile 30 to 73). Utility-scale projects, not micro-hydro."
+  },
+  {
+    "key": "irs2025i990",
+    "title": "2025 Instructions for Form 990, Return of Organization Exempt From Income Tax",
+    "authors": "Internal Revenue Service",
+    "publisher": "Internal Revenue Service",
+    "date": "2025",
+    "url": "https://www.irs.gov/pub/irs-pdf/i990.pdf",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Tax-exempt entity estimated average burden, 2025 forms (IRS RAAS, 2025-10-01): average out-of-pocket cost Form 990 USD 3,000, 990-EZ 700, 990-N 20; average total monetized burden 990 USD 10,200, 990-EZ 1,800; average time 108, 71 and 5 hours. The same table is in the Form 990-EZ instructions."
+  },
+  {
+    "key": "irs2026990forms",
+    "title": "Form 990 series: which forms do exempt organizations file?",
+    "authors": "Internal Revenue Service",
+    "publisher": "Internal Revenue Service",
+    "date": "2026-06-28",
+    "url": "https://www.irs.gov/charities-non-profits/form-990-series-which-forms-do-exempt-organizations-file",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "990-N if gross receipts normally at most USD 50,000; 990-EZ if gross receipts under USD 200,000 and total assets under USD 500,000; otherwise Form 990."
+  },
+  {
+    "key": "irs2026userfee",
+    "title": "Form 1023 and 1023-EZ: Amount of user fee",
+    "authors": "Internal Revenue Service",
+    "publisher": "Internal Revenue Service",
+    "date": "2026-10-09",
+    "url": "https://www.irs.gov/charities-non-profits/form-1023-and-1023-ez-amount-of-user-fee",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "User fee for Form 1023 USD 600, Form 1023-EZ USD 275, paid through Pay.gov when filed. Page last reviewed 2026-10-09."
   },
   {
     "key": "ised2026amateur",
@@ -2950,6 +3118,18 @@
     "type": "dataset",
     "accessed": "2026-11-30",
     "note": "70.6B parameters, BF16 checkpoint 141.1 GB by the file list; Llama 3.3 community licence."
+  },
+  {
+    "key": "michbar2026eol",
+    "title": "Economics of Law Survey 2026: Attorney Income & Billing Rate Summary",
+    "authors": "State Bar of Michigan",
+    "publisher": "State Bar of Michigan",
+    "date": "2026-07",
+    "url": "https://www.michbar.org/file/pmrc/pdfs/EOL_SurveyResults26.pdf",
+    "doi": null,
+    "type": "survey",
+    "accessed": "2026-11-30",
+    "note": "Table 3, all attorneys (n 2,102): hourly rate 25th percentile USD 275, median 350, mean 411, 75th 465, 95th 875. Table 7 medians: real estate 350, corporate and business 400, contracts 410. Table 6 medians: Upper Peninsula 275, northern Lower Peninsula 300."
   },
   {
     "key": "midland2026gmrs",
@@ -4632,6 +4812,42 @@
     "note": "$759."
   },
   {
+    "key": "sandia2007commsizing",
+    "title": "Communications sizing (worked examples for communications applications)",
+    "authors": "Sandia National Laboratories, Photovoltaic Systems Assistance Center",
+    "publisher": "Sandia National Laboratories",
+    "date": "2007-11-30",
+    "url": "https://web.archive.org/web/20071130192424/http://photovoltaics.sandia.gov:80/docs/CommoSizing.html",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Archived copy. Oregon radio repeater (44 N, -20 to 35 C): near 100 percent (critical) availability, 14 days of storage, so the batteries are seldom deeply discharged. Southern New Mexico traveler's radio: 90 percent (not critical), 5 days."
+  },
+  {
+    "key": "sandia2007hybrid",
+    "title": "Hybrid sizing (worked examples of PV and engine-generator hybrid systems)",
+    "authors": "Sandia National Laboratories, Photovoltaic Systems Assistance Center",
+    "publisher": "Sandia National Laboratories",
+    "date": "2007-09-11",
+    "url": "https://web.archive.org/web/20070911082735/http://photovoltaics.sandia.gov:80/docs/HybridSizing.html",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Archived copy. Iron Mountain, Idaho (44 N, 2,540 m, -30 to 24 C): near 100 percent availability, 4 days of storage. South Carolina residence: 90 percent availability, 4 days of storage."
+  },
+  {
+    "key": "sandia2007worksheets",
+    "title": "General sizing: worksheet instructions (stand-alone PV system sizing)",
+    "authors": "Sandia National Laboratories, Photovoltaic Systems Assistance Center",
+    "publisher": "Sandia National Laboratories",
+    "date": "2007-12-30",
+    "url": "https://web.archive.org/web/20071230051545/http://photovoltaics.sandia.gov/docs/Wkshts1-5.html",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Archived copy (Wayback Machine capture of 2007-12-30; the original site is gone). Block 30, storage days: the consecutive days the battery must meet the load with no array output; availability, critical (99 percent) or non-critical (95 percent), directly affects storage days. Hybrid blocks: 'Days of Storage Default for Hybrid System = 3 Days'. Maximum depth of discharge defaults: lead-acid deep cycle 0.75, shallow cycle 0.25, nickel-cadmium 0.90."
+  },
+  {
     "key": "savary2019burden",
     "title": "The global burden of pathogens and pests on major food crops",
     "authors": "Savary, S.; Willocquet, L.; Pethybridge, S. J.; Esker, P.; McRoberts, N.; Nelson, A.",
@@ -5808,6 +6024,18 @@
     "note": "Abstract read via the OpenAlex and Semantic Scholar records (Wiley returned 403 for the PDF). Improved street lighting significantly reduces crime, works better in the UK than the US, and nighttime crime did not fall more than daytime crime. All included studies are urban or public-space settings, not rural homesteads."
   },
   {
+    "key": "westland2026rates",
+    "title": "Resolution to Set Rates 2026/2027",
+    "authors": "Westland District Council",
+    "publisher": "Westland District Council",
+    "date": "2026-06-25",
+    "url": "https://www.westlanddc.govt.nz/media/hngnqqdz/rates-resolution-2026-27-adopted.pdf",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Year 2026-07-01 to 2027-06-30, all rates on capital value, GST inclusive. General rate per dollar of capital value: Residential 0.00255614, Rural Residential 0.00191710, Commercial 0.00511228, and a fourth line at 0.00255614 (printed as Rural Residential; presumably the Rural differential). Uniform annual general charge NZD 878.36 per rating unit; community rates NZD 137.23 to 925.52 for rural units."
+  },
+  {
     "key": "wfhresearch2026swaa",
     "title": "Survey of Working Arrangements and Attitudes: monthly time series",
     "authors": "WFH Research",
@@ -5878,6 +6106,18 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Working-ranch farm stay: USD 300 per night up to 4 guests, USD 25 per extra guest, 2-night minimum, USD 100 cleaning fee."
+  },
+  {
+    "key": "wirtz2017medicines",
+    "title": "Essential medicines for universal health coverage",
+    "authors": "Wirtz, V. J.; Hogerzeil, H. V.; Gray, A. L.; Bigdeli, M.; de Joncheere, C. P.; et al.",
+    "publisher": "The Lancet",
+    "date": "2017-01-28",
+    "url": "https://doi.org/10.1016/S0140-6736(16)31599-9",
+    "doi": "10.1016/S0140-6736(16)31599-9",
+    "type": "paper",
+    "accessed": "2026-11-30",
+    "note": "Lancet Commission on Essential Medicines Policies. A basic package of 201 essential medicines (378 dosage forms) costs USD 12.9 per capita per year at KwaZulu-Natal consumption and USD 25.4 at Danish consumption, using median prices in the MSH International Drug Price Indicator Guide; 8.8 to 32.7 with the lowest or highest listed prices. Denmark's total medicines spending was USD 295 per capita in 2009 (OECD). Read in the PMC full text, PMC7159295."
   },
   {
     "key": "wla2024electricfencing",

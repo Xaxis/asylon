@@ -1,0 +1,391 @@
+# The village: what it needs and what it costs
+
+This is the design of Asylon's village, system by system, for 10 to 100 people. It explains how
+each system is sized, what we chose and why, what is likely to fail first, and what changes as the
+village grows from 10 people to 30 and then 100. It does not quote totals. Every total comes from
+the model in `model/src/capacity.ts`, which reads the sourced inputs in `data/inputs/` (each
+explained in [the infrastructure inputs](/research/infrastructure-inputs)) and the climate of a
+region. The calculator on the [Village page](/village) runs that model for any size, diet and region,
+and shows the result with its range. Prices were read in November 2026.
+
+**How the model thinks.** Every system starts from people and climate. Floor area comes from room
+sizes per person, with a minimum for each shared room. Food comes from the calories people need,
+then the land those calories take. Water comes from people, animals, the garden and fire.
+Electricity comes from per-person loads plus the shared equipment the other systems list. The solar
+array is sized for the darkest month. Heat comes from floor area, the building envelope and the
+site's heating degree days, and the firewood and woodlot follow from the heat. Nothing is a
+lump sum typed in by hand.
+
+**Where climate acts.** Climate enters only where it really changes the answer:
+
+- *Growing season.* Field and garden yields fall in proportion to a site's growing degree days
+  (above 5 C) when it has fewer than the places our cool-climate yields were measured: Maine and the
+  Nordic countries [@fao2026qcl; @nass2026cropan]. A warmer site keeps those yields and gets no
+  credit for more, so the plan never counts on a harvest nobody measured.
+- *Frost-free months* set how long animals live on stored hay.
+- *The darkest month's sun* sets the solar array, and its swing up to the annual mean sets how much
+  the generator runs in the months between.
+- *Heating degree days* set space heat, firewood and the woodlot.
+- *Annual rain* sets how much roof a rain-only water supply would need.
+- *The region's land price* sets what the land costs.
+
+The climate comes from NASA POWER monthly normals. Degree days computed from monthly means
+undercount a little, because cold nights and cold spells inside a mild month average away.
+
+**How the ranges work.** Each input has a central value and, where sources disagree, a low and a
+high. The model computes the plan from the central values, then sets each input it read to its low
+and then its high, one at a time, and records how every output moves. The swings are combined by
+root-sum-square, which assumes the inputs vary independently. A low or high that describes a
+different case rather than doubt about this one, such as another diet, the rain-only storage rule or
+a power supply's rating, is left out, and the model says why for each. The result is a fair picture
+of the uncertainty in each number, not a statistical interval. The inputs that swing the total most are
+shown as a tornado chart on the Village page. Some of them are choices rather than unknowns: floor
+area per person, above all, is something the members decide.
+
+**Land.** The village's land is four parts: cropland and pasture to feed it, a woodlot to heat it,
+and the footprint of its buildings. Paths, yards, wild margins and streamside buffers come on top,
+and a real parcel will be larger. Preparing it means clearing and grading the building footprint
+[@fixr2025siteprep] and a septic system for every household [@fixr2025septic]. A gravel road is
+priced once the parcel says how long it must be [@fixr2022gravel].
+
+**What the totals leave out.** Where no input prices a thing, the model lists it as unpriced and
+leaves it out of the totals rather than count it as zero. Today that includes drilling the well and
+building the road, whose size belongs to the parcel; title and closing costs; the shared buildings'
+insurance and all upkeep; buying the guardian dogs; fuel tanks and wood stoves; and, outside the
+United States, legal costs and property tax, whose inputs are American law. Each plan lists them
+all, so a reader knows exactly what a total does and does not include.
+
+## Water
+
+**How it is sized.** Four demands, counted separately so a planner can see which one drives the
+system. People use 140 L each a day, the figure measured in North American homes with efficient
+fixtures [@deoreo2016reu]. Animals drink at Ontario's per-head rates, a quarter litre for a hen
+[@omafa2023livestock] and an estimated 8 L for a milking goat [@nswdoe2026goats]. The garden takes
+about 25 mm a week [@miles2013wsu], planned at the dry-summer case of 350 mm a season. Fire gets its
+own reserve of 37,854 L (10,000 gal) for a common-house-sized building, following practice under
+NFPA 1142 [@pfpd2021d003]. With a well and a hand pump the village stores a week of treated water
+[@readygov2026water]; a village that lives on roof rain alone stores the dry season, 120 days, plus
+the garden's season [@twdb2005rainwater]. Treatment is a slow sand filter, sized at 0.28 m2 of bed
+for each cubic metre a day [@ndwc2000slowsand], then UV at 40 mJ/cm2 [@greene2013uv], with a ceramic
+gravity filter in every household as a backup [@doulton2026catalog]. The roof a rain-only supply
+would need comes from the site's rain, a metal roof's 95 percent runoff [@nmose2009rrl] and an 85
+percent system efficiency [@twdb2005rainwater].
+
+**What we chose and why.** A well with a hand pump is the default, because the hand pump keeps water
+coming when every other system has failed [@simplepump2026deep]. Roof rain adds to it everywhere,
+and on a wet coast it could carry the village alone; the calculator compares the roof needed with
+the roof the village will have. Slow sand is chosen because it needs no power and no chemicals and,
+once mature, removes most viruses [@ndwc2000slowsand].
+
+**What fails first.** Power to the pump and the UV lamp. The common 14 gpm UV units also need water
+clearer than 1 NTU [@viqua2026manual], so the sand filter comes first and the hand pump and household
+filters are the fallback. In cold water a slow sand bed works more slowly. Pipes freeze where they
+are not buried below the frost line. Drilling costs 25 to 65 USD a foot [@oldani2025driller], but a
+well's depth belongs to its parcel and no regional depths were published, so the well stays
+unpriced until the calculator is given a depth.
+
+**At 10, 30 and 100.** Storage, filter area and garden water grow with the village. One UV unit, one
+hand pump and one fire reserve serve any size here, so their cost per person falls. At 100 people
+the houses will sit in several clusters, and each cluster will need its own fire reserve; the local
+fire authority sets that number [@rcofm2023tp23001].
+
+## Food
+
+**How it is sized.** People here do heavy physical work, so the village's mean need is 2,830 kcal a
+day: the FAO/WHO method for heavy work [@fao2004energy] and the Dietary Guidelines [@usda2020dga],
+weighted by an age mix with more children than the US today [@census2025agesex]. Land comes from
+Peters and colleagues, who modelled the whole US land base: 0.14 ha a person for a vegetarian diet
+with dairy and eggs, and 0.93 ha for a healthy omnivore one [@peters2016carrying]. Their diets carry
+2,153 kcal, so the model scales them to the village's need. It then adds the planting margin, 40
+percent over need, less the average post-harvest loss Peters already counts
+[@savary2019burden; @fao2019sofa], and raises the land again where the growing season is short.
+The meat diet's extra land is counted as pasture, because in Peters' work most of it is grazing.
+Vegetables and potatoes grow in hand-dug beds near the houses at Biointensive yields
+[@conner2020vegetables]; that garden is part of the cropland. Eggs come from hens laying about 260 a
+year [@psu2023poultry] and milk from dairy goats [@psu2022dairygoat], each counted from the
+diet's share of calories. Goats eat 2.27 kg of hay a day through the months without grazing
+[@psu2025flock], within the feeding seasons the inputs carry: from a planning assumption of 60 days
+for New Zealand's South Island to the 240 of the subarctic [@lowder2024alaskapastures]. The pantry is the BYU one-year list for an adult [@byu2024storage] at
+the Church's sealed-can prices [@church2026hscus], scaled up to the heavy-work need. The root cellar
+holds 0.85 m3 a person [@usda2016ah66; @usda1992ah697], and the seed bank keeps 20 kg of seed as a
+small genebank would [@fao2014genebank].
+
+**What we chose and why.** The calculator offers two diets. Diet (a) is mostly plants, with eggs and
+dairy, after the 2025 EAT-Lancet diet with meat set to zero [@eat2025commission]. Diet (b) is what
+people in the candidate countries eat today [@fao2025fbs]. The plant diet needs a fraction of the
+land, and that land is the cheapest thing a village can save. Animals still earn their place on
+ground that grows grass but not crops, which is most of the meat diet's extra land
+[@peters2016carrying]. In a cool climate the plant diet's
+oils and nuts mean rapeseed or camelina and a press, hazelnuts, or more grain and potatoes instead.
+
+**What fails first.** A bad year. Cool-climate national yields swing about a tenth from year to year,
+and one crop-year in fourteen falls 15 percent below trend [@fao2026qcl]. The planting margin covers
+the ordinary swing and the pantry carries the rare deep failure, which is why its grain is packed to
+keep for decades [@usu2026wheat]. The garden's hand-scale yields are practitioner claims from
+California and unproven in a short season [@ecologyaction2019tenbed]. Organic yields run lower than
+the conventional means behind these figures [@ponisio2015diversification]. And below about ten hours
+of daylight, a winter tunnel stores food rather than grows it [@cornell2026greens].
+
+**At 10, 30 and 100.** Land, garden, pantry and cellar grow in step with the number of people, so
+three times the people need three times the cropland. Ten people keep a small flock and a few goats;
+a hundred keep a real dairy and need someone whose work is the animals. The seed bank is the same size
+at any scale, and a larger village can keep more varieties apart for clean seed.
+
+## Energy
+
+**How it is sized.** In a cold place electricity is the small energy need and heat the large one.
+Electricity is 2.25 kWh a person a day for lights, refrigeration, induction cooking, laundry, pumping,
+workshop and computers, built up load by load from US measurements and current efficient appliances
+[@eia2024recsce; @energystar2026fridges]. Hot water from a heat pump adds about 0.78 kWh
+[@energystar2026waterheaters]. On top come the shared machines the other systems need: the satellite
+terminal at 75 to 100 W [@starlink2026specstd], the Wi-Fi points, the always-on server stack
+[@synology2026ds925], the local model machine [@framework2026specs], the UV lamp and the Bitcoin node.
+
+The solar array is sized for the darkest month. One kilowatt of panels is credited, each day of that
+month, with the month's horizontal irradiance from NASA POWER, less snow [@ryberg2017snow]. A tilted
+array catches more low winter sun than a flat surface, as the town yields from PVWatts and PVGIS show
+[@nlr2026pvwatts; @jrc2026pvgis], so this errs toward a larger array. The battery carries four days
+of load without sun, the storage Sandia's worked example chose for a cold site with a generator and
+loads that must not fail [@sandia2007hybrid; @sandia2007worksheets], at 80 percent usable depth
+[@eg42025lifepower4] and 85 percent round-trip efficiency [@nlr2024atbbattery]. A bank that empties
+overnight in a dark week fails exactly when it is needed. A dual-fuel generator carries longer dark
+spells, with a week of propane on site as CISA's first level of EMP preparedness asks
+[@cisa2019emp]; propane does not go stale [@afdc2026propane] and burns about 0.92 L a kWh
+[@briggs2024pp13]. The reserve is bought once at the November 2026 US price [@eia2026propane], and
+the generator's yearly fuel is whatever the array and the stream leave. A diesel prime-power set
+burns about half the volume [@kubota2026gl11000] but its fuel keeps only about a year
+[@nlr2016biodiesel], so its reserve is burned and bought again. Where the parcel has a stream,
+micro-hydro gives 9.81 times the flow in litres a second times the head in metres, times the
+efficiency [@nrcan2004microhydro], and the array and battery shrink by what it supplies.
+
+Heat is floor area times heating degree days times what the envelope loses per square metre per
+degree day: 5.2 Wh for Passive House [@phi2023criteria] and 16 for recent cold-climate houses built
+to code [@eia2024recsmicro]. The root cellar and stores stay unheated. A cord of dry softwood holds
+about 18 million Btu and hardwood about 23 [@ross2021woodhandbook; @stelzer2017mu], of which a
+certified stove delivers about two thirds [@stelzer2017mu]. The woodlot is the firewood divided by a
+sustainable half cord an acre a year [@oswalt2019rpa].
+
+**What we chose and why.** Solar, battery and generator everywhere; micro-hydro where the parcel has
+head and flow, because a stream runs all night and all winter. Passive House is the default
+envelope: in Vancouver it cost 2 to 7 percent more and saved about three quarters of the heating
+energy [@rdh2016passivehouse], and every cord not burned is woodlot not needed and labor not spent.
+Wood is the heat because the village can grow it. The calculator lets a planner switch to code-built
+houses, wood-fired hot water, hardwood, self-installed solar, a diesel generator, more or fewer
+battery days, or a smaller array with the generator carrying more of the dark month.
+
+**What fails first.** The dark month. Above about 60 degrees north solar cannot carry December, and
+the calculator shows it as a very large array: plan hydro or the generator there instead. A lithium
+iron phosphate battery will not charge below 0 C [@eg42025lifepower4], so it lives in a heated room.
+Inverters fail before panels do, and cheap units carry five-year warranties [@eg42024xp6000], which
+is why the budget keeps 15 percent of the solar and battery cost for spares, the backup generator
+among them. A compact system with no grid tie faces little direct risk from geomagnetic storms
+[@nerc2020tpl007], and surge protectors on every line cover most of what a village can do about EMP
+[@cisa2019emp].
+
+**At 10, 30 and 100.** The household load, the array, the battery and the woodlot grow with the
+village. The shared machines do not, so at 10 people they are a larger share of the load, and at
+100 they almost disappear into it. The woodlot follows the floor area, which has fixed minimums for
+shared rooms at small sizes.
+
+## Shelter
+
+**How it is sized.** Each person has 35 m2 of private floor, less than the 42 Swedes average
+[@scb2025housing] and well under the 80 a new US house gives each occupant
+[@census2026socsquarefeet; @census2026hh6]. Shared rooms have a size per person and a
+minimum: a common house of 6 m2 a person, as cohousing communities build [@cohen2003commonhouse],
+but never less than a kitchen and a table for everyone; a workshop; a clinic with an isolation room;
+a school at 5 m2 a pupil, roomier than classroom standards [@tac2021classroom]; and storage with the
+root cellar. Building cost starts from the Census contract price for new houses, excluding land:
+179 USD/ft2 in the Northeast and 177 in the West, used as 178 [@census2026soccontract]. Owner-builders save the builder's
+overhead and part of the labor [@nahb2025costconstructing; @drace2013ownerbuilder]. Passive House
+adds its premium [@rdh2016passivehouse] and ignition-resistant construction about 2 percent
+[@headwaters2018wildfire]. Each home is insured at the median premium of the candidate states
+[@iii2026homeowners]; site work and septic are counted with the land.
+
+**What we chose and why.** Modest private homes and generous shared rooms, because a shared kitchen,
+workshop and school are where a village lives, and because they cost less per person than every
+household having its own. Stick frame is the default because it has a measured price; timber frame,
+straw bale, earth-sheltered, cross-laminated timber and rammed earth are in the calculator as
+multipliers on it. Every building is ignition-resistant: a Class A roof, fine vent mesh and a
+noncombustible base [@ibhs2025wildfireprepared].
+
+**What fails first.** The budget. Buildings are by far the largest capital cost, and floor area per
+person is the strongest single lever in the whole plan. Fire comes next, mostly from embers
+[@ibhs2025wildfireprepared]. In seismic regions light timber frame does well, while earth walls need
+reinforcement [@fema2024sdcmaps; @pics2026rammedearth]. A root cellar or basement designed for it
+can serve as a fallout refuge, since packed earth halves the dose every few inches
+[@kearny1987nwss; @fema2022planning]. Rural homes far from a fire station, and owner-built or
+unconventional ones, can cost more to insure or be hard to insure at all [@iii2026homeowners].
+
+**At 10, 30 and 100.** At 10 people the shared rooms sit at their minimums, so each person carries
+more floor and more cost. By 30 the shared rooms have grown past their minimums and the cost per
+person falls; by 100 it settles near the private floor plus the shared allowance.
+
+## Health
+
+**How it is sized.** The village is designed to stay closed for six months, long enough to bridge
+from a new pandemic's arrival to a vaccine [@cdc2007mitigation; @dh2011pandemic]. It keeps a
+quarantine cabin for every 30 members, with its own bathroom and exhausted air, at the finished cost
+of a small prefab [@jcs2026kit]. Newcomers and returning members stay 14 days, longer than almost
+every COVID-19 incubation [@lauer2020incubation]; even a professional national quarantine leaked a
+few times in every 100,000 travellers, so the village keeps crossings few [@grout2021quarantine]. Shared rooms get five air changes an
+hour of clean air [@cdc2025cleanair] from HEPA purifiers [@housefresh2026mighty2]. Every member has a
+fitted elastomeric half mask [@niosh2024selection; @nasem2019ehmr] with P100 filters for the
+isolation period [@niosh1997pseries], plus N95s, gowns and gloves, and the clinic keeps powered
+respirators for those who nurse the sick. The clinic has an AED [@aedbrands2026], an ultrasound, an oxygen
+concentrator, an autoclave and a vitals monitor. Members train: a Wilderness First Responder for
+every ten people [@nols2026wfr], an EMT for every thirty, and a midwife. Each member keeps a year of
+their regular medicines, as Antarctic expeditioners do [@aad2026handbook], priced at the Lancet
+Commission's basket of essential medicines at international generic prices [@wirtz2017medicines]
+and bought again each year as it is used. Properly stored, most
+lots tested in the US stockpile program stayed usable at least a year past their dates
+[@lyon2006slep], which argues for careful storage and rotation, not for keeping expired drugs
+[@fda2024expired].
+
+**What we chose and why.** Disease is the threat where a small village that can close its doors has
+the most real leverage, so health spends on keeping infection out and clean air in, and on people
+with skills rather than on a building full of machines.
+
+**What fails first.** People. One midwife or one EMT is a single point of failure, so training never
+stops and skills overlap. Medicines are next: the price basis is generic reference prices that a
+village buying through US pharmacies will not get [@wirtz2017medicines], and every stock has to be
+rotated before it lapses. Serious trauma, surgery and complicated births still need a hospital, and the
+plan keeps one within reach.
+
+**At 10, 30 and 100.** The clinic's equipment, the first quarantine cabin and the midwife's training
+cost the same at any size, which makes health one of the steepest fixed costs for a small village.
+At 100 there are more cabins, responders and respirators, but each costs the village less per
+person.
+
+## Communications
+
+**How it is sized.** Four layers, each cheap enough to duplicate. Inside the village, every person
+carries a LoRa mesh text node [@meshtastic2026algo] and a GMRS radio, licensed per household with no
+exam [@ecfr2026gmrs1705], and outdoor Wi-Fi covers the buildings [@ui2026u7outdoor]. For the region,
+an HF station and a repeater, with a ham licence in each household [@hamstudy2026sessions]. For the
+world, a satellite internet terminal [@starlink2026apius], a satellite messenger and an Iridium
+phone. A fifth is added for masts, cabling and lightning protection, an assumption until there is a
+quote. Service runs about 89 USD a month [@verge2026starlinkprices; @garmin2026plans].
+
+**What we chose and why.** No single provider. Starlink is the fast layer, but it is one company's
+service: free pausing ended [@verge2025standby] and a software fault took the network down for two
+and a half hours in July 2025 [@verge2025starlinkoutage]. Radio and mesh keep the village talking to
+itself and its neighbors whatever happens upstream.
+
+**What fails first.** The satellite link, then grid-powered repeaters in the region. In Europe the
+mesh band allows only a tenth of airtime [@meshtastic2026lora], which limits traffic there.
+
+**At 10, 30 and 100.** The shared core is the same at any size; nodes and radios grow with people
+and licences with households, so the cost per person falls steadily.
+
+## Knowledge
+
+**How it is sized.** An offline library of Wikipedia, medical references, repair guides, textbooks,
+Project Gutenberg and Khan Academy, about 474 GB [@kiwix2026wikipedia; @kiwix2026gutenberg;
+@learningequality2026channels], served from a small computer [@raspberrypi2026pi5brief] with
+Internet-in-a-Box [@iiab2026] and kept in three copies [@uscert2012backup] on drives that cost about
+47 USD a terabyte [@diskprices2026archive]. A printed shelf of Hesperian's medical guides
+[@hesperian2026pdfs] and the Appropriate Technology Library [@villageearth2026atl] sit beside it. The
+school plans one teacher for every eight students, well under the US average of 15.4
+[@nces2024table20810] and the OECD's 13.7 [@oecd2026eagstr], with an e-reader per child
+[@kobo2026clara] and a bought curriculum each year [@time4learning2026; @sonlight2026].
+
+**What we chose and why.** Mixed-age classes, because a village school will have them, and studies
+find no consistent harm to achievement [@veenman1995multigrade], though one review argues for a small
+one [@mason1996multigrade]. Home education is legal across the US with rules by state
+[@hslda2026alaska], needs an exemption in New Zealand [@moe2026nzallowance], and is allowed in Sweden
+only for exceptional reasons [@riksdagen2010skollag], so the school's form depends on the country.
+
+**What fails first.** Teachers, who are members with other work. Hard drives fail at about 1.4
+percent a year [@backblaze2026drivestats], which three copies make harmless.
+
+**At 10, 30 and 100.** The library costs the same at any size. Children arrive with families: a
+small village may have only a few, and a hundred people need a real school with several teachers.
+
+## Compute
+
+**How it is sized.** A small always-on stack for files, messages and services draws about 50 W
+[@synology2026ds925]. A local model machine with 128 GB of memory, enough to run open models such as
+gpt-oss-120b [@framework2026config; @openai2025gptoss], keeps working when the wider internet does
+not. An open-firmware laptop stays offline for key ceremonies [@starlabs2026starbook]. Backups follow
+3-2-1 with one copy offline [@cisa2023stopransomware].
+
+**What we chose and why.** Commodity hardware for everyday work and auditable hardware only where
+trust matters most. A local model gives the village a capable assistant, a translator and a tutor
+that no outside party can switch off.
+
+**What fails first.** Prices and parts. In late 2026 a memory shortage pushed small computers and
+graphics cards far above their launch prices [@rpi2026pricerise; @centralcomputers2026rtx5090], so
+buy before need and keep spares. The model machine is also a real load in the dark month.
+
+**At 10, 30 and 100.** Fixed: one stack serves any of these sizes, so its cost per person falls
+tenfold from 10 to 100.
+
+## Security
+
+**How it is sized.** Security here means fewer losses, not confrontation. Fire comes first: three
+rings around every building, the outer one 100 ft of reduced fuel [@calfire2026defensible;
+@nfpa2017hiz], thinned at about 840 USD an acre [@chang2022thinning]. The fields sit inside an
+electric fence built to the agencies' predator specifications [@usfs2023ncdeorder;
+@adfg2026bearfences; @slu2026ras], priced as installed in Montana [@wla2024electricfencing] or as
+materials for members who build it [@powerflex2026catalog]. Guardian dogs protect the herd, one for
+up to a hundred head [@vanbommel2012lgd]; flocks without them lose far more lambs [@andelt2000lgd].
+Each household has a shielded, warm-white motion light [@darksky2026principles; @bulbs2026fixtures].
+Members join the local volunteer fire brigade.
+
+**What we chose and why.** Lawful, passive and defensive only. The watch observes and reports and
+never confronts [@nnw2026watch]; neighborhood watch goes with modestly less crime [@bennett2008watch].
+The strongest protection is social: ties with neighbors predict who survives a disaster and who
+recovers [@aldrich2012resilience; @aldrich2015social], so the village joins the brigade, signs mutual
+aid agreements and buys locally.
+
+**What fails first.** A wildfire on a dry, windy day, which is why fire-safe ground and buildings come
+before anything else. Predators find the one pen left open at dusk. And a village that keeps to
+itself loses the neighbors it will one day need.
+
+**At 10, 30 and 100.** The fence's length grows with the square root of the fields, so it costs less
+per person as the village grows. Lights grow with households.
+
+## Economy
+
+**How it is sized.** The village holds its treasury in a 2-of-3 multisig across three vendors, so no
+single firmware flaw can sign alone [@coinkite2026coldcard; @blockstream2026jadestore], with steel
+seed backups [@coinkite2026seedtools] and its own node [@blockchaincom2026size]. The model adds up
+every yearly cost it can price, the cash the village must earn, and divides it among the members who
+earn remotely: the plan assumes 30 percent of adults, against 22.1 percent of US workers teleworking
+in October 2026 [@bls2026telework] and 37 percent of jobs that could be done at home
+[@dingel2020jobs].
+
+**What we chose and why.** Remote salaries carry the build. Farming alone rarely pays: in 2024 the
+median US farm household lost money farming [@ers2026householdincome] and most earned their living
+off the farm [@ers2026glance]. A producing village can add community-supported agriculture, courses
+and farm stays [@petesgreens2026csa; @lostvalley2026pdc]. Once food, heat and power come from the
+land, the cash need shrinks to the running costs the plan prices, which include property tax at the
+median effective rate of the candidate states [@taxfoundation2026property], home insurance and the
+entities' filings. Hydro power the village
+cannot use can mine bitcoin [@luxor2026hashrateindex], but only water that would otherwise spill,
+never ahead of heat, food or medicine; revenue falls with every halving [@bitcoincore2026consensus]
+and with the price, which dropped 27 percent in November 2026 [@coingecko2026btc30d].
+
+**What fails first.** Remote income, which depends on the internet and on employers. Then the
+treasury's price, and then its keys: a lost or stolen key is a governance failure, not a technical
+one. Property tax and insurance vary by state and county, and homeowner premiums rose 10.7 percent
+in 2023 alone [@iii2026homeowners].
+
+**At 10, 30 and 100.** Custody costs the same at any size. The cash need grows more slowly than the
+village, so each earner carries less of it as the village grows.
+
+## Governance
+
+The village is owned and run through three layers: a land trust that holds the land for good, a
+cooperative that holds the homes and admits members, and a charter both are bound by. Membership is a
+right to live and use, not an investment [@forman1975; @howey1946], and agreements signed with keys
+and timestamped on Bitcoin bind through ordinary contract and electronic signature law
+[@esign7001]. The design draws on what makes commons last [@cox2010ostrom]. The full structure, its
+law and its risks are in [legal structure, governance and charter](/research/legal-governance).
+Forming the two entities is costed from US filing fees [@irs2026userfee; @wysos2026fees] and an
+attorney's time at a state bar's median rate [@michbar2026eol], over an assumed number of hours, so
+that figure is only as good as the assumption. Keeping them in good standing adds registered agents,
+tax returns and liability cover each year [@harbor2026agent; @irs2025i990; @insureon2026do;
+@insureon2026gl], and the escrow agent holding the founding capital charges a share of it
+[@escrowcom2026fees]. Outside the United States the legal costs are listed as unpriced.

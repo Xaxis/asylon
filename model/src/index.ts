@@ -1,4 +1,5 @@
 // Browser-safe calculations. The ledger's hashing lives at @asylon/model/merkle and /ots.
+export * from "./capacity.ts";
 export * from "./csv.ts";
 export * from "./geo.ts";
 export * from "./scoring.ts";

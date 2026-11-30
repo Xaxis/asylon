@@ -1004,5 +1004,32 @@
     "note": "Share of that heat a village can put to use (greenhouse, grain or wood drying, domestic hot water, space heat). Assumption, not a sourced figure: hydro-cooled miners deliver heat to a water loop that is easy to plumb (toward the high end); air-cooled units need ducting and lose more (toward the low end). Heat is only valuable in the heating season and where it is needed.",
     "sources": [],
     "date": "2026-11"
+  },
+  {
+    "id": "property_tax_pct_of_value",
+    "value": 0.78,
+    "low": 0.5,
+    "high": 1.51,
+    "unit": "percent of market value per year",
+    "kind": "estimate",
+    "note": "Effective property tax on owner-occupied housing (taxes paid over home value, 2024 American Community Survey), by state. Value is the median across the 16 states holding US candidate regions: Idaho and Colorado 0.50, West Virginia 0.51, Tennessee 0.52, Montana 0.61, North Carolina 0.66, California 0.70, Washington 0.75, Oregon 0.81, Missouri 0.89, Alaska 0.94, Maine 0.98, Minnesota 1.00, Michigan 1.19, New Hampshire 1.50, Vermont 1.51 (low and high). Farm and forest land enrolled in current-use programs is often taxed far below this, and some Alaska boroughs levy none. New Zealand, for comparison: Westland District's 2026/27 general rate is 0.19 to 0.26 percent of capital value by differential, plus a uniform charge of NZD 878.36 per rating unit and community rates of NZD 137 to 926.",
+    "sources": [
+      "taxfoundation2026property",
+      "westland2026rates"
+    ],
+    "date": "2024"
+  },
+  {
+    "id": "insurance_usd_per_home_year",
+    "value": 1266,
+    "low": 1003,
+    "high": 2492,
+    "unit": "USD/home/year",
+    "kind": "price",
+    "note": "Average HO-3 homeowners premium by state, 2023, the latest NAIC data (published July 2026), so older than the 2025 price rule; premiums rose 10.7 percent in 2023 alone. Value is the median across the 16 states holding US candidate regions; low Oregon 1,003, high Colorado 2,492; US average 1,737. Rural homes far from a fire station, and owner-built or unconventional houses, can cost more or be hard to insure.",
+    "sources": [
+      "iii2026homeowners"
+    ],
+    "date": "2023"
   }
 ]

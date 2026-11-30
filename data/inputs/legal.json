@@ -1,0 +1,151 @@
+[
+  {
+    "id": "legal_filing_fees_formation_usd",
+    "value": 750,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Government fees to form the two entities and seek exemption: the IRS user fee for Form 1023 (USD 600; the USD 275 Form 1023-EZ is not assumed because a land trust holding the village land will exceed the EZ asset limit), plus articles of incorporation for a nonprofit corporation (USD 50) and a processing cooperative (USD 100) at the Wyoming schedule effective 2026-07-01, used as the example state because the legal research already cites it. Other states' fees differ; a Washington limited cooperative association's fee was not opened.",
+    "sources": [
+      "irs2026userfee",
+      "wysos2026fees"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "legal_attorney_usd_per_hour",
+    "value": 350,
+    "low": 275,
+    "high": 465,
+    "unit": "USD/hour",
+    "kind": "price",
+    "note": "Attorney hourly billing rate, State Bar of Michigan 2026 survey, all attorneys (n 2,102): median USD 350, 25th percentile 275, 75th percentile 465. By field, medians are real estate 350, corporate and business 400, contracts 410; by place, the Upper Peninsula median is 275 and northern Lower Michigan 300. One state's survey stands in for rural US practice; no national survey could be opened.",
+    "sources": [
+      "michbar2026eol"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "legal_formation_attorney_hours",
+    "value": 60,
+    "low": 30,
+    "high": 120,
+    "unit": "hours",
+    "kind": "assumption",
+    "note": "Assumption, not a sourced figure: attorney hours to draft and review the land trust's articles and bylaws, the cooperative's articles and bylaws, the Form 1023 narrative and budgets, a ground lease adapted from a model lease, the occupancy agreement and the membership subscription agreement, about seven documents at 4 to 17 hours each. Replace with a quote from a lawyer admitted in the chosen state.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "legal_formation_usd",
+    "value": 21750,
+    "low": 9000,
+    "high": 56550,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "One-time cost to form a community land trust nonprofit and a housing cooperative or LCA: legal_filing_fees_formation_usd (USD 750) plus legal_formation_attorney_hours times legal_attorney_usd_per_hour. Value 60 h at USD 350; low 30 h at USD 275; high 120 h at USD 465. The hours are an assumption, so this total is only as good as that assumption. Excludes title work and the land purchase closing.",
+    "sources": [
+      "irs2026userfee",
+      "wysos2026fees",
+      "michbar2026eol"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "legal_registered_agent_usd_per_entity_year",
+    "value": 159,
+    "low": 0,
+    "high": 159,
+    "unit": "USD/entity/year",
+    "kind": "price",
+    "note": "Commercial registered agent: Harbor Compliance renews at USD 159 a year (USD 99 the first year for new customers), seen 2026-11-30. Low is zero where a member resident in the state serves as the agent.",
+    "sources": [
+      "harbor2026agent"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "legal_annual_report_usd_per_year",
+    "value": 85,
+    "low": null,
+    "high": null,
+    "unit": "USD/year",
+    "kind": "price",
+    "note": "State annual reports for both entities at the Wyoming schedule: nonprofit corporation USD 25, plus the processing cooperative's annual report license tax of USD 60 or 0.0002 times its assets in Wyoming, whichever is greater (so USD 1,000 a year on USD 5 million of assets). Value assumes the minimum; other states differ.",
+    "sources": [
+      "wysos2026fees"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "legal_tax_filing_usd_per_entity_year",
+    "value": 3000,
+    "low": 700,
+    "high": 10200,
+    "unit": "USD/entity/year",
+    "kind": "estimate",
+    "note": "Accounting and tax-return preparation per entity. IRS burden estimates for 2025 returns: average out-of-pocket cost USD 3,000 for Form 990 and USD 700 for Form 990-EZ; average total monetized burden (own time valued plus fees) USD 10,200 for Form 990. Value assumes a full Form 990, required once total assets reach USD 500,000 or gross receipts USD 200,000, which a land trust holding the village land will pass; low is a 990-EZ year; high is the full monetized burden, as if all preparation were paid. The cooperative files a taxable return (Form 1120-C under Subchapter T), for which no cost figure was opened; the same figure stands in for it.",
+    "sources": [
+      "irs2025i990",
+      "irs2026990forms"
+    ],
+    "date": "2025-10"
+  },
+  {
+    "id": "legal_insurance_do_usd_per_entity_year",
+    "value": 1596,
+    "low": 525,
+    "high": 3600,
+    "unit": "USD/entity/year",
+    "kind": "price",
+    "note": "Directors and officers liability insurance: median premium of policies sold to Insureon's small-business customers USD 133 a month (USD 1,596 a year); 72 percent pay under USD 300 a month (high, USD 3,600 a year); most pay from about USD 525 a year. Small-business book, not nonprofit-specific; a land trust and a cooperative each need cover.",
+    "sources": [
+      "insureon2026do"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "legal_insurance_gl_usd_per_year",
+    "value": 540,
+    "low": 265,
+    "high": 3030,
+    "unit": "USD/year",
+    "kind": "price",
+    "note": "Commercial general liability insurance for the operating entity: Insureon median USD 45 a month (USD 540 a year); annual premiums from USD 265 to 3,030. Covers third-party injury on village land; property cover is insurance_usd_per_home_year.",
+    "sources": [
+      "insureon2026gl"
+    ],
+    "date": "2026-03"
+  },
+  {
+    "id": "legal_annual_usd",
+    "value": 10135,
+    "low": 2800,
+    "high": 31033,
+    "unit": "USD/year",
+    "kind": "estimate",
+    "note": "Yearly cost of keeping both entities in good standing: two registered agents (2 x 159), annual reports (85), two tax returns with accounting (2 x 3000), two D&O policies (2 x 1596) and one general liability policy (540). Low uses a member as agent, 990-EZ-size returns and the lowest premiums; high uses the full monetized filing burden and the high premiums. Excludes property insurance and any audit a lender or grantor may require.",
+    "sources": [
+      "harbor2026agent",
+      "wysos2026fees",
+      "irs2025i990",
+      "insureon2026do",
+      "insureon2026gl"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_agent_fee_pct",
+    "value": 1.0,
+    "low": 0.9,
+    "high": 1.5,
+    "unit": "percent of amount held",
+    "kind": "price",
+    "note": "Published escrow fees are a percentage of the amount, so this replaces a fixed escrow_agent_fee_usd. Escrow.com's standard fee by transaction size: 1.5 percent from USD 200,000 to 500,000 (minimum USD 3,800), 1.2 percent to USD 1 million (minimum 7,500), 1.0 percent to USD 3 million (minimum 12,000), 0.95 percent to 5 million, 0.9 percent to 10 million. Value is the USD 1 to 3 million tier, a plausible size for pooled founding capital. Proxy only: Escrow.com is a general online escrow and does not hold a key in a Bitcoin multisig; a law firm or title company acting as the 2-of-3 escrow agent (research/bitcoin-contracts.md) would quote its own fee.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  }
+]

@@ -772,14 +772,16 @@
   },
   {
     "id": "med_stock_cost_usd_per_person_year",
-    "value": null,
-    "low": null,
-    "high": null,
+    "value": 25.4,
+    "low": 12.9,
+    "high": 32.7,
     "unit": "USD per member per year",
     "kind": "estimate",
-    "note": "No figure yet, so no estimate is made and the value stays null. The IEHK price list (UNICEF Supply) refused automated access (HTTP 403, rechecked 2026-11-30) and no retail basket was priced, so there is no quoted price to cite. Fill it from a licensed supplier's quote (then kind price, with that quote as the source) before the cost model treats medicines as costed.",
-    "sources": [],
-    "date": "2026-11"
+    "note": "Medicines only, at international generic reference prices, not current retail. The Lancet Commission priced a basic package of 201 essential medicines at USD 25.4 per person per year with Danish consumption (value: the use pattern of a high-income population) and USD 12.9 with KwaZulu-Natal consumption (low), at median prices in the MSH International Drug Price Indicator Guide; with the highest listed prices the Danish figure is USD 32.7 (high). The price basis is the study period (published 2017) and is not adjusted for inflation, so it predates the 2025 price rule. A village buying through US channels will pay more; Denmark's total medicines spending, patented drugs included, was USD 295 per person in 2009. Excludes dressings, consumables and clinic equipment. Replace with a licensed supplier's quote for the actual stock list (then kind price).",
+    "sources": [
+      "wirtz2017medicines"
+    ],
+    "date": "2017-01"
   },
   {
     "id": "med_shelf_life_extension_share",

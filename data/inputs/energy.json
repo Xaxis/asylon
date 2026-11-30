@@ -2902,5 +2902,57 @@
       "jrc2026pvgis"
     ],
     "date": "2026-11"
+  },
+  {
+    "id": "battery_autonomy_days",
+    "value": 4,
+    "low": 3,
+    "high": 14,
+    "unit": "days",
+    "kind": "design",
+    "note": "Days the battery carries the load with no solar input. Sandia's PV sizing worksheets say availability (critical 99 percent, non-critical 95 percent) directly sets storage days, and give a default of 3 days for a hybrid system with an engine generator (low). Sandia's worked hybrid example at a cold, near-100-percent-availability site (Iron Mountain, Idaho, 44 N, down to -30 C) used 4 days (value), fitting a village with critical loads and a generator. Sandia's PV-only examples used 5 days at 90 percent availability and 14 days at near 100 percent (high, the case if the generator or its fuel is lost). In a subarctic winter the array yields almost nothing (pv_worst_month_kwh_per_kwp_fairbanks is 4.7 kWh per kWp for the whole month), so the battery bridges cloudy spells; the generator or hydro carries the dark months.",
+    "sources": [
+      "sandia2007worksheets",
+      "sandia2007hybrid",
+      "sandia2007commsizing"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "diesel_usd_per_l",
+    "value": 1.504,
+    "low": 1.421,
+    "high": 1.964,
+    "unit": "USD/L",
+    "kind": "price",
+    "note": "US on-highway diesel, all taxes included, week of 2026-11-23: USD 5.695 per gallon (1.864 above a year earlier, so prices are volatile). Low is the Lower Atlantic region (5.378), high California (7.436); New England 6.064, Rocky Mountain 5.772, Midwest 5.671, West Coast less California 6.079. Off-road (dyed) diesel for a stationary generator avoids road fuel taxes and costs less; it was not priced.",
+    "sources": [
+      "eia2026diesel"
+    ],
+    "date": "2026-11-23"
+  },
+  {
+    "id": "propane_usd_per_l",
+    "value": 0.743,
+    "low": 0.574,
+    "high": 1.05,
+    "unit": "USD/L",
+    "kind": "price",
+    "note": "US residential propane, week of 2026-11-23: USD 2.813 per gallon (0.349 above a year earlier). Low and high are the cheapest and dearest candidate states the survey covers: Minnesota 2.173 and Vermont 3.973 (Michigan 2.545, Montana 2.278, Idaho 2.779, Maine 3.657, New Hampshire 3.897). Washington, Oregon and Alaska are not surveyed, and the weekly survey runs only October to March.",
+    "sources": [
+      "eia2026propane"
+    ],
+    "date": "2026-11-23"
+  },
+  {
+    "id": "genset_diesel_usd_per_kw",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD/kW",
+    "kind": "estimate",
+    "note": "No figure, so the value stays null. No retailer price for a 5 to 20 kW diesel generator could be opened on 2026-11-30 (Northern Tool, Home Depot, Zoro and Power Equipment Direct refused automated access; Generator Supercenter and Signature Solar list no diesel units; Kubota's GL11000 spec sheet has no price, see gen_price_usd_diesel_10kw). For comparison only, gen_price_usd_propane_standby_13kw is about USD 330 per kW. Fill from a dealer quote (then kind price).",
+    "sources": [],
+    "date": "2026-11"
   }
 ]

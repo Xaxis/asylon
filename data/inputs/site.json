@@ -1,0 +1,56 @@
+[
+  {
+    "id": "road_usd_per_km_gravel",
+    "value": 120000,
+    "low": 53000,
+    "high": 160000,
+    "unit": "USD/km",
+    "kind": "estimate",
+    "note": "Rural single-lane gravel access road, surfacing only, from Fixr's gravel driveway guide (dated 2022-08, older than the 2025 price rule; no newer road cost source could be opened). Gravel delivered and spread costs USD 50 to 100 per cubic yard and a gravel way is built 8 to 12 inches deep, ideally 12 in three 4-inch layers. A 4 m wide lane (an assumption) 1 km long at 12 inches is 1,595 cubic yards: value at USD 75, high at USD 100; low is 8 inches at USD 50. Excludes clearing the corridor (site_prep_usd_per_acre), excavation, ditches, culverts, geotextile and turnouts. Replace with a local contractor's per-km quote.",
+    "sources": [
+      "fixr2022gravel"
+    ],
+    "date": "2022-08"
+  },
+  {
+    "id": "septic_usd_per_household",
+    "value": 6100,
+    "low": 3000,
+    "high": 20000,
+    "unit": "USD/household (3-bedroom system)",
+    "kind": "price",
+    "note": "Per household, sized as a three-bedroom home with a 1,000-gallon tank. National average USD 6,100 (range 4,500 to 9,000) for a standard anaerobic system; installed cost by size 3,000 to 7,000 for three bedrooms. High is a mound or aerobic system (USD 10,000 to 20,000), which shallow soil, ledge or a high water table can force. Add a perc test, about USD 725 (600 to 800). A shared cluster system for several households was not priced.",
+    "sources": [
+      "fixr2025septic",
+      "fixr2025perc"
+    ],
+    "date": "2025-01"
+  },
+  {
+    "id": "well_drilled_usd_per_m",
+    "value": 148,
+    "low": 82,
+    "high": 213,
+    "unit": "USD/m",
+    "kind": "price",
+    "note": "well_drill_usd_per_ft (water.json: USD 45, 25 to 65 per foot) converted at 3.2808 ft per metre. Drilling only, before casing, pump and wiring.",
+    "sources": [
+      "oldani2025driller",
+      "maday2023bobvila"
+    ],
+    "date": "2025-02"
+  },
+  {
+    "id": "site_prep_usd_per_acre",
+    "value": 3725,
+    "low": 700,
+    "high": 7000,
+    "unit": "USD/acre",
+    "kind": "estimate",
+    "note": "Clearing plus building-site preparation per acre of built land, from Fixr's 2025 guide: clearing USD 500 to 2,000 per acre lightly wooded and 3,000 to 5,000 heavily forested; building site preparation (grading and related work) USD 200 to 2,000 per acre. Value is the mean of the two clearing midpoints (2,625) plus the site preparation midpoint (1,100); low is light woods and the least preparation; high is heavy forest and the most. Excludes foundations, utilities and soil testing (USD 700 to 1,800).",
+    "sources": [
+      "fixr2025siteprep"
+    ],
+    "date": "2025-01"
+  }
+]

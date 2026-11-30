@@ -1,0 +1,562 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import {
+  type InputMap,
+  NOT_A_SWING,
+  type Plan,
+  type PlanOptions,
+  plan,
+  type Range,
+  type SiteClimate,
+  SYSTEMS,
+  usedInputIds,
+  yieldReferenceGdd5,
+} from "../src/capacity.ts";
+
+// The real inputs, as the build script reads them. yield_reference_gdd5 is the one input the
+// build derives from climate.json; here it is fixed so the tests do not depend on derived data.
+const INPUTS: InputMap = {};
+const dir = join(import.meta.dirname, "..", "..", "data", "inputs");
+for (const f of readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "fallout.json"))
+  for (const e of JSON.parse(readFileSync(join(dir, f), "utf8")) as ({
+    id: string;
+  } & InputMap[string])[])
+    INPUTS[e.id] = e;
+INPUTS.yield_reference_gdd5 = { value: 1200, low: 900, high: 1600, unit: "C-day/yr" };
+
+const SITE: SiteClimate = {
+  id: "test-site",
+  country: "US",
+  gdd5: 1800,
+  precip_mm: 1000,
+  solar_kwh_m2_day: 3.5,
+  solar_worst_month_kwh_m2_day: 1,
+  temp_mean_c: 7,
+  hdd18: 4000,
+  frost_free_months: 5,
+  land_cost_usd_acre: 5000,
+};
+const site = (over: Partial<SiteClimate>): SiteClimate => ({ ...SITE, ...over });
+const opts = (over: Partial<PlanOptions> = {}): PlanOptions => ({
+  people: 30,
+  diet: "plant",
+  ...over,
+});
+
+const sys = (p: Plan, s: string) => {
+  const x = p.systems.find((y) => y.system === s);
+  assert.ok(x, `plan has ${s}`);
+  return x;
+};
+const qty = (p: Plan, s: string, id: string): number => {
+  const x = sys(p, s).quantities.find((y) => y.id === id);
+  assert.ok(x, `${s} has ${id}`);
+  return x.value.value;
+};
+const near = (a: number, b: number, rel: number, what: string) =>
+  assert.ok(Math.abs(a - b) <= rel * Math.max(Math.abs(a), Math.abs(b)), `${what}: ${a} vs ${b}`);
+
+/** Every input with its low and high removed, so plan() reports no spread from it. */
+const noRanges = (keep: string[] = []): InputMap =>
+  Object.fromEntries(
+    Object.entries(INPUTS).map(([id, e]) => [
+      id,
+      keep.includes(id) ? e : { value: e.value, low: null, high: null, unit: e.unit },
+    ]),
+  );
+const withValue = (inputs: InputMap, id: string, value: number): InputMap => ({
+  ...inputs,
+  [id]: { ...(inputs[id] ?? { value: null }), value, low: null, high: null },
+});
+
+const base = plan(INPUTS, SITE, opts());
+
+test("three times the people need three times the cropland and less than three times the capital", () => {
+  const ten = plan(INPUTS, SITE, opts({ people: 10 }));
+  const thirty = plan(INPUTS, SITE, opts({ people: 30 }));
+  const hundred = plan(INPUTS, SITE, opts({ people: 100 }));
+  near(thirty.land.cropland_acres.value, 3 * ten.land.cropland_acres.value, 1e-9, "cropland");
+  assert.ok(
+    thirty.totals.capex.value < 3 * ten.totals.capex.value,
+    "shared rooms and kit are fixed",
+  );
+  assert.ok(
+    ten.totals.capex_per_person.value > thirty.totals.capex_per_person.value &&
+      thirty.totals.capex_per_person.value > hundred.totals.capex_per_person.value,
+    "cost per person falls as the village grows",
+  );
+  // The fixed minimums are what fall: a 10-person village has more floor per head.
+  assert.ok(
+    qty(ten, "shelter", "floor_m2_per_person") > qty(hundred, "shelter", "floor_m2_per_person"),
+  );
+});
+
+test("a small village still gets whole shared rooms; a large one grows them per person", () => {
+  const v = (id: string) => INPUTS[id]?.value as number;
+  const five = plan(INPUTS, SITE, opts({ people: 5 }));
+  const hundred = plan(INPUTS, SITE, opts({ people: 100 }));
+  for (const room of ["common_house", "workshop", "clinic"]) {
+    assert.ok(5 * v(`floor_m2_${room}_per_person`) < v(`floor_m2_${room}_min`), `${room} fixture`);
+    assert.equal(qty(five, "shelter", `${room}_m2`), v(`floor_m2_${room}_min`), `${room} at 5`);
+    near(
+      qty(hundred, "shelter", `${room}_m2`),
+      100 * v(`floor_m2_${room}_per_person`),
+      1e-12,
+      `${room} at 100`,
+    );
+  }
+});
+
+test("the plant diet needs less land than the meat diet, and no pasture", () => {
+  const meat = plan(INPUTS, SITE, opts({ diet: "meat" }));
+  assert.equal(base.land.pasture_acres.value, 0);
+  assert.ok(meat.land.pasture_acres.value > 0);
+  assert.ok(base.land.total_acres.value < meat.land.total_acres.value);
+  assert.ok(sys(base, "land").capex.value < sys(meat, "land").capex.value, "less land to buy");
+});
+
+test("a darker worst month needs a bigger solar array, in inverse proportion", () => {
+  const bright = plan(INPUTS, site({ solar_worst_month_kwh_m2_day: 2 }), opts());
+  const dark = plan(INPUTS, site({ solar_worst_month_kwh_m2_day: 0.5 }), opts());
+  near(qty(dark, "energy", "pv_kwp"), 4 * qty(bright, "energy", "pv_kwp"), 1e-9, "pv");
+  assert.ok(sys(dark, "energy").capex.value > sys(bright, "energy").capex.value);
+  near(qty(dark, "energy", "battery_kwh"), qty(bright, "energy", "battery_kwh"), 1e-12, "battery");
+});
+
+test("a colder site burns more firewood and needs a bigger woodlot", () => {
+  const mild = plan(INPUTS, site({ hdd18: 2500 }), opts());
+  const cold = plan(INPUTS, site({ hdd18: 5000 }), opts());
+  near(
+    qty(cold, "energy", "firewood_cords"),
+    2 * qty(mild, "energy", "firewood_cords"),
+    1e-9,
+    "wood",
+  );
+  assert.ok(cold.land.woodlot_acres.value > mild.land.woodlot_acres.value);
+  assert.ok(cold.land.total_acres.value > mild.land.total_acres.value);
+});
+
+test("a short growing season needs more cropland; a long one gets no credit past the reference", () => {
+  const short = plan(INPUTS, site({ gdd5: 600 }), opts());
+  const ref = plan(INPUTS, site({ gdd5: 1200 }), opts());
+  const long = plan(INPUTS, site({ gdd5: 2400 }), opts());
+  near(short.land.cropland_acres.value, 2 * ref.land.cropland_acres.value, 1e-9, "half the GDD");
+  assert.equal(long.land.cropland_acres.value, ref.land.cropland_acres.value);
+  assert.ok(qty(short, "food", "garden_m2") > qty(ref, "food", "garden_m2"));
+});
+
+test("fewer frost-free months mean more days on stored hay", () => {
+  const long = plan(INPUTS, site({ frost_free_months: 8 }), opts());
+  const short = plan(INPUTS, site({ frost_free_months: 4 }), opts());
+  assert.ok(qty(short, "food", "winter_feeding_days") > qty(long, "food", "winter_feeding_days"));
+  assert.ok(qty(short, "food", "hay_t") > qty(long, "food", "hay_t"));
+});
+
+test("a wetter site needs half the roof to live on rain", () => {
+  const dry = plan(INPUTS, site({ precip_mm: 800 }), opts());
+  const wet = plan(INPUTS, site({ precip_mm: 1600 }), opts());
+  near(qty(wet, "water", "roof_needed_m2"), qty(dry, "water", "roof_needed_m2") / 2, 1e-9, "roof");
+});
+
+test("the region's land price sets the land bill, and an unknown price is listed, not zeroed", () => {
+  const dear = plan(INPUTS, site({ land_cost_usd_acre: 10000 }), opts());
+  const unknown = plan(INPUTS, site({ land_cost_usd_acre: null }), opts());
+  const acres = base.land.total_acres.value;
+  const landCapex = (p: Plan) => sys(p, "land").capex.value;
+  near(landCapex(base) - landCapex(unknown), acres * 5000, 1e-9, "the purchase at 5,000");
+  near(landCapex(dear) - landCapex(unknown), acres * 10000, 1e-9, "the purchase at 10,000");
+  for (const what of ["Buying the land", "Property tax", "The escrow agent's fee"])
+    assert.ok(
+      unknown.unpriced.some((u) => u.what === what),
+      `${what} is listed when the price is unknown`,
+    );
+  assert.ok(!base.unpriced.some((u) => u.what === "Buying the land"));
+});
+
+test("every range brackets its value, and totals are the sum of the systems", () => {
+  const ranges: [string, Range][] = [
+    ...base.systems.flatMap((s) => [
+      [`${s.system} capex`, s.capex] as [string, Range],
+      [`${s.system} opex`, s.opex_year] as [string, Range],
+      ...s.quantities.map((x) => [`${s.system} ${x.id}`, x.value] as [string, Range]),
+    ]),
+    ...Object.entries(base.land),
+    ...Object.entries(base.totals),
+  ];
+  for (const [what, r] of ranges) {
+    assert.ok(Number.isFinite(r.low) && Number.isFinite(r.high), `${what} is finite`);
+    assert.ok(
+      r.low <= r.value && r.value <= r.high,
+      `${what}: ${r.low} <= ${r.value} <= ${r.high}`,
+    );
+  }
+  assert.ok(base.totals.capex.low < base.totals.capex.value, "the inputs' ranges give a spread");
+  near(
+    base.totals.capex.value,
+    base.systems.reduce((s, x) => s + x.capex.value, 0),
+    1e-12,
+    "capex total",
+  );
+  const l = base.land;
+  near(
+    l.total_acres.value,
+    l.cropland_acres.value + l.pasture_acres.value + l.woodlot_acres.value + l.built_acres.value,
+    1e-12,
+    "land total",
+  );
+  assert.deepEqual(
+    base.systems.map((s) => s.system),
+    SYSTEMS,
+  );
+});
+
+test("one input's range moves the total exactly as rerunning at its low and high does", () => {
+  const id = "build_usd_per_ft2_stick_contracted";
+  const e = INPUTS[id];
+  assert.ok(e && typeof e.low === "number" && typeof e.high === "number");
+  const only = plan(noRanges([id]), SITE, opts());
+  const lo = plan(withValue(noRanges(), id, e.low), SITE, opts()).totals.capex.value;
+  const hi = plan(withValue(noRanges(), id, e.high), SITE, opts()).totals.capex.value;
+  near(only.totals.capex.low, lo, 1e-9, "low");
+  near(only.totals.capex.high, hi, 1e-9, "high");
+  assert.equal(only.drivers.length, 1);
+  assert.equal(only.drivers[0]?.direction, "high raises");
+});
+
+test("two independent swings combine by root-sum-square", () => {
+  const a = "build_usd_per_ft2_stick_contracted";
+  const b = "lfp_usd_per_kwh_retail";
+  const both = plan(noRanges([a, b]), SITE, opts());
+  const v = both.totals.capex.value;
+  const up = (id: string) =>
+    plan(withValue(noRanges(), id, INPUTS[id]?.high as number), SITE, opts()).totals.capex.value -
+    v;
+  near(both.totals.capex.high - v, Math.hypot(up(a), up(b)), 1e-9, "rss");
+  assert.ok(both.totals.capex.high - v < up(a) + up(b), "less than the straight sum");
+});
+
+test("with no input ranges there is no spread", () => {
+  const flat = plan(noRanges(), SITE, opts());
+  assert.equal(flat.totals.capex.low, flat.totals.capex.value);
+  assert.equal(flat.totals.capex.high, flat.totals.capex.value);
+  assert.equal(flat.drivers.length, 0);
+});
+
+test("the top driver really moves total capex the most", () => {
+  const swing = (id: string) => {
+    const e = INPUTS[id];
+    const at = (v: number | null | undefined) =>
+      typeof v === "number"
+        ? plan(withValue(noRanges(), id, v), SITE, opts()).totals.capex.value
+        : 0;
+    const v = plan(noRanges(), SITE, opts()).totals.capex.value;
+    return Math.abs(
+      (typeof e?.high === "number" ? at(e.high) : v) - (typeof e?.low === "number" ? at(e.low) : v),
+    );
+  };
+  const top = base.drivers[0];
+  assert.ok(top, "there is a driver");
+  near(swing(top.id), top.swing_usd, 1e-9, "the reported swing is the real one");
+  for (const d of base.drivers.slice(1)) assert.ok(top.swing_usd >= d.swing_usd, `${d.id}`);
+  // And it beats inputs outside the list, checked independently.
+  const others = base.inputs_used.filter((id) => !base.drivers.some((d) => d.id === id));
+  for (const id of others.filter((_, i) => i % 12 === 0))
+    assert.ok(swing(id) <= top.swing_usd, `${id} swings less than ${top.id}`);
+});
+
+test("a missing or null input throws with its id instead of counting as zero", () => {
+  const { kcal_per_person_day: _, ...without } = INPUTS;
+  assert.throws(() => plan(without, SITE, opts()), /kcal_per_person_day/);
+  const nulled = { ...INPUTS, floor_m2_private_per_person: { value: null } };
+  assert.throws(() => plan(nulled, SITE, opts()), /floor_m2_private_per_person/);
+});
+
+test("usedInputIds lists every input any plan reads, and those alone are enough", () => {
+  const all = new Set(usedInputIds());
+  const subset: InputMap = Object.fromEntries(
+    [...all].map((id) => [id, INPUTS[id] ?? { value: null }]),
+  );
+  for (const o of [
+    opts(),
+    opts({ diet: "meat", envelope: "code", builder: "owner", method: "straw_bale" }),
+    opts({ water_source: "rain", hot_water: "wood", firewood: "hardwood" }),
+    opts({ hydro_head_m: 40, hydro_flow_lps: 5, pv_dark_month_share: 0.5 }),
+  ]) {
+    const full = plan(INPUTS, SITE, o);
+    for (const id of full.inputs_used) assert.ok(all.has(id), `${id} is listed`);
+    assert.deepEqual(plan(subset, SITE, o).totals, full.totals);
+  }
+});
+
+test("micro-hydro takes load off the solar array and the battery", () => {
+  const h = plan(INPUTS, SITE, opts({ hydro_head_m: 50, hydro_flow_lps: 10 }));
+  const g = (id: string) => INPUTS[id]?.value as number;
+  const kw =
+    (g("hydro_power_w_per_lps_m") *
+      10 *
+      50 *
+      (1 - g("penstock_head_loss_fraction")) *
+      g("hydro_efficiency_pelton")) /
+    1000;
+  near(qty(h, "energy", "hydro_kw"), kw, 1e-12, "P = 9.81 Q H efficiency");
+  assert.ok(qty(h, "energy", "pv_kwp") < qty(base, "energy", "pv_kwp"));
+  assert.ok(qty(h, "energy", "battery_kwh") < qty(base, "energy", "battery_kwh"));
+});
+
+test("the planner's choices act where they should", () => {
+  const rain = plan(INPUTS, SITE, opts({ water_source: "rain" }));
+  assert.ok(
+    qty(rain, "water", "storage_l") > 5 * qty(base, "water", "storage_l"),
+    "rain stores the dry season",
+  );
+  const code = plan(INPUTS, SITE, opts({ envelope: "code" }));
+  assert.ok(qty(base, "energy", "firewood_cords") < qty(code, "energy", "firewood_cords"));
+  assert.ok(
+    sys(base, "shelter").capex.value > sys(code, "shelter").capex.value,
+    "Passive House costs more",
+  );
+  const owner = plan(INPUTS, SITE, opts({ builder: "owner" }));
+  assert.ok(sys(owner, "shelter").capex.value < sys(base, "shelter").capex.value);
+  assert.ok(sys(owner, "energy").capex.value < sys(base, "energy").capex.value);
+  const wood = plan(INPUTS, SITE, opts({ hot_water: "wood" }));
+  assert.ok(qty(wood, "energy", "load_kwh_day") < qty(base, "energy", "load_kwh_day"));
+  assert.ok(qty(wood, "energy", "firewood_cords") > qty(base, "energy", "firewood_cords"));
+  const half = plan(INPUTS, SITE, opts({ pv_dark_month_share: 0.5 }));
+  near(qty(half, "energy", "pv_kwp"), qty(base, "energy", "pv_kwp") / 2, 1e-9, "half the array");
+  assert.ok(qty(half, "energy", "generator_dark_month_l") > 0);
+  assert.equal(qty(base, "energy", "generator_dark_month_l"), 0);
+});
+
+const v = (id: string): number => {
+  const x = INPUTS[id]?.value;
+  assert.ok(typeof x === "number", `${id} has a value`);
+  return x;
+};
+const NZ = site({ id: "nz-test", country: "NZ" });
+
+test("site work is priced from the building footprint and the households, the road once its length is known", () => {
+  const unknown = plan(INPUTS, site({ land_cost_usd_acre: null }), opts());
+  const households = qty(base, "shelter", "households");
+  near(
+    sys(unknown, "land").capex.value,
+    base.land.built_acres.value * v("site_prep_usd_per_acre") +
+      households * v("septic_usd_per_household"),
+    1e-9,
+    "clearing the footprint and a septic system per household",
+  );
+  assert.ok(base.unpriced.some((u) => u.what === "The access road"));
+  const road = plan(INPUTS, SITE, opts({ road_km: 2 }));
+  near(
+    sys(road, "land").capex.value - sys(base, "land").capex.value,
+    2 * v("road_usd_per_km_gravel"),
+    1e-9,
+    "two km of gravel road",
+  );
+  assert.ok(!road.unpriced.some((u) => u.what === "The access road"));
+});
+
+test("legal costs are built from their parts and agree with the inputs' own totals", () => {
+  const legal = sys(base, "legal");
+  const escrow = (base.land.total_acres.value * 5000 * v("escrow_agent_fee_pct")) / 100;
+  near(legal.capex.value - escrow, v("legal_formation_usd"), 1e-9, "formation");
+  near(legal.opex_year.value, v("legal_annual_usd"), 1e-9, "a year in good standing");
+  // Double the attorney's rate: formation rises by the hours times the old rate.
+  const dear = plan(
+    withValue(INPUTS, "legal_attorney_usd_per_hour", 2 * v("legal_attorney_usd_per_hour")),
+    SITE,
+    opts(),
+  );
+  near(
+    sys(dear, "legal").capex.value - legal.capex.value,
+    v("legal_formation_attorney_hours") * v("legal_attorney_usd_per_hour"),
+    1e-9,
+    "attorney hours",
+  );
+});
+
+test("United States law is priced only in the United States", () => {
+  const nz = plan(INPUTS, NZ, opts());
+  const escrow = (nz.land.total_acres.value * 5000 * v("escrow_agent_fee_pct")) / 100;
+  near(sys(nz, "legal").capex.value, escrow, 1e-9, "only the escrow fee");
+  assert.equal(sys(nz, "legal").opex_year.value, 0);
+  assert.equal(sys(nz, "land").opex_year.value, 0);
+  assert.ok(nz.unpriced.some((u) => u.system === "legal" && /NZ/.test(u.why)));
+  assert.ok(nz.unpriced.some((u) => u.what === "Property tax" && /NZ/.test(u.why)));
+  assert.ok(!base.unpriced.some((u) => u.what === "Property tax"));
+  assert.throws(() => plan(INPUTS, site({ country: "" }), opts()), /country/);
+});
+
+test("property tax is a share of the land price and the buildings' cost", () => {
+  const value = base.land.total_acres.value * 5000 + sys(base, "shelter").capex.value;
+  near(
+    sys(base, "land").opex_year.value,
+    (value * v("property_tax_pct_of_value")) / 100,
+    1e-9,
+    "property tax",
+  );
+});
+
+test("each home is insured, and every member has a year of medicines, bought again each year", () => {
+  near(
+    sys(base, "shelter").opex_year.value,
+    qty(base, "shelter", "households") * v("insurance_usd_per_home_year"),
+    1e-9,
+    "home insurance",
+  );
+  const id = "med_stock_cost_usd_per_person_year";
+  const dear = plan(withValue(INPUTS, id, 2 * v(id)), SITE, opts());
+  const extra = 30 * v(id);
+  near(
+    sys(dear, "health").opex_year.value - sys(base, "health").opex_year.value,
+    extra,
+    1e-9,
+    "a year of medicines",
+  );
+  near(
+    sys(dear, "health").capex.value - sys(base, "health").capex.value,
+    (extra * v("med_supply_months_chronic")) / 12,
+    1e-9,
+    "the stock each member keeps",
+  );
+});
+
+test("the battery carries battery_autonomy_days of load unless the planner sets the days", () => {
+  assert.equal(qty(base, "energy", "battery_days"), v("battery_autonomy_days"));
+  const one = plan(INPUTS, SITE, opts({ battery_days: 1 }));
+  near(
+    qty(one, "energy", "battery_kwh") * v("battery_autonomy_days"),
+    qty(base, "energy", "battery_kwh"),
+    1e-12,
+    "battery in proportion to its days",
+  );
+  assert.ok(!one.inputs_used.includes("battery_autonomy_days"));
+});
+
+test("a null input is listed as unpriced until it is filled, and then priced", () => {
+  assert.equal(INPUTS.lgd_usd_acquire?.value, null, "fixture: no dog price yet");
+  assert.ok(base.unpriced.some((u) => u.what === "Buying the guardian dogs"));
+  const priced = plan(withValue(INPUTS, "lgd_usd_acquire", 500), SITE, opts());
+  near(
+    sys(priced, "security").capex.value - sys(base, "security").capex.value,
+    qty(base, "security", "guardian_dogs") * 500,
+    1e-9,
+    "the dogs",
+  );
+  assert.ok(!priced.unpriced.some((u) => u.what === "Buying the guardian dogs"));
+
+  assert.equal(INPUTS.well_depth_ft?.value, null, "fixture: no well depth yet");
+  assert.ok(base.unpriced.some((u) => u.what === "Drilling the well"));
+  const drilled = plan(INPUTS, SITE, opts({ well_depth_m: 60 }));
+  const fromInput = plan(withValue(INPUTS, "well_depth_ft", 60 * 3.280839895), SITE, opts());
+  const well = 60 * v("well_drilled_usd_per_m");
+  for (const p of [drilled, fromInput]) {
+    near(sys(p, "water").capex.value - sys(base, "water").capex.value, well, 1e-9, "the well");
+    assert.ok(!p.unpriced.some((u) => u.what === "Drilling the well"));
+  }
+
+  const { lgd_usd_acquire: _, ...absent } = INPUTS;
+  assert.throws(() => plan(absent, SITE, opts()), /lgd_usd_acquire/);
+});
+
+test("the generator burns fuel only for what the sun and the stream leave", () => {
+  const load = qty(base, "energy", "load_kwh_day");
+  assert.equal(qty(base, "energy", "generator_kwh_year"), 0, "the array carries every month");
+  assert.equal(qty(base, "energy", "fuel_bought_l_year"), 0, "propane keeps, so none is rotated");
+  near(
+    qty(base, "energy", "fuel_reserve_l"),
+    v("emp_onsite_fuel_days_level1") * load * v("gen_fuel_l_per_kwh_propane"),
+    1e-12,
+    "a week of propane",
+  );
+  const dearPropane = plan(
+    withValue(INPUTS, "propane_usd_per_l", 2 * v("propane_usd_per_l")),
+    SITE,
+    opts(),
+  );
+  near(
+    sys(dearPropane, "energy").capex.value - sys(base, "energy").capex.value,
+    qty(base, "energy", "fuel_reserve_l") * v("propane_usd_per_l"),
+    1e-9,
+    "the reserve is bought once",
+  );
+  const none = plan(INPUTS, SITE, opts({ pv_dark_month_share: 0 }));
+  near(qty(none, "energy", "generator_kwh_year"), load * 365, 1e-9, "no array: all year");
+  const half = plan(INPUTS, SITE, opts({ pv_dark_month_share: 0.5 }));
+  const year = qty(half, "energy", "generator_kwh_year");
+  assert.ok(year >= ((0.5 * load * 365) / 12) * (1 - 1e-12), "at least the darkest month");
+  assert.ok(year < 0.5 * load * 365, "less than half the load all year");
+  near(
+    sys(half, "energy").opex_year.value - sys(base, "energy").opex_year.value,
+    year * v("gen_fuel_l_per_kwh_propane") * v("propane_usd_per_l") -
+      // half the array costs half the upkeep
+      (qty(base, "energy", "pv_kwp") / 2) *
+        (v("pv_om_usd_per_kwdc_year") +
+          v("inverter_usd_per_kw") / v("inverter_expected_life_years")),
+    1e-9,
+    "propane for the generator",
+  );
+  const diesel = plan(INPUTS, SITE, opts({ generator: "diesel" }));
+  near(
+    qty(diesel, "energy", "fuel_bought_l_year"),
+    qty(diesel, "energy", "fuel_reserve_l") / v("fuel_storage_life_years_diesel"),
+    1e-12,
+    "stale diesel is replaced",
+  );
+  assert.ok(diesel.unpriced.some((u) => u.what === "The diesel prime-power generator"));
+  assert.ok(!base.unpriced.some((u) => u.what === "The diesel prime-power generator"));
+});
+
+test("a low or high that is a different case never swings a range", () => {
+  // Every entry names a real input the model reads, on a side the data really has.
+  const used = new Set(usedInputIds());
+  for (const [id, { sides }] of Object.entries(NOT_A_SWING)) {
+    assert.ok(used.has(id), `${id} is an input the model reads`);
+    for (const side of sides)
+      assert.ok(typeof INPUTS[id]?.[side] === "number", `${id} has a ${side}`);
+  }
+  // Removing those sides from the data changes nothing: they were never swung.
+  const trimmed: InputMap = Object.fromEntries(
+    Object.entries(INPUTS).map(([id, e]) => {
+      const drop = NOT_A_SWING[id]?.sides ?? [];
+      return [id, { ...e, ...Object.fromEntries(drop.map((side) => [side, null])) }];
+    }),
+  );
+  for (const o of [opts(), opts({ water_source: "rain", diet: "meat", people: 10 })])
+    assert.deepEqual(plan(trimmed, SITE, o), plan(INPUTS, SITE, o));
+  // The Peters kcal basis is a constant: land per person has no swing from it.
+  assert.ok(base.inputs_used.includes("land_peters2016_diet_kcal_basis"));
+  assert.ok(!base.drivers.some((d) => d.id === "land_peters2016_diet_kcal_basis"));
+  const onlyBasis = plan(noRanges(["land_peters2016_diet_kcal_basis"]), SITE, opts());
+  assert.equal(onlyBasis.land.cropland_acres.high, onlyBasis.land.cropland_acres.value);
+  // A well's storage does not swing to the rain-only rule; a side that is uncertainty still swings.
+  const onlyStorage = plan(noRanges(["water_storage_days_autonomy"]), SITE, opts());
+  const storage = sys(onlyStorage, "water").quantities.find((x) => x.id === "storage_l");
+  assert.ok(storage && storage.value.high === storage.value.value);
+  const onlyBattery = plan(noRanges(["battery_autonomy_days"]), SITE, opts());
+  const battery = sys(onlyBattery, "energy").quantities.find((x) => x.id === "battery_kwh");
+  assert.ok(battery && battery.value.low < battery.value.value, "3 days is a real low");
+  assert.equal(battery?.value.high, battery?.value.value, "14 days is the no-generator case");
+});
+
+test("bad options and climates are refused at the edge", () => {
+  assert.throws(() => plan(INPUTS, SITE, opts({ people: 0 })), /people/);
+  assert.throws(() => plan(INPUTS, SITE, opts({ people: 2.5 })), /people/);
+  assert.throws(() => plan(INPUTS, SITE, { people: 30, diet: "fish" as "plant" }), /diet/);
+  assert.throws(() => plan(INPUTS, SITE, opts({ pv_dark_month_share: 2 })), /pv_dark_month_share/);
+  assert.throws(() => plan(INPUTS, site({ gdd5: 0 }), opts()), /growing season/);
+  assert.throws(() => plan(INPUTS, site({ hdd18: Number.NaN }), opts()), /hdd18/);
+});
+
+test("the yield reference is the mean of the reference regions, with their extremes", () => {
+  const r = yieldReferenceGdd5([
+    { id: "us-me-north", gdd5: 1600 },
+    { id: "no-trondelag", gdd5: 900 },
+    { id: "se-jamtland", gdd5: 800 },
+    { id: "fi-savo", gdd5: 1300 },
+    { id: "nz-west-coast", gdd5: 2200 },
+  ]);
+  assert.deepEqual(r, { value: 1150, low: 800, high: 1600, unit: "C-day/yr" });
+  assert.throws(() => yieldReferenceGdd5([{ id: "us-me-north", gdd5: 1600 }]), /no-trondelag/);
+});
