@@ -388,4 +388,7 @@ attorney's time at a state bar's median rate [@michbar2026eol], over an assumed 
 that figure is only as good as the assumption. Keeping them in good standing adds registered agents,
 tax returns and liability cover each year [@harbor2026agent; @irs2025i990; @insureon2026do;
 @insureon2026gl], and the escrow agent holding the founding capital charges a share of it
-[@escrowcom2026fees]. Outside the United States the legal costs are listed as unpriced.
+[@escrowcom2026fees]. That share is taken at one tier of the published schedule, the one for 1 to 3
+million dollars; the land of a first village is a smaller sum, which pays a higher rate and has a
+minimum fee, so this one line is somewhat low until the model reads the whole schedule. Outside the
+United States the legal costs are listed as unpriced.
