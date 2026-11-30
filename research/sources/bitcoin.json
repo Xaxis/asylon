@@ -1216,12 +1216,12 @@
     "title": "arkd README and releases",
     "authors": "Arkade",
     "publisher": "GitHub arkade-os/arkd",
-    "date": "2026-11-11",
+    "date": "2026-11-30",
     "url": "https://github.com/arkade-os/arkd",
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "v0.9.26; covenantless transaction builder; default VTXO tree expiry 604,672 s; unilateral exit delay 24 h; mainnet supported."
+    "note": "v0.9.27 released 2026-11-30 (v0.9.26 on 2026-11-11); covenantless transaction builder; default VTXO tree expiry 604,672 s; unilateral exit delay 24 h; mainnet supported."
   },
   {
     "key": "second2026site",
@@ -1521,7 +1521,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-11-30",
-    "note": "All-time high 126,080 USD on 2025-10-06; 52.7% below it on 2026-11-30."
+    "note": "All-time high 126,080 USD on 2025-10-06. At 2026-11-30 18:54 UTC the price was 58,351 USD, 53.7% below it; the 11:25 UTC price of 59,628 USD (mempool.space) was 52.7% below."
   },
   {
     "key": "fred2026cbbtcusd",

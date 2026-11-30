@@ -11,20 +11,20 @@
       "headline": "Build first where a village can actually be built, and run, now.",
       "why": [
         {
-          "text": "A village is lawful here without a fight: these counties have no building code, and Missouri lets counties like them plan and zone only after a vote of their residents.",
-          "sources": ["morev2026buildingcode", "morev2026zoning"]
+          "text": "Missouri law puts county codes and zoning behind a public vote: a second or third class county may adopt a plan, or zone for density and land use, only after a vote of its residents, and a county with no building code by August 2001 needs voter approval to adopt one. Whether Ozark, Douglas and Howell counties have adopted either is to be confirmed with each county clerk.",
+          "sources": ["morev2026buildingcode", "morev2026zoning", "morev2026countyzoning"]
         },
         {
-          "text": "Water law is riparian and light: only a user of 100,000 gallons a day or more must register, and dams under 35 feet sit outside the state's dam safety rules.",
-          "sources": ["morev2026majorwater", "morev2026dams"]
+          "text": "Water rules are light: only a user able to draw 100,000 gallons a day or more must register, and dams of 35 feet or less sit outside the state's dam safety rules.",
+          "sources": ["morev2026majorwater", "morev2026majorwaterreg", "morev2026dams"]
         },
         {
           "text": "A living precedent: East Wind, founded in Ozark County in 1974, grew past 30 members and still operates.",
           "sources": ["eastwind2026history"]
         },
         {
-          "text": "Founders who are United States citizens need no visa, no investor programme and no consent to buy land, so the founding circle can start in months, not years.",
-          "sources": []
+          "text": "Founders who are United States citizens need no visa or investor programme, and Missouri's limits and state review on buying farmland apply only to aliens and foreign businesses.",
+          "sources": ["morev2026foreignag"]
         }
       ],
       "against": [
@@ -37,16 +37,16 @@
           "sources": ["worldbank2026wgi"]
         },
         {
-          "text": "The New Madrid zone, about 250 km east, can produce magnitude 7 to 8 earthquakes; the chance of a repeat of 1811-12 within 50 years is about 7 to 10%.",
+          "text": "The New Madrid zone, about 250 km east, has produced several magnitude 7 to 8 earthquakes in 4,500 years; in 2009 the USGS put the chance of an earthquake like one of the 1811-12 shocks within 50 years at about 7 to 10%.",
           "sources": ["frankel2009newmadrid"]
         },
         {
-          "text": "Ice storms rate Relatively High in Ozark and Howell counties, and flash floods drive most disaster declarations.",
+          "text": "Ice storms rate Relatively High in Ozark and Howell counties, and severe storms account for nearly all disaster declarations: 12 of the 13 major declarations naming these counties since fiscal 2010, COVID aside, list flooding.",
           "sources": ["fema2025nri", "fema2026declarations"]
         },
         {
-          "text": "Karst lets surface water vanish, wells must go deep, and droughts are projected to intensify.",
-          "sources": ["wiki2026ozarks", "noaa2025mo"]
+          "text": "This is karst: surface water drains into sinkholes and solution channels, so sewage that enters the aquifer can reach a spring miles away, and droughts are projected to grow more intense.",
+          "sources": ["usgs1997ha730d", "modnr2026sinkholes", "noaa2025mo"]
         }
       ],
       "parcel": {
@@ -73,8 +73,8 @@
             "sources": ["fema2026declarations"]
           },
           {
-            "text": "A spring or creek with a measured dry-season flow, a cased deep well as a backup, and setbacks from sinkholes and losing streams.",
-            "sources": ["wiki2026ozarks", "noaa2025mo"]
+            "text": "A spring or creek with a measured dry-season flow, a cased well as a backup, and setbacks from sinkholes and losing streams.",
+            "sources": ["wiki2026ozarks", "usgs1997ha730d", "modnr2026sinkholes", "noaa2025mo"]
           },
           {
             "text": "A water system designed from the start to meet the public water system rules that apply once 25 people live there.",
@@ -85,7 +85,7 @@
             "sources": ["doe2006lowpowerhydro", "wiki2026sycamore", "morev2026dams"]
           },
           {
-            "text": "Ground for gardens in the creek bottoms or built up on the benches: the upland soils are rocky and cherty.",
+            "text": "Ground for gardens in the creek bottoms or built up on the benches: the upland soil is thin and poor over limestone, dolomite and chert.",
             "sources": ["wiki2026ozarks"]
           },
           {
@@ -106,12 +106,12 @@
       "headline": "The second village: chosen to fail for different reasons than the first.",
       "why": [
         {
-          "text": "Permanent residence for any foreigner who means to live there and shows enough income, with no fixed minimum: the simplest route of the southern countries studied.",
-          "sources": ["impo2008ley18250uy"]
+          "text": "Permanent residence for a foreigner who means to settle and shows means of living: a job offer, registered self-employment, or for a retiree or rentier an income sufficient for upkeep, with no fixed minimum.",
+          "sources": ["impo2008ley18250uy", "impo2009dec394uy", "gubuy2026residenciapermanenteuy"]
         },
         {
-          "text": "Foreign individuals may buy rural land freely; the law bars only foreign states.",
-          "sources": ["impo2014ley19283uy"]
+          "text": "No nationality bar on individuals buying rural land was found; the law bars foreign states and their sovereign funds. A company may hold rural land only if all its shares are nominative and owned by natural persons, and a trust needs the Executive's authorisation.",
+          "sources": ["impo2014ley19283uy", "impo2007ley18092uy"]
         },
         {
           "text": "In the largest nuclear-winter case, Uruguay keeps far more of its modelled crop and fish calories than the United States does.",
@@ -132,7 +132,7 @@
           "sources": ["mgap2019pnaagrouy", "inumet2024finsequiauy"]
         },
         {
-          "text": "Little head for micro-hydro: the hills are low, and all of Uruguay's hydro power comes from large dams.",
+          "text": "No small hydro scheme was found anywhere in Uruguay to learn from, and national hydro capacity has stood at 1,538 MW since 2015, so the village should not plan on hydro here.",
           "sources": ["miem2026balancepreliminar2025uy"]
         }
       ],
@@ -140,8 +140,8 @@
         "search": [
           {
             "name": "Solís de Mataojo and Estación Solís",
-            "why": "Better soils than the sierra, and access on Ruta 8.",
-            "sources": ["gallito2026solis46hauy", "gallito2026estsolis53hauy"]
+            "why": "Farms listed with CONEAT productivity indices of 96 and 120 (the national mean is 100), within about 10 km of Ruta 8.",
+            "sources": ["gallito2026solis46hauy", "gallito2026estsolis53hauy", "mgap2026coneatuy"]
           }
         ],
         "conditions": [
@@ -150,7 +150,7 @@
             "sources": ["impo2008ley18308uy", "lavalleja2019directricesdec3571"]
           },
           {
-            "text": "Valley soil for fields, and a well: wells on private land for drinking, hygiene and livestock need no authorisation.",
+            "text": "Valley soil for fields, and a well: an ordinary dug well on private land used only for drinking, hygiene and livestock needs no authorisation, but a drilled bore needs the Ministry's.",
             "sources": ["mgap2019pnaagrouy", "impo1978codigoaguasuy"]
           },
           {
@@ -179,11 +179,11 @@
       ],
       "against": [
         {
-          "text": "No investor or retiree visa remains; residence comes only through skills or work, mostly for people under 45.",
-          "sources": ["homeaffairs2026biip", "homeaffairs2026v189"]
+          "text": "No investor or retiree visa remains: the investor programme closed on 31 July 2024 and the 405 and 410 retirement visas take no new applicants; the main independent skilled visa needs an invitation before age 45.",
+          "sources": ["homeaffairs2026biip", "homeaffairs2026v405", "homeaffairs2026v410", "homeaffairs2026v189"]
         },
         {
-          "text": "A dwelling needs a lot of 100 to 300 ha in most of the region, with consent for more than one home.",
+          "text": "A dwelling needs a lot of 100 to 300 ha in most of the region, unless the lot carries an older dwelling entitlement, and more than one home needs consent.",
           "sources": ["nswplanning2026lotsize", "walcha2021dcp"]
         },
         {

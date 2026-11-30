@@ -224,7 +224,7 @@ and is not in production [@tftc2026fedimint].
 ### 1.12 Ark
 
 Ark lets an operator batch many users' off-chain outputs (VTXOs) into shared on-chain transactions
-without covenants, with a unilateral exit path. Arkade's server `arkd` is at 0.9.26 (2026-11-11) and
+without covenants, with a unilateral exit path. Arkade's server `arkd` reached 0.9.27 on 2026-11-30 and
 runs covenantless; its defaults include a VTXO tree expiry of 604,672 seconds (about a week) and a
 24-hour unilateral exit delay, so users must come online to refresh before expiry [@arkade2026arkd].
 Second says its Bark implementation is live on mainnet [@second2026site]. Both are young; neither is
@@ -843,8 +843,9 @@ and `satisfier` from @bitcoinerlab/miniscript (with `{ tapscript: true }` for Ta
 
 ### 4.1 The facts
 
-- Bitcoin traded at $59,628 on 2026-11-30 [@mempool2026api]. CoinGecko's all-time high is $126,080
-  on 2025-10-06, so the price stood 52.7% below it [@coingecko2026btc].
+- Bitcoin traded at $59,628 at 11:25 UTC on 2026-11-30 [@mempool2026api]. CoinGecko's all-time high
+  is $126,080 on 2025-10-06, so the price then stood 52.7% below it; by 18:54 UTC it was $58,351,
+  53.7% below [@coingecko2026btc]. These figures move by the hour.
 - From the daily Coinbase price series on FRED (2014-12-01 to 2026-11-29), the deepest falls were
   83.8% (2017-12-16 to 2018-12-15), 76.7% (2021-11-08 to 2022-11-21) and 53.0% (2025-10-05 to
   2026-06-30, the low so far) [@fred2026cbbtcusd]. Calculation: running peak to trough on daily

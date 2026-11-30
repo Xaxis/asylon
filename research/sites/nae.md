@@ -33,8 +33,10 @@ For a group of ordinary Americans who want 10 to 100 people on one holding, the 
 in this group are not climate or water. Every region here has water. What decides is how the law
 treats a village of shared buildings, and how often the valley floods.
 
-- **Strongest: the Missouri Ozarks.** It is the only region where both the building code and county
-  zoning need a public vote before they can exist [@morev2026buildingcode] [@morev2026zoning]. An
+- **Strongest: the Missouri Ozarks.** It is the only region where both a new county building code
+  and county zoning need a public vote [@morev2026buildingcode] [@morev2026zoning]
+  [@morev2026countyzoning]; whether these counties have either is to be confirmed with the county
+  clerks. An
   intentional community, East Wind, has lived there since 1974 [@eastwind2026history]. Land is about
   4,600 USD an acre [@redfin2026ozarks].
 - **Close behind: the Allegheny Highlands of West Virginia and northern Maine.**
@@ -532,10 +534,11 @@ sandstone and chert", whose streams have "baseflows sustained by many seeps and 
 - **Building codes.** Only first and second class counties may adopt one. A county that had not
   adopted one by August 28, 2001 needs voter approval first, and the vote is held only outside
   incorporated towns [@morev2026buildingcode].
-- **Zoning.** Second and third class counties may plan and zone only "after approval by vote of the
-  people" [@morev2026zoning].
-- **Caveat.** These small counties' classification was not separately verified. In practice there
-  is no county code and no county zoning to apply for.
+- **Zoning.** Second and third class counties may adopt a county plan, and regulate density and
+  land use, only "after approval by vote of the people" [@morev2026zoning]
+  [@morev2026countyzoning].
+- **Caveat.** These small counties' classification was not separately verified, and whether they
+  have adopted a code or zoning is to be confirmed with each county clerk.
 - **Precedent.** East Wind was founded in Ozark County on May 1, 1974. It grew "from eleven to over
   thirty in a small amount of time" and has run a nut butter business since 1981
   [@eastwind2026history]. A village of dozens on one holding has been lawful there for over 50
@@ -543,8 +546,8 @@ sandstone and chert", whose streams have "baseflows sustained by many seeps and 
 
 **Water and hydro are just as light.**
 
-- **Water.** Only a "major water user" of 100,000 gallons a day must register
-  [@morev2026majorwater].
+- **Water.** Only a "major water user", one able to withdraw 100,000 gallons a day or more, must
+  register [@morev2026majorwater] [@morev2026majorwaterreg].
 - **Dams.** The state dam safety law "shall not apply to any dam which is not or will not be in
   excess of thirty-five feet in height" [@morev2026dams].
 - **Hydro resource.** Statewide small hydro density is middling [@doe2006lowpowerhydro]. The asset
@@ -563,11 +566,14 @@ sandstone and chert", whose streams have "baseflows sustained by many seeps and 
 
 **Weaknesses.**
 
-- **Flash floods.** Ozark County had 11 major disaster declarations since fiscal 2010 and Douglas
-  9, mostly storms and flash floods. The March 2025 declaration included wildfires
+- **Floods.** Ozark County had 11 major disaster declarations since fiscal 2010 and Douglas 9,
+  mostly severe storms with flooding. The March 2025 declaration included wildfires
   [@fema2026declarations].
   - Ridge and bench sites are safe; hollows and low-water crossings are not.
-- **Karst.** It swallows surface water and makes wells deep.
+- **Karst.** Surface water drains into sinkholes and solution channels, so springs are
+  "susceptible to contamination": in 1978 a sinkhole opened under the West Plains sewage lagoon and
+  sewage reached a spring 36 miles away [@usgs1997ha730d]. Missouri has about 16,000 known
+  sinkholes [@modnr2026sinkholes].
 - **Climate.** Summers already reach the low 90s °F in southern Missouri, and droughts are
   projected to intensify [@noaa2025mo].
 - **Healthcare.**
@@ -743,7 +749,7 @@ climate normals will move it.
 
 1. **Missouri Ozarks.** It is the only region where both a code and zoning need a public vote, with
    a 50-year intentional community precedent, cheap watered land and permissive water and dam law.
-   Plan for flash floods, karst and hotter summers.
+   Plan for storm floods, karst and hotter summers.
 2. **Allegheny Highlands, West Virginia.** It has code-optional counties, the lowest property tax,
    cheap land, the best hydro streams after Vermont, and the Quiet Zone. Plan around landslides and
    floods, and confirm the county's code status first.
@@ -770,8 +776,8 @@ climate normals will move it.
 
 ### 3.3 Facts that surprised this track
 
-- **Missouri's codes and zoning need a public vote.** A Missouri county cannot even adopt a
-  building code without a public vote [@morev2026buildingcode].
+- **Missouri's codes and zoning need a public vote.** A Missouri county with no building code by
+  2001 cannot adopt one without a public vote [@morev2026buildingcode].
 - **Tennessee's opt-out lapses.** Tennessee's opt-out lapses after each county election
   [@tncode2024buildingexempt].
 - **Vermont's flood record.** Vermont's two most rural counties had 16 federal major disasters each

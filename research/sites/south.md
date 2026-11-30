@@ -321,7 +321,8 @@ binding constraint: Armidale averages about 811 mm a year, but the regional aver
 26% by 2090 under medium emissions [@nswdcceew2025narclimnenw]. Harvestable rights allow 10% of
 average runoff in dams on first and second order streams only [@nswdcceew2026harvestable], and no
 hydro exemption is listed [@nswdcceew2026exemptions]. Dwelling entitlements need lots of 100 to
-300 ha in rural zones [@nswplanning2026lotsize]; Walcha's plan allows dual occupancies, secondary
+300 ha in rural zones [@nswplanning2026lotsize], unless an older lot or existing holding carries one
+[@walcha2021dcp]; Walcha's plan allows dual occupancies, secondary
 dwellings and rural workers' dwellings [@walcha2021dcp]. In Black Summer the Long Gully Road fire
 near Drake killed two people and destroyed 43 homes [@wikipedia2026blacksummer]. NSW passed new gun
 laws on 2025-12-24, capping individuals at four firearms [@nswgov2025gunlaws].
@@ -431,8 +432,8 @@ departmental hospital whose surgical block was renovated in 2024 [@ine2023censol
 The weaknesses are physical and planning. The sierra soils are shallow and drought-prone
 [@mgap2019pnaagrouy]. The 2020 to 2023 drought lasted 28 of 45 months [@inumet2024finsequiauy], and
 Montevideo's water emergency in 2023 let the utility supply water with up to 700 mg/L of chloride
-[@presidencia2023sodiocloruroauy]. There is little head for hydro and no small scheme was found
-[@miem2026balancepreliminar2025uy]. Ley 18.308 keeps rural land out of residential subdivision,
+[@presidencia2023sodiocloruroauy]. No small hydro scheme in Uruguay was found, and national hydro
+capacity has stood at 1,538 MW since 2015 [@miem2026balancepreliminar2025uy]. Ley 18.308 keeps rural land out of residential subdivision,
 allowing only the producer's house and staff housing [@impo2008ley18308uy], and rural lots under
 5 ha are barred in Lavalleja [@impo1946ley10723uy]; the department's 2019 directives let rural land
 be recategorised only to form a new populated centre [@lavalleja2019directricesdec3571]. A house and

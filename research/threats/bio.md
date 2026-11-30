@@ -22,7 +22,7 @@ Everything about engineered threats is kept at the level of risk, policy and def
 
 | Threat | Likelihood by 2051 | Horizon | Severity (1 to 5) | What a village can do | Does location matter? |
 |---|---|---|---|---|---|
-| Natural pandemic at COVID-19 scale or worse | 35 to 79% | near | 3 | largely defend | a lot |
+| Natural pandemic at COVID-19 scale or worse | 35 to 73% | near | 3 | largely defend | a lot |
 | H5N1 becomes a human pandemic | no forecast we could open | near | 3 | largely defend | a lot |
 | High-fatality zoonotic outbreaks (Nipah, MERS, Ebola, "pathogen X") | 90 to 100% (recurring) | near | 2 | largely defend | a lot |
 | Engineered or lab-origin epidemic, 100,000+ deaths | 5 to 31% | near | 3 | largely defend | a lot |
@@ -71,13 +71,16 @@ Sources: CDC [@cdc2019flu1918; @cdc2019flu1957; @cdc2019flu1968; @cdc2019flu2009
 
 **Likelihood.** The best statistical estimate is Marani and colleagues' 2021 analysis of epidemics since
 1600. An event of COVID-19's intensity has a mean recurrence of 59 years, about 1.7% a year; a 1918-scale
-event has a yearly probability of 0.27% to 1.9%; and rising zoonotic emergence could make extreme epidemics
-up to three times more likely each year [@marani2021epidemics]. The university's release rounds the
-COVID-scale figure to "about 2%" a year [@duke2021epidemics]. Held constant, 1.7% a year gives 35% by
-2051 and 2% gives 40%; tripled, 73 to 79%. The UK National Risk Register 2025 independently rates a
+event now recurs about once in 400 years (95% CI 332 to 489), about 0.25% a year, after varying between
+0.27% and 1.9% a year since 1600; and rising zoonotic emergence could make extreme epidemics up to three
+times more likely each year in the coming decades [@marani2021epidemics]. The university's release rounds
+the COVID-scale figure to "about 2%" a year [@duke2021epidemics]. Held constant, 1.7% a year gives 35% by
+2051 and 2% gives 40%; tripled from the paper's 1.7%, 73%, an upper bound because the rise comes over
+time. The UK National Risk Register 2025 independently rates a
 reasonable worst case pandemic (half the population ill, case fatality 2.5%, up to 840,000 UK deaths) at 5 to 25% over five years
 [@ukcabinet2025nrr], which is 23 to 76% over 25 years, and the 2026 register keeps that band for a
-"disease X" pandemic [@ukcabinet2026nrrguide]. A 1918-scale event alone comes out at 7 to 38% by 2051.
+"disease X" pandemic [@ukcabinet2026nrrguide]. A 1918-scale event alone comes out at about 6% by 2051,
+or about 17% if its yearly probability triples.
 
 **Severity 3.** National-scale disruption and large excess deaths everywhere; a 1918-class event reaches
 toward level 4.

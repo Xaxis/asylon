@@ -11,6 +11,16 @@ region's recorded facts with the model's own functions (`criterionScores`, `fill
 code was changed. Facts that carry weight were checked against primary sources; where a source
 could not be opened, this document says so and names the region file it relies on instead.
 
+**Read the numbers below as a record.** Every score, rank and weight in this document is the ranking
+as the red team found it on 2026-11-30, before the changes it led to. Because of it, the method
+changed the same day: a threat with no probability is now a stated assumption with its own variants
+rather than a hidden weight; a local hazard is weighed as local; a legal barrier caps practicality
+instead of being averaged away; people nearby are counted from the GHS-POP 1 km population grid
+rather than a list of towns, on a wider isolation scale; and the order is rerun under ten variants
+of these assumptions, with the site chosen by a rule fixed in advance. The current order, computed
+from the same data by those rules, is on the [Location](/location) page and in
+`data/derived/sites.json`; it differs from the one reviewed here.
+
 ## Verdict
 
 - **The top four are a tie, ordered by assumptions rather than evidence.** Overall scores are 6.66,
@@ -296,10 +306,10 @@ Ranked 4th and best of the US regions: resilience 4.91, feasibility 8.32, overal
 
 **It is the easiest place to build, not the safest.** Feasibility is 2nd of 52, resilience 31st.
 Six US regions are more resilient (Lynn Canal in Southeast Alaska, northwest California, the West
-Virginia highlands, northern Maine, Wallowa County and the Upper Peninsula). Its strengths are no
-building code, county planning only after a public vote (Missouri lets a second or third class
+Virginia highlands, northern Maine, Wallowa County and the Upper Peninsula). Its strengths are
+building codes and county planning that need a public vote (Missouri lets a second or third class
 county adopt a plan only "after approval by vote of the people of the county" [@morev2026zoning]),
-riparian water, cheap land and no immigration step for US citizens.
+light water rules [@morev2026majorwaterreg], cheap land and no immigration step for US citizens.
 
 **Nuclear exposure no parcel fixes.** Whiteman Air Force Base, a likely target, is 241 km from the
 representative point, and the region lies downwind of the F. E. Warren Minuteman III field (1,016
@@ -315,9 +325,9 @@ below New Zealand's (1.66) or Australia's (1.46) [@worldbank2026wgirl].
 
 **The earthquake score misses New Madrid.** Counting earthquakes since 1900 gives the Ozarks a
 perfect 10. The New Madrid zone, about 250 km east, produced the 1811-12 sequence and several
-magnitude 7 to 8 earthquakes over the past 4,500 years; the US Geological Survey puts the chance of
-a repeat of 1811-12 within 50 years at about 7 to 10%, and of a magnitude 6 or larger at 25 to 40%
-[@frankel2009newmadrid]. FEMA's National Risk Index (December 2025) rates earthquake risk Relatively
+magnitude 7 to 8 earthquakes over the past 4,500 years; in 2009 the US Geological Survey put the
+chance of an earthquake like one of the 1811-12 shocks within 50 years at about 7 to 10%, and of a
+magnitude 6 or larger at 25 to 40% [@frankel2009newmadrid]. FEMA's National Risk Index (December 2025) rates earthquake risk Relatively
 Low in Douglas and Ozark counties and Relatively Moderate in Howell [@fema2025nri]. Moderate, not
 severe, but not nil.
 
@@ -326,9 +336,9 @@ Howell counties and Relatively Moderate in Douglas, and tornado risk Relatively 
 Moderate [@fema2025nri]. In fairness, its overall risk rating for Douglas and Ozark counties is Very
 Low [@fema2025nri].
 
-**Water is less certain than scored.** The region file notes that karst lets surface water vanish
-and wells must go deep, and Missouri's climate summary projects more intense droughts and heavier
-extreme rain [@noaa2025mo].
+**Water is less certain than scored.** This is karst: surface water drains through sinkholes into the
+aquifer, so springs are "susceptible to contamination" from miles away [@usgs1997ha730d], and
+Missouri's climate summary projects more intense droughts and heavier extreme rain [@noaa2025mo].
 
 **"A village is legal here" (9) leaves out drinking water law.** A system serving an average of 25
 people for 60 days a year, or 15 connections, is a regulated public water system [@epa2026publicwater].
@@ -351,10 +361,11 @@ than feasibility (11th at a resilience share of 0.6, 15th at a severity step of 
 ### What a parcel would need
 
 - **Ozark County or southern Douglas County**, along Bryant Creek or the North Fork of the White
-  River (Tecumseh, Sycamore, Ava), where no county zoning has been adopted.
+  River (Tecumseh, Sycamore, Ava), with each county clerk confirming in writing whether any county
+  zoning or building code applies.
 - **A ridge or bench site** above hollow floors and outside mapped flood zones, with access that
   does not depend on one low-water crossing.
-- **A spring or creek with measured dry-season flow**, a properly cased deep well as backup, setbacks
+- **A spring or creek with measured dry-season flow**, a properly cased well as backup, setbacks
   from sinkholes and losing streams, and a water system designed from the start to meet public water
   system rules once 25 people live there.
 - **Storm and ice resilience**: a tornado shelter, trees cleared back from buildings and power runs,

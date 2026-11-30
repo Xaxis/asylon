@@ -1291,7 +1291,7 @@
     },
     "density_legal": {
       "score": 3,
-      "note": "Minimum lot sizes in the RU1 Primary Production zone, which set the dwelling entitlement, are 200 ha in Armidale Regional and Uralla, 300 ha in Glen Innes Severn and 100 ha in Walcha and Tenterfield, with 40 ha pockets (RU4 near Armidale, near Glencoe) (NSW Planning Portal layers, opened 2026-11-30) [@nswplanning2026lotsize]. Walcha's 2021 DCP covers dwellings, dual occupancies (attached or detached), secondary dwellings and rural workers' dwellings in RU1 and RU4, with consent [@walcha2021dcp]. The 2019 primary production SEPP repealed the Rural Lands SEPP 2008 and SEPPs 30, 52 and 62 [@nswplanning2026pprdsepp]; whether the old SEPP 15 rural landsharing route survives was not confirmed.",
+      "note": "Minimum lot sizes in the RU1 Primary Production zone, which set the dwelling entitlement, are 200 ha in Armidale Regional and Uralla, 300 ha in Glen Innes Severn and 100 ha in Walcha and Tenterfield, with 40 ha pockets (RU4 near Armidale, near Glencoe) (NSW Planning Portal layers, opened 2026-11-30) [@nswplanning2026lotsize]. Walcha's 2021 DCP covers dwellings, dual occupancies (attached or detached), secondary dwellings and rural workers' dwellings in RU1 and RU4, with consent, and its note on clause 4.2A also allows a dwelling on a smaller lot created before 2012 where one was then permissible, on an existing holding, or to replace a lawful dwelling [@walcha2021dcp]. The 2019 primary production SEPP repealed the Rural Lands SEPP 2008 and SEPPs 30, 52 and 62 [@nswplanning2026pprdsepp]; whether the old SEPP 15 rural landsharing route survives was not confirmed.",
       "sources": [
         "nswplanning2026lotsize",
         "walcha2021dcp",
@@ -2139,7 +2139,7 @@
     },
     "water_rights": {
       "score": 7,
-      "note": "Código de Aguas (Decreto-Ley 14.859): ordinary wells on private land for drinking, hygiene and livestock need no authorisation (art. 49); other uses need a permit (personal, revocable) or a concession of up to 50 years (arts. 165 to 168) [@impo1978codigoaguasuy]. Irrigation water needs available water, a soil and water use plan approved by MGAP and title to the land (Ley 16.858 art. 4 as rewritten by Ley 19.553) [@impo1997ley16858riegouy] [@impo2017ley19553riegouy]; DINAGUA grants rights under Decreto 353/023 with an annual sworn declaration each May [@gubuy2026derechosusoaguauy].",
+      "note": "Código de Aguas (Decreto-Ley 14.859): ordinary dug wells on private land used only for drinking, hygiene and livestock need no authorisation (art. 49), while drilled bores need the Ministry's authorisation (art. 46); other uses need a permit (personal, revocable) or a concession of up to 50 years (arts. 165 to 168) [@impo1978codigoaguasuy]. Irrigation water needs available water, a soil and water use plan approved by MGAP and title to the land (Ley 16.858 art. 4 as rewritten by Ley 19.553) [@impo1997ley16858riegouy] [@impo2017ley19553riegouy]; DINAGUA grants rights under Decreto 353/023 with an annual sworn declaration each May [@gubuy2026derechosusoaguauy].",
       "sources": [
         "impo1978codigoaguasuy",
         "impo1997ley16858riegouy",
@@ -2149,7 +2149,7 @@
     },
     "hydro_permit": {
       "score": 5,
-      "note": "Low-voltage customers may install mini-hydro as well as wind, solar or biomass under Decreto 173/010 [@impo2010dec173microgeneracionuy]; UTE allows injection up to 100 kW (230 V) or 150 kW (400 V) with annual generation no more than consumption, and generators must register with DNE since 2026-04-08 [@ute2026microgeneracionuy]. The water use itself needs a DINAGUA permit or concession, and dams over 100 ha or 2 million m3 need prior environmental authorisation [@impo1978codigoaguasuy] [@gubuy2026derechosusoaguauy]. No small hydro scheme in Uruguay was found; all 1,538 MW of hydro is in large plants [@miem2026balancepreliminar2025uy].",
+      "note": "Low-voltage customers may install mini-hydro as well as wind, solar or biomass under Decreto 173/010 [@impo2010dec173microgeneracionuy]; UTE allows injection up to 100 kW (230 V) or 150 kW (400 V) with annual generation no more than consumption, and generators must register with DNE since 2026-04-08 [@ute2026microgeneracionuy]. The water use itself needs a DINAGUA permit or concession, and dams over 100 ha or 2 million m3 need prior environmental authorisation [@impo1978codigoaguasuy] [@gubuy2026derechosusoaguauy]. No small hydro scheme in Uruguay was found; national hydro capacity has stood at 1,538 MW since 2015 [@miem2026balancepreliminar2025uy].",
       "sources": [
         "impo2010dec173microgeneracionuy",
         "ute2026microgeneracionuy",
@@ -2252,7 +2252,7 @@
       "Shallow, drought-prone sierra soils; good soil only in valleys",
       "Recurring droughts (2020 to 2023) and Santa Lucía basin deficit in 2026",
       "Rural land is barred from residential subdivision; a cluster needs recategorisation",
-      "Little head for micro-hydro and no small hydro precedent",
+      "No small hydro scheme found in Uruguay to learn from",
       "National homicide rate about 10 per 100,000, higher than Argentina's"
     ],
     "confidence": "medium",
@@ -2274,7 +2274,7 @@
         "why": "Productive land (CONEAT 217 on Ruta 12) with strong wells close to Minas; Aguas Blancas is a landscape protection zone."
       }
     ],
-    "micro_hydro_note": "The Sierras de Minas are low hills with rain-fed arroyos that shrink in droughts such as 2020 to 2023 [@inumet2024finsequiauy], so head and dry-season flow are small; no micro or small hydro scheme in Uruguay was found, and all 1,538 MW of national hydro is in large dams [@miem2026balancepreliminar2025uy]. Legally it is open: Decreto 173/010 lists mini-hydro among the sources a low-voltage customer may connect, UTE buys injected energy within its 100 or 150 kW and annual-balance limits, and generators register with DNE [@impo2010dec173microgeneracionuy] [@ute2026microgeneracionuy]. The water needs a DINAGUA permit or concession under the Código de Aguas (arts. 165 to 168) and any dam a permit [@impo1978codigoaguasuy] [@gubuy2026derechosusoaguauy]. At best a spring-fed pico-hydro supplement; solar and wind are the practical base."
+    "micro_hydro_note": "The Sierras de Minas' arroyos are rain-fed and the 2020 to 2023 drought lasted 28 of 45 months [@inumet2024finsequiauy], so dry-season flow is the limit to measure; no micro or small hydro scheme in Uruguay was found, and national hydro capacity has stood at 1,538 MW since 2015 [@miem2026balancepreliminar2025uy]. Legally it is open: Decreto 173/010 lists mini-hydro among the sources a low-voltage customer may connect, UTE buys injected energy within its 100 or 150 kW and annual-balance limits, and generators register with DNE [@impo2010dec173microgeneracionuy] [@ute2026microgeneracionuy]. The water needs a DINAGUA permit or concession under the Código de Aguas (arts. 165 to 168) and any dam a permit [@impo1978codigoaguasuy] [@gubuy2026derechosusoaguauy]. At best a spring-fed pico-hydro supplement; solar and wind are the practical base."
   },
   {
     "id": "br-serra-gaucha",

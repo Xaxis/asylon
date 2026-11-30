@@ -105,7 +105,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-11-30",
-    "note": "Active land listings of 20 to 160 acres, read 2026-11-30: Ozark County n=44, median $4,523/acre, IQR $3,535 to $5,000; Douglas County (id 1633) n=30, median $4,580, IQR $3,573 to $5,321; Howell County (id 1645) n=19, median $6,478."
+    "note": "Active land listings of 20 to 160 acres, read 2026-11-30: Ozark County n=44, median $4,523/acre, IQR $3,535 to $5,000; Douglas County (id 1633) n=30, median $4,580, IQR $3,573 to $5,321; Howell County (id 1645) n=19, median $6,478. Listings change daily: a recheck later the same day over all listing pages gave Ozark n=41, median $4,500 (IQR $3,535 to $5,000) and Douglas n=30, median $4,580 (IQR $3,630 to $5,263); only the first Howell page was served, n=10, median $4,750."
   },
   {
     "key": "redfin2026blueridge",
@@ -1414,5 +1414,65 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Helene caused 'catastrophic, record-breaking flooding of the French Broad and Swannanoa rivers'; 'The municipal water system was catastrophically damaged'; 'landslides cut off access to several major interstates including I-40 and I-26, leaving the area largely isolated from the outside.'"
+  },
+  {
+    "key": "morev2026majorwaterreg",
+    "title": "RSMo § 256.410: Major water users to file registration",
+    "authors": "Missouri General Assembly",
+    "publisher": "Missouri Revisor of Statutes",
+    "date": "2026",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=256.410",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-11-30",
+    "note": "'No major water user shall withdraw or divert water from any water source without filing an official registration document with the division.'"
+  },
+  {
+    "key": "usgs1997ha730d",
+    "title": "Ground Water Atlas of the United States: Kansas, Missouri, and Nebraska (HA 730-D), Ozark Plateaus aquifer system",
+    "authors": "Miller, J. A.; Appel, C. L.",
+    "publisher": "U.S. Geological Survey",
+    "date": "1997",
+    "url": "https://pubs.usgs.gov/ha/ha730/ch_d/D-text5.html",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-11-30",
+    "note": "Dissolution 'is reflected at the land surface by springs, caves, and sinkholes, and by sparse surface drainage', karst topography; 'water that runs over the land surface may enter the sinkholes'; a well at West Plains 'more than 1,300 feet deep' rose as much as 140 feet soon after heavy rain; a sinkhole that opened under the West Plains sewage lagoon in 1978 sent raw sewage into nearby streams and a spring 36 miles away; springs are 'susceptible to contamination because in many places, the springs are connected to sinkholes'."
+  },
+  {
+    "key": "modnr2026sinkholes",
+    "title": "Sinkholes",
+    "authors": "Missouri Department of Natural Resources, Missouri Geological Survey",
+    "publisher": "Missouri Department of Natural Resources",
+    "date": null,
+    "url": "https://dnr.mo.gov/land-geology/hazards/sinkholes",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "'Sinkholes are part of what is called karst topography, which also includes caves, springs and losing streams.' About 16,000 sinkholes identified in Missouri, many more unreported; 'Much of the state is underlain by carbonate bedrock that has the potential for karst development.'"
+  },
+  {
+    "key": "morev2026foreignag",
+    "title": "RSMo § 442.571: Aliens or foreign business, limitations on owning agricultural land",
+    "authors": "Missouri General Assembly",
+    "publisher": "Missouri Revisor of Statutes",
+    "date": "2026",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=442.571",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-11-30",
+    "note": "No alien or foreign business may acquire agricultural land once aggregate alien and foreign ownership exceeds one percent of the state's agricultural acreage, and such acquisitions 'shall be submitted to the department of agriculture'. The limits name aliens and foreign businesses only."
+  },
+  {
+    "key": "morev2026countyzoning",
+    "title": "RSMo § 64.620: Building restrictions, limitations on regulations (second and third class counties)",
+    "authors": "Missouri General Assembly",
+    "publisher": "Missouri Revisor of Statutes",
+    "date": "2026",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=64.620",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-11-30",
+    "note": "The county commission of a second or third class county 'shall have power after approval by vote of the people' to regulate, in unincorporated areas, the size of buildings, 'the density of population, the location and use of buildings, structures and land'; the section does not apply to crops, livestock, orchards or forestry, or to farm buildings outside the mapped flood hazard area."
   }
 ]

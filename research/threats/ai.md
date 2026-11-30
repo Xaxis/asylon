@@ -15,14 +15,14 @@ the odds that someone builds a dangerous pathogen.
 
 | Threat | Likelihood by 2051 | Horizon | Severity (1 to 5) | What a village can do | Does location matter? |
 |---|---|---|---|---|---|
-| Mass economic displacement | 10 to 60% (survey-anchored) | near | 3 | largely defend | a little |
+| Mass economic displacement | 10 to 60% (judgment) | near | 3 | largely defend | a little |
 | Collapse of trust and information | already under way | near | 2 | largely defend | a little |
 | Pervasive surveillance and financial control | already under way | near | 2 | soften | a lot |
 | AI-accelerated attacks on grids, water, finance | 72 to 93% for a days-long disruption | near | 2 | largely defend | a little |
 | Commodity AI hacking of small targets | already under way | near | 2 | largely defend | no |
 | Autonomous weapons and drones | no credible forecast | near | 2 | soften | a lot |
 | AI uplift for biological weapons | no credible forecast | near | 4 | soften | a lot |
-| Misaligned superintelligence | 0.3 to 10% | mid | 5 | cannot touch | no |
+| Misaligned superintelligence | 0.3 to 5% | mid | 5 | cannot touch | no |
 | AI-enabled concentration of power | no credible forecast | mid | 4 | soften | a lot |
 | Gradual disempowerment | no credible forecast | mid | 4 | largely defend | a little |
 | Quantum break of Bitcoin and encryption | 51 to 90% that the machine exists | mid | 2 | largely defend | no |
@@ -71,11 +71,13 @@ what exposure will mean [@iasr2026]. The IMF's managing director called AI "like
 labor market" for new entrants at Davos in January 2026 [@fortune2026imf]. Anthropic's CEO wrote that AI
 could disrupt 50% of entry-level white-collar jobs over one to five years [@amodei2026adolescence].
 
-**Likelihood.** No forecast targets a national-scale employment shock directly, so we anchor on capability
-surveys. The 2024 AI Impacts survey (1,580 researchers, fielded December 2024) gives full automation of
-labor a 10% chance by 2035 and high-level machine intelligence a 50% chance by 2042 [@espai2024]. The
-Metaculus community median for general AI was September 2030 on 2026-10-29 [@agitracker2026]. That gives
-**10 to 60%** for a lasting, broad shock by 2051; the reasoning is in the data file.
+**Likelihood.** No forecast targets a national-scale employment shock directly, so the range is our
+judgment, informed by capability surveys. The 2024 AI Impacts survey (1,580 researchers, fielded December
+2024) gives full automation of labor a 10% chance by 2035 and high-level machine intelligence a 50% chance
+by 2042 [@espai2024]. That survey asks about feasibility, not adoption, so it bounds what AI could do, not
+whether a shock follows. The Metaculus community median for general AI was September 2030 on 2026-10-29
+[@agitracker2026]. We judge **10 to 60%** for a lasting, broad shock by 2051; the reasoning is in the data
+file.
 
 **Warning signs.** Unemployment rising among experienced workers (not only graduates) in exposed fields;
 AI-attributed layoffs rising for several quarters with falling openings; wage pressure spreading to trades.
@@ -310,9 +312,11 @@ International AI Safety Report 2026 concludes that current systems show early si
 capabilities but not at levels that would enable loss of control, and that models now regularly recognize
 when they are being tested [@iasr2026].
 
-**Likelihood.** **0.3 to 10%** by 2051 for extinction or permanent disempowerment, from the superforecaster
-figure at the low end to the researcher median at the high end. These are opinions, not calibrated
-forecasts, and they disagree by a factor of thirty.
+**Likelihood.** **0.3 to 5%** by 2051 for extinction or permanent disempowerment. The low end is the
+superforecasters' figure, for extinction alone, a narrower event. The high end is the researchers' median
+for the next 100 years, since a 25-year chance cannot be higher than a 100-year one; their mean answer
+would allow up to 17.5%. These are opinions, not calibrated forecasts, and they disagree by a factor of
+more than ten.
 
 **Village split.** Honestly: **a village cannot defend against a hostile superintelligence.** No bunker,
 island or mountain valley can. What it can do is narrower and still worth doing. It can reduce its
@@ -468,8 +472,8 @@ The same evidence that shows the risks shows the response working. Labs and gove
 threat reports, disrupt campaigns and share what they find [@anthropic2025gtg1002]
 [@anthropic2026threatsep]. Defenders are using the same models to find and fix vulnerabilities, with some
 reporting bug-finding rates more than ten times higher than before [@anthropic2026glasswingupdate]. Post-quantum standards exist, a
-migration deadline is set, and Bitcoin developers have a draft path [@nist2024pqc] [@helpnet2026ir8547]
-[@bip360]. Researchers disagree on how dangerous advanced AI is, but they agree it is uncertain, and 72%
+migration deadline is set, and Bitcoin developers have a draft first step, BIP-360, against long-exposure
+quantum attacks [@nist2024pqc] [@helpnet2026ir8547] [@bip360]. Researchers disagree on how dangerous advanced AI is, but they agree it is uncertain, and 72%
 favour giving more priority to research on reducing its risks [@espai2024].
 
 A village of 10 to 100 people cannot steer any of that. What it can do is be a place where people keep

@@ -1371,7 +1371,7 @@
     },
     "soil": {
       "score": 4,
-      "note": "A dissected plateau of limestone and dolomite with chert [@wiki2026ozarks]: rocky upland soils good for pasture, with richer creek bottoms. Gardens need building.",
+      "note": "A dissected plateau of limestone and dolomite, with some shale, sandstone and chert, where the soil of the higher plateaus is 'thin and poor', and less than a quarter of the region has been cleared for pasture and cropland [@wiki2026ozarks]. Gardens need building.",
       "sources": [
         "wiki2026ozarks"
       ]
@@ -1386,7 +1386,7 @@
     },
     "flood_landslide": {
       "score": 6,
-      "note": "Ozark County had 11 and Douglas 9 major disaster declarations since fiscal 2010, mostly storms and flash floods [@fema2026declarations]. Ridge and bench sites are safe; hollows and low-water crossings are not.",
+      "note": "Ozark County had 11 and Douglas 9 major disaster declarations since fiscal 2010, mostly severe storms with flooding [@fema2026declarations]. Ridge and bench sites are safe; hollows and low-water crossings are not.",
       "sources": [
         "fema2026declarations"
       ]
@@ -1400,17 +1400,20 @@
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 7,
-      "note": "Streams have 'baseflows sustained by many seeps and springs' [@wiki2026ozarks], but karst lets surface water vanish and wells must go deep; droughts are projected to intensify [@noaa2025mo].",
+      "note": "Streams have 'baseflows sustained by many seeps and springs' [@wiki2026ozarks], but this is karst: surface water enters the aquifer through sinkholes and solution channels, so springs are 'susceptible to contamination', as when a sinkhole under the West Plains sewage lagoon sent sewage to a spring 36 miles away in 1978 [@usgs1997ha730d] [@modnr2026sinkholes]; droughts are projected to grow more intense [@noaa2025mo].",
       "sources": [
         "wiki2026ozarks",
+        "usgs1997ha730d",
+        "modnr2026sinkholes",
         "noaa2025mo"
       ]
     },
     "water_rights": {
       "score": 9,
-      "note": "Riparian. Only a 'major water user' of 100,000 gallons a day or more must register [@morev2026majorwater].",
+      "note": "Only a 'major water user', one able to withdraw 100,000 gallons a day or more, must register [@morev2026majorwater] [@morev2026majorwaterreg].",
       "sources": [
-        "morev2026majorwater"
+        "morev2026majorwater",
+        "morev2026majorwaterreg"
       ]
     },
     "hydro_permit": {
@@ -1424,16 +1427,17 @@
     },
     "building": {
       "score": 9,
-      "note": "Only first and second class counties may adopt a building code, and since 2001 only after a public vote [@morev2026buildingcode]; these small counties have no building code (county class not separately verified).",
+      "note": "Only first and second class counties may adopt a building code, and one with no code by August 28, 2001 only after a public vote [@morev2026buildingcode]. Whether these small counties have adopted one is to be confirmed with each county clerk (county class not separately verified).",
       "sources": [
         "morev2026buildingcode"
       ]
     },
     "density_legal": {
       "score": 9,
-      "note": "Second and third class counties may plan and zone only 'after approval by vote of the people' [@morev2026zoning]. East Wind, founded in Ozark County in 1974, grew from 11 to over 30 members quickly and still operates [@eastwind2026history].",
+      "note": "Second and third class counties may adopt a county plan, and regulate density and land use, only 'after approval by vote of the people' [@morev2026zoning] [@morev2026countyzoning]. East Wind, founded in Ozark County in 1974, grew from 11 to over 30 members quickly and still operates [@eastwind2026history].",
       "sources": [
         "morev2026zoning",
+        "morev2026countyzoning",
         "eastwind2026history"
       ]
     },
@@ -1484,17 +1488,17 @@
     },
     "privacy_local": null,
     "strengths": [
-      "No building code and zoning only by public vote",
+      "Building codes and county zoning only after a public vote",
       "A living intentional community precedent (East Wind, since 1974)",
       "Cheap land with springs and creeks (median about 4,600 USD/acre)",
       "Low property tax and permissive water rules",
       "Dams under 35 feet outside state dam safety rules"
     ],
     "weaknesses": [
-      "Frequent flash-flood disaster declarations",
-      "Karst: deep wells and vanishing surface water",
+      "Frequent storm and flood disaster declarations",
+      "Karst: sinkholes carry surface water, and any sewage in it, to springs",
       "Hot summers and intensifying drought",
-      "Rocky, cherty upland soils",
+      "Thin, poor upland soils",
       "Hospital 40 km away"
     ],
     "confidence": "medium",

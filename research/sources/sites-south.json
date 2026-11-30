@@ -1781,11 +1781,11 @@
     "authors": "Department of Home Affairs (Australia)",
     "publisher": "Department of Home Affairs (Australia)",
     "date": null,
-    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/investor-retirement-405",
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/repealed-visas/investor-retirement-visa-subclass-405",
     "doi": null,
     "type": "government",
     "accessed": "2026-11-30",
-    "note": "Closed to new applicants."
+    "note": "Closed to new applicants. On 2026-11-30 the old listing URL returned 404 and the page sat under Home Affairs' 'Repealed Visas'."
   },
   {
     "key": "homeaffairs2026v410",
@@ -1793,11 +1793,11 @@
     "authors": "Department of Home Affairs (Australia)",
     "publisher": "Department of Home Affairs (Australia)",
     "date": null,
-    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/retirement-410",
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/repealed-visas/subclass-410",
     "doi": null,
     "type": "government",
     "accessed": "2026-11-30",
-    "note": "Closed to new applicants."
+    "note": "'For existing holders and their partners ... Not open to new applicants.' Listed under Home Affairs' 'Repealed Visas' (the old listing URL returned 404 on 2026-11-30)."
   },
   {
     "key": "homeaffairs2026v482",
@@ -3057,7 +3057,7 @@
     "doi": null,
     "type": "government",
     "accessed": "2026-11-30",
-    "note": "Index definition, 100 = national average."
+    "note": "CONEAT groups are rated by productive capacity in beef, mutton and wool, as 'un índice relativo a la capacidad productiva media del país, a la que corresponde el índice 100'."
   },
   {
     "key": "mic2026chiikiokoshijp",
@@ -6550,5 +6550,17 @@
     "type": "paper",
     "accessed": "2026-11-30",
     "note": "Per-country values from the Supplementary Information PDF (https://static-content.springer.com/esm/art%3A10.1038%2Fs43016-022-00573-0/MediaObjects/43016_2022_573_MOESM1_ESM.pdf): Table S2 (% change in Year 2 calorie production from maize, rice, soybean, spring wheat and marine fish, by soot case) and Tables S4 to S9 (millions starving in Year 2 by livestock and trade case). No per-country table of total food calories per capita is published; that appears only as maps (Fig. 4). The OSF data deposit (https://osf.io/yrbse/) holds model inputs only."
+  },
+  {
+    "key": "impo2009dec394uy",
+    "title": "Decreto 394/009 Reglamentación de la Ley 18.250, Ley de Migraciones",
+    "authors": "Poder Ejecutivo",
+    "publisher": "IMPO",
+    "date": "2009-08-24",
+    "url": "https://www.impo.com.uy/bases/decretos/394-2009",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-11-30",
+    "note": "Art. 4: permanent residence for a foreigner with 'el propósito de establecerse en forma definitiva' who shows a criminal record certificate, a health card and means of living: a job offer, registered self-employment, documents as a businessperson, or, for a retiree, pensioner or rentier, that 'sus ingresos le permitan solventar sus gastos en el país'. No amount is set."
   }
 ]

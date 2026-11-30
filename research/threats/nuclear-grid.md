@@ -31,8 +31,10 @@ every candidate region and the fallout model's parameters) and `data/threats/nuc
 - **Nuclear winter is real enough to plan for and uncertain enough to argue about.** In the most
   cited model, a US-Russia war that burns cities leaves near-total starvation in Canada, the Nordic
   and Alpine countries and Japan if trade stops, but almost none in Australia, Iceland or (while it
-  keeps its livestock) New Zealand [@xia2022si]. Los Alamos and Livermore find far less smoke, and
-  the National Academies (2025) could not settle the question [@nasem2025environmental].
+  keeps its livestock) New Zealand [@xia2022si]. Modelling a regional war, Los Alamos found far less
+  smoke reaching the stratosphere, and Livermore found the same only at low fuel loads
+  [@reisner2018climate] [@wagman2020multiscale]; the National Academies (2025) could not settle the
+  question [@nasem2025environmental].
 - **High geomagnetic latitude raises solar storm risk to the grid tenfold or more.** Alaska, Yukon,
   Iceland, the Faroes, Scandinavia and the Scottish Highlands sit at 60 to 70 degrees geomagnetic
   latitude, where the NERC benchmark field is ten times its value at 40 degrees or below

@@ -103,7 +103,7 @@
       "axis": "resilience",
       "basis": "computed",
       "rule": "Distance to the nearest tier 1 or 2 target (edge of a missile field): 0 at 30 km or less, 10 at 400 km or more, linear between.",
-      "weight": 2.83,
+      "weight": 2.84,
       "drivers": [
         {
           "threat": "nuclear-large-exchange",
@@ -121,7 +121,7 @@
       "axis": "resilience",
       "basis": "computed",
       "rule": "10 x exp(-E / 2), where E sums each target's weight x exp(-distance / the 510 km caution distance) x a Gaussian, 45 degrees wide, in the angle between the target and the direction the upper-level wind comes from (data/inputs/fallout.json).",
-      "weight": 2.83,
+      "weight": 2.84,
       "drivers": [
         {
           "threat": "nuclear-large-exchange",
@@ -139,7 +139,7 @@
       "axis": "resilience",
       "basis": "computed",
       "rule": "Distance to the nearest metropolitan area over 500,000: 0 at 50 km, 10 at 300 km.",
-      "weight": 5.87,
+      "weight": 5.83,
       "drivers": [
         {
           "threat": "nuclear-large-exchange",
@@ -147,7 +147,7 @@
         },
         {
           "threat": "bio-natural-pandemic",
-          "share": 5.4286
+          "share": 5.1429
         },
         {
           "threat": "nuclear-limited-use",
@@ -169,7 +169,7 @@
       "axis": "resilience",
       "basis": "both",
       "rule": "Everyone living within 200 km, from the GHS-POP 1 km population grid for 2025, on a log scale (10 at 20,000 or fewer, 0 at 20 million or more, the size of the largest metropolitan regions), averaged with local population density on a log scale (10 at 2 per km2 or fewer, 0 at 200 or more).",
-      "weight": 5.66,
+      "weight": 5.62,
       "drivers": [
         {
           "threat": "nuclear-large-exchange",
@@ -177,7 +177,7 @@
         },
         {
           "threat": "bio-natural-pandemic",
-          "share": 5.4286
+          "share": 5.1429
         },
         {
           "threat": "bio-engineered-epidemic",
@@ -249,7 +249,7 @@
       "axis": "resilience",
       "basis": "researched",
       "rule": "Researched score.",
-      "weight": 3.91,
+      "weight": 3.93,
       "drivers": [
         {
           "threat": "regional-climate-2075",
@@ -271,7 +271,7 @@
       "axis": "resilience",
       "basis": "researched",
       "rule": "Researched score.",
-      "weight": 3.64,
+      "weight": 3.66,
       "drivers": [
         {
           "threat": "regional-climate-2075",
@@ -289,7 +289,7 @@
       "axis": "resilience",
       "basis": "computed",
       "rule": "10 in a country whose only borders are the sea (New Zealand, Australia, Iceland, the Faroes, Japan); 5 on an island reached only by sea in a country with land borders; 3 on an island with a land border or a fixed link to a continent; 0 on a continent.",
-      "weight": 8.32,
+      "weight": 8.29,
       "drivers": [
         {
           "threat": "nuclear-winter",
@@ -301,7 +301,7 @@
         },
         {
           "threat": "bio-natural-pandemic",
-          "share": 5.4286
+          "share": 5.1429
         },
         {
           "threat": "bio-engineered-epidemic",
@@ -333,7 +333,7 @@
       "axis": "resilience",
       "basis": "researched",
       "rule": "Researched score from projections, with the 2050 model change shown alongside.",
-      "weight": 6.89,
+      "weight": 6.91,
       "drivers": [
         {
           "threat": "regional-climate-2075",
@@ -359,7 +359,7 @@
       "axis": "resilience",
       "basis": "researched",
       "rule": "Country food calorie change in the 150 Tg case (Xia et al. 2022): 10 x (1 + change / 100), held between 0 and 10.",
-      "weight": 6.96,
+      "weight": 7,
       "drivers": [
         {
           "threat": "nuclear-winter",
@@ -389,7 +389,7 @@
       "axis": "resilience",
       "basis": "both",
       "rule": "Researched water score averaged with annual precipitation (0 at 300 mm, 10 at 1,200 mm).",
-      "weight": 18.42,
+      "weight": 18.49,
       "drivers": [
         {
           "threat": "bio-antimicrobial-resistance",
@@ -419,7 +419,7 @@
       "axis": "resilience",
       "basis": "both",
       "rule": "Growing degree days above 5 C (0 at 600, 10 at 2,200), averaged with the researched soil score.",
-      "weight": 15.8,
+      "weight": 15.79,
       "drivers": [
         {
           "threat": "nuclear-winter",
@@ -431,7 +431,7 @@
         },
         {
           "threat": "bio-natural-pandemic",
-          "share": 5.4286
+          "share": 5.1429
         },
         {
           "threat": "regional-eruption-ashfall",
@@ -449,7 +449,7 @@
       "axis": "resilience",
       "basis": "computed",
       "rule": "Relief within 20 km x annual precipitation (m) on a log scale: 0 at 50, 10 at 2,000.",
-      "weight": 3.74,
+      "weight": 3.75,
       "drivers": [
         {
           "threat": "solar-storm-carrington",
@@ -489,11 +489,11 @@
       "axis": "resilience",
       "basis": "researched",
       "rule": "WJP Rule of Law Index: 0 at 0.45, 10 at 0.90.",
-      "weight": 5.37,
+      "weight": 5.31,
       "drivers": [
         {
           "threat": "bio-natural-pandemic",
-          "share": 5.4286
+          "share": 5.1429
         },
         {
           "threat": "bio-engineered-epidemic",
@@ -519,11 +519,11 @@
       "axis": "resilience",
       "basis": "researched",
       "rule": "World Bank WGI estimate: 0 at -0.5, 10 at 1.5.",
-      "weight": 3.9,
+      "weight": 3.85,
       "drivers": [
         {
           "threat": "bio-natural-pandemic",
-          "share": 5.4286
+          "share": 5.1429
         },
         {
           "threat": "bio-engineered-epidemic",
@@ -905,17 +905,17 @@
       ],
       "confidence": "medium",
       "strengths": [
-        "No building code and zoning only by public vote",
+        "Building codes and county zoning only after a public vote",
         "A living intentional community precedent (East Wind, since 1974)",
         "Cheap land with springs and creeks (median about 4,600 USD/acre)",
         "Low property tax and permissive water rules",
         "Dams under 35 feet outside state dam safety rules"
       ],
       "weaknesses": [
-        "Frequent flash-flood disaster declarations",
-        "Karst: deep wells and vanishing surface water",
+        "Frequent storm and flood disaster declarations",
+        "Karst: sinkholes carry surface water, and any sewage in it, to springs",
         "Hot summers and intensifying drought",
-        "Rocky, cherty upland soils",
+        "Thin, poor upland soils",
         "Hospital 40 km away"
       ]
     },
@@ -928,7 +928,7 @@
       "lon": -55.24,
       "why_considered": "Stable democracy, easy residency, food exporter, no targets",
       "rank": 2,
-      "resilience": 6.32,
+      "resilience": 6.33,
       "feasibility": 6.98,
       "overall": 6.64,
       "gated": null,
@@ -1158,7 +1158,7 @@
         "Shallow, drought-prone sierra soils; good soil only in valleys",
         "Recurring droughts (2020 to 2023) and Santa Lucía basin deficit in 2026",
         "Rural land is barred from residential subdivision; a cluster needs recategorisation",
-        "Little head for micro-hydro and no small hydro precedent",
+        "No small hydro scheme found in Uruguay to learn from",
         "National homicide rate about 10 per 100,000, higher than Argentina's"
       ]
     },
@@ -1171,7 +1171,7 @@
       "lon": -80.09,
       "why_considered": "National Radio Quiet Zone, low density, water",
       "rank": 3,
-      "resilience": 5.79,
+      "resilience": 5.8,
       "feasibility": 7.46,
       "overall": 6.58,
       "gated": null,
@@ -1425,7 +1425,7 @@
       "gated": null,
       "variant_ranks": [
         4,
-        9,
+        10,
         2,
         2,
         1,
@@ -2155,7 +2155,7 @@
       "rank": 7,
       "resilience": 5.73,
       "feasibility": 7.05,
-      "overall": 6.35,
+      "overall": 6.36,
       "gated": null,
       "variant_ranks": [
         7,
@@ -2406,7 +2406,7 @@
       "gated": null,
       "variant_ranks": [
         8,
-        10,
+        9,
         8,
         8,
         8,
@@ -4139,7 +4139,7 @@
       "lon": -116.32,
       "why_considered": "The best-known self-reliance destination in the inland Northwest",
       "rank": 15,
-      "resilience": 5.46,
+      "resilience": 5.47,
       "feasibility": 7.08,
       "overall": 6.22,
       "gated": null,
@@ -4392,9 +4392,9 @@
       "lon": -71.3,
       "why_considered": "No income or sales tax, forests, Free State culture",
       "rank": 16,
-      "resilience": 5.43,
+      "resilience": 5.44,
       "feasibility": 7.09,
-      "overall": 6.2,
+      "overall": 6.21,
       "gated": null,
       "variant_ranks": [
         16,
@@ -4639,7 +4639,7 @@
       "lon": -82.3,
       "why_considered": "Mountains, water, long season",
       "rank": 17,
-      "resilience": 5.26,
+      "resilience": 5.27,
       "feasibility": 7.23,
       "overall": 6.17,
       "gated": null,
@@ -5127,6 +5127,249 @@
       ]
     },
     {
+      "id": "us-tn-cumberland",
+      "name": "Cumberland Plateau, Tennessee",
+      "country": "US",
+      "group": "nae",
+      "lat": 35.95,
+      "lon": -85.03,
+      "why_considered": "Long season, cheap land, no income tax",
+      "rank": 19,
+      "resilience": 4.75,
+      "feasibility": 7.45,
+      "overall": 5.95,
+      "gated": null,
+      "variant_ranks": [
+        19,
+        18,
+        28,
+        22,
+        31,
+        7,
+        14,
+        27,
+        15,
+        24
+      ],
+      "scores": {
+        "nuclear_distance": 1.07,
+        "fallout_upwind": 1.53,
+        "city_distance": 2,
+        "isolation": 3.02,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 7,
+        "wildfire": 6,
+        "geomagnetic": 10,
+        "climate_2075": 5,
+        "nuclear_winter_food": 0.03,
+        "water": 8,
+        "growing": 7,
+        "hydro": 3.35,
+        "solar": 8.04,
+        "rule_of_law": 5.11,
+        "political_stability": 1,
+        "privacy": 4,
+        "island": 0,
+        "residency": 10,
+        "foreign_land": 9,
+        "land_cost": 3.75,
+        "building": 6,
+        "density_legal": 6,
+        "water_rights": 8,
+        "hydro_permit": 4,
+        "property_rights": 8.12,
+        "tax": 8,
+        "community": 6,
+        "healthcare": 9,
+        "resupply": 9,
+        "firearms": 9
+      },
+      "filled": [],
+      "facts": {
+        "id": "us-tn-cumberland",
+        "country": "US",
+        "lat": 35.95,
+        "lon": -85.03,
+        "city_500k_km": 100,
+        "pop_within_200km": 7070545,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 1918,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 44.9,
+        "relief_20km_m": 121,
+        "precip_mm": 1422,
+        "gdd5": 3274,
+        "solar_kwh_m2_day": 4.29,
+        "wind_from_deg": 269,
+        "pop_density": 24.7,
+        "land_cost_usd_acre": 8385.5,
+        "researched": {
+          "soil": 4,
+          "wildfire": 6,
+          "flood_landslide": 7,
+          "tsunami": 10,
+          "water": 6,
+          "water_rights": 8,
+          "hydro_permit": 4,
+          "building": 6,
+          "density_legal": 6,
+          "tax": 8,
+          "firearms": 9,
+          "community": 6,
+          "resupply": 9,
+          "healthcare": 9,
+          "climate_2075": 5
+        },
+        "wjp_rule_of_law": 0.68,
+        "wgi_political_stability": -0.3,
+        "ipri_property_rights": 7.655,
+        "nuclear_winter_food_pct": -99.7,
+        "country_scores": {
+          "privacy": 4,
+          "residency": 10,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "us-y12",
+        "name": "Y-12 National Security Complex, Oak Ridge",
+        "km": 69
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Atlanta",
+            "country": "United States of America",
+            "population": 4506000,
+            "km": 253
+          },
+          "city_500k": {
+            "name": "Knoxville",
+            "country": "United States of America",
+            "population": 655400,
+            "km": 100
+          },
+          "city_100k": {
+            "name": "Chattanooga",
+            "country": "United States of America",
+            "population": 257589,
+            "km": 100
+          },
+          "town_10k": {
+            "name": "Oak Ridge",
+            "country": "United States of America",
+            "population": 33556,
+            "km": 69
+          },
+          "pop_within_100km": 946545,
+          "pop_within_200km": 2405684,
+          "major_highway_km": 3,
+          "secondary_highway_km": 0,
+          "corridor_km": 0
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Carrizozo",
+            "country": "United States",
+            "km": 1918,
+            "last_eruption": -3250,
+            "type": "Pyroclastic cone(s)"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Chichon, El",
+            "km": 2220,
+            "last_eruption": 1982
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": null
+        },
+        "relief": {
+          "elevation_m": 561,
+          "relief_20km_m": 121,
+          "relief_sd_m": 22,
+          "land_fraction": 1,
+          "geomagnetic_lat": 44.9
+        },
+        "climate": {
+          "temp_mean_c": 13.4,
+          "temp_coldest_month_c": 1.3,
+          "temp_warmest_month_c": 24.1,
+          "temp_min_coldest_c": -18,
+          "temp_max_warmest_c": 41,
+          "precip_mm": 1422,
+          "precip_driest_month_mm": 90,
+          "solar_kwh_m2_day": 4.29,
+          "solar_worst_month_kwh_m2_day": 2.04,
+          "gdd5": 3274,
+          "hdd18": 2269,
+          "frost_free_months": 4,
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 263162,
+          "pop_100km": 1658633,
+          "pop_200km": 7070545
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "us-whiteman",
+          "name": "Whiteman AFB (B-2A, weapons storage)",
+          "km": 814,
+          "share": 0.344
+        },
+        {
+          "id": "us-barksdale",
+          "name": "Barksdale AFB (B-52H, Global Strike Command, weapons storage)",
+          "km": 876,
+          "share": 0.317
+        },
+        {
+          "id": "us-fort-campbell",
+          "name": "Fort Campbell (101st Airborne)",
+          "km": 244,
+          "share": 0.282
+        },
+        {
+          "id": "us-warren-field",
+          "name": "F. E. Warren AFB Minuteman III field (90th Missile Wing)",
+          "km": 1638,
+          "share": 0.272
+        },
+        {
+          "id": "us-redstone",
+          "name": "Redstone Arsenal (Missile Defense Agency, Army Materiel Command)",
+          "km": 208,
+          "share": 0.209
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "No income tax and very low property tax",
+        "A 189-bed hospital and town in Crossville",
+        "Long growing season",
+        "County opt-out from residential building standards",
+        "Permitless carry"
+      ],
+      "weaknesses": [
+        "Higher land prices (median about 9,000 USD/acre in listings)",
+        "Thin sandstone soils",
+        "TVA approval for any dam on the plateau's streams",
+        "Flashy streams and intensifying droughts",
+        "Opt-out status of each county unverified"
+      ]
+    },
+    {
       "id": "se-jamtland",
       "name": "Jamtland, Sweden",
       "country": "SE",
@@ -5134,13 +5377,13 @@
       "lat": 63.18,
       "lon": 14.64,
       "why_considered": "Very low density, hydro, total-defence culture",
-      "rank": 19,
-      "resilience": 5.65,
+      "rank": 20,
+      "resilience": 5.64,
       "feasibility": 6.27,
       "overall": 5.95,
       "gated": null,
       "variant_ranks": [
-        19,
+        20,
         17,
         26,
         20,
@@ -5149,7 +5392,7 @@
         22,
         22,
         17,
-        24
+        25
       ],
       "scores": {
         "nuclear_distance": 6.14,
@@ -5374,13 +5617,13 @@
       "lat": 46.2,
       "lon": -116,
       "why_considered": "Low density, farmland on the Camas Prairie, rivers",
-      "rank": 20,
+      "rank": 21,
       "resilience": 5.14,
       "feasibility": 6.89,
       "overall": 5.95,
       "gated": null,
       "variant_ranks": [
-        20,
+        21,
         22,
         20,
         19,
@@ -5389,7 +5632,7 @@
         20,
         25,
         16,
-        25
+        26
       ],
       "scores": {
         "nuclear_distance": 4.64,
@@ -5617,249 +5860,6 @@
         "Only critical access hospitals within 40 km; a larger hospital about 1.5 hours away",
         "No town of 5,000 within an hour",
         "Salmon and steelhead waters make hydro permitting harder"
-      ]
-    },
-    {
-      "id": "us-tn-cumberland",
-      "name": "Cumberland Plateau, Tennessee",
-      "country": "US",
-      "group": "nae",
-      "lat": 35.95,
-      "lon": -85.03,
-      "why_considered": "Long season, cheap land, no income tax",
-      "rank": 21,
-      "resilience": 4.74,
-      "feasibility": 7.45,
-      "overall": 5.95,
-      "gated": null,
-      "variant_ranks": [
-        21,
-        18,
-        28,
-        23,
-        32,
-        7,
-        14,
-        27,
-        15,
-        26
-      ],
-      "scores": {
-        "nuclear_distance": 1.07,
-        "fallout_upwind": 1.53,
-        "city_distance": 2,
-        "isolation": 3.02,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 7,
-        "wildfire": 6,
-        "geomagnetic": 10,
-        "climate_2075": 5,
-        "nuclear_winter_food": 0.03,
-        "water": 8,
-        "growing": 7,
-        "hydro": 3.35,
-        "solar": 8.04,
-        "rule_of_law": 5.11,
-        "political_stability": 1,
-        "privacy": 4,
-        "island": 0,
-        "residency": 10,
-        "foreign_land": 9,
-        "land_cost": 3.75,
-        "building": 6,
-        "density_legal": 6,
-        "water_rights": 8,
-        "hydro_permit": 4,
-        "property_rights": 8.12,
-        "tax": 8,
-        "community": 6,
-        "healthcare": 9,
-        "resupply": 9,
-        "firearms": 9
-      },
-      "filled": [],
-      "facts": {
-        "id": "us-tn-cumberland",
-        "country": "US",
-        "lat": 35.95,
-        "lon": -85.03,
-        "city_500k_km": 100,
-        "pop_within_200km": 7070545,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 1918,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 44.9,
-        "relief_20km_m": 121,
-        "precip_mm": 1422,
-        "gdd5": 3274,
-        "solar_kwh_m2_day": 4.29,
-        "wind_from_deg": 269,
-        "pop_density": 24.7,
-        "land_cost_usd_acre": 8385.5,
-        "researched": {
-          "soil": 4,
-          "wildfire": 6,
-          "flood_landslide": 7,
-          "tsunami": 10,
-          "water": 6,
-          "water_rights": 8,
-          "hydro_permit": 4,
-          "building": 6,
-          "density_legal": 6,
-          "tax": 8,
-          "firearms": 9,
-          "community": 6,
-          "resupply": 9,
-          "healthcare": 9,
-          "climate_2075": 5
-        },
-        "wjp_rule_of_law": 0.68,
-        "wgi_political_stability": -0.3,
-        "ipri_property_rights": 7.655,
-        "nuclear_winter_food_pct": -99.7,
-        "country_scores": {
-          "privacy": 4,
-          "residency": 10,
-          "foreign_land": 9
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "us-y12",
-        "name": "Y-12 National Security Complex, Oak Ridge",
-        "km": 69
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Atlanta",
-            "country": "United States of America",
-            "population": 4506000,
-            "km": 253
-          },
-          "city_500k": {
-            "name": "Knoxville",
-            "country": "United States of America",
-            "population": 655400,
-            "km": 100
-          },
-          "city_100k": {
-            "name": "Chattanooga",
-            "country": "United States of America",
-            "population": 257589,
-            "km": 100
-          },
-          "town_10k": {
-            "name": "Oak Ridge",
-            "country": "United States of America",
-            "population": 33556,
-            "km": 69
-          },
-          "pop_within_100km": 946545,
-          "pop_within_200km": 2405684,
-          "major_highway_km": 3,
-          "secondary_highway_km": 0,
-          "corridor_km": 0
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Carrizozo",
-            "country": "United States",
-            "km": 1918,
-            "last_eruption": -3250,
-            "type": "Pyroclastic cone(s)"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Chichon, El",
-            "km": 2220,
-            "last_eruption": 1982
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": null
-        },
-        "relief": {
-          "elevation_m": 561,
-          "relief_20km_m": 121,
-          "relief_sd_m": 22,
-          "land_fraction": 1,
-          "geomagnetic_lat": 44.9
-        },
-        "climate": {
-          "temp_mean_c": 13.4,
-          "temp_coldest_month_c": 1.3,
-          "temp_warmest_month_c": 24.1,
-          "temp_min_coldest_c": -18,
-          "temp_max_warmest_c": 41,
-          "precip_mm": 1422,
-          "precip_driest_month_mm": 90,
-          "solar_kwh_m2_day": 4.29,
-          "solar_worst_month_kwh_m2_day": 2.04,
-          "gdd5": 3274,
-          "hdd18": 2269,
-          "frost_free_months": 4,
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 263162,
-          "pop_100km": 1658633,
-          "pop_200km": 7070545
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "us-whiteman",
-          "name": "Whiteman AFB (B-2A, weapons storage)",
-          "km": 814,
-          "share": 0.344
-        },
-        {
-          "id": "us-barksdale",
-          "name": "Barksdale AFB (B-52H, Global Strike Command, weapons storage)",
-          "km": 876,
-          "share": 0.317
-        },
-        {
-          "id": "us-fort-campbell",
-          "name": "Fort Campbell (101st Airborne)",
-          "km": 244,
-          "share": 0.282
-        },
-        {
-          "id": "us-warren-field",
-          "name": "F. E. Warren AFB Minuteman III field (90th Missile Wing)",
-          "km": 1638,
-          "share": 0.272
-        },
-        {
-          "id": "us-redstone",
-          "name": "Redstone Arsenal (Missile Defense Agency, Army Materiel Command)",
-          "km": 208,
-          "share": 0.209
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "No income tax and very low property tax",
-        "A 189-bed hospital and town in Crossville",
-        "Long growing season",
-        "County opt-out from residential building standards",
-        "Permitless carry"
-      ],
-      "weaknesses": [
-        "Higher land prices (median about 9,000 USD/acre in listings)",
-        "Thin sandstone soils",
-        "TVA approval for any dam on the plateau's streams",
-        "Flashy streams and intensifying droughts",
-        "Opt-out status of each county unverified"
       ]
     },
     {
@@ -6362,13 +6362,13 @@
       "lon": -51.18,
       "why_considered": "Temperate highland farming",
       "rank": 24,
-      "resilience": 5.58,
+      "resilience": 5.6,
       "feasibility": 6.05,
-      "overall": 5.81,
+      "overall": 5.82,
       "gated": null,
       "variant_ranks": [
         24,
-        27,
+        26,
         23,
         29,
         43,
@@ -6607,15 +6607,15 @@
       "lon": 171.8,
       "why_considered": "Farmland, snowmelt rivers, east of the Alps",
       "rank": 25,
-      "resilience": 7.13,
+      "resilience": 7.12,
       "feasibility": 4.68,
-      "overall": 5.78,
+      "overall": 5.77,
       "gated": null,
       "variant_ranks": [
         25,
         34,
         17,
-        22,
+        23,
         13,
         41,
         37,
@@ -6852,7 +6852,7 @@
       "lon": 146.1,
       "why_considered": "Rich basalt soils, rain, island state",
       "rank": 26,
-      "resilience": 8.24,
+      "resilience": 8.25,
       "feasibility": 4,
       "overall": 5.74,
       "gated": "density_legal",
@@ -6860,7 +6860,7 @@
         26,
         40,
         16,
-        26,
+        25,
         21,
         40,
         41,
@@ -7101,7 +7101,7 @@
         27,
         23,
         32,
-        25,
+        26,
         15,
         27,
         21,
@@ -7358,7 +7358,7 @@
         30,
         39,
         27,
-        30,
+        29,
         28,
         29
       ],
@@ -8349,16 +8349,16 @@
       "lon": -72,
       "why_considered": "Small-farm culture, town-meeting democracy, water",
       "rank": 32,
-      "resilience": 5.23,
+      "resilience": 5.24,
       "feasibility": 6,
-      "overall": 5.6,
+      "overall": 5.61,
       "gated": "density_legal",
       "variant_ranks": [
         32,
         25,
         38,
         34,
-        42,
+        41,
         17,
         31,
         34,
@@ -8588,257 +8588,6 @@
       ]
     },
     {
-      "id": "us-or-wallowa",
-      "name": "Wallowa County, Oregon",
-      "country": "US",
-      "group": "naw",
-      "lat": 45.43,
-      "lon": -117.28,
-      "why_considered": "Remote ranching valley, snowmelt water",
-      "rank": 33,
-      "resilience": 5.22,
-      "feasibility": 5.98,
-      "overall": 5.59,
-      "gated": null,
-      "variant_ranks": [
-        33,
-        29,
-        34,
-        32,
-        31,
-        26,
-        32,
-        35,
-        27,
-        35
-      ],
-      "scores": {
-        "nuclear_distance": 5.82,
-        "fallout_upwind": 2.96,
-        "city_distance": 10,
-        "isolation": 7.25,
-        "seismic": 10,
-        "volcanic": 8.36,
-        "tsunami": 10,
-        "flood_landslide": 7,
-        "wildfire": 4,
-        "geomagnetic": 7.36,
-        "climate_2075": 7,
-        "nuclear_winter_food": 0.03,
-        "water": 5.47,
-        "growing": 6.17,
-        "hydro": 8.08,
-        "solar": 7.27,
-        "rule_of_law": 5.11,
-        "political_stability": 1,
-        "privacy": 4,
-        "island": 0,
-        "residency": 10,
-        "foreign_land": 9,
-        "land_cost": 5.48,
-        "building": 5,
-        "density_legal": 3,
-        "water_rights": 5,
-        "hydro_permit": 4,
-        "property_rights": 8.12,
-        "tax": 5,
-        "community": 6,
-        "healthcare": 3,
-        "resupply": 4,
-        "firearms": 6
-      },
-      "filled": [],
-      "facts": {
-        "id": "us-or-wallowa",
-        "country": "US",
-        "lat": 45.43,
-        "lon": -117.28,
-        "city_500k_km": 418,
-        "pop_within_200km": 897245,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 254,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 51.6,
-        "relief_20km_m": 1508,
-        "precip_mm": 654,
-        "gdd5": 1614,
-        "solar_kwh_m2_day": 4.09,
-        "wind_from_deg": 271,
-        "pop_density": 0.92,
-        "land_cost_usd_acre": 4660,
-        "researched": {
-          "soil": 6,
-          "wildfire": 4,
-          "flood_landslide": 7,
-          "tsunami": 10,
-          "water": 7,
-          "water_rights": 5,
-          "hydro_permit": 4,
-          "building": 5,
-          "density_legal": 3,
-          "tax": 5,
-          "firearms": 6,
-          "community": 6,
-          "resupply": 4,
-          "healthcare": 3,
-          "climate_2075": 7
-        },
-        "wjp_rule_of_law": 0.68,
-        "wgi_political_stability": -0.3,
-        "ipri_property_rights": 7.655,
-        "nuclear_winter_food_pct": -99.7,
-        "country_scores": {
-          "privacy": 4,
-          "residency": 10,
-          "foreign_land": 9
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "us-fairchild",
-        "name": "Fairchild AFB (KC-135 tankers)",
-        "km": 245
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Portland",
-            "country": "United States of America",
-            "population": 1875000,
-            "km": 421
-          },
-          "city_500k": {
-            "name": "Vancouver",
-            "country": "United States of America",
-            "population": 525802,
-            "km": 418
-          },
-          "city_100k": {
-            "name": "Kennewick",
-            "country": "United States of America",
-            "population": 102504,
-            "km": 168
-          },
-          "town_10k": {
-            "name": "La Grande",
-            "country": "United States of America",
-            "population": 15004,
-            "km": 64
-          },
-          "pop_within_100km": 15004,
-          "pop_within_200km": 287375,
-          "major_highway_km": 60,
-          "secondary_highway_km": 67,
-          "corridor_km": 60
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Jordan Craters",
-            "country": "United States",
-            "km": 254,
-            "last_eruption": -1250,
-            "type": "Volcanic field"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "St. Helens",
-            "km": 389,
-            "last_eruption": 2008
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 2,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": {
-            "mag": 6.5,
-            "place": "Stanley, Idaho",
-            "year": 2020
-          }
-        },
-        "relief": {
-          "elevation_m": 1140,
-          "relief_20km_m": 1508,
-          "relief_sd_m": 293,
-          "land_fraction": 1,
-          "geomagnetic_lat": 51.6
-        },
-        "climate": {
-          "temp_mean_c": 6.6,
-          "temp_coldest_month_c": -4,
-          "temp_warmest_month_c": 19.5,
-          "temp_min_coldest_c": -25.8,
-          "temp_max_warmest_c": 39,
-          "precip_mm": 654,
-          "precip_driest_month_mm": 11,
-          "solar_kwh_m2_day": 4.09,
-          "solar_worst_month_kwh_m2_day": 1.13,
-          "gdd5": 1614,
-          "hdd18": 4239,
-          "frost_free_months": 2,
-          "proj_2050_dT_c": 1.38,
-          "proj_2050_dT_spread_c": [
-            1.33,
-            1.48
-          ],
-          "proj_2050_dP_pct": 1.5,
-          "proj_2050_dP_spread_pct": [
-            -5.8,
-            8
-          ]
-        },
-        "population": {
-          "pop_50km": 10055,
-          "pop_100km": 65757,
-          "pop_200km": 897245
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "us-bangor",
-          "name": "Naval Base Kitsap-Bangor (Ohio SSBNs, SWFPAC)",
-          "km": 487,
-          "share": 0.593
-        },
-        {
-          "id": "us-portland-city",
-          "name": "Portland (city)",
-          "km": 421,
-          "share": 0.219
-        },
-        {
-          "id": "us-jblm",
-          "name": "Joint Base Lewis-McChord",
-          "km": 443,
-          "share": 0.177
-        },
-        {
-          "id": "us-seattle-city",
-          "name": "Seattle (city)",
-          "km": 454,
-          "share": 0.158
-        },
-        {
-          "id": "us-puget-sound",
-          "name": "Puget Sound Naval Shipyard, Bremerton",
-          "km": 474,
-          "share": 0.156
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Lowest density of the four regions (0.9 people/km2) and genuine remoteness",
-        "Snowmelt water and a 15,000 gpd exempt well cover village domestic use",
-        "Lower wildfire risk than southwest Oregon or Trinity (92nd percentile vs 99th)",
-        "Climate change likely lengthens a short growing season"
-      ],
-      "weaknesses": [
-        "Oregon EFU and forest zoning: one dwelling per resource parcel, clustering only in rural residential zones",
-        "Statewide building code and DEQ rules apply everywhere",
-        "Only critical access hospitals within an hour; full hospital in Lewiston",
-        "Single road out (OR 82); small labor and supply base"
-      ]
-    },
-    {
       "id": "us-wa-olympic",
       "name": "Olympic Peninsula, Washington (Dungeness and Elwha valleys)",
       "country": "US",
@@ -8846,22 +8595,22 @@
       "lat": 48.07,
       "lon": -123.25,
       "why_considered": "Wet maritime climate, water, isolation",
-      "rank": 34,
+      "rank": 33,
       "resilience": 4.98,
       "feasibility": 6.27,
       "overall": 5.59,
       "gated": null,
       "variant_ranks": [
-        34,
+        33,
         28,
         36,
-        37,
+        36,
         40,
         21,
         29,
         36,
         45,
-        36
+        35
       ],
       "scores": {
         "nuclear_distance": 0.33,
@@ -9089,6 +8838,257 @@
         "Salmon streams almost everywhere make micro-hydro permitting hard; small applications have waited decades",
         "Cascadia and North Olympic fault earthquake hazard, tsunami on the coasts",
         "Access depends on US 101, cut by Lake Crescent slides, and on the Hood Canal floating bridge or ferries"
+      ]
+    },
+    {
+      "id": "us-or-wallowa",
+      "name": "Wallowa County, Oregon",
+      "country": "US",
+      "group": "naw",
+      "lat": 45.43,
+      "lon": -117.28,
+      "why_considered": "Remote ranching valley, snowmelt water",
+      "rank": 34,
+      "resilience": 5.22,
+      "feasibility": 5.98,
+      "overall": 5.59,
+      "gated": null,
+      "variant_ranks": [
+        34,
+        29,
+        34,
+        32,
+        32,
+        26,
+        32,
+        35,
+        27,
+        36
+      ],
+      "scores": {
+        "nuclear_distance": 5.82,
+        "fallout_upwind": 2.96,
+        "city_distance": 10,
+        "isolation": 7.25,
+        "seismic": 10,
+        "volcanic": 8.36,
+        "tsunami": 10,
+        "flood_landslide": 7,
+        "wildfire": 4,
+        "geomagnetic": 7.36,
+        "climate_2075": 7,
+        "nuclear_winter_food": 0.03,
+        "water": 5.47,
+        "growing": 6.17,
+        "hydro": 8.08,
+        "solar": 7.27,
+        "rule_of_law": 5.11,
+        "political_stability": 1,
+        "privacy": 4,
+        "island": 0,
+        "residency": 10,
+        "foreign_land": 9,
+        "land_cost": 5.48,
+        "building": 5,
+        "density_legal": 3,
+        "water_rights": 5,
+        "hydro_permit": 4,
+        "property_rights": 8.12,
+        "tax": 5,
+        "community": 6,
+        "healthcare": 3,
+        "resupply": 4,
+        "firearms": 6
+      },
+      "filled": [],
+      "facts": {
+        "id": "us-or-wallowa",
+        "country": "US",
+        "lat": 45.43,
+        "lon": -117.28,
+        "city_500k_km": 418,
+        "pop_within_200km": 897245,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 254,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 51.6,
+        "relief_20km_m": 1508,
+        "precip_mm": 654,
+        "gdd5": 1614,
+        "solar_kwh_m2_day": 4.09,
+        "wind_from_deg": 271,
+        "pop_density": 0.92,
+        "land_cost_usd_acre": 4660,
+        "researched": {
+          "soil": 6,
+          "wildfire": 4,
+          "flood_landslide": 7,
+          "tsunami": 10,
+          "water": 7,
+          "water_rights": 5,
+          "hydro_permit": 4,
+          "building": 5,
+          "density_legal": 3,
+          "tax": 5,
+          "firearms": 6,
+          "community": 6,
+          "resupply": 4,
+          "healthcare": 3,
+          "climate_2075": 7
+        },
+        "wjp_rule_of_law": 0.68,
+        "wgi_political_stability": -0.3,
+        "ipri_property_rights": 7.655,
+        "nuclear_winter_food_pct": -99.7,
+        "country_scores": {
+          "privacy": 4,
+          "residency": 10,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "us-fairchild",
+        "name": "Fairchild AFB (KC-135 tankers)",
+        "km": 245
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Portland",
+            "country": "United States of America",
+            "population": 1875000,
+            "km": 421
+          },
+          "city_500k": {
+            "name": "Vancouver",
+            "country": "United States of America",
+            "population": 525802,
+            "km": 418
+          },
+          "city_100k": {
+            "name": "Kennewick",
+            "country": "United States of America",
+            "population": 102504,
+            "km": 168
+          },
+          "town_10k": {
+            "name": "La Grande",
+            "country": "United States of America",
+            "population": 15004,
+            "km": 64
+          },
+          "pop_within_100km": 15004,
+          "pop_within_200km": 287375,
+          "major_highway_km": 60,
+          "secondary_highway_km": 67,
+          "corridor_km": 60
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Jordan Craters",
+            "country": "United States",
+            "km": 254,
+            "last_eruption": -1250,
+            "type": "Volcanic field"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "St. Helens",
+            "km": 389,
+            "last_eruption": 2008
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 2,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": {
+            "mag": 6.5,
+            "place": "Stanley, Idaho",
+            "year": 2020
+          }
+        },
+        "relief": {
+          "elevation_m": 1140,
+          "relief_20km_m": 1508,
+          "relief_sd_m": 293,
+          "land_fraction": 1,
+          "geomagnetic_lat": 51.6
+        },
+        "climate": {
+          "temp_mean_c": 6.6,
+          "temp_coldest_month_c": -4,
+          "temp_warmest_month_c": 19.5,
+          "temp_min_coldest_c": -25.8,
+          "temp_max_warmest_c": 39,
+          "precip_mm": 654,
+          "precip_driest_month_mm": 11,
+          "solar_kwh_m2_day": 4.09,
+          "solar_worst_month_kwh_m2_day": 1.13,
+          "gdd5": 1614,
+          "hdd18": 4239,
+          "frost_free_months": 2,
+          "proj_2050_dT_c": 1.38,
+          "proj_2050_dT_spread_c": [
+            1.33,
+            1.48
+          ],
+          "proj_2050_dP_pct": 1.5,
+          "proj_2050_dP_spread_pct": [
+            -5.8,
+            8
+          ]
+        },
+        "population": {
+          "pop_50km": 10055,
+          "pop_100km": 65757,
+          "pop_200km": 897245
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "us-bangor",
+          "name": "Naval Base Kitsap-Bangor (Ohio SSBNs, SWFPAC)",
+          "km": 487,
+          "share": 0.593
+        },
+        {
+          "id": "us-portland-city",
+          "name": "Portland (city)",
+          "km": 421,
+          "share": 0.219
+        },
+        {
+          "id": "us-jblm",
+          "name": "Joint Base Lewis-McChord",
+          "km": 443,
+          "share": 0.177
+        },
+        {
+          "id": "us-seattle-city",
+          "name": "Seattle (city)",
+          "km": 454,
+          "share": 0.158
+        },
+        {
+          "id": "us-puget-sound",
+          "name": "Puget Sound Naval Shipyard, Bremerton",
+          "km": 474,
+          "share": 0.156
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Lowest density of the four regions (0.9 people/km2) and genuine remoteness",
+        "Snowmelt water and a 15,000 gpd exempt well cover village domestic use",
+        "Lower wildfire risk than southwest Oregon or Trinity (92nd percentile vs 99th)",
+        "Climate change likely lengthens a short growing season"
+      ],
+      "weaknesses": [
+        "Oregon EFU and forest zoning: one dwelling per resource parcel, clustering only in rural residential zones",
+        "Statewide building code and DEQ rules apply everywhere",
+        "Only critical access hospitals within an hour; full hospital in Lewiston",
+        "Single road out (OR 82); small labor and supply base"
       ]
     },
     {
@@ -9343,17 +9343,17 @@
       "rank": 36,
       "resilience": 5.96,
       "feasibility": 5.18,
-      "overall": 5.56,
+      "overall": 5.55,
       "gated": null,
       "variant_ranks": [
         36,
-        26,
+        27,
         41,
-        36,
+        37,
         39,
         25,
         39,
-        29,
+        30,
         39,
         37
       ],
@@ -9839,9 +9839,9 @@
       "lon": -7.5,
       "why_considered": "Easy residency, cheap land, mild climate",
       "rank": 38,
-      "resilience": 5.02,
+      "resilience": 5.03,
       "feasibility": 6.03,
-      "overall": 5.5,
+      "overall": 5.51,
       "gated": null,
       "variant_ranks": [
         38,
@@ -10583,12 +10583,12 @@
       "rank": 41,
       "resilience": 5.24,
       "feasibility": 5.7,
-      "overall": 5.47,
+      "overall": 5.46,
       "gated": null,
       "variant_ranks": [
         41,
         33,
-        42,
+        43,
         40,
         34,
         34,
@@ -11076,7 +11076,7 @@
       "lon": -135.06,
       "why_considered": "Very low density, road-linked to Southeast Alaska",
       "rank": 43,
-      "resilience": 4.81,
+      "resilience": 4.8,
       "feasibility": 5.87,
       "overall": 5.31,
       "gated": null,
@@ -11335,7 +11335,7 @@
         41,
         45,
         44,
-        41,
+        42,
         36,
         42,
         41,
@@ -11582,7 +11582,7 @@
       "variant_ranks": [
         45,
         46,
-        43,
+        42,
         45,
         45,
         49,
@@ -12315,7 +12315,7 @@
       "lon": -4.4,
       "why_considered": "Very low density, water, hydro",
       "rank": 48,
-      "resilience": 5.5,
+      "resilience": 5.51,
       "feasibility": 4,
       "overall": 4.69,
       "gated": "residency",

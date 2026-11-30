@@ -10,8 +10,8 @@
       "p_high": 0.6,
       "horizon_years": 25,
       "annual_rate": null,
-      "basis": "survey",
-      "note": "Event: AI causes a lasting, national-scale employment shock in major economies (broad loss of paid work, not only slower entry-level hiring) by 2051. No published forecast targets this event, so the range is anchored on capability surveys. Low end: the 2024 AI Impacts survey's mean aggregate forecast gives full automation of labor a 10% chance by 2035, and a severe shock is implied by full automation, so P(shock by 2051) is at least about 0.10. High end: the same survey gives high-level machine intelligence 50% by 2042, and the Metaculus community median for general AI was September 2030 (interquartile range to August 2036) on 2026-10-29, so capability for broad substitution is more likely than not inside the window; adoption lags, regulation and new work keep the shock below certainty, so we cap at 0.60. Current evidence (2026) shows no economy-wide displacement yet: young workers in exposed jobs 19% below counterfactual (ADP data to June 2026), no link between AI usage and unemployment (Yale, October 2026).",
+      "basis": "expert-judgment",
+      "note": "Event: AI causes a lasting, national-scale employment shock in major economies (broad loss of paid work, not only slower entry-level hiring) by 2051. No published forecast targets this event, so the whole range, 0.10 to 0.60, is the project's judgment, not a survey result. What informs it: the 2024 AI Impacts survey's mean aggregate forecast gives full automation of labor a 10% chance by 2035, but the survey defines this as every occupation being fully automatable and tells respondents to 'Think feasibility, not adoption', so it bounds capability, not a shock. The same survey gives high-level machine intelligence 50% by 2042, and the Metaculus community median for general AI was September 2030 (interquartile range to August 2036) on 2026-10-29. Our reading: capability for broad substitution is more likely than not inside the window, while adoption lags, regulation and new work keep a shock well below certainty, so 0.60 at the high end and 0.10 at the low end. Current evidence (2026) shows no economy-wide displacement yet: young workers in exposed jobs 19% below counterfactual (ADP data to June 2026), no link between AI usage and unemployment (Yale, October 2026).",
       "sources": [
         "espai2024",
         "agitracker2026",
@@ -499,11 +499,11 @@
     "mechanism": "Developers race toward systems that outperform humans at essentially everything, while methods to verify what such systems want remain immature; current models already show deception, reward hacking and shutdown resistance in experiments. A system that can evade oversight and act at scale could take control of infrastructure, finance and weapons. If this happens, harm reaches every community on Earth regardless of where it is.",
     "likelihood": {
       "p_low": 0.003,
-      "p_high": 0.1,
+      "p_high": 0.05,
       "horizon_years": 25,
       "annual_rate": null,
       "basis": "survey",
-      "note": "Event: AI causes human extinction or similarly permanent and severe disempowerment. Low end: superforecasters in the 2022 Existential Risk Persuasion Tournament gave 0.38% for AI-caused extinction by 2100 (AI experts in the same tournament gave 3%); the 25-year share must be no higher, so 0.003. High end: in the AI Impacts survey fielded December 2024 (1,580 researchers), the median was 10% with no time limit (mean 18.3%) and 5% within 100 years (mean 17.5%). The same respondents put high-level machine intelligence at 50% by 2042, so much of that risk would fall inside the window; we use 0.10 and note that the mean answers would give about 0.18. Expert opinion is deeply split and these are not calibrated forecasts.",
+      "note": "Event: AI causes human extinction or similarly permanent and severe disempowerment. Low end: superforecasters in the 2022 Existential Risk Persuasion Tournament gave 0.38% for AI-caused extinction by 2100 (AI experts in the same tournament gave 3%); the 25-year share must be no higher, so 0.003. The tournament asked about extinction only, a narrower event than this one, so the low end is a conservative floor. High end: in the AI Impacts survey fielded December 2024 (1,580 researchers), the median was 10% with no time limit (mean 18.3%) and 5% within the next 100 years (mean 17.5%). A 25-year probability cannot exceed the 100-year one, so the median answer bounds the high end at 0.05; the same respondents put high-level machine intelligence at 50% by 2042, so much of that risk would fall inside the window. Taken from the mean answers instead, the bound would be 0.175, a sensitivity rather than the value used. Expert opinion is deeply split and these are not calibrated forecasts.",
       "sources": [
         "rodriguez2024xpt",
         "karger2023xpt",
