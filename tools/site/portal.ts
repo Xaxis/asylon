@@ -1,0 +1,318 @@
+// Drives the members portal end to end in a real browser, against a running local server whose
+// sign-in mail goes to MAIL_DIR (never a real inbox) and whose OWNER_EMAILS is the test steward:
+//
+//   OWNER_EMAILS=test-steward@example.com pnpm dev      (in another terminal)
+//   node --env-file=.env tools/site/portal.ts
+//
+// Signs in a fresh member, completes every first step, signs one agreement by name and one with a
+// Bitcoin key it generates, pledges and withdraws, is moved along by the steward, seals and stamps
+// a ledger batch through the cron route, checks a receipt independently, and deletes both test
+// accounts. Every page visited is checked with axe and photographed at phone and desk widths.
+import { randomBytes } from "node:crypto";
+import { mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { addressFromPrivateKey, signMessage } from "@orangecheck/bip322";
+import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
+import { verifyReceipt } from "../../model/src/merkle.ts";
+import { parseDetachedFile } from "../../model/src/ots.ts";
+import { axeViolations, fails } from "../lib/axe.ts";
+import { CHROMIUM_ARGS } from "../lib/chromium.ts";
+
+const ORIGIN = process.env.ORIGIN ?? "http://localhost:4610";
+const MAIL_DIR = process.env.MAIL_DIR;
+const CRON_SECRET = process.env.CRON_SECRET;
+const STEWARD = "test-steward@example.com";
+const SHOTS = process.env.SHOTS ?? join(process.env.TMPDIR ?? "/tmp", "asylon-portal-shots");
+if (!MAIL_DIR || !CRON_SECRET)
+  throw new Error("MAIL_DIR and CRON_SECRET must be set (node --env-file=.env).");
+mkdirSync(SHOTS, { recursive: true });
+
+const member = `portal-test-${Date.now()}@example.com`;
+const problems: string[] = [];
+let step = 0;
+
+function ok(what: string) {
+  step++;
+  console.log(`ok ${step} ${what}`);
+}
+function check(cond: unknown, what: string): asserts cond {
+  if (!cond) throw new Error(`FAILED: ${what}`);
+  ok(what);
+}
+
+async function audit(page: Page, name: string) {
+  for (const v of (await axeViolations(page)).filter(fails))
+    problems.push(`${name}: ${v.id} (${v.impact}) ${v.targets.join(", ")}`);
+  await page.screenshot({
+    path: join(SHOTS, `${name}-${page.viewportSize()?.width}.png`),
+    fullPage: true,
+  });
+}
+
+/** Both widths, both themes for the key pages. */
+async function look(ctx: BrowserContext, path: string, name: string) {
+  for (const width of [390, 1440]) {
+    const page = await ctx.newPage();
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${ORIGIN}${path}`);
+    const sideways = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    if (sideways > 0) problems.push(`${name} at ${width}: scrolls sideways by ${sideways}px`);
+    await audit(page, name);
+    await page.close();
+  }
+}
+
+function latestCode(email: string, after: number): string {
+  for (let i = 0; i < 40; i++) {
+    const files = readdirSync(MAIL_DIR as string)
+      .filter((f) => f.endsWith(`-${email}.txt`))
+      .map((f) => join(MAIL_DIR as string, f))
+      .filter((f) => statSync(f).mtimeMs >= after)
+      .sort();
+    const last = files.at(-1);
+    if (last) {
+      const code = /^\s{4}(\d{6})$/m.exec(readFileSync(last, "utf8"))?.[1];
+      if (code) return code;
+    }
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+  }
+  throw new Error(`No sign-in mail for ${email}`);
+}
+
+async function signIn(
+  browser: Browser,
+  email: string,
+): Promise<{ ctx: BrowserContext; page: Page }> {
+  const ctx = await browser.newContext({ baseURL: ORIGIN, acceptDownloads: true });
+  const page = await ctx.newPage();
+  await page.goto("/signin");
+  await page.getByLabel("Email").fill(email);
+  const sent = Date.now() - 1000;
+  await page.getByRole("button", { name: "Email me a code" }).click();
+  await page.getByLabel("Code").waitFor();
+  await page.getByLabel("Code").fill(latestCode(email, sent));
+  await page.waitForURL(/\/members/);
+  return { ctx, page };
+}
+
+async function submit(page: Page, button: string, expect: RegExp) {
+  const messages = ".form-ok, .form-error, [role=status], [role=alert]";
+  // Mark what is already on the page, so only a message this click produces counts.
+  await page.locator(messages).evaluateAll((els) => {
+    for (const el of els) el.setAttribute("data-seen", "");
+  });
+  await page.getByRole("button", { name: button, exact: true }).click();
+  // Some actions answer in place, some (signing) redirect to a page that says what happened.
+  const msg = page.locator(`:is(${messages}):not([data-seen])`).filter({ hasText: /\S/ }).first();
+  await msg.waitFor({ timeout: 20_000 });
+  const text = (await msg.textContent()) ?? "";
+  check(expect.test(text), `${button}: "${text.trim()}"`);
+}
+
+const browser = await chromium.launch({ args: CHROMIUM_ARGS });
+try {
+  // A new member.
+  const { ctx, page } = await signIn(browser, member);
+  check(page.url().endsWith("/members/welcome"), "a new member lands on the welcome page");
+  await audit(page, "welcome");
+
+  await page.goto("/members/profile");
+  await page.getByLabel("Name you go by").fill("Portal Test");
+  await page.getByLabel("Where you live, roughly").fill("Test Valley");
+  await page.getByLabel("Country").fill("Testland");
+  await page
+    .getByLabel("Why you are here")
+    .fill("Testing the portal end to end, as a member would use it, every step.");
+  await page.getByLabel(/Show my name, region/).check();
+  await submit(page, "Save profile", /^Saved\.$/);
+
+  await page.goto("/members/skills");
+  await page.getByLabel("Market gardening").selectOption("2");
+  await page.getByLabel("Amateur radio").selectOption("3");
+  await submit(page, "Save skills", /Saved 2 skills/);
+
+  await page.goto("/members/agreements/letter-of-intent");
+  await page.getByLabel(/I have read/).check();
+  await submit(page, "Sign", /now a correspondent/);
+
+  // A Bitcoin key, generated here, proven by BIP-322.
+  const key = randomBytes(32);
+  const address = addressFromPrivateKey(key, "p2wpkh");
+  await page.goto("/members/keys");
+  await page.getByLabel("A Bitcoin address you control").fill(address);
+  const challenge = (await page.locator("pre.statement").textContent()) ?? "";
+  check(challenge.includes(address), "the key challenge names the address");
+  await page
+    .getByLabel("The signature it gives you")
+    .fill(signMessage(address, `${challenge}x`, key));
+  await submit(page, "Prove this key", /doesn't match/);
+  await page.getByLabel("The signature it gives you").fill(signMessage(address, challenge, key));
+  await submit(page, "Prove this key", /^Proven\./);
+
+  // The code of conduct, signed with that key.
+  await page.goto("/members/agreements/code-of-conduct");
+  await page.getByText("Also sign with a Bitcoin key").click();
+  const statement = (await page.locator("pre.statement").first().textContent()) ?? "";
+  check(
+    statement.startsWith("Asylon signature") && statement.includes("Name: Portal Test"),
+    "the statement names the signer",
+  );
+  await page.getByLabel("Address").selectOption(address);
+  await page.getByLabel("Signature (base64)").fill(signMessage(address, statement, key));
+  await page.getByLabel(/I have read/).check();
+  await submit(page, "Sign", /^Signed\./);
+
+  await page.goto("/members/pledges");
+  await page.getByLabel("What").selectOption("capital_usd");
+  await page.getByLabel("Amount").fill("50000");
+  await page.getByLabel("Conditions (optional)").fill("If twenty households commit.");
+  await submit(page, "Record pledge", /^Recorded\./);
+  await page.getByLabel("What").selectOption("labor");
+  await page.getByLabel("Amount").fill("20");
+  await submit(page, "Record pledge", /^Recorded\./);
+  await page.reload();
+  await page.getByRole("row", { name: /Work/ }).getByRole("button", { name: "Withdraw" }).click();
+  await page
+    .getByRole("row", { name: /Work/ })
+    .locator(".tag", { hasText: /^Withdrawn/ })
+    .waitFor();
+  check(
+    (await page
+      .getByRole("row", { name: /Capital/ })
+      .getByRole("button", { name: "Withdraw" })
+      .count()) === 1,
+    "a pledge is withdrawn and the other stays active",
+  );
+
+  await page.goto("/members/phase-0");
+  await page.getByLabel(/Know your neighbours/).check();
+  await page.getByLabel(/Take a first aid course/).check();
+  await submit(page, "Save progress", /^Saved\. 2 of \d+ done\.$/);
+
+  await page.goto("/members");
+  check(
+    (await page.locator(".steps li[data-done]").count()) === 5,
+    "all five first steps show as done",
+  );
+
+  // The steward moves the member along and posts a notice.
+  const steward = await signIn(browser, STEWARD);
+  await steward.page.goto("/members/stewards");
+  const row = steward.page.getByRole("row", { name: new RegExp(member.replace(/[.+]/g, "\\$&")) });
+  await row.locator("summary").click();
+  await row.getByLabel("New stage").selectOption("candidate");
+  await row.getByLabel("Note").fill("Visited and invited, in the test.");
+  await row.getByRole("button", { name: "Move" }).click();
+  await row.getByText("Moved.").waitFor();
+  ok("the steward moves the member to candidate");
+  await steward.page.getByLabel("Title").fill("Test notice");
+  await steward.page
+    .getByLabel("Notice", { exact: true })
+    .fill("This notice exists only during the portal test.");
+  await submit(steward.page, "Post notice", /^Posted\.$/);
+  await audit(steward.page, "stewards");
+
+  await page.goto("/members");
+  check((await page.getByText("Test notice").count()) > 0, "the member sees the steward's notice");
+  check(
+    (await page.locator(".stage-track li[data-state=now]").textContent())?.includes("Candidate"),
+    "the member's path shows candidate",
+  );
+
+  // The nightly run: seal and stamp.
+  const cron = await fetch(`${ORIGIN}/api/cron/daily`, {
+    headers: { authorization: `Bearer ${CRON_SECRET}` },
+  });
+  const ran = (await cron.json()) as {
+    sealed?: { id: string; root: string; leafCount: number };
+    stamped?: { calendars: string[] };
+  };
+  check(
+    cron.status === 200 && ran.sealed && ran.sealed.leafCount >= 7,
+    `cron sealed a batch of ${ran.sealed?.leafCount} entries`,
+  );
+  check(
+    (ran.stamped?.calendars.length ?? 0) >= 2,
+    `at least two calendars stamped it (${ran.stamped?.calendars.join(", ")})`,
+  );
+  const unauth = await fetch(`${ORIGIN}/api/cron/daily`, {
+    headers: { authorization: "Bearer wrong" },
+  });
+  check(unauth.status === 401, "the cron route refuses a wrong secret");
+
+  // A receipt, checked without the server.
+  await page.goto("/members/receipts");
+  check((await page.locator("tbody tr").count()) >= 7, "the receipts page lists every record");
+  const download = page.waitForEvent("download");
+  await page
+    .getByRole("row", { name: /Signed code-of-conduct/ })
+    .getByRole("link", { name: "Receipt" })
+    .click();
+  const receipt = JSON.parse(readFileSync((await (await download).path()) as string, "utf8"));
+  check(
+    verifyReceipt(receipt).ok,
+    "the receipt verifies: record and salt give the leaf, the path gives the root",
+  );
+  check(receipt.root === ran.sealed?.root, "the receipt's root is the sealed batch's root");
+  check(
+    parseDetachedFile(Buffer.from(receipt.ots, "base64")).digest.toString("hex") === receipt.root,
+    "the receipt's OpenTimestamps proof commits to that root",
+  );
+  const forged = { ...receipt, record: { ...receipt.record, name: "Someone Else" } };
+  check(!verifyReceipt(forged).ok, "a receipt with an altered record fails");
+  const ots = await fetch(`${ORIGIN}/api/ledger/${receipt.batch}.ots`);
+  check(
+    ots.status === 200 && ots.headers.get("content-type") === "application/vnd.opentimestamps.v1",
+    "the batch proof downloads publicly",
+  );
+
+  // Pages, both widths.
+  for (const [path, name] of [
+    ["/members", "overview"],
+    ["/members/profile", "profile"],
+    ["/members/skills", "skills"],
+    ["/members/phase-0", "phase-0"],
+    ["/members/agreements", "agreements"],
+    ["/members/agreements/charter", "charter-sign"],
+    ["/members/pledges", "pledges"],
+    ["/members/keys", "keys"],
+    ["/members/receipts", "receipts"],
+    ["/members/directory", "directory"],
+    ["/members/account", "account"],
+  ] as const) {
+    await look(ctx, path, name);
+  }
+  ok("every portal page photographed and checked with axe at 390 and 1440");
+
+  // Another member cannot reach the steward page or someone else's receipt.
+  await page.goto("/members/stewards");
+  check(page.url().endsWith("/members"), "a member is sent away from the stewards page");
+  const other = await page.request.get(`/members/receipts/1`);
+  check(other.status() === 404, "a member can't download a receipt that isn't theirs");
+
+  // Leaving: both test accounts deleted through the page.
+  for (const [p, email] of [
+    [page, member],
+    [steward.page, STEWARD],
+  ] as const) {
+    await p.goto("/members/account");
+    await p.getByLabel("Type your email address to confirm").fill(email);
+    await p.getByRole("button", { name: "Delete my account" }).click();
+    await p.waitForURL(/\/\?goodbye=1$/);
+  }
+  ok("both test accounts deleted");
+  await page.goto("/members");
+  check(page.url().includes("/signin"), "a deleted member is signed out");
+} finally {
+  await browser.close();
+}
+
+if (problems.length) {
+  console.log(`\n${problems.length} problem(s):`);
+  for (const p of problems) console.log(`  ${p}`);
+  process.exitCode = 1;
+} else {
+  console.log(`\nall ${step} checks passed; shots in ${SHOTS}`);
+}

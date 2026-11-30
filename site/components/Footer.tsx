@@ -1,0 +1,63 @@
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+import { Mark } from "./Mark";
+
+export function Footer() {
+  const build = process.env.ASYLON_BUILD ?? "dev";
+  return (
+    <footer className="site-footer">
+      <div className="wrap footer-grid">
+        <div className="stack">
+          <div className="brand" style={{ fontSize: "1.15rem" }}>
+            <Mark size={20} /> <span>Asylon</span>
+          </div>
+          <p style={{ maxWidth: "30rem" }}>
+            From the Greek <em>asylon</em>, inviolable: the root of asylum. An open plan for a
+            village that no outside power, human or machine, can seize. Research, data and code are
+            public.
+          </p>
+          <p className="coord">
+            build {build} · <a href={SITE.repo}>source</a> · text CC BY 4.0 · code MIT
+          </p>
+        </div>
+        <ul aria-label="The plan">
+          <li>
+            <Link href="/threats">Threats</Link>
+          </li>
+          <li>
+            <Link href="/location">Location</Link>
+          </li>
+          <li>
+            <Link href="/village">Village</Link>
+          </li>
+          <li>
+            <Link href="/roadmap">Roadmap</Link>
+          </li>
+          <li>
+            <Link href="/roadmap/phase-0">Phase 0 checklist</Link>
+          </li>
+        </ul>
+        <ul aria-label="Taking part">
+          <li>
+            <Link href="/charter">Charter</Link>
+          </li>
+          <li>
+            <Link href="/treasury">Treasury and agreements</Link>
+          </li>
+          <li>
+            <Link href="/ledger">Public ledger</Link>
+          </li>
+          <li>
+            <Link href="/research">Research and data</Link>
+          </li>
+          <li>
+            <Link href="/join">Join</Link>
+          </li>
+          <li>
+            <Link href="/members">Members</Link>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  );
+}

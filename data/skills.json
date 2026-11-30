@@ -1,0 +1,114 @@
+{
+  "note": "The capabilities a village needs, grouped by the system they keep running. Members rate themselves: 1 = some experience, 2 = competent without supervision, 3 = could teach it or do it professionally. How many people a village of a given size needs in each comes from the infrastructure model, not from this list.",
+  "levels": {
+    "1": "Some experience",
+    "2": "Competent on my own",
+    "3": "Could teach it, or do it professionally"
+  },
+  "groups": [
+    {
+      "id": "food",
+      "label": "Food",
+      "skills": [
+        { "id": "market-gardening", "label": "Market gardening", "why": "Most of a village's vegetables, intensively, on a few acres." },
+        { "id": "field-crops", "label": "Grain and field crops", "why": "Staple calories: grain, beans, potatoes, at field scale." },
+        { "id": "orchard", "label": "Orchards and perennials", "why": "Fruit, nuts and long-lived food that outlasts bad years." },
+        { "id": "livestock", "label": "Livestock husbandry", "why": "Small ruminants, poultry, dairy: care, breeding, slaughter." },
+        { "id": "seed-saving", "label": "Seed saving", "why": "Keeping open-pollinated varieties going without a supplier." },
+        { "id": "food-preservation", "label": "Food preservation", "why": "Canning, fermenting, drying, curing, cold storage." },
+        { "id": "greenhouse", "label": "Greenhouses and season extension", "why": "Food through winter and through a cold, dim year." },
+        { "id": "soil", "label": "Soil fertility and composting", "why": "Fertility without bought inputs." },
+        { "id": "cooking-scale", "label": "Cooking at scale", "why": "Feeding many from shared kitchens." }
+      ]
+    },
+    {
+      "id": "water",
+      "label": "Water and sanitation",
+      "skills": [
+        { "id": "water-systems", "label": "Wells, springs and water systems", "why": "Finding, protecting, pumping and storing water." },
+        { "id": "water-treatment", "label": "Water treatment and testing", "why": "Safe drinking water, tested, without a utility." },
+        { "id": "wastewater", "label": "Wastewater and composting toilets", "why": "Sanitation that protects the water and the soil." },
+        { "id": "plumbing", "label": "Plumbing", "why": "Pipes, fixtures, heaters and their repair." }
+      ]
+    },
+    {
+      "id": "energy",
+      "label": "Energy",
+      "skills": [
+        { "id": "electrical", "label": "Electrical work", "why": "Wiring, panels, protection, safety." },
+        { "id": "solar-pv", "label": "Solar power systems", "why": "Design, install and maintain photovoltaics." },
+        { "id": "batteries", "label": "Batteries and microgrids", "why": "Storage, inverters, and running an islanded grid." },
+        { "id": "micro-hydro", "label": "Micro-hydro", "why": "Steady power from a stream, where there is one." },
+        { "id": "wood-heat", "label": "Wood heat and biomass", "why": "Heat from the woodlot: stoves, boilers, firewood." },
+        { "id": "small-engines", "label": "Engines and generators", "why": "Keeping motors, pumps and backup generators running." }
+      ]
+    },
+    {
+      "id": "build",
+      "label": "Building and making",
+      "skills": [
+        { "id": "carpentry", "label": "Carpentry and framing", "why": "Homes, barns and repairs." },
+        { "id": "masonry", "label": "Masonry and concrete", "why": "Foundations, cisterns, ovens, earth-sheltered rooms." },
+        { "id": "welding", "label": "Welding and metalwork", "why": "Fabrication and repair of tools and machines." },
+        { "id": "machining", "label": "Machining", "why": "Making parts no one will ship." },
+        { "id": "heavy-equipment", "label": "Heavy equipment", "why": "Earthworks, roads, ponds, clearing." },
+        { "id": "forestry", "label": "Forestry and sawmilling", "why": "Timber from the land, safely felled and milled." },
+        { "id": "mechanics", "label": "Vehicle and farm machine repair", "why": "Tractors and vehicles kept going for decades." },
+        { "id": "textiles", "label": "Textiles and sewing", "why": "Clothing, repair, wool from fleece to garment." },
+        { "id": "leather-craft", "label": "Leather and other crafts", "why": "Boots, harness, and the useful arts." }
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "skills": [
+        { "id": "physician", "label": "Physician", "why": "Diagnosis, prescribing and minor surgery." },
+        { "id": "nursing", "label": "Nursing", "why": "Care, triage, chronic illness, long-term care." },
+        { "id": "emergency-medicine", "label": "EMT or paramedic", "why": "Trauma and emergencies far from a hospital." },
+        { "id": "midwifery", "label": "Midwifery", "why": "Safe births in a village of young families." },
+        { "id": "dentistry", "label": "Dentistry", "why": "Teeth fail whether or not there is a dentist in town." },
+        { "id": "pharmacy", "label": "Pharmacy", "why": "Medicines: storage, substitution, safe use." },
+        { "id": "mental-health", "label": "Mental health care", "why": "Counselling and care through hard times." },
+        { "id": "veterinary", "label": "Veterinary care", "why": "Animals, and the diseases that jump from them." },
+        { "id": "public-health", "label": "Public health and infection control", "why": "Quarantine, hygiene, outbreak response." },
+        { "id": "first-aid", "label": "Wilderness first aid", "why": "Everyone should have it." }
+      ]
+    },
+    {
+      "id": "systems",
+      "label": "Communications and systems",
+      "skills": [
+        { "id": "radio", "label": "Amateur radio", "why": "Communication when networks are down, licensed and lawful." },
+        { "id": "networking", "label": "Networking", "why": "The village's own network, links and mesh." },
+        { "id": "software", "label": "Software", "why": "Keeping the village's tools running and owned." },
+        { "id": "security", "label": "Computer security", "why": "Keys, privacy, and resisting intrusion." },
+        { "id": "electronics", "label": "Electronics repair", "why": "Fixing what can't be replaced." },
+        { "id": "bitcoin-ops", "label": "Bitcoin custody and nodes", "why": "Multisig, key ceremonies, running nodes." }
+      ]
+    },
+    {
+      "id": "people",
+      "label": "People and governance",
+      "skills": [
+        { "id": "teaching", "label": "Teaching", "why": "The village school: children and adults." },
+        { "id": "childcare", "label": "Childcare", "why": "Care that frees parents to work and children to thrive." },
+        { "id": "elder-care", "label": "Elder care", "why": "Dignity for the old and the frail." },
+        { "id": "facilitation", "label": "Facilitation", "why": "Meetings that decide well." },
+        { "id": "mediation", "label": "Mediation", "why": "Resolving conflict before it hardens." },
+        { "id": "law", "label": "Law", "why": "Entities, land, contracts, and staying lawful." },
+        { "id": "accounting", "label": "Accounting", "why": "Honest books, published." },
+        { "id": "music-arts", "label": "Music and the arts", "why": "Meaning, festival, and morale. Infrastructure too." }
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Safety",
+      "skills": [
+        { "id": "firefighting", "label": "Firefighting", "why": "Structure and wildland fire, as a volunteer brigade." },
+        { "id": "search-rescue", "label": "Search and rescue", "why": "Finding and carrying people out of rough country." },
+        { "id": "emergency-management", "label": "Emergency planning", "why": "Drills, stores, plans, and working with the county." },
+        { "id": "cbrn", "label": "Radiation and hazmat awareness", "why": "Measuring fallout and sheltering well." }
+      ]
+    }
+  ]
+}

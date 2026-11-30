@@ -4,9 +4,11 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Asylon's calculations: site scoring, capacity and costs. Pure functions over the sourced inputs in ../data, shared by scripts/ and the site.",
+  "description": "Asylon's calculations: site scoring, capacity, costs, and the ledger's Merkle tree and OpenTimestamps format. Pure functions; the index is safe in the browser, ./merkle and ./ots use node:crypto.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./merkle": "./src/merkle.ts",
+    "./ots": "./src/ots.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p .",

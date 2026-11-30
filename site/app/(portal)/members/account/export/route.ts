@@ -1,0 +1,40 @@
+import { apiViewer } from "@/server/auth/viewer";
+import { pg } from "@/server/db";
+
+export const dynamic = "force-dynamic";
+
+/** Everything Asylon holds about the member, as one JSON file. */
+export async function GET(req: Request) {
+  const viewer = await apiViewer(req);
+  if (viewer instanceof Response) return viewer;
+  const id = viewer.memberId;
+  const [member] = await pg()`select * from asylon.members where id = ${id}`;
+  const out = {
+    format: "asylon-export/1",
+    exported_at: new Date().toISOString(),
+    member,
+    stage_history:
+      await pg()`select from_stage, to_stage, at, note from asylon.stage_history where member_id = ${id} order by at`,
+    skills:
+      await pg()`select skill_id, level from asylon.member_skills where member_id = ${id} order by skill_id`,
+    checklist:
+      await pg()`select item_id, done_at from asylon.checklist where member_id = ${id} order by done_at`,
+    pledges: await pg()`select * from asylon.pledges where member_id = ${id} order by created_at`,
+    keys: await pg()`select address, network, label, challenge, signature, verified_at, revoked_at from asylon.keys where member_id = ${id}`,
+    signatures:
+      await pg()`select * from asylon.signatures where member_id = ${id} order by signed_at`,
+    ledger_entries:
+      await pg()`select seq, kind, record, salt, leaf, batch_id, created_at from asylon.ledger_entries where member_id = ${id} order by seq`,
+    sessions:
+      await pg()`select created_at, seen_at, user_agent, ip_prefix from asylon.sessions where member_id = ${id}`,
+    audit_log:
+      await pg()`select at, action, detail from asylon.audit_log where actor = ${viewer.email} order by at`,
+  };
+  return new Response(`${JSON.stringify(out, null, 2)}\n`, {
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "content-disposition": `attachment; filename="asylon-export-${new Date().toISOString().slice(0, 10)}.json"`,
+      "cache-control": "private, no-store",
+    },
+  });
+}

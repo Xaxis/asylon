@@ -1,0 +1,66 @@
+import path from "node:path";
+import type { NextConfig } from "next";
+
+// The repository root: the site reads research/ and data/ from it at build time, and it holds the
+// workspace lockfile.
+const repoRoot = path.join(import.meta.dirname, "..");
+const dev = process.env.NODE_ENV === "development";
+
+// Public pages are prerendered and take no input, so their policy cannot carry a per-request nonce:
+// Next inlines its hydration data, so scripts allow 'unsafe-inline' from this origin only. The
+// members portal and sign-in are rendered per request and get a nonce policy from proxy.ts
+// instead; two policies on one response would both apply, so the static one skips those paths.
+const STATIC_CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self'${dev ? " ws: wss:" : ""}`,
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  ...(dev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const common = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+];
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  // next dev would otherwise write an AGENTS.md into site/ on every start.
+  agentRules: false,
+  reactStrictMode: true,
+  // `next dev` builds into its own folder, so a `next build` cannot empty the directory a running
+  // dev server reads from.
+  distDir: dev ? ".next-dev" : ".next",
+  transpilePackages: ["@asylon/model"],
+  turbopack: { root: repoRoot },
+  outputFileTracingRoot: repoRoot,
+  outputFileTracingIncludes: { "/**": ["../data/**", "../research/**"] },
+  // Fetched datasets are inputs to scripts/, never read by the site.
+  outputFileTracingExcludes: { "/**": ["../data/raw/**"] },
+  // The commit a deploy was built from, printed in every page's head (tools/site/deploy.sh checks it).
+  env: { ASYLON_BUILD: process.env.ASYLON_BUILD?.trim() || "dev" },
+  async headers() {
+    return [
+      { source: "/:path*", headers: common },
+      {
+        source: "/((?!members|signin|api).*)",
+        headers: [{ key: "Content-Security-Policy", value: STATIC_CSP }],
+      },
+      {
+        source: "/(members|signin)(.*)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
+};
+
+export default nextConfig;

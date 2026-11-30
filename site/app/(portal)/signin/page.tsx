@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getViewer } from "@/server/auth/viewer";
+import { SignInForm } from "./SignInForm";
+
+export const metadata: Metadata = { title: "Sign in" };
+export const dynamic = "force-dynamic";
+
+function safeNext(next: string | string[] | undefined): string {
+  const n = Array.isArray(next) ? next[0] : next;
+  // Only same-origin paths under the portal: never "//evil.com" or "https://...".
+  return n?.startsWith("/members") && !n.startsWith("//") && !n.includes("\\") ? n : "/members";
+}
+
+export default async function SignInPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string | string[] }>;
+}) {
+  const next = safeNext((await searchParams).next);
+  if (await getViewer()) redirect(next);
+  return (
+    <section className="section">
+      <div className="wrap grid split" style={{ gap: "clamp(2rem, 6vw, 5rem)" }}>
+        <div className="stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
+          <p className="label">Members</p>
+          <h1 style={{ fontSize: "clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem)" }}>A quiet door in.</h1>
+          <p className="lede">
+            Membership starts as correspondence: a profile, the skills you bring, your own Phase 0
+            progress, and indications of what you might commit. Nothing here moves money.
+          </p>
+          <ul
+            className="muted"
+            style={{ paddingLeft: "1.1rem", margin: 0, display: "grid", gap: "0.4rem" }}
+          >
+            <li>
+              We store your email and what you choose to tell us. No trackers, no ads, no
+              third-party scripts.
+            </li>
+            <li>
+              Agreements you sign are hashed and anchored in Bitcoin, so neither side can quietly
+              rewrite them.
+            </li>
+            <li>You can download everything about you, and leave, at any time.</li>
+          </ul>
+        </div>
+        <div>
+          <SignInForm next={next} />
+        </div>
+      </div>
+    </section>
+  );
+}

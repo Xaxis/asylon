@@ -1,0 +1,94 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Markdown } from "@/components/Markdown";
+import { CopyButton } from "@/components/portal/CopyButton";
+import { SignForm } from "@/components/portal/SignForm";
+import { requireViewer } from "@/server/auth/viewer";
+import { pg } from "@/server/db";
+import { getMember } from "@/server/members";
+import { latestDoc, signaturesOf, splitHeader } from "@/server/register";
+import { signDocument } from "./actions";
+
+export const metadata: Metadata = { title: "Agreement" };
+export const dynamic = "force-dynamic";
+
+const fmt = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeStyle: "short",
+  timeZone: "UTC",
+});
+
+export default async function AgreementPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ signed?: string }>;
+}) {
+  const { id } = await params;
+  const just = (await searchParams).signed;
+  const viewer = await requireViewer();
+  const doc = await latestDoc(id);
+  if (!doc || doc.kind === "privacy") notFound();
+  const [member, sigs, keys] = await Promise.all([
+    getMember(viewer.memberId),
+    signaturesOf(viewer.memberId),
+    pg()<
+      { address: string }[]
+    >`select address from asylon.keys where member_id = ${viewer.memberId} and revoked_at is null order by verified_at`,
+  ]);
+  const signed = sigs.find((s) => s.doc_id === doc.id && s.doc_version === doc.version);
+  const { summary, body } = splitHeader(doc.body);
+  // Minute precision: the statement must be identical in the wallet and on the server.
+  const at = `${new Date().toISOString().slice(0, 16)}Z`;
+  return (
+    <>
+      <header>
+        <p className="label">
+          <Link href="/members/agreements">Agreements</Link> · version {doc.version}
+        </p>
+        <h1>{doc.title}</h1>
+        <p className="lede">{summary}</p>
+      </header>
+      <div className="hash-line">
+        <span className="label">SHA-256</span>
+        <code className="mono-break">{doc.sha256}</code>
+        <CopyButton text={doc.sha256} label="Copy hash" />
+      </div>
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be reachable by keyboard */}
+      <section className="document" tabIndex={0} aria-label={`${doc.title}, full text`}>
+        <Markdown source={body} references={false} />
+      </section>
+      {signed ? (
+        <section className="panel stack">
+          {just ? (
+            <p role="status" className="form-ok" style={{ fontSize: "1rem" }}>
+              {just === "promoted"
+                ? "Signed. You are now a correspondent: the directory and calls are open to you."
+                : "Signed. Your receipt will be anchored in Bitcoin with tonight's batch."}
+            </p>
+          ) : null}
+          <h2>You signed this version</h2>
+          <p style={{ margin: 0 }}>
+            On {fmt.format(signed.signed_at)} UTC
+            {signed.key_address ? `, also with the key ${signed.key_address}` : ""}.
+          </p>
+          <pre className="statement">{signed.statement}</pre>
+          <p style={{ margin: 0 }}>
+            <Link href="/members/receipts">See its ledger receipt</Link>
+          </p>
+        </section>
+      ) : (
+        <SignForm
+          action={signDocument}
+          doc={{ id: doc.id, version: doc.version, title: doc.title, sha256: doc.sha256 }}
+          memberId={viewer.memberId}
+          defaultName={member.display_name}
+          at={at}
+          keys={keys.map((k) => k.address)}
+        />
+      )}
+    </>
+  );
+}

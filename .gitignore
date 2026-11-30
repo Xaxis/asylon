@@ -25,6 +25,7 @@ data/raw/cache/
 # the site
 node_modules/
 .next/
+.next-dev/
 *.tsbuildinfo
 next-env.d.ts
 .vercel/

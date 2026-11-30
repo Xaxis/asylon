@@ -1,0 +1,97 @@
+import "server-only";
+import { randomBytes } from "node:crypto";
+import { STAGE_IDS, type Stage } from "@/lib/stages";
+import { audit } from "./audit";
+import { pg } from "./db";
+import { appendEntry } from "./ledger";
+
+export interface Member {
+  id: string;
+  email: string;
+  created_at: Date;
+  display_name: string;
+  stage: Stage;
+  stage_changed_at: Date;
+  home_region: string;
+  country: string;
+  household_adults: number;
+  household_children: number;
+  relocate_window: string;
+  phases: string[];
+  capital_band: string;
+  hours_per_month: number;
+  about: string;
+  directory_opt_in: boolean;
+  email_updates: boolean;
+}
+
+export const newId = (prefix: string) => `${prefix}_${randomBytes(9).toString("base64url")}`;
+
+export async function getMember(id: string): Promise<Member> {
+  const [m] = await pg()<Member[]>`select * from asylon.members where id = ${id}`;
+  if (!m) throw new Error("No such member.");
+  return m;
+}
+
+/** What a member has done so far, for the overview and for moving to correspondent. */
+export async function progress(memberId: string) {
+  const [row] = await pg()<
+    {
+      skills: number;
+      checklist: number;
+      pledges: number;
+      keys: number;
+      signed: string[];
+      entries: number;
+    }[]
+  >`
+    select
+      (select count(*) from asylon.member_skills where member_id = ${memberId}) as skills,
+      (select count(*) from asylon.checklist where member_id = ${memberId}) as checklist,
+      (select count(*) from asylon.pledges where member_id = ${memberId} and status = 'active') as pledges,
+      (select count(*) from asylon.keys where member_id = ${memberId} and revoked_at is null) as keys,
+      array(select doc_id from asylon.signatures where member_id = ${memberId} and revoked_at is null) as signed,
+      (select count(*) from asylon.ledger_entries where member_id = ${memberId}) as entries`;
+  return row ?? { skills: 0, checklist: 0, pledges: 0, keys: 0, signed: [], entries: 0 };
+}
+
+export function profileComplete(m: Member): boolean {
+  return m.display_name.trim() !== "" && m.home_region.trim() !== "" && m.about.trim().length >= 40;
+}
+
+/** Moves a member to a stage, with history, an audit line and a ledger entry. */
+export async function setStage(memberId: string, to: Stage, by: string, note = ""): Promise<void> {
+  if (!STAGE_IDS.includes(to)) throw new Error("Unknown stage.");
+  await pg().begin(async (tx) => {
+    const [m] = await tx<
+      { stage: Stage }[]
+    >`select stage from asylon.members where id = ${memberId} for update`;
+    if (!m) throw new Error("No such member.");
+    if (m.stage === to) return;
+    await tx`update asylon.members set stage = ${to}, stage_changed_at = now(), updated_at = now() where id = ${memberId}`;
+    await tx`insert into asylon.stage_history (member_id, from_stage, to_stage, by_email, note)
+             values (${memberId}, ${m.stage}, ${to}, ${by}, ${note})`;
+    await appendEntry(tx, {
+      kind: "stage",
+      refId: memberId,
+      memberId,
+      record: { type: "stage", member: memberId, from: m.stage, to, at: new Date().toISOString() },
+    });
+  });
+  await audit({ actor: by, action: "member.stage", detail: { memberId, to, note } });
+}
+
+/** Interested becomes correspondent on its own once the profile is done and intent is signed. */
+export async function maybePromote(memberId: string): Promise<boolean> {
+  const m = await getMember(memberId);
+  if (m.stage !== "interested" || !profileComplete(m)) return false;
+  const p = await progress(memberId);
+  if (!p.signed.includes("letter-of-intent")) return false;
+  await setStage(
+    memberId,
+    "correspondent",
+    "system",
+    "Profile complete and letter of intent signed.",
+  );
+  return true;
+}

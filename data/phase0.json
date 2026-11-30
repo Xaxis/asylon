@@ -1,0 +1,46 @@
+{
+  "note": "Phase 0 is what one household does now, where it lives, whatever comes of the village. Every item makes that household safer on its own, and every item is also practice for the village. Quantities and product choices are in the linked research, with sources.",
+  "groups": [
+    {
+      "id": "home",
+      "label": "Your household can ride out two weeks alone",
+      "items": [
+        { "id": "water-store", "label": "Store drinking water, and have a way to treat more", "why": "Water fails first and matters most.", "link": "/research/village#water" },
+        { "id": "food-store", "label": "Keep a pantry you actually eat from and rotate", "why": "A rotating pantry is never stale and never wasted.", "link": "/research/village#food" },
+        { "id": "power-backup", "label": "Have power for light, phones and a radio without the grid", "why": "A small solar panel and battery covers the essentials.", "link": "/research/village#energy" },
+        { "id": "heat-cook", "label": "Be able to heat one room and cook without the grid, safely", "why": "Cold and hunger in a winter outage are the real dangers. Never run fuel-burning heaters or generators indoors.", "link": "/research/village#energy" },
+        { "id": "medicine", "label": "Hold a spare month of any medicine you depend on, where your prescriber allows", "why": "Supply chains for medicines are long and thin.", "link": "/research/threats/bio" },
+        { "id": "masks", "label": "Keep well-fitting respirators for everyone in the house", "why": "The cheapest protection against an airborne pandemic or smoke.", "link": "/research/threats/bio" },
+        { "id": "documents", "label": "Gather documents, contacts and cash in one grab-and-go place", "why": "Leaving in a hurry should take minutes, not hours.", "link": "/roadmap/phase-0" }
+      ]
+    },
+    {
+      "id": "skills",
+      "label": "You are learning something the village will need",
+      "items": [
+        { "id": "first-aid", "label": "Take a first aid course, wilderness first aid if you can", "why": "Help is far away in an emergency, everywhere.", "link": "/members/skills" },
+        { "id": "learn-one", "label": "Start learning one skill from the village's list", "why": "Gardening, carpentry, radio, nursing: pick the gap you can fill.", "link": "/members/skills" },
+        { "id": "radio-license", "label": "Get an amateur radio licence", "why": "Lawful, long-range communication with no network.", "link": "/research/village#communications" },
+        { "id": "grow-something", "label": "Grow some of your own food this season", "why": "Even a few beds teach more than any book.", "link": "/research/village#food" }
+      ]
+    },
+    {
+      "id": "money",
+      "label": "Your money and keys are under your control",
+      "items": [
+        { "id": "self-custody", "label": "Hold your own Bitcoin keys, with a tested backup", "why": "If you hold bitcoin, hold the keys yourself; test a restore before you rely on it.", "link": "/treasury" },
+        { "id": "prove-key", "label": "Prove a key here, so you can sign with it", "why": "The same keys will later hold a share of the village's escrow.", "link": "/members/keys" },
+        { "id": "debt-cash", "label": "Pay down debt and keep a cash cushion", "why": "Freedom to move needs room to move.", "link": "/roadmap/phase-0" }
+      ]
+    },
+    {
+      "id": "people",
+      "label": "You are connected",
+      "items": [
+        { "id": "neighbours", "label": "Know your neighbours and what each can do", "why": "In every disaster, the first help is next door.", "link": "/roadmap/phase-0" },
+        { "id": "family-plan", "label": "Agree a family plan: where to meet, who to call, who checks on whom", "why": "Most fear in a crisis is not knowing where people are.", "link": "/roadmap/phase-0" },
+        { "id": "join-call", "label": "Join a members' call and read the research", "why": "The plan gets better with every honest objection.", "link": "/research" }
+      ]
+    }
+  ]
+}

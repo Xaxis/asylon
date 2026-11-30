@@ -14,10 +14,12 @@
     "start": "next start --port 4610",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test test/*.test.ts",
-    "migrate": "node --env-file=../.env scripts/migrate.ts"
+    "migrate": "node --env-file=../.env scripts/migrate.ts",
+    "publish-documents": "node --env-file=../.env scripts/publish-documents.ts"
   },
   "dependencies": {
     "@asylon/model": "workspace:*",
+    "@orangecheck/bip322": "1.3.0",
     "d3-geo": "3.1.1",
     "d3-scale": "4.0.2",
     "next": "16.4.6",
@@ -34,11 +36,13 @@
   "devDependencies": {
     "@types/d3-geo": "3.1.0",
     "@types/d3-scale": "4.0.9",
+    "@types/geojson": "7946.0.16",
     "@types/node": "24.19.0",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/topojson-client": "3.1.5",
+    "@types/topojson-specification": "1.0.5",
     "typescript": "7.0.2"
   }
 }
