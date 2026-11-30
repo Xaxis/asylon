@@ -1,0 +1,40 @@
+# Data pipeline
+
+The scripts that fetch public datasets (cached) and compute everything in `data/derived/`, which the site reads.
+
+<!-- covers: cli:pnpm data, cli:build-plan, cli:geo-population, cli:nuclear-targets -->
+
+## Sub-features
+
+- build-data: runs the geo scripts if their output is missing (cities, relief, hazards, climate, population), scores every region, ranks it under each variant, picks the sites and writes `data/derived/sites.json`.
+- build-plan: the capacity plans for the chosen region (10, 30, 100 people; both diets) and climates for every region, to `data/derived/plan.json` and `costs.csv`.
+- geo-population: people within 50, 100 and 200 km from GHS-POP 1 km tiles (60 MB cache in `data/raw/cache/ghs-pop/`); `--at LAT,LON` prints any point.
+- nuclear-targets: `data/targets.csv` from FAS, Wikipedia coordinates and OPEN-RISOP.
+
+## How to reach it
+
+- `pnpm data` (build-data then build-plan); `node scripts/build-data.ts --offline` (no fetching); `--refresh` refetches.
+- `node scripts/geo-population.ts --at 37.2090,-93.2923`
+- `python3 scripts/targets/build.py`
+
+## How to check it
+
+Static: `node scripts/check-data.ts` validates every data file against `data/SCHEMA.md` and every citation key; `pnpm check:text`.
+
+Runtime:
+
+```sh
+node scripts/build-data.ts --offline | grep chosen
+node scripts/build-plan.ts | tail -1
+node scripts/geo-population.ts --at 37.2090,-93.2923
+node scripts/check-data.ts | tail -1
+git status --short data/derived
+```
+
+Proves it when: build-data prints the chosen region and backups; build-plan reports 6 plans and 78 cost rows; the Springfield point prints about 535,000 within 50 km; check-data ends `0 problems`; `data/derived` is unchanged unless an input changed.
+
+## Gotchas
+
+- `data/raw/cache/` is gitignored; a fresh clone fetches on first run (GHS tiles from the JRC server, Natural Earth, NOAA, USGS). `--offline` fails if the cache is empty.
+- Research tracks write only their own files in `data/sites/`, `data/threats/`, `data/inputs/`; scripts merge them. Edit JSON as text, not by re-dumping it, or the diff reformats the whole file.
+- A change in ranking can change the chosen sites; then `data/site-choice.json` must be rewritten (see location.md).

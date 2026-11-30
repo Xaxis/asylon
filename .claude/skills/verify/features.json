@@ -1,0 +1,516 @@
+{
+  "version": 1,
+  "generated_by": "featuremap (claude-core) - regenerate with `featuremap generate --write`; do not edit by hand",
+  "checks": [
+    {
+      "id": "check:typecheck",
+      "kind": "typecheck",
+      "run": "pnpm typecheck",
+      "script": "pnpm -r typecheck"
+    },
+    {
+      "id": "check:lint",
+      "kind": "lint",
+      "run": "pnpm lint",
+      "script": "biome check ."
+    },
+    {
+      "id": "check:test",
+      "kind": "test",
+      "run": "pnpm test",
+      "script": "pnpm -r test"
+    },
+    {
+      "id": "check:build",
+      "kind": "build",
+      "run": "pnpm build",
+      "script": "pnpm --filter @asylon/site build"
+    },
+    {
+      "id": "check:verify",
+      "kind": "verify",
+      "run": "pnpm check",
+      "script": "pnpm check:text && pnpm check:data && pnpm lint && pnpm typecheck && pnpm test"
+    }
+  ],
+  "launch": [
+    {
+      "id": "launch:dev",
+      "run": "pnpm dev",
+      "script": "pnpm --filter @asylon/site dev"
+    },
+    {
+      "id": "launch:dev:site",
+      "run": "cd site && pnpm dev",
+      "script": "next dev --port 4610"
+    }
+  ],
+  "features": [
+    {
+      "id": "api:GET /api/cron/daily",
+      "kind": "api",
+      "entry": "site/app/api/cron/daily/route.ts",
+      "reach": "GET http://localhost:4610/api/cron/daily",
+      "area": "cron",
+      "tests": []
+    },
+    {
+      "id": "api:GET /api/health",
+      "kind": "api",
+      "entry": "site/app/api/health/route.ts",
+      "reach": "GET http://localhost:4610/api/health",
+      "area": "health",
+      "tests": []
+    },
+    {
+      "id": "api:GET /api/ledger/[file]",
+      "kind": "api",
+      "entry": "site/app/api/ledger/[file]/route.ts",
+      "reach": "GET http://localhost:4610/api/ledger/[file]",
+      "area": "ledger",
+      "tests": []
+    },
+    {
+      "id": "api:GET /apple-icon",
+      "kind": "api",
+      "entry": "site/app/apple-icon.tsx",
+      "reach": "GET http://localhost:4610/apple-icon",
+      "area": "apple-icon",
+      "tests": []
+    },
+    {
+      "id": "api:GET /data/[file]",
+      "kind": "api",
+      "entry": "site/app/data/[file]/route.ts",
+      "reach": "GET http://localhost:4610/data/[file]",
+      "area": "data",
+      "tests": [
+        "model/test/capacity.test.ts"
+      ]
+    },
+    {
+      "id": "api:GET /manifest.webmanifest",
+      "kind": "api",
+      "entry": "site/app/manifest.ts",
+      "reach": "GET http://localhost:4610/manifest.webmanifest",
+      "area": "manifest",
+      "tests": []
+    },
+    {
+      "id": "api:GET /members/account/export",
+      "kind": "api",
+      "entry": "site/app/(portal)/members/account/export/route.ts",
+      "reach": "GET http://localhost:4610/members/account/export",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "api:GET /members/receipts/[seq]",
+      "kind": "api",
+      "entry": "site/app/(portal)/members/receipts/[seq]/route.ts",
+      "reach": "GET http://localhost:4610/members/receipts/[seq]",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "api:GET /opengraph-image",
+      "kind": "api",
+      "entry": "site/app/(site)/opengraph-image.tsx",
+      "reach": "GET http://localhost:4610/opengraph-image",
+      "area": "opengraph-image",
+      "tests": []
+    },
+    {
+      "id": "api:GET /robots.txt",
+      "kind": "api",
+      "entry": "site/app/robots.ts",
+      "reach": "GET http://localhost:4610/robots.txt",
+      "area": "robots",
+      "tests": []
+    },
+    {
+      "id": "api:GET /sitemap.xml",
+      "kind": "api",
+      "entry": "site/app/sitemap.ts",
+      "reach": "GET http://localhost:4610/sitemap.xml",
+      "area": "sitemap",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/auth/code",
+      "kind": "api",
+      "entry": "site/app/api/auth/code/route.ts",
+      "reach": "POST http://localhost:4610/api/auth/code",
+      "area": "auth",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/auth/signout",
+      "kind": "api",
+      "entry": "site/app/api/auth/signout/route.ts",
+      "reach": "POST http://localhost:4610/api/auth/signout",
+      "area": "auth",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/auth/verify",
+      "kind": "api",
+      "entry": "site/app/api/auth/verify/route.ts",
+      "reach": "POST http://localhost:4610/api/auth/verify",
+      "area": "auth",
+      "tests": []
+    },
+    {
+      "id": "cli:build-plan",
+      "kind": "cli",
+      "entry": "scripts/build-plan.ts",
+      "reach": "node scripts/build-plan.ts",
+      "area": "data-pipeline",
+      "tests": []
+    },
+    {
+      "id": "cli:deploy",
+      "kind": "cli",
+      "entry": "tools/site/deploy.sh",
+      "reach": "heavy tools/site/deploy.sh [--check [SHA]]",
+      "area": "tools",
+      "tests": []
+    },
+    {
+      "id": "cli:geo-population",
+      "kind": "cli",
+      "entry": "scripts/geo-population.ts",
+      "reach": "node scripts/geo-population.ts [--at LAT,LON]",
+      "area": "data-pipeline",
+      "tests": []
+    },
+    {
+      "id": "cli:nuclear-targets",
+      "kind": "cli",
+      "entry": "scripts/targets/build.py",
+      "reach": "python3 scripts/targets/build.py",
+      "area": "data-pipeline",
+      "tests": []
+    },
+    {
+      "id": "cli:pnpm data",
+      "kind": "cli",
+      "entry": "scripts/build-data.ts",
+      "reach": "pnpm data (or node scripts/build-data.ts --offline)",
+      "area": "data-pipeline",
+      "tests": []
+    },
+    {
+      "id": "cli:portal-e2e",
+      "kind": "cli",
+      "entry": "tools/site/portal.ts",
+      "reach": "node --env-file=.env tools/site/portal.ts",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "cli:shots",
+      "kind": "cli",
+      "entry": "tools/site/shots.ts",
+      "reach": "node tools/site/shots.ts --url URL [--out DIR] [--only /a,/b]",
+      "area": "tools",
+      "tests": []
+    },
+    {
+      "id": "cli:verify-receipt",
+      "kind": "cli",
+      "entry": "scripts/verify-receipt.ts",
+      "reach": "node scripts/verify-receipt.ts receipt.json",
+      "area": "ledger",
+      "tests": []
+    },
+    {
+      "id": "export:@asylon/model",
+      "kind": "export",
+      "entry": "model/src/index.ts",
+      "reach": "import from '@asylon/model'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@asylon/model/canonical",
+      "kind": "export",
+      "entry": "model/src/canonical.ts",
+      "reach": "import from '@asylon/model/canonical'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@asylon/model/merkle",
+      "kind": "export",
+      "entry": "model/src/merkle.ts",
+      "reach": "import from '@asylon/model/merkle'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@asylon/model/ots",
+      "kind": "export",
+      "entry": "model/src/ots.ts",
+      "reach": "import from '@asylon/model/ots'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "page:/",
+      "kind": "page",
+      "entry": "site/app/(site)/page.tsx",
+      "reach": "http://localhost:4610/",
+      "area": "home",
+      "tests": []
+    },
+    {
+      "id": "page:/charter",
+      "kind": "page",
+      "entry": "site/app/(site)/charter/page.tsx",
+      "reach": "http://localhost:4610/charter",
+      "area": "charter",
+      "tests": []
+    },
+    {
+      "id": "page:/charter/[doc]",
+      "kind": "page",
+      "entry": "site/app/(site)/charter/[doc]/page.tsx",
+      "reach": "http://localhost:4610/charter/[doc]",
+      "area": "charter",
+      "tests": []
+    },
+    {
+      "id": "page:/join",
+      "kind": "page",
+      "entry": "site/app/(site)/join/page.tsx",
+      "reach": "http://localhost:4610/join",
+      "area": "join",
+      "tests": []
+    },
+    {
+      "id": "page:/ledger",
+      "kind": "page",
+      "entry": "site/app/(site)/ledger/page.tsx",
+      "reach": "http://localhost:4610/ledger",
+      "area": "ledger",
+      "tests": []
+    },
+    {
+      "id": "page:/ledger/verify",
+      "kind": "page",
+      "entry": "site/app/(site)/ledger/verify/page.tsx",
+      "reach": "http://localhost:4610/ledger/verify",
+      "area": "ledger",
+      "tests": []
+    },
+    {
+      "id": "page:/location",
+      "kind": "page",
+      "entry": "site/app/(site)/location/page.tsx",
+      "reach": "http://localhost:4610/location",
+      "area": "location",
+      "tests": []
+    },
+    {
+      "id": "page:/location/[id]",
+      "kind": "page",
+      "entry": "site/app/(site)/location/[id]/page.tsx",
+      "reach": "http://localhost:4610/location/[id]",
+      "area": "location",
+      "tests": []
+    },
+    {
+      "id": "page:/members",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/page.tsx",
+      "reach": "http://localhost:4610/members",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/account",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/account/page.tsx",
+      "reach": "http://localhost:4610/members/account",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/agreements",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/agreements/page.tsx",
+      "reach": "http://localhost:4610/members/agreements",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/agreements/[id]",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/agreements/[id]/page.tsx",
+      "reach": "http://localhost:4610/members/agreements/[id]",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/directory",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/directory/page.tsx",
+      "reach": "http://localhost:4610/members/directory",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/keys",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/keys/page.tsx",
+      "reach": "http://localhost:4610/members/keys",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/phase-0",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/phase-0/page.tsx",
+      "reach": "http://localhost:4610/members/phase-0",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/pledges",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/pledges/page.tsx",
+      "reach": "http://localhost:4610/members/pledges",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/profile",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/profile/page.tsx",
+      "reach": "http://localhost:4610/members/profile",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/receipts",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/receipts/page.tsx",
+      "reach": "http://localhost:4610/members/receipts",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/skills",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/skills/page.tsx",
+      "reach": "http://localhost:4610/members/skills",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/stewards",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/stewards/page.tsx",
+      "reach": "http://localhost:4610/members/stewards",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/welcome",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/welcome/page.tsx",
+      "reach": "http://localhost:4610/members/welcome",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/privacy",
+      "kind": "page",
+      "entry": "site/app/(site)/privacy/page.tsx",
+      "reach": "http://localhost:4610/privacy",
+      "area": "privacy",
+      "tests": []
+    },
+    {
+      "id": "page:/research",
+      "kind": "page",
+      "entry": "site/app/(site)/research/page.tsx",
+      "reach": "http://localhost:4610/research",
+      "area": "research",
+      "tests": []
+    },
+    {
+      "id": "page:/research/[...slug]",
+      "kind": "page",
+      "entry": "site/app/(site)/research/[...slug]/page.tsx",
+      "reach": "http://localhost:4610/research/[...slug]",
+      "area": "research",
+      "tests": []
+    },
+    {
+      "id": "page:/roadmap",
+      "kind": "page",
+      "entry": "site/app/(site)/roadmap/page.tsx",
+      "reach": "http://localhost:4610/roadmap",
+      "area": "roadmap",
+      "tests": []
+    },
+    {
+      "id": "page:/roadmap/phase-0",
+      "kind": "page",
+      "entry": "site/app/(site)/roadmap/phase-0/page.tsx",
+      "reach": "http://localhost:4610/roadmap/phase-0",
+      "area": "roadmap",
+      "tests": []
+    },
+    {
+      "id": "page:/signin",
+      "kind": "page",
+      "entry": "site/app/(portal)/signin/page.tsx",
+      "reach": "http://localhost:4610/signin",
+      "area": "signin",
+      "tests": []
+    },
+    {
+      "id": "page:/threats",
+      "kind": "page",
+      "entry": "site/app/(site)/threats/page.tsx",
+      "reach": "http://localhost:4610/threats",
+      "area": "threats",
+      "tests": []
+    },
+    {
+      "id": "page:/threats/[id]",
+      "kind": "page",
+      "entry": "site/app/(site)/threats/[id]/page.tsx",
+      "reach": "http://localhost:4610/threats/[id]",
+      "area": "threats",
+      "tests": []
+    },
+    {
+      "id": "page:/treasury",
+      "kind": "page",
+      "entry": "site/app/(site)/treasury/page.tsx",
+      "reach": "http://localhost:4610/treasury",
+      "area": "treasury",
+      "tests": []
+    },
+    {
+      "id": "page:/treasury/[id]",
+      "kind": "page",
+      "entry": "site/app/(site)/treasury/[id]/page.tsx",
+      "reach": "http://localhost:4610/treasury/[id]",
+      "area": "treasury",
+      "tests": []
+    },
+    {
+      "id": "page:/village",
+      "kind": "page",
+      "entry": "site/app/(site)/village/page.tsx",
+      "reach": "http://localhost:4610/village",
+      "area": "village",
+      "tests": []
+    }
+  ]
+}

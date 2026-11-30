@@ -1,0 +1,38 @@
+# Model
+
+The `@asylon/model` package: every calculation the scripts and the site share, as pure functions with no I/O.
+
+<!-- covers: export:@asylon/model, export:@asylon/model/canonical, export:@asylon/model/merkle, export:@asylon/model/ots -->
+
+## Sub-features
+
+- scoring (`src/scoring.ts`): criteria, threat-derived weights, the legal gate, ranking variants (`VARIANTS`, `rankUnder`).
+- sites (`src/sites.ts`): region facts to scores, gap filling by country medians, `topCount`, `chooseSites`.
+- capacity (`src/capacity.ts`): `plan(inputs, climate, opts)` sizes and costs a village with ranges and lists what is unpriced.
+- canonical: canonical JSON for hashing records.
+- merkle: leaves, trees, proofs and `verifyReceipt`.
+- ots: parse OpenTimestamps proofs, find Bitcoin attestations and pending calendar nodes.
+
+## How to reach it
+
+- `import { plan, rankUnder, chooseSites } from "@asylon/model"` in `site/` and `scripts/`.
+- `import { verifyReceipt } from "@asylon/model/merkle"`, `"@asylon/model/ots"`, `"@asylon/model/canonical"`.
+
+## How to check it
+
+Static: `pnpm --filter @asylon/model test` runs `model/test/capacity.test.ts`, `merkle.test.ts`, `ots.test.ts`, `sites.test.ts`; `pnpm typecheck`.
+
+Runtime:
+
+```sh
+pnpm --filter @asylon/model test 2>&1 | grep -E "^ℹ (pass|fail)"
+node scripts/build-plan.ts | tail -1
+git diff --stat data/derived/costs.csv
+```
+
+Proves it when: tests print `pass N` and `fail 0`; build-plan writes `data/derived/plan.json` and `costs.csv`, and `git diff --stat data/derived/costs.csv` is empty unless inputs changed.
+
+## Gotchas
+
+- Node runs the TypeScript directly (type stripping): no enums, no parameter properties, and imports need the `.ts` extension inside `model/` and `scripts/`.
+- Every number in the model comes from an input in `data/inputs/` with a source; never put a constant in the model that should be an input.

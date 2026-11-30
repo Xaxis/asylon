@@ -1,0 +1,91 @@
+---
+name: verify
+description: Verify Asylon (Next.js 16 site with public pages, an OTP members portal and API routes; the @asylon/model TypeScript package; Node data scripts; Vercel deploy tools). Has the feature map of where every route, endpoint and command lives, how to launch and health-check the site, and a proven recipe for checking each feature. Use to prove a change in this repo works, to find where a feature lives, or to see what a change could break.
+---
+
+# Verify Asylon
+
+`FM=~/.claude/claude-core/bin/featuremap`
+
+- **Where does a feature live?** Look it up in `features.json` (`id`, `entry`, `reach`,
+  `tests`), then read `features/<area>.md` for its recipe.
+- **What did my change touch?** `$FM affected` (add `--since <base>` on a branch).
+  Every feature it lists is in scope.
+- **Keeping it current:** when you add, rename, move or remove a feature, run
+  `$FM generate --write`, update the matching `features/<area>.md`, and confirm
+  `$FM check` exits 0. Commit this with the feature change. Command-line features
+  are declared in `featuremap.config.json`.
+
+## Static checks
+
+| Check | Command | Proves | Baseline |
+|---|---|---|---|
+| text | `pnpm check:text` | no em or en dashes in any text, code or data | passes, 1s |
+| data | `pnpm check:data` | every data file matches `data/SCHEMA.md`; every cited key exists | passes, 1s (75 sources listed but not cited: a note, not a failure) |
+| lint | `pnpm lint` | Biome lint and formatting across the repo | passes, 2s |
+| typecheck | `pnpm typecheck` | types in `model/` (with `scripts/`) and `site/` | passes, 4s |
+| test | `pnpm test` | model tests: scoring, site choice, capacity, Merkle receipts, OpenTimestamps | 56 pass, 4s; the site has no unit tests |
+| verify | `pnpm check` | all of the above in order | passes, about 15s |
+| build | `heavy pnpm build` | production build of `site/` | passes, a few minutes under load; no "Dynamic filesystem access" warnings |
+
+Known pre-existing failures: none.
+
+## Launch
+
+Dev (hot reload; sign-in mail goes to files in `MAIL_DIR`):
+
+```sh
+cd site && set -a && . ../.env && set +a && export OWNER_EMAILS=test-steward@example.com
+pnpm exec next dev --port 4610 > /tmp/asylon-4610.log 2>&1 & echo $! > /tmp/asylon-4610.pid
+```
+
+Production build (what Vercel serves; use for shots and the final check):
+
+```sh
+cd site && set -a && . ../.env && set +a && export OWNER_EMAILS=test-steward@example.com PUBLIC_ORIGIN=http://localhost:4611
+heavy pnpm exec next build && (pnpm exec next start -p 4611 > /tmp/asylon-4611.log 2>&1 & echo $! > /tmp/asylon-4611.pid)
+```
+
+In a worktree, use the port in `.wt.json` instead of 4610 or 4611; other sessions may hold those.
+
+Ready when: `curl -sf localhost:4610/ >/dev/null` succeeds (dev compiles a page on first hit, up to a minute).
+Needs: `.env` at the repo root with `DATABASE_URL`, `CODE_SECRET`, `CRON_SECRET`, `MAIL_DIR`.
+Public pages render without it; `/api/health` answers 503 and the portal fails without `DATABASE_URL`.
+
+## Doctor
+
+```sh
+P=4610; curl -s -o /dev/null -w "page %{http_code}\n" localhost:$P/ && curl -s localhost:$P/api/health && echo && \
+  ss -ltnp "sport = :$P" | grep -o 'pid=[0-9]*' && cat /tmp/asylon-$P.pid
+```
+
+Healthy: `page 200`, `{"ok":true}`, and the listening pid belongs to the process tree you started
+(`pstree -p $(cat /tmp/asylon-$P.pid)`). For a production build, `curl -s localhost:4611/ | grep -o 'build [^<]*'`
+shows the build marker in the footer.
+
+## Drive
+
+- **Pages:** curl the route and grep the rendered text the recipe names, then
+  `heavy node tools/site/shots.ts --url http://localhost:$P --only /route` for axe, sideways scroll at
+  390 px, and both themes. Look at the PNGs.
+- **Client components** (Village calculator, Location explorer, receipt check): drive them in
+  Playwright (`playwright-core` with `tools/lib/chromium.ts`); curl only sees the default render.
+- **API:** curl with the real method and headers (cron needs `Authorization: Bearer $CRON_SECRET`), then
+  a read-only request to confirm side effects.
+- **Portal:** `node --env-file=.env tools/site/portal.ts` against the dev server drives the whole member path.
+- **CLI:** run the command; check stdout, the exit code and `git status --short data/derived`.
+
+## Evidence
+
+- Record the command and its decisive output: status plus body, the rendered text, the
+  exit code, or the row read back.
+- Capture both the action and the resulting state; check side effects through a
+  second, read-only view.
+- If a path is unreachable, name the missing precondition and prove the nearest
+  real path. Never report it as verified.
+
+## Cleanup
+
+`kill $(cat /tmp/asylon-4610.pid)` (and 4611). Kill only what this run started: other sessions'
+servers run on this machine. Keep evidence files outside anything you delete. The portal drive
+deletes its own accounts; delete any other test account you made.

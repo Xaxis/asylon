@@ -1,0 +1,14 @@
+{
+  "manual": [
+    { "kind": "cli", "label": "pnpm data", "entry": "scripts/build-data.ts", "reach": "pnpm data (or node scripts/build-data.ts --offline)", "area": "data-pipeline" },
+    { "kind": "cli", "label": "build-plan", "entry": "scripts/build-plan.ts", "reach": "node scripts/build-plan.ts", "area": "data-pipeline" },
+    { "kind": "cli", "label": "geo-population", "entry": "scripts/geo-population.ts", "reach": "node scripts/geo-population.ts [--at LAT,LON]", "area": "data-pipeline" },
+    { "kind": "cli", "label": "nuclear-targets", "entry": "scripts/targets/build.py", "reach": "python3 scripts/targets/build.py", "area": "data-pipeline" },
+    { "kind": "cli", "label": "verify-receipt", "entry": "scripts/verify-receipt.ts", "reach": "node scripts/verify-receipt.ts receipt.json", "area": "ledger" },
+    { "kind": "cli", "label": "deploy", "entry": "tools/site/deploy.sh", "reach": "heavy tools/site/deploy.sh [--check [SHA]]", "area": "tools" },
+    { "kind": "cli", "label": "shots", "entry": "tools/site/shots.ts", "reach": "node tools/site/shots.ts --url URL [--out DIR] [--only /a,/b]", "area": "tools" },
+    { "kind": "cli", "label": "portal-e2e", "entry": "tools/site/portal.ts", "reach": "node --env-file=.env tools/site/portal.ts", "area": "members" }
+  ],
+  "ignore": ["data/raw/**"],
+  "url": "http://localhost:4610"
+}

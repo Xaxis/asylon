@@ -1,0 +1,36 @@
+# Tools
+
+Deploy to Vercel with live proof, and check every page in a real browser.
+
+<!-- covers: cli:deploy, cli:shots -->
+
+## Sub-features
+
+- deploy: uploads the committed tree at HEAD (git archive, never the working tree) to the Vercel project `asylon` (team xaxis-projects), sets production settings once from `.env`, then proves a production domain serves this commit: headers, build marker, assets, 404, `/signin`, `/api/health`, and shots of every page.
+- deploy --check [SHA]: only the live proof.
+- shots: every page in the sitemap (or `--only`) at desktop and 390 px, light and dark; axe violations, sideways scroll and gutters; JSON summary on stdout.
+
+## How to reach it
+
+- `~/.claude/claude-core/bin/heavy tools/site/deploy.sh`
+- `tools/site/deploy.sh --check`
+- `~/.claude/claude-core/bin/heavy node tools/site/shots.ts --url http://localhost:4611 [--out DIR] [--only /a,/b]`
+
+## How to check it
+
+Static: `pnpm lint` and `pnpm typecheck` cover `tools/`.
+
+Runtime:
+
+```sh
+heavy node tools/site/shots.ts --url http://localhost:4611 --only /,/location --out /tmp/asylon-shots | tail -c 300
+tools/site/deploy.sh --check; echo "exit $?"
+```
+
+Proves it when: shots ends with `"ok":true` and writes PNGs to the out dir (look at them); `deploy.sh --check` exits `0` and names the live SHA.
+
+## Gotchas
+
+- Commits must be authored by the owner (see CLAUDE.md), or Vercel's seat check blocks the deploy silently.
+- shots on the whole sitemap takes over 10 minutes; run it under `heavy` and in the background.
+- Browsers stay on SwiftShader (`tools/lib/chromium.ts`), never Vulkan.
