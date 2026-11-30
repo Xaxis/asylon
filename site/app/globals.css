@@ -230,6 +230,10 @@ p {
      grid and flex layouts size by, which "break-word" does not. */
   overflow-wrap: anywhere;
 }
+/* Tables scroll inside their own frame, so their columns keep whole words. */
+.prose table {
+  overflow-wrap: normal;
+}
 .prose h2 {
   margin: 2.6em 0 0.6em;
 }
@@ -706,7 +710,12 @@ table.data th.r {
   color: var(--ink-2);
 }
 
+.cite + .cite {
+  margin-left: 0.2em;
+}
 .cite {
+  /* A key broken across lines is two small targets and hard to read. */
+  white-space: nowrap;
   font-family: var(--mono);
   font-size: 0.7em;
   vertical-align: super;

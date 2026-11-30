@@ -30,7 +30,9 @@ export function numberCitations(markdown: string): Cited {
           .split(/[;,]/)
           .map((k) => k.trim().replace(/^@/, ""))
           .filter(Boolean);
-        return ks.map((k) => `[${number(k)}](#ref-${k} "cite")`).join("");
+        // One bracket stays on one line: a word joiner between its links forbids a break, so a
+        // narrow table column cannot stack them into tap targets too close to use.
+        return ks.map((k) => `[${number(k)}](#ref-${k} "cite")`).join("\u2060");
       });
     })
     .join("");

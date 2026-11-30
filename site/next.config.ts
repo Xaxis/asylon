@@ -40,6 +40,9 @@ const common = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The site has two root layouts, (site) and (portal), so a URL that matches neither would get
+  // Next's bare 404 with no lang, styles or way home. app/global-not-found.tsx replaces it.
+  experimental: { globalNotFound: true },
   // next dev would otherwise write an AGENTS.md into site/ on every start.
   agentRules: false,
   reactStrictMode: true,
