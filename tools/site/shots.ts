@@ -54,6 +54,11 @@ const PAGES = await sitemapPages();
 const browser = await chromium.launch({ headless: true, args: CHROMIUM_ARGS });
 const pages: { path: string; status: number; widthAt390: number; shots: string[] }[] = [];
 const problems: string[] = [];
+/** Said the moment it is found, so a run stopped part way still reports what it saw. */
+function problem(p: string): void {
+  problems.push(p);
+  console.error(`shots: ${p}`);
+}
 try {
   for (const [path, want] of PAGES) {
     const name = path === "/" ? "home" : path.slice(1).replace(/\//g, "-");
@@ -75,7 +80,7 @@ try {
         // Anything the Content-Security-Policy refused (site/next.config.ts).
         page.on("console", (m) => {
           if (m.type() === "error" && /Content Security Policy/i.test(m.text()))
-            problems.push(`${path} ${label} ${scheme}: ${m.text().slice(0, 300)}`);
+            problem(`${path} ${label} ${scheme}: ${m.text().slice(0, 300)}`);
         });
         const response = await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
         status = response?.status() ?? 0;
@@ -86,7 +91,7 @@ try {
           document.documentElement.clientWidth,
         ]);
         if (width !== 390 && (wide ?? 0) > (window_ ?? width))
-          problems.push(`${path} ${label} ${scheme} scrolls sideways (${wide} px in ${window_})`);
+          problem(`${path} ${label} ${scheme} scrolls sideways (${wide} px in ${window_})`);
         if (width === 390) {
           widthAt390 = Math.max(
             widthAt390,
@@ -94,7 +99,7 @@ try {
           );
           const touching = await page.evaluate(touchingEdges);
           if (touching.length > 0)
-            problems.push(`${path} at 390 px has no side gutter for ${touching.join(", ")}`);
+            problem(`${path} at 390 px has no side gutter for ${touching.join(", ")}`);
         }
         // As a reader sees it after scrolling: every lazy picture loaded, no colour mid-change.
         await page.addStyleTag({
@@ -116,11 +121,11 @@ try {
           );
         });
         for (const v of (await axeViolations(page)).filter(fails))
-          problems.push(`${path} ${label} ${scheme}: axe ${v.id} at ${v.targets.join(", ")}`);
+          problem(`${path} ${label} ${scheme}: axe ${v.id} at ${v.targets.join(", ")}`);
         // An opaque scroller stalls the capture below for minutes; name it and skip this capture.
         const opaque = await page.evaluate(opaqueScrollers);
         if (opaque.length > 0) {
-          problems.push(
+          problem(
             `${path} ${label} ${scheme}: a scroller with an opaque background (${opaque.join(", ")}) stalls the capture; colour its content instead (tools/lib/scrollers.ts)`,
           );
           await context.close();
@@ -142,14 +147,13 @@ try {
         await context.close();
       }
     }
-    if (status !== want) problems.push(`${path} answered ${status}, not ${want}`);
+    if (status !== want) problem(`${path} answered ${status}, not ${want}`);
     if (widthAt390 > 390)
-      problems.push(`${path} scrolls sideways at 390 px (it is ${widthAt390} px wide)`);
+      problem(`${path} scrolls sideways at 390 px (it is ${widthAt390} px wide)`);
     pages.push({ path, status, widthAt390, shots });
   }
 } finally {
   await browser.close();
 }
-for (const p of problems) console.error(`shots: ${p}`);
 console.log(JSON.stringify({ ok: problems.length === 0, base, out, pages }));
 process.exit(problems.length === 0 ? 0 : 1);

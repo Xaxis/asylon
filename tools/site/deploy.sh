@@ -249,9 +249,8 @@ for domain in "${live[@]}"; do
   checks=$((checks + 1))
 
   name="${domain//./-}"
-  if ! node "$tools/shots.ts" --url "$url" --out "$shots/$name" \
-    >"$work/shots.log" 2>"$work/shots.err"; then
-    cat "$work/shots.err" >&2
+  # Its problems go straight to stderr as each is found, so a run cut short still shows them.
+  if ! node "$tools/shots.ts" --url "$url" --out "$shots/$name" >"$work/shots.log"; then
     fail "the pages' shots on $url (tools/site/shots.ts; shots in $shots/$name)"
   fi
   echo "  ok  every page answers as it should, no sideways scroll at 390 px, axe clean; shots in $shots/$name"
