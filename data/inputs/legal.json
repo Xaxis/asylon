@@ -136,13 +136,351 @@
     "date": "2026-11"
   },
   {
-    "id": "escrow_agent_fee_pct",
-    "value": 1.0,
-    "low": 0.9,
-    "high": 1.5,
+    "id": "escrow_fee_tier1_max_usd",
+    "value": 5000,
+    "low": null,
+    "high": null,
+    "unit": "USD held",
+    "kind": "price",
+    "note": "Escrow.com's standard fee for a US dollar transaction, by the amount held: each tier's rate applies to the whole amount, never below its minimum fee. Tier 1 covers USD 0 to 5,000. Proxy only: Escrow.com is a general online escrow and does not hold a key in a Bitcoin multisig; a law firm or title company acting as the 2-of-3 escrow agent (research/bitcoin-contracts.md) would quote its own fee.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier1_pct",
+    "value": 2.6,
+    "low": null,
+    "high": null,
     "unit": "percent of amount held",
     "kind": "price",
-    "note": "Published escrow fees are a percentage of the amount, so this replaces a fixed escrow_agent_fee_usd. Escrow.com's standard fee by transaction size: 1.5 percent from USD 200,000 to 500,000 (minimum USD 3,800), 1.2 percent to USD 1 million (minimum 7,500), 1.0 percent to USD 3 million (minimum 12,000), 0.95 percent to 5 million, 0.9 percent to 10 million. Value is the USD 1 to 3 million tier, a plausible size for pooled founding capital. Proxy only: Escrow.com is a general online escrow and does not hold a key in a Bitcoin multisig; a law firm or title company acting as the 2-of-3 escrow agent (research/bitcoin-contracts.md) would quote its own fee.",
+    "note": "Tier 1 (USD 0 to 5,000): 2.6 percent of the amount held.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier1_min_usd",
+    "value": 50,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Tier 1 (USD 0 to 5,000): minimum fee USD 50.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier2_max_usd",
+    "value": 50000,
+    "low": null,
+    "high": null,
+    "unit": "USD held",
+    "kind": "price",
+    "note": "Tier 2 covers USD 5,000 to 50,000.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier2_pct",
+    "value": 2.4,
+    "low": null,
+    "high": null,
+    "unit": "percent of amount held",
+    "kind": "price",
+    "note": "Tier 2 (USD 5,000 to 50,000): 2.4 percent of the amount held.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier2_min_usd",
+    "value": 130,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Tier 2 (USD 5,000 to 50,000): minimum fee USD 130, which equals the largest fee of the tier below.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier3_max_usd",
+    "value": 200000,
+    "low": null,
+    "high": null,
+    "unit": "USD held",
+    "kind": "price",
+    "note": "Tier 3 covers USD 50,000 to 200,000.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier3_pct",
+    "value": 1.9,
+    "low": null,
+    "high": null,
+    "unit": "percent of amount held",
+    "kind": "price",
+    "note": "Tier 3 (USD 50,000 to 200,000): 1.9 percent of the amount held.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier3_min_usd",
+    "value": 1200,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Tier 3 (USD 50,000 to 200,000): minimum fee USD 1,200, which equals the largest fee of the tier below.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier4_max_usd",
+    "value": 500000,
+    "low": null,
+    "high": null,
+    "unit": "USD held",
+    "kind": "price",
+    "note": "Tier 4 covers USD 200,000 to 500,000.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier4_pct",
+    "value": 1.5,
+    "low": null,
+    "high": null,
+    "unit": "percent of amount held",
+    "kind": "price",
+    "note": "Tier 4 (USD 200,000 to 500,000): 1.5 percent of the amount held.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier4_min_usd",
+    "value": 3800,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Tier 4 (USD 200,000 to 500,000): minimum fee USD 3,800, which equals the largest fee of the tier below.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier5_max_usd",
+    "value": 1000000,
+    "low": null,
+    "high": null,
+    "unit": "USD held",
+    "kind": "price",
+    "note": "Tier 5 covers USD 500,000 to 1,000,000.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier5_pct",
+    "value": 1.2,
+    "low": null,
+    "high": null,
+    "unit": "percent of amount held",
+    "kind": "price",
+    "note": "Tier 5 (USD 500,000 to 1,000,000): 1.2 percent of the amount held.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier5_min_usd",
+    "value": 7500,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Tier 5 (USD 500,000 to 1,000,000): minimum fee USD 7,500, which equals the largest fee of the tier below.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier6_max_usd",
+    "value": 3000000,
+    "low": null,
+    "high": null,
+    "unit": "USD held",
+    "kind": "price",
+    "note": "Tier 6 covers USD 1,000,000 to 3,000,000.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier6_pct",
+    "value": 1.0,
+    "low": null,
+    "high": null,
+    "unit": "percent of amount held",
+    "kind": "price",
+    "note": "Tier 6 (USD 1,000,000 to 3,000,000): 1.0 percent of the amount held.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier6_min_usd",
+    "value": 12000,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Tier 6 (USD 1,000,000 to 3,000,000): minimum fee USD 12,000, which equals the largest fee of the tier below.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier7_max_usd",
+    "value": 5000000,
+    "low": null,
+    "high": null,
+    "unit": "USD held",
+    "kind": "price",
+    "note": "Tier 7 covers USD 3,000,000 to 5,000,000.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier7_pct",
+    "value": 0.95,
+    "low": null,
+    "high": null,
+    "unit": "percent of amount held",
+    "kind": "price",
+    "note": "Tier 7 (USD 3,000,000 to 5,000,000): 0.95 percent of the amount held.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier7_min_usd",
+    "value": 30000,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Tier 7 (USD 3,000,000 to 5,000,000): minimum fee USD 30,000, which equals the largest fee of the tier below.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier8_max_usd",
+    "value": 10000000,
+    "low": null,
+    "high": null,
+    "unit": "USD held",
+    "kind": "price",
+    "note": "Tier 8 covers USD 5,000,000 to 10,000,000.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier8_pct",
+    "value": 0.9,
+    "low": null,
+    "high": null,
+    "unit": "percent of amount held",
+    "kind": "price",
+    "note": "Tier 8 (USD 5,000,000 to 10,000,000): 0.9 percent of the amount held.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier8_min_usd",
+    "value": 47500,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Tier 8 (USD 5,000,000 to 10,000,000): minimum fee USD 47,500, which equals the largest fee of the tier below.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier9_max_usd",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD held",
+    "kind": "price",
+    "note": "Tier 9 covers above USD 10,000,000. No ceiling: the top tier.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier9_pct",
+    "value": 0.7,
+    "low": null,
+    "high": null,
+    "unit": "percent of amount held",
+    "kind": "price",
+    "note": "Tier 9 (above USD 10,000,000): 0.7 percent of the amount held. The page asks for a quotation at this size, so it is the rate to expect, not a fixed price.",
+    "sources": [
+      "escrowcom2026fees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "escrow_fee_tier9_min_usd",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Tier 9 (above USD 10,000,000): no minimum is published.",
     "sources": [
       "escrowcom2026fees"
     ],

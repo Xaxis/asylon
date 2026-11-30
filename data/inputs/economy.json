@@ -1031,5 +1031,18 @@
       "iii2026homeowners"
     ],
     "date": "2023"
+  },
+  {
+    "id": "insurance_shared_buildings_usd_per_year",
+    "value": 1296,
+    "low": 456,
+    "high": 2496,
+    "unit": "USD/year",
+    "kind": "price",
+    "note": "One commercial property policy for the shared buildings the land trust owns (common house, workshop, clinic, school, stores). Insureon's median for its small-business customers is USD 108 a month (1,296 a year); low and high are its cheapest and dearest state examples, Washington at USD 38 and New York at 208 a month. Missouri is not listed. The premium follows the value insured, so a large village's shared buildings may cost more to insure than this median.",
+    "sources": [
+      "insureon2026property"
+    ],
+    "date": "2026-03"
   }
 ]

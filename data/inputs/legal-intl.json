@@ -1,0 +1,338 @@
+[
+  {
+    "id": "fx_uyu_per_usd",
+    "value": 40.629,
+    "low": 40.578,
+    "high": 40.643,
+    "unit": "UYU/USD",
+    "kind": "measured",
+    "note": "Banco Central del Uruguay interbank rate for the US dollar (billete) on 2026-11-20, chosen to match the week used for fx_aud_per_usd (Federal Reserve H.10, 2026-11-16 to 11-20). Range is that week: 40.609, 40.578, 40.643, 40.604, 40.629. On 2026-11-27 it was 40.613.",
+    "sources": [
+      "bcu2026cotizaciones"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uyu_per_ur",
+    "value": 1948.97,
+    "low": 1921.36,
+    "high": 1948.97,
+    "unit": "UYU/UR",
+    "kind": "measured",
+    "note": "Unidad Reajustable for November 2026 from the Banco Central del Uruguay. Low is the value the notaries' association uses for its second-semester 2026 fee table (UYU 1,921.36). Notarial and co-operative law amounts are set in UR.",
+    "sources": [
+      "bcu2026cotizaciones",
+      "aeu2026honorarios2s"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uyu_per_ui",
+    "value": 6.7093,
+    "low": 6.7093,
+    "high": 6.7185,
+    "unit": "UYU/UI",
+    "kind": "measured",
+    "note": "Unidad Indexada on 2026-11-20 (6.7093) and 2026-11-27 (6.7185), Banco Central del Uruguay. The INACOOP levy limits and the residence fee are set in UI.",
+    "sources": [
+      "bcu2026cotizaciones"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uy_coop_statutes_notary_ur",
+    "value": 35,
+    "low": 20,
+    "high": 50,
+    "unit": "UR",
+    "kind": "price",
+    "note": "Official notarial tariff, art. 7 A: drafting or certifying the statutes of a co-operative, UR 20 to 50 at the notary's discretion. Value is the midpoint, not a quoted fee.",
+    "sources": [
+      "aeu2025arancel"
+    ],
+    "date": "2025-10"
+  },
+  {
+    "id": "uy_coop_statutes_approval_notary_ur",
+    "value": 26,
+    "low": 12,
+    "high": 40,
+    "unit": "UR",
+    "kind": "price",
+    "note": "Official notarial tariff, art. 15 B: steering a co-operative's statutes through approval, UR 12 to 40 at the notary's discretion. Value is the midpoint.",
+    "sources": [
+      "aeu2025arancel"
+    ],
+    "date": "2025-10"
+  },
+  {
+    "id": "uy_protocolization_ur",
+    "value": 6,
+    "low": null,
+    "high": null,
+    "unit": "UR",
+    "kind": "price",
+    "note": "Official notarial tariff, art. 10 A: protocolising a document, UR 6 up to 10 pages plus UR 0.10 a further page. Ley 18.407 art. 12 requires the founding document to be protocolised.",
+    "sources": [
+      "aeu2025arancel",
+      "impo2008ley18407uy"
+    ],
+    "date": "2025-10"
+  },
+  {
+    "id": "uy_signature_certificate_uyu",
+    "value": 4573,
+    "low": null,
+    "high": null,
+    "unit": "UYU",
+    "kind": "price",
+    "note": "Notaries' minimum fee for a signature certificate (arts. 6D and 6E), second semester 2026: 2 UR, UYU 3,843, plus UYU 730 to the notarial pension fund. The founding act needs notarially certified signatures (Ley 18.407 art. 12); whether one certificate covers all founders is for the notary.",
+    "sources": [
+      "aeu2026honorarios2s",
+      "impo2008ley18407uy"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "uy_registry_document_fee_uyu",
+    "value": 2530,
+    "low": 1265,
+    "high": 2530,
+    "unit": "UYU",
+    "kind": "price",
+    "note": "Registry fee (Dirección General de Registros) for a document, UYU 2,530; a common act is UYU 1,265. INACOOP's guide says agrarian co-operatives are 50 percent exempt from registration fees and housing co-operatives pay in full; low is the agrarian half.",
+    "sources": [
+      "dgr2026portal",
+      "inacoop2026pasosformalizar"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uy_coop_formation_uyu",
+    "value": 136419,
+    "low": 79899,
+    "high": 192939,
+    "unit": "UYU",
+    "kind": "estimate",
+    "note": "One-time cost to form an agrarian co-operative in Uruguay at the official notarial tariff: statutes (uy_coop_statutes_notary_ur) plus approval (uy_coop_statutes_approval_notary_ur) plus protocolisation (6 UR), 67 UR (38 to 96) at uyu_per_ur 1,948.97, plus one signature certificate (4,573) plus the agrarian half of the registry fee (1,265). About USD 3,360 (1,970 to 4,750) at fx_uyu_per_usd. Excludes any tax on professional fees, lawyers' fees and travel to the Montevideo registry. AIN registration has no fee.",
+    "sources": [
+      "aeu2025arancel",
+      "aeu2026honorarios2s",
+      "dgr2026portal",
+      "inacoop2026pasosformalizar",
+      "bcu2026cotizaciones",
+      "gubuy2025inscripcioncoop"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uy_land_purchase_notary_pct",
+    "value": 3,
+    "low": null,
+    "high": null,
+    "unit": "percent of base value",
+    "kind": "price",
+    "note": "Official notarial tariff, art. 1 I A: 3 percent of the base value for a purchase deed, and the same for constituting a fideicomiso. Who bears it between buyer and seller was not checked.",
+    "sources": [
+      "aeu2025arancel"
+    ],
+    "date": "2025-10"
+  },
+  {
+    "id": "uy_accountant_uyu_per_hour",
+    "value": 5382,
+    "low": null,
+    "high": null,
+    "unit": "UYU/hour",
+    "kind": "price",
+    "note": "Minimum basic hourly fee of the Colegio de Contadores, Economistas y Administradores del Uruguay from 2026-08-01, plus taxes. About USD 132 an hour.",
+    "sources": [
+      "cceau2026arancel"
+    ],
+    "date": "2026-08"
+  },
+  {
+    "id": "uy_accountant_hours_per_year",
+    "value": 15,
+    "low": 8,
+    "high": 40,
+    "unit": "hours/year",
+    "kind": "assumption",
+    "note": "Assumption, not a sourced figure: accountant hours a year to prepare a small co-operative's financial statements for the AIN review and, for a housing co-operative, the compilation report the MVOT certificate needs.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "uy_coop_annual_uyu",
+    "value": 80730,
+    "low": 43056,
+    "high": 215280,
+    "unit": "UYU/year",
+    "kind": "estimate",
+    "note": "Yearly cost of keeping a small Uruguayan co-operative in good standing: uy_accountant_hours_per_year times uy_accountant_uyu_per_hour, before tax. The AIN review and the MVOT certificate have no fee, and the INACOOP levy is nil while yearly income stays at or under 500,000 UI. About USD 1,990 (1,060 to 5,300).",
+    "sources": [
+      "cceau2026arancel",
+      "gubuy2025visacioncoop",
+      "gubuy2025certregularidadvivienda",
+      "impo2008ley18407uy",
+      "bcu2026cotizaciones"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uy_inacoop_levy_pct",
+    "value": 0.15,
+    "low": null,
+    "high": null,
+    "unit": "percent",
+    "kind": "spec",
+    "note": "Ley 18.407 art. 205: yearly levy for co-operative promotion, 0.15 percent of income from sales and services (for housing co-operatives, of 100 UR per member in a users' co-operative or 200 UR in an owners' one), capped at 200,000 UI.",
+    "sources": [
+      "impo2008ley18407uy"
+    ],
+    "date": "2013-12"
+  },
+  {
+    "id": "uy_inacoop_levy_exempt_income_ui",
+    "value": 500000,
+    "low": null,
+    "high": null,
+    "unit": "UI/year",
+    "kind": "spec",
+    "note": "Ley 18.407 art. 205(9): co-operatives with yearly income at or under 500,000 UI are exempt from the INACOOP levy, as are housing co-operatives before members live in them. About UYU 3.35 million or USD 82,600 at uyu_per_ui and fx_uyu_per_usd.",
+    "sources": [
+      "impo2008ley18407uy"
+    ],
+    "date": "2013-12"
+  },
+  {
+    "id": "uy_housing_coop_levy_uyu_per_member_year",
+    "value": 292,
+    "low": null,
+    "high": null,
+    "unit": "UYU/member/year",
+    "kind": "estimate",
+    "note": "INACOOP levy on an occupied housing users' co-operative: 0.15 percent of 100 UR per member, 0.15 UR, at uyu_per_ur 1,948.97. About USD 7 per member a year.",
+    "sources": [
+      "impo2008ley18407uy",
+      "bcu2026cotizaciones"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uy_permanent_residence_fee_ui",
+    "value": 557.3,
+    "low": null,
+    "high": null,
+    "unit": "UI",
+    "kind": "price",
+    "note": "Fee for a permanent legal residence application, 557.30 UI (about UYU 3,740 or USD 92); the migration certificate for an identity card is 55.70 UI more. No fixed income minimum is stated; income must be sufficient for support.",
+    "sources": [
+      "gubuy2026residenciapermanenteuy"
+    ],
+    "date": "2026-02"
+  },
+  {
+    "id": "uy_lawyer_fees_uyu",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "UYU",
+    "kind": "estimate",
+    "note": "Open: lawyers' fees for planning work (a recategorisation or Programa de Actuación Integrada) and for drafting member agreements. The lawyers' association tariff sits behind a member login and no survey was found, so no figure is given.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
+    "id": "nsw_coop_rules_approval_aud",
+    "value": 96,
+    "low": null,
+    "high": null,
+    "unit": "AUD",
+    "kind": "price",
+    "note": "NSW Fair Trading fee to approve a proposed co-operative's draft rules (Form C1), from 1 July 2026. A non-distributing co-operative needs no formation disclosure statement (A$348) unless the Registrar directs.",
+    "sources": [
+      "nswft2026coopfees",
+      "nswft2026coopstarting"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "nsw_coop_registration_aud",
+    "value": 43,
+    "low": null,
+    "high": null,
+    "unit": "AUD",
+    "kind": "price",
+    "note": "NSW Fair Trading fee to register a co-operative (Form C4), from 1 July 2026.",
+    "sources": [
+      "nswft2026coopfees"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "nsw_coop_formation_filing_aud",
+    "value": 139,
+    "low": null,
+    "high": null,
+    "unit": "AUD",
+    "kind": "price",
+    "note": "Government fees to form a non-distributing co-operative in NSW: rules approval (96) plus registration (43). About USD 92 at fx_aud_per_usd. Excludes lawyers' fees, for which no published schedule or survey was found.",
+    "sources": [
+      "nswft2026coopfees",
+      "nswft2026coopstarting"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "nsw_coop_annual_return_aud",
+    "value": 95,
+    "low": 95,
+    "high": 348,
+    "unit": "AUD/year",
+    "kind": "price",
+    "note": "NSW Fair Trading fee to lodge a small co-operative's annual return (Form C12); a large co-operative instead lodges financial reports for A$348. A late lodgement adds A$140.",
+    "sources": [
+      "nswft2026coopfees",
+      "nswft2026coopfinrep"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "au_clg_registration_aud",
+    "value": 524,
+    "low": null,
+    "high": null,
+    "unit": "AUD",
+    "kind": "price",
+    "note": "ASIC fee to register an Australian company without share capital (a company limited by guarantee), from 1 July 2026: the alternative structure for NSW.",
+    "sources": [
+      "asic2026feesdata"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "au_clg_annual_review_aud",
+    "value": 1591,
+    "low": 65,
+    "high": 1591,
+    "unit": "AUD/year",
+    "kind": "price",
+    "note": "ASIC annual review fee for a public company (a company limited by guarantee is one), from 1 July 2026; A$65 if it qualifies as a special purpose company, which was not checked for a village company.",
+    "sources": [
+      "asic2026feesdata"
+    ],
+    "date": "2026-07"
+  },
+  {
+    "id": "nsw_lawyer_fees_aud",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "AUD",
+    "kind": "estimate",
+    "note": "Open: NSW lawyers' fees to draft co-operative rules, member occupancy agreements and a development application. No published schedule or survey was found, so no figure is given.",
+    "sources": [],
+    "date": "2026-11"
+  }
+]

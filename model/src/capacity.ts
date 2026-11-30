@@ -31,11 +31,15 @@
  * several systems at once (floor area moves shelter, heat and the woodlot together).
  *
  * Missing numbers. Reading an input that is absent or null throws with its id: a gap is never
- * silently zero. A few inputs are known to be unfilled (a regional well depth, a diesel generator's
- * price, a guardian dog's price); the model reads those through `maybe`, and while one is null its
- * cost is listed in `unpriced` and left out of the totals. Costs no input prices at all (title
- * insurance, a road of unknown length, legal costs outside the United States) are listed there too,
- * so a reader sees exactly what the totals leave out, and a filled input moves its cost into them.
+ * silently zero. A few inputs are known to be unfilled (a well's depth and casing outside the
+ * regions measured, a diesel generator's price); the model reads those through `maybe`, and while
+ * one is null its cost is listed in `unpriced` and left out of the totals. Costs no input prices at
+ * all (title insurance, legal costs outside the United States) are listed there too, so a reader
+ * sees exactly what the totals leave out, and a filled input moves its cost into them.
+ *
+ * Regional inputs. Some inputs are measured for one region only (the depth and casing of its
+ * domestic wells, its building prices against the national base). A climate carries those in `regional`, under the general input's id, and they
+ * stand in for it in that region's plan, ranges included.
  */
 
 export type Diet = "plant" | "meat"; // (a) plant with dairy and eggs, (b) more meat
@@ -92,7 +96,16 @@ export interface SiteClimate {
   hdd18: number;
   frost_free_months: number;
   land_cost_usd_acre: number | null;
+  /** Inputs measured for this region, used in place of the general input of the same id. */
+  regional?: InputMap;
 }
+
+/** The inputs a region may measure for itself (see `SiteClimate.regional`). */
+export const REGIONAL_INPUTS = [
+  "well_depth_ft",
+  "well_casing_ft",
+  "build_cost_region_factor",
+] as const;
 
 /** Building envelope: Passive House, or recent code-era construction. */
 export type Envelope = "passive" | "code";
@@ -137,9 +150,9 @@ export interface PlanOptions {
   /** Micro-hydro: the parcel's gross head and usable flow. Default 0, no stream until the parcel is known. */
   hydro_head_m?: number;
   hydro_flow_lps?: number;
-  /** Length of gravel road to build to and through the parcel. Default null: unknown until the parcel is, so unpriced. */
+  /** Length of gravel road to build to and through the parcel. Default null: the design length `road_km_default`. */
   road_km?: number | null;
-  /** The parcel's well depth. Default null: `well_depth_ft` if the inputs ever carry one, else unpriced. */
+  /** The parcel's well depth. Default null: the region's measured `well_depth_ft` if it has one, else unpriced. */
   well_depth_m?: number | null;
 }
 
@@ -223,11 +236,30 @@ const M2_PER_ACRE = 4046.8564224;
 const FT2_PER_M2 = 10.763910417;
 const FT2_PER_ACRE = 43560;
 const FT_PER_M = 3.280839895;
+const L_PER_GAL = 3.785411784;
+const SHORT_TON_PER_T = 1.102311311;
 
 /** The land trust and the cooperative (research/legal-governance.md): a structure, not a measurement. */
 const LEGAL_ENTITIES = 2;
-/** The legal, tax filing and property tax inputs are United States law and prices. */
+/** The tiers of the escrow agent's published fee schedule, each an `escrow_fee_tier<n>_*` input. */
+const ESCROW_TIERS = 9;
+/** Wood stoves beyond the households': the common house's. */
+const SHARED_STOVES = 1;
+/** The property tax input and the attorney, filing and insurance inputs are United States prices. */
 const LAW_PRICED_IN = "US";
+
+/**
+ * The law the legal inputs price for a region: the United States (research/legal-governance.md),
+ * and Uruguay and New South Wales, the backup sites (research/legal-backups.md). New South Wales
+ * fees are a state's, so an Australian region is told apart by the state in its id (`au-nsw-...`).
+ * Anywhere else the legal costs are unpriced.
+ */
+type Law = "US" | "UY" | "AU-NSW";
+function lawOf(c: SiteClimate): Law | null {
+  if (c.country === "US" || c.country === "UY") return c.country;
+  if (c.country === "AU" && c.id.startsWith("au-nsw-")) return "AU-NSW";
+  return null;
+}
 
 type Side = "low" | "high";
 /**
@@ -244,7 +276,7 @@ export const NOT_A_SWING: Record<string, { sides: Side[]; why: string }> = {
   },
   water_storage_days_autonomy: {
     sides: ["low", "high"],
-    why: "The well design. 90 days is the rain-only rule (the rain option uses water_storage_days_rain_only) and 3 days a survival ration.",
+    why: "The well design. 90 days is the rain-only rule, which the rain option has as its own input, and 3 days a survival ration.",
   },
   water_storage_days_rain_only: {
     sides: ["low", "high"],
@@ -370,10 +402,6 @@ export const NOT_A_SWING: Record<string, { sides: Side[]; why: string }> = {
     sides: ["low"],
     why: "The low is a Form 990-EZ year; a land trust holding the land files the full 990.",
   },
-  escrow_agent_fee_pct: {
-    sides: ["low", "high"],
-    why: "The low and high are other size tiers of the same fee schedule, not uncertainty.",
-  },
 };
 
 type Get = (id: string) => number;
@@ -458,6 +486,11 @@ function checkClimate(c: SiteClimate): void {
     throw new RangeError(`capacity: climate ${c.id} has a worst month sunnier than its mean`);
   if (typeof c.country !== "string" || !/^[A-Z]{2}$/.test(c.country))
     throw new RangeError(`capacity: climate ${c.id} needs an ISO country code, not ${c.country}`);
+  for (const id of Object.keys(c.regional ?? {}))
+    if (!(REGIONAL_INPUTS as readonly string[]).includes(id))
+      throw new RangeError(
+        `capacity: climate ${c.id} carries ${id}, which is not a regional input`,
+      );
 }
 
 // --- The village, sized from first principles (central numbers only) -------------------------------
@@ -489,10 +522,14 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   // Storage and the root cellar stay cold; everything else is heated.
   const heatedM2 = floorM2 - storageM2;
   const envelopePremium = o.envelope === "passive" ? get("insul_passivehouse_cost_premium") : 0;
+  // Every method is priced from one national base; the region's factor moves it to the region's
+  // own measured contract price.
   const usdPerFt2 =
     get(`build_usd_per_ft2_${o.method}_${o.builder}`) *
+    get("build_cost_region_factor") *
     (1 + envelopePremium) *
     (1 + get("fire_resistant_house_cost_premium"));
+  const buildUsd = floorM2 * FT2_PER_M2 * usdPerFt2;
   const shelter: Part = {
     quantities: [
       q("households", "Households", "households", households),
@@ -506,25 +543,22 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       q("floor_m2_per_person", "Floor per person", "m2/person", floorM2 / N),
       q("build_usd_ft2", "Build cost, envelope and fire hardening included", "USD/ft2", usdPerFt2),
     ],
-    capex: floorM2 * FT2_PER_M2 * usdPerFt2,
-    // Each household's home is insured at a typical homeowner premium.
-    opex: households * get("insurance_usd_per_home_year"),
+    capex: buildUsd,
+    // Each household's home is insured at a typical homeowner premium and the shared buildings on
+    // one commercial policy; every building is kept up at a share of what it cost to build.
+    opex:
+      households * get("insurance_usd_per_home_year") +
+      get("insurance_shared_buildings_usd_per_year") +
+      (buildUsd * get("upkeep_pct_of_building_value_year")) / 100,
     note:
       `Private floor per person plus shared rooms, each at least its minimum size. Built ${o.method.replaceAll("_", " ")} by ${o.builder === "owner" ? "the members" : "contractors"} to ${o.envelope === "passive" ? "Passive House" : "code"}, ignition-resistant, ` +
-      "with each home insured. Site work, septic and the road are under land.",
+      "insured, and kept up each year at a share of what the buildings cost. Site work, septic and the road are under land, the water line under water.",
   };
-  unpriced.push(
-    {
-      system: "shelter",
-      what: "Utility trenches and the shared buildings' insurance",
-      why: "No input prices trenches, and the premium input is for a home, not a common house or workshop.",
-    },
-    {
-      system: "shelter",
-      what: "Building upkeep",
-      why: "No input prices it.",
-    },
-  );
+  unpriced.push({
+    system: "shelter",
+    what: "Buried power cable to each home",
+    why: "No source we could open prices buried feeder cable. It runs in the water line's trench, which is priced.",
+  });
 
   // Food -----------------------------------------------------------------------------------------
   // Land per person comes from Peters et al. 2016 at 2,153 kcal a day; it is scaled to the
@@ -574,6 +608,13 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   const hayT = (does * get("live_sheep_goat_hay_kg_per_day") * feedDays) / 1000;
   // Stored staples: enough BYU year-lists to cover the heavy-work need for the chosen years.
   const pantryLists = N * o.pantry_years * (kcal / get("store_kcal_per_person_day_provided"));
+  // The animals get the same reserve as the people: the pantry's years of winter hay, bought once.
+  const hayReserveT = hayT * o.pantry_years;
+  // A high tunnel sized to grow each member's winter greens at the measured winter yield; it also
+  // starts the garden's transplants in spring. Its film is replaced over the film's life.
+  const tunnelFt2 =
+    ((N * get("gh_winter_greens_kg_per_person")) / get("gh_winter_greens_yield_kg_m2")) *
+    FT2_PER_M2;
   const food: Part = {
     quantities: [
       q("kcal_day", "Food energy per person", "kcal/day", kcal),
@@ -596,21 +637,29 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       q("meat_mkcal_year", "Meat in the diet", "million kcal/year", meatKcalYear / 1e6),
       q("winter_feeding_days", "Days on stored hay", "days", feedDays),
       q("hay_t", "Hay for the dairy goats", "t/year", hayT),
+      q("hay_reserve_t", "Hay held for a bad year", "t", hayReserveT),
       q("pantry_kg", "Stored staples", "kg", pantryLists * get("store_kg_per_person_year")),
       q("cellar_m3", "Root cellar", "m3", N * get("cellar_m3_per_person")),
+      q("tunnel_m2", "High tunnel for winter greens", "m2", tunnelFt2 / FT2_PER_M2),
       q("seedbank_kg", "Seed bank", "kg", get("seedbank_kg_village")),
     ],
-    capex: pantryLists * get("store_cost_usd_per_person_year"),
-    opex: 0,
+    capex:
+      pantryLists * get("store_cost_usd_per_person_year") +
+      hens * get("live_hen_chick_usd") +
+      does * get("live_goat_doe_usd") +
+      hayReserveT * SHORT_TON_PER_T * get("live_hay_price_usd_per_short_ton") +
+      tunnelFt2 * get("gh_high_tunnel_kit_cost_usd_per_ft2"),
+    opex: (tunnelFt2 * get("gh_poly_film_cost_usd_per_ft2")) / get("gh_poly_film_life_years"),
     note:
       "Land from Peters et al. scaled to the village's heavy-work calories, plus a planting margin, " +
       "and raised where the growing season is shorter than where the cool-climate yields were measured. " +
-      "Capital is the pantry of stored staples; the village grows its own food, so the yearly cost is labor.",
+      "Capital is the pantry of stored staples, the founding hens and goats, a hay reserve and a high tunnel; " +
+      "the village grows its own food, so the yearly cost is labor and the tunnel's film.",
   };
   unpriced.push({
     system: "food",
-    what: "Tools, seed stock, animals, fodder in a bad year and high tunnels",
-    why: "No input prices animals or tools, and none sets a tunnel area.",
+    what: "Farm tools and the first year's seed",
+    why: "The model sizes the cropland from land per person, not crop by crop, so it cannot yet say which tools and seed to buy.",
   });
 
   // Water ----------------------------------------------------------------------------------------
@@ -634,17 +683,38 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     get("rain_system_efficiency");
   const roofNeededM2 = captureLm2 > 0 ? annualL / captureLm2 : Number.POSITIVE_INFINITY;
   const uvKwhDay = get("uv_energy_kwh_per_year") / DAYS_PER_YEAR;
-  // The well's depth is the parcel's: the planner's figure, else a regional input if one is ever
-  // filled. Until then drilling is unpriced, not free.
+  // The well's depth is the parcel's: the planner's figure, else the depth measured for the region.
+  // Its casing is the region's. Until each is known it is unpriced, not free.
   let wellDepthM: number | null = null;
+  let casingM: number | null = null;
   if (o.water_source === "well") {
     if (o.well_depth_m !== null) wellDepthM = o.well_depth_m;
     else {
       const ft = maybe("well_depth_ft");
       wellDepthM = ft === null ? null : ft / FT_PER_M;
     }
+    if (wellDepthM !== null) {
+      const ft = maybe("well_casing_ft");
+      casingM = ft === null ? null : Math.min(wellDepthM, ft / FT_PER_M);
+    }
   }
-  const wellUsd = wellDepthM === null ? 0 : wellDepthM * get("well_drilled_usd_per_m");
+  const wellUsd =
+    (wellDepthM === null ? 0 : wellDepthM * get("well_drilled_usd_per_m")) +
+    (casingM === null ? 0 : casingM * FT_PER_M * get("well_casing_steel_usd_per_ft"));
+  // The water line: a branch to each home as long as the spacing between homes, which is a home's
+  // width (a square of its private floor) plus the inner fire zone kept lean around each. The
+  // contracted price includes the trench; members laying their own pay for the pipe.
+  const lineM =
+    households * (Math.sqrt(privateM2 / households) + get("defensible_space_zone1_ft") / FT_PER_M);
+  const lineUsd =
+    o.builder === "owner"
+      ? lineM * get("pipe_hdpe_1_5in_usd_per_m")
+      : lineM * FT_PER_M * get("water_line_installed_usd_per_ft");
+  // Solar well pumps, on their own panels, enough to lift the busiest summer day's water.
+  const solarPumps =
+    o.water_source === "well"
+      ? Math.ceil((domesticLd + livestockLd + gardenPeakLd) / get("pump_solar_kit_l_per_day"))
+      : 0;
   const water: Part = {
     quantities: [
       q("domestic_l_day", "Household water", "L/day", domesticLd),
@@ -662,43 +732,47 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       ),
       q("roof_needed_m2", "Roof a rain-only supply would need", "m2", roofNeededM2),
       q("roof_m2", "Roof on the village's buildings (one storey)", "m2", floorM2),
+      q("water_line_m", "Water line to the homes", "m", lineM),
       ...(wellDepthM === null ? [] : [q("well_depth_m", "Well depth", "m", wellDepthM)]),
+      ...(casingM === null ? [] : [q("well_casing_m", "Well casing", "m", casingM)]),
+      ...(solarPumps > 0 ? [q("solar_pumps", "Solar well pumps", "pumps", solarPumps)] : []),
     ],
     capex:
       wellUsd +
+      solarPumps * get("pump_solar_kit_usd") +
+      lineUsd +
       tankL * get("tank_poly_usd_per_l") +
       get("uv_system_14gpm_usd") +
       get("pump_hand_simplepump_usd") +
       households * get("filter_ceramic_gravity_system_usd"),
     opex: (get("uv_lamp_price_usd") * HOURS_PER_YEAR) / get("uv_lamp_interval_h"),
     note:
-      `${o.water_source === "well" ? "A well with a hand pump, a week of treated storage" : "Roof rain only, storing the dry season"} ` +
-      "and a separate fire reserve, treated by slow sand filtration then UV, with a ceramic filter in every household as backup.",
+      `${o.water_source === "well" ? "A well with a solar pump and a hand pump, a week of treated storage" : "Roof rain only, storing the dry season"} ` +
+      "and a separate fire reserve, treated by slow sand filtration then UV, piped to every home, with a ceramic filter in each as backup.",
   };
   if (o.water_source === "well" && wellDepthM === null)
     unpriced.push({
       system: "water",
-      what: "Drilling the well",
-      why: "Its depth is the parcel's: well_depth_ft is null and no well_depth_m was given.",
+      what: "Drilling and casing the well",
+      why: "This region has no measured well depths, and the parcel's own depth is not known yet.",
     });
-  unpriced.push(
-    o.water_source === "well"
-      ? {
-          system: "water",
-          what: "A solar well pump",
-          why: "No solar submersible pump price could be opened; the hand pump is priced.",
-        }
-      : {
-          system: "water",
-          what: "Extra catchment roofs",
-          why: "No input prices a roof built only to catch rain.",
-        },
-    {
+  else if (o.water_source === "well" && casingM === null)
+    unpriced.push({
       system: "water",
-      what: "Slow sand filter beds and the distribution pipe network",
-      why: "No input prices filter construction, and pipe runs depend on the parcel layout.",
-    },
-  );
+      what: "The well's casing",
+      why: "This region has no measured casing lengths, and how much of a well is cased depends on its rock.",
+    });
+  if (o.water_source === "rain")
+    unpriced.push({
+      system: "water",
+      what: "Extra catchment roofs",
+      why: "No source prices a roof built only to catch rain.",
+    });
+  unpriced.push({
+    system: "water",
+    what: "Slow sand filter beds",
+    why: "No source we could open prices filter sand or a built filter box.",
+  });
 
   // Communications -------------------------------------------------------------------------------
   // One shared core (HF station, ham and GMRS repeaters, satellite terminal and messenger, Iridium
@@ -763,15 +837,14 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       q("llm_box_w", "Local model machine", "W", get("llm_box_watts")),
       q("llm_memory_gb", "Local model machine memory", "GB", get("llm_box_memory_gb")),
     ],
-    capex: get("llm_box_usd") + get("compute_rpi5_usd") + get("compute_starlabs_starbook_usd"),
+    capex:
+      get("llm_box_usd") +
+      get("compute_rpi5_usd") +
+      get("compute_nas_4bay_usd") +
+      get("compute_starlabs_starbook_usd"),
     opex: 0,
-    note: "A small always-on service host, a local model machine that works without the internet, and an open-firmware laptop kept offline for key ceremonies.",
+    note: "A small always-on service host with a network storage enclosure, a local model machine that works without the internet, and an open-firmware laptop kept offline for key ceremonies.",
   };
-  unpriced.push({
-    system: "compute",
-    what: "The network storage enclosure",
-    why: "The inputs give its power draw but not its price.",
-  });
 
   // Economy hardware (its cash quantities come last, once every yearly cost is known) -------------
   const nodeW = get("node_watts");
@@ -805,6 +878,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       q("wfr", "Wilderness First Responders", "members", wfrs),
       q("emt", "EMTs", "members", emts),
       q("midwives", "Midwife", "members", get("staff_midwifery_min")),
+      q("dental", "Trained in emergency dentistry", "members", get("staff_dental_trained_min")),
       q(
         "isolation_months",
         "Months the village can stay closed",
@@ -826,6 +900,8 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       wfrs * get("course_wfr_price_usd") +
       emts * get("course_emt_price_usd") +
       get("staff_midwifery_min") * get("course_cpm_tuition_usd") +
+      // The dentistry course is priced in pounds.
+      (get("staff_dental_trained_min") * get("course_dental_price_gbp")) / get("fx_gbp_per_usd") +
       medsStockUsd,
     opex:
       medsYearUsd +
@@ -833,20 +909,13 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       (wfrs * get("course_wfr_price_usd")) / get("course_wfr_valid_years") +
       (emts * get("course_emt_price_usd")) / get("course_emt_recert_years") +
       N * get("nitrile_glove_boxes_per_person") * get("nitrile_glove_box_price_usd"),
-    note: "A clinic with emergency equipment, quarantine cabins, clean air in every shared room, respirators and protective gear for the isolation period, a year of medicines for every member, and trained members: first responders, EMTs and a midwife.",
+    note: "A clinic with emergency equipment, quarantine cabins, clean air in every shared room, respirators and protective gear for the isolation period, a year of medicines for every member, and trained members: first responders, EMTs, a midwife and emergency dentistry.",
   };
-  unpriced.push(
-    {
-      system: "health",
-      what: "Dressings and clinic consumables beyond protective gear",
-      why: "The medicines input covers medicines only.",
-    },
-    {
-      system: "health",
-      what: "Emergency dentistry training",
-      why: "The course is priced in pounds and the inputs carry no pound exchange rate.",
-    },
-  );
+  unpriced.push({
+    system: "health",
+    what: "Dressings and clinic supplies beyond protective gear",
+    why: "Every supplier page we tried refused our request. The medicines and protective gear are priced.",
+  });
 
   // Energy ---------------------------------------------------------------------------------------
   // Electricity: per-person loads (less the per-person comms share, which the comms kit replaces),
@@ -926,6 +995,17 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       : generatorLYear;
   const gensetUsdPerKw = fuel === "diesel" ? maybe("genset_diesel_usd_per_kw") : null;
   const gensetUsd = gensetUsdPerKw === null ? 0 : gensetUsdPerKw * generatorKw;
+  // The reserve's tank: propane tanks are bought by capacity and never filled to the top; diesel
+  // goes in one heating-oil tank.
+  const propaneTankGal =
+    fuel === "propane" ? reserveL / L_PER_GAL / get("propane_tank_fill_fraction") : 0;
+  const fuelTankUsd =
+    fuel === "propane"
+      ? propaneTankGal * get("propane_tank_usd_per_gal")
+      : get("fuel_tank_oil_usd");
+  // A certified wood stove and its chimney in every home and in the common house.
+  const stoves = households + SHARED_STOVES;
+  const stovesUsd = stoves * (get("stove_wood_epa_usd") + get("chimney_stove_installed_usd"));
   // Heat: floor x envelope x heating degree days, burned in certified stoves.
   const heatKwhYear =
     (heatedM2 *
@@ -965,7 +1045,11 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     q("generator_kwh_year", "Generator output in a year", "kWh/year", generatorKwhYear),
     q("fuel_bought_l_year", `${fuel} bought each year`, "L/year", fuelBoughtLYear),
     q("fuel_reserve_l", `${fuel} reserve (CISA level 1)`, "L", reserveL),
+    ...(fuel === "propane"
+      ? [q("fuel_tank_gal", "Propane tank for the reserve", "gal", propaneTankGal)]
+      : []),
     q("heat_kwh_year", "Space heat", "kWh/year", heatKwhYear),
+    q("wood_stoves", "Wood stoves, one per home and one for the common house", "stoves", stoves),
     q("firewood_cords", "Firewood", "cords/year", cords),
     q("woodlot_acres", "Woodlot", "acres", woodlotAcres),
   ];
@@ -987,7 +1071,9 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       get("spares_fraction_of_system_cost") * (pvUsd + batteryUsd) +
       hydroUsd +
       gensetUsd +
-      reserveL * fuelUsdPerL,
+      reserveL * fuelUsdPerL +
+      fuelTankUsd +
+      stovesUsd,
     opex:
       fuelBoughtLYear * fuelUsdPerL +
       pvKwp * get("pv_om_usd_per_kwdc_year") +
@@ -998,24 +1084,14 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     note:
       `Solar sized for the darkest month, a battery for sunless days, and a generator with a week of ${fuel} for longer dark spells` +
       (hydro ? ", with micro-hydro carrying what it can." : ".") +
-      " Heat comes from wood in certified stoves, grown in the village's own woodlot.",
+      " Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot.",
   };
-  unpriced.push(
-    {
+  if (fuel === "diesel" && gensetUsdPerKw === null)
+    unpriced.push({
       system: "energy",
-      what: "Wood stoves and chimneys beyond the house price, and fuel tanks",
-      why: "The contract build price includes a heating system, not wood stoves; no input prices a fuel tank.",
-    },
-    ...(fuel === "diesel" && gensetUsdPerKw === null
-      ? [
-          {
-            system: "energy" as const,
-            what: "The diesel prime-power generator",
-            why: "genset_diesel_usd_per_kw is null: no dealer price could be opened.",
-          },
-        ]
-      : []),
-  );
+      what: "The diesel prime-power generator",
+      why: "No dealer price for a diesel generator could be opened.",
+    });
 
   // Security -------------------------------------------------------------------------------------
   // A predator-proof electric fence around the fields (taken as one square block), guardian dogs
@@ -1059,12 +1135,13 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     unpriced.push({
       system: "security",
       what: "Buying the guardian dogs",
-      why: "lgd_usd_acquire is null: no US purchase price was found.",
+      why: "No US purchase price for a guardian dog was found.",
     });
 
   // Land -----------------------------------------------------------------------------------------
-  // Buying the land, then preparing it: clearing and grading the building footprint, a septic
-  // system per household and, once the parcel says how long, a gravel road.
+  // Buying the land, then preparing it: a boundary survey, clearing and grading the building
+  // footprint, a septic system per household and a gravel road, of the design length until the
+  // parcel says how long.
   const quarantineM2 = (quarantineUnits * get("quarantine_unit_area_sqft")) / FT2_PER_M2;
   const builtAcres = (floorM2 + quarantineM2) / M2_PER_ACRE;
   const totalAcres = croplandAcres + pastureAcres + woodlotAcres + builtAcres;
@@ -1075,7 +1152,9 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   const purchaseUsd = landPrice === null ? 0 : totalAcres * landPrice;
   const sitePrepUsd = builtAcres * get("site_prep_usd_per_acre");
   const septicUsd = households * get("septic_usd_per_household");
-  const roadUsd = o.road_km === null ? 0 : o.road_km * get("road_usd_per_km_gravel");
+  const roadKm = o.road_km ?? get("road_km_default");
+  const roadUsd = roadKm * get("road_usd_per_km_gravel");
+  const surveyUsd = get("survey_parcel_usd");
   const usLaw = c.country === LAW_PRICED_IN;
   // Property tax on the market value, taken as the land's price plus what the buildings cost.
   const propertyTaxUsd =
@@ -1096,15 +1175,16 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     unpriced.push({
       system: "land",
       what: "Buying the land",
-      why: `The research has no land price for ${c.id}.`,
+      why: "The research has no land price for this region yet.",
     });
-  if (o.road_km !== null) landQs.push(q("road_km", "Gravel road", "km", o.road_km));
-  else
-    unpriced.push({
-      system: "land",
-      what: "The access road",
-      why: "Its length is the parcel's; give road_km to price it.",
-    });
+  landQs.push(
+    q(
+      "road_km",
+      o.road_km === null ? "Gravel road (design length until the parcel is known)" : "Gravel road",
+      "km",
+      roadKm,
+    ),
+  );
   if (!usLaw)
     unpriced.push({
       system: "land",
@@ -1119,34 +1199,92 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     });
   unpriced.push({
     system: "land",
-    what: "Title insurance, surveys and closing costs",
-    why: "No input gives them.",
+    what: "Title insurance and closing costs",
+    why: "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced.",
   });
   const land: Part = {
     quantities: landQs,
-    capex: purchaseUsd + sitePrepUsd + septicUsd + roadUsd,
+    capex: purchaseUsd + surveyUsd + sitePrepUsd + septicUsd + roadUsd,
     opex: propertyTaxUsd,
-    note: "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, cleared and graded, with septic for every household. Paths, yards and wild margins come on top.",
+    note: "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top.",
   };
 
   // Legal ----------------------------------------------------------------------------------------
-  // Two entities, formed and kept in good standing (United States law and prices only), and the
-  // escrow agent's fee on the founding capital that buys the land (research/bitcoin-contracts.md).
-  const attorneyHours = get("legal_formation_attorney_hours");
-  const formationUsd = usLaw
-    ? get("legal_filing_fees_formation_usd") + attorneyHours * get("legal_attorney_usd_per_hour")
-    : 0;
-  const legalYearUsd = usLaw
-    ? LEGAL_ENTITIES *
+  // The entities that hold the land, formed and kept in good standing under the region's law where
+  // the research prices it, and the escrow agent's fee on the founding capital that buys the land
+  // (research/bitcoin-contracts.md).
+  const law = lawOf(c);
+  let formationUsd = 0;
+  let legalYearUsd = 0;
+  let entities = LEGAL_ENTITIES;
+  let entitiesLabel = "Land trust and cooperative";
+  let legalNote =
+    "A land trust that holds the land and a cooperative that holds the homes, bound by the charter (research/legal-governance.md): formed by an attorney, kept in good standing each year with filings, tax returns and liability cover, and an escrow agent holding the founding capital until the land closes.";
+  const attorneyHours = law === "US" ? get("legal_formation_attorney_hours") : 0;
+  if (law === "US") {
+    // Two entities, formed by an attorney and kept in good standing.
+    formationUsd =
+      get("legal_filing_fees_formation_usd") + attorneyHours * get("legal_attorney_usd_per_hour");
+    legalYearUsd =
+      LEGAL_ENTITIES *
         (get("legal_registered_agent_usd_per_entity_year") +
           get("legal_tax_filing_usd_per_entity_year") +
           get("legal_insurance_do_usd_per_entity_year")) +
       get("legal_annual_report_usd_per_year") +
-      get("legal_insurance_gl_usd_per_year")
-    : 0;
-  const escrowUsd = (purchaseUsd * get("escrow_agent_fee_pct")) / 100;
-  const legalQs = [q("entities", "Land trust and cooperative", "entities", LEGAL_ENTITIES)];
-  if (usLaw)
+      get("legal_insurance_gl_usd_per_year");
+  } else if (law === "UY") {
+    // An agrarian co-operative owns the holding: formed at the official notarial tariff and
+    // registered, then kept in good standing by an accountant each year. The co-operative levy is
+    // nil while its own yearly income stays at or under 500,000 UI. Lawyers are priced once known.
+    const uyuPerUsd = get("fx_uyu_per_usd");
+    const lawyerUyu = maybe("uy_lawyer_fees_uyu");
+    formationUsd = (get("uy_coop_formation_uyu") + (lawyerUyu ?? 0)) / uyuPerUsd;
+    legalYearUsd = get("uy_coop_annual_uyu") / uyuPerUsd;
+    entities = 1;
+    entitiesLabel = "Agrarian co-operative";
+    legalNote =
+      "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes.";
+    if (lawyerUyu === null)
+      unpriced.push({
+        system: "legal",
+        what: "Lawyers' fees for planning work and member agreements",
+        why: "The Uruguayan bar's fee schedule is behind a member login and no survey of lawyers' fees was found.",
+      });
+    unpriced.push({
+      system: "legal",
+      what: "The housing co-operative for the homes, once part of the land is rezoned",
+      why: "It is formed only if part of the land is rezoned suburban, which may take years or never come; the research priced only the agrarian co-operative.",
+    });
+  } else if (law === "AU-NSW") {
+    // A non-distributing co-operative owns the land: its rules approved and registered with NSW
+    // Fair Trading, then an annual return each year. Lawyers are priced once known.
+    const audPerUsd = get("fx_aud_per_usd");
+    const lawyerAud = maybe("nsw_lawyer_fees_aud");
+    formationUsd = (get("nsw_coop_formation_filing_aud") + (lawyerAud ?? 0)) / audPerUsd;
+    legalYearUsd = get("nsw_coop_annual_return_aud") / audPerUsd;
+    entities = 1;
+    entitiesLabel = "Non-distributing co-operative";
+    legalNote =
+      "A non-distributing co-operative that owns the land, bound by the charter (research/legal-backups.md): its rules approved and registered with NSW Fair Trading, an annual return each year, and an escrow agent holding the founding capital until the land closes.";
+    if (lawyerAud === null)
+      unpriced.push({
+        system: "legal",
+        what: "Lawyers' fees for the rules, occupancy agreements and a development application",
+        why: "No published schedule or survey of New South Wales lawyers' fees was found.",
+      });
+  }
+  // The escrow agent's published schedule: the amount held picks one tier, whose rate applies to
+  // the whole amount, never below the tier's minimum fee. The top tier has no ceiling.
+  const tiers = Array.from({ length: ESCROW_TIERS }, (_, i) => ({
+    max: maybe(`escrow_fee_tier${i + 1}_max_usd`),
+    pct: get(`escrow_fee_tier${i + 1}_pct`),
+    min: maybe(`escrow_fee_tier${i + 1}_min_usd`),
+  }));
+  const tier = tiers.find((t) => t.max === null || purchaseUsd <= t.max);
+  const escrowUsd =
+    purchaseUsd > 0 && tier ? Math.max(tier.min ?? 0, (purchaseUsd * tier.pct) / 100) : 0;
+  const legalQs = [q("entities", entitiesLabel, "entities", entities)];
+  if (law === "US")
     legalQs.push(q("attorney_hours", "Attorney hours to form them", "hours", attorneyHours));
   if (landPrice !== null)
     legalQs.push(q("escrow_held_usd", "Founding capital held in escrow", "USD", purchaseUsd));
@@ -1154,13 +1292,13 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     quantities: legalQs,
     capex: formationUsd + escrowUsd,
     opex: legalYearUsd,
-    note: "A land trust that holds the land and a cooperative that holds the homes, bound by the charter (research/legal-governance.md): formed by an attorney, kept in good standing each year with filings, tax returns and liability cover, and an escrow agent holding the founding capital until the land closes.",
+    note: legalNote,
   };
-  if (!usLaw)
+  if (law === null)
     unpriced.push({
       system: "legal",
       what: "Forming the land trust and cooperative, and their yearly filings",
-      why: `The legal inputs are United States fees and rates; none are for ${c.country}.`,
+      why: `The legal research prices the United States, Uruguay and New South Wales, not this region's law (${c.country}).`,
     });
   if (landPrice === null)
     unpriced.push({
@@ -1285,9 +1423,11 @@ function flatten(core: Core): Map<string, number> {
  * sized and how `low` and `high` are found: one input at a time to its low and its high, swings
  * combined by root-sum-square on the assumption that the inputs are independent.
  */
-export function plan(inputs: InputMap, climate: SiteClimate, opts: PlanOptions): Plan {
+export function plan(general: InputMap, climate: SiteClimate, opts: PlanOptions): Plan {
   const o = withDefaults(opts);
   checkClimate(climate);
+  // The region's own measurements stand in for the general inputs of the same id.
+  const inputs: InputMap = { ...general, ...climate.regional };
   const used = new Set<string>();
   const run = (tweak: Tweak | null) => {
     const { get, maybe } = reader(inputs, tweak, used);
@@ -1424,8 +1564,15 @@ export function usedInputIds(): string[] {
     for (const c of combos) for (const v of values) next.push({ ...c, [k]: v });
     combos = next;
   }
-  for (const c of combos)
-    core(get, get, climate, withDefaults({ people: 30, diet: "plant", ...c }));
+  // Each law the legal inputs price reads its own inputs.
+  const laws: SiteClimate[] = [
+    climate,
+    { ...climate, id: "uy-any", country: "UY" },
+    { ...climate, id: "au-nsw-any", country: "AU" },
+  ];
+  for (const where of laws)
+    for (const c of combos)
+      core(get, get, where, withDefaults({ people: 30, diet: "plant", ...c }));
   everyId = [...ids].sort();
   return [...everyId];
 }

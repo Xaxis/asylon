@@ -55,6 +55,8 @@ const SUMMARY: Record<string, string> = {
     "Every financial arrangement the village needs, with Bitcoin at the centre, and an honest line between what Bitcoin script enforces and what only a court can.",
   "legal-governance":
     "A land trust that owns the land forever, a cooperative that runs the village, and a charter both can be held to: the structure, its law, and where a lawyer must decide.",
+  "legal-backups":
+    "How the land trust and cooperative would be built in the two backup countries, Uruguay and New South Wales: which legal entities fit, who may own rural land, how many homes planning allows, what Bitcoin agreements mean there, and what it costs.",
   precedents:
     "Earlier attempts at small self-reliant communities, from religious colonies to modern ecovillages, and what separated the ones that lasted from the ones that did not.",
 };

@@ -408,6 +408,18 @@
     "note": "Pacific Northwest application of the HIZ: 5 ft noncombustible zone, 15 to 20 ft between tree tops in the intermediate zone, extended zone to 200 ft or more on steep slopes. Published June 2020, reviewed 2024."
   },
   {
+    "key": "bestbuy2026ds925",
+    "title": "synology ds925+ (search results)",
+    "authors": "Best Buy",
+    "publisher": "Best Buy",
+    "date": "2026-11",
+    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=synology+ds925%2B",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Synology 4-bay DiskStation DS925+, new, sold by a marketplace seller: USD 694 on 2026-11-30 (a holiday sale), regular price 902.49."
+  },
+  {
     "key": "billfodl2026products",
     "title": "Billfodl product feed",
     "authors": "Billfodl",
@@ -612,6 +624,18 @@
     "note": "One-page list of kinds and amounts of stored food per adult per year, with unopened shelf lives for low-oxygen packaging. Basis for the one-year buffer quantities, kcal and kg."
   },
   {
+    "key": "cackle2026chicks",
+    "title": "Rhode Island Red Chicken",
+    "authors": "Cackle Hatchery",
+    "publisher": "Cackle Hatchery",
+    "date": "2026-11",
+    "url": "https://www.cacklehatchery.com/product/rhode-island-red/",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Hatchery in Lebanon, Missouri, seen 2026-11-30. Rhode Island Red day-old chicks: females USD 5.99, not sexed 4.49, males 3.89; minimum 3, maximum 300 per order; quantity discounts and shipping extra. The same page lists Black Australorp and Buff Orpington females from 5.99, Easter Egger females from 6.49 and Rainbow Assorted females at 4.80."
+  },
+  {
     "key": "calfire2026defensible",
     "title": "Defensible Space (Zone 0, Zone 1, Zone 2 and plant spacing)",
     "authors": "CAL FIRE (California Department of Forestry and Fire Protection)",
@@ -693,7 +717,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-11-30",
-    "note": "Contract price excludes the improved lot. 2025 medians: US 171.57, Northeast 179.30, Midwest 194.09, South 157.30, West 176.87 USD/ft2. Also used as a cost index to bring older case studies to 2025 dollars."
+    "note": "Contract price excludes the improved lot. 2025 medians: US 171.57, Northeast 179.30, Midwest 194.09, South 157.30, West 176.87 USD/ft2; averages: US 198.33, Northeast 246.26, Midwest 202.13, South 179.96, West 213.85 (re-read 2026-11-30 from the spreadsheet; relative standard errors of the medians 4 to 10 percent). Also used as a cost index to bring older case studies to 2025 dollars."
   },
   {
     "key": "census2026socsquarefeet",
@@ -1605,7 +1629,7 @@
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "Standard fee for US dollar transactions: to USD 5,000 2.6 percent (minimum 50); to 50,000 2.4 percent (minimum 130); to 200,000 1.9 percent (minimum 1,200); to 500,000 1.5 percent (minimum 3,800); to 1 million 1.2 percent (minimum 7,500); to 3 million 1.0 percent (minimum 12,000); to 5 million 0.95 percent (minimum 30,000); to 10 million 0.9 percent (minimum 47,500); above that 0.7 percent by quotation. Concierge service is double. Seen 2026-11-30; the page is undated."
+    "note": "Standard fee for US dollar transactions: to USD 5,000 2.6 percent (minimum 50); to 50,000 2.4 percent (minimum 130); to 200,000 1.9 percent (minimum 1,200); to 500,000 1.5 percent (minimum 3,800); to 1 million 1.2 percent (minimum 7,500); to 3 million 1.0 percent (minimum 12,000); to 5 million 0.95 percent (minimum 30,000); to 10 million 0.9 percent (minimum 47,500); above USD 10 million 0.7 percent, to be confirmed by quotation (no minimum stated). Each minimum equals the largest fee of the tier below, so the fee never falls as the amount crosses into a cheaper tier. Concierge service is double. Seen and re-read 2026-11-30; the page is undated."
   },
   {
     "key": "esd2009semanual",
@@ -1737,7 +1761,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-11-30",
-    "note": "Noon buying rates in New York, 2026-11-16 to 2026-11-20. AUD and NZD are quoted as USD per unit and were inverted; CAD, NOK and SEK are quoted per USD."
+    "note": "Noon buying rates in New York, 2026-11-16 to 2026-11-20. AUD, NZD and GBP are quoted as USD per unit and were inverted; CAD, NOK and SEK are quoted per USD. GBP: 1.3185, 1.3217, 1.3151, 1.3114 and 1.3104 USD."
   },
   {
     "key": "fema2022planning",
@@ -1812,6 +1836,18 @@
     "note": "Driveway gravel about USD 50 to 100 per cubic yard delivered and spread; most gravel driveways 8 to 12 inches deep, ideally 12 in three 4-inch layers; base stone USD 15 to 25 per cubic yard, materials only; a stabilized base adds USD 3 to 7 per square foot."
   },
   {
+    "key": "fixr2025chimney",
+    "title": "Chimney Installation Cost",
+    "authors": "Fixr",
+    "publisher": "Fixr",
+    "date": "2025-01-31",
+    "url": "https://www.fixr.com/costs/chimney-installation",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Freestanding stove chimneys USD 105 to 215 a foot installed; prefab chimneys 100 to 150 a foot (13 ft, the smallest size in its table, 1,300 to 1,950); masonry 150 to 200 a foot. A chimney must stand at least 3 ft above where it leaves the roof. Yearly sweeping and inspection USD 100 to 500."
+  },
+  {
     "key": "fixr2025perc",
     "title": "Perc Test Cost",
     "authors": "Graham, A.",
@@ -1822,6 +1858,18 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Perc test national average USD 725 (range 600 to 800; up to 2,000 with a backhoe, engineer and septic designer on site)."
+  },
+  {
+    "key": "fixr2025propanetank",
+    "title": "Propane Tank Installation Cost",
+    "authors": "Fixr",
+    "publisher": "Fixr",
+    "date": "2025-08-29",
+    "url": "https://www.fixr.com/costs/propane-tank-installation",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Above-ground tanks by size: 100 gal USD 300 to 500, 120 gal 350 to 600, 250 gal 450 to 1,000, 500 gal 700 to 2,500, 1,000 gal 1,500 to 3,000; underground 500 gal 1,500 to 3,000 and 1,000 gal 2,500 to 5,000. Tanks are filled to 70 to 80 percent of capacity."
   },
   {
     "key": "fixr2025septic",
@@ -1846,6 +1894,54 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Clearing per acre: lightly wooded USD 500 to 2,000, heavily forested 3,000 to 5,000. Building site preparation USD 200 to 2,000 per acre. Soil testing USD 700 to 1,800."
+  },
+  {
+    "key": "fixr2025survey",
+    "title": "Land Survey Cost",
+    "authors": "Fixr",
+    "publisher": "Fixr",
+    "date": "2025-01-31",
+    "url": "https://www.fixr.com/costs/land-survey",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Boundary survey by parcel size: 10 acres USD 2,500 to 3,000; 40 acres 6,000 to 8,000; 80 acres 6,000 to 8,000 (from about USD 75 an acre); 100 acres 6,500 to 9,500 (from about USD 65 an acre). A 'forty' is 40 acres, a sixteenth of a section."
+  },
+  {
+    "key": "fixr2025waterline",
+    "title": "Main Water Line Installation Cost",
+    "authors": "Fixr",
+    "publisher": "Fixr",
+    "date": "2025-08-29",
+    "url": "https://www.fixr.com/costs/main-water-line-installation",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "A main water line, from the street to a house, costs USD 75 to 225 a foot installed, most paying 100 to 200; trenchless 75 to 150 a foot; digging and backfilling a trench 175 to 225 a foot, the method typically used for new installations. Lines lie at least 1 ft deep, 2 to 3 ft depending on soil and climate."
+  },
+  {
+    "key": "fixr2026oilboiler",
+    "title": "Oil Boiler Cost",
+    "authors": "Fixr",
+    "publisher": "Fixr",
+    "date": "2026-01-26",
+    "url": "https://www.fixr.com/costs/oil-boiler",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "A new oil tank adds USD 800 to 3,000 to an oil boiler installation. The tank's size is not stated."
+  },
+  {
+    "key": "fixr2026oilfurnace",
+    "title": "Oil Furnace Cost",
+    "authors": "Fixr",
+    "publisher": "Fixr",
+    "date": "2026-01-12",
+    "url": "https://www.fixr.com/costs/oil-furnace",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Replacing an above-ground or indoor oil tank adds USD 1,000 to 4,600, an underground one 1,500 to 6,000. The tank's size is not stated."
   },
   {
     "key": "folkschool2026tuition",
@@ -2460,6 +2556,18 @@
     "note": "Median premium USD 45 a month; annual premiums from USD 265 to 3,030; 22 percent pay under USD 30 a month and 41 percent USD 30 to 60."
   },
   {
+    "key": "insureon2026property",
+    "title": "How much does commercial property insurance cost?",
+    "authors": "Insureon",
+    "publisher": "Insureon",
+    "date": "2026-03-09",
+    "url": "https://www.insureon.com/small-business-insurance/commercial-property/cost",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Median premium of policies sold to Insureon's small-business customers USD 108 a month; annual premiums from under USD 350 to over 15,000; state examples from USD 38 a month (Washington) to 208 (New York), Missouri not listed. The premium depends mainly on the value of the property."
+  },
+  {
     "key": "interest2026nzconsents",
     "title": "Number of new homes consented in Q1 up 14.6% with average build costs up 2.2%",
     "authors": "Ninness, Greg",
@@ -2974,6 +3082,18 @@
     "type": "government",
     "accessed": "2026-11-30",
     "note": "Secure poultry and livestock in a predator-proof pen protected by electric fencing or guard animals."
+  },
+  {
+    "key": "mdnr2026waterwells",
+    "title": "Water Well (layer 1 of the water wells map service): Missouri water well construction records",
+    "authors": "Missouri Department of Natural Resources, Missouri Geological Survey",
+    "publisher": "Missouri Department of Natural Resources",
+    "date": "2026-11",
+    "url": "https://gis.dnr.mo.gov/host/rest/services/geology/water_wells/MapServer/1",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Queried 2026-11-30 for domestic wells (well type Domestic) inside the Ozark, Douglas and Howell county boundaries from the department's county boundary service, depth fields only: 9,078 records, 8,933 with a total depth. All of them: total depth median 350 ft, quartiles 280 and 430. Wells completed 2010 or later (2,702 with a depth): median 370 ft, quartiles 306 and 446; casing length median 105 ft, quartiles 84 and 147 (1,412 records); static water level median 160 ft, quartiles 102 and 220; casing steel in 1,379 of the 1,411 records naming a material, plastic in 31. Many locations are only to a section centre, so a few wells near a county line may fall in the neighbouring county."
   },
   {
     "key": "mempool2026difficulty",
@@ -3660,6 +3780,18 @@
     "note": "600 min valid 12 months $949.99; 1200 min / 24 months $1,989.99; 100 min / 1 month $249.99; $25 activation."
   },
   {
+    "key": "nrc1990ownership",
+    "title": "Committing to the Cost of Ownership: Maintenance and Repair of Public Buildings",
+    "authors": "National Research Council, Building Research Board",
+    "publisher": "National Academy Press",
+    "date": "1990",
+    "url": "https://nap.nationalacademies.org/read/9807/chapter/4",
+    "doi": "10.17226/9807",
+    "type": "report",
+    "accessed": "2026-11-30",
+    "note": "Page 18: the committee proposes that maintenance and repair spending 'should be, on average, in the range of 2 to 4 percent of current replacement value' of a stock of buildings, a rule of its combined judgment; the share depends on the buildings' age, type of construction, use, maintenance organization and climate, and for a small stock it holds over 5 to 10 years. Read from the page images."
+  },
+  {
     "key": "nrcan2004microhydro",
     "title": "Micro-Hydropower Systems: A Buyer's Guide",
     "authors": "Natural Resources Canada, CANMET Energy Technology Centre",
@@ -4197,7 +4329,7 @@
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "2019 DHIR breed averages (lb per lactation), 284-day lactation, grain at 1 lb per 2.5-3 lb milk; per-doe budget (2021): 15 cwt milk sold plus 1.6 cwt fed to kids, 8.5 cwt concentrate, 0.9 ton hay with pasture; goat milk 8.6 lb per gallon."
+    "note": "2019 DHIR breed averages (lb per lactation), 284-day lactation, grain at 1 lb per 2.5-3 lb milk; per-doe budget (2021): 15 cwt milk sold plus 1.6 cwt fed to kids, 8.5 cwt concentrate, 0.9 ton hay with pasture; goat milk 8.6 lb per gallon. The 50-doe budget's initial resources put livestock at USD 150 to 200 a head."
   },
   {
     "key": "psu2023meatgoat",
@@ -4246,6 +4378,18 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Ewe rations for 130-150 lb ewes: maintenance about 3 lb legume hay or 3.5 lb grass hay per day, late gestation and lactation more."
+  },
+  {
+    "key": "puppyfinder2026lgd",
+    "title": "Great Pyrenees puppies for sale; Anatolian Shepherd puppies for sale (listings)",
+    "authors": "PuppyFinder",
+    "publisher": "PuppyFinder",
+    "date": "2026-11",
+    "url": "https://www.puppyfinder.com/great-pyrenees-puppies-for-sale",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Listings seen 2026-11-30, posted 2026-10-09 to 2026-11-28. Great Pyrenees, 9 pups from 5 sellers: USD 650 (Georgia, 10 weeks), 250 (Georgia, 10 weeks, price marked with an asterisk), 100 and 200 (one Florida seller, five pups of 5 months), 750 (New York, 4 months), 400 (Illinois, 6 months). Anatolian Shepherd (https://www.puppyfinder.com/anatolian-shepherd-puppies-for-sale): one Texas litter at USD 1,200 (asterisk). The Akbash and Maremma pages listed none. Mostly pet listings, not proven working lines."
   },
   {
     "key": "purism2026librem14",
@@ -4750,6 +4894,18 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Product page; recommends a 5 V 5 A USB-C supply such as the 27 W Raspberry Pi supply."
+  },
+  {
+    "key": "rps2026solarpumps",
+    "title": "RPS 800 Solar Well Pump Kit; Time Is Money Turnkey Kit; RPS Pro Series kits (shop catalog)",
+    "authors": "RPS Solar Pumps",
+    "publisher": "RPS Solar Pumps",
+    "date": "2026-11",
+    "url": "https://shop.rpssolarpumps.com/products/rps-800-solar-well-pump-kit-formally-rps-2-1-100",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Read from the shop's product catalog on 2026-11-30, during a November sale. RPS 800 kit with eight 100 W panels USD 2,840.49 (regular 4,999), pump kit without panels 2,203.99: up to 3,200 gallons a day, over 1,600 gallons at 300 ft; panel mounting not included. Time Is Money Turnkey Kit for the RPS 800 (pipe, submersible wire, rope, stainless well seal, top-of-pole mount): 200 ft with 3/4 in pipe 1,549.99 (regular 2,719), 300 ft 1,839.99 (regular 3,239). Pro Series M and D kits (3.9 in pumps, 2.2 kW controller) 4,065.99 to 11,903.49."
   },
   {
     "key": "rsm2026amateurgurl",
@@ -5376,6 +5532,18 @@
     "note": "Minimum classroom sizes (700 to 800 ft2) and small-class alternatives of 36, 32 and 28 ft2 per student; science labs, gyms and library formulas."
   },
   {
+    "key": "tamu2015lgd",
+    "title": "Livestock Guardian Dogs (EWF-028)",
+    "authors": "Redden, R. R.; Tomeček, J. M.",
+    "publisher": "Texas A&M AgriLife Extension",
+    "date": "2015-09",
+    "url": "https://agrilifeextension.tamu.edu/library/ranching/livestock-guardian-dogs/",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-11-30",
+    "note": "Estimated first-year cost of a new guard dog at least USD 1,000, its purchase included; about USD 500 a year after that."
+  },
+  {
     "key": "tankdepot2026vertical",
     "title": "Vertical Storage Tanks (catalog listing, pages 1 to 11)",
     "authors": "Tank Depot",
@@ -5758,6 +5926,18 @@
     "type": "law",
     "accessed": "2026-11-30",
     "note": "Minimum specifications for approved bear electric fences in grizzly country (NW Montana): 7 wires, 4 ft high, posts at most 8 ft apart, bottom wire within 2 in of the ground, energizer at least 0.7 J, 5000 V peak, 40 shocks per minute; portable mesh at least 0.11 J."
+  },
+  {
+    "key": "usstove2026woodstoves",
+    "title": "Wood Stoves; US Stove 1,200 Sq. Ft. Wood Stove with Legs (US1100E-L)",
+    "authors": "United States Stove Company",
+    "publisher": "United States Stove Company",
+    "date": "2026-11",
+    "url": "https://www.usstove.com/stove/wood-stove/us-stove-1200-sq-ft-wood-stove-with-legs/",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "The maker's shop, seen 2026-11-30. US1100E-L: USD 1,099.99, EPA-certified, up to 68,000 BTU and 1,200 sq ft, 1.3 cu ft firebox, non-catalytic secondary combustion, needs no electricity, 6 in chimney connector and chimney not included. The wood stove category (https://www.usstove.com/wood-stoves/) lists US Stove, Ashley and Vogelzang 1,200 and 2,000 sq ft stoves at 1,099.99 to 1,199.99, 2,500 sq ft at 1,349.99 to 1,399.99, and a 750 sq ft stove at 699.99."
   },
   {
     "key": "usu2026wheat",

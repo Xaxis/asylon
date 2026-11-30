@@ -13,13 +13,26 @@
     "date": "2022-08"
   },
   {
+    "id": "road_km_default",
+    "value": 0.4,
+    "low": 0.1,
+    "high": 1.0,
+    "unit": "km",
+    "kind": "design",
+    "note": "The gravel road the plan prices until the parcel is known: a lane of about a quarter mile (0.4 km, the side of a 40-acre 'forty') from the county road to a building cluster set back from it for privacy and fire safety. Low is a cluster beside the road; high a parcel reached by 1 km of its own lane. A planner who knows the parcel gives its real length instead.",
+    "sources": [
+      "fixr2025survey"
+    ],
+    "date": "2026-11"
+  },
+  {
     "id": "septic_usd_per_household",
     "value": 6100,
     "low": 3000,
-    "high": 20000,
+    "high": 22500,
     "unit": "USD/household (3-bedroom system)",
     "kind": "price",
-    "note": "Per household, sized as a three-bedroom home with a 1,000-gallon tank. National average USD 6,100 (range 4,500 to 9,000) for a standard anaerobic system; installed cost by size 3,000 to 7,000 for three bedrooms. High is a mound or aerobic system (USD 10,000 to 20,000), which shallow soil, ledge or a high water table can force. Add a perc test, about USD 725 (600 to 800). A shared cluster system for several households was not priced.",
+    "note": "Per household, sized as a three-bedroom home with a 1,000-gallon tank. Installed: national average USD 6,100 (range 4,500 to 9,000) for a standard anaerobic system; 3,000 to 7,000 by size for three bedrooms (low 3,000). A mound or aerobic system, which shallow soil or bedrock or a high water table can force, is listed at USD 10,000 to 20,000, but in a table headed materials only, without installation, so an installed mound costs more than that; no installed mound price could be opened. High is the page's high-end installed system, USD 22,500 (a four- or five-bedroom concrete or fiberglass system), which an installed mound likely reaches or exceeds. The site research describes the Missouri Ozarks as karst, where sewage that reaches the aquifer can surface at a spring miles away (data/site-choice.json), so expect careful siting there and, where soil over bedrock is thin, a mound toward the high end. Add a perc test, about USD 725 (600 to 800). A shared cluster system for several households was not priced (Fixr lists community systems at 9,200 to 15,700 plus a cost per connection).",
     "sources": [
       "fixr2025septic",
       "fixr2025perc"
@@ -50,6 +63,19 @@
     "note": "Clearing plus building-site preparation per acre of built land, from Fixr's 2025 guide: clearing USD 500 to 2,000 per acre lightly wooded and 3,000 to 5,000 heavily forested; building site preparation (grading and related work) USD 200 to 2,000 per acre. Value is the mean of the two clearing midpoints (2,625) plus the site preparation midpoint (1,100); low is light woods and the least preparation; high is heavy forest and the most. Excludes foundations, utilities and soil testing (USD 700 to 1,800).",
     "sources": [
       "fixr2025siteprep"
+    ],
+    "date": "2025-01"
+  },
+  {
+    "id": "survey_parcel_usd",
+    "value": 7000,
+    "low": 2500,
+    "high": 9500,
+    "unit": "USD per parcel",
+    "kind": "price",
+    "note": "A boundary survey of the rural parcel when it is bought, Fixr 2025: 40 acres USD 6,000 to 8,000, 80 acres 6,000 to 8,000, 100 acres 6,500 to 9,500, 10 acres 2,500 to 3,000. Value is the 40 to 80 acre midpoint, the parcel size a village of 10 to 100 is likely to buy; low is the 10-acre job, high the dearest 100-acre one.",
+    "sources": [
+      "fixr2025survey"
     ],
     "date": "2025-01"
   }

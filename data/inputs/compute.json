@@ -649,6 +649,19 @@
     "date": "2026-11"
   },
   {
+    "id": "compute_nas_4bay_usd",
+    "value": 694,
+    "low": null,
+    "high": 902.49,
+    "unit": "USD",
+    "kind": "price",
+    "note": "The Synology DS925+ 4-bay storage enclosure, new, from a marketplace seller on Best Buy, 2026-11-30: USD 694 on a holiday sale, 902.49 regular (high). Drives are bought separately; the library's drives are priced under knowledge.",
+    "sources": [
+      "bestbuy2026ds925"
+    ],
+    "date": "2026-11"
+  },
+  {
     "id": "compute_nas_2bay_watts",
     "value": 14.69,
     "low": 4.41,

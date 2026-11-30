@@ -549,6 +549,19 @@
     "date": "2026-11"
   },
   {
+    "id": "water_line_installed_usd_per_ft",
+    "value": 150,
+    "low": 75,
+    "high": 225,
+    "unit": "USD/ft",
+    "kind": "price",
+    "note": "A contractor-installed water line, trench and pipe included: USD 75 to 225 a foot, most paying 100 to 200 (value is the midpoint, 150); digging and backfilling a new trench is 175 to 225 a foot. Priced for a line from the street to a house, where lawns, paths and permits add cost, so open rural ground likely costs less: this errs high. Members laying their own line pay for the pipe alone (pipe_hdpe_1_5in_usd_per_m).",
+    "sources": [
+      "fixr2025waterline"
+    ],
+    "date": "2025-08"
+  },
+  {
     "id": "pipe_hw_c_polyethylene",
     "value": 140,
     "low": 130,
@@ -1014,6 +1027,59 @@
     "date": "2025-02"
   },
   {
+    "id": "well_depth_ft_us_mo_ozarks",
+    "value": 370,
+    "low": 306,
+    "high": 446,
+    "unit": "ft",
+    "kind": "measured",
+    "note": "Total depth of domestic wells completed in 2010 or later in Ozark, Douglas and Howell counties, Missouri, from the state's well construction records (2,702 wells): median 370 ft; low and high are the quartiles. All 8,933 domestic records with a depth, back to the 1980s, give a median of 350 ft (quartiles 280 and 430). The plan uses it for the Missouri Ozarks unless the parcel's own depth is given.",
+    "sources": [
+      "mdnr2026waterwells"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "well_casing_ft",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "measured",
+    "note": "How much of a well is lined with casing depends on the rock and the state's construction rules, so there is no general figure. A region's measured casing length stands in where the research has one (the Missouri Ozarks, from that state's well records); elsewhere the casing is unpriced. Left null.",
+    "sources": [
+      "mdnr2026waterwells"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "well_casing_ft_us_mo_ozarks",
+    "value": 105,
+    "low": 84,
+    "high": 147,
+    "unit": "ft",
+    "kind": "measured",
+    "note": "Casing length of domestic wells completed in 2010 or later in Ozark, Douglas and Howell counties, Missouri (1,412 records with a length): median 105 ft; low and high are the quartiles. Steel in 1,379 of the 1,411 records that name a material.",
+    "sources": [
+      "mdnr2026waterwells"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "well_casing_steel_usd_per_ft",
+    "value": 81.5,
+    "low": 33,
+    "high": 130,
+    "unit": "USD/ft",
+    "kind": "price",
+    "note": "Steel well casing, USD 33 to 130 a foot depending on its diameter (value is the midpoint); PVC is 6 to 10 a foot but almost never used in the Ozarks' recorded wells. The drilling price excludes casing. Dated 2023, older than the 2025 price rule; no newer casing price could be opened.",
+    "sources": [
+      "maday2023bobvila",
+      "mdnr2026waterwells"
+    ],
+    "date": "2023-03"
+  },
+  {
     "id": "pump_hand_simplepump_usd",
     "value": 1980,
     "low": null,
@@ -1046,9 +1112,36 @@
     "high": null,
     "unit": "W",
     "kind": "spec",
-    "note": "PV array in Simple Pump's (now discontinued) solar well pump kit: 740 W (two 370 W panels) driving a 12 or 24 V motor at about 1 to 5 gpm (3.8 to 19 L/min) depending on cylinder and depth. Indicates the scale of PV for a solar-assisted backup pump. Grundfos SQFlex and Lorentz retailer pages could not be opened in 2026-11 (blocked or rate-limited), so no solar submersible price is recorded.",
+    "note": "PV array in Simple Pump's (now discontinued) solar well pump kit: 740 W (two 370 W panels) driving a 12 or 24 V motor at about 1 to 5 gpm (3.8 to 19 L/min) depending on cylinder and depth. Indicates the scale of PV for a solar-assisted backup pump. The village's solar well pump is priced separately (pump_solar_kit_usd).",
     "sources": [
       "simplepump2026solar"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "pump_solar_kit_usd",
+    "value": 4680,
+    "low": 4390,
+    "high": 8238,
+    "unit": "USD per pump",
+    "kind": "price",
+    "note": "A complete solar submersible well pump from the maker's shop, 2026-11-30: the RPS 800 kit (helical rotor pump on a brushless DC motor, controller, eight 100 W panels, well and tank sensors) at USD 2,840.49 plus its 300 ft turnkey kit (drop pipe, submersible cable, safety rope, stainless well seal and the panels' top-of-pole mount) at 1,839.99. Low takes the 200 ft turnkey kit (1,549.99), for a pump set higher; high is both at their regular prices (4,999 and 3,239), since the value is a November sale. The steel pole for the mount and installation are not included. Runs on its own panels, so its power is not part of the village load.",
+    "sources": [
+      "rps2026solarpumps"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "pump_solar_kit_l_per_day",
+    "value": 6057,
+    "low": null,
+    "high": null,
+    "unit": "L/day",
+    "kind": "spec",
+    "note": "What one RPS 800 solar well pump delivers in a day at 300 ft of head: over 1,600 US gallons (6,057 L), and up to 3,200 gallons at low head. The Missouri Ozarks' recent domestic wells have a median static water level of 160 ft and a median depth of 370 ft, so a pump set near 300 ft is a fair design case. Pumps are counted to meet the busiest summer day; a large village would more likely buy one larger pump from the same maker's Pro series (USD 4,066 to 11,903 before pipe and wire), so counting several small kits errs high.",
+    "sources": [
+      "rps2026solarpumps",
+      "mdnr2026waterwells"
     ],
     "date": "2026-11"
   },

@@ -44,16 +44,20 @@ area per person, above all, is something the members decide.
 
 **Land.** The village's land is four parts: cropland and pasture to feed it, a woodlot to heat it,
 and the footprint of its buildings. Paths, yards, wild margins and streamside buffers come on top,
-and a real parcel will be larger. Preparing it means clearing and grading the building footprint
-[@fixr2025siteprep] and a septic system for every household [@fixr2025septic]. A gravel road is
-priced once the parcel says how long it must be [@fixr2022gravel].
+and a real parcel will be larger. Buying it means a boundary survey, priced for the 40 to 80 acres
+a village is likely to buy [@fixr2025survey]. Preparing it means clearing and grading the building
+footprint [@fixr2025siteprep], a septic system for every household [@fixr2025septic] and a gravel
+road [@fixr2022gravel]. The road's length belongs to the parcel; until a planner gives it, the model
+prices a design length of 0.4 km, a quarter-mile lane from the county road to buildings set back
+from it, with 0.1 and 1 km as its range.
 
 **What the totals leave out.** Where no input prices a thing, the model lists it as unpriced and
-leaves it out of the totals rather than count it as zero. Today that includes drilling the well and
-building the road, whose size belongs to the parcel; title and closing costs; the shared buildings'
-insurance and all upkeep; buying the guardian dogs; fuel tanks and wood stoves; and, outside the
-United States, legal costs and property tax, whose inputs are American law. Each plan lists them
-all, so a reader knows exactly what a total does and does not include.
+leaves it out of the totals rather than count it as zero. Today that includes title insurance and
+closing costs; buried power cable to the homes; the slow sand filter beds; dressings and clinic
+supplies beyond protective gear; and farm tools and the first year's seed, which the model cannot
+list until it plans crop by crop. Outside the United States it adds property tax, whose input is
+American law; legal costs everywhere but Uruguay and New South Wales, where only lawyers' fees are
+left out; and, where a region has no measured wells, drilling and casing the well. Each plan lists them all, so a reader knows exactly what a total does and does not include.
 
 ## Water
 
@@ -67,7 +71,12 @@ NFPA 1142 [@pfpd2021d003]. With a well and a hand pump the village stores a week
 [@readygov2026water]; a village that lives on roof rain alone stores the dry season, 120 days, plus
 the garden's season [@twdb2005rainwater]. Treatment is a slow sand filter, sized at 0.28 m2 of bed
 for each cubic metre a day [@ndwc2000slowsand], then UV at 40 mJ/cm2 [@greene2013uv], with a ceramic
-gravity filter in every household as a backup [@doulton2026catalog]. The roof a rain-only supply
+gravity filter in every household as a backup [@doulton2026catalog]. Solar pumps on their own
+panels lift the busiest summer day's water, each about 6,000 L a day from 300 ft
+[@rps2026solarpumps], and a buried line carries it to every home, as long as the spacing between
+homes: a home's width plus the lean ground kept around it against fire. That line is priced at a
+contractor's rate for a house's water line, trench included [@fixr2025waterline], which is set by
+town lots and likely errs high in open ground. The roof a rain-only supply
 would need comes from the site's rain, a metal roof's 95 percent runoff [@nmose2009rrl] and an 85
 percent system efficiency [@twdb2005rainwater].
 
@@ -80,12 +89,18 @@ once mature, removes most viruses [@ndwc2000slowsand].
 **What fails first.** Power to the pump and the UV lamp. The common 14 gpm UV units also need water
 clearer than 1 NTU [@viqua2026manual], so the sand filter comes first and the hand pump and household
 filters are the fallback. In cold water a slow sand bed works more slowly. Pipes freeze where they
-are not buried below the frost line. Drilling costs 25 to 65 USD a foot [@oldani2025driller], but a
-well's depth belongs to its parcel and no regional depths were published, so the well stays
-unpriced until the calculator is given a depth.
+are not buried below the frost line. Drilling costs 25 to 65 USD a foot [@oldani2025driller], and
+steel casing 33 to 130 [@maday2023bobvila]. A well's depth belongs to its parcel, but the state's
+records show what is typical: domestic wells drilled since 2010 in the Missouri Ozarks have a median
+depth of 370 ft, half of them between 306 and 446, with about 105 ft of steel casing
+[@mdnr2026waterwells]. The model prices that well for the region until the calculator is given the
+parcel's own depth; a region without such records leaves it unpriced. Water there stands a median
+160 ft below the ground, so the hand pump, priced for a 50 ft water level [@simplepump2026deep],
+will cost more in that region.
 
-**At 10, 30 and 100.** Storage, filter area and garden water grow with the village. One UV unit, one
-hand pump and one fire reserve serve any size here, so their cost per person falls. At 100 people
+**At 10, 30 and 100.** Storage, filter area, garden water, solar pumps and the water line grow with
+the village. One well, one UV unit, one hand pump and one fire reserve serve any size here, so their
+cost per person falls. At 100 people
 the houses will sit in several clusters, and each cluster will need its own fire reserve; the local
 fire authority sets that number [@rcofm2023tp23001].
 
@@ -108,7 +123,13 @@ diet's share of calories. Goats eat 2.27 kg of hay a day through the months with
 for New Zealand's South Island to the 240 of the subarctic [@lowder2024alaskapastures]. The pantry is the BYU one-year list for an adult [@byu2024storage] at
 the Church's sealed-can prices [@church2026hscus], scaled up to the heavy-work need. The root cellar
 holds 0.85 m3 a person [@usda2016ah66; @usda1992ah697], and the seed bank keeps 20 kg of seed as a
-small genebank would [@fao2014genebank].
+small genebank would [@fao2014genebank]. The founding flock is bought as day-old female chicks from
+a Missouri hatchery [@cackle2026chicks] and the goats at an extension budget's price per doe
+[@psu2022dairygoat]. The animals get a reserve like the people's: the pantry's years of winter hay,
+bought once at the farm price [@nass2026agpr]. An unheated high tunnel [@ledgewood2026prices] grows
+each member about 50 g of salad greens a day through a 20-week winter harvest at the yield measured
+in New York [@cornell2009greensbudget], a design ration for vitamins rather than calories, and
+starts the garden's transplants in spring; its film is replaced every four years.
 
 **What we chose and why.** The calculator offers two diets. Diet (a) is mostly plants, with eggs and
 dairy, after the 2025 EAT-Lancet diet with meat set to zero [@eat2025commission]. Diet (b) is what
@@ -163,7 +184,10 @@ degree day: 5.2 Wh for Passive House [@phi2023criteria] and 16 for recent cold-c
 to code [@eia2024recsmicro]. The root cellar and stores stay unheated. A cord of dry softwood holds
 about 18 million Btu and hardwood about 23 [@ross2021woodhandbook; @stelzer2017mu], of which a
 certified stove delivers about two thirds [@stelzer2017mu]. The woodlot is the firewood divided by a
-sustainable half cord an acre a year [@oswalt2019rpa].
+sustainable half cord an acre a year [@oswalt2019rpa]. Every home and the common house has an
+EPA-certified stove [@usstove2026woodstoves] on an installed chimney [@fixr2025chimney]. The propane
+reserve sits in a tank bought by its capacity and filled to 80 percent [@fixr2025propanetank]; a
+diesel reserve sits in one heating-oil tank [@fixr2026oilboiler; @fixr2026oilfurnace].
 
 **What we chose and why.** Solar, battery and generator everywhere; micro-hydro where the parcel has
 head and flow, because a stream runs all night and all winter. Passive House is the default
@@ -196,11 +220,17 @@ minimum: a common house of 6 m2 a person, as cohousing communities build [@cohen
 but never less than a kitchen and a table for everyone; a workshop; a clinic with an isolation room;
 a school at 5 m2 a pupil, roomier than classroom standards [@tac2021classroom]; and storage with the
 root cellar. Building cost starts from the Census contract price for new houses, excluding land:
-179 USD/ft2 in the Northeast and 177 in the West, used as 178 [@census2026soccontract]. Owner-builders save the builder's
+179 USD/ft2 in the Northeast and 177 in the West, used as 178, and moved to the region's own median
+where it differs, 194 in the Midwest, which holds the Missouri Ozarks, and 157 in the South
+[@census2026soccontract]. Owner-builders save the builder's
 overhead and part of the labor [@nahb2025costconstructing; @drace2013ownerbuilder]. Passive House
 adds its premium [@rdh2016passivehouse] and ignition-resistant construction about 2 percent
 [@headwaters2018wildfire]. Each home is insured at the median premium of the candidate states
-[@iii2026homeowners]; site work and septic are counted with the land.
+[@iii2026homeowners], and the shared buildings carry one commercial property policy at a small
+business's median premium [@insureon2026property]. Every building is kept up at 2 percent of what it
+cost to build each year, the low end of the 2 to 4 percent a National Research Council committee
+proposed for a stock of buildings, because these are new [@nrc1990ownership]. Site work and septic
+are counted with the land, the water line with water.
 
 **What we chose and why.** Modest private homes and generous shared rooms, because a shared kitchen,
 workshop and school are where a village lives, and because they cost less per person than every
@@ -234,7 +264,9 @@ fitted elastomeric half mask [@niosh2024selection; @nasem2019ehmr] with P100 fil
 isolation period [@niosh1997pseries], plus N95s, gowns and gloves, and the clinic keeps powered
 respirators for those who nurse the sick. The clinic has an AED [@aedbrands2026], an ultrasound, an oxygen
 concentrator, an autoclave and a vitals monitor. Members train: a Wilderness First Responder for
-every ten people [@nols2026wfr], an EMT for every thirty, and a midwife. Each member keeps a year of
+every ten people [@nols2026wfr], an EMT for every thirty, a midwife, and two members with emergency
+dentistry [@aad2021appendix], from a course priced in pounds [@wem2026expedition] and converted at
+the Federal Reserve's rate [@fed2026h10]. Each member keeps a year of
 their regular medicines, as Antarctic expeditioners do [@aad2026handbook], priced at the Lancet
 Commission's basket of essential medicines at international generic prices [@wirtz2017medicines]
 and bought again each year as it is used. Properly stored, most
@@ -304,8 +336,8 @@ small village may have only a few, and a hundred people need a real school with 
 
 ## Compute
 
-**How it is sized.** A small always-on stack for files, messages and services draws about 50 W
-[@synology2026ds925]. A local model machine with 128 GB of memory, enough to run open models such as
+**How it is sized.** A small always-on stack for files, messages and services, around a four-bay
+network storage enclosure [@bestbuy2026ds925], draws about 50 W [@synology2026ds925]. A local model machine with 128 GB of memory, enough to run open models such as
 gpt-oss-120b [@framework2026config; @openai2025gptoss], keeps working when the wider internet does
 not. An open-firmware laptop stays offline for key ceremonies [@starlabs2026starbook]. Backups follow
 3-2-1 with one copy offline [@cisa2023stopransomware].
@@ -330,6 +362,8 @@ electric fence built to the agencies' predator specifications [@usfs2023ncdeorde
 @adfg2026bearfences; @slu2026ras], priced as installed in Montana [@wla2024electricfencing] or as
 materials for members who build it [@powerflex2026catalog]. Guardian dogs protect the herd, one for
 up to a hundred head [@vanbommel2012lgd]; flocks without them lose far more lambs [@andelt2000lgd].
+Pups are priced at US listings, mostly pets rather than proven working lines, which cost more
+[@puppyfinder2026lgd].
 Each household has a shielded, warm-white motion light [@darksky2026principles; @bulbs2026fixtures].
 Members join the local volunteer fire brigade.
 
@@ -388,7 +422,8 @@ attorney's time at a state bar's median rate [@michbar2026eol], over an assumed 
 that figure is only as good as the assumption. Keeping them in good standing adds registered agents,
 tax returns and liability cover each year [@harbor2026agent; @irs2025i990; @insureon2026do;
 @insureon2026gl], and the escrow agent holding the founding capital charges a share of it
-[@escrowcom2026fees]. That share is taken at one tier of the published schedule, the one for 1 to 3
-million dollars; the land of a first village is a smaller sum, which pays a higher rate and has a
-minimum fee, so this one line is somewhat low until the model reads the whole schedule. Outside the
-United States the legal costs are listed as unpriced.
+[@escrowcom2026fees]. The share falls as the sum grows, from 2.6 percent of a few thousand dollars
+to 0.7 percent above 10 million, and each tier has a minimum fee; the model reads the whole schedule
+and takes the tier for the amount held. In Uruguay and New South Wales the co-operative's formation and yearly upkeep are priced from
+local fees [@aeu2025arancel; @cceau2026arancel; @nswft2026coopfees] and lawyers' fees are listed as
+unpriced; elsewhere outside the United States all legal costs are.

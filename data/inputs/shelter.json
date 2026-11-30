@@ -21,11 +21,11 @@
   {
     "id": "floor_m2_common_per_person",
     "value": 14,
-    "low": 8,
+    "low": 7,
     "high": 24,
     "unit": "m2/person",
     "kind": "design",
-    "note": "Sum of the shared-building breakdown: common house 6 + workshop 2 + clinic 0.8 + school 5 m2/pupil x 0.2 pupils/person = 1.0 + storage 4 = 13.8, rounded to 14 m2/person. Low uses the low end of every component (4 + 1 + 0.5 + 3.5 x 0.15 + 2 = 8.0); high uses every high end (8 + 4 + 1.5 + 8 x 0.3 + 8 = 23.9). For villages under about 30 people the fixed minimums (floor_m2_common_house_min and siblings) govern instead.",
+    "note": "Sum of the shared-building breakdown: common house 6 + workshop 2 + clinic 0.8 + school 5 m2/pupil x 0.2 pupils/person = 1.0 + storage 4 = 13.8, rounded to 14 m2/person. Low uses the low end of every component (4 + 1 + 0.5 + 3.5 x 0.15 + 1 = 7.0); high uses every high end (8 + 4 + 1.5 + 8 x 0.3 + 8 = 23.9). For villages under about 30 people the fixed minimums (floor_m2_common_house_min and siblings) govern instead.",
     "sources": [
       "cohen2003commonhouse",
       "tac2021classroom",
@@ -65,7 +65,7 @@
     "high": 4,
     "unit": "m2/person",
     "kind": "design",
-    "note": "Shared heated workshop for wood, metal, vehicle and equipment repair, with a bay for a portable sawmill's output and drying racks. 2 m2/person gives 200 m2 for 100 people; 4 m2/person suits a village that builds its own houses and repairs its own machines.",
+    "note": "Shared heated workshop for wood, metal, vehicle and equipment repair, with a bay for a portable sawmill's output and drying racks. A design choice: no survey of shared workshop sizes in cohousing or ecovillages could be opened. 2 m2/person gives 60 m2 at 30 people (above the 40 m2 minimum) and 200 m2 at 100. Low 1 is a bench room and tool store; high 4 suits a village that builds its own houses and repairs its own machines, as the owner-builder option assumes. Its electricity is a separate input (elec_load_workshop_kwh_per_person_day).",
     "sources": [],
     "date": "2026-11"
   },
@@ -131,12 +131,15 @@
   {
     "id": "floor_m2_storage_per_person",
     "value": 4,
-    "low": 2,
+    "low": 1,
     "high": 8,
     "unit": "m2/person",
     "kind": "design",
-    "note": "Shared storage: root cellar, dry goods for a year of food reserve, seed bank, spare parts, tools and fuel. 4 m2/person (400 m2 for 100 people) is a planning choice; the food track's reserve size should set the final figure.",
-    "sources": [],
+    "note": "Shared unheated storage: the root cellar, the dry-goods pantry, the seed bank, tools, spare parts, fuel, building stock and feed. A design choice: no cohousing or ecovillage survey of storage area could be opened. The food stores alone take about 0.9 m2 a person: the cellar's 0.85 m3 of room per person (cellar_m3_per_person) and a year's 233 kg of staples (store_kg_per_person_year) at a grain's 0.77 kg/L, tripled for shelving, gaps and an aisle as the cellar is, both stacked about 2 m high (0.43 + 0.45 m2). Low 1 is those food stores alone. Value 4 adds the tools, spare parts, fuel and bulk supplies a village far from town keeps; high 8 also roofs its machinery and a winter's hay. 4 m2 is 120 m2 at 30 people and 400 m2 at 100.",
+    "sources": [
+      "usda1992ah697",
+      "byu2024storage"
+    ],
     "date": "2026-11"
   },
   {
@@ -277,7 +280,98 @@
     "high": 246,
     "unit": "USD/ft2",
     "kind": "measured",
-    "note": "Contract price per ft2 of new contractor-built single-family houses started in 2025, excluding the lot (US Census Survey of Construction). Value is the mean of the Northeast (179.30) and West (176.87) medians, the regions of the candidate sites; US median 171.57, US average 198.33. Low is the South median 157.30, high the Northeast average 246.26; remote Alaska and island sites will run above this.",
+    "note": "Contract price per ft2 of new contractor-built single-family houses started in 2025, excluding the lot (US Census Survey of Construction). Value is the mean of the Northeast (179.30) and West (176.87) medians, the national base every building method is priced from. Candidate regions in the Midwest (median 194.09, average 202.13; Missouri, Michigan, Minnesota) and the South (median 157.30, average 179.96; West Virginia, North Carolina, Tennessee) are moved to their own median by build_cost_region_factor; Northeast and West regions keep the base, within 1 percent of their medians. US median 171.57, US average 198.33. Low is the South median 157.30, high the Northeast average 246.26; remote Alaska and island sites will run above this.",
+    "sources": [
+      "census2026soccontract"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_cost_region_factor",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "ratio",
+    "kind": "design",
+    "note": "A region's contract building price as a share of the 178 USD/ft2 base (build_usd_per_ft2_stick_contracted), applied to every building method because each is priced from that base. 1 for candidate regions in the Census Northeast and West, whose medians (179.30 and 176.87) the base averages to within 1 percent, and for regions outside the US, which are priced in US dollars at US prices. Candidate regions in the Midwest and the South carry their own measured factor (build_cost_region_factor_<region>).",
+    "sources": [
+      "census2026soccontract"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_cost_region_factor_us_mo_ozarks",
+    "value": 1.0904,
+    "low": null,
+    "high": null,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "Missouri is in the Census Midwest, whose median contract price for new contractor-built houses started in 2025 was 194.09 USD/ft2 (average 202.13). Over the 178 base of build_usd_per_ft2_stick_contracted: 194.09 / 178 = 1.0904. The base's own range carries the uncertainty, so this factor has none.",
+    "sources": [
+      "census2026soccontract"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_cost_region_factor_us_mi_up",
+    "value": 1.0904,
+    "low": null,
+    "high": null,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "Michigan is in the Census Midwest, whose median contract price for new contractor-built houses started in 2025 was 194.09 USD/ft2 (average 202.13). Over the 178 base of build_usd_per_ft2_stick_contracted: 194.09 / 178 = 1.0904. The base's own range carries the uncertainty, so this factor has none.",
+    "sources": [
+      "census2026soccontract"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_cost_region_factor_us_mn_arrowhead",
+    "value": 1.0904,
+    "low": null,
+    "high": null,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "Minnesota is in the Census Midwest, whose median contract price for new contractor-built houses started in 2025 was 194.09 USD/ft2 (average 202.13). Over the 178 base of build_usd_per_ft2_stick_contracted: 194.09 / 178 = 1.0904. The base's own range carries the uncertainty, so this factor has none.",
+    "sources": [
+      "census2026soccontract"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_cost_region_factor_us_wv_highlands",
+    "value": 0.8837,
+    "low": null,
+    "high": null,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "West Virginia is in the Census South, whose median contract price for new contractor-built houses started in 2025 was 157.30 USD/ft2 (average 179.96). Over the 178 base of build_usd_per_ft2_stick_contracted: 157.30 / 178 = 0.8837. The base's own range carries the uncertainty, so this factor has none.",
+    "sources": [
+      "census2026soccontract"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_cost_region_factor_us_nc_blue_ridge",
+    "value": 0.8837,
+    "low": null,
+    "high": null,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "North Carolina is in the Census South, whose median contract price for new contractor-built houses started in 2025 was 157.30 USD/ft2 (average 179.96). Over the 178 base of build_usd_per_ft2_stick_contracted: 157.30 / 178 = 0.8837. The base's own range carries the uncertainty, so this factor has none.",
+    "sources": [
+      "census2026soccontract"
+    ],
+    "date": "2025"
+  },
+  {
+    "id": "build_cost_region_factor_us_tn_cumberland",
+    "value": 0.8837,
+    "low": null,
+    "high": null,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "Tennessee is in the Census South, whose median contract price for new contractor-built houses started in 2025 was 157.30 USD/ft2 (average 179.96). Over the 178 base of build_usd_per_ft2_stick_contracted: 157.30 / 178 = 0.8837. The base's own range carries the uncertainty, so this factor has none.",
     "sources": [
       "census2026soccontract"
     ],
@@ -693,6 +787,32 @@
       "fed2026h10"
     ],
     "date": "2026-11"
+  },
+  {
+    "id": "fx_gbp_per_usd",
+    "value": 0.7631,
+    "low": 0.7566,
+    "high": 0.7631,
+    "unit": "GBP/USD",
+    "kind": "measured",
+    "note": "Federal Reserve H.10 noon buying rate for 2026-11-20 is 1.3104 USD per GBP; inverted, 1 / 1.3104 = 0.7631 GBP per USD. Range is the week of 2026-11-16 to 11-20 (1.3217 to 1.3104 USD per GBP).",
+    "sources": [
+      "fed2026h10"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "upkeep_pct_of_building_value_year",
+    "value": 2,
+    "low": null,
+    "high": 4,
+    "unit": "percent of build cost per year",
+    "kind": "estimate",
+    "note": "Yearly maintenance and repair as a share of what the buildings would cost to build now. A National Research Council committee proposed 2 to 4 percent of current replacement value, on average over a stock of buildings (over 5 to 10 years for a small one), the share rising with age and use. Value is the low end, for new and simple buildings; high is the top of the range, for an older stock. Applied to the build cost the model computes. Members doing the work themselves would pay less in cash.",
+    "sources": [
+      "nrc1990ownership"
+    ],
+    "date": "1990"
   },
   {
     "id": "insul_iecc2021_ceiling_r_ip_cz6to8",

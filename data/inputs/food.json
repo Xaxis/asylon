@@ -1367,6 +1367,17 @@
     "date": "2009"
   },
   {
+    "id": "gh_winter_greens_kg_per_person",
+    "value": 7,
+    "low": null,
+    "high": null,
+    "unit": "kg/person/winter",
+    "kind": "design",
+    "note": "The high tunnel is sized to grow each member about 50 g of fresh greens a day through the 20-week winter harvest of the measured tunnel yield (gh_winter_greens_yield_kg_m2): 0.05 kg x 140 days = 7 kg. A design choice: a salad most winter days, for vitamins and morale rather than calories, which the fields and the cellar carry. The same tunnel starts the garden's transplants in spring.",
+    "sources": [],
+    "date": "2026-11"
+  },
+  {
     "id": "gh_winter_low_light_daylength_h",
     "value": 10,
     "low": null,
@@ -1665,6 +1676,19 @@
     "date": "2026-11"
   },
   {
+    "id": "live_hen_chick_usd",
+    "value": 5.99,
+    "low": 4.8,
+    "high": 6.49,
+    "unit": "USD per female chick",
+    "kind": "price",
+    "note": "Day-old female (sexed) chicks from Cackle Hatchery in Lebanon, Missouri, 2026-11-30: Rhode Island Red females USD 5.99 (unsexed 4.49, males 3.89), Black Australorp and Buff Orpington females from 5.99, Easter Egger females from 6.49 (high), Rainbow Assorted females 4.80 (low). Shipping and quantity discounts are not counted. A chick lays at about five to six months; the brooder and feed to that age are not priced.",
+    "sources": [
+      "cackle2026chicks"
+    ],
+    "date": "2026-11"
+  },
+  {
     "id": "live_broiler_days_to_slaughter",
     "value": 56,
     "low": 56,
@@ -1788,6 +1812,19 @@
       "usda2018srlegacy"
     ],
     "date": "2026-11"
+  },
+  {
+    "id": "live_goat_doe_usd",
+    "value": 175,
+    "low": 150,
+    "high": 200,
+    "unit": "USD/doe",
+    "kind": "price",
+    "note": "Purchase price per dairy doe in Penn State Extension's sample budget for a 50-doe milk goat herd: USD 150 to 200 a head (value is the midpoint). The budget dates from 2021, older than the 2025 price rule, and prices commercial does; registered breeding stock costs more. No current sale price could be opened.",
+    "sources": [
+      "psu2022dairygoat"
+    ],
+    "date": "2021"
   },
   {
     "id": "live_pasture_au_per_acre_cool_humid",

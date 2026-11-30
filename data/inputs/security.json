@@ -545,15 +545,16 @@
   },
   {
     "id": "lgd_usd_acquire",
-    "value": null,
-    "low": null,
-    "high": null,
+    "value": 525,
+    "low": 100,
+    "high": 1200,
     "unit": "USD",
     "kind": "price",
-    "note": "Purchase price of a livestock guardian dog pup in the US. Not found in a source we could open (breeder and marketplace pages showed no prices). Cross-references: AU$600 average purchase in Australia in 2011 (van Bommel and Johnson) and US one-time setup costs of about $1,030 for any dog (ASPCA 2021: neutering, vaccines, microchip, crate, training).",
+    "note": "Purchase price of a livestock guardian dog pup in the US, from listings seen 2026-11-30: Great Pyrenees pups from five sellers at USD 650, 250, 100 to 200, 750 and 400, and an Anatolian Shepherd litter at 1,200. Value is the median across the six sellers (taking the cheapest seller at 100); low and high are the cheapest and dearest. These are mostly pet listings; a pup from proven working parents likely sits at the high end. Cross-references: Texas A&M AgriLife puts a new guard dog's first year at USD 1,000 or more with its purchase (2015); AU$600 average purchase in Australia in 2011 (van Bommel and Johnson); one-time setup is a separate input.",
     "sources": [
-      "vanbommel2012lgd",
-      "aspca2021petcosts"
+      "puppyfinder2026lgd",
+      "tamu2015lgd",
+      "vanbommel2012lgd"
     ],
     "date": "2026-11"
   },
