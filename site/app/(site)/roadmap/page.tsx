@@ -101,7 +101,9 @@ export default function RoadmapPage() {
           <h2 id="timeline">The timeline</h2>
           <figure className="plate">
             <div className="plate-frame">
-              <div className="tm-scroll">
+              {/* Scrolls sideways on a phone, so it must be reachable by keyboard. */}
+              {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs focus to scroll */}
+              <section className="tm-scroll" tabIndex={0} aria-label="Timeline">
                 <svg
                   viewBox={`0 0 ${W} ${H}`}
                   className="roadmap-svg"
@@ -169,7 +171,7 @@ export default function RoadmapPage() {
                     );
                   })}
                 </svg>
-              </div>
+              </section>
             </div>
             <figcaption className="defense-legend">
               <span className="tm-key">

@@ -225,6 +225,10 @@ p {
   font-size: 1.15rem;
   line-height: 1.68;
   max-width: var(--measure);
+  /* Dataset and layer names (WHSE_WATER_MANAGEMENT...) have no break points; without this a
+     phone gets a page wider than its screen. "anywhere" also lowers the min-content width that
+     grid and flex layouts size by, which "break-word" does not. */
+  overflow-wrap: anywhere;
 }
 .prose h2 {
   margin: 2.6em 0 0.6em;
@@ -894,6 +898,7 @@ table.data th.r {
 
 .references {
   max-width: var(--measure);
+  overflow-wrap: anywhere;
   margin-top: 4rem;
   padding-top: 2rem;
   border-top: 1px solid var(--rule);
