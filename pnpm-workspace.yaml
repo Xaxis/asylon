@@ -1,0 +1,6 @@
+packages:
+  - model
+  - site
+onlyBuiltDependencies:
+  - "@biomejs/biome"
+  - sharp

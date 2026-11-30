@@ -1,0 +1,44 @@
+{
+  "name": "@asylon/site",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "asylon.space: the research, the plan and the members portal. Public pages prerender from ../research and ../data; /members and /api run on the server.",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev --port 4610",
+    "build": "next build",
+    "start": "next start --port 4610",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "migrate": "node --env-file=../.env scripts/migrate.ts"
+  },
+  "dependencies": {
+    "@asylon/model": "workspace:*",
+    "d3-geo": "3.1.1",
+    "d3-scale": "4.0.2",
+    "next": "16.4.6",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "server-only": "0.0.1",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "3.1.0",
+    "@types/d3-scale": "4.0.9",
+    "@types/node": "24.19.0",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/topojson-client": "3.1.5",
+    "typescript": "7.0.2"
+  }
+}

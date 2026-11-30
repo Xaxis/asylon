@@ -1,0 +1,30 @@
+{
+  "name": "asylon",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Asylon: research, plan and site for a self-sustaining village of 10 to 100 people built to be as safe as practical from the end games of advanced AI, pandemics and large-scale destruction.",
+  "packageManager": "pnpm@10.30.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @asylon/site dev",
+    "build": "pnpm --filter @asylon/site build",
+    "data": "node scripts/build-data.ts",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "pnpm -r test",
+    "check:text": "node scripts/check-text.ts",
+    "check:data": "node scripts/check-data.ts",
+    "check": "pnpm check:text && pnpm check:data && pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@types/node": "24.19.0",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.1",
+    "typescript": "7.0.2"
+  }
+}

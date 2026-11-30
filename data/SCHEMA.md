@@ -1,0 +1,228 @@
+# Data contract
+
+Every dataset the site and scripts read, and the rules for writing it. Research tracks run in
+parallel, so each writes only the files named for it; scripts merge them.
+
+## Writing rules (all text, data notes included)
+
+- Never use an em dash (U+2014) or an en dash (U+2013) as punctuation. Use commas, colons,
+  parentheses or separate sentences. Ranges are written "10 to 100" or "10-100" (hyphen-minus).
+- Plain, confident, warm. No fearmongering, no hype.
+- Every claim that is a number or a fact about the world cites a source key: `[@key]`.
+- Date every time-sensitive fact ("as of 2026-11", "the 2025 register").
+- A source nobody opened is not cited. If a number could not be found, say so and leave it null;
+  never estimate silently. An estimate is allowed when labelled `"kind": "estimate"` with its
+  reasoning.
+- Lawful and defensive only. No weapons specifications or offensive capability content.
+
+## Sources: `research/sources/<track>.json`
+
+One file per research track, an array:
+
+```json
+{
+  "key": "xia2022nuclearwinter",
+  "title": "Global food insecurity and famine from reduced crop, marine fishery and livestock production due to climate disruption from nuclear war soot injection",
+  "authors": "Xia, L.; Robock, A.; et al.",
+  "publisher": "Nature Food",
+  "date": "2022-08-15",
+  "url": "https://doi.org/10.1038/s43016-022-00573-0",
+  "doi": "10.1038/s43016-022-00573-0",
+  "type": "paper",
+  "accessed": "2026-11-30",
+  "note": "optional: what it is used for, caveats"
+}
+```
+
+`type` is one of: paper, report, dataset, law, government, forecast, survey, news, book, web.
+Key format: first author or organization, year, one or two words, lowercase, no spaces
+(`metaculus2026agi`, `usgs2023nshm`). Reuse an existing key when citing the same document.
+
+## Threats: `data/threats/<track>.json`
+
+An array of threat entries. Merged by `scripts/merge-threats.ts` into `data/threats.json`.
+
+```json
+{
+  "id": "nuclear-regional-exchange",
+  "category": "ai | bio | war | grid | natural | climate | social",
+  "name": "Regional nuclear exchange",
+  "summary": "One sentence a reader understands cold.",
+  "mechanism": "How it happens and how harm reaches a small rural community. 2 to 5 sentences.",
+  "likelihood": {
+    "p_low": 0.02,
+    "p_high": 0.10,
+    "horizon_years": 25,
+    "annual_rate": null,
+    "basis": "forecast | survey | register | historical-rate | model | expert-judgment | none",
+    "note": "Where the range comes from, the original figures and horizons, how they were converted. If no credible forecast exists, p_low and p_high are null and the note says so.",
+    "sources": ["key"]
+  },
+  "horizon": "near | mid | long",
+  "severity": 3,
+  "severity_note": "Why this level.",
+  "warning_signs": ["Observable indicator a village could watch for"],
+  "defenses": ["What actually reduces harm, most effective first"],
+  "defensibility": {
+    "level": 2,
+    "village_can_defend": "What 10 to 100 people can fully handle.",
+    "village_can_soften": "What they can only reduce.",
+    "village_cannot_touch": "What no village can affect."
+  },
+  "location_sensitivity": {
+    "level": 2,
+    "criteria": ["nuclear_distance", "fallout_upwind"],
+    "note": "How much where the village sits changes the outcome, and through which site criteria."
+  },
+  "infrastructure": ["water", "food", "energy", "shelter", "health", "comms", "knowledge", "compute", "economy", "security", "governance"],
+  "sources": ["key"]
+}
+```
+
+Scales:
+
+- **likelihood**: probability the event happens at least once within `horizon_years` from 2026
+  (default 25, to 2051). Convert annual rates with `1 - (1 - p)^years` and show the arithmetic in
+  `note`. Give the original source figures too.
+- **horizon**: near is 0 to 10 years, mid is 10 to 25, long is 25 to 50.
+- **severity** (harm to people if it happens, at its typical serious scale):
+  1 local or brief disruption; 2 regional disruption for weeks to months; 3 national-scale
+  disruption, significant excess deaths; 4 global catastrophe, over 10% of humanity harmed or a
+  lasting civilizational setback; 5 existential or near-total.
+- **defensibility.level** (what a well-prepared village of 10 to 100 can do about its harm to its
+  own members): 0 cannot touch; 1 can soften; 2 can largely defend; 3 can fully defend.
+- **location_sensitivity.level**: 0 location irrelevant; 1 matters a little; 2 matters a lot;
+  3 location is the main defense. `criteria` names site criteria from the list below.
+
+Site criteria names (for `location_sensitivity.criteria`): `nuclear_distance`, `fallout_upwind`,
+`city_distance`, `corridor_distance`, `seismic`, `volcanic`, `tsunami`, `flood_landslide`,
+`wildfire`, `climate_2075`, `nuclear_winter_food`, `water`, `water_rights`, `growing`, `hydro`,
+`solar`, `isolation`, `resupply`, `rule_of_law`, `political_stability`, `property_rights`,
+`privacy`, `building`, `density_legal`, `tax`, `firearms`, `land_cost`, `residency`,
+`foreign_land`, `community`, `healthcare`, `geomagnetic`, `island`.
+
+## Nuclear targets: `data/targets.csv`
+
+```
+id,name,country,lat,lon,kind,tier,radius_km,note,sources
+us-malmstrom-field,Malmstrom AFB Minuteman III field,US,47.5,-111.2,icbm_field,1,120,"150 silos spread over ~60,000 km2",fas2024usnukes
+```
+
+`kind`: icbm_field, bomber_base, ssbn_base, naval_base, c2, early_warning, missile_defense,
+weapons_storage, air_base, port, city, industrial, space. `tier`: 1 near-certain in a large
+counterforce exchange; 2 likely; 3 plausible. `radius_km` is the spread of a dispersed target
+(an ICBM field), else 0. `sources` is space-separated keys.
+
+## Candidate regions: `data/regions.csv`
+
+The fixed longlist, with a representative settlement point for each (a valley floor in the
+plausible settling area). Computed criteria (targets, cities, roads, volcanoes, earthquakes,
+climate, relief, geomagnetic latitude) come from `scripts/` using those points.
+
+## Region research: `data/sites/<group>.json`
+
+One object per region in the group, keyed by the `id` in `data/regions.csv`. Every scored field
+is an object `{ "score": 0-10, "note": "...", "sources": ["key"] }` where 10 is best for the
+village. Raw numbers are `{ "value": n, "unit": "...", "note": "...", "sources": [], "date": "" }`.
+
+```json
+{
+  "id": "us-id-panhandle",
+  "admin_area": "Boundary and Bonner counties, Idaho",
+  "towns": "Bonners Ferry, Sandpoint",
+  "pop_density": { "value": 3.1, "unit": "people/km2", "sources": [] },
+  "hospital": { "value": 5, "unit": "km", "note": "Boundary Community Hospital, critical access, Bonners Ferry", "sources": [] },
+  "land_cost": { "low": 4000, "high": 12000, "unit": "USD/acre", "note": "20 to 160 acre rural parcels with water, listings and assessor data", "date": "2026-11", "sources": [] },
+  "frost_free_days": { "value": 110, "unit": "days", "sources": [] },
+  "soil": { "score": 6, "note": "", "sources": [] },
+  "wildfire": { "score": 4, "note": "", "sources": [] },
+  "flood_landslide": { "score": 7, "note": "", "sources": [] },
+  "tsunami": { "score": 10, "note": "", "sources": [] },
+  "seismic_note": "Qualitative only; the number is computed.",
+  "volcanic_note": "",
+  "water": { "score": 8, "note": "Surface and groundwater availability and reliability, drought exposure.", "sources": [] },
+  "water_rights": { "score": 5, "note": "", "sources": [] },
+  "hydro_permit": { "score": 5, "note": "", "sources": [] },
+  "building": { "score": 7, "note": "", "sources": [] },
+  "density_legal": { "score": 5, "note": "", "sources": [] },
+  "tax": { "score": 6, "note": "", "sources": [] },
+  "firearms": { "score": 9, "note": "Legal context only.", "sources": [] },
+  "community": { "score": 7, "note": "", "sources": [] },
+  "resupply": { "score": 6, "note": "", "sources": [] },
+  "healthcare": { "score": 4, "note": "", "sources": [] },
+  "climate_2075": { "score": 6, "note": "Projected change, drought, heat, season shifts, with figures.", "sources": [] },
+  "privacy_local": null,
+  "strengths": ["..."],
+  "weaknesses": ["..."],
+  "confidence": "high | medium | low"
+}
+```
+
+Score rubrics (10 best):
+
+- **soil**: 10 deep prime farmland; 7 good with amendment; 4 thin or acidic, gardens need building;
+  1 almost no arable soil.
+- **wildfire**: 10 negligible; 7 occasional; 4 frequent large fires in the region; 1 extreme.
+- **flood_landslide**, **tsunami**: 10 negligible for a sensibly sited parcel; lower where even
+  good siting leaves real exposure (whole valleys, access roads).
+- **water**: 10 abundant, reliable year-round surface and groundwater; 1 scarce or drought-prone.
+- **water_rights**: 10 a landowner can readily secure domestic, irrigation and non-consumptive
+  hydro use; 1 rights are fully appropriated or legally unobtainable.
+- **hydro_permit**: 10 small run-of-river on one's own stream is simple to permit; 1 effectively
+  impossible.
+- **building**: 10 owner-builders may build without a code or with light inspection, off-grid
+  permitted; 1 strict codes, off-grid effectively barred.
+- **density_legal**: 10 rules readily allow 10 to 100 people in clustered dwellings on one
+  holding; 1 rural zoning makes it effectively impossible.
+- **tax**: 10 low overall burden (income, property, sales) for a village and its members.
+- **firearms**: 10 lawful ownership for self-defense is straightforward. Recorded as a legal
+  factor only.
+- **community**: 10 an existing local community with self-reliance skills, trades and a welcome
+  for newcomers.
+- **resupply**: 10 a town of 5,000 or more within an hour year-round, with road, port or airport.
+- **healthcare**: 10 a full hospital with surgery within 30 minutes.
+- **climate_2075**: 10 stable or improving for farming and living to 2075; 1 severe heat, drought
+  or loss of season.
+
+## Countries: `data/sites/countries-<group>.json`
+
+```json
+{
+  "code": "NZ",
+  "name": "New Zealand",
+  "wjp_rule_of_law": { "value": 0.83, "year": 2025, "sources": [] },
+  "wgi_political_stability": { "value": 1.2, "year": 2023, "unit": "estimate, -2.5 to 2.5", "sources": [] },
+  "property_rights": { "value": 8.2, "year": 2024, "unit": "IPRI 0-10", "sources": [] },
+  "nuclear_weapons_state": false,
+  "alliances": "Five Eyes, no NATO",
+  "nuclear_winter_food": { "value": -15, "unit": "% change in food calories per capita, 150 Tg case", "sources": ["xia2022nuclearwinter"] },
+  "residency": { "score": 2, "note": "Path for a US citizen to live there long term.", "sources": [] },
+  "foreign_land": { "score": 2, "note": "Can a non-citizen buy rural land.", "sources": [] },
+  "privacy": { "score": 6, "note": "Surveillance law, data protection, intelligence alliance.", "sources": [] },
+  "healthcare_quality": { "value": 90, "unit": "HAQ index", "sources": [] },
+  "language": "English",
+  "notes": "..."
+}
+```
+
+## Model inputs: `data/inputs/<area>.json`
+
+Every number the capacity and cost model uses. An array:
+
+```json
+{
+  "id": "kcal_per_person_day",
+  "value": 2500,
+  "low": 2200,
+  "high": 3000,
+  "unit": "kcal/person/day",
+  "kind": "measured | spec | price | estimate | assumption | design",
+  "note": "Moderately active adult mix including children; physical labour raises it.",
+  "sources": ["key"],
+  "date": "2026-11"
+}
+```
+
+`kind`: measured (observed in the world), spec (a manufacturer or standard value), price (a
+quoted price, with its date), estimate (reasoned, with the reasoning in `note`), assumption (a
+choice the plan makes about the world), design (a choice the plan makes about itself).
