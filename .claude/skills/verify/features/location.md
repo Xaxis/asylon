@@ -2,7 +2,7 @@
 
 Where the village goes, why, what argues against it, and every region's scores and evidence.
 
-<!-- covers: page:/location, page:/location/[id] -->
+<!-- covers: page:/location, page:/location/[id], page:/location/parcel, api:GET /globe/land -->
 
 ## Sub-features
 
@@ -10,11 +10,14 @@ Where the village goes, why, what argues against it, and every region's scores a
 - explorer: map and ranking table; controls for protection vs practicality balance, severity step, and unknown odds (client side, `components/SiteExplorer.tsx`).
 - robust: the table of top-five finishes under the ten ranking variants.
 - region page: every criterion's score with its evidence and sources.
+- globe: the page head's 3D globe (`components/GlobeCanvas.tsx`, `lib/three/globe-scene.ts`), every region a spike as tall as its overall score, the primary and backups labelled; hover names a region, a click opens it. Land dots come from `/globe/land` (static, Natural Earth 110m via world-atlas, about 7,500 points). The same globe sits in Home's Where section.
+- parcel checklist: `/location/parcel`, printable. Every threshold a parcel must meet (cropland, pasture, woodlot, land, well, stream, hydro, solar, septic) at the planned size and at 100 people, from `parcelSpec()` in `model/src/parcel.ts`; how to check each from `data/parcel.json`; the region's creek gauges and soils from `data/derived/parcel-facts.json`.
 
 ## How to reach it
 
 - `/location`, `/location#choice`, `/location#robust`, `/location/us-mo-ozarks`, `/location/uy-sierras`, `/location/au-nsw-new-england`.
 - From Home: the Where section's cards and its link.
+- `/location/parcel`: from the choice section's button, the Village calculator's "What the parcel must give", and Phase 1 on the roadmap.
 
 ## How to check it
 
@@ -27,13 +30,18 @@ B=http://localhost:4610
 curl -s $B/location | sed 's/<!-- -->//g' | grep -o 'The choice\|In the top five under [0-9]* of the [0-9]*\|Sources for the choice' | sort -u
 curl -s -o /dev/null -w "%{http_code}\n" $B/location/us-mo-ozarks
 node scripts/build-data.ts --offline | grep chosen
-node tools/site/shots.ts --url $B --only /location,/location/us-mo-ozarks
+node tools/site/shots.ts --url $B --only /location,/location/us-mo-ozarks,/location/parcel
+curl -s $B/location/parcel | sed 's/<!-- -->//g' | grep -o 'What a parcel must have\|Well yield, pumped around the clock\|Bryant Creek near Tecumseh' | sort -u
+curl -s $B/globe/land | python3 -c "import json,sys; d=json.load(sys.stdin); print(len(d)//2, 'land points')"
+node .claude/skills/verify/scripts/scene.mjs $B/location ".globe.ready" /tmp/globe.png dark
 ```
 
-Proves it when: the page has the three strings; the region page is `200`; build-data prints `chosen: us-mo-ozarks; backups uy-sierras, au-nsw-new-england` (or the rule's current pick); shots prints `"ok":true`.
+Proves it when: the page has the three strings; the region page is `200`; build-data prints `chosen: us-mo-ozarks; backups uy-sierras, au-nsw-new-england` (or the rule's current pick); shots prints `"ok":true`; the parcel page shows its title, a well-yield row and the Bryant Creek gauge; `/globe/land` gives about 7,500 points; scene.mjs exits 0 and the screenshot shows the globe with the "Chosen · Missouri Ozarks" label.
 
 ## Gotchas
 
 - If the rule's pick changes (new data, a new variant), `site/lib/choice.ts` throws at build with "update the write-up". That is deliberate: rewrite `data/site-choice.json` for the new regions rather than silencing the check.
 - Every claim in `site-choice.json` must match the cited note in `data/sites/*.json`; numbers that change with data (ranks, scores, acres) are computed on the page, never typed in the file.
 - The explorer's controls run the model in the browser; curl only sees the default ranking.
+- `/location/parcel` throws at build if `data/parcel.json` lacks a check for a threshold `parcelSpec()` returns: add the check, do not filter the threshold.
+- The first request for `/globe/land` in dev takes a few seconds (it tests every lattice point against the land polygons); in production it is built once.

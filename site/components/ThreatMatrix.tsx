@@ -112,7 +112,11 @@ function layout(points: MatrixPoint[]): Placed[] {
   });
 
   // Name the worst threats on the chart itself; the rest are named by hover and in the table.
-  const boxes: { x0: number; x1: number; y0: number; y1: number }[] = [];
+  // Every mark and range line is an obstacle, so no label is drawn across another threat.
+  const boxes: { x0: number; x1: number; y0: number; y1: number }[] = placed.flatMap((p) => [
+    { x0: p.cx - 9, x1: p.cx + 9, y0: p.cy - 9, y1: p.cy + 9 },
+    ...(p.x0 === null ? [] : [{ x0: p.x0, x1: p.x1 ?? p.x0, y0: p.cy - 1.5, y1: p.cy + 1.5 }]),
+  ]);
   const overlaps = (b: (typeof boxes)[number]) =>
     boxes.some((o) => b.x0 < o.x1 && o.x0 < b.x1 && b.y0 < o.y1 && o.y0 < b.y1);
   for (const p of placed) {
@@ -123,6 +127,8 @@ function layout(points: MatrixPoint[]): Placed[] {
       [-12, -1],
       [20, 1],
       [20, -1],
+      [-26, 1],
+      [-26, -1],
     ] as const) {
       const lx = p.cx + side * 12;
       const b = side > 0 ? { x0: lx, x1: lx + w } : { x0: lx - w, x1: lx };

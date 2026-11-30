@@ -12,6 +12,7 @@ The `@asylon/model` package: every calculation the scripts and the site share, a
 - canonical: canonical JSON for hashing records.
 - merkle: leaves, trees, proofs and `verifyReceipt`.
 - ots: parse OpenTimestamps proofs, find Bitcoin attestations and pending calendar nodes.
+- parcel: `parcelSpec(plan, inputs)` turns a plan into what a parcel must give: land, well yield, dry-season creek flow, the fall times flow that carries the electric load by micro-hydro (the inverse of the model's own hydro credit), panel area, septic sites. Tested in `model/test/parcel.test.ts` (the hydro threshold round-trips to no solar, battery or generator).
 
 ## How to reach it
 

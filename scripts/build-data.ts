@@ -34,14 +34,17 @@ import { DATA, DERIVED, ROOT, regions, round, writeJson } from "./lib/repo.ts";
 
 const refresh = process.argv.includes("--refresh");
 const offline = process.argv.includes("--offline");
+// Each fetch script and the file it writes, relative to the repo; terrain needs the parcel facts.
 for (const [script, out] of [
-  ["geo-cities.ts", "cities.json"],
-  ["geo-relief.ts", "relief.json"],
-  ["geo-hazards.ts", "hazards.json"],
-  ["geo-climate.ts", "climate.json"],
-  ["geo-population.ts", "population.json"],
+  ["geo-cities.ts", "data/derived/cities.json"],
+  ["geo-relief.ts", "data/derived/relief.json"],
+  ["geo-hazards.ts", "data/derived/hazards.json"],
+  ["geo-climate.ts", "data/derived/climate.json"],
+  ["geo-population.ts", "data/derived/population.json"],
+  ["geo-parcel.ts", "data/derived/parcel-facts.json"],
+  ["geo-terrain.ts", "site/public/terrain/ozarks.json"],
 ] as const) {
-  if (offline || (!refresh && existsSync(join(DERIVED, out)))) continue;
+  if (offline || (!refresh && existsSync(join(ROOT, out)))) continue;
   console.log(`build-data: running scripts/${script}`);
   const run = spawnSync(process.execPath, [join(ROOT, "scripts", script)], { stdio: "inherit" });
   if (run.status !== 0) throw new Error(`scripts/${script} failed`);

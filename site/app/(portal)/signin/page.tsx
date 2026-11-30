@@ -20,10 +20,10 @@ export default async function SignInPage({
   const next = safeNext((await searchParams).next);
   if (await getViewer()) redirect(next);
   return (
-    <section className="section">
+    <section className="section signin-page">
       <div className="wrap grid split" style={{ gap: "clamp(2rem, 6vw, 5rem)" }}>
         <div className="stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
-          <p className="label">Members</p>
+          <p className="eyebrow">Members</p>
           <h1 style={{ fontSize: "clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem)" }}>A quiet door in.</h1>
           <p className="lede">
             Membership starts as correspondence: a profile, the skills you bring, your own Phase 0

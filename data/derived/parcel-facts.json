@@ -1,0 +1,222 @@
+{
+  "computed_by": "scripts/geo-parcel.ts",
+  "sources": [
+    "usgs2026nwis",
+    "nrcs2026sdafarmland"
+  ],
+  "notes": [
+    "gauges: monthly means of daily discharge over each gauge's record, converted from cubic feet a second to litres a second. median_lps is the typical year's mean for that month; lowest_lps the lowest that month's mean has been in the record. A month's mean hides its lowest days.",
+    "soils: shares of each soil survey area's mapped acres by farmland classification (SSURGO map unit acres). Prime farmland and farmland of statewide importance are the soils fit for crops; a map unit's class describes its dominant soils, not every acre in it."
+  ],
+  "regions": {
+    "us-mo-ozarks": {
+      "gauges": [
+        {
+          "site": "07058000",
+          "name": "Bryant Creek near Tecumseh, MO",
+          "lat": 36.6272222,
+          "lon": -92.3060556,
+          "drainage_km2": 1476,
+          "from_year": 1944,
+          "to_year": 2026,
+          "months": [
+            {
+              "month": "Jan",
+              "years": 72,
+              "median_lps": 9758,
+              "lowest_lps": 3183
+            },
+            {
+              "month": "Feb",
+              "years": 72,
+              "median_lps": 16284,
+              "lowest_lps": 3981
+            },
+            {
+              "month": "Mar",
+              "years": 72,
+              "median_lps": 20235,
+              "lowest_lps": 3922
+            },
+            {
+              "month": "Apr",
+              "years": 72,
+              "median_lps": 22127,
+              "lowest_lps": 5055
+            },
+            {
+              "month": "May",
+              "years": 72,
+              "median_lps": 20753,
+              "lowest_lps": 4944
+            },
+            {
+              "month": "Jun",
+              "years": 72,
+              "median_lps": 11257,
+              "lowest_lps": 3327
+            },
+            {
+              "month": "Jul",
+              "years": 72,
+              "median_lps": 7534,
+              "lowest_lps": 3109
+            },
+            {
+              "month": "Aug",
+              "years": 72,
+              "median_lps": 5526,
+              "lowest_lps": 2968
+            },
+            {
+              "month": "Sep",
+              "years": 71,
+              "median_lps": 5077,
+              "lowest_lps": 2914
+            },
+            {
+              "month": "Oct",
+              "years": 73,
+              "median_lps": 5284,
+              "lowest_lps": 3171
+            },
+            {
+              "month": "Nov",
+              "years": 72,
+              "median_lps": 6281,
+              "lowest_lps": 3593
+            },
+            {
+              "month": "Dec",
+              "years": 72,
+              "median_lps": 7806,
+              "lowest_lps": 3370
+            }
+          ],
+          "driest_month": "Sep",
+          "lowest_month": {
+            "month": "Sep",
+            "lps": 2914
+          }
+        },
+        {
+          "site": "07057500",
+          "name": "North Fork River near Tecumseh, MO",
+          "lat": 36.62302778,
+          "lon": -92.2481389,
+          "drainage_km2": 1453,
+          "from_year": 1944,
+          "to_year": 2026,
+          "months": [
+            {
+              "month": "Jan",
+              "years": 82,
+              "median_lps": 17382,
+              "lowest_lps": 5700
+            },
+            {
+              "month": "Feb",
+              "years": 82,
+              "median_lps": 22240,
+              "lowest_lps": 7402
+            },
+            {
+              "month": "Mar",
+              "years": 82,
+              "median_lps": 28521,
+              "lowest_lps": 8206
+            },
+            {
+              "month": "Apr",
+              "years": 82,
+              "median_lps": 31984,
+              "lowest_lps": 10177
+            },
+            {
+              "month": "May",
+              "years": 82,
+              "median_lps": 29733,
+              "lowest_lps": 9721
+            },
+            {
+              "month": "Jun",
+              "years": 82,
+              "median_lps": 18559,
+              "lowest_lps": 7807
+            },
+            {
+              "month": "Jul",
+              "years": 82,
+              "median_lps": 13715,
+              "lowest_lps": 6773
+            },
+            {
+              "month": "Aug",
+              "years": 82,
+              "median_lps": 11273,
+              "lowest_lps": 5771
+            },
+            {
+              "month": "Sep",
+              "years": 82,
+              "median_lps": 10583,
+              "lowest_lps": 5471
+            },
+            {
+              "month": "Oct",
+              "years": 82,
+              "median_lps": 10368,
+              "lowest_lps": 6068
+            },
+            {
+              "month": "Nov",
+              "years": 82,
+              "median_lps": 12370,
+              "lowest_lps": 6351
+            },
+            {
+              "month": "Dec",
+              "years": 82,
+              "median_lps": 13678,
+              "lowest_lps": 6315
+            }
+          ],
+          "driest_month": "Oct",
+          "lowest_month": {
+            "month": "Sep",
+            "lps": 5471
+          }
+        }
+      ],
+      "soils": [
+        {
+          "area": "MO153",
+          "name": "Ozark County, Missouri",
+          "acres": 483315,
+          "prime_pct": 6.1,
+          "prime_if_drained_pct": 0.1,
+          "statewide_pct": 1.5,
+          "not_prime_pct": 92.3
+        },
+        {
+          "area": "MO067",
+          "name": "Douglas County, Missouri",
+          "acres": 521216,
+          "prime_pct": 4.8,
+          "prime_if_drained_pct": 0,
+          "statewide_pct": 1.8,
+          "not_prime_pct": 93.4
+        },
+        {
+          "area": "MO091",
+          "name": "Howell County, Missouri",
+          "acres": 593754,
+          "prime_pct": 30.3,
+          "prime_if_drained_pct": 1,
+          "statewide_pct": 14.5,
+          "not_prime_pct": 54.1
+        }
+      ]
+    }
+  }
+}

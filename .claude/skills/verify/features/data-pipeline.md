@@ -11,6 +11,9 @@ The scripts that fetch public datasets (cached) and compute everything in `data/
 - geo-population: people within 50, 100 and 200 km from GHS-POP 1 km tiles (60 MB cache in `data/raw/cache/ghs-pop/`); `--at LAT,LON` prints any point.
 - nuclear-targets: `data/targets.csv` from FAS, Wikipedia coordinates and OPEN-RISOP.
 
+- geo-parcel: `scripts/geo-parcel.ts` writes `data/derived/parcel-facts.json`: monthly creek flow at the region's USGS gauges (NWIS statistics service) and the share of prime farmland in its counties (NRCS Soil Data Access).
+- geo-terrain: `scripts/geo-terrain.ts` (after geo-parcel) fetches a 2.4 km square of USGS 3DEP elevation round the Bryant Creek gauge (cached in `data/raw/cache/3dep-bryant-256.tif`), traces the creek by flow accumulation, finds the flattest bench above it, and writes `site/public/terrain/ozarks.{bin,json}` for the 3D scenes. `pnpm data` runs both when their output is missing (`--refresh` reruns them).
+
 ## How to reach it
 
 - `pnpm data` (build-data then build-plan); `node scripts/build-data.ts --offline` (no fetching); `--refresh` refetches.

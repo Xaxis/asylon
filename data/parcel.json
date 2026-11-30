@@ -1,0 +1,61 @@
+{
+  "kind": "design",
+  "decided": "2026-11-30",
+  "note": "How to check, on a site visit or before an offer, each threshold that model/src/parcel.ts computes from the village plan. The thresholds and the region's measured facts (data/derived/parcel-facts.json) are filled in by the site; this file holds only the methods and why each matters. Ids match ParcelNeedId.",
+  "checks": [
+    {
+      "id": "cropland",
+      "why": "The diet's fields and gardens, at the region's yields, with the planting margin.",
+      "how": "Look the parcel up in the USDA soil survey, which classes each soil as prime farmland, farmland of statewide importance, or neither. Count only those first two, then dig test holes where the gardens would go. Ground that is too stony or shallow can still grow vegetables in built-up beds, at more labour and cost.",
+      "sources": ["nrcs2026sdafarmland", "wiki2026ozarks"]
+    },
+    {
+      "id": "pasture",
+      "why": "Grazing and winter hay for the animals the diet keeps.",
+      "how": "Open grass or hay ground, with water reachable from every paddock. The soil survey shows which of it could also be cropped.",
+      "sources": ["nrcs2026sdafarmland"]
+    },
+    {
+      "id": "woodlot",
+      "why": "The cords of firewood the village burns each year, cut no faster than the woods regrow.",
+      "how": "Walk it: standing forest, close enough to haul from, that the village can thin a little each year. Woods the parcel lacks can be bought as cut wood, at a price and a dependence.",
+      "sources": ["oswalt2019rpa"]
+    },
+    {
+      "id": "land",
+      "why": "Everything above, plus homes, barns and paths.",
+      "how": "Ask for a boundary survey before an offer, and count only usable ground: steep slopes, flood zones and setbacks take land that the deed still counts.",
+      "sources": []
+    },
+    {
+      "id": "well",
+      "why": "The busiest summer day's water for households, animals and the garden, spread over the whole day. The stored household water covers a short shortfall, not a dry season.",
+      "how": "For an existing well, ask for its driller's log and a pumping test long enough to show the yield holds, and have the water tested. For a new one, ask a local driller what nearby wells give.",
+      "sources": []
+    },
+    {
+      "id": "stream",
+      "why": "The same busiest day, from a spring or creek alone. Once 25 or more people drink from it, the water system is a public water system under federal rules.",
+      "how": "Measure at the lowest water of the year, several times over more than a week. Catch the whole flow of a small spring in a container of known size and time how long it takes to fill: a 200 litre drum measures up to 20 litres a second. Time floats over a measured length for a larger stream.",
+      "sources": ["nrcan2004microhydro", "usgs2026nwis", "epa2026publicwater"]
+    },
+    {
+      "id": "hydro",
+      "why": "The fall from intake to turbine, times the dry-season flow, that would carry the village's whole electric load through the year. Any less still shrinks the solar array and battery.",
+      "how": "Measure the fall with a pressure gauge on a water-filled hose: each metre of fall reads 9.8 kPa (1.42 psi). Multiply by the dry-season flow, and design on the lowest flow. Leave water in the stream: Canadian licences often require 10 percent of the mean annual flow, or 5 where there are no fish. In Missouri, a dam no higher than 35 feet is outside the state's dam safety law.",
+      "sources": ["nrcan2004microhydro", "morev2026dams"]
+    },
+    {
+      "id": "solar",
+      "why": "Panels for the array the plan sizes for the darkest month.",
+      "how": "Open, unshaded ground or roof facing south. Winter shade costs the most, because the array is sized for the darkest month. Rows spaced so they do not shade each other take more ground than the panels alone.",
+      "sources": ["seraphim2026datasheet"]
+    },
+    {
+      "id": "septic",
+      "why": "One onsite system per household.",
+      "how": "Each site needs soil that a registered soil evaluator finds fit; soil is usually the limit. Missouri sets no minimum lot size, and needs a construction permit for any non-residential system and for homes on less than three acres; some counties require more. A shared system over 3,000 gallons a day falls outside the onsite law, and the Department of Natural Resources may regulate it instead.",
+      "sources": ["modhss2026owtsfaq"]
+    }
+  ]
+}

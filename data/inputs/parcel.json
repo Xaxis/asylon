@@ -1,0 +1,15 @@
+[
+  {
+    "id": "pv_module_w_per_m2",
+    "value": 225,
+    "low": 218,
+    "high": 230,
+    "unit": "W/m2",
+    "kind": "spec",
+    "note": "Rated front-side power per square metre of module, from the Seraphim SRP 435 to 460 W N-type bifacial datasheet: the 450 W model is 1762 x 1134 mm (1.998 m2), so 225 W/m2 (module efficiency 22.52 percent); the 435 W and 460 W models give 218 and 230. Panel area only: rows spaced so they do not shade each other in winter take more ground than this.",
+    "sources": [
+      "seraphim2026datasheet"
+    ],
+    "date": "2026-11"
+  }
+]

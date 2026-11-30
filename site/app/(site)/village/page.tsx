@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
 import { VillageCalculator } from "@/components/VillageCalculator";
 import { siteData } from "@/lib/location";
+import { sources } from "@/lib/sources";
 import { INPUT_LABELS, villageData } from "@/lib/village";
 
 export const metadata: Metadata = {
@@ -172,6 +173,7 @@ export default function VillagePage() {
             regions={v.regions}
             defaultRegion={defaultRegion}
             labels={INPUT_LABELS}
+            terrainUrl={sources().get("usgs2026_3dep")?.url}
           />
         </div>
       </section>

@@ -2,10 +2,11 @@ import { topCount } from "@asylon/model";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChoiceSection } from "@/components/ChoiceSection";
+import { GlobeCanvas } from "@/components/GlobeCanvas";
 import { PageHead } from "@/components/PageHead";
 import { type ExplorerRegion, SiteExplorer } from "@/components/SiteExplorer";
 import { TableScroll } from "@/components/TableScroll";
-import { GROUPS, mapViews, siteData, weightThreats } from "@/lib/location";
+import { GROUPS, globeRegions, mapViews, siteData, weightThreats } from "@/lib/location";
 import { threats } from "@/lib/threats";
 
 export const metadata: Metadata = {
@@ -41,6 +42,12 @@ export default function LocationPage() {
         eyebrow="Location"
         title="Where a village has the best chance"
         lede={`${data.regions.length} regions in ${countries} countries, each scored on ${data.criteria.length} criteria by rules written down in advance. Protection comes from the threat model; practicality asks whether ordinary people can actually get there, settle and thrive. Change the weights and watch the ranking move.`}
+        aside={
+          <GlobeCanvas
+            regions={globeRegions()}
+            label={`A globe of the ${data.regions.length} scored regions, each a spike as tall as its overall score; the chosen region and its two backups are highlighted.`}
+          />
+        }
       />
       <ChoiceSection />
       <section className="section">

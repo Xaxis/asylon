@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CitedText } from "@/components/Cites";
 import { PageHead } from "@/components/PageHead";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
+import { citedKeys } from "@/lib/cite";
 import { evidence, regionResearch } from "@/lib/evidence";
 import { GROUPS, mapViews, siteData } from "@/lib/location";
 
@@ -45,7 +47,10 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
         v.id === (r.group === "eu" ? "europe" : r.group === "south" ? "world" : "north-america"),
     ) ?? mapViews()[0];
   const at = view?.at[r.id];
-  const keys = Object.values(ev).flatMap((e) => e?.sources ?? []);
+  const keys = [
+    ...Object.values(ev).flatMap((e) => [...(e?.sources ?? []), ...citedKeys(e?.text ?? "")]),
+    ...[...r.strengths, ...r.weaknesses].flatMap(citedKeys),
+  ];
   const axis = (a: "resilience" | "feasibility") =>
     data.criteria.filter((c) => c.axis === a).sort((x, y) => y.weight - x.weight);
 
@@ -105,7 +110,9 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
                 <h2>For it</h2>
                 <ul>
                   {r.strengths.map((s) => (
-                    <li key={s}>{s}</li>
+                    <li key={s}>
+                      <CitedText text={s} />
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -113,7 +120,9 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
                 <h2>Against it</h2>
                 <ul>
                   {r.weaknesses.map((s) => (
-                    <li key={s}>{s}</li>
+                    <li key={s}>
+                      <CitedText text={s} />
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -165,17 +174,7 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
                             {gap ? (
                               <strong>No data; the median of all regions is used. </strong>
                             ) : null}
-                            {e?.text}
-                            {e?.sources.length ? (
-                              <>
-                                {" "}
-                                {e.sources.map((k) => (
-                                  <a key={k} href={`#ref-${k}`} className="cite">
-                                    [{k}]
-                                  </a>
-                                ))}
-                              </>
-                            ) : null}
+                            <CitedText text={e?.text ?? ""} keys={e?.sources ?? []} />
                           </td>
                         </tr>
                       );

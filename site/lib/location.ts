@@ -3,6 +3,7 @@ import type { Criterion, ThreatForWeights } from "@asylon/model";
 import { type MapView, mapView } from "./map";
 import { exists, readJson } from "./repo";
 import { threats } from "./threats";
+import type { GlobeRegion } from "./three/globe-scene";
 
 export interface SiteRegion {
   id: string;
@@ -46,6 +47,20 @@ export interface SiteData {
 }
 
 let cache: SiteData | undefined;
+/** Every region for the 3D globe, with the chosen one and its backups marked. */
+export function globeRegions(): GlobeRegion[] {
+  const { regions, choice } = siteData();
+  return regions.map((r) => ({
+    id: r.id,
+    name: r.name,
+    lat: r.lat,
+    lon: r.lon,
+    overall: r.overall,
+    rank: r.rank,
+    role: r.id === choice.primary ? "primary" : choice.backups.includes(r.id) ? "backup" : null,
+  }));
+}
+
 export function siteData(): SiteData {
   if (!exists("data/derived/sites.json"))
     throw new Error("data/derived/sites.json is missing: run `pnpm data`.");

@@ -15,12 +15,14 @@ import {
   PLAN_DEFAULTS,
   type Plan,
   plan,
+  REGIONAL_INPUTS,
   type SiteClimate,
   usedInputIds,
   YIELD_REFERENCE_REGIONS,
   yieldReferenceGdd5,
 } from "../model/src/capacity.ts";
 import { toCsv } from "../model/src/csv.ts";
+import { PARCEL_INPUT_IDS } from "../model/src/parcel.ts";
 import { DATA, DERIVED, writeJson } from "./lib/repo.ts";
 
 const SIZES = [10, 30, 100];
@@ -58,6 +60,20 @@ const sitesFile = json<{ regions: Any[]; choice?: { primary?: string } }>(
   join(DERIVED, "sites.json"),
 );
 const sites = sitesFile.regions.sort((a, b) => a.rank - b.rank);
+// A region's own measurement of a general input is the entry `<input id>_<region id>`, with the
+// region id's hyphens as underscores (`well_depth_ft_us_mo_ozarks`).
+const claimed = new Set<string>();
+const regionalInputs = (region: string): Pick<SiteClimate, "regional"> => {
+  const regional: InputMap = {};
+  for (const base of REGIONAL_INPUTS) {
+    const id = `${base}_${region.replaceAll("-", "_")}`;
+    const e = entries.get(id);
+    if (!e) continue;
+    claimed.add(id);
+    regional[base] = { value: e.value, low: e.low, high: e.high, unit: e.unit };
+  }
+  return Object.keys(regional).length ? { regional } : {};
+};
 const num = (id: string, k: string, v: unknown): number => {
   if (typeof v !== "number" || !Number.isFinite(v))
     throw new Error(`climate.json: ${id} has no ${k}; rerun node scripts/geo-climate.ts`);
@@ -83,8 +99,14 @@ const climates: SiteClimate[] = sites.map((s) => {
     hdd18: num(s.id, "hdd18", c.hdd18),
     frost_free_months: num(s.id, "frost_free_months", c.frost_free_months),
     land_cost_usd_acre: typeof land === "number" && Number.isFinite(land) ? land : null,
+    ...regionalInputs(s.id),
   };
 });
+// Every input named for a region must name one that exists, so a misspelt id cannot go unused.
+for (const id of entries.keys())
+  for (const base of REGIONAL_INPUTS)
+    if (id.startsWith(`${base}_`) && !claimed.has(id))
+      throw new Error(`input ${id} looks regional but names no candidate region`);
 
 // The one derived input: the growing degree days where the cool-climate yields were measured.
 const ref = yieldReferenceGdd5(climates);
@@ -100,7 +122,8 @@ entries.set("yield_reference_gdd5", {
 const inputs: InputMap = Object.fromEntries(
   [...entries].map(([id, e]) => [id, { value: e.value, low: e.low, high: e.high, unit: e.unit }]),
 );
-const ids = usedInputIds();
+// The parcel checklist (model/src/parcel.ts) reads a few inputs a plan may not; the site needs them too.
+const ids = [...new Set([...usedInputIds(), ...PARCEL_INPUT_IDS])].sort();
 const missing = ids.filter((id) => !entries.has(id));
 if (missing.length)
   throw new Error(`the model reads inputs that do not exist: ${missing.join(", ")}`);

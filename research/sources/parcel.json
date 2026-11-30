@@ -1,0 +1,50 @@
+[
+  {
+    "key": "usgs2026nwis",
+    "title": "USGS Water Services: statistics service (monthly means of daily discharge) and site service, gauges 07058000 Bryant Creek near Tecumseh, MO and 07057500 North Fork River near Tecumseh, MO",
+    "authors": "U.S. Geological Survey",
+    "publisher": "U.S. Geological Survey, National Water Information System",
+    "date": "2026",
+    "url": "https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=07058000,07057500&statReportType=monthly&statTypeCd=mean&parameterCd=00060",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Queried 2026-11-30 by scripts/geo-parcel.ts. Monthly mean discharge (parameter 00060, cubic feet per second) for every month of record, 1944 to 2026. Bryant Creek near Tecumseh: drainage 570 square miles (1,476 km2); lowest monthly mean in the record 103 cfs (September); typical August to October means about 180 to 200 cfs. North Fork River near Tecumseh: 561 square miles (1,453 km2); lowest monthly mean 193 cfs (September)."
+  },
+  {
+    "key": "nrcs2026sdafarmland",
+    "title": "Soil Data Access (SSURGO tabular query service): map unit acres by farmland classification, soil survey areas MO153 Ozark, MO067 Douglas and MO091 Howell counties, Missouri",
+    "authors": "USDA Natural Resources Conservation Service",
+    "publisher": "USDA NRCS",
+    "date": "2026",
+    "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Queried 2026-11-30 by scripts/geo-parcel.ts (sum of mapunit.muacres by mapunit.farmlndcl). Ozark County: 6.1 percent of acres prime farmland, 1.5 percent of statewide importance, 92.3 percent not prime. Douglas County: 4.8, 1.8 and 93.4 percent. Howell County: 30.3, 14.5 and 54.1 percent."
+  },
+  {
+    "key": "modhss2026owtsfaq",
+    "title": "Onsite Wastewater Treatment: Frequently Asked Questions",
+    "authors": "Missouri Department of Health and Senior Services, Onsite Wastewater Treatment Program",
+    "publisher": "Missouri Department of Health and Senior Services",
+    "date": "2026",
+    "url": "https://health.mo.gov/business-professionals/onsite-wastewater-treatment/frequently-asked-questions",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "'Missouri's onsite sewage law covers systems with a daily flow of 3,000 gallons or less'; larger or non-domestic systems may fall to the Department of Natural Resources. 'Where the state onsite laws apply, it does not set a minimum lot size. Counties with a wastewater ordinance, may have restrictions.' 'A construction permit is required to install or repair an onsite system on any residential property less than three acres. (This exemption does not apply in some counties; check with the county authority.)' A permit is needed for all systems serving non-residential structures. 'Often the most limiting is the soil resource'; soil reports come from registered soil evaluators."
+  },
+  {
+    "key": "usgs2026_3dep",
+    "title": "3D Elevation Program (3DEP) Bare Earth DEM, dynamic image service (3DEPElevation ImageServer), exportImage of a 2.4 km square on Bryant Creek near Tecumseh, MO",
+    "authors": "U.S. Geological Survey",
+    "publisher": "U.S. Geological Survey, The National Map",
+    "date": "2026-11-24",
+    "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Queried 2026-11-30 by scripts/geo-terrain.ts: a 256 by 256 float32 GeoTIFF (about 9.4 m cells) of bare-earth elevation centred on USGS gauge 07058000. The service describes itself as based on multi-resolution USGS DEM sources; its copyright text reads 'USGS National Map 3D Elevation Program (3DEP). November 24, 2026.' Used for the site's 3D terrain and the contour lines behind page headings; the village drawn on it is an illustration of the plan's size, not a parcel."
+  }
+]

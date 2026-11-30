@@ -1,10 +1,19 @@
 "use client";
 
-import { type Diet, type InputMap, type Plan, plan, type SiteClimate } from "@asylon/model";
+import {
+  type Diet,
+  type InputMap,
+  type Plan,
+  parcelSpec,
+  plan,
+  type SiteClimate,
+} from "@asylon/model";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TableScroll } from "@/components/TableScroll";
+import { VillageCanvas } from "@/components/VillageCanvas";
 import { usd } from "@/lib/format";
+import { parcelValue } from "@/lib/parcel-format";
 
 const SYSTEM_LABEL: Record<string, string> = {
   land: "Land",
@@ -58,6 +67,7 @@ export function VillageCalculator({
   regions,
   defaultRegion,
   labels,
+  terrainUrl,
 }: {
   inputs: InputMap;
   climates: Record<string, SiteClimate>;
@@ -65,6 +75,8 @@ export function VillageCalculator({
   defaultRegion: string;
   /** Plain names for input ids, for the drivers chart. */
   labels: Record<string, string>;
+  /** The elevation dataset the 3D ground comes from. */
+  terrainUrl?: string;
 }) {
   const [people, setPeople] = useState(30);
   const [diet, setDiet] = useState<Diet>("plant");
@@ -85,6 +97,14 @@ export function VillageCalculator({
     { label: "Homes, barns and paths", r: p.land.built_acres },
   ];
   const maxLand = Math.max(...landRows.map((l) => l.r.high), 1);
+  // The water, power and soil a parcel must give this plan (its land is the chart above).
+  const spec = parcelSpec(p, inputs);
+  const parcel = spec.filter((n) => ["well", "stream", "hydro", "solar", "septic"].includes(n.id));
+  const households = Math.round(
+    p.systems.find((s) => s.system === "shelter")?.quantities.find((q) => q.id === "households")
+      ?.value.value ?? 0,
+  );
+  const panelM2 = spec.find((n) => n.id === "solar")?.value.value ?? 0;
 
   return (
     <div className="calc">
@@ -149,6 +169,24 @@ export function VillageCalculator({
           </select>
         </div>
       </div>
+
+      <figure className="calc-scene">
+        <VillageCanvas
+          mode="explore"
+          households={households}
+          panelM2={panelM2}
+          cropAcres={p.land.cropland_acres.value}
+          className="calc-canvas"
+          label={`The village for ${people}: ${households} homes around a common house, ${Math.round(panelM2)} square metres of solar panels and ${Math.round(p.land.cropland_acres.value)} acres of fields, on real Ozark terrain`}
+        />
+        <figcaption>
+          {households} homes, {Math.round(panelM2).toLocaleString("en-US")} m² of panels and{" "}
+          {num(p.land.cropland_acres.value, "acres")} of fields, drawn to scale on a ridge above
+          Bryant Creek, Missouri (
+          {terrainUrl ? <a href={terrainUrl}>USGS elevation</a> : "USGS elevation"}). Drag to turn
+          it. The ground stays the Ozarks whichever region sets the climate.
+        </figcaption>
+      </figure>
 
       <dl className="hero-stats calc-totals" aria-live="polite">
         <div>
@@ -228,6 +266,19 @@ export function VillageCalculator({
               </li>
             ))}
           </ul>
+          <h3 id="calc-parcel">What the parcel must give</h3>
+          <dl className="calc-parcel">
+            {parcel.map((n) => (
+              <div key={n.id}>
+                <dt>{n.label}</dt>
+                <dd>{parcelValue(n.unit, n.value.value)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="muted calc-note">
+            Central figures. How to measure each, with the ranges:{" "}
+            <Link href="/location/parcel">the parcel checklist</Link>.
+          </p>
           <h3 id="calc-drivers">What moves the cost most</h3>
           <ul className="hbars">
             {p.drivers.slice(0, 6).map((d) => (

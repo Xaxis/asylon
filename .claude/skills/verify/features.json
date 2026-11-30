@@ -85,8 +85,17 @@
       "reach": "GET http://localhost:4610/data/[file]",
       "area": "data",
       "tests": [
-        "model/test/capacity.test.ts"
+        "model/test/capacity.test.ts",
+        "model/test/parcel.test.ts"
       ]
+    },
+    {
+      "id": "api:GET /globe/land",
+      "kind": "api",
+      "entry": "site/app/globe/land/route.ts",
+      "reach": "GET http://localhost:4610/globe/land",
+      "area": "globe",
+      "tests": []
     },
     {
       "id": "api:GET /manifest.webmanifest",
@@ -134,6 +143,14 @@
       "entry": "site/app/sitemap.ts",
       "reach": "GET http://localhost:4610/sitemap.xml",
       "area": "sitemap",
+      "tests": []
+    },
+    {
+      "id": "api:GET /terrain/contours.svg",
+      "kind": "api",
+      "entry": "site/app/terrain/contours.svg/route.ts",
+      "reach": "GET http://localhost:4610/terrain/contours.svg",
+      "area": "terrain",
       "tests": []
     },
     {
@@ -317,6 +334,14 @@
       "kind": "page",
       "entry": "site/app/(site)/location/[id]/page.tsx",
       "reach": "http://localhost:4610/location/[id]",
+      "area": "location",
+      "tests": []
+    },
+    {
+      "id": "page:/location/parcel",
+      "kind": "page",
+      "entry": "site/app/(site)/location/parcel/page.tsx",
+      "reach": "http://localhost:4610/location/parcel",
       "area": "location",
       "tests": []
     },

@@ -3,7 +3,18 @@
  * links to the source list, numbered by first appearance in the document, and the cited keys are
  * returned for the document's reference list.
  */
-const CITE = /\[(@[A-Za-z0-9_.:-]+(?:\s*[;,]\s*@[A-Za-z0-9_.:-]+)*)\]/g;
+export const CITE = /\[(@[A-Za-z0-9_.:-]+(?:\s*[;,]\s*@[A-Za-z0-9_.:-]+)*)\]/g;
+
+/** Every key a text cites with [@key] or [@a; @b], in order of first appearance. */
+export function citedKeys(text: string): string[] {
+  const keys = [...text.matchAll(CITE)].flatMap((m) =>
+    (m[1] ?? "")
+      .split(/[;,]/)
+      .map((k) => k.trim().replace(/^@/, ""))
+      .filter(Boolean),
+  );
+  return [...new Set(keys)];
+}
 
 export interface Cited {
   text: string;

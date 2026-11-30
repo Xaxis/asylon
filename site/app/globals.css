@@ -24,6 +24,8 @@
   --lichen: #6f7f52;
   --focus: #1f5fa8;
   --contour: rgba(59, 90, 66, 0.22);
+  --sky-top: #a9c3d6;
+  --sky-horizon: #eadcc2;
   --shadow: 0 1px 0 rgba(27, 31, 28, 0.04), 0 12px 32px -18px rgba(27, 31, 28, 0.25);
 
   --serif: var(--font-serif), "Newsreader", Georgia, "Times New Roman", serif;
@@ -61,6 +63,8 @@
     --lichen: #a9b98a;
     --focus: #8cbcf0;
     --contour: rgba(147, 185, 154, 0.16);
+    --sky-top: #060a14;
+    --sky-horizon: #1b2634;
     --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
   }
 }
@@ -85,6 +89,8 @@
   --lichen: #a9b98a;
   --focus: #8cbcf0;
   --contour: rgba(147, 185, 154, 0.16);
+  --sky-top: #060a14;
+  --sky-horizon: #1b2634;
   --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
 }
 
@@ -2373,12 +2379,109 @@ tr.is-withdrawn td:last-child {
   max-width: 42rem;
   margin-top: 1.5rem;
 }
+/* The 3D hero: the village on real ground fills the frame; the words sit on a scrim of the page's
+   own colour, so their contrast is the page's in either theme. */
+.hero-3d {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: clamp(38rem, 94svh, 64rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 0;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-horizon) 55%, var(--bg) 100%);
+}
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1600ms var(--ease);
+  z-index: -2;
+}
+.hero-canvas.ready {
+  opacity: 1;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      0deg,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 92%, transparent) 26%,
+      color-mix(in srgb, var(--bg) 55%, transparent) 44%,
+      transparent 64%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg) 96%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 86%, transparent) 30%,
+      color-mix(in srgb, var(--bg) 40%, transparent) 46%,
+      transparent 60%
+    );
+}
+/* On a phone the scene is a band of its own above the words, so nothing is read over trees. */
+@media (max-width: 720px) {
+  .hero-3d {
+    display: block;
+    min-height: 0;
+    padding-top: 0;
+    background: var(--bg);
+  }
+  .hero-canvas {
+    position: relative;
+    height: 54svh;
+    z-index: 0;
+  }
+  .hero-scrim {
+    inset: 0 0 auto;
+    height: 54svh;
+    z-index: 1;
+    background: linear-gradient(0deg, var(--bg) 0%, transparent 30%);
+  }
+  .hero-3d .hero-content {
+    position: relative;
+    z-index: 2;
+    margin-top: -2.5rem;
+  }
+}
+.hero-3d .hero-content {
+  width: 100%;
+}
+.hero-3d h1 {
+  max-width: 13ch;
+  font-size: clamp(2.7rem, 1.4rem + 5vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+.hero-3d .lede {
+  max-width: 38rem;
+}
+.hero-credit {
+  width: 100%;
+  max-width: var(--wide);
+  margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
+  padding: 0 var(--gutter);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+.stats-band {
+  padding: clamp(1.5rem, 4vw, 2.75rem) 0 clamp(2rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--rule);
+}
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: 1.25rem 2rem;
-  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
-  max-width: 52rem;
+  margin: 0;
 }
 .hero-stats div {
   border-top: 1px solid var(--rule-strong);
@@ -2912,4 +3015,530 @@ tr.is-withdrawn td:last-child {
 .phase-cost p {
   margin: 0;
   font-size: 0.85rem;
+}
+
+/* Parcel checklist ------------------------------------------------------------------------------- */
+
+.checklist.parcel {
+  max-width: 52rem;
+}
+.checklist ul.parcel-needs {
+  gap: 1.75rem;
+}
+.parcel-need .parcel-body {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+.parcel-need h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.parcel-need p {
+  margin: 0;
+}
+.parcel-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  margin: 0.1rem 0 0.2rem;
+}
+.parcel-nums dt {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+.parcel-nums dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+.parcel-nums dd.facts-note {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+.parcel-facts {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--rule);
+  background: var(--bg-sunk);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.92rem;
+}
+.print-only {
+  display: none;
+}
+.parcel-nums .blank {
+  width: 10rem;
+  height: 1.4rem;
+  border-bottom: 1px solid var(--ink-2);
+}
+@media print {
+  .print-only {
+    display: block;
+  }
+  .parcel-need {
+    break-inside: avoid;
+  }
+  .parcel-facts {
+    background: none;
+  }
+}
+.calc-parcel {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 0.4rem;
+}
+.calc-parcel div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+.calc-parcel dt {
+  color: var(--ink-2);
+}
+.calc-parcel dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.calc-scene {
+  margin: 0 0 1.5rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-horizon) 70%);
+  box-shadow: var(--shadow);
+}
+.calc-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  min-height: 18rem;
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 1200ms var(--ease);
+}
+.calc-canvas.ready {
+  opacity: 1;
+}
+.calc-canvas:active {
+  cursor: grabbing;
+}
+.calc-scene figcaption {
+  padding: 0.7rem 1rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  background: var(--bg-raised);
+}
+
+/* Page heads with a picture, and the globe -------------------------------------------------------- */
+
+.page-head-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.page-head.with-aside .lede {
+  max-width: 34rem;
+}
+@media (max-width: 860px) {
+  .page-head-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.globe {
+  position: relative;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+.globe canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 1200ms var(--ease),
+    transform 1600ms var(--ease);
+}
+.globe.ready canvas {
+  opacity: 1;
+  transform: none;
+}
+.globe-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.globe-label,
+.globe-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  font: 600 0.72rem / 1 var(--sans);
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow);
+  transition: opacity 300ms var(--ease);
+}
+.globe-label.primary {
+  border-color: var(--btc);
+}
+.globe-label.backup {
+  border-color: var(--water);
+}
+.globe-tip {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Inline citations by who and when: a quiet pill that never breaks across lines. */
+.cites {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  vertical-align: 0.08em;
+}
+.cite-label {
+  display: inline-block;
+  white-space: nowrap;
+  font: 500 0.68rem / 1.5 var(--sans);
+  letter-spacing: 0.01em;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  color: var(--ink-3);
+  background: var(--bg-sunk);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+}
+.cite-label:hover,
+.cite-label:focus-visible {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* Home: question cards, the globe beside the chosen regions, the seal ----------------------------- */
+
+a.card:hover {
+  box-shadow: var(--shadow);
+}
+.question {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem 1.75rem 1.5rem;
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+}
+.question::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--tint, var(--accent));
+  transform: scaleX(0.14);
+  transform-origin: left;
+  transition: transform 500ms var(--ease);
+}
+a.question:hover::before,
+a.question:focus-visible::before {
+  transform: scaleX(1);
+}
+.question .q-num {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.4rem;
+  font: 300 3.4rem / 1 var(--serif);
+  color: var(--tint, var(--accent));
+  opacity: 0.35;
+  font-variant-numeric: lining-nums;
+}
+.question .eyebrow {
+  color: var(--tint, var(--accent-ink));
+}
+.question h2 {
+  max-width: 18ch;
+}
+.question .q-go {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  font: 400 1.25rem / 1 var(--sans);
+  color: var(--tint, var(--accent));
+  transition: transform 300ms var(--ease);
+}
+a.question:hover .q-go {
+  transform: translateX(0.35rem);
+}
+
+.where-band {
+  background:
+    radial-gradient(60rem 30rem at 18% 50%, var(--accent-wash), transparent 70%), var(--bg);
+}
+.where-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .where-grid {
+    grid-template-columns: 1fr;
+  }
+  .where-grid .globe {
+    max-width: 26rem;
+  }
+}
+.leaders.stacked {
+  display: grid;
+  gap: 0.75rem;
+}
+.leaders.stacked .card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  align-items: baseline;
+  padding: 1rem 1.2rem;
+}
+.leaders.stacked .card > * {
+  grid-column: 1;
+}
+.leaders.stacked .card p.muted {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  text-align: right;
+  margin: 0;
+  white-space: nowrap;
+}
+.leaders .card.chosen {
+  border-left: 3px solid var(--btc);
+}
+.leaders .card.backup {
+  border-left: 3px solid var(--water);
+}
+
+.question .eyebrow {
+  margin-right: 4.75rem;
+}
+.where-grid {
+  align-items: start;
+}
+.where-grid > .globe {
+  position: sticky;
+  top: 5.5rem;
+}
+.leaders.stacked .card > p {
+  margin: 0;
+}
+.leaders.stacked .card h3 {
+  margin: 0.15rem 0 0.3rem;
+}
+.limits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+.limits-panel {
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--radius) * 2);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--shadow);
+}
+.limits-nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+}
+.limits-nums div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.limits-nums dd {
+  margin: 0;
+  font: 300 clamp(2.6rem, 2rem + 2vw, 3.8rem) / 1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.limits-nums dt {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+.trust-band {
+  background: var(--bg-raised);
+  border-block: 1px solid var(--rule);
+}
+.trust-grid {
+  align-items: center;
+}
+.seal {
+  margin: 0;
+}
+.seal ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+.seal li {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  align-content: center;
+  text-align: center;
+  padding: 0.9rem 0.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--bg);
+}
+.seal li:not(:last-child)::after {
+  content: "\2192";
+  position: absolute;
+  right: -1.35rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--ink-3);
+}
+.seal li.btc {
+  border-color: var(--btc);
+  background: color-mix(in srgb, var(--btc) 10%, var(--bg));
+}
+.seal strong {
+  font: 600 0.9rem / 1.2 var(--sans);
+}
+.seal span {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+@media (max-width: 560px) {
+  .seal ol {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+  .seal li {
+    grid-template-columns: auto 1fr;
+    text-align: left;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.7rem 0.9rem;
+  }
+  .seal li:not(:last-child)::after {
+    content: "\2193";
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -1.3rem;
+    translate: -50% 0;
+  }
+}
+.closing-inner {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+.closing-inner h2 {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem);
+  margin: 0;
+}
+.closing-inner .lede {
+  max-width: 40rem;
+  margin: 0;
+}
+.closing-inner .head-actions {
+  justify-content: center;
+}
+@media (max-width: 860px) {
+  .limits-grid {
+    grid-template-columns: 1fr;
+  }
+  .where-grid > .globe {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 560px) {
+  .leaders.stacked .card {
+    grid-template-columns: 1fr;
+  }
+  .leaders.stacked .card p.muted {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+    margin-top: 0.4rem;
+  }
+}
+
+/* Every page head carries the real ground: contour lines of the Bryant Creek ridge (USGS 3DEP). */
+.page-head::before,
+.signin-page::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 35%;
+  background: var(--accent);
+  opacity: 0.22;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 45%), url("/terrain/contours.svg");
+  mask-size:
+    100% 100%,
+    cover;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+.page-head > .wrap,
+.signin-page > .wrap {
+  position: relative;
+}
+.signin-page {
+  position: relative;
+  overflow: hidden;
+  min-height: 70svh;
+}
+.page-head.with-aside::before {
+  display: none;
+}
+@media (max-width: 720px) {
+  .page-head::before,
+  .signin-page::before {
+    inset: 0;
+    opacity: 0.12;
+    mask-image: linear-gradient(to bottom, transparent, #000 60%), url("/terrain/contours.svg");
+  }
+}
+.calc-note + h3 {
+  margin-top: 1.75rem;
+}
+.signin-page::before {
+  mask-image:
+    linear-gradient(to right, transparent, #000 45%), linear-gradient(#000 60%, transparent),
+    url("/terrain/contours.svg");
+  mask-size:
+    100% 100%,
+    100% 100%,
+    cover;
 }

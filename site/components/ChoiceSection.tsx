@@ -1,22 +1,10 @@
 import Link from "next/link";
+import { Cites } from "@/components/Cites";
 import { SourceList } from "@/components/SourceList";
 import { type Choice, choice } from "@/lib/choice";
 import { GROUPS } from "@/lib/location";
 
 type Chosen = Choice["regions"][number];
-
-function Cites({ keys }: { keys: string[] }) {
-  return keys.length ? (
-    <>
-      {" "}
-      {keys.map((k) => (
-        <a key={k} href={`#ref-${k}`} className="cite">
-          [{k}]
-        </a>
-      ))}
-    </>
-  ) : null;
-}
 
 const acres = (n: number) => Math.round(n).toLocaleString("en-US");
 
@@ -117,6 +105,13 @@ function Region({ c, people, variants }: { c: Chosen; people: number; variants: 
             </ul>
           </>
         ) : null}
+        {primary ? (
+          <p>
+            <Link className="btn quiet" href="/location/parcel">
+              The parcel checklist: what to measure, and the numbers to look for
+            </Link>
+          </p>
+        ) : null}
       </div>
     </article>
   );
@@ -153,6 +148,12 @@ export function ChoiceSection() {
             <Region key={c.id} c={c} people={ch.people} variants={ch.variants} />
           ))}
         </div>
+        <p>
+          <Link className="btn quiet" href="/research/legal-backups">
+            How a village would be held in the backup countries: the entities, land rules, planning
+            and costs
+          </Link>
+        </p>
         <SourceList keys={keys} title="Sources for the choice" />
       </div>
     </section>

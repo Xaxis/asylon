@@ -229,3 +229,39 @@ Every number the capacity and cost model uses. An array:
 `kind`: measured (observed in the world), spec (a manufacturer or standard value), price (a
 quoted price, with its date), estimate (reasoned, with the reasoning in `note`), assumption (a
 choice the plan makes about the world), design (a choice the plan makes about itself).
+
+## Parcel checks: `data/parcel.json`
+
+How to check, on a real parcel, each threshold `parcelSpec()` in `model/src/parcel.ts` computes.
+The numbers are never written here: the site reads them from the model at build time and fails the
+build if a threshold has no check.
+
+```json
+{
+  "kind": "design",
+  "checks": [
+    {
+      "id": "well",
+      "why": "Why the parcel needs it, in a sentence.",
+      "how": "What to measure or ask for, and from whom.",
+      "sources": ["key"]
+    }
+  ]
+}
+```
+
+`id` is a `ParcelNeedId`: cropland, pasture, woodlot, land, well, stream, hydro, solar, septic.
+
+## Parcel facts: `data/derived/parcel-facts.json`
+
+Written by `scripts/geo-parcel.ts` from USGS NWIS gauges and NRCS soil survey farmland classes, per
+region: `regions.<id>.gauges[]` (site, drainage, monthly median and lowest flow in L/s, the driest
+month) and `regions.<id>.soils[]` (survey area, percent prime, prime if drained, statewide
+importance, not prime). The parcel checklist compares the model's thresholds with them.
+
+## Terrain: `site/public/terrain/ozarks.{bin,json}`
+
+Written by `scripts/geo-terrain.ts` from USGS 3DEP: a 2.4 km square on Bryant Creek. The `.bin` is
+heights in decimetres above `min_m` (Uint16, little-endian, row 0 north), then one flow byte a
+cell; the `.json` gives the grid size, cell size, bounding box and the bench the 3D village stands
+on. The village drawn there illustrates the plan's size; it is not a parcel.

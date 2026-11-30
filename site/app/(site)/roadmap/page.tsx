@@ -1,6 +1,7 @@
 import { plan } from "@asylon/model";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Cites } from "@/components/Cites";
 import { PageHead } from "@/components/PageHead";
 import { SourceList } from "@/components/SourceList";
 import { contracts } from "@/lib/agreements";
@@ -221,6 +222,14 @@ export default function RoadmapPage() {
                       <Link href="/roadmap/phase-0">The full, printable checklist</Link>
                     </p>
                   ) : null}
+                  {p.id === "1" ? (
+                    <p>
+                      <Link href="/location/parcel">
+                        The parcel checklist: what to measure on each parcel, and the numbers to
+                        look for
+                      </Link>
+                    </p>
+                  ) : null}
                 </div>
                 <div>
                   <h3>The gate before the next phase</h3>
@@ -228,12 +237,8 @@ export default function RoadmapPage() {
                     <div key={g.text} className="limit defend gate">
                       <p>{g.text}</p>
                       <p className="muted">
-                        {g.basis}{" "}
-                        {g.sources.map((k) => (
-                          <a key={k} href={`#ref-${k}`} className="cite">
-                            [{k}]
-                          </a>
-                        ))}
+                        {g.basis}
+                        <Cites keys={g.sources} />
                       </p>
                     </div>
                   ))}
