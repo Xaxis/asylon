@@ -2,6 +2,7 @@ import "server-only";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { ROOT } from "./repo";
+import { headingsOf } from "./slug";
 
 export interface ResearchDoc {
   /** Path under research/ without .md, e.g. "threats/ai". */
@@ -30,6 +31,8 @@ export const groupOrder = (g: string) => GROUPS.find(([, name]) => name === g)?.
 
 /** What each write-up is for, in a sentence or two, for the research index. */
 const SUMMARY: Record<string, string> = {
+  "site-redteam":
+    "An independent attempt to break the site ranking: the case against each leading region, the flaws it found in the method, and what was changed because of them.",
   "threats/ai":
     "What advanced AI, and the quantum computers arriving alongside it, could do to the world and to a village of 10 to 100 people, and which of those dangers are already measurable.",
   "threats/bio":
@@ -65,29 +68,21 @@ const plain = (md: string) =>
     .replace(/\s+([.,;:])/g, "$1")
     .trim();
 
-/** Heading ids, the same as the Markdown component makes them. */
-function slugOf(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s-]/gu, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .slice(0, 80);
-}
-
 function walk(dir: string): string[] {
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir).flatMap((name) => {
-    const p = path.join(dir, name);
+  if (!existsSync(/*turbopackIgnore: true*/ dir)) return [];
+  return readdirSync(/*turbopackIgnore: true*/ dir).flatMap((name) => {
+    const p = path.join(/*turbopackIgnore: true*/ dir, name);
     if (name === "sources") return [];
-    if (statSync(p).isDirectory()) return walk(p);
+    if (statSync(/*turbopackIgnore: true*/ p).isDirectory()) return walk(p);
     return name.endsWith(".md") ? [p] : [];
   });
 }
 
 function parse(file: string): ResearchDoc {
-  const slug = path.relative(path.join(ROOT, "research"), file).replace(/\.md$/, "");
-  const text = readFileSync(file, "utf8");
+  const slug = path
+    .relative(path.join(/*turbopackIgnore: true*/ ROOT, "research"), file)
+    .replace(/\.md$/, "");
+  const text = readFileSync(/*turbopackIgnore: true*/ file, "utf8");
   const title = /^#\s+(.+)$/m.exec(text)?.[1]?.trim() ?? slug;
   // Drop the title, and the provenance line under it: the page header says the same.
   const body = text
@@ -106,10 +101,7 @@ function parse(file: string): ResearchDoc {
     p.length > 120 && /^[A-Z][a-z]/.test(p) && !/\n\s*(-|\d+\.)\s/.test(p);
   const intro =
     SUMMARY[slug] ?? plain(paragraphs.find((p) => forReader(p) && prose(p)) ?? paragraphs[0] ?? "");
-  const headings = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => {
-    const t = plain(m[1] as string);
-    return { id: slugOf(t), text: t };
-  });
+  const headings = headingsOf(body);
   const asOf =
     /(?:as of|current as of|evidence as of)\s+(\d{4}-\d{2}(?:-\d{2})?)/i.exec(text)?.[1] ?? null;
   const citations = new Set([...text.matchAll(/@([a-z0-9][a-z0-9_-]*)/g)].map((m) => m[1])).size;
@@ -128,7 +120,7 @@ function parse(file: string): ResearchDoc {
 
 let cache: ResearchDoc[] | undefined;
 export function researchDocs(): ResearchDoc[] {
-  cache ??= walk(path.join(ROOT, "research"))
+  cache ??= walk(path.join(/*turbopackIgnore: true*/ ROOT, "research"))
     .map(parse)
     .sort((a, b) => groupOrder(a.group) - groupOrder(b.group) || a.title.localeCompare(b.title));
   return cache;

@@ -1,18 +1,11 @@
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { CodeBlock } from "@/components/CodeBlock";
+import { TableScroll } from "@/components/TableScroll";
 import { numberCitations } from "@/lib/cite";
+import { slug } from "@/lib/slug";
 import { type Source, sources, sourceUrl } from "@/lib/sources";
-
-/** A slug for headings, so sections can be linked. */
-export function slug(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s-]/gu, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .slice(0, 80);
-}
 
 function textOf(node: React.ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -67,18 +60,12 @@ export function Markdown({ source, references = true }: { source: string; refere
               if (href?.startsWith("/")) return <Link href={href}>{children}</Link>;
               return <a href={href}>{children}</a>;
             },
+            pre: CodeBlock,
             table({ children }) {
-              // A wide table scrolls on a phone; it takes focus so a keyboard can scroll it too.
               return (
-                <section
-                  className="table-scroll"
-                  style={{ margin: "1.5rem 0" }}
-                  // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be focusable (WCAG 2.1.1)
-                  tabIndex={0}
-                  aria-label="Table"
-                >
+                <TableScroll style={{ margin: "1.5rem 0" }}>
                   <table className="data">{children}</table>
-                </section>
+                </TableScroll>
               );
             },
           }}

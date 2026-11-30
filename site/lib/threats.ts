@@ -1,5 +1,8 @@
 import "server-only";
+import { over25 } from "@asylon/model";
 import { list, readJson } from "./repo";
+
+export { over25 };
 
 export interface Threat {
   id: string;
@@ -11,6 +14,7 @@ export interface Threat {
     p_low: number | null;
     p_high: number | null;
     horizon_years: number;
+    scope?: "world" | "region";
     annual_rate?: number | null;
     basis: string;
     note: string;
@@ -95,13 +99,6 @@ export function threats(): Threat[] {
   );
   cache = out;
   return out;
-}
-
-/** A probability over `years` restated over 25, assuming a constant yearly rate. */
-export function over25(p: number | null, years: number): number | null {
-  if (p === null || !Number.isFinite(p)) return null;
-  if (years === 25) return p;
-  return 1 - (1 - p) ** (25 / years);
 }
 
 export function pct(p: number | null): string {

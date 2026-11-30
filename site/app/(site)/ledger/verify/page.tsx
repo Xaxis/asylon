@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CodeBlock } from "@/components/CodeBlock";
+import { PageHead } from "@/components/PageHead";
+import { ReceiptCheck } from "@/components/ReceiptCheck";
+
+export const metadata: Metadata = {
+  title: "Check a receipt",
+  description: "Check an Asylon ledger receipt in your own browser, without trusting Asylon.",
+};
+
+export default function VerifyPage() {
+  return (
+    <>
+      <PageHead
+        eyebrow="Public ledger"
+        title="Check a receipt"
+        lede="Your browser does the arithmetic. The receipt never leaves this page."
+      />
+      <section className="section">
+        <div className="wrap grid split" style={{ gap: "3rem" }}>
+          <div className="prose">
+            <p>
+              Members download receipts from{" "}
+              <Link href="/members/receipts">their receipts page</Link>. Each one holds a record,
+              its salt, the path up the day&apos;s Merkle tree and the OpenTimestamps proof for that
+              day&apos;s root.
+            </p>
+            <h2>Without this page</h2>
+            <p>The same check runs from the public repository with nothing but Node:</p>
+            <CodeBlock>
+              <code>node scripts/verify-receipt.ts receipt.json</code>
+            </CodeBlock>
+            <p>
+              It also asks two independent block explorers for the Bitcoin block the proof names. Or
+              save the proof as a file and run the OpenTimestamps client yourself, which needs
+              nothing from us at all:
+            </p>
+            <CodeBlock>
+              <code>ots verify -d &lt;root&gt; proof.ots</code>
+            </CodeBlock>
+            <p>
+              The rules are short enough to rewrite in an afternoon: they are at the top of{" "}
+              <a href="https://github.com/Xaxis/asylon/blob/main/model/src/merkle.ts">
+                model/src/merkle.ts
+              </a>
+              .
+            </p>
+          </div>
+          <ReceiptCheck />
+        </div>
+      </section>
+    </>
+  );
+}

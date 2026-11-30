@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TableScroll } from "@/components/TableScroll";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 
@@ -51,7 +52,7 @@ export default async function Receipts() {
         </p>
       </header>
       {rows.length ? (
-        <div className="table-scroll panel" style={{ padding: 0 }}>
+        <TableScroll label="Receipts table" className="panel" style={{ padding: 0 }}>
           <table className="data">
             <thead>
               <tr>
@@ -95,7 +96,7 @@ export default async function Receipts() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
       ) : (
         <p className="muted">
           No records yet. Signing an agreement, proving a key or recording a pledge each makes one.

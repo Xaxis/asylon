@@ -24,7 +24,8 @@ export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s · ${SITE.name}` },
   description: SITE.description,
-  openGraph: { siteName: SITE.name, type: "website", url: SITE.url },
+  // No og:url here: a layout-level url would make every page claim to be the home page.
+  openGraph: { siteName: SITE.name, type: "website" },
   other: { "asylon-build": process.env.ASYLON_BUILD ?? "dev" },
 };
 

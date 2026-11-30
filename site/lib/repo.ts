@@ -3,10 +3,13 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 /** The repository root: research/ and data/ are read from it at build time. */
-export const ROOT = path.join(process.cwd(), "..");
+export const ROOT = path.join(/*turbopackIgnore: true*/ process.cwd(), "..");
 
 export function readText(rel: string): string {
-  return readFileSync(path.join(ROOT, rel), "utf8");
+  return readFileSync(
+    /*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ ROOT, rel),
+    "utf8",
+  );
 }
 
 export function readJson<T>(rel: string): T {
@@ -14,13 +17,22 @@ export function readJson<T>(rel: string): T {
 }
 
 export function exists(rel: string): boolean {
-  return existsSync(path.join(ROOT, rel));
+  return existsSync(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ ROOT, rel));
 }
 
 export function list(rel: string, ext: string): string[] {
-  const dir = path.join(ROOT, rel);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
+  const dir = path.join(/*turbopackIgnore: true*/ ROOT, rel);
+  if (!existsSync(/*turbopackIgnore: true*/ dir)) return [];
+  return readdirSync(/*turbopackIgnore: true*/ dir)
     .filter((f) => f.endsWith(ext))
+    .sort();
+}
+
+export function dirs(rel: string): string[] {
+  const dir = path.join(/*turbopackIgnore: true*/ ROOT, rel);
+  if (!existsSync(/*turbopackIgnore: true*/ dir)) return [];
+  return readdirSync(/*turbopackIgnore: true*/ dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
     .sort();
 }

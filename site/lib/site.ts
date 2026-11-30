@@ -4,7 +4,7 @@ export const SITE = {
   name: "Asylon",
   url: "https://asylon.space",
   domain: "asylon.space",
-  tagline: "A village no outside power, human or machine, can seize.",
+  tagline: "A village built to come through what comes next.",
   description:
     "An open, sourced plan for a self-sustaining village of 10 to 100 people, built to be as safe as practical from the end games of advanced AI, from pandemics and from large-scale destruction. The threats, the place, the infrastructure, the path to join, and a members portal with Bitcoin-anchored agreements.",
   repo: "https://github.com/Xaxis/asylon",

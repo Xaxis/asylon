@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/portal/ActionForm";
+import { TableScroll } from "@/components/TableScroll";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { formatAmount, MIN_PLEDGERS, pledgeTotals } from "@/server/pledges";
@@ -108,7 +109,7 @@ export default async function Pledges() {
       {mine.length ? (
         <section className="panel stack" aria-labelledby="yours">
           <h2 id="yours">Your pledges</h2>
-          <div className="table-scroll">
+          <TableScroll label="Pledges table">
             <table className="data">
               <thead>
                 <tr>
@@ -149,7 +150,7 @@ export default async function Pledges() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
         </section>
       ) : null}
 

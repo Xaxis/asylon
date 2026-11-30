@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
+import { TableScroll } from "@/components/TableScroll";
 import { type MatrixPoint, ThreatMatrix } from "@/components/ThreatMatrix";
 import {
   CATEGORY,
@@ -95,7 +96,7 @@ export default function ThreatsPage() {
               <h3 className="label" style={{ fontSize: "0.75rem" }}>
                 {categoryLabel(c)}
               </h3>
-              <div className="table-scroll">
+              <TableScroll label="Threats table">
                 <table className="data threat-table">
                   <colgroup>
                     <col className="c-name" />
@@ -139,7 +140,7 @@ export default function ThreatsPage() {
                       ))}
                   </tbody>
                 </table>
-              </div>
+              </TableScroll>
             </div>
           ))}
           <p className="muted" style={{ marginTop: "2rem", fontSize: "0.9rem" }}>

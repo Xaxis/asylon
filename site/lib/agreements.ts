@@ -1,0 +1,77 @@
+import "server-only";
+import { createHash } from "node:crypto";
+import { parseRegisterDoc, type RegisterDoc } from "./register";
+import { dirs, list, readJson, readText } from "./repo";
+
+export type PublicDoc = RegisterDoc & { sha256: string; file: string };
+
+/**
+ * The Register's documents as the repository holds them, read at build time. The hash is the one
+ * scripts/publish-documents.ts records and members sign: SHA-256 of the file with LF line endings.
+ */
+export function registerDocs(): PublicDoc[] {
+  const out: PublicDoc[] = [];
+  for (const id of dirs("agreements")) {
+    const versions = list(`agreements/${id}`, ".md")
+      .map((f) => Number(/^v(\d+)\.md$/.exec(f)?.[1]))
+      .filter((v) => Number.isInteger(v) && v > 0);
+    const latest = Math.max(...versions);
+    if (!Number.isFinite(latest)) continue;
+    const file = `agreements/${id}/v${latest}.md`;
+    const text = readText(file).replace(/\r\n/g, "\n");
+    out.push({
+      ...parseRegisterDoc(id, latest, text),
+      sha256: createHash("sha256").update(text, "utf8").digest("hex"),
+      file,
+    });
+  }
+  return out;
+}
+export const registerDoc = (id: string) => registerDocs().find((d) => d.id === id);
+
+/** The body without its title line, which the page shows as its heading. */
+export const docBody = (d: PublicDoc) => d.body.replace(/^# .*\n+/, "");
+
+export interface Contract {
+  id: string;
+  name: string;
+  purpose: string;
+  parties: string[];
+  phase: number;
+  maturity: "production" | "experimental" | string;
+  onchain: {
+    mechanism: string;
+    policy?: string;
+    miniscript?: string;
+    enforces: string;
+    descriptor_wsh?: string;
+    taproot?: string;
+    paths?: { signers: string; timelock: string | null }[];
+    compile?: Record<string, unknown>;
+  };
+  legal: { document: string; clause: string; enforces: string };
+  records: string[];
+  failure_modes: string[];
+  mitigations: string[];
+  tools: string[];
+  sources: string[];
+}
+export const contracts = () => readJson<Contract[]>("data/contracts.json");
+
+export interface Entity {
+  id: string;
+  name: string;
+  jurisdictions: string[];
+  holds_land: boolean | string;
+  verdict: string;
+  sources: string[];
+  [k: string]: unknown;
+}
+export const entities = () => readJson<Entity[]>("data/entities.json");
+
+export const PHASES: Record<number, { label: string; short: string }> = {
+  0: { label: "Phase 0: before there is land", short: "Phase 0" },
+  1: { label: "Phase 1: founding and the land", short: "Phase 1" },
+  2: { label: "Phase 2: a settled village", short: "Phase 2" },
+  3: { label: "Phase 3: a mature village", short: "Phase 3" },
+};

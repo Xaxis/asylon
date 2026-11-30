@@ -1,0 +1,153 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CodeBlock } from "@/components/CodeBlock";
+import { PageHead } from "@/components/PageHead";
+import { SourceList } from "@/components/SourceList";
+import { TableScroll } from "@/components/TableScroll";
+import { contracts, PHASES } from "@/lib/agreements";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return contracts().map((c) => ({ id: c.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const c = contracts().find((x) => x.id === id);
+  return c ? { title: c.name, description: c.purpose } : {};
+}
+
+export default async function ContractPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const c = contracts().find((x) => x.id === id);
+  if (!c) notFound();
+  const pairs = c.failure_modes.map((f, i) => ({ f, m: c.mitigations[i] ?? "" }));
+  const code = [
+    c.onchain.policy ? ["Policy", c.onchain.policy] : null,
+    c.onchain.descriptor_wsh ? ["Descriptor (SegWit)", c.onchain.descriptor_wsh] : null,
+    c.onchain.taproot ? ["Descriptor (Taproot)", c.onchain.taproot] : null,
+  ].filter((x): x is [string, string] => x !== null);
+  return (
+    <>
+      <PageHead
+        eyebrow={`Treasury · ${PHASES[c.phase]?.short ?? `Phase ${c.phase}`}`}
+        title={c.name}
+        lede={c.purpose}
+      />
+      <section className="section">
+        <div className="wrap stack" style={{ "--stack": "2.5rem" } as React.CSSProperties}>
+          <dl className="facts">
+            <div>
+              <dt>Parties</dt>
+              <dd className="facts-text">{c.parties.join(", ")}</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd className="facts-text">{c.tools.join(", ")}</dd>
+            </div>
+            <div>
+              <dt>Maturity</dt>
+              <dd className="facts-text">
+                {c.maturity === "production" ? "Proven tools" : "Experimental"}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="grid grid-2">
+            <div className="limit">
+              <h2>What Bitcoin enforces</h2>
+              <p>{c.onchain.enforces}</p>
+              <p className="muted">{c.onchain.mechanism}</p>
+            </div>
+            <div className="limit">
+              <h2>What the agreement enforces</h2>
+              <p>{c.legal.enforces}</p>
+              <p className="muted">{c.legal.document}</p>
+            </div>
+          </div>
+
+          {c.onchain.paths?.length ? (
+            <div>
+              <h2 style={{ fontSize: "1.5rem" }}>Who can move it, and when</h2>
+              <TableScroll>
+                <table className="data">
+                  <thead>
+                    <tr>
+                      <th scope="col">Signers</th>
+                      <th scope="col">Only after</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {c.onchain.paths.map((p) => (
+                      <tr key={`${p.signers}-${p.timelock}`}>
+                        <td>{p.signers}</td>
+                        <td>{p.timelock ?? "At any time"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableScroll>
+            </div>
+          ) : null}
+
+          <div>
+            <h2 style={{ fontSize: "1.5rem" }}>What can go wrong</h2>
+            <TableScroll>
+              <table className="data">
+                <thead>
+                  <tr>
+                    <th scope="col">Failure</th>
+                    <th scope="col">What limits the harm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pairs.map((p) => (
+                    <tr key={p.f}>
+                      <th scope="row">{p.f}</th>
+                      <td>{p.m}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </TableScroll>
+          </div>
+
+          <div className="prose">
+            <h2>The clause</h2>
+            <blockquote>{c.legal.clause}</blockquote>
+            <h2>What gets recorded</h2>
+            <ul>
+              {c.records.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+            {code.length ? (
+              <>
+                <h2>The code</h2>
+                {code.map(([label, text]) => (
+                  <div key={label}>
+                    <p className="label">{label}</p>
+                    <CodeBlock>
+                      <code>{text}</code>
+                    </CodeBlock>
+                  </div>
+                ))}
+              </>
+            ) : null}
+            <p>
+              <Link href="/treasury">All arrangements</Link> ·{" "}
+              <Link href="/research/bitcoin-contracts">The research behind them</Link>
+            </p>
+          </div>
+          <SourceList keys={c.sources} />
+        </div>
+      </section>
+    </>
+  );
+}

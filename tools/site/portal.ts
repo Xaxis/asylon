@@ -8,8 +8,9 @@
 // Bitcoin key it generates, pledges and withdraws, is moved along by the steward, seals and stamps
 // a ledger batch through the cron route, checks a receipt independently, and deletes both test
 // accounts. Every page visited is checked with axe and photographed at phone and desk widths.
+import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { addressFromPrivateKey, signMessage } from "@orangecheck/bip322";
 import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
@@ -267,6 +268,36 @@ try {
     ots.status === 200 && ots.headers.get("content-type") === "application/vnd.opentimestamps.v1",
     "the batch proof downloads publicly",
   );
+
+  // The same receipt, checked by the command-line verifier and by the page, with no server help.
+  const saved = join(SHOTS, "receipt.json");
+  const forgedFile = join(SHOTS, "receipt-forged.json");
+  writeFileSync(saved, JSON.stringify(receipt));
+  writeFileSync(forgedFile, JSON.stringify(forged));
+  const cli = (file: string) =>
+    spawnSync(process.execPath, ["scripts/verify-receipt.ts", file], { encoding: "utf8" });
+  const good = cli(saved);
+  check(
+    good.status === 0 && good.stdout.includes("The receipt checks out."),
+    "scripts/verify-receipt.ts accepts the receipt",
+  );
+  check(cli(forgedFile).status === 1, "scripts/verify-receipt.ts rejects the altered one");
+  await page.goto("/ledger");
+  check(
+    (await page.locator("code", { hasText: receipt.root.slice(0, 12) }).count()) === 1,
+    "the public ledger lists the batch's root",
+  );
+  await page.goto("/ledger/verify");
+  await page.getByLabel("Receipt file").setInputFiles(saved);
+  await page.getByText("The receipt holds together.").waitFor();
+  check(
+    (await page.locator('.check-steps li[data-ok="yes"]').count()) === 4,
+    "the receipt checker passes all four steps in the browser",
+  );
+  await page.getByLabel("Or paste it").fill(JSON.stringify(forged));
+  await page.getByRole("button", { name: "Check receipt" }).click();
+  await page.getByText("The receipt does not hold together.").waitFor();
+  ok("the receipt checker rejects the altered receipt");
 
   // Pages, both widths.
   for (const [path, name] of [

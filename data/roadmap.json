@@ -1,0 +1,143 @@
+{
+  "computed_by": null,
+  "kind": "design",
+  "note": "The phases, their timing and their gates are design choices, not forecasts. Each gate is a condition the precedents show matters; the timing is the slowest pace that still keeps a founding circle together. Costs come from the capacity model at each phase's size.",
+  "phases": [
+    {
+      "id": "0",
+      "label": "Phase 0",
+      "title": "One household, today",
+      "people": null,
+      "plan_size": null,
+      "start_month": 0,
+      "months": null,
+      "timing": "Now, and ongoing",
+      "goal": "Every household that may join is safer on its own and practised in the skills the village needs. Nothing here depends on the village ever happening.",
+      "checklist": [
+        "Work through the Phase 0 checklist and track it in the portal",
+        "Learn one skill the village lacks, and teach it to someone",
+        "Hold your own keys, tested, and register one in the portal",
+        "Read the research, object where it is wrong, and join the calls"
+      ],
+      "gates": [
+        {
+          "text": "Six to twelve households have signed the letter of intent, met in person, and want to found together.",
+          "basis": "Most forming communities fail, often in conflict; the founding circle is where that is decided, so it forms by consent before anything is bought.",
+          "sources": [
+            "christian2003creating"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "label": "Phase 1",
+      "title": "The founding circle and the land",
+      "people": "6 to 12 households",
+      "plan_size": null,
+      "start_month": 0,
+      "months": [
+        9,
+        18
+      ],
+      "timing": "About 9 to 18 months",
+      "goal": "Land with secure title, water and permits, held by a trust that can never sell it, bought with money that was never at risk.",
+      "checklist": [
+        "Form a founding LLC and retain a lawyer where the land lies",
+        "Shortlist two or three parcels that meet the parcel conditions",
+        "Test water, soil and title on each; confirm zoning, permits and water rights in writing",
+        "Pledge capital into per-member escrows that refund automatically if the purchase fails",
+        "Buy the land; form the land trust and the cooperative; sign the ground lease",
+        "Adopt the charter, reviewed by the lawyer, by consent of the founding circle"
+      ],
+      "gates": [
+        {
+          "text": "Title, water rights, zoning and building permits are secured before anyone's money is spent.",
+          "basis": "Projects that sold places before securing land and permits collapsed; those that bought land first lasted.",
+          "sources": [
+            "dancingrabbit2026history",
+            "nowiki2026liberstad"
+          ]
+        },
+        {
+          "text": "The land is held by a trust that cannot sell it, and leased to the cooperative.",
+          "basis": "Lasting communities hold land in trusts, cooperatives or very long leases.",
+          "sources": [
+            "dancingrabbit2026faq",
+            "dewiki2026siebenlinden"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "label": "Phase 2",
+      "title": "Build for the first ten",
+      "people": "10",
+      "plan_size": 10,
+      "start_month": 12,
+      "months": [
+        18,
+        36
+      ],
+      "timing": "About 1.5 to 3 years",
+      "goal": "Ten people live on the land year-round, with water, power, heat, shelter, a health post and the first fields, and the village already works before any crisis tests it.",
+      "checklist": [
+        "Water first: source, storage and treatment, tested",
+        "Power and heat: solar and storage, wood heat, micro-hydro where the land allows",
+        "Shelter for ten, built with permits, and a common house",
+        "Gardens, orchards and stores begun; seed saved",
+        "A health post and trained first responders; an isolation room",
+        "Radio and satellite links; an offline library"
+      ],
+      "gates": [
+        {
+          "text": "The first ten have lived there through a full winter, and decisions are being made by the charter's process, not by founders.",
+          "basis": "A shelter sells capacity, not the relationships, skills and governance that let people live together for years, and none reviewed has been tested by a long emergency. Communities that last build fair decision-making into their structures.",
+          "sources": [
+            "morris2017kcur",
+            "rubin2019success"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Phase 3",
+      "title": "A village of 30, then up to 100",
+      "people": "30, then up to 100",
+      "plan_size": 30,
+      "plan_size_full": 100,
+      "start_month": 36,
+      "months": [
+        48,
+        120
+      ],
+      "timing": "About 4 to 10 years",
+      "goal": "A village large enough to have the hands and skills it needs, in household clusters of 10 to 25, with a written plan for a second village long before it reaches 150.",
+      "checklist": [
+        "Grow to 30 in clusters, with a trial period and published buy-in and refund rules",
+        "Food: most calories grown on the land, with a year of stores",
+        "Several income streams and a funded reserve; mutual aid on top",
+        "A school that opens every door, and real roles for young adults",
+        "Write and rehearse the plan for a second village"
+      ],
+      "gates": [
+        {
+          "text": "Grow past 30 only while the commons are well governed: clear boundaries, rules made by those affected, monitoring, graduated sanctions and fair conflict resolution.",
+          "basis": "Ostrom's design principles are well supported across 91 studies of community-managed commons.",
+          "sources": [
+            "cox2010design"
+          ]
+        },
+        {
+          "text": "Plan the split before 150.",
+          "basis": "Secular communes lasted longest near 64 people; farming colonies need about 45 to 50 to work and divide before about 180.",
+          "sources": [
+            "dunbar2018communitysize"
+          ]
+        }
+      ]
+    }
+  ]
+}

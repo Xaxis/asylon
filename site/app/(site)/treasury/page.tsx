@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHead } from "@/components/PageHead";
+import { contracts, PHASES } from "@/lib/agreements";
+
+export const metadata: Metadata = {
+  title: "Treasury and agreements",
+  description:
+    "Every arrangement the village makes about money, each in two halves: what Bitcoin enforces by itself, and what a signed agreement and a court enforce.",
+};
+
+export default function TreasuryPage() {
+  const all = contracts();
+  const phases = [...new Set(all.map((c) => c.phase))].sort();
+  return (
+    <>
+      <PageHead
+        eyebrow="Treasury"
+        title="Money nobody can take, and promises anyone can check"
+        lede="Every arrangement the village makes about money comes in two halves. A Bitcoin contract enforces what keys and time can enforce, with no one's permission. A plain-language agreement, bound to it by its fingerprint, covers what only people and courts can: intentions, duties and fairness."
+      />
+      <section className="section">
+        <div className="wrap stack" style={{ "--stack": "2.5rem" } as React.CSSProperties}>
+          <ol className="how-steps">
+            <li>
+              <h2>No single key</h2>
+              <p>
+                Shared money needs several signers, and every signer holds their own key. Losing one
+                key, or one person, loses nothing.
+              </p>
+            </li>
+            <li>
+              <h2>Time as a backstop</h2>
+              <p>
+                If signers vanish, a timelock opens a slower recovery path, so funds are never
+                stranded and never seized in a hurry.
+              </p>
+            </li>
+            <li>
+              <h2>Words bound to code</h2>
+              <p>
+                Each contract is named in a signed agreement whose SHA-256 is in the public ledger,
+                so a court can read what the keys were meant to do.
+              </p>
+            </li>
+            <li>
+              <h2>Honest about limits</h2>
+              <p>
+                Bitcoin cannot judge whether a duty was done. Where judgement is needed, the
+                agreement and its arbitration clause decide.
+              </p>
+            </li>
+          </ol>
+
+          {phases.map((p) => (
+            <div key={p}>
+              <h2 style={{ fontSize: "1.5rem" }}>{PHASES[p]?.label ?? `Phase ${p}`}</h2>
+              <div className="grid grid-3 contract-grid">
+                {all
+                  .filter((c) => c.phase === p)
+                  .map((c) => (
+                    <Link key={c.id} className="card contract-card" href={`/treasury/${c.id}`}>
+                      <p className="contract-tags">
+                        <span className={`tag ${c.maturity === "production" ? "defend" : ""}`}>
+                          {c.maturity === "production" ? "Proven tools" : "Experimental"}
+                        </span>
+                      </p>
+                      <h3>{c.name}</h3>
+                      <p className="muted">{c.purpose}</p>
+                    </Link>
+                  ))}
+              </div>
+            </div>
+          ))}
+
+          <div className="prose">
+            <p>
+              Every descriptor here was compiled with two independent Miniscript libraries and
+              checked to match its policy. Nothing on this page holds money yet; the first funds
+              move only in Phase 1, after a lawyer has reviewed each agreement. The reasoning is in
+              the <Link href="/research/bitcoin-contracts">Bitcoin contracts research</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

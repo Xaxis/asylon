@@ -13,8 +13,8 @@ export function Footer() {
           </div>
           <p style={{ maxWidth: "30rem" }}>
             From the Greek <em>asylon</em>, inviolable: the root of asylum. An open plan for a
-            village that no outside power, human or machine, can seize. Research, data and code are
-            public.
+            village built to come through what comes next, with its limits stated. Research, data
+            and code are public.
           </p>
           <p className="coord">
             build {build} · <a href={SITE.repo}>source</a> · text CC BY 4.0 · code MIT
@@ -55,6 +55,9 @@ export function Footer() {
           </li>
           <li>
             <Link href="/members">Members</Link>
+          </li>
+          <li>
+            <Link href="/privacy">Privacy</Link>
           </li>
         </ul>
       </div>

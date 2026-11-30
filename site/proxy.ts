@@ -38,7 +38,8 @@ async function live(token: string | undefined): Promise<boolean> {
   return true;
 }
 
-export function contentSecurityPolicy(nonce: string, dev: boolean): string {
+/** `https` is false only when PUBLIC_ORIGIN is plain http (a production build checked locally). */
+export function contentSecurityPolicy(nonce: string, dev: boolean, https = true): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
@@ -50,7 +51,7 @@ export function contentSecurityPolicy(nonce: string, dev: boolean): string {
     "base-uri 'none'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    ...(dev ? [] : ["upgrade-insecure-requests"]),
+    ...(https && !dev ? ["upgrade-insecure-requests"] : []),
   ].join("; ");
 }
 
@@ -88,7 +89,11 @@ export async function proxy(req: NextRequest) {
 
   if (pathname.startsWith("/api/")) return NextResponse.next();
   const nonce = Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString("base64");
-  const csp = contentSecurityPolicy(nonce, process.env.NODE_ENV === "development");
+  const csp = contentSecurityPolicy(
+    nonce,
+    process.env.NODE_ENV === "development",
+    !(process.env.PUBLIC_ORIGIN ?? "https:").startsWith("http:"),
+  );
   const headers = new Headers(req.headers);
   headers.set("x-nonce", nonce);
   headers.set("content-security-policy", csp);

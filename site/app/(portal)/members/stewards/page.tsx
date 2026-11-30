@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/portal/ActionForm";
+import { TableScroll } from "@/components/TableScroll";
 import { STAGES, stageOf } from "@/lib/stages";
 import { requireSteward } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
@@ -60,7 +61,7 @@ export default async function Stewards() {
 
       <section className="panel stack" aria-labelledby="members">
         <h2 id="members">Members</h2>
-        <div className="table-scroll">
+        <TableScroll label="Stewards table">
           <table className="data">
             <thead>
               <tr>
@@ -116,7 +117,7 @@ export default async function Stewards() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
       </section>
 
       <ActionForm action={postNotice} submit="Post notice" busy="Posting…" className="panel stack">

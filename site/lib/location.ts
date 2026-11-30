@@ -1,0 +1,110 @@
+import "server-only";
+import type { Criterion, ThreatForWeights } from "@asylon/model";
+import { type MapView, mapView } from "./map";
+import { exists, readJson } from "./repo";
+import { threats } from "./threats";
+
+export interface SiteRegion {
+  id: string;
+  name: string;
+  country: string;
+  group: string;
+  lat: number;
+  lon: number;
+  why_considered: string;
+  rank: number;
+  resilience: number;
+  feasibility: number;
+  overall: number;
+  /** The legal criterion that capped practicality, when one did. */
+  gated: string | null;
+  /** Rank under each of `SiteData.variants`, in order. */
+  variant_ranks: (number | null)[];
+  scores: Record<string, number | null>;
+  filled: string[];
+  facts: Record<string, unknown> & { researched: Record<string, number | null> };
+  nearest_target: { id: string; name: string; km: number } | null;
+  fallout_from: { id: string; name: string; km: number; share: number }[];
+  // biome-ignore lint/suspicious/noExplicitAny: derived JSON written by scripts/build-data.ts
+  context: Record<string, any>;
+  confidence: "high" | "medium" | "low" | null;
+  strengths: string[];
+  weaknesses: string[];
+}
+
+export interface SiteData {
+  built: string;
+  missing_research: string[];
+  fallout: { decay_km: number; half_angle_deg: number };
+  criteria: (Criterion & { weight: number; drivers: { threat: string; share: number }[] })[];
+  /** Threats left out of the weights for want of a probability. */
+  unweighted: string[];
+  variants: { id: string; label: string }[];
+  /** The regions the choice rule picks (model/src/sites.ts, chooseSites). */
+  choice: { primary: string; backups: string[] };
+  regions: SiteRegion[];
+}
+
+let cache: SiteData | undefined;
+export function siteData(): SiteData {
+  if (!exists("data/derived/sites.json"))
+    throw new Error("data/derived/sites.json is missing: run `pnpm data`.");
+  cache ??= readJson<SiteData>("data/derived/sites.json");
+  return cache;
+}
+
+export const GROUPS: Record<string, string> = {
+  naw: "Western North America",
+  nae: "Eastern North America",
+  eu: "Europe",
+  south: "Southern hemisphere and Japan",
+};
+
+/** The threats as the weight explorer needs them: no prose, just what sets the weights. */
+export function weightThreats(): ThreatForWeights[] {
+  return threats().map((t) => ({
+    id: t.id,
+    likelihood: {
+      p_low: t.likelihood.p_low,
+      p_high: t.likelihood.p_high,
+      horizon_years: t.likelihood.horizon_years,
+      scope: t.likelihood.scope,
+    },
+    severity: t.severity,
+    location_sensitivity: {
+      level: t.location_sensitivity.level,
+      criteria: t.location_sensitivity.criteria,
+    },
+  }));
+}
+
+let views: MapView[] | undefined;
+/** The world, and closer views of the two regions where most candidates sit. */
+export function mapViews(): MapView[] {
+  if (views) return views;
+  const all = siteData().regions.map((r) => ({ id: r.id, lon: r.lon, lat: r.lat }));
+  const na = siteData()
+    .regions.filter((r) => r.group === "naw" || r.group === "nae")
+    .map((r) => ({ id: r.id, lon: r.lon, lat: r.lat }));
+  const eu = siteData()
+    .regions.filter((r) => r.group === "eu")
+    .map((r) => ({ id: r.id, lon: r.lon, lat: r.lat }));
+  views = [
+    mapView({ id: "world", label: "World", points: all }),
+    mapView({
+      id: "north-america",
+      label: "North America",
+      points: na,
+      conic: { lon: -105, parallels: [40, 62] },
+      pad: 0.07,
+    }),
+    mapView({
+      id: "europe",
+      label: "Europe",
+      points: eu,
+      conic: { lon: 5, parallels: [45, 65] },
+      pad: 0.08,
+    }),
+  ];
+  return views;
+}

@@ -5,6 +5,10 @@ import type { NextConfig } from "next";
 // workspace lockfile.
 const repoRoot = path.join(import.meta.dirname, "..");
 const dev = process.env.NODE_ENV === "development";
+// Upgrading requests to https, and pinning it with HSTS, is right only where the site is served
+// over https. A production build checked on http://localhost would otherwise break its own links.
+// Unset means the real site, so the default is the secure one.
+const https = !(process.env.PUBLIC_ORIGIN ?? "https:").startsWith("http:");
 
 // Public pages are prerendered and take no input, so their policy cannot carry a per-request nonce:
 // Next inlines its hydration data, so scripts allow 'unsafe-inline' from this origin only. The
@@ -21,7 +25,7 @@ const STATIC_CSP = [
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
-  ...(dev ? [] : ["upgrade-insecure-requests"]),
+  ...(https && !dev ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
 const common = [
@@ -29,7 +33,9 @@ const common = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  ...(https
+    ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]
+    : []),
 ];
 
 const nextConfig: NextConfig = {
@@ -43,9 +49,21 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@asylon/model"],
   turbopack: { root: repoRoot },
   outputFileTracingRoot: repoRoot,
-  outputFileTracingIncludes: { "/**": ["../data/**", "../research/**"] },
-  // Fetched datasets are inputs to scripts/, never read by the site.
-  outputFileTracingExcludes: { "/**": ["../data/raw/**"] },
+  // lib/repo.ts and lib/research.ts read the repository at paths known only at run time, so their
+  // calls are marked untraced and the folders the server may read are listed here instead. The
+  // fetched datasets in data/raw/ are inputs to scripts/ and are never shipped.
+  outputFileTracingIncludes: {
+    "/**": [
+      "../data/*.json",
+      "../data/*.csv",
+      "../data/derived/**",
+      "../data/inputs/**",
+      "../data/sites/**",
+      "../data/threats/**",
+      "../research/**",
+      "../agreements/**",
+    ],
+  },
   // The commit a deploy was built from, printed in every page's head (tools/site/deploy.sh checks it).
   env: { ASYLON_BUILD: process.env.ASYLON_BUILD?.trim() || "dev" },
   async headers() {

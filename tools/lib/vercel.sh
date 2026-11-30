@@ -44,6 +44,12 @@ as_api() {
   [[ $# -ge 3 ]] && args+=(-H 'Content-Type: application/json' --data "$3")
   curl "${args[@]}" "https://api.vercel.com$2"
 }
+# as_api_file METHOD PATH FILE: as as_api, with the JSON body read from FILE, so a secret value in
+# it never reaches a command line.
+as_api_file() {
+  curl -sS --max-time 60 -K "$as_vercel_work/curl.cfg" -X "$1" -w '\n%{http_code}' \
+    -H 'Content-Type: application/json' --data-binary "@$3" "https://api.vercel.com$2"
+}
 as_body() { sed '$d' <<<"$1"; }
 as_status() { tail -n 1 <<<"$1"; }
 
