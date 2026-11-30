@@ -18,7 +18,7 @@ const BANNED: Record<string, string> = {
   "\u2015": "horizontal bar",
 };
 const TEXT =
-  /\.(md|mdx|json|csv|ts|tsx|js|mjs|css|html|sql|sh|txt|yml|yaml|toml)$|(^|\/)(README|LICENSE|CLAUDE)[^/]*$/;
+  /\.(md|mdx|json|csv|ts|tsx|js|mjs|css|html|sql|sh|py|svg|txt|yml|yaml|toml)$|(^|\/)(README|LICENSE|CLAUDE)[^/]*$/;
 // Fetched public datasets keep their publishers' own text.
 const SKIP = /^data\/raw\/|(^|\/)pnpm-lock\.yaml$/;
 

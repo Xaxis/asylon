@@ -591,8 +591,8 @@ nothing essential.
 
 ## 11. How the data were built
 
-**Targets (`data/targets.csv`, 475 rows: 95 tier 1, 205 tier 2, 175 tier 3).** Built only from
-published open sources:
+**Targets (`data/targets.csv`, 475 rows: 95 tier 1, 205 tier 2, 175 tier 3).** Built by
+`scripts/targets/build.py`, only from published open sources:
 
 - **United States:** coordinates from the OPEN-RISOP target database, matched to each installation
   by its exact name. The three Minuteman fields are the centroid of their 150 silo coordinates each,
