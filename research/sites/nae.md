@@ -698,10 +698,11 @@ reaches a given parcel has to be checked on the provider's map.
   - Baxter Regional in Mountain Home, Arkansas (268 beds, Level III) is 52 km away, and Level I
     trauma in Springfield is 96 km away [@hifld2018hospitals].
 
-**Against the other US candidates.** The Ozarks lead the United States on feasibility. The West
-Virginia highlands and northern Maine score higher on resilience, with less upwind fallout, more
-water and better hydro. Rerun with this track's changes, the ranking still puts the Ozarks first
-and the highlands close behind. Two findings could have reversed that, and the evidence checked on
+**Against the other US candidates.** In the ranking as computed on 2026-11-30, only Alaska's Mat-Su
+valley scored higher than the Ozarks on feasibility, and the West Virginia highlands and northern
+Maine scored higher on resilience, with less upwind fallout, more water and better hydro. Rerun
+with this track's changes, the ranking still put the Ozarks first overall and the highlands close
+behind; the current order is on the [Location](/location) page. Two findings could have reversed that, and the evidence checked on
 2026-11-30 supports only half of one:
 
 - **County codes.** Pocahontas County's published ordinances include no building code, zoning or
