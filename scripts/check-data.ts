@@ -808,6 +808,45 @@ for (const t of money?.terms ?? [])
   }
 }
 
+// Proposed places: data/proposals.json -----------------------------------------------------------
+
+const proposalsFile = join(ROOT, "data/proposals.json");
+if (existsSync(proposalsFile)) {
+  const where = "data/proposals.json";
+  const raw = readFileSync(proposalsFile, "utf8");
+  // Nothing that identifies a member: no address, and no field but the public ones.
+  if (/[^\s@"]+@[^\s@"]+\.[a-z]{2,}/i.test(raw)) fail(where, "holds an email address");
+  const d = readJson(proposalsFile) as { pulled?: unknown; note?: unknown; proposals?: unknown };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d?.pulled))) fail(where, "pulled must be a date");
+  if (!Array.isArray(d?.proposals)) fail(where, "proposals must be an array");
+  const FIELDS = "country,featured,id,lat,leads,lon,name,reason,status,why";
+  const tenth = (v: unknown, max: number) =>
+    typeof v === "number" && Math.abs(v) <= max && Math.round(v * 10) / 10 === v;
+  const words = (v: unknown, min: number) => typeof v === "string" && v.trim().length >= min;
+  const seenIds = new Set<string>();
+  for (const p of (Array.isArray(d?.proposals) ? d.proposals : []) as Record<string, unknown>[]) {
+    const at = `${where} ${String(p.id)}`;
+    if (Object.keys(p).sort().join() !== FIELDS) fail(at, `fields must be exactly ${FIELDS}`);
+    if (!/^p_[A-Za-z0-9]{14}$/.test(String(p.id)) || seenIds.has(String(p.id))) fail(at, "id");
+    seenIds.add(String(p.id));
+    if (!words(p.name, 3)) fail(at, "name");
+    if (!tenth(p.lat, 90) || !tenth(p.lon, 180))
+      fail(at, "lat and lon must be degrees to one decimal place, never a precise point");
+    if (!/^[A-Z]{2}$/.test(String(p.country))) fail(at, "country must be an ISO two-letter code");
+    if (p.status !== "featured" && p.status !== "researching")
+      fail(at, "status must be featured or researching");
+    if (!words(p.why, 20)) fail(at, "why");
+    if (!words(p.reason, 10)) fail(at, "reason: the founder's public reason");
+    if (p.featured !== null && !/^\d{4}-\d{2}-\d{2}$/.test(String(p.featured)))
+      fail(at, "featured must be a date or null");
+    const leads = Array.isArray(p.leads) ? (p.leads as Record<string, unknown>[]) : null;
+    if (!leads || leads.length > 10) fail(at, "leads must be an array of at most ten");
+    for (const l of leads ?? [])
+      if (!/^https?:\/\//.test(String(l.url)) || !words(l.says, 3))
+        fail(at, "a lead needs url and says");
+  }
+}
+
 // -------------------------------------------------------------------------------------------------
 
 const unused = [...sources.keys()].filter((k) => !cited.has(k));
