@@ -244,13 +244,40 @@ async function makeToken(who: Who, name: string, scopes: string[]): Promise<stri
   return token;
 }
 
+const RELOADS = new Set([
+  "reloadPage",
+  "serverComponentChanges",
+  "staticParamsChanged",
+  "addedPage",
+  "removedPage",
+  "middlewareChanges",
+  "clientChanges",
+  "serverOnlyChanges",
+  "turbopack-message",
+]);
+/** A hot-reload message that would reload or patch the page. */
+function reloads(m: string | Buffer): boolean {
+  if (typeof m !== "string") return false;
+  try {
+    return RELOADS.has((JSON.parse(m) as { type?: string }).type ?? "");
+  } catch {
+    return false;
+  }
+}
+
 let browser: Browser | undefined;
 async function contextOf(who: Who): Promise<BrowserContext> {
   browser ??= await chromium.launch({ args: CHROMIUM_ARGS });
   const ctx = await browser.newContext({ baseURL: ORIGIN });
-  // A dev server rebuilds whenever any checkout's files change; without its hot-reload socket a
-  // page is never reloaded under a step.
-  await ctx.routeWebSocket(/\/_next\/(webpack-)?hmr/, () => {});
+  // A dev server rebuilds whenever any checkout's files change. The hot-reload socket stays
+  // connected, so the page hydrates, but its reload messages are dropped, so a page is never
+  // reloaded under a step.
+  await ctx.routeWebSocket(/\/_next\/(webpack-)?hmr/, (ws) => {
+    const server = ws.connectToServer();
+    server.onMessage((m) => {
+      if (!reloads(m)) ws.send(m);
+    });
+  });
   await ctx.addCookies(
     [...who.jar].map(([name, value]) => ({
       name,
@@ -291,6 +318,14 @@ async function look(who: Who, path: string, name: string, part?: string) {
 // --- the run ---
 
 await db.connect();
+// The test admin is one fixed address (the server's ADMIN_EMAIL), allowed 10 codes a day; its own
+// code and guess limits are cleared first, which touches no one else's.
+if (!/^test-[a-z0-9-]+@example\.com$/.test(ADMIN)) throw new Error("ADMIN must be a test address.");
+await q(
+  `update asylon.rate_limits set reset_at = now()
+    where (bucket like 'code-%:' || $1 || '%' or bucket like 'guess-%:' || $1 || '%') and reset_at > now()`,
+  [ADMIN],
+);
 const made: string[] = [];
 try {
   // Signed out.
