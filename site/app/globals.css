@@ -305,6 +305,7 @@ p {
   line-height: 1.55;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
+  position: relative;
   overflow-x: auto;
   padding: 0;
 }
@@ -720,7 +721,11 @@ a.card:hover {
 
 /* The scroller stays transparent and the table carries the colour: an opaque scroller stalls a
    full-page capture under SwiftShader (tools/lib/scrollers.ts). */
+/* Every sideways scroller is positioned, so what is absolutely positioned inside it (a citation
+   pill's screen-reader text) scrolls with it: unpositioned, that text took the page as its box and
+   pushed eleven region pages 75 to 190 px past a phone's edge. */
 .table-scroll {
+  position: relative;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--rule);
@@ -1314,6 +1319,7 @@ table.data th.r {
   .portal-nav ul {
     display: flex;
     flex-wrap: nowrap;
+    position: relative;
     overflow-x: auto;
     gap: 0.25rem;
     padding-bottom: 0.25rem;
