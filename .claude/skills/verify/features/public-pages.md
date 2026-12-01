@@ -8,7 +8,7 @@ What anyone can read without signing in: the threats, the village and its costs,
 
 - home: a 3D hero (`components/VillageCanvas.tsx`, `lib/three/village-scene.ts`): the village for 30 drawn to the plan's homes, panel area and cropland on real USGS 3DEP terrain of a ridge above Bryant Creek (`site/public/terrain/ozarks.*`), day or moonlit night by theme, the chosen region in its eyebrow; then four answers read from the data, never typed (where: the chosen region from `lib/choice.ts`; how many: the roadmap phases' `plan_size` and `plan_size_full`; what it costs: `components/HomeCost.tsx`, the build cost a person of the planned size in `data/derived/plan.json`, the default /village shows; when to start: Phase 0), four question cards, what a village can and cannot defend, the globe beside the chosen region and two backups (`lib/choice.ts`), the ledger seal steps, and a closing call.
 - page heads: every inner page's head carries faint contour lines of that same terrain, from `/terrain/contours.svg` (static, built with d3-contour) used as a CSS mask, so the colour follows the theme.
-- threats: 42 threats with odds, severity and what a village can do; one page each.
+- threats: 42 threats with odds, severity and what a village can do; one page each. The index charts them (`components/ThreatChart.tsx`): a row per threat grouped by field, most likely first, the chance as a line on one log axis with a dot in the colour of what a village can do, a tooltip on hover or focus, and threats with no estimate listed as such, not placed. The table below holds the same data; under 40rem its rows become labelled cards. Every `.table-scroll` fades its right edge while there is more to scroll (a scroll-driven animation, so a table that fits carries no fade).
 - village: the capacity calculator (people 10 to 100, diet, region), an explorable 3D village that redraws for the chosen size (drag to turn), "What the parcel must give" from `parcelSpec()`, system diagram; numbers from `@asylon/model` `plan()`.
 - roadmap: four phases, timeline, gates with sources, and for Phases 2 and 3 the cost of the village at that size in the chosen region; then "What it asks of a household": the plan size's capital divided by its households (the model's `households`), set beside the Federal Reserve's 2025 SCF medians (`scf_*` in `data/inputs/economy.json`), with sentences that branch on the comparison.
 - roadmap/phase-0: the printable household checklist.
@@ -39,13 +39,14 @@ curl -s $B/decisions | grep -o 'class="card decision[ "]' | wc -l   # one card p
 for h in $(python3 -c "import json,glob;print(' '.join(sorted({d['link']['href'] for f in glob.glob('data/decisions/*.json') for d in json.load(open(f))})))"); do curl -s -o /dev/null -w "%{http_code} $h\n" $B$h; done   # every decision links to a real page
 curl -s $B/data/threats.json | python3 -c "import json,sys;print(len(json.load(sys.stdin)),'threats')"
 node tools/site/shots.ts --url $B --only /,/village,/roadmap
+node .claude/skills/verify/scripts/threat-chart.mjs $B /tmp/chart   # rows, hover and focus tooltips, sticky axis, phone cards
 node .claude/skills/verify/scripts/menu.mjs $B /tmp/menu   # phone menu closes on navigation; current section marked; Join button; 44 px header targets
 node .claude/skills/verify/scripts/scene.mjs $B/ "canvas.hero-canvas.ready" /tmp/hero.png dark
 node .claude/skills/verify/scripts/scene.mjs $B/village "canvas.calc-canvas.ready" /tmp/village-100.png light 1440x900 --click 100
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B/terrain/contours.svg
 ```
 
-Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks), `First village · ` with the chosen region, a cost a person equal to /village's default "Per person" and the sizes `10, then 30, then 100`; the roadmap shows a dollar figure and a household share; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats`; shots prints `"ok":true`; menu.mjs prints only `ok` lines.
+Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks), `First village · ` with the chosen region, a cost a person equal to /village's default "Per person" and the sizes `10, then 30, then 100`; the roadmap shows a dollar figure and a household share; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats`; shots prints `"ok":true`; menu.mjs and threat-chart.mjs print only `ok` lines.
 
 ## Gotchas
 
