@@ -18,7 +18,7 @@
     "legal": {
       "document": "Charter; occupancy agreement; cooperative bylaws",
       "clause": "The Charter, identified by its version number and SHA-256 hash recorded in the Register, is incorporated in this agreement by reference. If the text and any code, transaction or automated process differ, the text controls. A record signed with a member's registered key, or through the member's verified email sign-in, is that member's signature for all purposes permitted by law.",
-      "enforces": "Membership, rights and duties; validity of electronic signatures under E-SIGN and state law."
+      "enforces": "Membership, rights and duties; validity of electronic signatures under the law where the land lies (in the United States, E-SIGN and state law)."
     },
     "records": [
       "Agreement register (Merkle log with daily OpenTimestamps anchoring)",
@@ -655,7 +655,7 @@
     },
     "legal": {
       "document": "Federation terms; legal review of custody and money transmission",
-      "clause": "Pilot only after counsel confirms the arrangement in the chosen state; balances capped; members acknowledge they trust the guardians with their deposits.",
+      "clause": "Pilot only after counsel confirms the arrangement where the land lies; balances capped; members acknowledge they trust the guardians with their deposits.",
       "enforces": "What users are owed if the federation fails; guardian duties."
     },
     "records": [
@@ -742,7 +742,7 @@
     "parties": [
       "all members",
       "cooperative",
-      "land trust"
+      "the body holding the land (if not the cooperative)"
     ],
     "phase": 0,
     "onchain": {

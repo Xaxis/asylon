@@ -198,8 +198,8 @@
           "label": "Law",
           "why": "Entities, land, contracts, and staying lawful.",
           "phase": "1",
-          "phase_why": "The founding circle forms the cooperative and the land trust and contracts for land in Phase 1.",
-          "not_counted": "The plan retains a lawyer where the land lies to form the land trust and the cooperative; members need not be lawyers."
+          "phase_why": "The founding circle forms the cooperative and the body that will hold the land, and contracts for land, in Phase 1.",
+          "not_counted": "The plan retains a lawyer where the land lies, and in Uruguay a notary, to form the cooperative and any separate body that holds the land; members need not be lawyers."
         },
         {
           "id": "accounting",

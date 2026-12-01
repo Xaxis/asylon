@@ -564,7 +564,7 @@ for (const p of roadmap?.phases ?? []) {
 
 // The money path: data/money.json. Each step's phase is a roadmap phase, in order; nothing is paid
 // in Phase 0; the cooperative forms before any money moves, and capital waits in escrow before the
-// land trust buys.
+// land is bought.
 const money = readJson(join(ROOT, "data/money.json")) as
   | { steps?: Record<string, unknown>[]; terms?: Record<string, unknown>[] }
   | undefined;
