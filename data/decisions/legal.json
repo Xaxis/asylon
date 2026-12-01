@@ -3,156 +3,165 @@
     "id": "law-three-layers",
     "area": "law",
     "question": "What legal form should hold the land, the homes and the rules?",
-    "recommendation": "A Missouri nonprofit corporation, run as a community land trust, owns the land and leases it to a cooperative formed under the Missouri Cooperative Associations Act, which owns the homes and admits members. A written charter, adopted into the cooperative's bylaws and every member's agreement, sets the rules.",
-    "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "recommendation": "It depends on the country where the land lies, and a lawyer there, in Uruguay with a notary, must confirm the form. In Uruguay, the first choice, an agrarian co-operative whose members are natural persons owns and farms the land, and once part of it is recategorised as suburban a housing co-operative of users builds the homes and gives each household a notarised right of use with no end date; the charter is written into both co-operatives' statutes and every right of use. In New Zealand one co-operative company owns the land and the homes, each household holds a licence to occupy tied to its share, and the charter is adopted into the company's constitution. In the United States a Missouri nonprofit corporation, run as a community land trust, owns the land and leases it to a cooperative formed under the Missouri Cooperative Associations Act, which owns the homes and admits members, and the charter is adopted into the cooperative's bylaws and every member's agreement.",
+    "verdict": "changed",
+    "reviewed": "2026-12-01",
     "why": [
       {
-        "text": "A Missouri nonprofit corporation, public or mutual benefit, can hold the land apart from members' equity, under a board the bylaws can open to trustees from outside the village.",
-        "sources": ["rsmo355066"]
+        "text": "In Uruguay an agrarian co-operative may buy land for common use, is among the bodies the land law lets own rural land, gives one vote per member, and may never share its reserves and other assets out among its members. A users' housing co-operative of at least ten members provides homes at cost and gives each household the use of its home with no time limit, as long as it lives there and does not rent it out. Key signatures bind members who agreed, in a document signed by hand, to accept them.",
+        "sources": ["impo2008ley18407uy", "impo2007ley18092uy", "impo2009ley18600uy"]
       },
       {
-        "text": "The 2011 Cooperative Associations Act allows any lawful purpose, one vote per patron member, limits on transfer, a first right to buy back members' interests, and electronic records and ballots.",
-        "sources": ["rsmo3511006", "rsmo3511117", "rsmo3511132", "rsmo3511222"]
+        "text": "In New Zealand a co-operative company is an ordinary company whose constitution makes supplying its members its principal activity, with at least 60 percent of the votes held by members who use it; one vote per household must be written into its constitution. A unit plan, a cross lease, or a lease of part of the land for more than 35 years is a subdivision, so households hold licences tied to their shares, which keeps them outside the tenancy Act, and a signature from a key its holder alone controls is presumed reliable.",
+        "sources": ["nzleg1996cca", "nzleg1991rma", "nzleg1986rta", "nzleg2017ccla"]
       },
       {
-        "text": "A membership bought as a right to live, priced by formula, with one vote per household and no resale for profit, follows the facts the Supreme Court held were not a security.",
-        "sources": ["forman1975", "landreth1985"]
+        "text": "In the United States a Missouri nonprofit corporation, public or mutual benefit, can hold the land apart from members' equity, under a board the bylaws can open to trustees from outside the village. Missouri's 2011 Cooperative Associations Act allows any lawful purpose, one vote per patron member, limits on transfer, a first right to buy back members' interests, and electronic records and ballots, and Missouri and federal law give electronic signatures the same effect as paper.",
+        "sources": ["rsmo355066", "rsmo3511006", "rsmo3511117", "rsmo3511132", "rsmo3511222", "rsmo432230", "esign7001"]
       },
       {
-        "text": "Missouri and federal law give electronic signatures and records the same effect as paper, so the charter can be signed and kept with members' keys.",
-        "sources": ["rsmo432230", "esign7001"]
+        "text": "In each country the membership is a right to live, never an investment. A membership bought to live in, priced by formula, with one vote per household and no resale for profit, follows the facts the US Supreme Court held were not a security; Uruguay's housing co-operative law allows no speculation of any kind and no sharing out of surpluses; and a New Zealand co-operative company repays shares at no more than their nominal value.",
+        "sources": ["forman1975", "landreth1985", "impo2008ley18407uy", "nzleg1996cca"]
       }
     ],
     "alternative": {
-      "text": "Missouri's 1939 housing cooperative section, a corporation with stock, was the strongest alternative for the member body. It lost because it caps dividends, pays profits out every year, and lets an unsold share be sold to anyone after sixty days.",
-      "sources": ["rsmo357015", "rsmo357130"]
+      "text": "In Uruguay an agrarian society or association can also own rural land, but a society votes by capital unless agreed otherwise and its land can be partitioned when it is wound up, and a trust (fideicomiso) lasts at most 30 years when no term is set and needs the Executive's authorisation to own rural land. In New Zealand an incorporated society could own the land for good, as a land trust does, and lease the whole holding to the co-operative for 35 years or less; it stays open if members want a steward, at the cost of a second body to run. In Missouri the 1939 housing cooperative section, a corporation with stock, was the strongest alternative for the member body. It lost because it caps dividends, pays profits out every year, and lets an unsold share be sold to anyone after sixty days.",
+      "sources": ["impo2004ley17777uy", "impo2003ley17703uy", "impo2007ley18092uy", "nzleg2022isa", "nzleg1991rma", "rsmo357015", "rsmo357130"]
     },
-    "would_change": "A Missouri lawyer or lender unwilling to work with a cooperative under the 2011 Act, or a tax classification for it that cannot be made to work, would move the member body to a chapter 357 housing cooperative or, failing that, a single member-managed LLC.",
-    "changed": "The review named the Missouri form for each layer, chose the 2011 cooperative act over the 1939 housing cooperative section, and found that Missouri has no community land trust or limited cooperative association statute, so those models are built by contract.",
+    "would_change": "In Uruguay, a notary's reading that an agrarian co-operative formed under the 2008 co-operatives law is not a permitted owner of rural land, since the land law still names co-operatives under the decree that law repealed, or that members' share of common farm work cannot meet the agrarian activity the statutes must require, would reopen the choice there; a reading that the agrarian co-operative may run the homes as a section of its own would make one co-operative enough. In New Zealand, a lawyer's view that house sites, shared land and village services are not a co-operative activity, or that a licence tied to shares falls under the tenancy Act once the member has paid for the house. In the United States, a Missouri lawyer or lender unwilling to work with a cooperative under the 2011 Act, or a tax classification for it that cannot be made to work, would move the member body to a chapter 357 housing cooperative or, failing that, a single member-managed LLC.",
+    "changed": "Uruguay became the first choice on 2026-12-01, so the answer is now given for each country, Uruguay first: an agrarian co-operative and a housing co-operative of users there, one co-operative company in New Zealand, and in the United States the Missouri land trust and cooperative, unchanged. The review before named the Missouri form for each layer, chose the 2011 cooperative act over the 1939 housing cooperative section, and found that Missouri has no community land trust or limited cooperative association statute, so those models are built by contract.",
     "link": { "href": "/charter", "label": "The charter" }
   },
   {
     "id": "law-ground-lease",
     "area": "law",
-    "question": "How should the land trust lease the land so that its protections last?",
-    "recommendation": "One master ground lease from the land trust to the cooperative, not a separate lease and purchase option for each house. The lease runs 99 years, renews perpetually in unmistakable words, and carries the use and resale controls itself.",
+    "question": "Does the village need a ground lease, and where it does, how should the lease be written so that its protections last?",
+    "recommendation": "Only in the United States. In Uruguay the agrarian co-operative owns the land outright, so there is no lease: the law bars it from ever sharing its assets out, and the housing co-operative law keeps each home lived in by its household; how the housing co-operative will hold the ground under the homes is for a notary to settle. In New Zealand there is none while one co-operative company owns the land and the homes; if members want a steward society to own the land, it leases the whole holding to the co-operative for 35 years or less. In the United States, one master ground lease from the land trust to the cooperative, not a separate lease and purchase option for each house: it runs 99 years, renews perpetually in unmistakable words, and carries the use and resale controls itself.",
     "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "reviewed": "2026-12-01",
     "why": [
       {
-        "text": "Missouri still applies the rule against perpetuities to preemptive rights: a right of first refusal binding heirs and assigns with no time limit was held void, and the reformation statute did not save it.",
-        "sources": ["moapp2009hensley", "rsmo442555"]
+        "text": "In Uruguay the agrarian co-operative's reserves and other assets are never shared out among its members, and what remains when it is wound up goes to the national co-operative institute. In a users' housing co-operative the household must live in its home and may not rent or assign it, and its right of use lasts as long as both sides keep their obligations, so the law itself carries the use and resale controls a lease must write in elsewhere.",
+        "sources": ["impo2008ley18407uy"]
       },
       {
-        "text": "A Missouri appeals court held in 2024 that covenants for perpetual renewal of a lease are valid when clearly expressed, and that perpetual leases are an exception to the rule against perpetuities and to the rule against restraints on alienation.",
-        "sources": ["moapp2024west39th"]
+        "text": "In New Zealand a lease of part of a holding that could run more than 35 years with renewals, a company lease, a cross lease and a unit plan are all subdivisions, so house sites cannot be leased for long on one rural title. A lease of the whole holding is not a lease of part.",
+        "sources": ["nzleg1991rma"]
       },
       {
-        "text": "Inside the cooperative, the articles or bylaws can give the cooperative the first right to buy back a member's interest by statute, so resale control there needs no common law option.",
+        "text": "In Missouri the rule against perpetuities still applies to preemptive rights: a right of first refusal binding heirs and assigns with no time limit was held void, and the reformation statute did not save it. But a Missouri appeals court held in 2024 that covenants for perpetual renewal of a lease are valid when clearly expressed, and that perpetual leases are an exception to the rule against perpetuities and to the rule against restraints on alienation.",
+        "sources": ["moapp2009hensley", "rsmo442555", "moapp2024west39th"]
+      },
+      {
+        "text": "Inside a Missouri cooperative, the articles or bylaws can give the cooperative the first right to buy back a member's interest by statute, so resale control there needs no common law option.",
         "sources": ["rsmo3511132"]
       }
     ],
     "alternative": {
-      "text": "Homes owned household by household, each on its own ground lease, much as members lease plots from the land trust at Dancing Rabbit in Missouri. It is easier to mortgage one house at a time, but keeping resale control would need a purchase option over each house, the kind of preemptive right the perpetuities rule threatens, and the village would have less say over resales.",
-      "sources": ["dancingrabbit2026faq", "moapp2009hensley"]
+      "text": "Homes owned household by household, each on its own ground lease, much as members lease plots from the land trust at Dancing Rabbit in Missouri. It is easier to mortgage one house at a time, but keeping resale control would need a purchase option over each house, the kind of preemptive right the perpetuities rule threatens, and the village would have less say over resales. In New Zealand a long lease of each house site would be a subdivision, which the rural plan's density rules govern. In Uruguay the agrarian co-operative could keep the ground under the homes and grant the housing co-operative a registered right to build on it, but the law grants that right only for a set time, after which the land and what stands on it return to the owner unless the deed says otherwise, while a household's right of use has no end date.",
+      "sources": ["dancingrabbit2026faq", "moapp2009hensley", "nzleg1991rma", "ttpp2025ruralzonesdecision", "impo2008ley18308uy", "impo2008ley18407uy"]
     },
-    "would_change": "A Missouri decision or statute that takes land trust purchase options out of the rule against perpetuities, or lenders who will finance the homes only one house at a time.",
-    "changed": "Missouri's perpetuities cases gave a second reason to prefer one master lease, and four drafting rules: write the perpetual renewal in unmistakable words, put resale and use control inside the lease, limit any purchase option to a perpetuities period, and use the cooperative's statutory buyback in place of a common law option.",
+    "would_change": "In Uruguay, a notary's finding that the housing co-operative cannot hold the ground under its homes itself, which would leave a right to build for a set time as the link between the two co-operatives. In New Zealand, members choosing a steward society to own the land, which brings a lease of the whole holding for 35 years or less. In the United States, a Missouri decision or statute that takes land trust purchase options out of the rule against perpetuities, or lenders who will finance the homes only one house at a time.",
+    "changed": "With Uruguay the first choice since 2026-12-01, the decision now says plainly that a ground lease belongs only to the United States design: in Uruguay and New Zealand the co-operative owns the land, and the law, or a lease of the whole holding for 35 years or less, does the lease's work. The Missouri drafting rules from the review before are unchanged: write the perpetual renewal in unmistakable words, put resale and use control inside the lease, limit any purchase option to a perpetuities period, and use the cooperative's statutory buyback in place of a common law option.",
     "link": { "href": "/research/legal-governance", "label": "Legal and governance research" }
   },
   {
     "id": "law-founding-money",
     "area": "law",
     "question": "How should the founding circle take money before the village exists?",
-    "recommendation": "Form the cooperative first, before any money is offered, and collect the founding fund as a shared expense that buys no share and earns nothing. Adopt the charter before anyone pledges capital, and take nothing until a securities lawyer has approved in writing the fund, the membership, the escrowed pledges and any member loans for every paying household's state. The land trust forms before the purchase contract, takes title at closing, and signs the ground lease with the cooperative the same day.",
-    "verdict": "changed",
-    "reviewed": "2026-11-30",
+    "recommendation": "In every country, form the cooperative first, before any money is offered; collect the founding fund as a shared expense that buys no share and earns nothing; adopt the charter before anyone pledges capital; and take nothing until a lawyer has approved the offer in writing under the law where the land lies and where each paying household lives, for a household in the United States a securities lawyer for its state. In Uruguay the agrarian co-operative forms first, with natural persons as its members, and is itself the buyer at closing; members' money is the price of homes at cost, never offered for a return. In New Zealand the co-operative company forms first but buys only once citizens and members ordinarily resident there hold at least three quarters of it. In the United States the land trust forms before the purchase contract, takes title at closing, and signs the ground lease with the cooperative the same day.",
+    "verdict": "refined",
+    "reviewed": "2026-12-01",
     "why": [
       {
-        "text": "Federal and Missouri law both name a preorganization certificate or subscription as a security, so money pledged to a cooperative that does not yet exist is the riskiest form.",
-        "sources": ["forman1975", "rsmo4091102"]
+        "text": "In Uruguay an agrarian co-operative needs at least five members, statutes with notarially certified signatures and registration in Montevideo, then with the Auditoría Interna de la Nación within 60 days, and its members should all be natural persons for it to own rural land without the Executive's authorisation. As worded since 2025, the Central Bank's charter reaches anyone who calls on the public or a specific group to invest for a return from others' efforts, while the housing co-operative law requires homes at cost.",
+        "sources": ["impo2008ley18407uy", "inacoop2026pasosformalizar", "gubuy2025inscripcioncoop", "impo2007ley18092uy", "impo2025ley16696art37uy"]
       },
       {
-        "text": "Missouri exempts members' interests only in a cooperative organized and operated as a nonprofit membership cooperative, and only when sold to its bona fide members; a household in another state brings its own state's securities law.",
-        "sources": ["rsmo4092201", "rsmo4092202"]
+        "text": "In New Zealand a company more than 25 percent owned or controlled by overseas persons needs consent to buy non-urban land of 5 ha or more, at a fee of NZ$47,300 or NZ$74,000, while a holder of a residence class visa who has lived there for the 12 months before the purchase, present for more than 183 days of them, is not an overseas person.",
+        "sources": ["linz2026whoneedsconsent", "linz2026sensitivelandnz", "linz2026oiofees", "linz2026ordinarilyresident"]
       },
       {
-        "text": "Housing bought to live in is not a security, but the Supreme Court relied on buyers taking no significant risk, and a founding fund is at risk by design. A cohousing group that had formed a cooperative was still told its memberships were securities.",
-        "sources": ["forman1975", "salmon2016quimper"]
+        "text": "Federal and Missouri law both name a preorganization certificate or subscription as a security, and Missouri exempts members' interests only in a cooperative organized and operated as a nonprofit membership cooperative, sold to its bona fide members. Housing bought to live in is not a security, but the Supreme Court relied on buyers taking no significant risk, and a cohousing group that had formed a cooperative was still told its memberships were securities.",
+        "sources": ["forman1975", "rsmo4091102", "rsmo4092201", "salmon2016quimper"]
       },
       {
-        "text": "Where a lawyer cannot say the memberships are not securities, Rule 506(b) is the one route that works in every state at once, because states may then require only notice filings and fees. It forbids general solicitation, so the public site offers nothing.",
-        "sources": ["cfr230506", "cfr230502", "usc77r"]
+        "text": "A household in another state brings its own state's securities law with it. Where a lawyer cannot say the memberships are not securities, Rule 506(b) is the one route that works in every state at once, because states may then require only notice filings and fees. It forbids general solicitation, so the public site offers nothing.",
+        "sources": ["rsmo4092202", "cfr230506", "cfr230502", "usc77r"]
       }
     ],
     "alternative": {
-      "text": "The earlier plan had a founding LLC hold the deposit, with the land trust and cooperative formed only once building began. It lost because members would pay into an entity they would not stay in, Missouri says an LLC interest may be an investment contract, and the land would change hands twice. Missouri's 25-purchaser exemption and the federal intrastate routes were also weighed; they stop at the state line.",
-      "sources": ["rsmo4091102", "rsmo4092202", "cfr230147a"]
+      "text": "The earlier plan had a founding LLC hold the deposit, with the land trust and cooperative formed only once building began. It lost because members would pay into an entity they would not stay in, Missouri says an LLC interest may be an investment contract, and the land would change hands twice. Missouri's 25-purchaser exemption and the federal intrastate routes were also weighed; they stop at the state line. In Uruguay a trust (fideicomiso) could hold pooled money for a fixed term during the purchase, and stays possible for that, but it is not needed when the co-operative that will own the land exists from the start, and it could not hold the land itself: with no term set it lasts at most 30 years, and it needs the Executive's authorisation to own rural land.",
+      "sources": ["rsmo4091102", "rsmo4092202", "cfr230147a", "impo2003ley17703uy", "impo2007ley18092uy"]
     },
-    "would_change": "A securities lawyer's written opinion that money pledged before the cooperative exists is not a security in any paying household's state would allow a simpler order. Nothing found in this review points that way.",
-    "changed": "The order moved. The cooperative now forms at the start of the founding stage in place of a founding LLC, the land trust takes title at closing rather than when building begins, the charter is adopted before any pledge, and a securities lawyer must approve before any offer is made, not only before money moves.",
+    "would_change": "In Uruguay, a lawyer's view that members' payments to the co-operative are a call for investment under the Central Bank's charter, or that an escrow agent holding one key is a virtual asset service provider, would change how money is taken there. In New Zealand, members willing to pay for the Overseas Investment Office's consent could let the co-operative buy before they are resident. In the United States, a securities lawyer's written opinion that money pledged before the cooperative exists is not a security in any paying household's state would allow a simpler order; nothing found in this review points that way.",
+    "changed": "Now that Uruguay is the first choice, the order is given for each country. The co-operative still forms first everywhere, but in Uruguay and New Zealand it is also the buyer, with no land trust or ground lease, and in New Zealand it buys only once its members are resident. In the United States the order is the one the review before set: the cooperative forms at the start of the founding stage in place of a founding LLC, the land trust takes title at closing, the charter is adopted before any pledge, and a securities lawyer approves before any offer is made.",
     "link": { "href": "/research/legal-governance", "label": "Legal and governance research" }
   },
   {
     "id": "law-fair-housing",
     "area": "law",
     "question": "How can the village choose its members lawfully?",
-    "recommendation": "Admit members on written criteria applied the same way to everyone: acceptance of the charter, a provisional year, participation, skills the village needs, and the ability to pay or an agreed work path. Every objection that blocks an applicant must name the criterion it rests on, and a fair housing lawyer reviews the process before the first admission.",
+    "recommendation": "In every country, admit members on written criteria applied the same way to everyone, make every objection that blocks an applicant name the criterion it rests on, record the reason for every decision, and have a lawyer where the land lies review the process before the first admission. In Uruguay, the first choice, the criteria must follow from the co-operatives' purpose: the farm work the statutes require, living in the home, the share at cost or the mutual aid work that pays it, and the duties of membership. There the board the members elect admits, a refused applicant can appeal to the members, no test of politics, religion or philosophy is allowed, and the provisional year ends before a home is allocated. In New Zealand the same kind of criteria hold, but the law also bars choosing by age, political opinion, marital or family status, or being out of work or on a benefit, and a New Zealand lawyer reviews the process. In the United States the criteria are acceptance of the charter, a provisional year, participation, skills the village needs, and the ability to pay or an agreed work path, and a fair housing lawyer reviews the process.",
     "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "reviewed": "2026-12-01",
     "why": [
       {
-        "text": "Fair housing law reaches a cooperative's admissions. Where shareholders voted on an applicant, one vote cast because of race was enough to deny housing because of race, and compatibility is not a proper reason where it has a discriminatory effect.",
-        "sources": ["robinson1979coop"]
+        "text": "In Uruguay entry to a co-operative is free but may be made subject to conditions that follow from its purpose, written in its statutes. Members join by signing the founding act or later by decision of the board the members elect, with appeal to the general assembly or an appeals committee. Co-operatives must be neutral in politics, religion and philosophy and may not discriminate by nationality, social class, race or gender, and the law gives its principle of open membership the meaning universal co-operative practice does: open to all who can use the services and accept the responsibilities of membership.",
+        "sources": ["impo2008ley18407uy", "ica1995identity"]
       },
       {
-        "text": "Missouri protects the federal classes and adds ancestry. The exemptions for small owners, religious organizations and private clubs do not fit a secular village that recruits in public.",
-        "sources": ["rsmo213040", "usc42s3603", "usc42s3607"]
+        "text": "Each member of a Uruguayan agrarian co-operative must do the farm work its statutes require, a household in a users' housing co-operative must live in its home, and mutual aid work is valued into a member's share, so a work path is the statute's own. A couple holds one membership jointly whatever its gender, and once a home is allocated only a court can exclude its household. Uruguay's anti-discrimination law names race, skin colour, religion, national or ethnic origin, disability, appearance, gender and sexual orientation or identity.",
+        "sources": ["impo2008ley18407uy", "impo2004ley17817uy"]
       },
       {
-        "text": "A village of all ages cannot cap or exclude children: the only familial status exemption is housing for older persons.",
-        "sources": ["usc42s3607", "rsmo213040"]
+        "text": "In New Zealand it is unlawful to refuse anyone an interest in land or the right to occupy a home, or to end it, because of sex, marital status, religious or ethical belief, colour, race, ethnic or national origin including nationality or citizenship, disability, age from 16, political opinion, employment status, family status or sexual orientation, and a neutral rule with that effect needs good reason. The exceptions cover a home shared with the person who lets it, hostels and institutions for one sex, belief or age group, and a disability, an infection included, whose risk of harm reasonable measures cannot lower.",
+        "sources": ["nzleg1993hra"]
+      },
+      {
+        "text": "In the United States fair housing law reaches a cooperative's admissions: where shareholders voted on an applicant, one vote cast because of race was enough to deny housing because of race, and compatibility is not a proper reason where it has a discriminatory effect. Missouri adds ancestry to the federal classes; the exemptions for small owners, religious organizations and private clubs do not fit a secular village that recruits in public; and the only familial status exemption is housing for older persons, so a village of all ages cannot cap children.",
+        "sources": ["robinson1979coop", "rsmo213040", "usc42s3603", "usc42s3607"]
       }
     ],
     "alternative": {
-      "text": "Choosing members by consent on personal fit, where any objection can block without a stated reason. It lost because a single unexplained objection is the exposure the court found in a cooperative's vote.",
-      "sources": ["robinson1979coop"]
+      "text": "Choosing members by consent on personal fit, where any objection can block without a stated reason. It lost in every country. In the United States a single unexplained objection is the exposure the court found in a cooperative's vote. In Uruguay the elected board must decide on the conditions the statutes set. In New Zealand a judgment of fit that turns on age, belief, opinion or family breaks the law whatever form it takes, and the exception for institutions that house one belief or age group does not fit a secular village of all ages.",
+      "sources": ["robinson1979coop", "impo2008ley18407uy", "nzleg1993hra"]
     },
-    "would_change": "A ruling that a membership village is a private club not in fact open to the public, which would also require the village to stop recruiting in public.",
-    "changed": "The answer held but became concrete for Missouri: ancestry added to the protected classes, an eight-point entry process, and a rule that every blocking objection names a charter criterion.",
-    "link": { "href": "/research/legal-governance", "label": "Legal and governance research" }
+    "would_change": "In Uruguay, a lawyer's reading on whether the statutes may rank applicants by the skills the village needs, or make a trial period a condition of entry, would change those two criteria there. In New Zealand, a lawyer's view that requiring members to accept the charter tests their political opinion, or on whether the co-operative may turn away people who are neither citizens nor residents to stay under the overseas investment line, would change the process there. In the United States, a ruling that a membership village is a private club not in fact open to the public, which would also require the village to stop recruiting in public.",
+    "changed": "Uruguay became the first choice on 2026-12-01, so the answer is now given for each country, Uruguay first, from Uruguay's co-operatives and anti-discrimination laws and New Zealand's Human Rights Act. In Uruguay the conditions of entry must follow from the co-operatives' purpose, the elected board decides with appeal to the members, beliefs are never a test, and the provisional year ends before a home is allocated; in New Zealand the protected grounds also include age, political opinion, and marital, family and employment status. The US answer from the review before holds: ancestry added to the protected classes, an eight-point entry process, and a rule that every blocking objection names a charter criterion.",
+    "link": { "href": "/research/legal-backups", "label": "The legal research for Uruguay and New Zealand" }
   },
   {
     "id": "law-no-dao",
     "area": "law",
     "question": "Should the village use a DAO LLC or a DUNA as its main legal vehicle?",
-    "recommendation": "No. Keep conventional Missouri entities, and get the on-chain benefits (a multisig treasury, timelocked escrow, signed and timestamped records) by contract inside them.",
-    "verdict": "stands",
-    "reviewed": "2026-11-30",
+    "recommendation": "No. In every country keep conventional entities under the law where the land lies: in Uruguay, the first choice, the agrarian and housing co-operatives; in New Zealand the co-operative company; in the United States the Missouri land trust and cooperative. Get the on-chain benefits (a multisig treasury, timelocked escrow, signed and timestamped records) by contract inside them.",
+    "verdict": "refined",
+    "reviewed": "2026-12-01",
     "why": [
       {
-        "text": "A Wyoming DAO LLC dissolves by statute after a year with no approved proposal, and its smart contracts must stay upgradeable.",
-        "sources": ["wyoleg2026title17"]
+        "text": "A Wyoming DAO LLC dissolves by statute after a year with no approved proposal, and its smart contracts must stay upgradeable. A DUNA cannot form with fewer than 100 members, a floor Wyoming's 2026 amendments kept, and a bank refused one DUNA an account because it could not verify its status.",
+        "sources": ["wyoleg2026title17", "wyoleg2024duna", "wyoleg2026duna", "nouns2025duna"]
       },
       {
-        "text": "A DUNA cannot form with fewer than 100 members, and Wyoming's 2026 amendments kept that floor.",
-        "sources": ["wyoleg2024duna", "wyoleg2026duna"]
+        "text": "In Uruguay an entity formed abroad is not among the kinds of holder the land law names, so it would need the Executive's authorisation to own rural land, and a co-operative may not turn itself into another legal form unless that is the only way to keep a failing one going. The 2024 virtual asset law creates no form for an organisation run on a blockchain: it brings virtual asset service providers under the Central Bank and lets securities be recorded on a distributed ledger under the Central Bank's rules. Signed records bind members who agreed to accept such signatures, but the founding act needs notarially certified signatures and a housing co-operative elects its board by secret ballot, which a publicly signed vote cannot be.",
+        "sources": ["impo2007ley18092uy", "impo2008ley18407uy", "impo2024ley20345uy", "impo2009ley18600uy"]
       },
       {
-        "text": "A bank refused one DUNA an account because it could not verify its status.",
-        "sources": ["nouns2025duna"]
+        "text": "In New Zealand an entity incorporated overseas is an overseas person and needs consent to buy non-urban land of 5 ha or more, while the co-operative company is an ordinary New Zealand company. A signature from a key its holder alone controls is presumed reliable, so the portal's signed records need no special entity. A wallet provider that stores virtual assets for others has anti-money laundering duties, which a co-operative holding its own treasury does not obviously take on. This review found no New Zealand Act that gives an on-chain organisation a legal form.",
+        "sources": ["linz2026whoneedsconsent", "linz2026sensitivelandnz", "nzleg1996cca", "nzleg2017ccla", "dia2026vasp"]
       },
       {
-        "text": "Missouri law gives electronic records and signatures full effect, so the portal's signed records need no special entity.",
+        "text": "Missouri law gives electronic records and signatures full effect, so the portal's signed records need no special entity there either.",
         "sources": ["rsmo432230", "esign7001"]
       }
     ],
     "alternative": {
-      "text": "A Wyoming DUNA as the main vehicle, for its on-chain governance and separate legal personality. It lost on the 100-member floor and on banking; it stays possible later for a supporters' association that reaches 100 members.",
-      "sources": ["wyoleg2024duna", "nouns2025duna"]
+      "text": "A Wyoming DUNA as the main vehicle, for its on-chain governance and separate legal personality. It lost on the 100-member floor and on banking, and outside the United States it would be a foreign body under land laws written for local ones: in Uruguay it is not among the kinds of holder the land law names, so it would need the Executive's authorisation, and in New Zealand it would need consent to buy rural land whenever the overseas investment rules count it as an overseas person. It stays possible later for a supporters' association that reaches 100 members.",
+      "sources": ["wyoleg2024duna", "nouns2025duna", "impo2007ley18092uy", "linz2026whoneedsconsent"]
     },
-    "would_change": "A Missouri DAO or DUNA statute that banks, lenders and title insurers accept, with no minimum membership a small village could fall below.",
+    "would_change": "A DAO or DUNA statute where the land lies, in Uruguay, New Zealand or Missouri, that banks, lenders, notaries, land registries and title insurers accept, with no minimum membership a small village could fall below. This review found none: Uruguay's 2024 virtual asset law regulates providers and securities recorded on a ledger, not organisations.",
+    "changed": "With Uruguay the first choice since 2026-12-01, the answer now names the conventional entities in each country rather than Missouri's alone, and says why a Wyoming entity would not fit abroad: Uruguay's land law does not name it as a holder of rural land, and New Zealand's overseas investment rules can treat it as an overseas person. Uruguay's 2024 virtual asset law was read and changes nothing, and New Zealand's electronic signature law gives signed records effect inside an ordinary company. The Wyoming reasons are unchanged.",
     "link": { "href": "/research/legal-governance", "label": "Legal and governance research" }
   }
 ]

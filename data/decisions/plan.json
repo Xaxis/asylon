@@ -98,33 +98,33 @@
     "id": "plan-financing",
     "area": "plan",
     "question": "How should the village be paid for?",
-    "recommendation": "Mostly from members' own capital, held in escrow until the checks pass, with the cooperative borrowing as a whole from a cooperative or community lender and each cluster built complete. Before the checks pass, only a small, agreed founding fund is at risk; capital released from escrow is then at risk until the village is built, and members may have to guarantee the construction loan. A securities lawyer approves how the circle takes money before it takes any.",
-    "verdict": "changed",
-    "reviewed": "2026-11-30",
+    "recommendation": "Mostly from members' own capital, held in escrow until the checks pass, with each cluster built complete. Before the checks pass, only a small, agreed founding fund is at risk; capital released from escrow is then at risk until the village is built. In Uruguay members' savings, or their work on the build, make up their shares in the housing co-operative, homes are provided at cost, and the state's housing loans are not counted on, because every member would have to meet their income caps. In New Zealand the co-operative company repays shares at no more than their nominal value, so the money a household puts into its home comes back under the buyback formula in its licence. In the United States the cooperative borrows as a whole from a cooperative or community lender, and members may have to guarantee the construction loan. No lender has yet confirmed terms in any of the three, and a lawyer approves how the circle takes money before it takes any.",
+    "verdict": "refined",
+    "reviewed": "2026-12-01",
     "why": [
       {
-        "text": "In 2025 the median US family's net worth was $215,900, homeowners' $458,900 and renters' $10,600, and a homeowner's median net housing value was $230,000. Most members would have to pay by selling a home.",
+        "text": "In 2025 the median US family's net worth was $215,900, homeowners' $458,900 and renters' $10,600, and a homeowner's median net housing value was $230,000. Most members from the United States would have to pay by selling a home.",
         "sources": ["fed2026scf"]
       },
       {
-        "text": "A self-developing cohousing group borrowed about 80% of its build on a construction loan its members guaranteed, and each household's 20% equity was at risk until the project was finished.",
-        "sources": ["salmon2016quimper"]
+        "text": "In Uruguay a housing co-operative's shares are made of members' prior savings or their work on the build, by the method it adopts, plus what they repay on its loan, and to borrow under the state's housing programmes every member must meet the lender's income caps. In the agrarian co-operative that buys the land, a leaving member's capital comes back at nominal or adjusted value, and its statutes may cap repayments at 5 percent of paid-in capital a year.",
+        "sources": ["impo2008ley18407uy"]
       },
       {
-        "text": "That group was told that selling memberships in an organisation that will build homes is selling a security, and the route open to it limited its sales to residents of its own state.",
-        "sources": ["salmon2016quimper"]
+        "text": "In New Zealand a co-operative company pays a member who surrenders shares no more than their nominal value or the amount paid up, as an unsecured debt, so a household's money in its house has to come back under a separate contract.",
+        "sources": ["nzleg1996cca"]
       },
       {
-        "text": "At Earthaven, in the North Carolina mountains, bank loans are not usually available, so members use their savings or personal loans, build small, or build over years.",
-        "sources": ["earthaven2026costs"]
+        "text": "In the United States a self-developing cohousing group borrowed about 80% of its build on a construction loan its members guaranteed, each household's 20% equity was at risk until the project was finished, and it was told that selling memberships in an organisation that will build homes is selling a security. At Earthaven, in the North Carolina mountains, bank loans are not usually available, so members use their savings or personal loans, build small, or build over years.",
+        "sources": ["salmon2016quimper", "earthaven2026costs"]
       }
     ],
     "alternative": {
-      "text": "Count on ordinary loans for each member's share, as in an established city cooperative. Fannie Mae buys such loans only where co-op sales are common and the project is complete and not still being built in phases, and the National Cooperative Bank names no rural product.",
-      "sources": ["fanniemae2026coopproject", "ncb2026housing"]
+      "text": "Count on ordinary loans for each household's share, as in an established city cooperative. In Uruguay and New Zealand a household holds a right of use or a licence rather than a title, since rural land there cannot be divided into house lots without a recategorisation or a subdivision consent, and no lender has been asked whether it would lend against either. In the United States, Fannie Mae buys such loans only where co-op sales are common and the project is complete and not still being built in phases, and the National Cooperative Bank names no rural product.",
+      "sources": ["impo2008ley18308uy", "nzleg1991rma", "fanniemae2026coopproject", "ncb2026housing"]
     },
-    "would_change": "A cooperative or community lender confirming in writing that it would finance a first, phased, rural cooperative on a land trust lease, on terms members can carry.",
-    "changed": "The plan used to promise land bought with money that was never at risk, and said nothing about paying for the build. It now names where the money comes from, says plainly that only the founding fund is at risk before the checks pass and that released capital is at risk until the village is built, builds each cluster complete so it can be financed on its own, and puts a securities lawyer before any money moves.",
+    "would_change": "A lender confirming in writing that it would finance a first, phased, rural village on terms members can carry: in Uruguay, one lending to the co-operatives outside the state's income-capped programmes; in New Zealand, one lending to the co-operative company; in the United States, a cooperative or community lender lending to a cooperative on a land trust lease.",
+    "changed": "Now that Uruguay is the first choice, the decision says how money is put in, borrowed and returned in each country. Members' capital in escrow and clusters built complete hold everywhere; Uruguay's state housing loans are not counted on, because every member must meet their income caps, and in New Zealand a household's money in its home comes back through its licence, not its shares. The review before replaced a promise of land bought with money never at risk, named where the money comes from, built each cluster complete so it can be financed on its own, and put a securities lawyer before any money moves.",
     "link": { "href": "/roadmap", "label": "The roadmap and its costs" }
   },
   {

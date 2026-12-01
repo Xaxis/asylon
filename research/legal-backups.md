@@ -1,10 +1,14 @@
-# Legal structure for the backup sites: Uruguay and New Zealand
+# Legal structure in Uruguay and New Zealand
 
-Research track: legal. Current as of 2026-11-30.
+Research track: legal. Current as of 2026-11-30. Written when both were backups; since 2026-12-01
+Uruguay's Lavalleja hills are the first choice, New Zealand's West Coast a backup and the Missouri
+Ozarks the fallback ([primary review](sites/primary-review.md)). Where the body below says "either
+backup country", read Uruguay and New Zealand. Sections 2.12 and 3.11, on how the village may
+choose its members in each country, were added on 2026-12-01.
 
-This is research, not legal advice. It does for the two backup regions, Uruguay's Lavalleja sierras
-(`uy-sierras`: Minas, Solís de Mataojo, Villa Serrana) and New Zealand's West Coast (`nz-west-coast`:
-the Grey valley), what `research/legal-governance.md` does for a US site: it maps the vehicles that
+This is research, not legal advice. It does for two regions outside the United States, Uruguay's
+Lavalleja sierras (`uy-sierras`: Minas, Solís de Mataojo, Villa Serrana) and New Zealand's West Coast
+(`nz-west-coast`: the Grey valley), what `research/legal-governance.md` does for a US site: it maps the vehicles that
 can hold land for 10 to 100 people and govern by consent, shows how planning law limits what can be
 built, and says where a local lawyer has to decide. Laws are as found in 2026-11; every source is
 dated in `research/sources/legal-backups.json`. Costs are in `data/inputs/legal-intl.json`, in local
@@ -332,6 +336,66 @@ statutes and every documento de uso y goce.
    and start residence applications for members who will live there
    [@gubuy2026residenciapermanenteuy].
 
+### 2.12 Choosing members
+
+Read on 2026-12-01 for the application process, in which anyone can sign up and members are
+approved on written criteria. In Uruguay the rules are in the co-operatives law itself; the US
+answer is in `legal-governance.md`, section 6.7.
+
+- **Entry is free, on conditions that follow from the purpose.** The statutes must set the
+  conditions of entry (art. 15), and "el ingreso es libre pero podrá ser supeditado a las
+  condiciones derivadas del objeto social" (art. 18) [@impo2008ley18407uy]. The principles, open
+  membership among them, carry the meaning universal co-operativism gives them (art. 7)
+  [@impo2008ley18407uy]. The International Cooperative Alliance states that meaning as open "to all
+  persons able to use their services and willing to accept the responsibilities of membership,
+  without gender, social, racial, political or religious discrimination" [@ica1995identity].
+- **What may not count.** Co-operatives must be neutral in political, religious and philosophical
+  matters and may not discriminate by nationality, social class, race or gender (art. 8), and every
+  member takes part in all activities without discrimination (art. 22) [@impo2008ley18407uy].
+  Ley 17.817 defines discrimination as any distinction, exclusion or preference based on race, skin
+  colour, religion, national or ethnic origin, disability, appearance, gender, or sexual orientation
+  and identity (art. 2). It sets up a national commission that takes complaints and can go to court,
+  but gives no civil remedy of its own [@impo2004ley17817uy].
+- **Who decides.** Founders become members by signing the founding act; later members by decision
+  of the board (Consejo Directivo), appealable to the general assembly (art. 19) or, where the
+  statutes create one, to an appeals committee elected by secret ballot, whose members step aside
+  when related to the applicant (art. 42). The board is elected from the members (art. 36)
+  [@impo2008ley18407uy]. The founder and stewards can take in applications, check them and
+  recommend; the decision is the elected board's, with the members as the appeal.
+- **Conditions the law supplies.** An agrarian member must do the agrarian work the statutes
+  require (art. 110). A housing member must live in the home with their family and may not rent it
+  out (art. 136). Self-build and mutual aid work is valued into the member's share (art. 124), so a
+  household can pay part of its way in work. A couple, married or in a concubinary union "con
+  independencia de su género y estado civil", holds one membership jointly (art. 119), and housing
+  statutes must state how homes are allocated (art. 120) [@impo2008ley18407uy].
+- **The provisional year.** Before a home is allocated, the board may exclude a member after hearing
+  them, subject to appeal and to confirmation by two thirds of the assembly; after allocation,
+  exclusion takes a court (art. 140) [@impo2008ley18407uy]. A trial year therefore has to end before
+  a household's home is allocated. The law names no provisional class of member; whether statutes
+  can create one is for the notary.
+
+**What this means for the application process in Uruguay:**
+
+1. **Lawful** as conditions of entry written into the statutes: accepting the statutes and the
+   charter's rules of conduct; the farm work the agrarian statutes require; living in the home;
+   paying the share at cost, or doing the mutual aid work that is valued into it; and taking part in
+   the co-operative's activities, which the law already makes a duty (art. 21)
+   [@impo2008ley18407uy]. Members who are adult natural persons also suit the land law (section 2.6).
+2. **Not lawful:** any preference or refusal by nationality, social class, race, gender, sexual
+   orientation or identity, religion, national or ethnic origin, disability or appearance; any test
+   of political, religious or philosophical belief, which includes agreeing with the village's view
+   of AI or of Bitcoin; and asking for wealth beyond what the share at cost needs
+   [@impo2008ley18407uy] [@impo2004ley17817uy]. The charter can bind members to rules of conduct; it
+   cannot screen their opinions.
+3. **Unsettled, for the lawyer:** whether skills the village needs may rank applicants when there
+   are more of them than homes; whether the statutes can create a provisional class of member; and
+   whether requiring members to accept the charter's stated values strays into philosophy.
+4. **The board decides,** with appeal to the members. The charter's membership circle can prepare
+   the decision, and every refusal names the condition it rests on and why, as in the US design.
+5. **Review:** a Uruguayan lawyer and the notary who drafts the statutes, before the first
+   admission. The national registry then checks the statutes' legality when it registers the
+   co-operative (art. 13) [@impo2008ley18407uy].
+
 ## 3. New Zealand (the West Coast)
 
 The second backup since the re-check of 2026-11-30 is New Zealand's West Coast (`nz-west-coast`: the
@@ -521,6 +585,56 @@ whole holding to the co-operative for 35 years or less, at the cost of a second 
 3. Have a New Zealand lawyer draft the constitution, the licence and its buyback formula, and check
    the tenancy and retirement village exclusions, then incorporate and register the co-operative
    company [@nzleg1996cca] [@nzleg1986rta] [@nzleg2003rva] [@nzco2026fees].
+
+### 3.11 Choosing members
+
+Read on 2026-12-01, from the Human Rights Act 1993 as consolidated to 2024-07-01.
+
+- **The Act reaches the co-operative's homes.** It is unlawful to refuse or fail to dispose of an
+  interest in land or residential accommodation, to offer it on less favourable terms, to deny
+  anyone the right to occupy it, or to end that right, by reason of a prohibited ground (s 53)
+  [@nzleg1993hra]. A licence to occupy tied to a member's shares (section 3.4) is a right to occupy
+  residential accommodation, so this rule governs admissions even though the tenancy Act does not
+  apply. The rule on goods and services leaves out access to club membership (s 44(4)); the rule on
+  land and housing has no such exception [@nzleg1993hra].
+- **The prohibited grounds are wider than in the United States:** sex, marital status, religious
+  belief, ethical belief (the lack of a religious belief), colour, race, ethnic or national origins
+  including nationality or citizenship, disability, age from 16, political opinion including the
+  lack of one, employment status (being unemployed or on a benefit or ACC), family status (caring
+  for children or dependants or not, or being married to or related to a particular person), and
+  sexual orientation (s 21) [@nzleg1993hra].
+- **Indirect effects and advertising.** A neutral condition that treats people differently on a
+  prohibited ground in effect is unlawful unless good reason is shown (s 65); a notice that could
+  reasonably be read as intending to discriminate is itself unlawful (s 67); and what a steward does
+  for the co-operative counts as the co-operative's act (s 68) [@nzleg1993hra].
+- **The exceptions are narrow.** Accommodation shared with the person disposing of it (s 54), which
+  covers a household taking a lodger into its own home but not the co-operative admitting a
+  household; hostels and establishments, such as a club, religious institution or retirement
+  village, that house only people of one sex, marital status, religious or ethical belief,
+  disability or age group (s 55), which a secular village of all ages is not; and a disability, an
+  infection included, whose risk of harm it is not reasonable to take and that reasonable measures
+  cannot bring to a normal level (s 56) [@nzleg1993hra]. That last exception is the footing for the
+  village's quarantine rules, applied case by case. An act authorised or required by an enactment
+  or otherwise by law is not unlawful under the Act (s 21B) [@nzleg1993hra].
+
+**What this means for the application process in New Zealand:**
+
+1. **Lawful in principle:** accepting the constitution and the charter's rules of conduct;
+   participation and work hours; paying the share and dues; and conduct that bears on others'
+   safety, judged case by case. A work or skills criterion that falls harder on older or disabled
+   applicants needs good reason (s 65), and duties must adjust for a disability where that is
+   reasonable [@nzleg1993hra].
+2. **Not lawful:** choosing or refusing by age, marital or family status (whether a household has
+   children included), political opinion, religious or ethical belief, employment status,
+   nationality or citizenship, or any other ground in s 21. Ability to pay is judged from the money
+   a household has, never from whether its members are in work or on a benefit [@nzleg1993hra].
+3. **Unsettled, for a New Zealand lawyer:** whether requiring members to accept the charter's stated
+   values tests their political opinion; and whether the co-operative may refuse people who are
+   neither citizens nor ordinarily resident in order to stay under the 25 percent overseas line
+   (section 3.5), since the Act counts citizenship as a ground and the overseas investment rules
+   require consent, not refusal [@nzleg1993hra] [@linz2026whoneedsconsent].
+4. **Review:** a New Zealand lawyer reviews the constitution, the application process and the
+   public sign-up page before the first admission.
 
 ## 4. New South Wales (the former backup)
 
@@ -809,6 +923,12 @@ What a lawyer must answer, and what could stop the plan.
     custodian as agent solve it [@cth2026dafaact]?
 13. How should a member's equity in a home they paid for be returned on exit, given the National
     Law's limits on distributions [@nswft2026coopabout]?
+14. In Uruguay, may the statutes rank applicants by skills the village needs, create a provisional
+    class of member, and require acceptance of the charter's values, given the duty of political,
+    religious and philosophical neutrality (section 2.12) [@impo2008ley18407uy]?
+15. In New Zealand, does requiring acceptance of the charter test political opinion, and may the
+    co-operative refuse applicants who are neither citizens nor ordinarily resident to stay under
+    the overseas investment line (section 3.11) [@nzleg1993hra] [@linz2026whoneedsconsent]?
 
 ---
 
@@ -823,4 +943,7 @@ so its Acts were read through Internet Archive captures of their consolidated ve
 in the bibliography. Not opened for New Zealand: the Companies Act 1993 itself, the Unit Titles,
 Land Transfer and Income Tax Acts, the AML/CFT Act's own text, financial service provider
 registration, the planning legislation that replaces the Resource Management Act, and any lawyers'
-fee schedule.
+fee schedule. For choosing members (sections 2.12 and 3.11, 2026-12-01), not opened: Decreto
+152/006, which regulates Ley 17.817; Uruguay's disability law; any Uruguayan court decision on
+co-operative admissions; the Human Rights Commission's guidance; and any amendment to the Human
+Rights Act after the capture of 2025-11-21.
