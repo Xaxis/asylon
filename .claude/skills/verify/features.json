@@ -85,7 +85,9 @@
       "reach": "GET http://localhost:4610/data/[file]",
       "area": "data",
       "tests": [
+        "site/test/lab.test.ts",
         "model/test/capacity.test.ts",
+        "model/test/household.test.ts",
         "model/test/parcel.test.ts"
       ]
     },
@@ -519,6 +521,14 @@
       "entry": "site/app/(portal)/signin/page.tsx",
       "reach": "http://localhost:4610/signin",
       "area": "signin",
+      "tests": []
+    },
+    {
+      "id": "page:/summary",
+      "kind": "page",
+      "entry": "site/app/(site)/summary/page.tsx",
+      "reach": "http://localhost:4610/summary",
+      "area": "summary",
       "tests": []
     },
     {

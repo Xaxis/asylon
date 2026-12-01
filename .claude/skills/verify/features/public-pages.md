@@ -2,7 +2,7 @@
 
 What anyone can read without signing in: the threats, the village and its costs, the path, the charter and the research.
 
-<!-- covers: page:/, page:/join, page:/privacy, page:/research, page:/research/[...slug], page:/threats, page:/threats/[id], page:/village, page:/roadmap, page:/roadmap/phase-0, page:/charter, page:/charter/[doc], page:/decisions, api:GET /data/[file], api:GET /terrain/contours.svg -->
+<!-- covers: page:/, page:/join, page:/privacy, page:/research, page:/research/[...slug], page:/threats, page:/threats/[id], page:/village, page:/roadmap, page:/roadmap/phase-0, page:/charter, page:/charter/[doc], page:/decisions, page:/summary, api:GET /data/[file], api:GET /terrain/contours.svg -->
 
 ## Sub-features
 
@@ -17,12 +17,13 @@ What anyone can read without signing in: the threats, the village and its costs,
 - charter: the three layers (the land trust's sale bar described as hard to beat, not impossible), the latest `agreements/charter/v<n>.md` (draft 2: written admission criteria every blocking objection must name, ancestry, the founding money order), and `/charter/code-of-conduct`, `/charter/letter-of-intent` (the charter itself is not under `/charter/<doc>`; that is a 404 by design).
 - research: the reader for every `research/**/*.md`, with citations resolved to `research/sources/*.json`.
 - decisions: every main recommendation as last re-examined, from `data/decisions/<track>.json` (one file per research track, merged by `site/lib/decisions.ts`, contract in `data/SCHEMA.md`): a tally by verdict (changed, refined, stands), jump links by area, a card per decision with what changed, and a `<details>` with the reasons, the strongest alternative and what would change it, cited; the sources listed at the foot. `check:data` validates every entry (area, verdict, one to four cited reasons, a cited alternative, `changed` unless it stands, a site path).
+- summary: the owner's one-page summary the brief asks for (`site/app/(site)/summary/page.tsx`): the chosen region and its first three reasons with the two backups (`choice()`), the money summary strip and each phase's timing, the three risks (the people, from the precedents sources; the money and approvals, with `householdTotal()` beside the SCF median; what no parcel fixes, the primary's first `against` claim and the threats of severity 4 or more a village cannot touch), and what to decide next (Phase 1's first four checklist steps, then the primary region's `next`). Nothing in it is typed: change the data and it follows.
 - data: the downloads listed in `site/lib/downloads.ts`, served by `/data/[file]` and listed on `/research`: threats.json, sources.json, regions.csv, sites.json, targets.csv, plan.json, costs.csv, contracts.json. Repository files are served byte for byte.
 
 ## How to reach it
 
 - Nav: Threats, Location, Village, Roadmap, Charter, Treasury, Research; footer for Join, Privacy, Phase 0 checklist, Decisions; the Research page's head links to Decisions.
-- URLs: `/`, `/threats`, `/threats/ai-labor-displacement`, `/village`, `/roadmap`, `/roadmap/phase-0`, `/charter`, `/charter/code-of-conduct`, `/research`, `/research/site-redteam`, `/research/village`, `/decisions`, `/join`, `/privacy`, `/data/threats.json`.
+- URLs: `/`, `/threats`, `/threats/ai-labor-displacement`, `/village`, `/roadmap`, `/roadmap/phase-0`, `/charter`, `/charter/code-of-conduct`, `/research`, `/research/site-redteam`, `/research/village`, `/decisions`, `/summary`, `/join`, `/privacy`, `/data/threats.json`. The README links `/summary` as the owner's summary.
 
 ## How to check it
 
@@ -32,7 +33,7 @@ Runtime:
 
 ```sh
 B=http://localhost:4610
-for u in / /threats /threats/ai-labor-displacement /village /roadmap /roadmap/phase-0 /charter /charter/code-of-conduct /research /research/site-redteam /decisions /join /privacy; do curl -s -o /dev/null -w "%{http_code} $u\n" $B$u; done
+for u in / /threats /threats/ai-labor-displacement /village /roadmap /roadmap/phase-0 /charter /charter/code-of-conduct /research /research/site-redteam /decisions /summary /join /privacy; do curl -s -o /dev/null -w "%{http_code} $u\n" $B$u; done
 curl -s $B/ | sed 's/<!-- -->//g' | grep -o 'Chosen · [^<]*' | sort -u   # the chosen region on Home
 curl -s $B/roadmap | grep -o 'Growing to 100 takes it to [^(]*' | sort -u   # phase costs from the model
 curl -s $B/roadmap | sed 's/<!-- -->//g' | grep -o 'class="eyebrow">Phase [0-9] · [^<]*'   # timing added up from the phases' months
@@ -53,7 +54,7 @@ node .claude/skills/verify/scripts/scene.mjs $B/village "canvas.calc-canvas.read
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B/terrain/contours.svg
 ```
 
-Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure and `pays in all about $359k to $373k` (or whatever the model now gives), `/join` shows a founding fund range, one full path and the Phase 0 target sentence, the charter reads `Draft 2, for discussion` with `ancestry` at least once, Phase 3's eyebrow ends `ending 7 to 17.5 years from the start. 100 may take decades` (or whatever the months now add to) and the water gate reads `15 service connections or 25 people`; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats` and every other download is `200` with `application/json` or `text/csv`; the threat page shows its three new sections, both neighbours and links into the village write-up; shots prints `"ok":true`.
+Proves it when: every line is `200`; `/summary` names the primary region and both backups, shows the six money figures and `pays in all about`, three numbered risks and the Phase 1 steps; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure and `pays in all about $359k to $373k` (or whatever the model now gives), `/join` shows a founding fund range, one full path and the Phase 0 target sentence, the charter reads `Draft 2, for discussion` with `ancestry` at least once, Phase 3's eyebrow ends `ending 7 to 17.5 years from the start. 100 may take decades` (or whatever the months now add to) and the water gate reads `15 service connections or 25 people`; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats` and every other download is `200` with `application/json` or `text/csv`; the threat page shows its three new sections, both neighbours and links into the village write-up; shots prints `"ok":true`.
 
 ## Gotchas
 

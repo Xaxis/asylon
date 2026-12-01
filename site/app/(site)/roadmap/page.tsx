@@ -8,8 +8,7 @@ import { SourceList } from "@/components/SourceList";
 import { contracts } from "@/lib/agreements";
 import { usd } from "@/lib/format";
 import { siteData } from "@/lib/location";
-import { moneyPath } from "@/lib/money";
-import { readJson } from "@/lib/repo";
+import { householdTotal, moneyPath, scf } from "@/lib/money";
 import { roadmap } from "@/lib/roadmap";
 import { villageData } from "@/lib/village";
 import styles from "./roadmap.module.css";
@@ -72,14 +71,6 @@ function PhaseCost({
   );
 }
 
-/** The Federal Reserve's medians for US families (data/inputs/economy.json, `scf_*`). */
-const scf = (id: string): number => {
-  const e = readJson<{ id: string; value: number }[]>("data/inputs/economy.json").find(
-    (x) => x.id === id,
-  );
-  if (typeof e?.value !== "number") throw new Error(`economy.json has no ${id}`);
-  return e.value;
-};
 const times = (a: number, b: number) =>
   `${(a / b).toLocaleString("en-US", { maximumFractionDigits: 1 })} times`;
 
@@ -90,10 +81,9 @@ const times = (a: number, b: number) =>
  */
 function Afford() {
   const m = moneyPath();
-  const parts = (["founding_fund", "land", "build_first"] as const).map((id) => m.figures[id]);
-  if (parts.some((f) => !f)) return null;
-  const lo = parts.reduce((a, f) => a + (f?.most.value ?? 0), 0);
-  const hi = parts.reduce((a, f) => a + (f?.fewest.value ?? 0), 0);
+  const total = householdTotal(m);
+  if (!total) return null;
+  const [lo, hi] = total;
   const all = scf("scf_median_net_worth_usd");
   const owner = scf("scf_median_net_worth_owner_usd");
   const equity = scf("scf_median_owner_net_housing_usd");
