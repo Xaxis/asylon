@@ -721,6 +721,40 @@ for (const t of money?.terms ?? [])
         "a LINZ square must name the survey, its licensor and host, CC BY 4.0 and the change",
       );
     if (!text(meta.place)) fail(where, "needs a place in words");
+    // The land cover and the land around the square (data/SCHEMA.md): WorldCover's classes and its
+    // notice, the ring's sources and the Copernicus notice wherever the ring uses GLO-30, and a
+    // .land.bin of exactly the size the two grids need.
+    const { land, ring } = meta as {
+      land?: { source: string; attribution: string; classes: number[] };
+      ring?: { n: number; sources: string[]; attribution: string | null };
+    };
+    if (!land || !ring) {
+      fail(where, "needs land and ring; run node scripts/geo-terrain.ts");
+      continue;
+    }
+    if (!sources.has(land.source))
+      fail(where, `land source ${land.source} is not in research/sources`);
+    if (
+      !/^© ESA WorldCover project 2021 \/ Contains modified Copernicus Sentinel data \(2021\) processed by ESA WorldCover consortium$/.test(
+        land.attribution ?? "",
+      )
+    )
+      fail(where, "the land cover needs WorldCover's attribution notice");
+    if (String(land.classes) !== "0,10,20,30,40,50,60,70,80,90,95,100")
+      fail(where, "land classes must be WorldCover's codes in order");
+    for (const s of ring.sources ?? [])
+      if (!sources.has(s)) fail(where, `ring source ${s} is not in research/sources`);
+    if (
+      ring.sources?.includes("copernicus2026glo30") &&
+      !ring.attribution?.startsWith("produced using Copernicus")
+    )
+      fail(where, "a ring from Copernicus needs the licence notice in its attribution");
+    const landBin = `${join(dir, r.id)}.land.bin`;
+    const size =
+      Math.ceil((meta.n * meta.n) / 2) + ring.n * ring.n * 2 + Math.ceil((ring.n * ring.n) / 2);
+    if (!existsSync(landBin)) fail(where, "no .land.bin");
+    else if (statSync(landBin).size !== size)
+      fail(where, `.land.bin is not ${size} bytes (land cover, ring heights, ring land cover)`);
   }
 }
 

@@ -16,7 +16,14 @@
  * surface model at 30 m that includes trees and buildings, read as cloud-optimized GeoTIFF tiles
  * from its public bucket and resampled to the same grid).
  *
- * Writes site/public/terrain/<region id>.bin (heights, then flow) and .json, and index.json.
+ * Land cover: ESA WorldCover 10 m 2021 v200 everywhere, the class most of its pixels in each cell
+ * have. The land around: a coarser ring about 18 km across, 150 m cells, centred on the square, its
+ * heights from 3DEP in the United States and Copernicus GLO-30 elsewhere (each cell the mean of the
+ * finer heights in it), and its land cover from WorldCover, so the scene can show the country the
+ * village sits in.
+ *
+ * Writes site/public/terrain/<region id>.bin (heights, then flow), .land.bin (land cover, then the
+ * ring's heights and land cover) and .json, and index.json.
  *
  *   node scripts/geo-terrain.ts [--only id,id]
  */
@@ -39,11 +46,26 @@ const COP = "https://copernicus-dem-30m.s3.amazonaws.com";
 // asks for "a ridge or bench above the hollow floors").
 const BENCH_CELLS = Math.round(330 / CELL_M);
 const ABOVE_CREEK_M = 12;
+// A village is drawn on open land: at most this share of the bench may be water or built-up in
+// WorldCover (a road, a farmstead or a pond may be on it; a town or a shore may not).
+const OPEN_MAX = 0.1;
 const OUT = join(ROOT, "site", "public", "terrain");
 // The notice the Copernicus DEM licence asks for wherever GLO-30 data is adapted or modified
 // (research/sources/parcel.json, copernicus2026glo30).
 const COP_NOTICE =
   "produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved";
+// The land around the square: RING cells a side of RING_CELL_M, centred on the square, so the
+// square's edges fall on ring cell centres (2400 m is 16 ring cells).
+const RING = 121;
+const RING_CELL_M = 150;
+// ESA WorldCover 10 m 2021 v200 (research/sources/parcel.json, esa2026worldcover): 3 by 3 degree
+// cloud-optimised tiles named by their south-west corner, under CC BY 4.0, with the attribution its
+// user manual asks for wherever it is a layer in a published map.
+const WC = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map";
+const WC_NOTICE =
+  "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium";
+/** WorldCover's class codes in the order the files store them, four bits a cell; 0 is no data. */
+const WC_CLASSES = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100];
 
 // Servers in Uruguay answer slower than the default 250 ms a connection attempt is given.
 setDefaultAutoSelectFamilyAttemptTimeout(5000);
@@ -59,10 +81,13 @@ const ideNotice = (sheets: string[]) =>
 type Bbox = [number, number, number, number]; // west, south, east, north
 type Dem = { heights: Float32Array; source: string };
 
-/** The 3DEP bare-earth heights over `bbox`, N by N, row 0 north. Cached in data/raw/cache. */
-async function usgs(bbox: Bbox, name: string): Promise<Dem> {
-  const url = `${EXPORT}?bbox=${bbox.join(",")}&bboxSR=4326&imageSR=4326&size=${N},${N}&format=tiff&pixelType=F32&noData=-9999&interpolation=RSP_BilinearInterpolation&f=image`;
-  const file = join(CACHE, `3dep-${name}-${N}.tif`);
+/**
+ * The 3DEP bare-earth heights over `bbox`, n by n, row 0 north; -9999 where 3DEP has none (outside
+ * the United States). Cached in data/raw/cache.
+ */
+async function usgs(bbox: Bbox, name: string, n = N): Promise<Dem> {
+  const url = `${EXPORT}?bbox=${bbox.join(",")}&bboxSR=4326&imageSR=4326&size=${n},${n}&format=tiff&pixelType=F32&noData=-9999&interpolation=RSP_BilinearInterpolation&f=image`;
+  const file = join(CACHE, `3dep-${name}-${n}.tif`);
   let buf: ArrayBuffer;
   try {
     buf = (await readFile(file)).buffer as ArrayBuffer;
@@ -73,7 +98,7 @@ async function usgs(bbox: Bbox, name: string): Promise<Dem> {
   }
   const image = await (await fromArrayBuffer(buf)).getImage();
   const [raster] = (await image.readRasters()) as unknown as Float32Array[];
-  if (!raster || raster.length !== N * N) throw new Error(`3DEP returned an unexpected raster`);
+  if (!raster || raster.length !== n * n) throw new Error(`3DEP returned an unexpected raster`);
   return { heights: Float32Array.from(raster), source: "usgs2026_3dep" };
 }
 
@@ -390,15 +415,17 @@ async function linz(bbox: Bbox, name: string, id: string): Promise<Dem & { notic
 }
 
 /**
- * The Copernicus GLO-30 heights over `bbox`, bilinear onto the N by N grid, row 0 north. Reads only
- * the window it needs from each tile the square touches; the result is cached in data/raw/cache.
+ * The Copernicus GLO-30 heights over `bbox`, bilinear onto the n by n grid, row 0 north; with `sub`
+ * above 1, each cell is the mean of sub by sub points spread over it (about the mean of the 30 m
+ * pixels in a coarse cell). Reads only the window it needs from each tile the square touches; the
+ * result is cached in data/raw/cache.
  */
-async function copernicus(bbox: Bbox, name: string): Promise<Dem> {
-  const file = join(CACHE, `cop30-${name}-${N}.f32`);
+async function copernicus(bbox: Bbox, name: string, n = N, sub = 1): Promise<Dem> {
+  const file = join(CACHE, `cop30-${name}-${n}.f32`);
   if (existsSync(file)) {
     const b = await readFile(file);
     return {
-      heights: new Float32Array(b.buffer, b.byteOffset, N * N).slice(),
+      heights: new Float32Array(b.buffer, b.byteOffset, n * n).slice(),
       source: "copernicus2026glo30",
     };
   }
@@ -468,16 +495,131 @@ async function copernicus(bbox: Bbox, name: string): Promise<Dem> {
       v(ix + 1, iy + 1) * tx * ty
     );
   };
-  const heights = new Float32Array(N * N);
-  for (let r = 0; r < N; r++)
-    for (let c = 0; c < N; c++) {
-      const lat = north - ((r + 0.5) / N) * (north - south);
-      const lon = west + ((c + 0.5) / N) * (east - west);
-      heights[r * N + c] = at(lat, lon);
+  const heights = new Float32Array(n * n);
+  for (let r = 0; r < n; r++)
+    for (let c = 0; c < n; c++) {
+      let sum = 0;
+      for (let sy = 0; sy < sub; sy++)
+        for (let sx = 0; sx < sub; sx++) {
+          const lat = north - ((r + (sy + 0.5) / sub) / n) * (north - south);
+          const lon = west + ((c + (sx + 0.5) / sub) / n) * (east - west);
+          sum += at(lat, lon);
+        }
+      heights[r * n + c] = sum / (sub * sub);
     }
   await mkdir(CACHE, { recursive: true });
   await writeFile(file, Buffer.from(heights.buffer));
   return { heights, source: "copernicus2026glo30" };
+}
+
+/** The WorldCover tile holding a point: 3 degree squares named by their south-west corner. */
+function wcTile(lat: number, lon: number): string {
+  const la = Math.floor(lat / 3) * 3;
+  const lo = Math.floor(lon / 3) * 3;
+  const ns = `${la < 0 ? "S" : "N"}${String(Math.abs(la)).padStart(2, "0")}`;
+  return `${ns}${lo < 0 ? "W" : "E"}${String(Math.abs(lo)).padStart(3, "0")}`;
+}
+
+/**
+ * The land cover over `bbox` on an n by n grid, row 0 north, as WorldCover class codes: in each
+ * cell, the class most of the 10 m pixels whose centres fall in it have (a tie goes to the lower
+ * code). Reads only the window it needs from each tile the box touches. ESA publishes tiles only
+ * over land, so a cell under a tile it did not publish is open water (80). Cached.
+ */
+async function worldcover(bbox: Bbox, n: number, file: string): Promise<Uint8Array> {
+  if (existsSync(file)) return new Uint8Array(await readFile(file));
+  const [west, south, east, north] = bbox;
+  const K = WC_CLASSES.length;
+  const slot = new Uint8Array(256);
+  WC_CLASSES.forEach((code, k) => {
+    slot[code] = k;
+  });
+  const counts = new Uint32Array(n * n * K);
+  const missing = new Set<string>();
+  for (let la = Math.floor(south / 3) * 3; la <= north; la += 3)
+    for (let lo = Math.floor(west / 3) * 3; lo <= east; lo += 3) {
+      const tile = wcTile(la, lo);
+      let image: Image;
+      try {
+        const url = `${WC}/ESA_WorldCover_10m_2021_v200_${tile}_Map.tif`;
+        image = await (await fromUrl(url)).getImage();
+      } catch (e) {
+        if (e instanceof Error && /404|403/.test(e.message)) {
+          missing.add(tile);
+          continue;
+        }
+        throw e;
+      }
+      const [bx0, , , by1] = image.getBoundingBox();
+      const [res] = image.getResolution();
+      if (bx0 === undefined || by1 === undefined || !res)
+        throw new Error(`${tile}: no georeferencing`);
+      const [W, H] = [image.getWidth(), image.getHeight()];
+      const x0 = Math.max(0, Math.floor((west - bx0) / res));
+      const x1 = Math.min(W, Math.ceil((east - bx0) / res));
+      const y0 = Math.max(0, Math.floor((by1 - north) / res));
+      const y1 = Math.min(H, Math.ceil((by1 - south) / res));
+      if (x1 <= x0 || y1 <= y0) continue;
+      const [data] = (await image.readRasters({
+        window: [x0, y0, x1, y1],
+      })) as unknown as Uint8Array[];
+      if (!data) throw new Error(`${tile}: no raster`);
+      const w = x1 - x0;
+      for (let y = y0; y < y1; y++) {
+        const r = Math.floor(((north - (by1 - (y + 0.5) * res)) / (north - south)) * n);
+        if (r < 0 || r >= n) continue;
+        for (let x = x0; x < x1; x++) {
+          const c = Math.floor(((bx0 + (x + 0.5) * res - west) / (east - west)) * n);
+          if (c < 0 || c >= n) continue;
+          const k = (r * n + c) * K + (slot[data[(y - y0) * w + (x - x0)] as number] as number);
+          counts[k] = (counts[k] as number) + 1;
+        }
+      }
+    }
+  const out = new Uint8Array(n * n);
+  for (let i = 0; i < n * n; i++) {
+    let best = 0;
+    let most = 0;
+    for (let k = 1; k < K; k++) {
+      const v = counts[i * K + k] as number;
+      if (v > most) {
+        most = v;
+        best = k;
+      }
+    }
+    if (most) {
+      out[i] = WC_CLASSES[best] as number;
+      continue;
+    }
+    const lat = north - ((Math.floor(i / n) + 0.5) / n) * (north - south);
+    const lon = west + (((i % n) + 0.5) / n) * (east - west);
+    if (!missing.has(wcTile(lat, lon)))
+      throw new Error(`WorldCover has no class for cell ${i} of ${file}`);
+    out[i] = 80;
+  }
+  await mkdir(CACHE, { recursive: true });
+  await writeFile(file, out);
+  return out;
+}
+
+/** Each class's share of a grid of WorldCover codes, by code, to three decimals. */
+function shares(codes: Uint8Array): Record<string, number> {
+  const count = new Map<number, number>();
+  for (const v of codes) count.set(v, (count.get(v) ?? 0) + 1);
+  return Object.fromEntries(
+    [...count].map(([code, k]) => [String(code), Math.round((k / codes.length) * 1000) / 1000]),
+  );
+}
+
+/** Class codes packed two a byte, low half first, as indices into WC_CLASSES. */
+function packClasses(codes: Uint8Array): Buffer {
+  const out = Buffer.alloc(Math.ceil(codes.length / 2));
+  codes.forEach((code, i) => {
+    const k = WC_CLASSES.indexOf(code);
+    if (k < 0) throw new Error(`unknown WorldCover class ${code}`);
+    out[i >> 1] = (out[i >> 1] as number) | (k << ((i & 1) * 4));
+  });
+  return out;
 }
 
 /** Traces the creek, finds the bench, and writes the region's terrain files. */
@@ -489,9 +631,12 @@ async function build(
   point: string,
   place: string,
 ) {
-  const dLat = SIDE_M / 2 / M_PER_DEG_LAT;
-  const dLon = SIDE_M / 2 / (M_PER_DEG_LAT * Math.cos((lat * Math.PI) / 180));
-  const bbox: Bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat];
+  const box = (side: number): Bbox => {
+    const dLat = side / 2 / M_PER_DEG_LAT;
+    const dLon = side / 2 / (M_PER_DEG_LAT * Math.cos((lat * Math.PI) / 180));
+    return [lon - dLon, lat - dLat, lon + dLon, lat + dLat];
+  };
+  const bbox = box(SIDE_M);
   // The Ozarks keeps its cache name from before regions were generalised.
   const name = id === "us-mo-ozarks" ? "bryant" : id;
   const dem: Dem & { notice?: string } =
@@ -536,9 +681,13 @@ async function build(
   const creekCells = [...acc.keys()].filter((i) => (acc[i] as number) > maxAcc * 0.05);
   const creekZ = Math.min(...creekCells.map((i) => z[i] as number));
 
-  // The bench: the flattest village-sized square standing high enough above its nearest creek.
-  // Where no square stands that high (flat ground), the flattest square anywhere, and the file
-  // says so.
+  // The land cover of every cell, from WorldCover: the bench keeps off water and built land.
+  const cover = await worldcover(bbox, N, join(CACHE, `worldcover-${name}-${N}.u8`));
+  const taken = (i: number) => cover[i] === 50 || cover[i] === 80;
+
+  // The bench: the flattest village-sized square on open land (no more than OPEN_MAX of it water
+  // or built-up) standing high enough above its nearest creek. Where no square stands that high
+  // (flat ground), the flattest open square anywhere, and the file says so.
   const slope = new Float32Array(N * N);
   for (let y = 1; y < N - 1; y++)
     for (let x = 1; x < N - 1; x++) {
@@ -547,7 +696,7 @@ async function build(
       const gy = ((z[i + N] as number) - (z[i - N] as number)) / (2 * CELL_M);
       slope[i] = Math.hypot(gx, gy);
     }
-  const find = (minAbove: number) => {
+  const find = (minAbove: number, open = true) => {
     let bench = {
       x: 0,
       y: 0,
@@ -561,12 +710,15 @@ async function build(
       for (let x = margin; x < N - BENCH_CELLS - margin; x += 2) {
         let s = 0;
         let h = 0;
+        let used = 0;
         for (let yy = y; yy < y + BENCH_CELLS; yy++)
           for (let xx = x; xx < x + BENCH_CELLS; xx++) {
             s += slope[yy * N + xx] as number;
             h += z[yy * N + xx] as number;
+            if (taken(yy * N + xx)) used++;
           }
         const k = BENCH_CELLS * BENCH_CELLS;
+        if (open && used > OPEN_MAX * k) continue;
         // Height above the nearest stretch of creek: the creek falls across the square, so the
         // lowest point of the whole creek would put an upstream floodplain falsely high.
         const cx = x + BENCH_CELLS / 2;
@@ -592,6 +744,8 @@ async function build(
   let bench = find(ABOVE_CREEK_M);
   const aboveCreek = Number.isFinite(bench.slope);
   if (!aboveCreek) bench = find(Number.NEGATIVE_INFINITY);
+  const open = Number.isFinite(bench.slope);
+  if (!open) bench = find(Number.NEGATIVE_INFINITY, false);
 
   const minZ = Math.min(...z);
   const maxZ = Math.max(...z);
@@ -601,6 +755,42 @@ async function build(
     bin.writeUInt16LE(Math.round(((z[i] as number) - minZ) * 10), i * 2);
   Buffer.from(flow).copy(bin, N * N * 2);
   await writeFile(join(OUT, `${id}.bin`), bin);
+
+  // The land around the square: heights from the national source where it has them (3DEP), else
+  // Copernicus GLO-30, each 150 m cell the mean of the heights in it, and WorldCover's classes.
+  const ringBox = box(RING * RING_CELL_M);
+  const ringName = `${name}-ring`;
+  const ringZ = (
+    country === "US"
+      ? await usgs(ringBox, ringName, RING)
+      : await copernicus(ringBox, ringName, RING, 5)
+  ).heights;
+  const ringSources = [country === "US" ? "usgs2026_3dep" : "copernicus2026glo30"];
+  if (ringZ.some((v) => !(v > -1000))) {
+    // 3DEP stops at the border and the shore; Copernicus fills the cells it has no height for.
+    const cop = (await copernicus(ringBox, ringName, RING, 5)).heights;
+    ringZ.forEach((v, i) => {
+      if (!(v > -1000)) ringZ[i] = cop[i] as number;
+    });
+    ringSources.push("copernicus2026glo30");
+  }
+  const ringCover = await worldcover(
+    ringBox,
+    RING,
+    join(CACHE, `worldcover-${ringName}-${RING}.u8`),
+  );
+  const ringMin = Math.min(...ringZ);
+  const ringMax = Math.max(...ringZ);
+  const ringH = Buffer.alloc(RING * RING * 2);
+  for (let i = 0; i < RING * RING; i++)
+    ringH.writeUInt16LE(Math.round(((ringZ[i] as number) - ringMin) * 10), i * 2);
+  await writeFile(
+    join(OUT, `${id}.land.bin`),
+    Buffer.concat([packClasses(cover), ringH, packClasses(ringCover)]),
+  );
+  const land = shares(cover);
+  const around = shares(ringCover);
+
   await writeJson(join(OUT, `${id}.json`), {
     computed_by: "scripts/geo-terrain.ts",
     region: id,
@@ -608,7 +798,7 @@ async function build(
     attribution,
     point,
     place,
-    note: `Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square ${aboveCreek ? `at least ${ABOVE_CREEK_M} m above the creek` : "in the square (none stands well above a creek here)"}; the village drawn there is illustrative.${source === "copernicus2026glo30" ? " Copernicus GLO-30 is a surface model: heights include trees and buildings." : ""}`,
+    note: `Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square ${open ? `on open land (at most ${OPEN_MAX * 100}% of it water or built-up in WorldCover)` : "of any land (none here is open)"} ${aboveCreek ? `at least ${ABOVE_CREEK_M} m above the creek` : "in the square (none stands well above a creek here)"}; the village drawn there is illustrative.${source === "copernicus2026glo30" ? " Copernicus GLO-30 is a surface model: heights include trees and buildings." : ""}`,
     n: N,
     cell_m: CELL_M,
     min_m: Math.round(minZ * 10) / 10,
@@ -622,10 +812,35 @@ async function build(
       mean_m: Math.round(bench.z * 10) / 10,
       mean_slope: Math.round(bench.slope * 1000) / 1000,
       above_creek: aboveCreek,
+      open_land: open,
+    },
+    land: {
+      source: "esa2026worldcover",
+      attribution: WC_NOTICE,
+      note: `${id}.land.bin holds the square's land cover, a cell in four bits (two a byte, the low half first), each an index into classes, which are ESA WorldCover codes (0 no data, 10 tree cover, 20 shrubland, 30 grassland, 40 cropland, 50 built-up, 60 bare or sparse vegetation, 70 snow and ice, 80 permanent water, 90 herbaceous wetland, 95 mangroves, 100 moss and lichen): the class most of the 10 m pixels in the cell have. Then the ring's heights and its land cover in the same forms. share is each class's part of the square.`,
+      classes: WC_CLASSES,
+      share: land,
+    },
+    ring: {
+      note: `The land around the square: ${RING} by ${RING} cells of ${RING_CELL_M} m centred on it, heights in decimetres above min_m as Uint16 (row 0 is north), each the mean of the finer heights in the cell, then the land cover as for the square. share is each class's part of the ring.`,
+      n: RING,
+      cell_m: RING_CELL_M,
+      min_m: Math.round(ringMin * 10) / 10,
+      max_m: Math.round(ringMax * 10) / 10,
+      bbox: ringBox,
+      sources: ringSources,
+      attribution: ringSources.includes("copernicus2026glo30") ? COP_NOTICE : null,
+      share: around,
     },
   });
+  const top = (s: Record<string, number>) =>
+    Object.entries(s)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([k, v]) => `${k} ${Math.round(v * 100)}%`)
+      .join(", ");
   console.log(
-    `terrain ${id}: ${source}, ${Math.round(minZ)} to ${Math.round(maxZ)} m, creek ${Math.round(creekZ)} m, bench ${Math.round(bench.z - creekZ)} m above it, slope ${bench.slope.toFixed(3)}`,
+    `terrain ${id}: ${source}, ${Math.round(minZ)} to ${Math.round(maxZ)} m, creek ${Math.round(creekZ)} m, bench ${Math.round(bench.z - creekZ)} m above it, slope ${bench.slope.toFixed(3)}; cover ${top(land)}; ring ${ringSources.join(" and ")}, ${Math.round(ringMin)} to ${Math.round(ringMax)} m, cover ${top(around)}`,
   );
 }
 
@@ -684,6 +899,6 @@ for (const id of candidates) {
 }
 await writeJson(join(OUT, "index.json"), {
   computed_by: "scripts/geo-terrain.ts",
-  note: "Regions with terrain: every chosen region, and every region in the top five under any variant of either ranking rule. Each has <id>.json and <id>.bin.",
+  note: "Regions with terrain: every chosen region, and every region in the top five under any variant of either ranking rule. Each has <id>.json, <id>.bin and <id>.land.bin.",
   regions: candidates.filter((id) => existsSync(join(OUT, `${id}.json`))),
 });

@@ -1,6 +1,6 @@
 {
   "computed_by": "scripts/geo-terrain.ts",
-  "note": "Regions with terrain: every chosen region, and every region in the top five under any variant of either ranking rule. Each has <id>.json and <id>.bin.",
+  "note": "Regions with terrain: every chosen region, and every region in the top five under any variant of either ranking rule. Each has <id>.json, <id>.bin and <id>.land.bin.",
   "regions": [
     "us-mo-ozarks",
     "uy-sierras",
