@@ -139,10 +139,11 @@ export default function SummaryPage() {
                 </>
               ) : null}
               The founding fund is spent before there is land and can be lost, money can be asked
-              only of members on terms a securities lawyer has approved, and where the village is in
-              Missouri no home can be leased until the state approves the sewage. The plan answers
-              with gates: capital waits in an escrow the member can reclaim until title, water, the
-              written rules and a priced budget are all in hand.{" "}
+              only of members on terms a securities lawyer has approved, and no home site can be
+              leased or built on until its sewage is approved: in Uruguay from the first group of
+              homes, in Missouri from the seventh home site. The plan answers with gates: capital
+              waits in an escrow the member can reclaim until title, water, the written rules and a
+              priced budget are all in hand.{" "}
               <Link href="/join#money">Each payment, step by step</Link>
             </p>
             <h3>3. What no parcel fixes</h3>
