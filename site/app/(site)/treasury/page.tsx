@@ -18,7 +18,13 @@ export default function TreasuryPage() {
         eyebrow="Treasury"
         title="Money nobody can take, and promises anyone can check"
         lede="Every arrangement the village makes about money comes in two halves. A Bitcoin contract enforces what keys and time can enforce, with no one's permission. A plain-language agreement, bound to it by its fingerprint, covers what only people and courts can: intentions, duties and fairness."
-      />
+      >
+        <p className="head-actions">
+          <Link className="btn" href="/treasury/lab">
+            Try the contracts on a test network
+          </Link>
+        </p>
+      </PageHead>
       <section className="section">
         <div className="wrap stack" style={{ "--stack": "2.5rem" } as React.CSSProperties}>
           <ol className="how-steps">
@@ -76,9 +82,16 @@ export default function TreasuryPage() {
           <div className="prose">
             <p>
               Every descriptor here was compiled with two independent Miniscript libraries and
-              checked to match its policy. Nothing on this page holds money yet; the first funds
-              move only in Phase 1, after a lawyer has reviewed each agreement. The reasoning is in
-              the <Link href="/research/bitcoin-contracts">Bitcoin contracts research</Link>.
+              checked to match its policy, and every way to spend each one has been spent on a
+              private test chain. The reasoning is in the{" "}
+              <Link href="/research/bitcoin-contracts">Bitcoin contracts research</Link>.
+            </p>
+            <p>
+              Nothing on this site is an offer to sell, or a request to buy, a membership or any
+              other interest. The first money moves only in Phase 1, from members of the cooperative
+              the founding circle has formed, on terms a securities lawyer has approved in writing.
+              The founding fund pays for the checks on land: it buys no share, earns nothing and can
+              be lost.
             </p>
           </div>
         </div>

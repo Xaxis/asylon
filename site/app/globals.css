@@ -3597,3 +3597,168 @@ a.question:hover .q-go {
     100% 100%,
     cover;
 }
+
+/* The contract lab (/treasury/lab) ----------------------------------------------------------------- */
+
+.lab {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 62rem;
+}
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  align-items: flex-end;
+}
+.lab-controls select {
+  min-width: min(20rem, 100%);
+}
+.lab-tip {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.lab-purpose {
+  font: 400 1.2rem / 1.5 var(--serif);
+  color: var(--ink-2);
+  max-width: var(--measure);
+  margin: 0;
+}
+.lab-locks h3 {
+  font-size: 1rem;
+  margin: 0 0 0.6rem;
+}
+.lab-locks ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.lab-locks li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.85rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+.lab-step {
+  display: grid;
+  gap: 0.8rem;
+}
+.lab-step > * {
+  margin: 0;
+}
+.lab-step h3 {
+  font-size: 1.35rem;
+}
+.lab-address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.lab-address code {
+  flex: 1 1 18rem;
+  min-width: 0;
+  font: 500 0.85rem / 1.45 var(--mono);
+  overflow-wrap: anywhere;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-sunk);
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--radius) * 0.6);
+}
+.lab-swaps {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--ink-3);
+  font-size: 0.9rem;
+}
+.lab-coins fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.lab-coin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--radius) * 0.6);
+  cursor: pointer;
+}
+.lab-coin:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+.lab-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lab-keys .chip-toggle {
+  min-height: 2.25rem;
+}
+.lab-verdict {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--btc);
+  background: var(--bg-sunk);
+  border-radius: 0 calc(var(--radius) * 0.6) calc(var(--radius) * 0.6) 0;
+}
+.lab-verdict > * {
+  margin: 0;
+}
+.lab-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+.lab-log li {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-left-width: 3px;
+  border-radius: calc(var(--radius) * 0.6);
+  overflow-wrap: anywhere;
+}
+.lab-log li.ok {
+  border-left-color: var(--accent);
+}
+.lab-log li.refused {
+  border-left-color: var(--signal);
+}
+.lab-error {
+  margin: 0;
+  color: var(--signal);
+}
+.lab-code summary {
+  cursor: pointer;
+  font-weight: 560;
+}
+.lab-code pre {
+  margin: 0.4rem 0 1rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-sunk);
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--radius) * 0.6);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.8rem / 1.5 var(--mono);
+}

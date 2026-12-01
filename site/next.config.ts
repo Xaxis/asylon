@@ -14,19 +14,25 @@ const https = !(process.env.PUBLIC_ORIGIN ?? "https:").startsWith("http:");
 // Next inlines its hydration data, so scripts allow 'unsafe-inline' from this origin only. The
 // members portal and sign-in are rendered per request and get a nonce policy from proxy.ts
 // instead; two policies on one response would both apply, so the static one skips those paths.
-const STATIC_CSP = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
-  "font-src 'self'",
-  `connect-src 'self'${dev ? " ws: wss:" : ""}`,
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "object-src 'none'",
-  ...(https && !dev ? ["upgrade-insecure-requests"] : []),
-].join("; ");
+// The contract lab (/treasury/lab) also talks to the public test networks' explorers, from the
+// visitor's browser; no other page may connect anywhere but this origin.
+const LAB_CONNECT = "https://mutinynet.com https://mempool.space";
+const staticCsp = (connect: string) =>
+  [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    `connect-src 'self'${connect}${dev ? " ws: wss:" : ""}`,
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+    ...(https && !dev ? ["upgrade-insecure-requests"] : []),
+  ].join("; ");
+const STATIC_CSP = staticCsp("");
+const LAB_CSP = staticCsp(` ${LAB_CONNECT}`);
 
 const common = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -73,9 +79,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: common },
       {
-        source: "/((?!members|signin|api).*)",
+        source: "/((?!members|signin|api|treasury/lab).*)",
         headers: [{ key: "Content-Security-Policy", value: STATIC_CSP }],
       },
+      { source: "/treasury/lab", headers: [{ key: "Content-Security-Policy", value: LAB_CSP }] },
       {
         source: "/(members|signin)(.*)",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

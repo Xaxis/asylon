@@ -265,3 +265,14 @@ Written by `scripts/geo-terrain.ts` from USGS 3DEP: a 2.4 km square on Bryant Cr
 heights in decimetres above `min_m` (Uint16, little-endian, row 0 north), then one flow byte a
 cell; the `.json` gives the grid size, cell size, bounding box and the bench the 3D village stands
 on. The village drawn there illustrates the plan's size; it is not a parcel.
+
+## Contract tests: `data/derived/contract-tests.json`
+
+Written by `tools/contracts/regtest.ts --write`, not by `pnpm data`: it needs a Bitcoin Core binary.
+It records the last run of every non-malleable spending path of every contract in
+`data/contracts.json` that has `onchain.miniscript`, on a private regtest node: `tested` (date),
+`node` (the node's version string), `libraries` (pinned versions), `paths`, `timelocked`,
+`refused_relative` and `refused_absolute` (timelocked paths the node refused while closed, by kind),
+`byContract` (paths per contract id), `failures` (empty when `ok`) and a `note` on what the test
+does not cover. Rerun it and commit the file whenever a policy changes. The contract lab page
+(`/treasury/lab`) prints its numbers.

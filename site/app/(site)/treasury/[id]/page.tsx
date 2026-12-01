@@ -75,6 +75,12 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
           {c.onchain.paths?.length ? (
             <div>
               <h2 style={{ fontSize: "1.5rem" }}>Who can move it, and when</h2>
+              {c.onchain.miniscript && c.onchain.miniscript !== "pk(member)" ? (
+                <p>
+                  <Link href={`/treasury/lab?c=${c.id}`}>Try this contract on a test network</Link>:
+                  fund it with test coins and spend it by each path below.
+                </p>
+              ) : null}
               <TableScroll>
                 <table className="data">
                   <thead>

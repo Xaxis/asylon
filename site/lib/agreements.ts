@@ -58,6 +58,25 @@ export interface Contract {
 }
 export const contracts = () => readJson<Contract[]>("data/contracts.json");
 
+/** The contracts the lab can build: those with a miniscript policy and more than one key. */
+export const labContracts = () =>
+  contracts().filter((c) => c.onchain.miniscript && c.onchain.miniscript !== "pk(member)");
+
+/** The last run of tools/contracts/regtest.ts over every contract, on a private Bitcoin Core node. */
+export interface ContractTests {
+  tested: string;
+  node: string;
+  libraries: Record<string, string>;
+  note: string;
+  ok: boolean;
+  paths: number;
+  timelocked: number;
+  refused_relative: number;
+  refused_absolute: number;
+  byContract: Record<string, number>;
+}
+export const contractTests = () => readJson<ContractTests>("data/derived/contract-tests.json");
+
 export interface Entity {
   id: string;
   name: string;

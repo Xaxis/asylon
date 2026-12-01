@@ -2,7 +2,7 @@
 
 The public record of every agreement and pledge, proven by Merkle receipts anchored to Bitcoin with OpenTimestamps, and the money arrangements the village will use.
 
-<!-- covers: page:/ledger, page:/ledger/verify, api:GET /api/ledger/[file], cli:verify-receipt, page:/treasury, page:/treasury/[id] -->
+<!-- covers: page:/ledger, page:/ledger/verify, api:GET /api/ledger/[file], cli:verify-receipt, page:/treasury, page:/treasury/[id], page:/treasury/lab, cli:contracts-regtest, cli:lab-e2e -->
 
 ## Sub-features
 
@@ -11,10 +11,14 @@ The public record of every agreement and pledge, proven by Merkle receipts ancho
 - api/ledger: `/api/ledger/<YYYY-MM-DD-HHMM>.ots`, the batch's proof for `ots verify -d <root>`.
 - verify-receipt CLI: the same check from a terminal, plus Bitcoin block roots from two explorers once the proof is confirmed.
 - treasury: each arrangement (escrow, assurance pledge, multisig treasury, exit buyback, dues, Fedimint pilot) with its phase, keys, timelocks and limits.
+- treasury/lab: the contract lab. Builds any contract with a miniscript policy (`labContracts()` in `site/lib/agreements.ts`) with throwaway keys made in the browser (`site/lib/lab/contract.ts`), swaps each timelock for a few blocks, shows the tb1 address, polls the chosen test network's explorer (Mutinynet by default, or Signet) for coins, and spends by whichever path the chosen keys satisfy, back into the contract. Keys and built contracts live only in the browser's localStorage (`asylon-lab-v1`). `?c=<id>` picks the contract; each `/treasury/<id>` with a policy links there.
+- contracts-regtest: every spending path of every contract on a private Bitcoin Core regtest node, timelocked paths tried early and late; `--write` records `data/derived/contract-tests.json`, which the lab page prints.
+- lab-e2e: drives `/treasury/lab` in Chromium with the page's `https://mutinynet.com/api` requests answered from a regtest node (Playwright routes, so the page has no test-only code).
 
 ## How to reach it
 
-- `/ledger`, `/ledger/verify`, `/treasury`, `/treasury/founding-escrow`, `/treasury/exit-buyback`.
+- `/ledger`, `/ledger/verify`, `/treasury`, `/treasury/founding-escrow`, `/treasury/exit-buyback`, `/treasury/lab`, `/treasury/lab?c=treasury`.
+- A Bitcoin Core binary (25 or later) for the contract tools: none is installed system-wide. Download one from bitcoincore.org into a scratch folder and check it against `SHA256SUMS`.
 - A batch proof: take an id from `/ledger`, e.g. `curl -sO http://localhost:4610/api/ledger/2026-11-30-1212.ots`.
 - A receipt: signed-in members download one at `/members/receipts/<seq>`; `tools/site/portal.ts` makes one.
 
@@ -32,12 +36,21 @@ curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B$ID
 curl -s -o /dev/null -w "%{http_code}\n" $B/api/ledger/nope.ots
 # with a receipt saved by the portal drive (see members.md):
 node scripts/verify-receipt.ts /path/to/receipt.json; echo "exit $?"
+# the lab's connect policy is its own; every other public page connects only to itself
+curl -s -D - -o /dev/null $B/treasury/lab | grep -io "connect-src[^;]*"
+curl -s -D - -o /dev/null $B/treasury | grep -io "connect-src[^;]*"
+# every contract path on regtest (about 2 minutes), then the page itself in a browser (about 5)
+node tools/contracts/regtest.ts --bitcoind $BITCOIND; echo "exit $?"
+~/.claude/claude-core/bin/heavy node tools/contracts/lab-e2e.ts --bitcoind $BITCOIND --url $B --out /tmp/asylon-lab-shots; echo "exit $?"
 ```
 
-Proves it when: pages are `200`; the proof is `200 application/vnd.opentimestamps.v1`; a bad name is `404`; verify-receipt prints each step and exits `0` (a proof still pending on the calendars is reported, not failed).
+Proves it when: regtest prints `ok` for every path and its JSON has `"ok":true` (113 paths over 10 contracts on 2026-11-30); lab-e2e prints `all N checks passed` (an early refund refused `non-final`, an early council spend refused `non-BIP68-final`, both accepted once open, a 2-of-3 spend, a key set that matches no path, axe clean, a 390 px phone with no sideways scroll); the lab's `connect-src` lists `https://mutinynet.com https://mempool.space` and `/treasury`'s does not; pages are `200`; the proof is `200 application/vnd.opentimestamps.v1`; a bad name is `404`; verify-receipt prints each step and exits `0` (a proof still pending on the calendars is reported, not failed).
 
 ## Gotchas
 
 - Until launch the ledger shows test batches from the portal drive; they are wiped with the rest of the test data before go-live.
 - A new batch's proof is pending for hours until a Bitcoin block confirms it; the daily cron upgrades it.
 - verify-receipt calls mempool.space and blockstream.info only with a block height.
+- The public faucets need a sign-in (Mutinynet's answers `401 Missing token` to a script), so nothing here funds the live lab automatically; lab-e2e proves the page on regtest instead. Signatures do not commit to a network, so a spend the page builds for signet is valid on regtest.
+- After changing a policy in `data/contracts.json`, rerun `regtest.ts --write` and commit `data/derived/contract-tests.json` with it, or the lab page reports an old run.
+- A relative timelock restarts whenever the coin moves, and the lab spends back into the contract, so a coin just spent must sit again before an age-locked path opens.
