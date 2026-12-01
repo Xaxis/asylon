@@ -212,7 +212,7 @@
     "id": "treasury",
     "name": "Village treasury: decaying multisig with recovery",
     "plain": "The cooperative's working money needs three of five council members to spend; if the council stops moving it for about six months two of them can, and after about a year two of three recovery holders outside the village can, so lost keys do not lose the money and no one can rush it out.",
-    "purpose": "Hold the cooperative's working funds so no person, vendor or single disaster can lose or steal them.",
+    "purpose": "Hold the cooperative's working funds so no single person, vendor or disaster can lose or steal them.",
     "parties": [
       "five council signers",
       "three recovery key holders outside the village"

@@ -8,7 +8,7 @@ import { entities, registerDoc, registerDocs } from "@/lib/agreements";
 export const metadata: Metadata = {
   title: "Charter",
   description:
-    "Who owns the land, who decides, and how anyone leaves: the structure of the village and the first draft of its charter.",
+    "Who owns the land, who decides, and how anyone leaves: the structure of the village and the current draft of its charter.",
 };
 
 const LAYERS = [
@@ -38,7 +38,7 @@ export default function CharterPage() {
       <PageHead
         eyebrow="Charter"
         title="Who owns the land, who decides, and how anyone leaves"
-        lede="Three layers, each with one job, and a charter all of them answer to. It is a first draft for discussion: it binds no one until a cooperative adopts it, after a lawyer in the place where the land lies has reviewed it."
+        lede="Three layers, each with one job, and a charter all of them answer to. It is a draft for discussion: it binds no one until a cooperative adopts it, after a lawyer in the place where the land lies has reviewed it."
       />
       <section className="section" aria-labelledby="structure">
         <div className="wrap structure-grid">

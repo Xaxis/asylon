@@ -7,6 +7,7 @@ import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
 import { contracts, PHASES } from "@/lib/agreements";
 import { pathLock, pathSigners } from "@/lib/keys";
+import styles from "../treasury.module.css";
 
 export const dynamicParams = false;
 
@@ -79,7 +80,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
 
           {c.onchain.paths?.length ? (
             <div>
-              <h2 style={{ fontSize: "1.5rem" }}>Who can move it, and when</h2>
+              <h2 className={styles.sub}>Who can move it, and when</h2>
               {c.onchain.miniscript && c.onchain.miniscript !== "pk(member)" ? (
                 <p>
                   <Link href={`/treasury/lab?c=${c.id}`}>Try this contract on a test network</Link>:
@@ -108,7 +109,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
           ) : null}
 
           <div>
-            <h2 style={{ fontSize: "1.5rem" }}>What can go wrong</h2>
+            <h2 className={styles.sub}>What can go wrong</h2>
             <TableScroll>
               <table className="data">
                 <thead>

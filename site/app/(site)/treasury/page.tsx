@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { contracts, PHASES } from "@/lib/agreements";
+import styles from "./treasury.module.css";
 
 export const metadata: Metadata = {
   title: "Treasury and agreements",
@@ -69,12 +70,7 @@ export default function TreasuryPage() {
             </p>
           </div>
           {phases.map((p) => (
-            <section
-              key={p}
-              className="stack"
-              style={{ "--stack": "1.25rem" } as React.CSSProperties}
-              aria-labelledby={`phase-${p}`}
-            >
+            <section key={p} className={styles.phase} aria-labelledby={`phase-${p}`}>
               <h3 id={`phase-${p}`}>{PHASES[p]?.label ?? `Phase ${p}`}</h3>
               <div className="grid grid-3 contract-grid">
                 {all
