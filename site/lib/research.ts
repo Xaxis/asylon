@@ -36,7 +36,7 @@ const SUMMARY: Record<string, string> = {
   "threats/ai":
     "What advanced AI, and the quantum computers arriving alongside it, could do to the world and to a village of 10 to 100 people, and which of those dangers are already measurable.",
   "threats/bio":
-    "Natural and engineered pandemics, and why disease is the threat where a small, well-run village that can close its doors has the most real leverage.",
+    "Natural and engineered pandemics, and why a small, well-run village that can close its doors has real leverage against disease.",
   "threats/natural-social":
     "Earthquakes, eruptions, fire, flood, a changing climate, failing harvests and the social strains that follow them, with how much each depends on where a village stands.",
   "sites/nae":

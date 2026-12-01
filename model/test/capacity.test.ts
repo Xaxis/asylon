@@ -621,13 +621,58 @@ test("a region's measured inputs stand in for the general ones, ranges and all",
   // Only the inputs a region may measure are taken from it.
   assert.deepEqual(
     [...REGIONAL_INPUTS],
-    ["well_depth_ft", "well_casing_ft", "build_cost_region_factor", "woodlot_cords_per_acre_year"],
+    [
+      "well_depth_ft",
+      "well_casing_ft",
+      "build_cost_region_factor",
+      "woodlot_cords_per_acre_year",
+      "septic_site_acres_min",
+      "septic_site_rule_min_sites",
+    ],
   );
   assert.throws(
     () =>
       plan(INPUTS, site({ regional: { land_cost_usd_acre: { value: 1, unit: "USD" } } }), opts()),
     /not a regional input/,
   );
+});
+
+test("where a state sets a smallest septic home site, the home sites are bought from its number of sites up", () => {
+  const M2_PER_ACRE = 4046.8564224;
+  const rule = site({
+    id: "septic-test",
+    regional: {
+      septic_site_acres_min: { value: 0.92, low: null, high: 3, unit: "acres/home site" },
+      septic_site_rule_min_sites: { value: 7, low: null, high: null, unit: "home sites" },
+    },
+  });
+  const p = plan(INPUTS, rule, opts());
+  const households = qty(p, "shelter", "households");
+  assert.ok(households >= 7, "fixture: thirty people make at least seven households");
+  const extra = households * 0.92 - (30 * v("floor_m2_private_per_person")) / M2_PER_ACRE;
+  near(qty(p, "land", "septic_site_acres"), extra, 1e-9, "each home site at 0.92 acre");
+  near(p.land.built_acres.value, base.land.built_acres.value + extra, 1e-9, "in the built land");
+  near(p.land.total_acres.value, base.land.total_acres.value + extra, 1e-9, "and in the total");
+  // Bought, not graded: only the purchase and the tax on it move.
+  near(
+    sys(p, "land").capex.value - sys(base, "land").capex.value,
+    extra * (SITE.land_cost_usd_acre as number),
+    1e-9,
+    "the extra ground at the land price",
+  );
+  // The rule's high (thin soil) widens the land's range upward.
+  assert.ok(
+    p.land.total_acres.high - p.land.total_acres.value >
+      base.land.total_acres.high - base.land.total_acres.value,
+  );
+  assert.ok(!p.unpriced.some((u) => /septic/i.test(u.what)));
+  // Below the rule's number of sites no minimum applies.
+  const small = plan(INPUTS, rule, opts({ people: 10 }));
+  assert.ok(qty(small, "shelter", "households") < 7, "fixture: ten people make fewer than seven");
+  assert.equal(qty(small, "land", "septic_site_acres"), 0);
+  // Without a rule in the inputs the ground is listed as unpriced, not silently zero.
+  assert.ok(base.unpriced.some((u) => u.system === "land" && /septic/i.test(u.what)));
+  assert.ok(!sys(base, "land").quantities.some((x) => x.id === "septic_site_acres"));
 });
 
 test("the escrow fee follows the published schedule: the amount picks the tier, never below its minimum", () => {

@@ -44,8 +44,12 @@ shown as a tornado chart on the Village page. Some of them are choices rather th
 area per person, above all, is something the members decide.
 
 **Land.** The village's land is four parts: cropland and pasture to feed it, a woodlot to heat it,
-and the footprint of its buildings. Paths, yards, wild margins and streamside buffers come on top,
-and a real parcel will be larger. Buying it means a boundary survey, priced for the 40 to 80 acres a
+and the footprint of its buildings. Where a state sets the smallest home site that may have its own
+septic system, the homes take that much ground each: in Missouri 0.92 acre once members hold seven
+or more home sites, and 2 to 3 acres on thinner soil [@mocsr2026housingdev], so the model counts
+the home sites at that size there and lists the ground as unpriced where no such rule has been
+read. Paths, yards, wild margins and streamside buffers come on top, and a real parcel will be
+larger. Buying it means a boundary survey, priced for the 40 to 80 acres a
 village is likely to buy [@fixr2025survey]. Preparing it means clearing and grading the building
 footprint [@fixr2025siteprep], a septic system for every household [@fixr2025septic] and a gravel
 road, priced from a 2022 guide [@fixr2022gravel] and brought to 2026 with the producer price index
@@ -129,9 +133,9 @@ also need water clearer than 1 NTU [@viqua2026manual], so the sand filter comes 
 pump and household filters are the fallback. In cold water a slow sand bed works more slowly. Pipes
 freeze where they are not buried below the frost line. Drilling costs 25 to 65 USD a foot
 [@oldani2025driller], and steel casing 33 to 130 [@maday2023bobvila]. A well's depth belongs to its
-parcel, but the state's records show what is typical: domestic wells drilled since 2010 in the
-Missouri Ozarks have a median depth of 370 ft, half of them between 306 and 446, with about 105 ft
-of steel casing [@mdnr2026waterwells]. The model prices that well for the region until the
+parcel, but the state's records show what is typical: domestic wells drilled since 2010 in Ozark
+and Douglas counties have a median depth of 370 ft, half of them between 306 and 440, with about
+84 ft of steel casing [@mdnr2026waterwells]. The model prices that well for the region until the
 calculator is given the parcel's own depth; a region without such records leaves it unpriced. Water
 there stands a median 160 ft below the ground, so the hand pump, priced for a 50 ft water level
 [@simplepump2026deep], will cost more in that region.
@@ -275,8 +279,8 @@ is a small ductless heat pump in each home, about 4,400 USD installed (2,000 to 
 normals give 1,540 cooling degree days (base 65 F) against 4,277 heating
 [@ncei2026springfieldnormals], and summer is when a December-sized array has power to spare. In the
 darkest, coldest weeks, though, a heat pump would add its load to the month that sizes the whole
-power system, and ice storm risk is rated relatively high in two of the three Ozark counties studied
-[@fema2025nri]. So the plan pairs the two: a heat pump in every home for cooling and the mild
+power system, and ice storm risk is rated relatively high in Ozark County and relatively moderate in
+Douglas County, the two the land search covers [@fema2025nri]. So the plan pairs the two: a heat pump in every home for cooling and the mild
 months, and wood, which needs no electricity, for the dark months and for outages, in the common
 house and in a low-output stove wherever members want one. The model prices a heat pump in every
 home and adds no panels for it, since it runs on the summer surplus. No opened source prices the
@@ -394,9 +398,9 @@ lots tested in the US stockpile program stayed usable at least a year past their
 [@lyon2006slep], which argues for careful storage and rotation, not for keeping expired drugs
 [@fda2024expired].
 
-**What we chose and why.** Disease is the threat where a small village that can close its doors has
-the most real leverage, so health spends on keeping infection out and clean air in, and on people
-with skills rather than on a building full of machines.
+**What we chose and why.** Disease is a large threat against which a small village that can close
+its doors has real leverage, so health spends on keeping infection out and clean air in, and on
+people with skills rather than on a building full of machines.
 
 **What fails first.** People. One midwife or one EMT is a single point of failure, so training never
 stops and skills overlap. Medicines are next: the price basis is generic reference prices that a
@@ -517,9 +521,16 @@ per person as the village grows. Lights grow with households.
 
 ## Economy
 
-**How it is sized.** The village holds its treasury in a 2-of-3 multisig across three vendors, so no
-single firmware flaw can sign alone [@coinkite2026coldcard; @blockstream2026jadestore], with steel
-seed backups [@coinkite2026seedtools] and its own node [@blockchaincom2026size]. The model adds up
+**How it is sized.** The village holds its treasury in a 3-of-5 multisig whose quorum relaxes, and
+then opens to outside recovery keys, only after the coins sit unmoved for months, beside a 4-of-5
+reserve and a 2-of-3 operating account, as the
+[Bitcoin contracts research](/research/bitcoin-contracts) sets out. Only Ledger, BitBox02 and Jade
+sign such timelocked policies in production firmware [@ledger2026btcapp; @bitbox2026firmware;
+@blockstream2026jade], so the model buys the signers from those three makers, no maker holding a
+quorum, plus a fourth kind of signer to test now [@krux2026releases], at the makers' own prices
+[@ledger2026nanosplus; @bitbox2026shop; @blockstream2026jadestore; @hiwonder2026wondermv]. Each key
+has a steel backup [@coinkite2026seedtools], and the village runs its own node
+[@blockchaincom2026size]. The model adds up
 every yearly cost it can price, the cash the village must earn, and divides it among the members who
 earn remotely: the plan assumes 30 percent of adults, against 22.1 percent of US workers teleworking
 in October 2026 [@bls2026telework] and 37 percent of jobs that could be done at home
@@ -534,7 +545,8 @@ median effective rate of the candidate states [@taxfoundation2026property], home
 entities' filings. Hydro power the village
 cannot use can mine bitcoin [@luxor2026hashrateindex], but only water that would otherwise spill,
 never ahead of heat, food or medicine; revenue falls with every halving [@bitcoincore2026consensus]
-and with the price, which dropped 27 percent in November 2026 [@coingecko2026btc30d].
+and with the price, which fell from 77,521 USD on 2026-11-01 to 59,749 USD on 2026-11-30, about
+23 percent, after a 27 percent slide from the month's high to its low [@coingecko2026btc30d].
 
 **What fails first.** Remote income, which depends on the internet and on employers. Then the
 treasury's price, and then its keys: a lost or stolen key is a governance failure, not a technical

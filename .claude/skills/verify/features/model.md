@@ -8,7 +8,7 @@ The `@asylon/model` package: every calculation the scripts and the site share, a
 
 - scoring (`src/scoring.ts`): criteria, threat-derived weights, the legal gate, ranking variants (`VARIANTS`, `rankUnder`).
 - sites (`src/sites.ts`): region facts to scores, gap filling by country medians, `topCount`, `chooseSites`.
-- capacity (`src/capacity.ts`): `plan(inputs, climate, opts)` sizes and costs a village with ranges and lists what is unpriced.
+- capacity (`src/capacity.ts`): `plan(inputs, climate, opts)` sizes and costs a village with ranges and lists what is unpriced. Regional inputs (`REGIONAL_INPUTS`, entries named `<id>_<region>`) stand in for general ones: well depth and casing, the building price factor, woodlot growth, and the smallest septic home site with the number of sites that brings it in (Missouri: 0.92 acre from seven), which the land total counts as `septic_site_acres` inside `built_acres`.
 - canonical: canonical JSON for hashing records.
 - merkle: leaves, trees, proofs and `verifyReceipt`.
 - ots: parse OpenTimestamps proofs, find Bitcoin attestations and pending calendar nodes.

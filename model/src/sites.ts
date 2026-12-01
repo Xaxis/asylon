@@ -205,8 +205,11 @@ export function fillGaps(
   return filled;
 }
 
+/** The places a region must reach in a variant ranking to count toward the choice. */
+export const TOP_PLACES = 5;
+
 /** How many of the variant rankings put a region in the top `n`. */
-export const topCount = (ranks: (number | null)[], n = 5) =>
+export const topCount = (ranks: (number | null)[], n = TOP_PLACES) =>
   ranks.filter((r) => r !== null && r <= n).length;
 
 /**

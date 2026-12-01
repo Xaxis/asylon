@@ -41,7 +41,7 @@
           "sources": ["frankel2009newmadrid"]
         },
         {
-          "text": "Ice storms rate Relatively High in Ozark and Howell counties, and severe storms account for nearly all disaster declarations: 12 of the 13 major declarations naming these counties since fiscal 2010, COVID aside, list flooding.",
+          "text": "Ice storms rate Relatively High in Ozark County and Relatively Moderate in Douglas County, and severe storms account for nearly all disaster declarations: since fiscal 2010, COVID aside, 11 major declarations name Ozark County and 9 name Douglas, and 11 of the 12 that name either list flooding.",
           "sources": ["fema2025nri", "fema2026declarations"]
         },
         {
@@ -72,8 +72,8 @@
             "sources": ["wiki2026ozarks", "usgs1997ha730d", "modnr2026sinkholes", "noaa2025mo"]
           },
           {
-            "text": "A water system designed from the start to meet the public water system rules that apply once 25 people live there.",
-            "sources": ["epa2026publicwater"]
+            "text": "A water system designed from the start to meet the public water system rules that apply from 15 service connections or 25 people.",
+            "sources": ["epa2026publicwater", "morev2026publicwater"]
           },
           {
             "text": "Where a spring gives steady flow, low-head hydro of the kind the old mills used, with any dam kept under 35 feet.",
@@ -168,8 +168,8 @@
           "sources": ["ttpp2025ruralzonesdecision"]
         },
         {
-          "text": "About 3,800 mm of rain a year, rising slightly by 2100, and small hydro has run here for a century.",
-          "sources": ["mfe2025nzclimateprojections", "wikipedia2026nzpowerstations"]
+          "text": "About 1,900 mm of rain a year at the Grey Valley point in NASA's gridded climate record, and about 3,800 mm averaged over the whole district with its mountains, rising slightly by 2100; small hydro has run here for a century.",
+          "sources": ["nasa2026powergreyvalley", "mfe2025nzclimateprojections", "wikipedia2026nzpowerstations"]
         },
         {
           "text": "Residence routes run to age 55 for skilled workers and business investors, and Americans file the most Active Investor Plus applications.",
@@ -182,11 +182,11 @@
           "sources": ["af82026alpinefault"]
         },
         {
-          "text": "Severe floods: Westport in 2021, and an insurer stopped writing new Westport policies in December 2025.",
+          "text": "Severe floods: Westport in 2021, and in late December 2025 an insurer temporarily halted new Westport policies (the latest report found as of 2026-11-30).",
           "sources": ["wikipedia2026nzfloods2021", "wikipedia2026westportnz"]
         },
         {
-          "text": "Rural land of 5 ha or more needs Overseas Investment Office consent until a member is ordinarily resident, and the rural zone rules are still under appeal.",
+          "text": "Rural land of 5 ha or more needs Overseas Investment Office consent until a member is ordinarily resident, and the rural zone rules were still under appeal as of 2026-11-30.",
           "sources": [
             "linz2026sensitivelandnz",
             "linz2026ordinarilyresident",

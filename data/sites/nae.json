@@ -1339,11 +1339,11 @@
   {
     "id": "us-mo-ozarks",
     "admin_area": "Douglas and Ozark counties, Missouri",
-    "towns": "Ava, Gainesville, Tecumseh, West Plains",
+    "towns": "Ava, Gainesville and Tecumseh; West Plains, in Howell County, is the hospital and market town, outside the land search",
     "pop_density": {
       "value": 5.3,
       "unit": "people/km2",
-      "note": "Douglas and Ozark counties, 2024 estimate over Census land area; Douglas 5.8, Ozark 4.7, Howell 17.0. Computed by the research script.",
+      "note": "Douglas and Ozark counties, 2024 estimate over Census land area; Douglas 5.8, Ozark 4.7 (Howell, outside the search, 17.0). Computed by the research script.",
       "sources": [
         "census2024popest",
         "census2024gazetteer"
@@ -1387,7 +1387,7 @@
     },
     "wildfire": {
       "score": 6,
-      "note": "Wildfire risk Very Low in Douglas and Ozark (national scores 59 and 60.8) and Relatively Low in Howell (75.4) [@fema2025nri]; the March 2025 storm declaration DR-4867 included wildfires [@fema2026declarations].",
+      "note": "Wildfire risk Very Low in Douglas and Ozark (national scores 58.7 and 60.8) [@fema2025nri]; the March 2025 storm declaration DR-4867 included wildfires [@fema2026declarations].",
       "sources": [
         "fema2025nri",
         "fema2026declarations"
@@ -1412,7 +1412,7 @@
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 7,
-      "note": "Streams have 'baseflows sustained by many seeps and springs' [@wiki2026ozarks], and domestic wells in Ozark and Douglas counties report a median of 30 gallons a minute at completion, only 17 of 4,794 under 5 [@mdnr2026wellyield]. But this is karst: surface water enters the aquifer through sinkholes and solution channels, so springs are 'susceptible to contamination', as when a sinkhole under the West Plains sewage lagoon sent sewage to a spring 36 miles away in 1978 [@usgs1997ha730d] [@modnr2026sinkholes]; droughts are projected to grow more intense [@noaa2025mo].",
+      "note": "Streams have 'baseflows sustained by many seeps and springs' [@wiki2026ozarks], and domestic wells in Ozark and Douglas counties report a median of 30 gallons a minute at completion, only 17 of 4,685 under 5 [@mdnr2026wellyield]. But this is karst: surface water enters the aquifer through sinkholes and solution channels, so springs are 'susceptible to contamination', as when a sinkhole under the West Plains sewage lagoon sent sewage to a spring 36 miles away in 1978 [@usgs1997ha730d] [@modnr2026sinkholes]; droughts are projected to grow more intense [@noaa2025mo].",
       "sources": [
         "wiki2026ozarks",
         "mdnr2026wellyield",
@@ -1454,7 +1454,7 @@
     },
     "density_legal": {
       "score": 8,
-      "note": "County law is open: in a third class county a plan, zoning and subdivision rules all need a public vote first, by either statutory route [@morev2026zoning] [@morev2026planningvote] [@morev2026subdivisionregs] [@morev2026countyzoning] [@morev2026altplanning], and so does district zoning near Bull Shoals and Norfork lakes [@morev2026lakeplanning]. The State Auditor's accounts of both county governments name no planning or zoning office [@moauditor2023ozarkco] [@moauditor2020douglasco]. State law sets the real limits. A co-op that gives members exclusive use of home sites creates 'lots'; with seven or more, the Department of Natural Resources must approve the sewage method before any site is leased or built on, from a geohydrologic evaluation and soils report, and sites under 0.92 acre need a central system under construction and operating permits, which the co-op can hold as its own continuing authority [@mocsr2026housingdev] [@mocsr2026wwpermits]. A water system for 15 lots, 15 connections or 25 year-round residents needs a state construction authorization and permit to dispense [@mocsr2026pwsdefs] [@mocsr2026pwspermit]. These are technical permits, not discretionary approvals, hence 8 rather than 9. East Wind, founded in Ozark County in 1974, grew from 11 to over 30 members quickly and still operates [@eastwind2026history]. Zoning can come by vote: neighbouring Stone County's voters narrowly kept theirs in April 2026 [@ksmu2026stonecountypz].",
+      "note": "County law is open: in a third class county a plan, zoning and subdivision rules all need a public vote first, by either statutory route [@morev2026zoning] [@morev2026planningvote] [@morev2026subdivisionregs] [@morev2026countyzoning] [@morev2026altplanning], and so does district zoning near Bull Shoals and Norfork lakes [@morev2026lakeplanning]. The State Auditor's accounts of both county governments name no planning or zoning office [@moauditor2023ozarkco] [@moauditor2020douglasco]. State law sets the real limits. A co-op that gives members exclusive use of home sites creates 'lots'; with seven or more, the Department of Natural Resources must approve the sewage method before any site is leased or built on, from a geohydrologic evaluation and soils report, and sites under 0.92 acre need a central system under construction and operating permits, which the co-op can hold as its own continuing authority [@mocsr2026housingdev] [@mocsr2026wwpermits]. A water system for 15 lots, 15 connections or 25 year-round residents needs a state construction authorization and permit to dispense [@mocsr2026pwsdefs] [@mocsr2026pwspermit]. These are technical permits, not discretionary approvals, hence 8 rather than 9. East Wind, founded in Ozark County in 1974, grew from 11 to over 30 members quickly and still operates [@eastwind2026history]. Zoning can come by vote: in Stone County, two counties west of Ozark beyond Taney [@mdnr2026countyclass], voters narrowly kept theirs in April 2026 [@ksmu2026stonecountypz].",
       "sources": [
         "morev2026zoning",
         "morev2026planningvote",
@@ -1469,7 +1469,8 @@
         "mocsr2026pwsdefs",
         "mocsr2026pwspermit",
         "eastwind2026history",
-        "ksmu2026stonecountypz"
+        "ksmu2026stonecountypz",
+        "mdnr2026countyclass"
       ]
     },
     "tax": {

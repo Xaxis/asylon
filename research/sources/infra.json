@@ -456,6 +456,18 @@
     "note": "Standard deep well pump head 1,795 USD; stainless cylinders 500 to 800 USD; 8 ft Schedule 120 drop pipe with stainless rod 125 USD per section; seen 2026-11."
   },
   {
+    "key": "bitbox2026shop",
+    "title": "BitBox shop (shop.bitbox.swiss/en/), Internet Archive capture of 2026-10-15",
+    "authors": "BitBox Swiss",
+    "publisher": "BitBox Swiss (via the Internet Archive)",
+    "date": "2026-10-15",
+    "url": "https://web.archive.org/web/20261015020039/https://shop.bitbox.swiss/en/",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-01",
+    "note": "The live shop and bitbox.swiss returned HTTP 403 (a Cloudflare challenge) to automated access on 2026-12-01, so the newest archived copy of the maker's own shop was read. Its home page lists the BitBox02 ('Available as Bitcoin-only and Multi edition') at USD 166.00 and the BitBox02 Nova at USD 195.00, with no sale shown. A 2026-11-04 copy of the Nova's product page gives EUR 175.00 (USD 197.00 shown to the archive's crawler); the shop's base currency is the euro, so the dollar price moves with the exchange rate."
+  },
+  {
     "key": "bitcoincore2026consensus",
     "title": "Bitcoin Core consensus parameters and GetBlockSubsidy",
     "authors": "Bitcoin Core contributors",
@@ -484,12 +496,24 @@
     "title": "Blockstream Jade",
     "authors": "Blockstream",
     "publisher": "Blockstream",
-    "date": "2026-11",
+    "date": "2026-12",
     "url": "https://blockstream.com/jade/",
     "doi": null,
     "type": "web",
-    "accessed": "2026-11-30",
-    "note": "Jade Plus USD 149, Jade Core USD 99; a banner offers 21% off until 25 December."
+    "accessed": "2026-12-01",
+    "note": "Jade Plus USD 149, Jade Core USD 99 (read 2026-11-30 and again 2026-12-01); on 2026-11-30 a banner offered 21% off until 25 December. Whether Jade Core runs the same firmware as Jade and Jade Plus was not checked."
+  },
+  {
+    "key": "blockstream2026storejadeplus",
+    "title": "Jade Plus, Blockstream Store, Internet Archive capture of 2026-11-22",
+    "authors": "Blockstream",
+    "publisher": "Blockstream (via the Internet Archive)",
+    "date": "2026-11-22",
+    "url": "https://web.archive.org/web/20261122132851/https://store.blockstream.com/products/jade-plus",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-01",
+    "note": "Jade Plus in black plastic USD 149; the five metal finishes USD 169; compare-at price equal to the price, so no sale. The live store answered HTTP 429 to automated access on 2026-12-01."
   },
   {
     "key": "bls2026avgprice",
@@ -2568,6 +2592,18 @@
     "note": "Archived 2026-10-30 because the live store refused automated requests: English paperback $29.95, PDF $7.95, USB $11.95."
   },
   {
+    "key": "hiwonder2026wondermv",
+    "title": "WonderMV Vision Module, Hiwonder store, Internet Archive capture of 2026-09-30",
+    "authors": "Hiwonder",
+    "publisher": "Hiwonder (via the Internet Archive)",
+    "date": "2026-09-30",
+    "url": "https://web.archive.org/web/20260930020031/https://www.hiwonder.com/products/wondermv",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-01",
+    "note": "WonderMV without a memory card USD 40.99 on sale (compare-at USD 45.99); with a 32 GB card USD 55.99, not on sale; all in stock. The live store answered HTTP 403 and 429 to automated access on 2026-12-01, and no newer capture exists."
+  },
+  {
     "key": "hps2022halving",
     "title": "Protection factors and gamma attenuation following an atomic weapon explosion (Ask the Experts Q14414)",
     "authors": "Davila, Anthony R.",
@@ -3060,6 +3096,18 @@
     "note": "$229.99 sale, $259.99 list."
   },
   {
+    "key": "krux2026parts",
+    "title": "Krux documentation: Parts list",
+    "authors": "selfcustody (Krux project)",
+    "publisher": "GitHub Pages, selfcustody/krux",
+    "date": "2026",
+    "url": "https://selfcustody.github.io/krux/parts/",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-01",
+    "note": "Devices Krux runs on: M5StickV, Maix Amigo (discontinued), Maix Dock, Yahboom k210 module, Maix Cube, WonderMV, TZT (added October 2025) and Embed Fire (added November 2025), all built on the Kendryte K210. Its price ranges are guides, not store prices."
+  },
+  {
     "key": "kubota2026gl11000",
     "title": "GL11000 diesel generator spec sheet",
     "authors": "Kubota Engine America",
@@ -3082,6 +3130,42 @@
     "type": "dataset",
     "accessed": "2026-11-30",
     "note": "published_size in bytes for 174 public channels: Khan Academy English US 67.8 GB (published 2026-01-23), CK-12 6.66 GB, PhET 1.11 GB; median 0.87 GB."
+  },
+  {
+    "key": "ledger2026btcappdevices",
+    "title": "Ledger Bitcoin application (app-bitcoin-new): ledger_app.toml",
+    "authors": "Ledger",
+    "publisher": "GitHub, LedgerHQ/app-bitcoin-new",
+    "date": "2026-12",
+    "url": "https://raw.githubusercontent.com/LedgerHQ/app-bitcoin-new/master/ledger_app.toml",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-01",
+    "note": "The app's manifest lists the devices it builds for: nanox, nanos+, stax, flex and apex_p. The README says it builds for the Nano S Plus by default. The wallet policy and Miniscript support is in ledger2026btcapp."
+  },
+  {
+    "key": "ledger2026nanosplus",
+    "title": "Ledger Nano S Plus",
+    "authors": "Ledger",
+    "publisher": "Ledger (shop.ledger.com)",
+    "date": "2026-12",
+    "url": "https://shop.ledger.com/products/ledger-nano-s-plus",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-01",
+    "note": "Product page read 2026-12-01: structured offer price USD 69, in stock, no compare-at price or discount shown (a Bonk Edition at USD 59 was out of stock)."
+  },
+  {
+    "key": "ledger2026nanox",
+    "title": "Ledger Nano X",
+    "authors": "Ledger",
+    "publisher": "Ledger (shop.ledger.com)",
+    "date": "2026-12",
+    "url": "https://shop.ledger.com/products/ledger-nano-x",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-01",
+    "note": "Product page read 2026-12-01: structured offer price USD 99 (Onyx Black, the only colour offered), no discount shown."
   },
   {
     "key": "ledgewood2026prices",
@@ -3320,8 +3404,8 @@
     "url": "https://gis.dnr.mo.gov/host/rest/services/geology/water_wells/MapServer/1",
     "doi": null,
     "type": "dataset",
-    "accessed": "2026-11-30",
-    "note": "Queried 2026-11-30 for domestic wells (well type Domestic) inside the Ozark, Douglas and Howell county boundaries from the department's county boundary service, depth fields only: 9,078 records, 8,933 with a total depth. All of them: total depth median 350 ft, quartiles 280 and 430. Wells completed 2010 or later (2,702 with a depth): median 370 ft, quartiles 306 and 446; casing length median 105 ft, quartiles 84 and 147 (1,412 records); static water level median 160 ft, quartiles 102 and 220; casing steel in 1,379 of the 1,411 records naming a material, plastic in 31. Many locations are only to a section centre, so a few wells near a county line may fall in the neighbouring county."
+    "accessed": "2026-12-01",
+    "note": "Queried 2026-12-01 for domestic wells (WELL_TYPE 'Domestic') inside the Ozark and Douglas county polygons of the department's county boundary service, the land search area, listing every matching object id first so no record is skipped or counted twice: Ozark 2,220 records, Douglas 2,853, none in both; 4,971 with a total depth. All of them: total depth median 355 ft, quartiles 280 and 427. Wells completed 2010 or later (1,711 records, 1,687 with a depth): median 370 ft, quartiles 306 and 440 (Ozark 369, Douglas 380); casing length median 84 ft, quartiles 84 and 126 (1,013 records, 501 of them exactly 84 ft); static water level median 160 ft, quartiles 118.5 and 220 (1,678 records); casing steel in 983 of the 1,012 records naming a material, plastic in 29. Quartiles are inclusive. Many locations are only to a section centre, so a few wells near a county line may fall in the neighbouring county. An earlier query (2026-11-30) also took in Howell County, which is outside the land search."
   },
   {
     "key": "mell2017ems",

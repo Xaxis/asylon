@@ -767,7 +767,7 @@ What a lawyer must answer, and what could stop the plan.
    citizens or ordinarily resident members it cannot buy rural land without consent
    [@linz2026whoneedsconsent] [@linz2026ordinarilyresident].
 4. **New Zealand planning.** Past a household cluster, the village needs a discretionary consent,
-   and the rural zone rules are still under appeal [@ttpp2025ruralzonesdecision]
+   and the rural zone rules were still under appeal as of 2026-11-30 [@ttpp2025ruralzonesdecision]
    [@ttpp2026consentorders].
 5. **NSW, if it returns.** With the investor visas closed [@homeaffairs2026biip] and the skilled
    visas closed at 45 [@homeaffairs2026v189], members over 45 without an employer or family route

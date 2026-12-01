@@ -1107,14 +1107,14 @@
     "id": "well_depth_ft_us_mo_ozarks",
     "value": 370,
     "low": 306,
-    "high": 446,
+    "high": 440,
     "unit": "ft",
     "kind": "measured",
-    "note": "Total depth of domestic wells completed in 2010 or later in Ozark, Douglas and Howell counties, Missouri, from the state's well construction records (2,702 wells): median 370 ft; low and high are the quartiles. All 8,933 domestic records with a depth, back to the 1980s, give a median of 350 ft (quartiles 280 and 430). The plan uses it for the Missouri Ozarks unless the parcel's own depth is given.",
+    "note": "Total depth of domestic wells completed in 2010 or later in Ozark and Douglas counties, Missouri, the land search area, from the state's well construction records (1,687 wells with a depth): median 370 ft; low and high are the quartiles. All 4,971 domestic records there with a depth, back to 1986, give a median of 355 ft (quartiles 280 and 427). The plan uses it for the Missouri Ozarks unless the parcel's own depth is given.",
     "sources": [
       "mdnr2026waterwells"
     ],
-    "date": "2026-11"
+    "date": "2026-12"
   },
   {
     "id": "well_casing_ft",
@@ -1131,16 +1131,16 @@
   },
   {
     "id": "well_casing_ft_us_mo_ozarks",
-    "value": 105,
+    "value": 84,
     "low": 84,
-    "high": 147,
+    "high": 126,
     "unit": "ft",
     "kind": "measured",
-    "note": "Casing length of domestic wells completed in 2010 or later in Ozark, Douglas and Howell counties, Missouri (1,412 records with a length): median 105 ft; low and high are the quartiles. Steel in 1,379 of the 1,411 records that name a material.",
+    "note": "Casing length of domestic wells completed in 2010 or later in Ozark and Douglas counties, Missouri, the land search area (1,013 records with a length): median 84 ft, which is also the lower quartile, since 501 records give exactly 84 ft; the upper quartile, 126 ft, is the high. Steel in 983 of the 1,012 records that name a material, plastic in 29.",
     "sources": [
       "mdnr2026waterwells"
     ],
-    "date": "2026-11"
+    "date": "2026-12"
   },
   {
     "id": "well_casing_steel_usd_per_ft",
