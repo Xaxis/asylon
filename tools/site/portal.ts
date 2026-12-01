@@ -17,7 +17,7 @@ import { type Browser, type BrowserContext, chromium, type Page } from "playwrig
 import { verifyReceipt } from "../../model/src/merkle.ts";
 import { parseDetachedFile } from "../../model/src/ots.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
-import { CHROMIUM_ARGS } from "../lib/chromium.ts";
+import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
 
 const ORIGIN = process.env.ORIGIN ?? "http://localhost:4610";
 const MAIL_DIR = process.env.MAIL_DIR;
@@ -86,7 +86,9 @@ async function signIn(
   browser: Browser,
   email: string,
 ): Promise<{ ctx: BrowserContext; page: Page }> {
-  const ctx = await browser.newContext({ baseURL: ORIGIN, acceptDownloads: true });
+  const ctx = await withoutHotReload(
+    await browser.newContext({ baseURL: ORIGIN, acceptDownloads: true }),
+  );
   const page = await ctx.newPage();
   await page.goto("/signin");
   await page.getByLabel("Email").fill(email);

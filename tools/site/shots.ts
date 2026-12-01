@@ -20,7 +20,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright-core";
 import { axeViolations, fails } from "../lib/axe.ts";
-import { CHROMIUM_ARGS } from "../lib/chromium.ts";
+import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
 import { touchingEdges } from "../lib/gutter.ts";
 import { opaqueScrollers } from "../lib/scrollers.ts";
 import { crampedBlocks } from "../lib/spacing.ts";
@@ -72,12 +72,14 @@ try {
       ["mobile", 390, 844],
     ] as const) {
       for (const scheme of ["light", "dark"] as const) {
-        const context = await browser.newContext({
-          viewport: { width, height },
-          colorScheme: scheme,
-          deviceScaleFactor: 1,
-          reducedMotion: "reduce",
-        });
+        const context = await withoutHotReload(
+          await browser.newContext({
+            viewport: { width, height },
+            colorScheme: scheme,
+            deviceScaleFactor: 1,
+            reducedMotion: "reduce",
+          }),
+        );
         const page = await context.newPage();
         // Anything the Content-Security-Policy refused (site/next.config.ts).
         page.on("console", (m) => {

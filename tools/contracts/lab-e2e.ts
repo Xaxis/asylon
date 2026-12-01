@@ -14,7 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type BrowserContext, chromium, type Page } from "playwright-core";
 import { axeViolations, fails } from "../lib/axe.ts";
-import { CHROMIUM_ARGS } from "../lib/chromium.ts";
+import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
 import { type Node, startNode } from "./node.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -135,10 +135,12 @@ async function open(ctx: BrowserContext, node: Node, id: string) {
 const node = await startNode(bitcoind);
 const browser = await chromium.launch({ headless: true, args: CHROMIUM_ARGS });
 try {
-  const ctx = await browser.newContext({
-    viewport: { width: 1440, height: 1000 },
-    colorScheme: "light",
-  });
+  const ctx = await withoutHotReload(
+    await browser.newContext({
+      viewport: { width: 1440, height: 1000 },
+      colorScheme: "light",
+    }),
+  );
   await serve(ctx, node);
 
   // The founding escrow: a refund by date, and any 2 of 3 at once.
@@ -249,10 +251,12 @@ try {
       `axe finds nothing serious on the built ${label} at 1440 (${bad.map((v) => v.id).join(", ") || "clean"})`,
     );
   }
-  const phone = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    colorScheme: "dark",
-  });
+  const phone = await withoutHotReload(
+    await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      colorScheme: "dark",
+    }),
+  );
   await serve(phone, node);
   const small = await open(phone, node, "treasury");
   await small.page

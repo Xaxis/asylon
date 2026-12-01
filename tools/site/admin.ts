@@ -22,7 +22,7 @@ import { join, resolve } from "node:path";
 import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
-import { CHROMIUM_ARGS } from "../lib/chromium.ts";
+import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const pg = createRequire(join(ROOT, "site/package.json"))("pg") as typeof import("pg");
@@ -35,7 +35,9 @@ if (!MAIL_DIR || !DATABASE_URL)
   throw new Error("MAIL_DIR and DATABASE_URL must be set (node --env-file=.env).");
 mkdirSync(SHOTS, { recursive: true });
 
-const ADMIN = "test-admin@example.com";
+// The admin, as ADMIN_EMAIL names it on the server under test. Another session's server may name
+// another test address, so runs from two sessions do not sign each other out.
+const ADMIN = process.env.ADMIN ?? "test-admin@example.com";
 // The steward named in OWNER_EMAILS. Another test address may stand in while a change is being
 // worked on, so the shared one keeps its daily codes for the final runs.
 const STEWARD = process.env.STEWARD ?? "test-steward@example.com";
@@ -90,7 +92,7 @@ interface Who {
 }
 
 async function signIn(browser: Browser, email: string): Promise<Who> {
-  const ctx = await browser.newContext({ baseURL: ORIGIN });
+  const ctx = await withoutHotReload(await browser.newContext({ baseURL: ORIGIN }));
   const page = await ctx.newPage();
   await page.goto("/signin");
   await page.getByLabel("Email").fill(email);
@@ -154,10 +156,12 @@ async function replay(who: Who, post: Posted): Promise<number> {
 /** Status and whether the page reads as the site's ordinary 404. */
 async function looksMissing(who: Who, path: string): Promise<boolean> {
   const res = await who.page.goto(path);
-  return (
-    res?.status() === 404 &&
-    (await who.page.getByRole("heading", { name: "Nothing here" }).count()) === 1
-  );
+  if (res?.status() !== 404) return false;
+  // A notFound() thrown in a layout reaches the page as React's error template, and the 404 page
+  // is drawn once the browser hydrates: on a busy machine that is after the load event.
+  const heading = who.page.getByRole("heading", { name: "Nothing here" });
+  await heading.waitFor({ timeout: 60_000 }).catch(() => undefined);
+  return (await heading.count()) === 1;
 }
 
 async function look(ctx: BrowserContext, path: string, name: string) {
@@ -172,6 +176,29 @@ async function look(ctx: BrowserContext, path: string, name: string) {
       );
       if (sideways > 0)
         problems.push(`${name} at ${width} ${scheme}: scrolls sideways by ${sideways}px`);
+      // Each label and value pair: the text as drawn (a range, so overflow counts) never overlaps
+      // its partner on a line or runs out of its row. A squeezed label column once ran into the
+      // values on the overview's Ledger card.
+      const clashes = await page.evaluate(() => {
+        const drawn = (el: Element) => {
+          const r = document.createRange();
+          r.selectNodeContents(el);
+          return r.getBoundingClientRect();
+        };
+        return [...document.querySelectorAll("main dl > div")].flatMap((row) => {
+          const [dt, dd] = [row.querySelector(":scope > dt"), row.querySelector(":scope > dd")];
+          if (!dt || !dd) return [];
+          const [a, b, box] = [drawn(dt), drawn(dd), row.getBoundingClientRect()];
+          const sameLine = b.top < a.bottom - 1 && a.top < b.bottom - 1;
+          const overlap = sameLine && a.right > b.left + 0.5;
+          const spills = Math.max(a.right, b.right) > box.right + 0.5 || a.left < box.left - 0.5;
+          return overlap || spills ? [`"${dt.textContent?.trim()}"`] : [];
+        });
+      });
+      if (clashes.length)
+        problems.push(
+          `${name} at ${width} ${scheme}: label and value collide in ${clashes.join(", ")}`,
+        );
       for (const v of (await axeViolations(page)).filter(fails))
         problems.push(`${name} ${width} ${scheme}: ${v.id} (${v.impact}) ${v.targets.join(", ")}`);
       await page.screenshot({
@@ -193,6 +220,20 @@ async function askCode(email: string): Promise<number> {
 }
 
 await db.connect();
+// The fixed test addresses sign in on every run, so their daily sign-in limits would stop the tenth
+// run of a day. Each run starts them clear, as the admin's "Clear sign-in limits" does, and touches
+// no address outside test-*@example.com.
+for (const email of [ADMIN, STEWARD]) {
+  if (!/^test-[a-z0-9-]+@example\.com$/.test(email))
+    throw new Error(`${email} is not a test address`);
+  await db.query(
+    `delete from asylon.rate_limits
+      where (bucket like 'code-%' or bucket like 'guess-%')
+        and (substr(bucket, strpos(bucket, ':') + 1) = $1
+             or starts_with(substr(bucket, strpos(bucket, ':') + 1), $1 || ' '))`,
+    [email],
+  );
+}
 const since = new Date();
 const browser = await chromium.launch({ args: CHROMIUM_ARGS });
 try {
@@ -533,6 +574,19 @@ try {
 } finally {
   await browser.close();
   rmSync(DOC_DIR, { recursive: true, force: true });
+  // A run that stopped early has not reached the Account pages: erase its test members here, as
+  // eraseMember does, so none is left in the database.
+  const left = await q<{ id: string }>("select id from asylon.members where email = any($1)", [
+    [ADMIN, STEWARD, PLAIN, MEMBER],
+  ]);
+  for (const { id } of left) {
+    await db.query("update asylon.ledger_entries set record = $2, salt = '' where member_id = $1", [
+      id,
+      JSON.stringify({ erased: true }),
+    ]);
+    await db.query("delete from asylon.sessions where member_id = $1", [id]);
+    await db.query("delete from asylon.members where id = $1", [id]);
+  }
   // This run's test document: its row, and its ledger entry while no batch holds it yet.
   await db.query("delete from asylon.documents where id = $1", [DOC]);
   await db.query(

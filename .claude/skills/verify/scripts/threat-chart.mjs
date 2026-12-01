@@ -6,6 +6,7 @@
 //
 //   node .claude/skills/verify/scripts/threat-chart.mjs [BASE_URL] [OUT_PREFIX]
 import { chromium } from "playwright-core";
+import { withoutHotReload } from "../../../../tools/lib/chromium.ts";
 
 const base = process.argv[2] ?? "http://localhost:4610";
 const out = process.argv[3] ?? "/tmp/threat-chart";
@@ -17,7 +18,7 @@ const check = (ok, what) => {
 };
 try {
   for (const scheme of ["light", "dark"]) {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: scheme, reducedMotion: "reduce" });
+    const ctx = await withoutHotReload(await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: scheme, reducedMotion: "reduce" }));
     const page = await ctx.newPage();
     await page.goto(`${base}/threats`, { waitUntil: "networkidle", timeout: 180000 });
     const rows = await page.$$eval(".tc-row", (r) => r.length);
@@ -67,7 +68,7 @@ try {
     await page.screenshot({ path: `${out}-1000-${scheme}.png` });
     await ctx.close();
 
-    const phoneCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: "reduce", hasTouch: true, isMobile: true });
+    const phoneCtx = await withoutHotReload(await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: "reduce", hasTouch: true, isMobile: true }));
     const phone = await phoneCtx.newPage();
     await phone.goto(`${base}/threats`, { waitUntil: "networkidle", timeout: 180000 });
     const sw = await phone.evaluate(() => document.documentElement.scrollWidth);

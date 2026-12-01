@@ -7,6 +7,7 @@
 //
 // Exit 0 and "ready" when the selector appeared and no page error was thrown.
 import { chromium } from "playwright-core";
+import { withoutHotReload } from "../../../../tools/lib/chromium.ts";
 
 const args = process.argv.slice(2);
 const click = args.includes("--click") ? args.splice(args.indexOf("--click"), 2)[1] : null;
@@ -23,7 +24,7 @@ const browser = await chromium.launch({
   headless: true,
   args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-gpu-watchdog"],
 });
-const page = await (await browser.newContext({ viewport: { width, height }, colorScheme: scheme })).newPage();
+const page = await (await withoutHotReload(await browser.newContext({ viewport: { width, height }, colorScheme: scheme }))).newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 await page.goto(url, { waitUntil: "load" });

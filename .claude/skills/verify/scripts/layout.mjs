@@ -6,6 +6,7 @@
 //
 //   node .claude/skills/verify/scripts/layout.mjs [BASE_URL] [OUT_PREFIX]
 import { chromium } from "playwright-core";
+import { withoutHotReload } from "../../../../tools/lib/chromium.ts";
 
 const base = process.argv[2] ?? "http://localhost:4610";
 const out = process.argv[3] ?? "/tmp/layout";
@@ -16,7 +17,7 @@ const check = (ok, what) => {
   if (!ok) fails.push(what);
 };
 try {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const ctx = await withoutHotReload(await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }));
   const page = await ctx.newPage();
   // 5: /location, the choice's sources at the end, closed, with a count.
   await page.goto(`${base}/location`, { waitUntil: "load", timeout: 300000 });
@@ -102,7 +103,7 @@ try {
   check(await page.$eval(".flow-wide", (e) => getComputedStyle(e).display !== "none"), "wide diagram shows at 1440");
   await ctx.close();
 
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true, hasTouch: true });
+  const phone = await withoutHotReload(await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true, hasTouch: true }));
   const pp = await phone.newPage();
   await pp.goto(`${base}/village`, { waitUntil: "load", timeout: 300000 });
   const tall = await pp.$eval(".flow-tall", (e) => getComputedStyle(e).display);

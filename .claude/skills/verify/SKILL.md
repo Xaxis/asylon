@@ -72,6 +72,14 @@ shows the build marker in the footer.
   the checks catch a heading sitting on its table, not a layout that is merely unbalanced.
 - **Client components** (Village calculator, Location explorer, receipt check): drive them in
   Playwright (`playwright-core` with `tools/lib/chromium.ts`); curl only sees the default render.
+- **Every browser context against a dev server** goes through `withoutHotReload(ctx)` from
+  `tools/lib/chromium.ts`. `next dev` watches the whole repository, agents' worktrees under
+  `.claude/worktrees/` included, and full-reloads every open page whenever they change files; without
+  it a step fails at random ("element was detached from the DOM", the page navigating to itself, a 3D
+  canvas never ready). The dev log then shows "Compiled" before each repeat of the same GET. The
+  helper keeps the socket and drops only the messages that reload or patch the page: blocking the
+  socket outright stops a Turbopack dev page from ever hydrating (a click then submits natively, as
+  `GET /signin?`).
 - **API:** curl with the real method and headers (cron needs `Authorization: Bearer $CRON_SECRET`), then
   a read-only request to confirm side effects.
 - **Portal:** `node --env-file=.env tools/site/portal.ts` against the dev server drives the whole member path.
