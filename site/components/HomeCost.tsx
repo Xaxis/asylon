@@ -13,12 +13,13 @@ import { villageData } from "@/lib/village";
 export function HomeCost() {
   const c = choice();
   const primary = c.regions.find((r) => r.role === "primary");
-  const p = villageData().plans.find(
+  const v = villageData();
+  const p = v.plans.find(
     (x) => x.people === c.people && x.diet === "plant" && x.region === primary?.id,
   );
   if (!p || !primary) return null;
   const each = p.totals.capex_per_person;
-  const missing = standingIn(villageData().climates[primary.id]?.regional);
+  const { borrowed, unpriced } = standingIn(v.climates[primary.id]?.regional, v.inputs);
   return (
     <li>
       <Link className="answer" href="/village">
@@ -26,8 +27,11 @@ export function HomeCost() {
         <span className="answer-a">{usd(each.value)} a person</span>
         <span className="answer-note">
           To build a village of {p.people}, from {usd(each.low)} to {usd(each.high)}, at US prices
-          {missing.length ? `, with US values for the ${listText(missing)} for now` : ""}.{" "}
-          <span className="answer-go">Size it yourself</span>
+          {borrowed.length ? `, with US values for the ${listText(borrowed)} for now` : ""}
+          {unpriced.length
+            ? `${borrowed.length ? ", and" : ", with"} no figure yet for the ${listText(unpriced)}`
+            : ""}
+          . <span className="answer-go">Size it yourself</span>
         </span>
       </Link>
     </li>

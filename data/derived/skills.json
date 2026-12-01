@@ -7,12 +7,13 @@
     "name": "Uruguay interior hills (Lavalleja)",
     "rank": 2,
     "chosen_by": "choice.primary",
-    "measured": [],
-    "standing_in": [
+    "measured": [
       "well_depth_ft",
-      "well_casing_ft",
       "build_cost_region_factor",
-      "woodlot_cords_per_acre_year",
+      "woodlot_cords_per_acre_year"
+    ],
+    "standing_in": [
+      "well_casing_ft",
       "septic_site_acres_min",
       "septic_site_rule_min_sites"
     ]
