@@ -7,7 +7,7 @@ import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
 import { citedKeys } from "@/lib/cite";
 import { evidence, regionResearch } from "@/lib/evidence";
-import { GROUPS, mapViews, siteData } from "@/lib/location";
+import { GROUPS, locatorView, siteData } from "@/lib/location";
 
 export const dynamicParams = false;
 
@@ -41,12 +41,8 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
   const data = siteData();
   const ev = evidence(r);
   const site = regionResearch(r.id);
-  const view =
-    mapViews().find(
-      (v) =>
-        v.id === (r.group === "eu" ? "europe" : r.group === "south" ? "world" : "north-america"),
-    ) ?? mapViews()[0];
-  const at = view?.at[r.id];
+  const view = locatorView(r);
+  const at = view.at[r.id];
   const keys = [
     ...Object.values(ev).flatMap((e) => [...(e?.sources ?? []), ...citedKeys(e?.text ?? "")]),
     ...[...r.strengths, ...r.weaknesses].flatMap(citedKeys),
@@ -64,7 +60,8 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
       <section className="section">
         <div className="wrap stack" style={{ "--stack": "3rem" } as React.CSSProperties}>
           <div className="region-top">
-            <dl className="facts">
+            {/* Two by two beside the map: auto-fit would leave three tiles and an empty block. */}
+            <dl className="facts" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
               <div>
                 <dt>Rank</dt>
                 <dd>
@@ -88,7 +85,7 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
                 <dd className="facts-note">Getting there, settling, thriving</dd>
               </div>
             </dl>
-            {view && at ? (
+            {at ? (
               <figure className="plate-frame locator">
                 <svg
                   viewBox={`0 0 ${view.width} ${view.height}`}
@@ -190,7 +187,7 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
               Research confidence: {CONFIDENCE[r.confidence ?? ""] ?? "not stated"}.{" "}
               {site?.towns ? <>Towns: {site.towns}. </> : null}
               <Link href={`/research/sites/${r.group}`}>
-                Read the full research for {GROUPS[r.group]?.toLowerCase()}
+                Read the full research for {GROUPS[r.group] ?? r.group}
               </Link>{" "}
               · <Link href="/location">All regions</Link>
             </p>

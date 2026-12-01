@@ -288,6 +288,9 @@ export const RESILIENCE_FLOOR: Record<string, number> = {
   rule_of_law: 0.5,
 };
 
+/** Of the 100 points of resilience weight, how many the daily-life floor holds; threats set the rest. */
+export const RESILIENCE_FLOOR_POINTS = 20;
+
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const linear = (x: number, at0: number, at10: number) =>
   10 * clamp01((x - at0) / (at10 - at0));
@@ -332,16 +335,21 @@ export interface ThreatForWeights {
  * (data/SCHEMA.md) is harm to people: regional disruption, national excess deaths, a global
  * catastrophe, then near-total. Each level reaches roughly ten times as many people as the one
  * below (a region 10^6 to 10^7, a nation 10^7 to 10^8, a tenth of humanity 8 x 10^8) and harms
- * them at least as badly, so ten is the step the scale itself implies. The site offers 3 and 30.
+ * them at least as badly, so ten is the step the scale itself implies. The site and the red team
+ * also try the lower and higher steps in SEVERITY_STEP_CHOICES.
  */
 export const SEVERITY_STEP = 10;
+/** The severity steps offered beside the default: common harms weigh more, or the worst dominate. */
+export const SEVERITY_STEP_CHOICES = { low: 3, high: 30 } as const;
+/** The probabilities over 25 years a threat with none published may be counted at, by choice. */
+export const UNKNOWN_P_CHOICES = [0.01, 0.05] as const;
 
 export interface WeightOptions {
   /** Default SEVERITY_STEP. */
   severityStep?: number;
   /**
    * The probability assumed for a threat with none published. Default null: such a threat carries
-   * no weight, because any number would be invented. The site lists them and offers 1% and 5%.
+   * no weight, because any number would be invented. The site lists them and offers UNKNOWN_P_CHOICES.
    */
   unknownP?: number | null;
   /**
@@ -399,10 +407,12 @@ export function threatWeights(
   }
   const total = Object.values(raw).reduce((s, x) => s + x, 0) || 1;
   const floorTotal = Object.values(RESILIENCE_FLOOR).reduce((s, x) => s + x, 0);
-  // Threat-driven weight carries 80 of the 100 points, the daily-life floor the other 20.
+  // Threats carry the points of the 100 that the daily-life floor does not.
   const weights: Record<string, number> = {};
   for (const id of resilience) {
-    weights[id] = ((raw[id] ?? 0) / total) * 80 + ((RESILIENCE_FLOOR[id] ?? 0) / floorTotal) * 20;
+    weights[id] =
+      ((raw[id] ?? 0) / total) * (100 - RESILIENCE_FLOOR_POINTS) +
+      ((RESILIENCE_FLOOR[id] ?? 0) / floorTotal) * RESILIENCE_FLOOR_POINTS;
   }
   return { weights, contributions, unweighted };
 }
@@ -518,10 +528,21 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
 /** The assumptions the red team varied (research/site-redteam.md), one at a time. */
 export const VARIANTS: { id: string; label: string; change: Partial<Assumptions> }[] = [
   { id: "default", label: "As published", change: {} },
-  { id: "step3", label: "Severity step 3", change: { severityStep: 3 } },
-  { id: "step30", label: "Severity step 30", change: { severityStep: 30 } },
-  { id: "unknown1", label: "Unknown odds at 1%", change: { unknownP: 0.01 } },
-  { id: "unknown5", label: "Unknown odds at 5%", change: { unknownP: 0.05 } },
+  {
+    id: `step${SEVERITY_STEP_CHOICES.low}`,
+    label: `Severity step ${SEVERITY_STEP_CHOICES.low}`,
+    change: { severityStep: SEVERITY_STEP_CHOICES.low },
+  },
+  {
+    id: `step${SEVERITY_STEP_CHOICES.high}`,
+    label: `Severity step ${SEVERITY_STEP_CHOICES.high}`,
+    change: { severityStep: SEVERITY_STEP_CHOICES.high },
+  },
+  ...UNKNOWN_P_CHOICES.map((p) => ({
+    id: `unknown${Math.round(p * 100)}`,
+    label: `Unknown odds at ${Math.round(p * 100)}%`,
+    change: { unknownP: p },
+  })),
   { id: "local4", label: "Local hazards as severity 4", change: { localSeverity: 4 } },
   { id: "protect40", label: "Protection 40%", change: { balance: 0.4 } },
   { id: "protect60", label: "Protection 60%", change: { balance: 0.6 } },
