@@ -1718,7 +1718,7 @@
       "lon": 172.9,
       "why_considered": "Sunniest region of New Zealand, horticulture, top-ranked island refuge country",
       "rank": 5,
-      "resilience": 7.68,
+      "resilience": 7.67,
       "feasibility": 5.28,
       "overall": 6.37,
       "gated": null,
@@ -2230,6 +2230,272 @@
       ]
     },
     {
+      "id": "us-ak-kenai",
+      "name": "Kenai Peninsula, Alaska (Soldotna to Homer)",
+      "country": "US",
+      "group": "naw",
+      "lat": 60.25,
+      "lon": -151.25,
+      "why_considered": "Maritime, fishing and farming culture, road-connected, longer season than the interior",
+      "rank": 7,
+      "resilience": 4.93,
+      "feasibility": 8.19,
+      "overall": 6.35,
+      "gated": null,
+      "variant_ranks": [
+        7,
+        9,
+        8,
+        8,
+        8,
+        13,
+        5,
+        16,
+        23,
+        9
+      ],
+      "scores": {
+        "nuclear_distance": 2.95,
+        "fallout_upwind": 9.43,
+        "city_distance": 10,
+        "isolation": 7.64,
+        "seismic": 0.02,
+        "volcanic": 1.36,
+        "tsunami": 8,
+        "flood_landslide": 7,
+        "wildfire": 4,
+        "geomagnetic": 3.68,
+        "climate_2075": 6,
+        "nuclear_winter_food": 0.03,
+        "water": 8.31,
+        "growing": 3.66,
+        "hydro": 4.02,
+        "solar": 1.46,
+        "rule_of_law": 5.11,
+        "political_stability": 1,
+        "privacy": 4,
+        "island": 0,
+        "residency": 10,
+        "foreign_land": 9,
+        "land_cost": 6.09,
+        "building": 9,
+        "density_legal": 9,
+        "water_rights": 8,
+        "hydro_permit": 4,
+        "property_rights": 8.12,
+        "tax": 8,
+        "community": 8,
+        "healthcare": 7,
+        "resupply": 7,
+        "firearms": 10
+      },
+      "filled": [],
+      "facts": {
+        "id": "us-ak-kenai",
+        "country": "US",
+        "lat": 60.25,
+        "lon": -151.25,
+        "city_500k_km": 2152,
+        "pop_within_200km": 521984,
+        "quakes_m6_150km": 21,
+        "quakes_m7_300km": 5,
+        "volcano_nearest_km": 86,
+        "volcanoes_within_100km": 1,
+        "geomagnetic_lat": 60.8,
+        "relief_20km_m": 205,
+        "precip_mm": 1075,
+        "gdd5": 970,
+        "solar_kwh_m2_day": 2.58,
+        "wind_from_deg": 225,
+        "pop_density": 1.49,
+        "land_cost_usd_acre": 3778.5,
+        "researched": {
+          "soil": 5,
+          "wildfire": 4,
+          "flood_landslide": 7,
+          "tsunami": 8,
+          "water": 8,
+          "water_rights": 8,
+          "hydro_permit": 4,
+          "building": 9,
+          "density_legal": 9,
+          "tax": 8,
+          "firearms": 10,
+          "community": 8,
+          "resupply": 7,
+          "healthcare": 7,
+          "climate_2075": 6
+        },
+        "wjp_rule_of_law": 0.68,
+        "wgi_political_stability": -0.3,
+        "ipri_property_rights": 7.655,
+        "nuclear_winter_food_pct": -99.7,
+        "country_scores": {
+          "privacy": 4,
+          "residency": 10,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "us-jber",
+        "name": "Joint Base Elmendorf-Richardson, Anchorage (F-22)",
+        "km": 139
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Vancouver",
+            "country": "Canada",
+            "population": 2313328,
+            "km": 2152
+          },
+          "city_500k": {
+            "name": "Vancouver",
+            "country": "Canada",
+            "population": 2313328,
+            "km": 2152
+          },
+          "city_100k": {
+            "name": "Anchorage",
+            "country": "United States of America",
+            "population": 260283,
+            "km": 130
+          },
+          "town_10k": {
+            "name": "Anchorage",
+            "country": "United States of America",
+            "population": 260283,
+            "km": 130
+          },
+          "pop_within_100km": 17070,
+          "pop_within_200km": 299162,
+          "major_highway_km": 546,
+          "secondary_highway_km": 4,
+          "corridor_km": 4
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Redoubt",
+            "country": "United States",
+            "km": 86,
+            "last_eruption": 2009,
+            "type": "Stratovolcano"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Redoubt",
+            "km": 86,
+            "last_eruption": 2009
+          },
+          "volcanoes_within_100km": 1,
+          "volcanoes_within_300km": 12,
+          "quakes_m6_150km": 21,
+          "quakes_m7_300km": 5,
+          "quake_largest_300km": {
+            "mag": 9.2,
+            "place": "The 1964 Prince William Sound, Alaska Earthquake",
+            "year": 1964
+          }
+        },
+        "relief": {
+          "elevation_m": 70,
+          "relief_20km_m": 205,
+          "relief_sd_m": 38,
+          "land_fraction": 0.89,
+          "geomagnetic_lat": 60.8
+        },
+        "climate": {
+          "temp_mean_c": 3.6,
+          "temp_coldest_month_c": -5.8,
+          "temp_warmest_month_c": 14.1,
+          "temp_min_coldest_c": -24,
+          "temp_max_warmest_c": 26.7,
+          "precip_mm": 1075,
+          "precip_driest_month_mm": 51,
+          "solar_kwh_m2_day": 2.58,
+          "solar_worst_month_kwh_m2_day": 0.16,
+          "gdd5": 970,
+          "hdd18": 5271,
+          "temp_monthly_c": [
+            -5.8,
+            -4.3,
+            -3.4,
+            1.9,
+            7.2,
+            11.7,
+            14.1,
+            13.7,
+            10,
+            4.2,
+            -2.3,
+            -4.6
+          ],
+          "proj_2050_dT_c": 1.47,
+          "proj_2050_dT_spread_c": [
+            1.2,
+            1.65
+          ],
+          "proj_2050_dP_pct": 5.3,
+          "proj_2050_dP_spread_pct": [
+            1,
+            8.6
+          ]
+        },
+        "population": {
+          "pop_50km": 40819,
+          "pop_100km": 58731,
+          "pop_200km": 521984
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "us-kodiak",
+          "name": "Coast Guard Air Station Kodiak",
+          "km": 288,
+          "share": 0.091
+        },
+        {
+          "id": "ru-anadyr",
+          "name": "Anadyr (Ugolny) airfield, Chukotka",
+          "km": 1650,
+          "share": 0.01
+        },
+        {
+          "id": "us-shemya",
+          "name": "Eareckson Air Station, Shemya (Cobra Dane radar)",
+          "km": 2253,
+          "share": 0.004
+        },
+        {
+          "id": "ru-vilyuchinsk",
+          "name": "Rybachiy SSBN base, Vilyuchinsk, Kamchatka",
+          "km": 3105,
+          "share": 0.002
+        },
+        {
+          "id": "us-clear",
+          "name": "Clear SFS (UEWR and LRDR early-warning radars)",
+          "km": 463,
+          "share": 0.002
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "No building codes or inspector outside cities and zoning only by subdivision opt-in [@kpb2025buildingpermits]",
+        "Living precedents of clustered religious villages (Nikolaevsk, Voznesenka, Kachemak Selo) [@wikipedia2026nikolaevsk]",
+        "Two full hospitals [@cph2026] [@sph2026]",
+        "State agricultural parcels of 20 to 45 acres at $1,729 to $2,712 per acre in 2026 [@akdnr2026ag499]",
+        "Low property taxes (about 8 to 10 mills) and the PFD [@kpb2026millrates]"
+      ],
+      "weaknesses": [
+        "High wildfire risk (79th percentile; Soldotna 87th) and huge recent fires [@usfs2026wrc] [@wikipedia2026funnyriver]",
+        "Spruce beetle protection projected to vanish [@snap2026beetles]",
+        "Salmon streams everywhere make hydro permitting layered [@kpb2025buildingpermits]",
+        "One road in, via the Sterling and Seward highways [@wikipedia2026sterlinghwy]",
+        "Cook Inlet volcanoes and subduction quakes [@wikipedia2026augustine]"
+      ]
+    },
+    {
       "id": "us-ak-lynn-canal",
       "name": "Southeast Alaska: Lynn Canal (Haines, Juneau, Gustavus)",
       "country": "US",
@@ -2237,13 +2503,13 @@
       "lat": 59.236,
       "lon": -135.445,
       "why_considered": "Abundant hydro, far from the contiguous US, maritime climate, no state income tax",
-      "rank": 7,
+      "rank": 8,
       "resilience": 5.41,
       "feasibility": 7.45,
       "overall": 6.35,
       "gated": null,
       "variant_ranks": [
-        7,
+        8,
         11,
         7,
         7,
@@ -2252,7 +2518,7 @@
         6,
         12,
         19,
-        9
+        10
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -2496,272 +2762,6 @@
         "No hospital in Haines or Gustavus [@searhc2026haines]",
         "Scarce private land inside the Tongass; no current listings found [@wikipedia2026tongass]",
         "Electricity costs at risk: a 2019 cable failure left a $100 million-plus bill and looming rate increases in 2026 [@cvn2026aptrates]"
-      ]
-    },
-    {
-      "id": "us-ak-kenai",
-      "name": "Kenai Peninsula, Alaska (Soldotna to Homer)",
-      "country": "US",
-      "group": "naw",
-      "lat": 60.25,
-      "lon": -151.25,
-      "why_considered": "Maritime, fishing and farming culture, road-connected, longer season than the interior",
-      "rank": 8,
-      "resilience": 4.93,
-      "feasibility": 8.19,
-      "overall": 6.35,
-      "gated": null,
-      "variant_ranks": [
-        8,
-        9,
-        8,
-        8,
-        8,
-        13,
-        5,
-        16,
-        23,
-        10
-      ],
-      "scores": {
-        "nuclear_distance": 2.95,
-        "fallout_upwind": 9.43,
-        "city_distance": 10,
-        "isolation": 7.64,
-        "seismic": 0.02,
-        "volcanic": 1.36,
-        "tsunami": 8,
-        "flood_landslide": 7,
-        "wildfire": 4,
-        "geomagnetic": 3.68,
-        "climate_2075": 6,
-        "nuclear_winter_food": 0.03,
-        "water": 8.31,
-        "growing": 3.66,
-        "hydro": 4.02,
-        "solar": 1.46,
-        "rule_of_law": 5.11,
-        "political_stability": 1,
-        "privacy": 4,
-        "island": 0,
-        "residency": 10,
-        "foreign_land": 9,
-        "land_cost": 6.09,
-        "building": 9,
-        "density_legal": 9,
-        "water_rights": 8,
-        "hydro_permit": 4,
-        "property_rights": 8.12,
-        "tax": 8,
-        "community": 8,
-        "healthcare": 7,
-        "resupply": 7,
-        "firearms": 10
-      },
-      "filled": [],
-      "facts": {
-        "id": "us-ak-kenai",
-        "country": "US",
-        "lat": 60.25,
-        "lon": -151.25,
-        "city_500k_km": 2152,
-        "pop_within_200km": 521984,
-        "quakes_m6_150km": 21,
-        "quakes_m7_300km": 5,
-        "volcano_nearest_km": 86,
-        "volcanoes_within_100km": 1,
-        "geomagnetic_lat": 60.8,
-        "relief_20km_m": 205,
-        "precip_mm": 1075,
-        "gdd5": 970,
-        "solar_kwh_m2_day": 2.58,
-        "wind_from_deg": 225,
-        "pop_density": 1.49,
-        "land_cost_usd_acre": 3778.5,
-        "researched": {
-          "soil": 5,
-          "wildfire": 4,
-          "flood_landslide": 7,
-          "tsunami": 8,
-          "water": 8,
-          "water_rights": 8,
-          "hydro_permit": 4,
-          "building": 9,
-          "density_legal": 9,
-          "tax": 8,
-          "firearms": 10,
-          "community": 8,
-          "resupply": 7,
-          "healthcare": 7,
-          "climate_2075": 6
-        },
-        "wjp_rule_of_law": 0.68,
-        "wgi_political_stability": -0.3,
-        "ipri_property_rights": 7.655,
-        "nuclear_winter_food_pct": -99.7,
-        "country_scores": {
-          "privacy": 4,
-          "residency": 10,
-          "foreign_land": 9
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "us-jber",
-        "name": "Joint Base Elmendorf-Richardson, Anchorage (F-22)",
-        "km": 139
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Vancouver",
-            "country": "Canada",
-            "population": 2313328,
-            "km": 2152
-          },
-          "city_500k": {
-            "name": "Vancouver",
-            "country": "Canada",
-            "population": 2313328,
-            "km": 2152
-          },
-          "city_100k": {
-            "name": "Anchorage",
-            "country": "United States of America",
-            "population": 260283,
-            "km": 130
-          },
-          "town_10k": {
-            "name": "Anchorage",
-            "country": "United States of America",
-            "population": 260283,
-            "km": 130
-          },
-          "pop_within_100km": 17070,
-          "pop_within_200km": 299162,
-          "major_highway_km": 546,
-          "secondary_highway_km": 4,
-          "corridor_km": 4
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Redoubt",
-            "country": "United States",
-            "km": 86,
-            "last_eruption": 2009,
-            "type": "Stratovolcano"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Redoubt",
-            "km": 86,
-            "last_eruption": 2009
-          },
-          "volcanoes_within_100km": 1,
-          "volcanoes_within_300km": 12,
-          "quakes_m6_150km": 21,
-          "quakes_m7_300km": 5,
-          "quake_largest_300km": {
-            "mag": 9.2,
-            "place": "The 1964 Prince William Sound, Alaska Earthquake",
-            "year": 1964
-          }
-        },
-        "relief": {
-          "elevation_m": 70,
-          "relief_20km_m": 205,
-          "relief_sd_m": 38,
-          "land_fraction": 0.89,
-          "geomagnetic_lat": 60.8
-        },
-        "climate": {
-          "temp_mean_c": 3.6,
-          "temp_coldest_month_c": -5.8,
-          "temp_warmest_month_c": 14.1,
-          "temp_min_coldest_c": -24,
-          "temp_max_warmest_c": 26.7,
-          "precip_mm": 1075,
-          "precip_driest_month_mm": 51,
-          "solar_kwh_m2_day": 2.58,
-          "solar_worst_month_kwh_m2_day": 0.16,
-          "gdd5": 970,
-          "hdd18": 5271,
-          "temp_monthly_c": [
-            -5.8,
-            -4.3,
-            -3.4,
-            1.9,
-            7.2,
-            11.7,
-            14.1,
-            13.7,
-            10,
-            4.2,
-            -2.3,
-            -4.6
-          ],
-          "proj_2050_dT_c": 1.47,
-          "proj_2050_dT_spread_c": [
-            1.2,
-            1.65
-          ],
-          "proj_2050_dP_pct": 5.3,
-          "proj_2050_dP_spread_pct": [
-            1,
-            8.6
-          ]
-        },
-        "population": {
-          "pop_50km": 40819,
-          "pop_100km": 58731,
-          "pop_200km": 521984
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "us-kodiak",
-          "name": "Coast Guard Air Station Kodiak",
-          "km": 288,
-          "share": 0.091
-        },
-        {
-          "id": "ru-anadyr",
-          "name": "Anadyr (Ugolny) airfield, Chukotka",
-          "km": 1650,
-          "share": 0.01
-        },
-        {
-          "id": "us-shemya",
-          "name": "Eareckson Air Station, Shemya (Cobra Dane radar)",
-          "km": 2253,
-          "share": 0.004
-        },
-        {
-          "id": "ru-vilyuchinsk",
-          "name": "Rybachiy SSBN base, Vilyuchinsk, Kamchatka",
-          "km": 3105,
-          "share": 0.002
-        },
-        {
-          "id": "us-clear",
-          "name": "Clear SFS (UEWR and LRDR early-warning radars)",
-          "km": 463,
-          "share": 0.002
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "No building codes or inspector outside cities and zoning only by subdivision opt-in [@kpb2025buildingpermits]",
-        "Living precedents of clustered religious villages (Nikolaevsk, Voznesenka, Kachemak Selo) [@wikipedia2026nikolaevsk]",
-        "Two full hospitals [@cph2026] [@sph2026]",
-        "State agricultural parcels of 20 to 45 acres at $1,729 to $2,712 per acre in 2026 [@akdnr2026ag499]",
-        "Low property taxes (about 8 to 10 mills) and the PFD [@kpb2026millrates]"
-      ],
-      "weaknesses": [
-        "High wildfire risk (79th percentile; Soldotna 87th) and huge recent fires [@usfs2026wrc] [@wikipedia2026funnyriver]",
-        "Spruce beetle protection projected to vanish [@snap2026beetles]",
-        "Salmon streams everywhere make hydro permitting layered [@kpb2025buildingpermits]",
-        "One road in, via the Sterling and Seward highways [@wikipedia2026sterlinghwy]",
-        "Cook Inlet volcanoes and subduction quakes [@wikipedia2026augustine]"
       ]
     },
     {
@@ -5365,6 +5365,259 @@
       ]
     },
     {
+      "id": "se-jamtland",
+      "name": "Jamtland, Sweden",
+      "country": "SE",
+      "group": "eu",
+      "lat": 63.18,
+      "lon": 14.64,
+      "why_considered": "Very low density, hydro, total-defence culture",
+      "rank": 19,
+      "resilience": 5.65,
+      "feasibility": 6.27,
+      "overall": 5.95,
+      "gated": null,
+      "variant_ranks": [
+        19,
+        17,
+        26,
+        20,
+        20,
+        15,
+        22,
+        22,
+        17,
+        24
+      ],
+      "scores": {
+        "nuclear_distance": 6.14,
+        "fallout_upwind": 4.76,
+        "city_distance": 10,
+        "isolation": 7.32,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 8,
+        "wildfire": 7,
+        "geomagnetic": 3.16,
+        "climate_2075": 8,
+        "nuclear_winter_food": 0.08,
+        "water": 7.81,
+        "growing": 3.87,
+        "hydro": 2.97,
+        "solar": 0.73,
+        "rule_of_law": 8.89,
+        "political_stability": 6.75,
+        "privacy": 5,
+        "island": 0,
+        "residency": 4,
+        "foreign_land": 7,
+        "land_cost": 10,
+        "building": 6,
+        "density_legal": 5,
+        "water_rights": 6,
+        "hydro_permit": 3,
+        "property_rights": 7.91,
+        "tax": 3,
+        "community": 6,
+        "healthcare": 9,
+        "resupply": 9,
+        "firearms": 3
+      },
+      "filled": [],
+      "facts": {
+        "id": "se-jamtland",
+        "country": "SE",
+        "lat": 63.18,
+        "lon": 14.64,
+        "city_500k_km": 417,
+        "pop_within_200km": 514167,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 1305,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 62.1,
+        "relief_20km_m": 167,
+        "precip_mm": 895,
+        "gdd5": 877,
+        "solar_kwh_m2_day": 2.39,
+        "wind_from_deg": 275,
+        "pop_density": 2.7,
+        "land_cost_usd_acre": 918,
+        "researched": {
+          "soil": 6,
+          "wildfire": 7,
+          "flood_landslide": 8,
+          "tsunami": 10,
+          "water": 9,
+          "water_rights": 6,
+          "hydro_permit": 3,
+          "building": 6,
+          "density_legal": 5,
+          "tax": 3,
+          "firearms": 3,
+          "community": 6,
+          "resupply": 9,
+          "healthcare": 9,
+          "climate_2075": 8
+        },
+        "wjp_rule_of_law": 0.85,
+        "wgi_political_stability": 0.85,
+        "ipri_property_rights": 7.561,
+        "nuclear_winter_food_pct": -99.2,
+        "country_scores": {
+          "privacy": 5,
+          "residency": 4,
+          "foreign_land": 7
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "no-orland",
+        "name": "Orland Main Air Station (F-35A)",
+        "km": 257
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Stockholm",
+            "country": "Sweden",
+            "population": 1264000,
+            "km": 466
+          },
+          "city_500k": {
+            "name": "Oslo",
+            "country": "Norway",
+            "population": 835000,
+            "km": 417
+          },
+          "city_100k": {
+            "name": "Trondheim",
+            "country": "Norway",
+            "population": 147139,
+            "km": 213
+          },
+          "town_10k": {
+            "name": "Östersund",
+            "country": "Sweden",
+            "population": 46178,
+            "km": 1
+          },
+          "pop_within_100km": 46178,
+          "pop_within_200km": 147857,
+          "major_highway_km": 153,
+          "secondary_highway_km": 2,
+          "corridor_km": 2
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Jan Mayen",
+            "country": "Norway",
+            "km": 1305,
+            "last_eruption": 1985,
+            "type": "Stratovolcano"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Jan Mayen",
+            "km": 1305,
+            "last_eruption": 1985
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": null
+        },
+        "relief": {
+          "elevation_m": 320,
+          "relief_20km_m": 167,
+          "relief_sd_m": 47,
+          "land_fraction": 1,
+          "geomagnetic_lat": 62.1
+        },
+        "climate": {
+          "temp_mean_c": 2.2,
+          "temp_coldest_month_c": -8.3,
+          "temp_warmest_month_c": 14.3,
+          "temp_min_coldest_c": -32.9,
+          "temp_max_warmest_c": 28.6,
+          "precip_mm": 895,
+          "precip_driest_month_mm": 38,
+          "solar_kwh_m2_day": 2.39,
+          "solar_worst_month_kwh_m2_day": 0.07,
+          "gdd5": 877,
+          "hdd18": 5775,
+          "temp_monthly_c": [
+            -8.3,
+            -7.8,
+            -4.6,
+            1.5,
+            6.9,
+            11.4,
+            14.3,
+            12.8,
+            8.3,
+            1.9,
+            -3.6,
+            -6.9
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 82500,
+          "pop_100km": 117341,
+          "pop_200km": 514167
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "no-orland",
+          "name": "Orland Main Air Station (F-35A)",
+          "km": 257,
+          "share": 0.294
+        },
+        {
+          "id": "no-haakonsvern",
+          "name": "Haakonsvern naval base, Bergen",
+          "km": 587,
+          "share": 0.12
+        },
+        {
+          "id": "gb-faslane",
+          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
+          "km": 1341,
+          "share": 0.112
+        },
+        {
+          "id": "no-bodo",
+          "name": "Bodo (Joint Headquarters, Reitan)",
+          "km": 674,
+          "share": 0.08
+        },
+        {
+          "id": "gb-coulport",
+          "name": "RNAD Coulport (Trident warhead storage)",
+          "km": 1345,
+          "share": 0.055
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Very cheap agricultural land by European standards [@eurostat2026landprices]",
+        "Very low density with a full town nearby",
+        "No nationality restriction on land [@riksdagen2026jordforvarvslag]",
+        "National preparedness culture [@mcf2026booklet]"
+      ],
+      "weaknesses": [
+        "Residency only through self-employment or work [@migrationsverket2025selfemployed]",
+        "Hard hydro permitting",
+        "Long dark winters, short season"
+      ]
+    },
+    {
       "id": "us-tn-cumberland",
       "name": "Cumberland Plateau, Tennessee",
       "country": "US",
@@ -5372,22 +5625,22 @@
       "lat": 35.95,
       "lon": -85.03,
       "why_considered": "Long season, cheap land, no income tax",
-      "rank": 19,
+      "rank": 20,
       "resilience": 4.75,
       "feasibility": 7.45,
       "overall": 5.95,
       "gated": null,
       "variant_ranks": [
-        19,
+        20,
         18,
         28,
         22,
-        31,
+        32,
         7,
         14,
         27,
         15,
-        24
+        25
       ],
       "scores": {
         "nuclear_distance": 1.07,
@@ -5618,259 +5871,6 @@
         "TVA approval for any dam on the plateau's streams",
         "Flashy streams and intensifying droughts",
         "Opt-out status of each county unverified"
-      ]
-    },
-    {
-      "id": "se-jamtland",
-      "name": "Jamtland, Sweden",
-      "country": "SE",
-      "group": "eu",
-      "lat": 63.18,
-      "lon": 14.64,
-      "why_considered": "Very low density, hydro, total-defence culture",
-      "rank": 20,
-      "resilience": 5.64,
-      "feasibility": 6.27,
-      "overall": 5.95,
-      "gated": null,
-      "variant_ranks": [
-        20,
-        17,
-        26,
-        20,
-        20,
-        15,
-        22,
-        22,
-        17,
-        25
-      ],
-      "scores": {
-        "nuclear_distance": 6.14,
-        "fallout_upwind": 4.76,
-        "city_distance": 10,
-        "isolation": 7.32,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 8,
-        "wildfire": 7,
-        "geomagnetic": 3.16,
-        "climate_2075": 8,
-        "nuclear_winter_food": 0.08,
-        "water": 7.81,
-        "growing": 3.87,
-        "hydro": 2.97,
-        "solar": 0.73,
-        "rule_of_law": 8.89,
-        "political_stability": 6.75,
-        "privacy": 5,
-        "island": 0,
-        "residency": 4,
-        "foreign_land": 7,
-        "land_cost": 10,
-        "building": 6,
-        "density_legal": 5,
-        "water_rights": 6,
-        "hydro_permit": 3,
-        "property_rights": 7.91,
-        "tax": 3,
-        "community": 6,
-        "healthcare": 9,
-        "resupply": 9,
-        "firearms": 3
-      },
-      "filled": [],
-      "facts": {
-        "id": "se-jamtland",
-        "country": "SE",
-        "lat": 63.18,
-        "lon": 14.64,
-        "city_500k_km": 417,
-        "pop_within_200km": 514167,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 1305,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 62.1,
-        "relief_20km_m": 167,
-        "precip_mm": 895,
-        "gdd5": 877,
-        "solar_kwh_m2_day": 2.39,
-        "wind_from_deg": 275,
-        "pop_density": 2.7,
-        "land_cost_usd_acre": 918,
-        "researched": {
-          "soil": 6,
-          "wildfire": 7,
-          "flood_landslide": 8,
-          "tsunami": 10,
-          "water": 9,
-          "water_rights": 6,
-          "hydro_permit": 3,
-          "building": 6,
-          "density_legal": 5,
-          "tax": 3,
-          "firearms": 3,
-          "community": 6,
-          "resupply": 9,
-          "healthcare": 9,
-          "climate_2075": 8
-        },
-        "wjp_rule_of_law": 0.85,
-        "wgi_political_stability": 0.85,
-        "ipri_property_rights": 7.561,
-        "nuclear_winter_food_pct": -99.2,
-        "country_scores": {
-          "privacy": 5,
-          "residency": 4,
-          "foreign_land": 7
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "no-orland",
-        "name": "Orland Main Air Station (F-35A)",
-        "km": 257
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Stockholm",
-            "country": "Sweden",
-            "population": 1264000,
-            "km": 466
-          },
-          "city_500k": {
-            "name": "Oslo",
-            "country": "Norway",
-            "population": 835000,
-            "km": 417
-          },
-          "city_100k": {
-            "name": "Trondheim",
-            "country": "Norway",
-            "population": 147139,
-            "km": 213
-          },
-          "town_10k": {
-            "name": "Östersund",
-            "country": "Sweden",
-            "population": 46178,
-            "km": 1
-          },
-          "pop_within_100km": 46178,
-          "pop_within_200km": 147857,
-          "major_highway_km": 153,
-          "secondary_highway_km": 2,
-          "corridor_km": 2
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Jan Mayen",
-            "country": "Norway",
-            "km": 1305,
-            "last_eruption": 1985,
-            "type": "Stratovolcano"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Jan Mayen",
-            "km": 1305,
-            "last_eruption": 1985
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": null
-        },
-        "relief": {
-          "elevation_m": 320,
-          "relief_20km_m": 167,
-          "relief_sd_m": 47,
-          "land_fraction": 1,
-          "geomagnetic_lat": 62.1
-        },
-        "climate": {
-          "temp_mean_c": 2.2,
-          "temp_coldest_month_c": -8.3,
-          "temp_warmest_month_c": 14.3,
-          "temp_min_coldest_c": -32.9,
-          "temp_max_warmest_c": 28.6,
-          "precip_mm": 895,
-          "precip_driest_month_mm": 38,
-          "solar_kwh_m2_day": 2.39,
-          "solar_worst_month_kwh_m2_day": 0.07,
-          "gdd5": 877,
-          "hdd18": 5775,
-          "temp_monthly_c": [
-            -8.3,
-            -7.8,
-            -4.6,
-            1.5,
-            6.9,
-            11.4,
-            14.3,
-            12.8,
-            8.3,
-            1.9,
-            -3.6,
-            -6.9
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 82500,
-          "pop_100km": 117341,
-          "pop_200km": 514167
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "no-orland",
-          "name": "Orland Main Air Station (F-35A)",
-          "km": 257,
-          "share": 0.294
-        },
-        {
-          "id": "no-haakonsvern",
-          "name": "Haakonsvern naval base, Bergen",
-          "km": 587,
-          "share": 0.12
-        },
-        {
-          "id": "gb-faslane",
-          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
-          "km": 1341,
-          "share": 0.112
-        },
-        {
-          "id": "no-bodo",
-          "name": "Bodo (Joint Headquarters, Reitan)",
-          "km": 674,
-          "share": 0.08
-        },
-        {
-          "id": "gb-coulport",
-          "name": "RNAD Coulport (Trident warhead storage)",
-          "km": 1345,
-          "share": 0.055
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Very cheap agricultural land by European standards [@eurostat2026landprices]",
-        "Very low density with a full town nearby",
-        "No nationality restriction on land [@riksdagen2026jordforvarvslag]",
-        "National preparedness culture [@mcf2026booklet]"
-      ],
-      "weaknesses": [
-        "Residency only through self-employment or work [@migrationsverket2025selfemployed]",
-        "Hard hydro permitting",
-        "Long dark winters, short season"
       ]
     },
     {
@@ -7701,7 +7701,7 @@
       "lon": -72.07,
       "why_considered": "Extremely low density, rivers, isolation",
       "rank": 28,
-      "resilience": 5.4,
+      "resilience": 5.41,
       "feasibility": 6,
       "overall": 5.69,
       "gated": "density_legal",
@@ -8504,7 +8504,7 @@
         28,
         37,
         34,
-        32,
+        31,
         24,
         34
       ],
@@ -9008,6 +9008,270 @@
       ]
     },
     {
+      "id": "us-or-wallowa",
+      "name": "Wallowa County, Oregon",
+      "country": "US",
+      "group": "naw",
+      "lat": 45.43,
+      "lon": -117.28,
+      "why_considered": "Remote ranching valley, snowmelt water",
+      "rank": 33,
+      "resilience": 5.22,
+      "feasibility": 5.98,
+      "overall": 5.59,
+      "gated": null,
+      "variant_ranks": [
+        33,
+        29,
+        34,
+        32,
+        31,
+        26,
+        32,
+        35,
+        27,
+        35
+      ],
+      "scores": {
+        "nuclear_distance": 5.82,
+        "fallout_upwind": 2.96,
+        "city_distance": 10,
+        "isolation": 7.25,
+        "seismic": 10,
+        "volcanic": 8.36,
+        "tsunami": 10,
+        "flood_landslide": 7,
+        "wildfire": 4,
+        "geomagnetic": 7.36,
+        "climate_2075": 7,
+        "nuclear_winter_food": 0.03,
+        "water": 5.47,
+        "growing": 6.17,
+        "hydro": 8.08,
+        "solar": 7.27,
+        "rule_of_law": 5.11,
+        "political_stability": 1,
+        "privacy": 4,
+        "island": 0,
+        "residency": 10,
+        "foreign_land": 9,
+        "land_cost": 5.48,
+        "building": 5,
+        "density_legal": 3,
+        "water_rights": 5,
+        "hydro_permit": 4,
+        "property_rights": 8.12,
+        "tax": 5,
+        "community": 6,
+        "healthcare": 3,
+        "resupply": 4,
+        "firearms": 6
+      },
+      "filled": [],
+      "facts": {
+        "id": "us-or-wallowa",
+        "country": "US",
+        "lat": 45.43,
+        "lon": -117.28,
+        "city_500k_km": 418,
+        "pop_within_200km": 897245,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 254,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 51.6,
+        "relief_20km_m": 1508,
+        "precip_mm": 654,
+        "gdd5": 1614,
+        "solar_kwh_m2_day": 4.09,
+        "wind_from_deg": 271,
+        "pop_density": 0.92,
+        "land_cost_usd_acre": 4660,
+        "researched": {
+          "soil": 6,
+          "wildfire": 4,
+          "flood_landslide": 7,
+          "tsunami": 10,
+          "water": 7,
+          "water_rights": 5,
+          "hydro_permit": 4,
+          "building": 5,
+          "density_legal": 3,
+          "tax": 5,
+          "firearms": 6,
+          "community": 6,
+          "resupply": 4,
+          "healthcare": 3,
+          "climate_2075": 7
+        },
+        "wjp_rule_of_law": 0.68,
+        "wgi_political_stability": -0.3,
+        "ipri_property_rights": 7.655,
+        "nuclear_winter_food_pct": -99.7,
+        "country_scores": {
+          "privacy": 4,
+          "residency": 10,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "us-fairchild",
+        "name": "Fairchild AFB (KC-135 tankers)",
+        "km": 245
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Portland",
+            "country": "United States of America",
+            "population": 1875000,
+            "km": 421
+          },
+          "city_500k": {
+            "name": "Vancouver",
+            "country": "United States of America",
+            "population": 525802,
+            "km": 418
+          },
+          "city_100k": {
+            "name": "Kennewick",
+            "country": "United States of America",
+            "population": 102504,
+            "km": 168
+          },
+          "town_10k": {
+            "name": "La Grande",
+            "country": "United States of America",
+            "population": 15004,
+            "km": 64
+          },
+          "pop_within_100km": 15004,
+          "pop_within_200km": 287375,
+          "major_highway_km": 60,
+          "secondary_highway_km": 67,
+          "corridor_km": 60
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Jordan Craters",
+            "country": "United States",
+            "km": 254,
+            "last_eruption": -1250,
+            "type": "Volcanic field"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "St. Helens",
+            "km": 389,
+            "last_eruption": 2008
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 2,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": {
+            "mag": 6.5,
+            "place": "Stanley, Idaho",
+            "year": 2020
+          }
+        },
+        "relief": {
+          "elevation_m": 1140,
+          "relief_20km_m": 1508,
+          "relief_sd_m": 293,
+          "land_fraction": 1,
+          "geomagnetic_lat": 51.6
+        },
+        "climate": {
+          "temp_mean_c": 6.6,
+          "temp_coldest_month_c": -4,
+          "temp_warmest_month_c": 19.5,
+          "temp_min_coldest_c": -25.8,
+          "temp_max_warmest_c": 39,
+          "precip_mm": 654,
+          "precip_driest_month_mm": 11,
+          "solar_kwh_m2_day": 4.09,
+          "solar_worst_month_kwh_m2_day": 1.13,
+          "gdd5": 1614,
+          "hdd18": 4239,
+          "temp_monthly_c": [
+            -3.8,
+            -2.5,
+            1.2,
+            4.5,
+            9.7,
+            13.6,
+            19.5,
+            18.9,
+            14,
+            6.9,
+            0.5,
+            -4
+          ],
+          "proj_2050_dT_c": 1.38,
+          "proj_2050_dT_spread_c": [
+            1.33,
+            1.48
+          ],
+          "proj_2050_dP_pct": 1.5,
+          "proj_2050_dP_spread_pct": [
+            -5.8,
+            8
+          ]
+        },
+        "population": {
+          "pop_50km": 10055,
+          "pop_100km": 65757,
+          "pop_200km": 897245
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "us-bangor",
+          "name": "Naval Base Kitsap-Bangor (Ohio SSBNs, SWFPAC)",
+          "km": 487,
+          "share": 0.593
+        },
+        {
+          "id": "us-portland-city",
+          "name": "Portland (city)",
+          "km": 421,
+          "share": 0.219
+        },
+        {
+          "id": "us-jblm",
+          "name": "Joint Base Lewis-McChord",
+          "km": 443,
+          "share": 0.177
+        },
+        {
+          "id": "us-seattle-city",
+          "name": "Seattle (city)",
+          "km": 454,
+          "share": 0.158
+        },
+        {
+          "id": "us-puget-sound",
+          "name": "Puget Sound Naval Shipyard, Bremerton",
+          "km": 474,
+          "share": 0.156
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Lowest density of the four regions (0.9 people/km2) and genuine remoteness",
+        "Snowmelt water and a 15,000 gpd exempt well cover village domestic use",
+        "Lower wildfire risk than southwest Oregon or Trinity (92nd percentile vs 99th)",
+        "Climate change likely lengthens a short growing season"
+      ],
+      "weaknesses": [
+        "Oregon EFU and forest zoning: one dwelling per resource parcel, clustering only in rural residential zones",
+        "Statewide building code and DEQ rules apply everywhere",
+        "Only critical access hospitals within an hour; full hospital in Lewiston",
+        "Single road out (OR 82); small labor and supply base"
+      ]
+    },
+    {
       "id": "us-wa-olympic",
       "name": "Olympic Peninsula, Washington (Dungeness and Elwha valleys)",
       "country": "US",
@@ -9015,13 +9279,13 @@
       "lat": 48.07,
       "lon": -123.25,
       "why_considered": "Wet maritime climate, water, isolation",
-      "rank": 33,
+      "rank": 34,
       "resilience": 4.98,
       "feasibility": 6.27,
       "overall": 5.59,
       "gated": null,
       "variant_ranks": [
-        33,
+        34,
         28,
         36,
         36,
@@ -9030,7 +9294,7 @@
         29,
         36,
         45,
-        35
+        36
       ],
       "scores": {
         "nuclear_distance": 0.33,
@@ -9271,270 +9535,6 @@
         "Salmon streams almost everywhere make micro-hydro permitting hard; small applications have waited decades",
         "Cascadia and North Olympic fault earthquake hazard, tsunami on the coasts",
         "Access depends on US 101, cut by Lake Crescent slides, and on the Hood Canal floating bridge or ferries"
-      ]
-    },
-    {
-      "id": "us-or-wallowa",
-      "name": "Wallowa County, Oregon",
-      "country": "US",
-      "group": "naw",
-      "lat": 45.43,
-      "lon": -117.28,
-      "why_considered": "Remote ranching valley, snowmelt water",
-      "rank": 34,
-      "resilience": 5.22,
-      "feasibility": 5.98,
-      "overall": 5.59,
-      "gated": null,
-      "variant_ranks": [
-        34,
-        29,
-        34,
-        32,
-        32,
-        26,
-        32,
-        35,
-        27,
-        36
-      ],
-      "scores": {
-        "nuclear_distance": 5.82,
-        "fallout_upwind": 2.96,
-        "city_distance": 10,
-        "isolation": 7.25,
-        "seismic": 10,
-        "volcanic": 8.36,
-        "tsunami": 10,
-        "flood_landslide": 7,
-        "wildfire": 4,
-        "geomagnetic": 7.36,
-        "climate_2075": 7,
-        "nuclear_winter_food": 0.03,
-        "water": 5.47,
-        "growing": 6.17,
-        "hydro": 8.08,
-        "solar": 7.27,
-        "rule_of_law": 5.11,
-        "political_stability": 1,
-        "privacy": 4,
-        "island": 0,
-        "residency": 10,
-        "foreign_land": 9,
-        "land_cost": 5.48,
-        "building": 5,
-        "density_legal": 3,
-        "water_rights": 5,
-        "hydro_permit": 4,
-        "property_rights": 8.12,
-        "tax": 5,
-        "community": 6,
-        "healthcare": 3,
-        "resupply": 4,
-        "firearms": 6
-      },
-      "filled": [],
-      "facts": {
-        "id": "us-or-wallowa",
-        "country": "US",
-        "lat": 45.43,
-        "lon": -117.28,
-        "city_500k_km": 418,
-        "pop_within_200km": 897245,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 254,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 51.6,
-        "relief_20km_m": 1508,
-        "precip_mm": 654,
-        "gdd5": 1614,
-        "solar_kwh_m2_day": 4.09,
-        "wind_from_deg": 271,
-        "pop_density": 0.92,
-        "land_cost_usd_acre": 4660,
-        "researched": {
-          "soil": 6,
-          "wildfire": 4,
-          "flood_landslide": 7,
-          "tsunami": 10,
-          "water": 7,
-          "water_rights": 5,
-          "hydro_permit": 4,
-          "building": 5,
-          "density_legal": 3,
-          "tax": 5,
-          "firearms": 6,
-          "community": 6,
-          "resupply": 4,
-          "healthcare": 3,
-          "climate_2075": 7
-        },
-        "wjp_rule_of_law": 0.68,
-        "wgi_political_stability": -0.3,
-        "ipri_property_rights": 7.655,
-        "nuclear_winter_food_pct": -99.7,
-        "country_scores": {
-          "privacy": 4,
-          "residency": 10,
-          "foreign_land": 9
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "us-fairchild",
-        "name": "Fairchild AFB (KC-135 tankers)",
-        "km": 245
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Portland",
-            "country": "United States of America",
-            "population": 1875000,
-            "km": 421
-          },
-          "city_500k": {
-            "name": "Vancouver",
-            "country": "United States of America",
-            "population": 525802,
-            "km": 418
-          },
-          "city_100k": {
-            "name": "Kennewick",
-            "country": "United States of America",
-            "population": 102504,
-            "km": 168
-          },
-          "town_10k": {
-            "name": "La Grande",
-            "country": "United States of America",
-            "population": 15004,
-            "km": 64
-          },
-          "pop_within_100km": 15004,
-          "pop_within_200km": 287375,
-          "major_highway_km": 60,
-          "secondary_highway_km": 67,
-          "corridor_km": 60
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Jordan Craters",
-            "country": "United States",
-            "km": 254,
-            "last_eruption": -1250,
-            "type": "Volcanic field"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "St. Helens",
-            "km": 389,
-            "last_eruption": 2008
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 2,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": {
-            "mag": 6.5,
-            "place": "Stanley, Idaho",
-            "year": 2020
-          }
-        },
-        "relief": {
-          "elevation_m": 1140,
-          "relief_20km_m": 1508,
-          "relief_sd_m": 293,
-          "land_fraction": 1,
-          "geomagnetic_lat": 51.6
-        },
-        "climate": {
-          "temp_mean_c": 6.6,
-          "temp_coldest_month_c": -4,
-          "temp_warmest_month_c": 19.5,
-          "temp_min_coldest_c": -25.8,
-          "temp_max_warmest_c": 39,
-          "precip_mm": 654,
-          "precip_driest_month_mm": 11,
-          "solar_kwh_m2_day": 4.09,
-          "solar_worst_month_kwh_m2_day": 1.13,
-          "gdd5": 1614,
-          "hdd18": 4239,
-          "temp_monthly_c": [
-            -3.8,
-            -2.5,
-            1.2,
-            4.5,
-            9.7,
-            13.6,
-            19.5,
-            18.9,
-            14,
-            6.9,
-            0.5,
-            -4
-          ],
-          "proj_2050_dT_c": 1.38,
-          "proj_2050_dT_spread_c": [
-            1.33,
-            1.48
-          ],
-          "proj_2050_dP_pct": 1.5,
-          "proj_2050_dP_spread_pct": [
-            -5.8,
-            8
-          ]
-        },
-        "population": {
-          "pop_50km": 10055,
-          "pop_100km": 65757,
-          "pop_200km": 897245
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "us-bangor",
-          "name": "Naval Base Kitsap-Bangor (Ohio SSBNs, SWFPAC)",
-          "km": 487,
-          "share": 0.593
-        },
-        {
-          "id": "us-portland-city",
-          "name": "Portland (city)",
-          "km": 421,
-          "share": 0.219
-        },
-        {
-          "id": "us-jblm",
-          "name": "Joint Base Lewis-McChord",
-          "km": 443,
-          "share": 0.177
-        },
-        {
-          "id": "us-seattle-city",
-          "name": "Seattle (city)",
-          "km": 454,
-          "share": 0.158
-        },
-        {
-          "id": "us-puget-sound",
-          "name": "Puget Sound Naval Shipyard, Bremerton",
-          "km": 474,
-          "share": 0.156
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Lowest density of the four regions (0.9 people/km2) and genuine remoteness",
-        "Snowmelt water and a 15,000 gpd exempt well cover village domestic use",
-        "Lower wildfire risk than southwest Oregon or Trinity (92nd percentile vs 99th)",
-        "Climate change likely lengthens a short growing season"
-      ],
-      "weaknesses": [
-        "Oregon EFU and forest zoning: one dwelling per resource parcel, clustering only in rural residential zones",
-        "Statewide building code and DEQ rules apply everywhere",
-        "Only critical access hospitals within an hour; full hospital in Lewiston",
-        "Single road out (OR 82); small labor and supply base"
       ]
     },
     {
@@ -10061,7 +10061,7 @@
       "why_considered": "Easy residency, cheap land, mild climate",
       "rank": 37,
       "resilience": 5.03,
-      "feasibility": 6.04,
+      "feasibility": 6.03,
       "overall": 5.51,
       "gated": null,
       "variant_ranks": [
@@ -11380,7 +11380,7 @@
         23,
         48,
         45,
-        31,
+        32,
         37,
         46
       ],

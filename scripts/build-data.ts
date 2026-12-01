@@ -42,7 +42,7 @@ for (const [script, out] of [
   ["geo-climate.ts", "data/derived/climate.json"],
   ["geo-population.ts", "data/derived/population.json"],
   ["geo-parcel.ts", "data/derived/parcel-facts.json"],
-  ["geo-terrain.ts", "site/public/terrain/ozarks.json"],
+  ["geo-terrain.ts", "site/public/terrain/index.json"],
 ] as const) {
   if (offline || (!refresh && existsSync(join(ROOT, out)))) continue;
   console.log(`build-data: running scripts/${script}`);
@@ -212,7 +212,11 @@ const filled = fillGaps(
 );
 const { weights: resilienceWeights, contributions, unweighted } = threatWeights(threats);
 const weights = { ...resilienceWeights, ...FEASIBILITY_WEIGHTS };
-const scored = built.map((b) => ({ id: b.region.id, scores: b.scores }));
+// Ranked from the scores exactly as published (two decimals), so anyone can reproduce the ranking,
+// the variants and the choice from sites.json alone, as the admin panel's re-ranking does.
+const published = (scores: Record<string, number | null>) =>
+  Object.fromEntries(Object.entries(scores).map(([k, v]) => [k, v === null ? null : round(v, 2)]));
+const scored = built.map((b) => ({ id: b.region.id, scores: published(b.scores) }));
 const ranked = rank(scored, weights, DEFAULT_ASSUMPTIONS);
 const order = new Map(ranked.map((r, i) => [r.id, { ...r, rank: i + 1 }]));
 
@@ -258,9 +262,7 @@ const out = {
         overall: round(o?.overall ?? 0, 2),
         gated: o?.gated ?? null,
         variant_ranks: variantRanks.map((m) => m.get(b.region.id) ?? null),
-        scores: Object.fromEntries(
-          Object.entries(b.scores).map(([k, v]) => [k, v === null ? null : round(v, 2)]),
-        ),
+        scores: published(b.scores),
         filled: filled[b.region.id] ?? [],
         facts: b.facts,
         nearest_target: b.nearest,
