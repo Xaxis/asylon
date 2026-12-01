@@ -15,7 +15,7 @@ What anyone can read without signing in: the threats, the village and its costs,
 - charter: the charter, and `/charter/code-of-conduct`, `/charter/letter-of-intent` (the charter itself is not under `/charter/<doc>`; that is a 404 by design).
 - research: the reader for every `research/**/*.md`, with citations resolved to `research/sources/*.json`.
 - decisions: every main recommendation as last re-examined, from `data/decisions/<track>.json` (one file per research track, merged by `site/lib/decisions.ts`, contract in `data/SCHEMA.md`): a tally by verdict (changed, refined, stands), jump links by area, a card per decision with what changed, and a `<details>` with the reasons, the strongest alternative and what would change it, cited; the sources listed at the foot. `check:data` validates every entry (area, verdict, one to four cited reasons, a cited alternative, `changed` unless it stands, a site path).
-- data: `/data/threats.json` and `/data/sources.json` downloads.
+- data: the downloads listed in `site/lib/downloads.ts`, served by `/data/[file]` and listed on `/research`: threats.json, sources.json, regions.csv, sites.json, targets.csv, plan.json, costs.csv, contracts.json. Repository files are served byte for byte.
 
 ## How to reach it
 
@@ -37,13 +37,15 @@ curl -s $B/roadmap | sed 's/<!-- -->//g' | grep -o 'is about [0-9]* households, 
 curl -s $B/decisions | grep -o 'class="card decision[ "]' | wc -l   # one card per entry in data/decisions/*.json
 for h in $(python3 -c "import json,glob;print(' '.join(sorted({d['link']['href'] for f in glob.glob('data/decisions/*.json') for d in json.load(open(f))})))"); do curl -s -o /dev/null -w "%{http_code} $h\n" $B$h; done   # every decision links to a real page
 curl -s $B/data/threats.json | python3 -c "import json,sys;print(len(json.load(sys.stdin)),'threats')"
+for f in threats.json sources.json regions.csv sites.json targets.csv plan.json costs.csv contracts.json; do curl -s -o /dev/null -w "%{http_code} %{content_type} $f\n" $B/data/$f; done
+curl -s $B/threats/ai-gradual-disempowerment | sed 's/<!-- -->//g' | grep -o 'What to watch for\|What reduces the harm\|The village systems it tests\|Previous in advanced AI\|Next in advanced AI\|/research/village#[a-z]*' | sort -u
 node tools/site/shots.ts --url $B --only /,/village,/roadmap
 node .claude/skills/verify/scripts/scene.mjs $B/ "canvas.hero-canvas.ready" /tmp/hero.png dark
 node .claude/skills/verify/scripts/scene.mjs $B/village "canvas.calc-canvas.ready" /tmp/village-100.png light 1440x900 --click 100
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B/terrain/contours.svg
 ```
 
-Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure and a household share; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats`; shots prints `"ok":true`.
+Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure and a household share; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats` and every other download is `200` with `application/json` or `text/csv`; the threat page shows its three new sections, both neighbours and links into the village write-up; shots prints `"ok":true`.
 
 ## Gotchas
 
