@@ -107,8 +107,9 @@ export async function maybePromote(memberId: string): Promise<boolean> {
 }
 
 /**
- * Deletes a member, as the privacy notice promises: profile, skills, pledges, keys, signatures and
- * sessions go now. Ledger entries keep their leaf hash, so receipts of others in the same batch
+ * Deletes a member, as the privacy notice promises: profile, skills, pledges, keys, signatures,
+ * sessions and access tokens go now, and so do the places they proposed that never went public
+ * (the trigger in migration 0008; a featured place stays, never naming its proposer). Ledger entries keep their leaf hash, so receipts of others in the same batch
  * still verify, but lose their record and salt: nothing about the member can be recovered from
  * them. A member deletes their own account from the Account page; the admin can do it for them.
  */
