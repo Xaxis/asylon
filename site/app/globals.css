@@ -2417,6 +2417,145 @@ tr.is-withdrawn td:last-child {
   }
 }
 
+/* Phase 0 page (roadmap/phase-0): sized and priced for one household. Owned by the Phase 0 work;
+   every rule is prefixed p0 and the print rules for it close the block. -------------------------- */
+.p0-intro {
+  display: grid;
+  gap: 1rem;
+}
+.p0-intro > * {
+  margin: 0;
+}
+.p0-intro h2.p0-target {
+  font-size: 1.6rem;
+}
+.p0-picker {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.p0-picker legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+.p0-picker .segmented label span {
+  min-width: 2.75rem;
+  text-align: center;
+}
+.checklist.p0 {
+  gap: 2.75rem;
+}
+.p0-totals dd {
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 30rem) {
+  .p0-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.p0-note {
+  font-size: 0.88rem;
+  color: var(--ink-3);
+}
+.checklist-group h2 .p0-group-sum {
+  margin-left: auto;
+  font: 500 0.95rem / 1 var(--sans);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.p0 .p0-item {
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+}
+.p0-body {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.p0-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+}
+.p0-label {
+  flex: 1 1 18rem;
+}
+.p0-cost {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+}
+.p0-cost-num {
+  font: 500 1.05rem / 1.2 var(--serif);
+  color: var(--ink);
+}
+@media (max-width: 36rem) {
+  /* The cost wraps under the label here, so it reads as one line from the left. */
+  .p0-cost {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+  }
+}
+/* A target a finger can hit, like the citation pills beside it. */
+.p0-how {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  min-width: 1.5rem;
+}
+.p0-cost-range,
+.p0-cost-none {
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+.p0-if {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+.p0 ul.p0-lines {
+  gap: 0.2rem;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+.p0 .p0-lines li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1rem;
+}
+.p0-line-cost {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.p0 .p0-lines .p0-line-why {
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+.p0 ul.p0-left-out {
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.p0 .p0-left-out li {
+  display: block;
+}
+.p0-guide h3 {
+  scroll-margin-top: 5rem;
+}
+@media print {
+  .p0 .p0-item {
+    break-inside: avoid;
+  }
+  .p0-guide {
+    break-before: page;
+  }
+}
+
 /* Home ------------------------------------------------------------------------------------------ */
 
 .hero {
