@@ -4685,6 +4685,7 @@
         "pv_installed_usd_per_w_offgrid_contracted",
         "pv_om_usd_per_kwdc_year",
         "pv_snow_loss_annual_fraction_general",
+        "pws_connections_threshold",
         "pws_operator_usd_per_year",
         "pws_people_threshold",
         "pws_sampling_usd_per_year",
@@ -7049,6 +7050,7 @@
         "pv_installed_usd_per_w_offgrid_contracted",
         "pv_om_usd_per_kwdc_year",
         "pv_snow_loss_annual_fraction_general",
+        "pws_connections_threshold",
         "pws_operator_usd_per_year",
         "pws_people_threshold",
         "pws_sampling_usd_per_year",
@@ -11785,6 +11787,7 @@
         "pv_installed_usd_per_w_offgrid_contracted",
         "pv_om_usd_per_kwdc_year",
         "pv_snow_loss_annual_fraction_general",
+        "pws_connections_threshold",
         "pws_operator_usd_per_year",
         "pws_people_threshold",
         "pws_sampling_usd_per_year",
@@ -14163,6 +14166,7 @@
         "pv_installed_usd_per_w_offgrid_contracted",
         "pv_om_usd_per_kwdc_year",
         "pv_snow_loss_annual_fraction_general",
+        "pws_connections_threshold",
         "pws_operator_usd_per_year",
         "pws_people_threshold",
         "pws_sampling_usd_per_year",
@@ -18559,6 +18563,20 @@
       "kind": "measured",
       "sources": [
         "ryberg2017snow"
+      ]
+    },
+    {
+      "id": "pws_connections_threshold",
+      "value": 15,
+      "low": null,
+      "high": null,
+      "unit": "connections",
+      "kind": "spec",
+      "sources": [
+        "ecfr2026pws",
+        "epa2026publicwater",
+        "mocsr2026pwsdefs",
+        "mocsr2026pwspermit"
       ]
     },
     {

@@ -40,6 +40,8 @@ const SITE: SiteClimate = {
   land_cost_usd_acre: 5000,
 };
 const site = (over: Partial<SiteClimate>): SiteClimate => ({ ...SITE, ...over });
+/** A region whose law the research does not price. */
+const ELSEWHERE = site({ id: "no-test", country: "NO" });
 const opts = (over: Partial<PlanOptions> = {}): PlanOptions => ({
   people: 30,
   diet: "plant",
@@ -295,16 +297,28 @@ test("usedInputIds lists every input any plan reads, and those alone are enough"
   const subset: InputMap = Object.fromEntries(
     [...all].map((id) => [id, INPUTS[id] ?? { value: null }]),
   );
-  for (const o of [
-    opts(),
-    opts({ diet: "meat", envelope: "code", builder: "owner", method: "straw_bale" }),
-    opts({ water_source: "rain", hot_water: "wood", firewood: "hardwood" }),
-    opts({ hydro_head_m: 40, hydro_flow_lps: 5, pv_dark_month_share: 0.5 }),
-  ]) {
-    const full = plan(INPUTS, SITE, o);
-    for (const id of full.inputs_used) assert.ok(all.has(id), `${id} is listed`);
-    assert.deepEqual(plan(subset, SITE, o).totals, full.totals);
-  }
+  // Every size the site renders, under every law the inputs price: a branch taken only at one
+  // size or in one country must not hide an input (the site's plans read only these).
+  const laws = [
+    SITE,
+    site({ id: "uy-test", country: "UY" }),
+    site({ id: "nz-test", country: "NZ" }),
+    site({ id: "au-nsw-test", country: "AU" }),
+    ELSEWHERE,
+  ];
+  for (const where of laws)
+    for (const people of [10, 30, 100])
+      for (const o of [
+        opts({ people }),
+        opts({ people, diet: "meat", envelope: "code", builder: "owner", method: "straw_bale" }),
+        opts({ people, water_source: "rain", hot_water: "wood", firewood: "hardwood" }),
+        opts({ people, hydro_head_m: 40, hydro_flow_lps: 5, pv_dark_month_share: 0.5 }),
+      ]) {
+        const full = plan(INPUTS, where, o);
+        for (const id of full.inputs_used)
+          assert.ok(all.has(id), `${id} is listed (${where.id}, ${people} people)`);
+        assert.deepEqual(plan(subset, where, o).totals, full.totals);
+      }
 });
 
 test("micro-hydro takes load off the solar array and the battery", () => {
@@ -351,8 +365,6 @@ const v = (id: string): number => {
   assert.ok(typeof x === "number", `${id} has a value`);
   return x;
 };
-/** A region whose law the research does not price. */
-const ELSEWHERE = site({ id: "no-test", country: "NO" });
 
 test("site work is priced from the footprint, the households and the road, at its design length until the parcel says", () => {
   const unknown = plan(INPUTS, site({ land_cost_usd_acre: null }), opts());

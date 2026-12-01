@@ -741,9 +741,11 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   // From 25 people or 15 homes on a shared supply, whichever comes first, United States law makes it
   // a public water system: a certified operator, the state's monitoring, and chlorine disinfection
   // where the state requires it (UV stays as the backup). Each home is one service connection.
-  // Other countries' rules for a shared supply are not priced.
-  const publicSystem =
-    N >= get("pws_people_threshold") || households >= get("pws_connections_threshold");
+  // Other countries' rules for a shared supply are not priced. Both thresholds are read before they
+  // are combined, so usedInputIds sees each whichever one decides.
+  const byPeople = N >= get("pws_people_threshold");
+  const byHomes = households >= get("pws_connections_threshold");
+  const publicSystem = byPeople || byHomes;
   const usPublicSystem = publicSystem && lawOf(c) === LAW_PRICED_IN;
   const water: Part = {
     quantities: [
