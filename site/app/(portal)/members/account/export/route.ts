@@ -24,7 +24,7 @@ export async function GET(req: Request) {
       await pg()`select mark, at, note from asylon.member_marks where member_id = ${id} order by at`,
     applications:
       await pg()`select id, from_stage, stage, answers, status, created_at, updated_at, decided_at,
-                        criterion, decision_note
+                        criterion, decision_note, reconsiders
                    from asylon.applications where member_id = ${id} order by created_at`,
     application_events: await pg()`
       select e.application_id, e.at, e.role, e.kind, e.message
