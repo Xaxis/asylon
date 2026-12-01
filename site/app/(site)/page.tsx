@@ -219,7 +219,7 @@ export default function Home() {
             regions={globeRegions()}
             label={`A globe of the ${data.regions.length} scored regions; the chosen region and its two backups are highlighted.`}
           />
-          <div className="stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
+          <div className="stack stack-5">
             <div className="prose">
               <h2 id="where">Where</h2>
               <p>

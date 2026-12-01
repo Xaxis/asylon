@@ -50,7 +50,7 @@ export default function DecisionsPage() {
         lede={`The plan's ${all.length} main choices, each set against the strongest alternative we could find and the newest evidence we could open, last on ${day(latest)}. Where the evidence moved a choice, it says so.`}
       />
       <section className="section">
-        <div className="wrap stack" style={{ "--stack": "2.5rem" } as React.CSSProperties}>
+        <div className="wrap stack stack-7">
           <div className="decision-tally">
             {ORDER.map((v) => (
               <div key={v} className={`stat verdict-${v}`}>
@@ -70,7 +70,7 @@ export default function DecisionsPage() {
           {areas.map((a) => (
             <section key={a} id={a} className="decision-area" aria-labelledby={`${a}-h`}>
               <h2 id={`${a}-h`}>{AREAS[a]}</h2>
-              <div className="stack" style={{ "--stack": "1rem" } as React.CSSProperties}>
+              <div className="stack">
                 {all
                   .filter((d) => d.area === a)
                   .map((d) => (
