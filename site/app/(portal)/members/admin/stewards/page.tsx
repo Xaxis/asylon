@@ -1,0 +1,111 @@
+import type { Metadata } from "next";
+import { ActionForm } from "@/components/portal/ActionForm";
+import { appointments } from "@/server/auth/stewards";
+import { requireAdmin } from "@/server/auth/viewer";
+import { env } from "@/server/env";
+import { AdminForm } from "../AdminForm";
+import styles from "../admin.module.css";
+import { appoint, remove } from "./actions";
+
+export const metadata: Metadata = { title: "Admin: stewards" };
+export const dynamic = "force-dynamic";
+
+const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+
+export default async function Stewards() {
+  const admin = await requireAdmin();
+  const list = await appointments();
+  const settings = env().OWNER_EMAILS.filter((e) => e !== admin.email);
+  return (
+    <>
+      <header>
+        <p className="label">Admin</p>
+        <h1>Stewards</h1>
+        <p className="lede">
+          Stewards move members along the pathway and post notices. They are elected and change, so
+          you appoint and remove them here; each change is written to the audit log and to the
+          ledger.
+        </p>
+      </header>
+
+      <ActionForm action={appoint} submit="Appoint" busy="Appointing…" className="panel stack">
+        <h2>Appoint a steward</h2>
+        <p className="muted" style={{ margin: 0 }}>
+          The address must belong to a member: someone who has signed in at least once.
+        </p>
+        <div className="fields">
+          <label className="field">
+            <span>Member&apos;s email</span>
+            <input name="email" type="email" autoComplete="off" required />
+          </label>
+          <label className="field">
+            <span>Note, for the record</span>
+            <input name="note" maxLength={500} required />
+          </label>
+        </div>
+      </ActionForm>
+
+      <section className="panel" aria-labelledby="appointed">
+        <h2 id="appointed">Appointed</h2>
+        {list.length ? (
+          <ul className={styles.rows}>
+            {list.map((a) => (
+              <li key={a.id} data-steward={a.email}>
+                <div className={styles.rowMain}>
+                  <p className={styles.rowTitle}>{a.display_name || "No name yet"}</p>
+                  <p className={`muted ${styles.wrapAny}`}>{a.email}</p>
+                  <p className="muted" style={{ fontSize: "0.9rem" }}>
+                    Appointed {day.format(a.appointed_at)}: {a.note}
+                  </p>
+                  {a.removed_at ? (
+                    <p className="muted" style={{ fontSize: "0.9rem" }}>
+                      Removed {day.format(a.removed_at)}: {a.removal_note}
+                    </p>
+                  ) : null}
+                </div>
+                <div className={styles.rowAction}>
+                  {a.removed_at ? (
+                    <span className="tag">Past steward</span>
+                  ) : (
+                    <span className="tag defend">Steward</span>
+                  )}
+                  <AdminForm
+                    action={remove}
+                    submit="Remove"
+                    busy="Removing…"
+                    open={a.removed_at === null}
+                  >
+                    <input type="hidden" name="member_id" value={a.member_id} />
+                    <label className="field">
+                      <span>Why, for the record</span>
+                      <input name="note" maxLength={500} required />
+                    </label>
+                    <label className="check">
+                      <input type="checkbox" name="confirm" required />
+                      <span>End their steward&apos;s role</span>
+                    </label>
+                  </AdminForm>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted" style={{ margin: 0 }}>
+            No one has been appointed yet.
+          </p>
+        )}
+      </section>
+
+      <section className="panel stack" aria-labelledby="settings">
+        <h2 id="settings">By the site&apos;s settings</h2>
+        <p style={{ margin: 0 }}>You are a steward as the admin.</p>
+        {settings.length ? (
+          <p style={{ margin: 0 }}>
+            Also stewards, by the site&apos;s OWNER_EMAILS setting, which changes only there:{" "}
+            <span className={styles.wrapAny}>{settings.join(", ")}</span>.
+          </p>
+        ) : null}
+      </section>
+    </>
+  );
+}

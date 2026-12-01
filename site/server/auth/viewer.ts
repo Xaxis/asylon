@@ -27,7 +27,7 @@ async function fromToken(token: string | undefined): Promise<Viewer | undefined>
   return {
     memberId: s.memberId,
     email: s.email,
-    steward: isSteward(s.email),
+    steward: await isSteward(s.email),
     admin: isAdmin(s.email),
     session: s,
   };
