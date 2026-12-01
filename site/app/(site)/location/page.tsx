@@ -262,6 +262,11 @@ export default function LocationPage() {
               </TableScroll>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="section" aria-label="How the score is made, and its limits">
+        <div className="wrap">
           <div className="grid grid-2">
             <div className="prose">
               <h2>How the score is made</h2>
