@@ -56,9 +56,22 @@ export default async function SummaryPage() {
               <strong>
                 {primary.region.name}, {primary.region.country}.
               </strong>{" "}
-              {w ? w.headline : "Its full write-up is not done yet."} It finished in the top five
-              under {primary.topFive} of the {c.variants} ways of weighting the criteria
-              {c.weighted ? ", varied from the founder's weighting" : ""}.
+              {w ? w.headline : "Its full write-up is not done yet."}{" "}
+              {c.how === "published" ? (
+                <>
+                  It is the safest of the {c.reachable} regions where members of any nationality can
+                  live and own land and a village is lawful, in the top five on protection under{" "}
+                  {primary.topFive} of the {c.variants} ways of weighing it.
+                </>
+              ) : c.how === "ranking" ? (
+                <>
+                  The rule picks it under the founder&apos;s weighting: in the top five under{" "}
+                  {primary.topFive} of the {c.variants} ways of weighing, varied from that
+                  weighting.
+                </>
+              ) : (
+                <>It is the founder&apos;s own choice, not the rule&apos;s.</>
+              )}
             </p>
             <SettingsNotice c={c} />
             <ul>
@@ -83,11 +96,11 @@ export default async function SummaryPage() {
             ) : null}
             <SettingsNotice c={c} choice={false} people />
             <p>
-              Two backups
-              {backups.every((b) => b.region.country !== primary.region.country)
-                ? ", each in another country, so that they do not fail for the same reasons"
-                : ""}
-              :
+              {c.how === "published"
+                ? "Two backups, each named for a way the first choice could fail and each in another country, so that they do not fail for the same reasons:"
+                : backups.every((b) => b.region.country !== primary.region.country)
+                  ? "Two backups, each in another country, so that they do not fail for the same national reasons:"
+                  : "Two backups:"}
             </p>
             <ul>
               {backups.map((b) => (

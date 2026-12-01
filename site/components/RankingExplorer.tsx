@@ -1,16 +1,19 @@
 "use client";
 
 /**
- * The ranking under settings of your own: every assumption the published ranking makes, a
- * multiplier on each criterion's weight, regions left out; then the top ten and the region the
- * published rule would pick under them, beside what it picks as published. It runs the model in
- * the browser from public data only (the published scores and the threats that set the weights),
- * so it can sit on a public page as well as in the admin panel, where a form around it saves what
- * it shows (`name` puts the settings in a hidden field).
+ * The ranking under settings of your own: which rule chooses, the floors a region must reach, every
+ * assumption the published ranking makes, a multiplier on each criterion's weight, regions left
+ * out; then what each rule picks under them, beside the research's decision, and the top ten. It
+ * runs the model in the browser from public data only (the published scores and the threats that
+ * set the weights), so it can sit on a public page as well as in the admin panel, where a form
+ * around it saves what it shows (`name` puts the settings in a hidden field).
  */
 import {
+  type ChoiceRule,
   chooseUnder,
   type LocationSettings,
+  REACH_FLOORS,
+  type ReachFloors,
   type RegionToRank,
   SEVERITY_STEP,
   SEVERITY_STEP_CHOICES,
@@ -21,7 +24,16 @@ import {
 } from "@asylon/model";
 import { useId, useMemo, useState } from "react";
 import { TableScroll } from "@/components/TableScroll";
-import { BALANCE, normalRanking, rankingWords, SCALE } from "@/lib/settings";
+import { underRanking } from "@/lib/pick";
+import {
+  BALANCE,
+  FLOOR,
+  FLOOR_KEYS,
+  FLOOR_WORDS,
+  normalRanking,
+  rankingWords,
+  SCALE,
+} from "@/lib/settings";
 import { capitalise, listText, numberWord, percent, timesWord } from "@/lib/text";
 import styles from "./RankingExplorer.module.css";
 
@@ -41,12 +53,21 @@ const MULTIPLIERS = Array.from(
   { length: Math.round((SCALE.max - SCALE.min) / SCALE.step) + 1 },
   (_, i) => SCALE.min + i * SCALE.step,
 );
+const FLOORS = Array.from({ length: FLOOR.max - FLOOR.min + 1 }, (_, i) => FLOOR.min + i);
 const multiplierLabel = (m: number) =>
   m === 1 ? "×1, as published" : m === 0 ? "×0, not counted" : `×${m}`;
 const AXES = [
   { id: "resilience", label: "Protection" },
   { id: "feasibility", label: "Practicality" },
 ] as const;
+const RULE_LABEL: Record<ChoiceRule, string> = {
+  protection: "Protection first, among the regions everyone can reach (as published)",
+  balanced: "Protection and practicality together (the earlier rule)",
+};
+const RULE_NAME: Record<ChoiceRule, string> = {
+  protection: "The protection rule",
+  balanced: "The balanced rule",
+};
 
 export function RankingExplorer({
   regions,
@@ -60,7 +81,7 @@ export function RankingExplorer({
   regions: RankingRegion[];
   criteria: ExplorerCriterion[];
   threats: ThreatForWeights[];
-  /** What the rule picks as published (data/derived/sites.json). */
+  /** The research's decision: the published rule's primary and the backups it names. */
   published: { primary: string; backups: string[] };
   /** Where the controls start: the settings in force, or none for the published ranking. */
   initial?: LocationSettings;
@@ -69,6 +90,8 @@ export function RankingExplorer({
   heading?: "h2" | "h3";
 }) {
   const uid = useId();
+  const [rule, setRule] = useState<ChoiceRule>(initial.rule ?? "protection");
+  const [floors, setFloors] = useState<ReachFloors>({ ...REACH_FLOORS, ...initial.floors });
   const [balance, setBalance] = useState(initial.balance ?? BALANCE.published);
   const [gate, setGate] = useState(initial.gate ?? true);
   const [step, setStep] = useState(initial.severityStep ?? SEVERITY_STEP);
@@ -78,6 +101,8 @@ export function RankingExplorer({
   const [exclude, setExclude] = useState<string[]>(initial.exclude ?? []);
 
   const settings = normalRanking({
+    rule,
+    floors,
     balance,
     gate,
     severityStep: step,
@@ -88,10 +113,14 @@ export function RankingExplorer({
   });
   const key = JSON.stringify(settings ?? {});
   const names = useMemo(() => Object.fromEntries(regions.map((r) => [r.id, r.name])), [regions]);
-  const publishedRank = useMemo(
-    () => new Map(chooseUnder(regions, threats).ranked.map((r) => [r.id, r.rank])),
-    [regions, threats],
-  );
+  // Each region's place as published, on each rule's own order.
+  const publishedPlace = useMemo(() => {
+    const ranked = chooseUnder(regions, threats).ranked;
+    return {
+      balanced: new Map(ranked.map((r) => [r.id, r.rank])),
+      protection: new Map(ranked.map((r) => [r.id, r.protection_rank])),
+    };
+  }, [regions, threats]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `key` is the settings, serialised
   const result = useMemo(() => {
     try {
@@ -104,6 +133,8 @@ export function RankingExplorer({
   const H2 = heading === "h2" ? "h3" : "h4";
   const name_ = (id: string) => names[id] ?? id;
   const reset = () => {
+    setRule("protection");
+    setFloors({ ...REACH_FLOORS });
     setBalance(BALANCE.published);
     setGate(true);
     setStep(SEVERITY_STEP);
@@ -112,10 +143,59 @@ export function RankingExplorer({
     setScale({});
     setExclude([]);
   };
+  // What the site would show: the research's decision with nothing changed, else the rule's pick.
+  const shown = !result.ok
+    ? null
+    : settings
+      ? underRanking(result.choice, published, exclude)
+      : { ...published, backupsFrom: "research" as const };
+  const rows = !result.ok
+    ? []
+    : rule === "protection"
+      ? result.ranked
+          .filter((r) => r.reaches)
+          .sort((a, b) => (a.protection_rank ?? 999) - (b.protection_rank ?? 999))
+      : result.ranked;
 
   return (
     <div className={styles.explorer}>
       {name ? <input type="hidden" name={name} value={key} /> : null}
+      <fieldset className={`control ${styles.checks}`}>
+        <legend className="control-label">Which rule chooses</legend>
+        {(["protection", "balanced"] as const).map((r) => (
+          <label key={r} className="check">
+            <input
+              type="radio"
+              name={`${uid}-rule`}
+              value={r}
+              checked={rule === r}
+              onChange={() => setRule(r)}
+            />
+            <span>{RULE_LABEL[r]}</span>
+          </label>
+        ))}
+      </fieldset>
+      <fieldset className={`control ${styles.floors}`} disabled={rule !== "protection"}>
+        <legend className="control-label">
+          What every founding household needs, of 10
+          {rule !== "protection" ? " (the protection rule only)" : ""}
+        </legend>
+        {FLOOR_KEYS.map((k) => (
+          <label key={k} className={styles.floor}>
+            <span>{capitalise(FLOOR_WORDS[k])}</span>
+            <select
+              value={floors[k]}
+              onChange={(e) => setFloors((f) => ({ ...f, [k]: Number(e.target.value) }))}
+            >
+              {FLOORS.map((n) => (
+                <option key={n} value={n}>
+                  {n === REACH_FLOORS[k] ? `${n}, as published` : n}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </fieldset>
       <div className="explorer-controls">
         <div className="control">
           <label htmlFor={`${uid}-balance`} className="control-label">
@@ -135,6 +215,12 @@ export function RankingExplorer({
             <span>Practicality {Math.round((1 - balance) * 100)}%</span>
             <span>Protection {Math.round(balance * 100)}%</span>
           </p>
+          {rule === "protection" ? (
+            <p className="muted">
+              The protection rule ranks on protection alone, so this and the legal gate move only
+              the balanced rule&apos;s pick.
+            </p>
+          ) : null}
         </div>
         <fieldset className="control">
           <legend className="control-label">How much worse is each level of severity?</legend>
@@ -274,7 +360,7 @@ export function RankingExplorer({
 
       <div className={styles.summary} aria-live="polite">
         <H className={styles.title}>What the rule picks</H>
-        {result.ok ? (
+        {result.ok && shown ? (
           <>
             <p>
               {settings
@@ -290,51 +376,70 @@ export function RankingExplorer({
               </button>
             </p>
             <dl className={styles.picks}>
-              <div>
-                <dt>Under these settings</dt>
+              <div data-pick="shown">
+                <dt>Shown under these settings</dt>
                 <dd>
-                  <strong>{name_(result.choice.primary)}</strong>, with backups{" "}
-                  {listText(result.choice.backups.map(name_))}
+                  <strong>{name_(shown.primary)}</strong>, with backups{" "}
+                  {listText(shown.backups.map(name_))}
+                  {shown.backupsFrom === "research"
+                    ? ", the backups the research names"
+                    : ", the rule's next picks from other countries"}
                 </dd>
               </div>
-              <div>
-                <dt>As published</dt>
+              <div data-pick="published">
+                <dt>The research&apos;s decision</dt>
                 <dd>
                   <strong>{name_(published.primary)}</strong>, with backups{" "}
                   {listText(published.backups.map(name_))}
                 </dd>
               </div>
+              {(["protection", "balanced"] as const).map((r) => (
+                <div key={r} data-pick={r}>
+                  <dt>
+                    {RULE_NAME[r]}
+                    {r === rule ? ", in force" : ""}
+                  </dt>
+                  <dd>
+                    <strong>{name_(result.choices[r].primary)}</strong>, then{" "}
+                    {listText(result.choices[r].backups.map(name_))} by rank
+                  </dd>
+                </div>
+              ))}
             </dl>
-            <p className={styles.verdict} data-same={result.choice.primary === published.primary}>
-              {result.choice.primary === published.primary
-                ? "The same first choice as published."
-                : `A different first choice: ${name_(result.choice.primary)} instead of ${name_(published.primary)}.`}
+            <p className={styles.verdict} data-same={shown.primary === published.primary}>
+              {shown.primary === published.primary
+                ? "The same first choice as the research's."
+                : `A different first choice: ${name_(shown.primary)} instead of ${name_(published.primary)}.`}
             </p>
           </>
-        ) : (
+        ) : !result.ok ? (
           <p className="form-error">{result.message}</p>
-        )}
+        ) : null}
       </div>
 
       {result.ok ? (
         <div>
-          <H2 className={styles.title}>The top ten under these settings</H2>
+          <H2 className={styles.title}>
+            {rule === "protection"
+              ? `The top ten on protection, of the ${rows.length} regions every household can reach`
+              : "The top ten overall"}
+          </H2>
           <TableScroll label="Top ten under these settings">
             <table className="data">
               <thead>
                 <tr>
                   <th scope="col" className="num">
-                    Rank
+                    Place
                   </th>
                   <th scope="col">Region</th>
-                  <th scope="col" className="num">
-                    Overall
-                  </th>
                   <th scope="col" className="num">
                     Protection
                   </th>
                   <th scope="col" className="num">
                     Practicality
+                  </th>
+                  <th scope="col" className="num">
+                    Overall
                   </th>
                   <th scope="col" className="num">
                     Top {TOP_PLACES} in
@@ -345,26 +450,29 @@ export function RankingExplorer({
                 </tr>
               </thead>
               <tbody>
-                {result.ranked.slice(0, 10).map((r) => {
-                  const was = publishedRank.get(r.id);
+                {rows.slice(0, 10).map((r) => {
+                  const ranks =
+                    rule === "protection" ? r.protection_variant_ranks : r.variant_ranks;
+                  const place = rule === "protection" ? r.protection_rank : r.rank;
+                  const was = publishedPlace[rule].get(r.id);
                   return (
                     <tr key={r.id} data-region={r.id}>
-                      <td className="num">{r.rank}</td>
+                      <td className="num">{place}</td>
                       <th scope="row">
                         {name_(r.id)}
-                        {r.id === result.choice.primary ? (
+                        {r.id === shown?.primary ? (
                           <span className="tag">Picked</span>
-                        ) : result.choice.backups.includes(r.id) ? (
+                        ) : shown?.backups.includes(r.id) ? (
                           <span className="tag">Backup</span>
                         ) : exclude.includes(r.id) ? (
                           <span className="tag">Left out</span>
                         ) : null}
                       </th>
-                      <td className="num">{r.overall.toFixed(1)}</td>
                       <td className="num">{r.resilience.toFixed(1)}</td>
                       <td className="num">{r.feasibility.toFixed(1)}</td>
+                      <td className="num">{r.overall.toFixed(1)}</td>
                       <td className="num">
-                        {topCount(r.variant_ranks)} of {r.variant_ranks.length}
+                        {topCount(ranks)} of {ranks.length}
                       </td>
                       <td className="num">{was ?? "-"}</td>
                     </tr>

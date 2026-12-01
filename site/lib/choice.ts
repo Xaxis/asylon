@@ -1,5 +1,5 @@
 import "server-only";
-import { plan, type Range, topCount } from "@asylon/model";
+import { type ChoiceRule, plan, type Range, topCount } from "@asylon/model";
 import { type SiteRegion, siteData, weightThreats } from "./location";
 import { type Notices, notices, type Picked, pick } from "./pick";
 import { readJson } from "./repo";
@@ -34,10 +34,18 @@ export interface ChosenRegion {
   writeUp: WriteUp | null;
   /** Land the capacity model needs at the planned size, by diet, in acres. */
   land: { plant: Range; meat: Range } | null;
-  /** Rank, overall score, and top-five finishes under the ranking in force. */
+  /** Overall rank and score under the ranking in force. */
   rank: number;
   overall: number;
+  /** Its protection and practicality scores under the ranking in force. */
+  resilience: number;
+  feasibility: number;
+  /** In how many of the rule's variants it finished in the top five (protection rule: 0 if it does not reach the floors). */
   topFive: number;
+  /** Whether every founding household can reach it: residency, land and a lawful cluster. */
+  reaches: boolean;
+  /** Its place on protection among all the scored regions, safest first. */
+  protectionPlace: number;
   /** Its protection scores below 5 of 10, those that cost the most weighted points first. */
   costliest: { id: string; label: string; score: number }[];
 }
@@ -47,46 +55,49 @@ export interface Choice {
   /** The village size in force, and the research's. */
   people: number;
   publishedPeople: number;
+  /** published: the research's decision; ranking: the rule under the founder's ranking; pin: the founder's own. */
   how: Picked["how"];
+  /** Where the backups come from: the research's names, the rule's next picks, or the founder. */
+  backupsFrom: Picked["backupsFrom"];
   regions: ChosenRegion[];
-  /** The research's own choice: the rule's primary and the write-up's backups. */
+  /** The research's decision: the published rule's primary and the backups the write-up names. */
   published: { primary: string; backups: string[] };
-  /** The backups the rule alone would pick, for the page that explains the rule. */
-  runnersUp: string[];
+  /** The rule in force (the published one unless the founder's ranking changes it). */
+  rule: ChoiceRule;
+  /** The published rule's own picks by rank, and the earlier balanced rule's, for the page that explains the rule. */
+  rulePick: { primary: string; backups: string[] };
+  balancedPick: { primary: string; backups: string[] };
   /** True when ranks and scores are under the founder's ranking, not the published one. */
   weighted: boolean;
   settings: InForce;
   notices: Notices;
   names: Record<string, string>;
+  /** How many ways of weighing the rule in force tries. */
   variants: number;
+  /** How many regions every founding household can reach, under the floors in force. */
+  reachable: number;
+  /** How many regions were scored. */
+  scored: number;
 }
 
 const memo = new Map<string, Choice>();
 
 /**
- * The research's own choice, checked: the rule picks the primary (data/derived/sites.json) and the
- * write-up must name the same one, or the build stops rather than publish reasons for a choice the
- * numbers no longer make. The backups are the write-up's, each a scored region in a country of its
- * own.
+ * The research's decision, checked: data/derived/sites.json holds the published rule's primary and
+ * the backups the research names (scripts/build-data.ts checks both), and the write-up must cover
+ * exactly them, or the build stops rather than publish reasons for a choice the numbers no longer
+ * make.
  */
-function published(): { file: ChoiceFile; primary: string; backups: string[] } {
-  const f = readJson<ChoiceFile>("data/site-choice.json");
+function published(): ChoiceFile {
+  const file = readJson<ChoiceFile>("data/site-choice.json");
   const data = siteData();
-  const primary = f.regions.find((r) => r.role === "primary")?.id;
-  if (primary !== data.choice.primary)
+  const want = [data.choice.primary, ...data.choice.backups];
+  const have = file.regions.map((r) => r.id);
+  if (want.join() !== have.join())
     throw new Error(
-      `data/site-choice.json makes ${primary ?? "no region"} the primary but the rule now picks ${data.choice.primary}: update the write-up.`,
+      `data/site-choice.json covers ${have.join(", ")} but sites.json now chooses ${want.join(", ")}: rerun pnpm data or update the write-up.`,
     );
-  const backups = f.regions.filter((r) => r.role === "backup").map((r) => r.id);
-  const country = new Map(data.regions.map((r) => [r.id, r.country]));
-  const countries = [primary, ...backups].map((id) => {
-    const c = country.get(id);
-    if (!c) throw new Error(`data/site-choice.json: no scored region ${id}`);
-    return c;
-  });
-  if (new Set(countries).size !== countries.length)
-    throw new Error("data/site-choice.json: each chosen region must be in a country of its own.");
-  return { file: f, primary, backups };
+  return file;
 }
 
 /**
@@ -97,7 +108,7 @@ export function choice(settings: InForce = PUBLISHED): Choice {
   const key = JSON.stringify([settings.held, settings.values, settings.versions]);
   const hit = memo.get(key);
   if (hit) return hit;
-  const pub = published();
+  const file = published();
   const data = siteData();
   const v = villageData();
   const byId = new Map(data.regions.map((r) => [r.id, r]));
@@ -105,14 +116,17 @@ export function choice(settings: InForce = PUBLISHED): Choice {
   const p = pick(
     data.regions.map((r) => ({ id: r.id, country: r.country, scores: r.scores })),
     weightThreats(),
-    { primary: pub.primary, backups: pub.backups },
+    data.choice,
     settings.values,
   );
-  const people = settings.values["plan.people"] ?? pub.file.plan_people;
+  const rule = p.under?.rule ?? data.rule;
+  const people = settings.values["plan.people"] ?? file.plan_people;
   const under = p.under ? new Map(p.under.ranked.map((r) => [r.id, r])) : null;
+  const rows = data.regions.map((r) => under?.get(r.id) ?? r);
+  const bySafety = [...rows].sort((a, b) => b.resilience - a.resilience).map((r) => r.id);
   const weight = (id: string, published: number) => p.under?.weights[id] ?? published;
   const protection = data.criteria.filter((c) => c.axis === "resilience");
-  const writeUps = new Map(pub.file.regions.map((w) => [w.id, w]));
+  const writeUps = new Map(file.regions.map((w) => [w.id, w]));
   const view = (id: string, role: ChosenRegion["role"]): ChosenRegion => {
     const region = byId.get(id);
     if (!region) throw new Error(`no scored region ${id}`);
@@ -137,32 +151,41 @@ export function choice(settings: InForce = PUBLISHED): Choice {
       .sort((a, b) => b.lost - a.lost)
       .slice(0, 4)
       .map(({ id, label, score }) => ({ id, label, score }));
-    const u = under?.get(id);
+    const u = under?.get(id) ?? region;
     return {
       id,
       role,
       region,
       writeUp: writeUps.get(id) ?? null,
       land,
-      rank: u?.rank ?? region.rank,
-      overall: u?.overall ?? region.overall,
-      topFive: topCount(u?.variant_ranks ?? region.variant_ranks),
+      rank: u.rank,
+      overall: u.overall,
+      resilience: u.resilience,
+      feasibility: u.feasibility,
+      topFive: topCount(rule === "protection" ? u.protection_variant_ranks : u.variant_ranks),
+      reaches: u.reaches,
+      protectionPlace: bySafety.indexOf(id) + 1,
       costliest,
     };
   };
   const out: Choice = {
-    decided: pub.file.decided,
+    decided: file.decided,
     people,
-    publishedPeople: pub.file.plan_people,
+    publishedPeople: file.plan_people,
     how: p.how,
+    backupsFrom: p.backupsFrom,
     regions: [view(p.primary, "primary"), ...p.backups.map((id) => view(id, "backup"))],
-    published: { primary: pub.primary, backups: pub.backups },
-    runnersUp: data.choice.backups,
+    published: data.choice,
+    rule,
+    rulePick: data.choices[data.rule],
+    balancedPick: data.choices.balanced,
     weighted: p.under !== null,
     settings,
-    notices: notices(p, settings, names, pub.file.plan_people),
+    notices: notices(p, settings, names, file.plan_people),
     names,
-    variants: data.variants.length,
+    variants: rule === "protection" ? data.protection_variants.length : data.variants.length,
+    reachable: rows.filter((r) => r.reaches).length,
+    scored: data.regions.length,
   };
   memo.set(key, out);
   return out;

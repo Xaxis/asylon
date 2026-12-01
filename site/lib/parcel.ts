@@ -47,6 +47,8 @@ export interface ParcelChecklist {
   /** The whole land with more meat in the diet, for the note under the land rows. */
   meatLand: ParcelNeed | null;
   facts: { gauges: Gauge[]; soils: Soil[]; sources: string[] } | null;
+  /** Where the ways to check were written for, when that is not the chosen region's country. */
+  writtenFor: string | null;
 }
 
 /** The village at full size: the roadmap's last phase plans for 100. */
@@ -66,7 +68,10 @@ export function parcelChecklist(c: Choice): ParcelChecklist | null {
     parcelSpec(plan(v.inputs, climate, { people, diet }), v.inputs);
   const now = spec(c.people, "plant");
   const full = spec(GROWN, "plant");
-  const { checks } = readJson<{ checks: Check[] }>("data/parcel.json");
+  const { checks, written_for } = readJson<{
+    checks: Check[];
+    written_for: { country: string; place: string };
+  }>("data/parcel.json");
   const ids = new Set(checks.map((k) => k.id));
   for (const n of [...now, ...spec(c.people, "meat")])
     if (!ids.has(n.id)) throw new Error(`data/parcel.json has no check for ${n.id}`);
@@ -85,6 +90,7 @@ export function parcelChecklist(c: Choice): ParcelChecklist | null {
     rows,
     meatLand: spec(c.people, "meat").find((n) => n.id === "land") ?? null,
     facts: facts ? { ...facts, sources: factsFile?.sources ?? [] } : null,
+    writtenFor: written_for.country === region.region.country ? null : written_for.place,
   };
 }
 

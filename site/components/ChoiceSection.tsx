@@ -23,13 +23,60 @@ function LandLine({ c, people }: { c: Chosen; people: number }) {
   );
 }
 
+/** Where the region stands by the rule in force, or why it is here when the founder chose it. */
+function RuleLine({ c, all }: { c: Chosen; all: Choice }) {
+  const standing = (
+    <>
+      On protection it is {c.protectionPlace} of {all.scored};{" "}
+      {c.reaches
+        ? "every founding household could live and own land there."
+        : "not every founding household could live or own land there."}
+    </>
+  );
+  if (all.how === "pin") return <li>Chosen by the founder. {standing}</li>;
+  const under = all.how === "ranking";
+  if (c.role !== "primary")
+    return all.backupsFrom === "rule" ? (
+      <li>
+        The rule&apos;s next pick from another country, under the founder&apos;s weighting.{" "}
+        {standing}
+      </li>
+    ) : (
+      <li>A backup for a way the first choice could fail, not the next by rank. {standing}</li>
+    );
+  if (all.rule === "balanced")
+    return (
+      <li>
+        {under
+          ? "The rule's pick under the founder's weighting, with protection and practicality counted together: in"
+          : "In"}{" "}
+        the top {numberWord(TOP_PLACES)} overall under {c.topFive} of the {all.variants} ways of
+        weighting.
+      </li>
+    );
+  return under ? (
+    <li>
+      The rule&apos;s pick under the founder&apos;s weighting: of the {all.reachable} regions every
+      founding household can reach, in the top {numberWord(TOP_PLACES)} on protection under{" "}
+      {c.topFive} of the {all.variants} ways of weighing it.
+    </li>
+  ) : (
+    <li>
+      The safest of the {all.reachable} regions every founding household can reach, and in the top{" "}
+      {numberWord(TOP_PLACES)} on protection under {c.topFive} of the {all.variants} ways of
+      weighing it <a href="#robust">tested below</a>.
+    </li>
+  );
+}
+
 function Region({ c, ch }: { c: Chosen; ch: Choice }) {
   const primary = c.role === "primary";
   const w = c.writeUp;
   return (
     <article className={`card choice ${primary ? "primary" : "backup"}`} data-region={c.id}>
       <p className="eyebrow">
-        {primary ? "Chosen" : "Backup"} · {GROUPS[c.region.group]} · overall {c.overall.toFixed(1)}
+        {primary ? "Chosen" : "Backup"} · {GROUPS[c.region.group]} · protection{" "}
+        {c.resilience.toFixed(1)}
       </p>
       <h3>
         <Link href={`/location/${c.id}`}>{c.region.name}</Link>
@@ -43,11 +90,7 @@ function Region({ c, ch }: { c: Chosen; ch: Choice }) {
         <div>
           <h4>Why</h4>
           <ul>
-            <li>
-              In the top {numberWord(TOP_PLACES)} under {c.topFive} of the {ch.variants} ways of
-              weighting{" "}
-              {ch.weighted ? "varied from the founder's" : <a href="#robust">tested below</a>}.
-            </li>
+            <RuleLine c={c} all={ch} />
             {w
               ? w.why.map((x) => (
                   <li key={x.text}>
@@ -129,7 +172,7 @@ function Region({ c, ch }: { c: Chosen; ch: Choice }) {
           </>
         ) : (
           <p>
-            Where to look within the region, and what to check before buying, come with its
+            Where to look within the region, and what to check before buying, come with its full
             write-up. <Link href={`/location/${c.id}`}>Every score and its evidence</Link>.
           </p>
         )}
@@ -178,28 +221,32 @@ function How({ ch }: { ch: Choice }) {
   if (ch.how === "ranking")
     return (
       <p>
-        {ch.notices.choice} The regions below are what the published rule picks under that
-        weighting, not under the research&apos;s. {research}{" "}
-        <a href="#settings">What is set, and why</a>.
+        {ch.notices.choice} The first choice below is what the{" "}
+        {ch.rule === "balanced" ? "earlier balanced" : "published"} rule picks under that weighting
+        {ch.backupsFrom === "rule"
+          ? ", and the backups are its next picks from other countries, not the research's."
+          : "; it is still the research's, so the backups are still the ones the research names for the ways it could fail."}{" "}
+        {research} <a href="#settings">What is set, and why</a>.
       </p>
     );
-  const own = ch.runnersUp.filter((id) => !ch.published.backups.includes(id));
   return (
     <>
       <p>
-        Decided {ch.decided}, by a rule written down before the last corrections came in: the region
-        that stays in the top {numberWord(TOP_PLACES)} under the most of the assumptions{" "}
-        <a href="#robust">tested below</a>, then backups from other countries, so that a backup does
-        not fail for the same national reasons as the first choice. The first choice is where a
-        village can be built now; the backups are where the plan goes if what threatens the first
-        one is national.
+        Decided {ch.decided}, after a{" "}
+        <Link href="/research/sites/primary-review">review of the rule itself</Link>. The project
+        aims to be as safe as practical, so practicality now decides whether a place is open to the
+        whole founding group, not how safe it counts as. The first choice is the safest of the{" "}
+        {ch.reachable} regions where members of any nationality can live and own land and a village
+        is lawful, and it has to stay in the top {numberWord(TOP_PLACES)} on protection across the
+        ways of weighing it <a href="#robust">tested below</a>. The backups are named for the ways
+        the first choice could fail, each in another country so that it does not fail for the same
+        national reasons.
       </p>
-      {own.length ? (
-        <p>
-          The backups are the write-up&apos;s, chosen for the ways the first choice could fail. By
-          the rule alone they would be {listText(ch.runnersUp.map(name))}.
-        </p>
-      ) : null}
+      <p>
+        By rank alone, the rule&apos;s next two would be {listText(ch.rulePick.backups.map(name))}.
+        The earlier rule, which counted practicality equal to protection, picked{" "}
+        {name(ch.balancedPick.primary)}; the review sets out the case for it.
+      </p>
     </>
   );
 }

@@ -8,6 +8,8 @@ The `@asylon/model` package: every calculation the scripts and the site share, a
 
 - scoring (`src/scoring.ts`): criteria, threat-derived weights, the legal gate, ranking variants (`VARIANTS`, `rankUnder`).
 - sites (`src/sites.ts`): region facts to scores, gap filling by country medians, `topCount`, `chooseSites`.
+- choose (`src/choose.ts`): `chooseUnder(regions, threats, settings)` ranks under either rule (`"protection"`, published: regions that reach `REACH_FLOORS`, on protection over `PROTECTION_VARIANTS`; `"balanced"`: the overall score over `VARIANTS`) and returns both picks; with no settings it reproduces `data/derived/sites.json`. Tested in `model/test/choose.test.ts`.
+- skills (`src/skills.ts`): a law rule says where it `governs`; elsewhere the skill is not counted, with its `elsewhere` reason (water treatment counts by Missouri's operator rule only in Missouri).
 - capacity (`src/capacity.ts`): `plan(inputs, climate, opts)` sizes and costs a village with ranges and lists what is unpriced. Regional inputs (`REGIONAL_INPUTS`, entries named `<id>_<region>`) stand in for general ones: well depth and casing, the building price factor, woodlot growth, and the smallest septic home site with the number of sites that brings it in (Missouri: 0.92 acre from seven), which the land total counts as `septic_site_acres` inside `built_acres`.
 - canonical: canonical JSON for hashing records.
 - merkle: leaves, trees, proofs and `verifyReceipt`.

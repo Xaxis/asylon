@@ -1,8 +1,10 @@
 # Legal structure, governance and charter
 
-Research track: legal. Current as of 2026-11-30. Re-examined on 2026-11-30 for Missouri, where the
-first site is (Ozark and Douglas counties), against Missouri statutes and cases and the federal changes
-of 2025 and 2026 (section 2.15).
+Research track: legal. Current as of 2026-11-30. Re-examined on 2026-11-30 for Missouri (Ozark and
+Douglas counties), then the first site, against Missouri statutes and cases and the federal changes
+of 2025 and 2026 (section 2.15). Since 2026-12-01 the first choice is Uruguay's Lavalleja hills and
+the Ozarks a backup ([primary review](sites/primary-review.md)); how a village would be held in
+Uruguay and the other backup countries is in [legal backups](legal-backups.md).
 
 This is research, not legal advice. It maps the options, cites the law it relies on, and says plainly
 where a lawyer admitted in the chosen state has to confirm or decide. Statutes change; every
@@ -408,9 +410,12 @@ should expect homesites to be carved out and valued as residential everywhere.
   [@canada2023nonres], so most rural land is outside it. Housing cooperatives and land trusts are
   provincial; provincial counsel would pick the forms.
 
-### 2.15 Missouri, the chosen first site
+### 2.15 Missouri, the second backup
 
-Re-examined on 2026-11-30 from the Revised Statutes of Missouri and Missouri appellate opinions. A
+Missouri was the chosen first site until 2026-12-01, when the review of the choice
+([primary review](sites/primary-review.md)) made Uruguay the first choice and kept the Ozarks as a
+backup, the place American households can start now. Re-examined on 2026-11-30 from the Revised
+Statutes of Missouri and Missouri appellate opinions. A
 Missouri lawyer must still confirm each point; the questions are in section 7.6.
 
 **Which form holds the homes.** Missouri has no stand-alone housing cooperative act (only a 1998

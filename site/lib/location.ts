@@ -21,6 +21,12 @@ export interface SiteRegion {
   gated: string | null;
   /** Rank under each of `SiteData.variants`, in order. */
   variant_ranks: (number | null)[];
+  /** Whether every founding household can reach it: the protection rule's floors. */
+  reaches: boolean;
+  /** Rank on protection among the regions that reach the floors; null for the others. */
+  protection_rank: number | null;
+  /** That rank under each of `SiteData.protection_variants`, in order. */
+  protection_variant_ranks: (number | null)[];
   scores: Record<string, number | null>;
   filled: string[];
   facts: Record<string, unknown> & { researched: Record<string, number | null> };
@@ -41,8 +47,19 @@ export interface SiteData {
   /** Threats left out of the weights for want of a probability. */
   unweighted: string[];
   variants: { id: string; label: string }[];
-  /** The regions the choice rule picks (model/src/sites.ts, chooseSites). */
+  /** The published rule (model/src/choose.ts): "protection" since 2026-12-01. */
+  rule: "protection" | "balanced";
+  /** The legal scores a region must reach for the protection rule to rank it. */
+  reach_floors: { residency: number; foreign_land: number; density_legal: number };
+  /** The variants the protection rule varies: those that change only the protection weights. */
+  protection_variants: { id: string; label: string }[];
+  /**
+   * The published choice: the primary the rule picks, and the backups the research names in
+   * data/site-choice.json for the ways the primary could fail (research/sites/primary-review.md).
+   */
   choice: { primary: string; backups: string[] };
+  /** Each rule's own pick, primary and backups by rank, as build-data computed them. */
+  choices: Record<"protection" | "balanced", { primary: string; backups: string[] }>;
   regions: SiteRegion[];
 }
 

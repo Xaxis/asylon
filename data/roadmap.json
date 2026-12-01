@@ -61,6 +61,7 @@
       "gates": [
         {
           "text": "Before any member's escrowed capital is released to buy: clean title, water proven by test, the rules for the planned homes confirmed in writing, and a priced build budget.",
+          "releases": "founding-escrow",
           "basis": "Projects that sold places before securing title, zoning and water collapsed; those that bought land first lasted. Building permits and loans come later, but the facts that decide whether a village can be built at all can be checked before closing.",
           "sources": [
             "cheadle2014galtsgulch",
@@ -70,6 +71,7 @@
         },
         {
           "text": "The land trust takes title at closing and leases the land to the cooperative the same day; its rules bar a sale without a supermajority of members and trustees.",
+          "releases": "founding-escrow",
           "basis": "Lasting communities hold land in trusts, cooperatives or very long leases. Homes on community land trust ground leases, with the trust watching for trouble, went into foreclosure far less often than market mortgages in 2009.",
           "sources": [
             "dancingrabbit2026faq",

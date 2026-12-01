@@ -328,6 +328,32 @@ build if a threshold has no check.
 ```
 
 `id` is a `ParcelNeedId`: cropland, pasture, woodlot, land, well, stream, hydro, solar, septic.
+`written_for` (`{country, place}`) says whose surveys and rules the checks name; where the chosen
+region is in another country, the page says its own checks are not written yet.
+
+## The choice: `data/site-choice.json` and `data/derived/sites.json`
+
+`scripts/build-data.ts` ranks every region and writes `data/derived/sites.json`. Beside each
+region's scores and its rank on the overall score under every `variants` entry (`rank`,
+`variant_ranks`), it writes what the published rule reads: `reaches` (every founding household can
+reach it: `residency`, `foreign_land` and `density_legal` each at or above `reach_floors`),
+`protection_rank` (its place on protection among the regions that reach the floors, else null) and
+`protection_variant_ranks` (that place under each `protection_variants` entry, the variants that
+change only how protection is weighed). `rule` names the published rule (`model/src/choose.ts`:
+`"protection"` since 2026-12-01, research/sites/primary-review.md). `choices` holds each rule's own
+mechanical pick (`chooseSites`: the region in the top five under the most of its variants, then the
+next from countries not yet chosen). `choice` is the published decision: the rule's primary, and the
+backups `data/site-choice.json` names, in its order. The build stops when the write-up names another
+primary, or when a chosen region is unscored or shares a country with another.
+
+`data/site-choice.json` is the write-up: `regions`, in order, each with `role` (`primary` or
+`backup`), `headline`, `why` and `against` (each `{text, sources}`), `parcel` and `next`. Backups
+are judgment, named for the ways the primary could fail; the site shows the rule's own runners-up
+beside them.
+
+`data/derived/plan.json` is costed for `choice.primary`. Its `region` says which, and lists the
+regional inputs (`REGIONAL_INPUTS` in `model/src/capacity.ts`) the region has `measured` for itself
+and those where the general value is `standing_in`; pages that show a cost say which stand in.
 
 ## Parcel facts: `data/derived/parcel-facts.json`
 
@@ -426,6 +452,11 @@ The phases, in order, each with its goal, checklist and gates (`text`, `basis`, 
 - Text may name a model input as `{input_id}` (for example `{pws_people_threshold}`); the site
   writes in the input's value, so a threshold the model uses is typed once. `check:data` fails on a
   name with no numeric input.
+- `releases` (optional, on a gate) names the contract in `data/contracts.json` whose money the gate
+  holds back, for example `founding-escrow`. That contract's `agreement` must state the gate's
+  conditions: `check:data` splits the gate's text (after its first colon, if it has one) at commas,
+  semicolons and "and", and fails unless every piece appears in the agreement's latest version. A
+  published version never changes, so rewording such a gate means a new version of the agreement.
 
 ## Phase 0 target: `target` in `data/phase0.json`
 
@@ -453,6 +484,7 @@ it names and never types an amount.
   "refund": "Whether and until when it can come back.",
   "risk": "When and how it is at risk.",
   "contract": "founding-escrow",
+  "agreement": "escrow",
   "decisions": ["plan-gates"],
   "sources": ["key"]
 }
@@ -465,6 +497,10 @@ it names and never types an amount.
   `at_risk` (what a household could lose by then) the step shows, or `null`.
 - `contract` is an id in `data/contracts.json` or `null`; `decisions` are ids in
   `data/decisions/*.json`, at least one.
+- `agreement` is the Register document that governs the step, an id with a folder
+  `agreements/<id>/` holding at least one `v<n>.md`, or `null` where none does (nothing is paid, or
+  no agreement is drafted yet). Where the step's contract names an agreement too, the two are the
+  same. The money path links it to `/charter/<id>`.
 - The steps `join`, `founding-fund`, `escrow`, `closing` and `build` must appear in that order: the
   cooperative forms before any money moves, and capital waits in escrow before the land is bought.
 - `terms` defines, in a sentence each, every word a household might not know (`term`, `means`).
@@ -475,6 +511,10 @@ Every money arrangement, one object each, read by /treasury, /treasury/<id>, the
 `tools/contracts/regtest.ts`. The on-chain fields (`policy`, `miniscript`, `descriptor_wsh`,
 `taproot`, `compile`) are proven by the regtest run and change only with it. Each contract also has:
 
+- `agreement` (optional): the Register document that governs the contract, an id with a folder
+  `agreements/<id>/` holding at least one `v<n>.md`. /treasury/<id> links it to `/charter/<id>`.
+  The documents are drafts until a lawyer where the land lies has reviewed them and the cooperative
+  adopts them; an arrangement no agreement governs yet has none.
 - `plain`: one sentence a household can read before anything technical, shown first on
   /treasury/<id>. It says who can move the money and when, in words. `check:data` refuses a
   contract without one, or one that uses `P2WSH`, `SIGHASH`, `miniscript`, `descriptor`, `wsh(` or

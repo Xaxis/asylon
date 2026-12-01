@@ -1,15 +1,11 @@
 /**
  * Which regions the site shows as chosen, under the founder's settings: the founder's own pin if
- * there is one, else the published rule's pick under the founder's ranking settings, else the
- * research's published choice. Pure, so the tests can hold it to that order; site/lib/choice.ts
- * adds the write-ups and the model's figures.
+ * there is one, else the rule's pick under the founder's ranking settings, else the research's
+ * decision. Pure and free of server imports, so the tests hold it to that order and the ranking
+ * explorer shows the same pick in the browser; site/lib/choice.ts adds the write-ups and the
+ * model's figures.
  */
-import {
-  chooseUnder,
-  type RankedUnder,
-  type RegionToRank,
-  type ThreatForWeights,
-} from "@asylon/model";
+import { chooseUnder, type RegionToRank, type ThreatForWeights } from "@asylon/model";
 import {
   type InForce,
   peopleSentence,
@@ -29,13 +25,29 @@ export interface Picked {
   how: "published" | "ranking" | "pin";
   primary: string;
   backups: string[];
+  /** research: the backups the research names; rule: the rule's next picks; founder: the pin's. */
+  backupsFrom: "research" | "rule" | "founder";
   published: Published;
   /** The ranking under the founder's ranking settings; null when the published ranking holds. */
-  under: {
-    ranked: RankedUnder[];
-    weights: Record<string, number>;
-    choice: { primary: string; backups: string[] };
-  } | null;
+  under: ReturnType<typeof chooseUnder> | null;
+}
+
+/**
+ * The regions the rule picks under ranking settings. The rule picks the primary. The backups stay
+ * the research's while the primary is still the research's and neither backup is left out, since
+ * they were named for the ways that primary could fail; otherwise they are the rule's next picks
+ * from other countries.
+ */
+export function underRanking(
+  choice: { primary: string; backups: string[] },
+  published: Published,
+  exclude: readonly string[] = [],
+): Pick<Picked, "primary" | "backups" | "backupsFrom"> {
+  const keep =
+    choice.primary === published.primary && !published.backups.some((b) => exclude.includes(b));
+  return keep
+    ? { primary: choice.primary, backups: [...published.backups], backupsFrom: "research" }
+    : { primary: choice.primary, backups: [...choice.backups], backupsFrom: "rule" };
 }
 
 export function pick(
@@ -47,16 +59,30 @@ export function pick(
   const ranking = values["location.ranking"];
   const under = ranking ? chooseUnder(regions, threats, ranking) : null;
   const pin = values["location.pin"];
-  if (pin) return { how: "pin", primary: pin.primary, backups: [...pin.backups], published, under };
-  if (under)
+  if (pin)
     return {
-      how: "ranking",
-      primary: under.choice.primary,
-      backups: under.choice.backups,
+      how: "pin",
+      primary: pin.primary,
+      backups: [...pin.backups],
+      backupsFrom: "founder",
       published,
       under,
     };
-  return { how: "published", ...published, published, under: null };
+  if (under)
+    return {
+      how: "ranking",
+      ...underRanking(under.choice, published, ranking?.exclude),
+      published,
+      under,
+    };
+  return {
+    how: "published",
+    primary: published.primary,
+    backups: [...published.backups],
+    backupsFrom: "research",
+    published,
+    under: null,
+  };
 }
 
 /** What a page says beside the chosen regions when a setting is in force, in plain sentences. */
@@ -72,8 +98,9 @@ export interface Notices {
 export const NO_NOTICES: Notices = { choice: null, rule: null, people: null };
 
 /**
- * The sentences for the settings in force. Only what the database validly held is said: with the
- * published defaults (or the fallback when it could not be read) there is nothing to say.
+ * The sentences for the settings in force. Only what the database validly held is in `s.values`
+ * (site/lib/settings.ts fromRows and loadSettings): with the published defaults, or the fallback
+ * when it could not be read, there is nothing to say.
  */
 export function notices(
   p: Picked,
@@ -81,7 +108,6 @@ export function notices(
   names: Record<string, string>,
   publishedPeople: number,
 ): Notices {
-  if (!s.held) return NO_NOTICES;
   const pin = s.values["location.pin"];
   const ranking = s.values["location.ranking"];
   const choice = pin ? pinSentence(pin) : ranking ? rankingSentence(ranking, names) : null;

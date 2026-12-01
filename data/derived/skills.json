@@ -3,10 +3,19 @@
   "model": "model/src/skills.ts",
   "built": "2026-12-01",
   "region": {
-    "id": "us-mo-ozarks",
-    "name": "Missouri Ozarks",
-    "rank": 1,
-    "chosen_by": "choice.primary"
+    "id": "uy-sierras",
+    "name": "Uruguay interior hills (Lavalleja)",
+    "rank": 2,
+    "chosen_by": "choice.primary",
+    "measured": [],
+    "standing_in": [
+      "well_depth_ft",
+      "well_casing_ft",
+      "build_cost_region_factor",
+      "woodlot_cords_per_acre_year",
+      "septic_site_acres_min",
+      "septic_site_rule_min_sites"
+    ]
   },
   "diet": "plant",
   "sizes": [
@@ -567,18 +576,11 @@
       "id": "water-treatment",
       "label": "Water treatment and testing",
       "why": "Safe drinking water, tested, without a utility.",
-      "level": 3,
-      "basis": "law",
-      "text": "Missouri's operator rule: a public water system must be in the charge of a certified chief operator, with a standby (a second certified member, a neighbouring system or a contract operator). The plan's slow sand filter makes it a Class C plant, whose certificate takes 1.5 years of operating experience, so a member who will hold it starts in Phase 2. The plan prices a contract operator; a certified member keeps the water in the village's hands.",
-      "inputs": [
-        "pws_chief_operators_min",
-        "pws_connections_threshold",
-        "pws_operator_class_c_experience_years",
-        "pws_people_threshold"
-      ],
-      "quantities": [
-        "shelter.households"
-      ],
+      "level": null,
+      "basis": "not-counted",
+      "text": "Missouri's rule, the one read so far, puts a public water system in the charge of a certified chief operator; the rule where the village is has not been read yet, so no number is given here. Someone must still treat and test the water.",
+      "inputs": [],
+      "quantities": [],
       "quantity_inputs": [],
       "phase": "2",
       "phase_why": "Water comes first when people move onto the land: source, storage and treatment, tested.",
@@ -589,32 +591,26 @@
           "low": null,
           "high": null,
           "hours": null,
-          "note": "Not yet a public water system (under 25 people and 15 homes), so no rule sets a number; someone must still treat and test the water."
+          "note": ""
         },
         {
           "people": 30,
-          "count": 1,
-          "low": 1,
-          "high": 1,
+          "count": null,
+          "low": null,
+          "high": null,
           "hours": null,
-          "note": "A public water system from 25 people or 15 homes: one certified chief operator, a member or the contract operator the plan prices."
+          "note": ""
         },
         {
           "people": 100,
-          "count": 1,
-          "low": 1,
-          "high": 1,
+          "count": null,
+          "low": null,
+          "high": null,
           "hours": null,
-          "note": "A public water system from 25 people or 15 homes: one certified chief operator, a member or the contract operator the plan prices."
+          "note": ""
         }
       ],
-      "sources": [
-        "ecfr2026pws",
-        "epa2026publicwater",
-        "mo2019csr6014",
-        "mocsr2026pwsdefs",
-        "mocsr2026pwspermit"
-      ]
+      "sources": []
     },
     {
       "group": "water",
@@ -900,11 +896,11 @@
           "low": 1,
           "high": 1,
           "hours": {
-            "low": 0.902969869728528,
-            "value": 2.9529940308344,
-            "high": 10.780706019686066
+            "low": 0.4604618283060097,
+            "value": 1.5063882786881602,
+            "high": 5.496046206114463
           },
-          "note": "1.8 cords a year: about 3 hours a year (1 to 11), the work of less than 0.01 full-time members."
+          "note": "0.9 cords a year: about 2 hours a year (0 to 5), the work of less than 0.01 full-time members."
         },
         {
           "people": 30,
@@ -912,11 +908,11 @@
           "low": 1,
           "high": 1,
           "hours": {
-            "low": 2.4561987433885437,
-            "value": 8.190534611663601,
-            "high": 30.17851615891358
+            "low": 1.252993277877264,
+            "value": 4.1782073495232,
+            "high": 15.389758343365767
           },
-          "note": "5 cords a year: about 8 hours a year (2 to 30), the work of less than 0.01 full-time members."
+          "note": "2.5 cords a year: about 4 hours a year (1 to 15), the work of less than 0.01 full-time members."
         },
         {
           "people": 100,
@@ -924,11 +920,11 @@
           "low": 1,
           "high": 1,
           "hours": {
-            "low": 8.17727100071616,
-            "value": 27.279883677508,
-            "high": 100.51215723851867
+            "low": 4.168597744461023,
+            "value": 13.9142188149216,
+            "high": 51.271562269710344
           },
-          "note": "16.6 cords a year: about 27 hours a year (8 to 100), the work of 0.01 full-time members."
+          "note": "8.5 cords a year: about 14 hours a year (4 to 51), the work of less than 0.01 full-time members."
         }
       ],
       "sources": [
@@ -2537,13 +2533,8 @@
     "aad2021appendix",
     "aldrich2012resilience",
     "aldrich2015social",
-    "ecfr2026pws",
-    "epa2026publicwater",
     "hendrickson2005grower",
     "lindroos2008firewood",
-    "mo2019csr6014",
-    "mocsr2026pwsdefs",
-    "mocsr2026pwspermit",
     "nces2024table20810",
     "oecd2026eagstr",
     "opm2026divisor",

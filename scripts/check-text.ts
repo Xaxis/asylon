@@ -58,7 +58,11 @@ export const SUPERSEDED: { re: RegExp; why: string }[] = [
   },
   {
     re: /\bNew South Wales'?,? (?:is |as )?(?:the |a )?(?:second |other )?backups?\b(?! before)|\bbackups?,? (?:are|is|remain) [^.;]{0,80}\bNew South Wales\b/i,
-    why: "The backups are Uruguay and New Zealand's West Coast; New South Wales is the former backup (data/decisions/backups.json).",
+    why: "The backups are New Zealand's West Coast and the Missouri Ozarks; New South Wales is a former backup (data/decisions/backups.json, data/decisions/primary-review.json).",
+  },
+  {
+    re: /\b(?:Missouri )?Ozarks?\b[^.;]{0,40}\b(?:is|as|remains?) (?:the |our )?(?:chosen|primary|first choice|first site)\b|\b(?:the )?(?:chosen|primary) (?:region|site),? (?:the )?(?:Missouri )?Ozarks\b|\bMissouri, the chosen\b/i,
+    why: "Since 2026-12-01 the primary is Uruguay's Lavalleja hills and the Ozarks a backup (data/decisions/primary-review.json).",
   },
 ];
 

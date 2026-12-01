@@ -2,12 +2,15 @@ import { plan } from "@asylon/model";
 import Link from "next/link";
 import type { Choice } from "@/lib/choice";
 import { usd } from "@/lib/format";
+import { standingIn } from "@/lib/regional";
+import { listText } from "@/lib/text";
 import { villageData } from "@/lib/village";
 
 /**
  * Home's answer to "what does it cost": the build cost a person, from the capacity model's plan
- * for the planned size in the chosen region on the plant diet, the default /village shows. One
- * piece on its own, so a household money model can take its place.
+ * for the planned size in the chosen region on the plant diet, the default /village shows. It is
+ * computed here rather than read from data/derived/plan.json, so a region or size the founder sets
+ * is costed too. One piece on its own, so a household money model can take its place.
  */
 export function HomeCost({ c }: { c: Choice }) {
   const primary = c.regions.find((r) => r.role === "primary");
@@ -15,13 +18,15 @@ export function HomeCost({ c }: { c: Choice }) {
   const climate = primary ? v.climates[primary.id] : undefined;
   if (!climate) return null;
   const each = plan(v.inputs, climate, { people: c.people, diet: "plant" }).totals.capex_per_person;
+  const missing = standingIn(climate.regional);
   return (
     <li>
       <Link className="answer" href="/village">
         <span className="answer-q">What it costs</span>
         <span className="answer-a">{usd(each.value)} a person</span>
         <span className="answer-note">
-          To build a village of {c.people}, from {usd(each.low)} to {usd(each.high)}.{" "}
+          To build a village of {c.people}, from {usd(each.low)} to {usd(each.high)}, at US prices
+          {missing.length ? `, with US values for the ${listText(missing)} for now` : ""}.{" "}
           <span className="answer-go">Size it yourself</span>
         </span>
       </Link>

@@ -115,6 +115,12 @@ interface Rule {
   reads?: string;
   text: (c: Ctx) => string;
   cell: (p: Plan, c: Ctx) => Cell;
+  /**
+   * For a law: whether the rule that was read governs this region. Where it does not, the skill is
+   * not counted, for the reason `elsewhere` gives, rather than counted by another place's law.
+   */
+  governs?: (ctx: SkillContext) => boolean;
+  elsewhere?: string;
 }
 
 function quantity(p: Plan, system: System, id: string): Range {
@@ -329,14 +335,6 @@ const RULES: Record<string, Rule> = {
           hours: null,
           note: `Not yet a public water system (under ${fmt(people)} people and ${fmt(homes)} homes), so no rule sets a number; someone must still treat and test the water.`,
         };
-      if (c.ctx.region.country !== "US" || !c.ctx.region.id.startsWith("us-mo-"))
-        return {
-          count: null,
-          low: null,
-          high: null,
-          hours: null,
-          note: "A public water system at this size; the operator rule opened is Missouri's, not this region's.",
-        };
       const n = c.get("pws_chief_operators_min");
       return {
         count: n,
@@ -346,6 +344,9 @@ const RULES: Record<string, Rule> = {
         note: `A public water system from ${fmt(people)} people or ${fmt(homes)} homes: one certified chief operator, a member or the contract operator the plan prices.`,
       };
     },
+    governs: (ctx) => ctx.region.country === "US" && ctx.region.id.startsWith("us-mo-"),
+    elsewhere:
+      "Missouri's rule, the one read so far, puts a public water system in the charge of a certified chief operator; the rule where the village is has not been read yet, so no number is given here. Someone must still treat and test the water.",
   },
 };
 
@@ -428,12 +429,17 @@ export function skillMatrix(
         throw new Error(`skills: ${s.id} is first needed in phase ${declared}, not on the roadmap`);
       const declaredWhy = s.phase ? (s.phase_why ?? "") : g.phase_why;
       const base = { group: g.id, id: s.id, label: s.label, why: s.why };
-      if (!rule)
+      const here = rule && (!rule.governs || rule.governs(context));
+      if (rule && !here && !rule.elsewhere)
+        throw new Error(
+          `skills: ${s.id} does not govern this region and says nothing in its place`,
+        );
+      if (!rule || !here)
         return {
           ...base,
           level: null,
           basis: "not-counted",
-          text: s.not_counted ?? catalog.not_counted,
+          text: (rule ? rule.elsewhere : s.not_counted) ?? catalog.not_counted,
           inputs: [],
           quantities: [],
           quantity_inputs: [],

@@ -18,10 +18,10 @@ import {
 const read = (p: string) =>
   JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), "utf8"));
 const sites = read("data/derived/sites.json") as {
-  regions: { id: string; country: string; name: string }[];
+  regions: { id: string; country: string; name: string; scores: Record<string, number | null> }[];
 };
 const ctx: Context = {
-  regions: sites.regions.map(({ id, country, name }) => ({ id, country, name })),
+  regions: sites.regions.map(({ id, country, name, scores }) => ({ id, country, name, scores })),
   people: (read("data/site-choice.json") as { plan_people: number }).plan_people,
 };
 const [a, b, c] = (() => {
@@ -55,12 +55,21 @@ test("ranking values off the published choices or steps are refused", () => {
     { exclude: ["no-such-region"] },
     { exclude: sites.regions.map((r) => r.id) },
     { gate: "no" },
+    { rule: "safest" },
+    { floors: { residency: 6.5 } },
+    { floors: { residency: 11 } },
+    { floors: { water: 4 } },
+    { floors: { residency: 10, foreign_land: 10, density_legal: 10 } },
     { surprise: true },
     [],
     "protection",
   ])
     refused("location.ranking", raw);
   assert.match(refused("location.ranking", { balance: 0.53 }), /steps of 0\.05/);
+  assert.match(
+    refused("location.ranking", { floors: { residency: 10, foreign_land: 10, density_legal: 10 } }),
+    /at least three countries/,
+  );
 });
 
 test("ranking values are kept only where they differ from the published ranking", () => {
@@ -77,6 +86,25 @@ test("ranking values are kept only where they differ from the published ranking"
     }),
     null,
     "every field at its default is the published ranking",
+  );
+  assert.equal(
+    accepted("location.ranking", {
+      rule: "protection",
+      floors: { residency: 6, foreign_land: 6, density_legal: 4 },
+    }),
+    null,
+    "the published rule and floors are the published ranking",
+  );
+  assert.deepEqual(
+    accepted("location.ranking", { rule: "balanced", floors: { residency: 4, foreign_land: 6 } }),
+    { rule: "balanced", floors: { residency: 4 } },
+  );
+  // The floors bind only the protection rule: under the balanced one, high floors leave it free.
+  assert.ok(
+    accepted("location.ranking", {
+      rule: "balanced",
+      floors: { residency: 10, foreign_land: 10, density_legal: 10 },
+    }),
   );
   assert.deepEqual(accepted("location.ranking", { scale: { water: 2, growing: 0 } }), {
     scale: { water: 2, growing: 0 },
@@ -156,5 +184,9 @@ test("the founder's weighting reads as a sentence", () => {
   assert.equal(
     rankingSentence({ balance: 0.6, scale: { water: 2 }, exclude: [a.id] }, { [a.id]: a.name }),
     `Ranked with the founder's weighting: protection 60%, practicality 40%; water abundance counted double; ${a.name} left out.`,
+  );
+  assert.equal(
+    rankingSentence({ rule: "balanced", floors: { density_legal: 5 } }),
+    "Ranked with the founder's weighting: protection and practicality counted together, the earlier balanced rule; a lawful cluster at least 5 of 10, not 4.",
   );
 });

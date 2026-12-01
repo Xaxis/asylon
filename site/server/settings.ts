@@ -30,7 +30,12 @@ import { appendEntry } from "./ledger";
 export function settingsContext(): Context {
   const { plan_people } = readJson<{ plan_people: number }>("data/site-choice.json");
   return {
-    regions: siteData().regions.map((r) => ({ id: r.id, country: r.country, name: r.name })),
+    regions: siteData().regions.map((r) => ({
+      id: r.id,
+      country: r.country,
+      name: r.name,
+      scores: r.scores,
+    })),
     people: plan_people,
   };
 }

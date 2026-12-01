@@ -75,6 +75,11 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
               <h2>What the agreement enforces</h2>
               <p>{c.legal.enforces}</p>
               <p className="muted">{c.legal.document}</p>
+              {c.agreement ? (
+                <p>
+                  <Link href={`/charter/${c.agreement}`}>Read the draft agreement</Link>
+                </p>
+              ) : null}
             </div>
           </div>
 

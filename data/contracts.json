@@ -98,6 +98,7 @@
       "clause": "A pledge signed under these terms is a non-binding offer that becomes a contribution only if the combined transaction confirms. Any amount in excess of the target is returned under the escrow terms, not paid as a fee. Only a member of the Cooperative may pledge, on subscription terms a securities lawyer has approved; a pledge buys a membership on the charter's terms and earns no return.",
       "enforces": "What the contribution buys, the dollar target, and treatment of price moves and excess."
     },
+    "agreement": "assurance-pledge",
     "records": [
       "Pledge terms hash and each signed pledge in the register",
       "The combined transaction id"
@@ -171,6 +172,7 @@
       "clause": "The Agent shall co-sign release to the Seller's closing account only on delivery of a signed purchase contract, title commitment and the inspection report named in Schedule A; shall co-sign a refund to the Member if those conditions fail by the Refund Date; and acts only under this agreement. Contributions are valued in dollars at the rate on the closing date; if the dollar target is not met the round fails and every escrow is refunded.",
       "enforces": "Conditions for release, agent duties and fee, dollar target, refund date and price-move rules."
     },
+    "agreement": "escrow",
     "records": [
       "Escrow agreement hash and signed acceptances in the register",
       "Descriptor held by member, cooperative and agent",
@@ -497,6 +499,7 @@
       "clause": "The buyout amount is set by the formula in the Occupancy Agreement. If the Member elects payment in bitcoin, funding an installment output whose payout path the Member alone controls on its date is payment in full of that installment, and the Member bears price changes after funding.",
       "enforces": "Buyout amount, currency election, schedule and the effect of funding."
     },
+    "agreement": "occupancy",
     "records": [
       "Buyout agreement hash and signatures in the register",
       "Tranche outputs and their descriptors given to the member"
@@ -542,6 +545,7 @@
       "clause": "Dues are set by the Charter's schedule in dollars and may be paid in bitcoin at the rate published by the named price source at the time of payment.",
       "enforces": "The obligation to pay, amounts, late fees and consequences."
     },
+    "agreement": "occupancy",
     "records": [
       "Invoice, txid or payment hash, date and dollar value at receipt in the register"
     ],

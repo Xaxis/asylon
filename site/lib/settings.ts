@@ -5,8 +5,13 @@
  * pages and the tests share it. The database side is site/server/settings.ts.
  */
 import {
+  type ChoiceRule,
   CRITERIA,
   type LocationSettings,
+  PUBLISHED_RULE,
+  REACH_FLOORS,
+  type ReachFloors,
+  reaches,
   SEVERITY_STEP,
   SEVERITY_STEP_CHOICES,
   UNKNOWN_P_CHOICES,
@@ -59,7 +64,13 @@ export const PUBLISHED: InForce = { held: false, values: {}, versions: {} };
 
 /** What the schemas check values against: the scored regions and the published village size. */
 export interface Context {
-  regions: readonly { id: string; country: string; name?: string }[];
+  /** With their scores, so a ranking that leaves too few regions open can be refused. */
+  regions: readonly {
+    id: string;
+    country: string;
+    name?: string;
+    scores?: Record<string, number | null>;
+  }[];
   /** `plan_people` in data/site-choice.json. */
   people: number;
 }
@@ -67,6 +78,10 @@ export interface Context {
 export const BALANCE = { min: 0.2, max: 0.8, step: 0.05, published: 0.5 } as const;
 export const SCALE = { min: 0, max: 3, step: 0.25 } as const;
 export const PEOPLE = { min: 10, max: 100 } as const;
+/** A floor is a whole score from 0 to 10. */
+export const FLOOR = { min: 0, max: 10, step: 1 } as const;
+export const RULES: readonly ChoiceRule[] = ["protection", "balanced"];
+export const FLOOR_KEYS = Object.keys(REACH_FLOORS) as (keyof ReachFloors)[];
 export const SEVERITY_STEPS = [
   SEVERITY_STEP_CHOICES.low,
   SEVERITY_STEP,
@@ -92,6 +107,14 @@ const CRITERION_IDS = CRITERIA.map((c) => c.id) as [string, ...string[]];
  */
 export function normalRanking(s: LocationSettings): LocationSettings | undefined {
   const out: LocationSettings = {};
+  if (s.rule !== undefined && s.rule !== PUBLISHED_RULE) out.rule = s.rule;
+  const floors = Object.fromEntries(
+    FLOOR_KEYS.flatMap((k) => {
+      const v = s.floors?.[k];
+      return v === undefined || v === REACH_FLOORS[k] ? [] : [[k, v]];
+    }),
+  );
+  if (Object.keys(floors).length) out.floors = floors;
   if (s.balance !== undefined && Math.abs(s.balance - BALANCE.published) > 1e-9)
     out.balance = Math.round(s.balance * 100) / 100;
   if (s.gate === false) out.gate = false;
@@ -117,6 +140,19 @@ export function schemas(ctx: Context) {
   const region = z.enum(ids, { error: "That is not one of the scored regions." });
   const ranking = z
     .strictObject({
+      rule: z
+        .enum(RULES as [ChoiceRule, ...ChoiceRule[]], {
+          error: `The rule is one of ${RULES.join(", ")}.`,
+        })
+        .optional(),
+      floors: z
+        .partialRecord(
+          z.enum(FLOOR_KEYS as [keyof ReachFloors, ...(keyof ReachFloors)[]], {
+            error: "That is not one of the floors.",
+          }),
+          onStep(FLOOR.min, FLOOR.max, FLOOR.step, "A floor"),
+        )
+        .optional(),
       balance: onStep(BALANCE.min, BALANCE.max, BALANCE.step, "Protection's share").optional(),
       gate: z.boolean().optional(),
       severityStep: z
@@ -140,10 +176,17 @@ export function schemas(ctx: Context) {
       exclude: z.array(region).optional(),
     })
     .refine((s) => {
-      // The rule needs a primary and two backups, each from another country.
+      // The rule needs a primary and two backups, each from another country, among the regions it
+      // may pick: those not left out and, for the protection rule, those that reach the floors.
       const out = new Set(s.exclude ?? []);
-      return new Set(ctx.regions.filter((r) => !out.has(r.id)).map((r) => r.country)).size >= 3;
-    }, "Leave regions in at least three countries, or the rule cannot choose a primary and two backups.")
+      const floors = { ...REACH_FLOORS, ...(s.floors ?? {}) };
+      const open = ctx.regions.filter(
+        (r) =>
+          !out.has(r.id) &&
+          ((s.rule ?? PUBLISHED_RULE) !== "protection" || !r.scores || reaches(r.scores, floors)),
+      );
+      return new Set(open.map((r) => r.country)).size >= 3;
+    }, "Leave regions open in at least three countries, or the rule cannot choose a primary and two backups.")
     .transform((s) => normalRanking(s as LocationSettings) ?? null);
   const pin = z
     .strictObject({
@@ -258,6 +301,13 @@ export async function loadSettings(
 /** True when nothing differs from the published defaults, as far as anyone can say. */
 export const isPublished = (s: InForce) => Object.keys(s.values).length === 0;
 
+/** How each floor reads in a sentence. */
+export const FLOOR_WORDS: Record<keyof ReachFloors, string> = {
+  residency: "residency",
+  foreign_land: "land ownership",
+  density_legal: "a lawful cluster",
+};
+
 const MULTIPLIER: Record<number, string> = {
   0: "not counted",
   0.5: "counted half",
@@ -268,6 +318,13 @@ const MULTIPLIER: Record<number, string> = {
 export function rankingWords(s: LocationSettings, names: Record<string, string> = {}): string[] {
   const label = new Map(CRITERIA.map((c) => [c.id, inSentence(c.label)]));
   const words: string[] = [];
+  if (s.rule === "balanced")
+    words.push("protection and practicality counted together, the earlier balanced rule");
+  for (const k of FLOOR_KEYS) {
+    const v = s.floors?.[k];
+    if (v !== undefined)
+      words.push(`${FLOOR_WORDS[k]} at least ${v} of 10, not ${REACH_FLOORS[k]}`);
+  }
   if (s.balance !== undefined)
     words.push(
       `protection ${Math.round(s.balance * 100)}%, practicality ${Math.round((1 - s.balance) * 100)}%`,

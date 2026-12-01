@@ -132,10 +132,12 @@ export default async function Home() {
                   <span className="answer-q">Where</span>
                   <span className="answer-a">{primary.region.name}</span>
                   <span className="answer-note">
-                    {plan.how === "pin" ? "Chosen by the founder. " : ""}Rank {primary.rank} of{" "}
-                    {data.regions.length} regions scored
-                    {plan.weighted ? " under the founder's weighting" : ""}, with {backups.length}{" "}
-                    backups{abroad ? " in other countries" : ""}.{" "}
+                    {plan.how === "published"
+                      ? `The safest of the ${plan.reachable} regions, of ${plan.scored} scored, that every founding household can reach`
+                      : plan.how === "pin"
+                        ? `Chosen by the founder, from the ${plan.scored} regions scored`
+                        : `The rule's pick under the founder's weighting, from the ${plan.scored} regions scored`}
+                    , with {backups.length} backups{abroad ? " in other countries" : ""}.{" "}
                     <span className="answer-go">Why there</span>
                   </span>
                 </Link>
@@ -243,8 +245,9 @@ export default async function Home() {
               <h2 id="where">Where</h2>
               <p>
                 {data.regions.length} regions in {countries} countries, scored on protection and on
-                whether ordinary people can actually settle there. The first village goes where it
-                can be built now; two backups abroad are chosen to fail for different reasons.
+                whether ordinary people can actually settle there. The first village goes to the
+                safest place the whole founding group can lawfully reach; two backups in other
+                countries cover the ways it could fail.
               </p>
             </div>
             <ol className="leaders stacked">
@@ -260,7 +263,7 @@ export default async function Home() {
                     <h3>{c.region.name}</h3>
                     <p>{c.writeUp?.headline ?? "Its full write-up is not done yet."}</p>
                     <p className="muted">
-                      Rank {c.rank} · overall {c.overall.toFixed(1)}
+                      Protection {c.resilience.toFixed(1)} · practicality {c.feasibility.toFixed(1)}
                     </p>
                   </Link>
                 </li>

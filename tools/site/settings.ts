@@ -8,7 +8,7 @@
 //   SIGNIN=http://localhost:4631 ORIGIN=http://localhost:4632 node --env-file=.env tools/site/settings.ts
 //
 // The admin refuses bad values (each refused on the server, nothing written), then saves a ranking,
-// a pin of the founder's own and a village size. Each save is read back: its version row, its audit
+// a switch to the earlier balanced rule, a pin of the founder's own and a village size. Each save is read back: its version row, its audit
 // row and its ledger entry (with no address in it); each public page then says what is set and what
 // the research's own rule picks. A plain member and a signed-out visitor are turned away. Then each
 // setting goes back to its default and the pages return to the published pick with no notice. The
@@ -46,6 +46,7 @@ const PAGE = "/members/admin/settings";
 const read = <T>(p: string) => JSON.parse(readFileSync(join(ROOT, p), "utf8")) as T;
 const sites = read<{
   choice: { primary: string; backups: string[] };
+  choices: { balanced: { primary: string; backups: string[] } };
   regions: { id: string; name: string; country: string; rank: number }[];
 }>("data/derived/sites.json");
 const writeUp = read<{ plan_people: number; regions: { id: string; role: string }[] }>(
@@ -391,6 +392,42 @@ try {
   if (grounds.has(pickId) && pickId !== PUBLISHED)
     check(contoursRanked !== contoursBefore, "the page-head contours follow the new pick's ground");
 
+  // The earlier balanced rule, from the published ranking otherwise.
+  await admin.page.reload();
+  const BALANCED = sites.choices.balanced.primary;
+  await rank.getByRole("button", { name: "Back to the published ranking" }).click();
+  await rank.getByLabel("Protection and practicality together (the earlier rule)").check();
+  await rank
+    .locator("[data-pick=shown] strong")
+    .getByText(name(BALANCED), { exact: true })
+    .waitFor();
+  ok(`the preview shows the balanced rule's pick, ${name(BALANCED)}`);
+  await reason("location.ranking", "Testing the earlier rule.");
+  const balancedSaved = await send(rank, "Save this ranking");
+  check(/^Saved as version \d+\./.test(balancedSaved.text), "the switch of rule is saved");
+  const [bv] = await q<{ value: Record<string, unknown> }>(
+    "select value from asylon.settings_versions where key = 'location.ranking' order by id desc limit 1",
+  );
+  check(
+    JSON.stringify(bv?.value) === JSON.stringify({ rule: "balanced" }),
+    "the version holds only the rule",
+  );
+  await until(
+    "/location",
+    (t) =>
+      t.includes(
+        "Ranked with the founder's weighting: protection and practicality counted together, the earlier balanced rule.",
+      ) &&
+      t.includes("what the earlier balanced rule picks under that weighting") &&
+      t.includes(`The research's own rule picks ${name(PUBLISHED)}.`),
+    `says the rule is the founder's and shows its pick, ${name(BALANCED)}`,
+  );
+  await until(
+    "/",
+    (t) => t.includes(`First village · ${name(BALANCED)}`),
+    "home names the balanced rule's pick",
+  );
+
   // The founder's own pin, overriding the ranking: a region with no write-up and no ground, with
   // a backup in its own country (warned, not refused).
   const pinned = sites.regions.find(
@@ -430,7 +467,7 @@ try {
     "/",
     (t) =>
       t.includes(`First village · ${pinned.name}`) &&
-      t.includes("Chosen by the founder.") &&
+      t.includes("Chosen by the founder, from the") &&
       t.includes(`No ground has been built for the ${pinned.name} yet`),
     "home names the pin and says the 3D village stands on the research's ground",
   );
@@ -475,8 +512,8 @@ try {
   const history = admin.page.locator("section[aria-labelledby=history] li[data-version]");
   const shown = await history.allTextContents();
   check(
-    shown.length >= 3 &&
-      shown.slice(0, 3).every((t) => t.includes("by the founder")) &&
+    shown.length >= 4 &&
+      shown.slice(0, 4).every((t) => t.includes("by the founder")) &&
       shown.every((t) => !t.includes("@")),
     "the history lists each version, by the founder, with no address",
   );

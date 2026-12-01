@@ -163,6 +163,10 @@ await writeJson(join(DERIVED, "plan.json"), {
     name: top.name,
     rank: top.rank,
     chosen_by: sitesFile.choice?.primary ? "choice.primary" : "rank",
+    // The inputs this region has measured for itself, and those where the general (mostly United
+    // States) value still stands in, so a page can say which.
+    measured: REGIONAL_INPUTS.filter((b) => topClimate.regional?.[b]),
+    standing_in: REGIONAL_INPUTS.filter((b) => !topClimate.regional?.[b]),
   },
   notes: [
     "Each range is the central value with the inputs' one-at-a-time swings to their low and high combined by root-sum-square, assuming the inputs vary independently.",
