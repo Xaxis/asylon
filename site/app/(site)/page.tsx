@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { GlobeCanvas } from "@/components/GlobeCanvas";
+import { HomeCost } from "@/components/HomeCost";
 import { SealDiagram } from "@/components/SealDiagram";
 import { VillageCanvas } from "@/components/VillageCanvas";
 import { choice } from "@/lib/choice";
 import { GROUPS, globeRegions, siteData } from "@/lib/location";
 import { villageSizes } from "@/lib/parcel";
-import { researchDocs } from "@/lib/research";
+import { roadmap } from "@/lib/roadmap";
 import { SITE } from "@/lib/site";
 import { sources } from "@/lib/sources";
 import { DEFENSIBILITY, threats } from "@/lib/threats";
@@ -44,15 +45,24 @@ const QUESTIONS = [
 export default function Home() {
   const all = threats();
   const data = siteData();
-  const docs = researchDocs();
-  const words = docs.reduce((n, d) => n + d.words, 0);
   const levels = [3, 2, 1, 0].map((level) => ({
     level,
     n: all.filter((t) => t.defensibility.level === level).length,
   }));
-  const chosen = choice().regions;
+  const plan = choice();
+  const chosen = plan.regions;
+  const primary = chosen.find((c) => c.role === "primary");
+  const backups = chosen.filter((c) => c.role === "backup");
   const countries = new Set(data.regions.map((r) => r.country)).size;
-  const village = villageSizes(30);
+  const village = villageSizes(plan.people);
+  // The sizes the roadmap builds to, in order: 10, then 30, then 100.
+  const sizes = [
+    ...new Set(
+      roadmap().phases.flatMap((p) =>
+        [p.plan_size, p.plan_size_full].filter((n): n is number => typeof n === "number"),
+      ),
+    ),
+  ].sort((a, b) => a - b);
 
   return (
     <>
@@ -67,7 +77,7 @@ export default function Home() {
         ) : null}
         <div className="hero-scrim" aria-hidden="true" />
         <div className="wrap hero-content">
-          <p className="eyebrow rise">Asylon</p>
+          {primary ? <p className="eyebrow rise">First village · {primary.region.name}</p> : null}
           <h1 className="rise">A village built to come through what comes next</h1>
           <p className="lede rise rise-2">
             An open plan for 10 to 100 people to live well, and stay as safe as practical, through
@@ -85,35 +95,57 @@ export default function Home() {
           </p>
         </div>
         {village ? (
-          <p className="hero-credit">
-            Real ground: a ridge above Bryant Creek, Ozark County, from{" "}
-            <a href={sources().get("usgs2026_3dep")?.url}>USGS elevation data</a>. The village is
-            drawn to the plan for 30: {village.households} homes, the solar rows and the fields.{" "}
-            <Link href="/location/parcel">What a parcel needs</Link>
-          </p>
+          <div className="wrap hero-credit">
+            <p>
+              Real ground: a ridge above Bryant Creek, Ozark County, from{" "}
+              <a href={sources().get("usgs2026_3dep")?.url}>USGS elevation data</a>. The village is
+              drawn to the plan for {plan.people}: {village.households} homes, the solar rows and
+              the fields. <Link href="/location/parcel">What a parcel needs</Link>
+            </p>
+          </div>
         ) : null}
       </section>
 
-      <section className="stats-band" aria-label="The research in numbers">
+      <section className="answers-band" aria-label="The plan in brief">
         <div className="wrap">
-          <dl className="hero-stats">
-            <div>
-              <dt>Threats assessed</dt>
-              <dd>{all.length}</dd>
-            </div>
-            <div>
-              <dt>Regions scored</dt>
-              <dd>{data.regions.length}</dd>
-            </div>
-            <div>
-              <dt>Sources cited</dt>
-              <dd>{sources().size.toLocaleString("en-US")}</dd>
-            </div>
-            <div>
-              <dt>Words of research</dt>
-              <dd>{(Math.round(words / 1000) * 1000).toLocaleString("en-US")}</dd>
-            </div>
-          </dl>
+          <ul className="answers">
+            {primary ? (
+              <li>
+                <Link className="answer" href="/location">
+                  <span className="answer-q">Where</span>
+                  <span className="answer-a">{primary.region.name}</span>
+                  <span className="answer-note">
+                    Rank {primary.region.rank} of {data.regions.length} regions scored, with{" "}
+                    {backups.length} backups in other countries.{" "}
+                    <span className="answer-go">Why there</span>
+                  </span>
+                </Link>
+              </li>
+            ) : null}
+            {sizes.length ? (
+              <li>
+                <Link className="answer" href="/roadmap">
+                  <span className="answer-q">How many</span>
+                  <span className="answer-a">{sizes.join(", then ")}</span>
+                  <span className="answer-note">
+                    People, in phases, each one useful even if the next never comes.{" "}
+                    <span className="answer-go">The roadmap</span>
+                  </span>
+                </Link>
+              </li>
+            ) : null}
+            <HomeCost />
+            <li>
+              <Link className="answer" href="/roadmap/phase-0">
+                <span className="answer-q">When to start</span>
+                <span className="answer-a">This month</span>
+                <span className="answer-note">
+                  Phase 0 is what one household can do now, in its own home.{" "}
+                  <span className="answer-go">The checklist</span>
+                </span>
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
 

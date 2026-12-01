@@ -35,6 +35,25 @@
   --mono:
     var(--font-mono), "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
+  /* Type scale: every font size is a step. -2 is for marks and axis labels, never for a sentence. */
+  --step--2: 0.75rem;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.15rem;
+  --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+  --step-3: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+  --step-4: clamp(1.75rem, 1.3rem + 1.8vw, 2.6rem);
+  --step-5: clamp(2.4rem, 1.6rem + 3.6vw, 4.6rem);
+  /* Spacing: 4, 8, 12, 16, 24, 32, 48, 64 px. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
   --measure: 38rem;
   --wide: 72rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
@@ -63,8 +82,8 @@
     --lichen: #a9b98a;
     --focus: #8cbcf0;
     --contour: rgba(147, 185, 154, 0.16);
-    --sky-top: #060a14;
-    --sky-horizon: #1b2634;
+    --sky-top: #0a1330;
+    --sky-horizon: #34476a;
     --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
   }
 }
@@ -89,8 +108,8 @@
   --lichen: #a9b98a;
   --focus: #8cbcf0;
   --contour: rgba(147, 185, 154, 0.16);
-  --sky-top: #060a14;
-  --sky-horizon: #1b2634;
+  --sky-top: #0a1330;
+  --sky-horizon: #34476a;
   --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
 }
 
@@ -2500,7 +2519,11 @@ tr.is-withdrawn td:last-child {
 .hero-canvas.ready {
   opacity: 1;
 }
+/* The scrim is anchored to the words, not the screen: opaque across the text column (the left
+   edge of .wrap plus the lede's 38rem), then gone within 18rem, so no word sits on the trees at
+   any width and the village keeps the open right of the frame. */
 .hero-scrim {
+  --text-right: calc(max(var(--gutter), (100% - var(--wide)) / 2 + var(--gutter)) + 38rem);
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -2509,19 +2532,20 @@ tr.is-withdrawn td:last-child {
     linear-gradient(
       0deg,
       var(--bg) 0%,
-      color-mix(in srgb, var(--bg) 92%, transparent) 26%,
-      color-mix(in srgb, var(--bg) 55%, transparent) 44%,
-      transparent 64%
+      color-mix(in srgb, var(--bg) 92%, transparent) 20%,
+      color-mix(in srgb, var(--bg) 50%, transparent) 34%,
+      transparent 50%
     ),
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--bg) 96%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 86%, transparent) 30%,
-      color-mix(in srgb, var(--bg) 40%, transparent) 46%,
-      transparent 60%
+      color-mix(in srgb, var(--bg) 94%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 88%, transparent) var(--text-right),
+      color-mix(in srgb, var(--bg) 40%, transparent) calc(var(--text-right) + 8rem),
+      transparent calc(var(--text-right) + 18rem)
     );
 }
-/* On a phone the scene is a band of its own above the words, so nothing is read over trees. */
+/* On a phone the scene is a band of its own above the words, which start below it on the
+   page's own colour: nothing is read over trees. */
 @media (max-width: 720px) {
   .hero-3d {
     display: block;
@@ -2531,27 +2555,28 @@ tr.is-withdrawn td:last-child {
   }
   .hero-canvas {
     position: relative;
-    height: 54svh;
+    height: 46svh;
     z-index: 0;
   }
   .hero-scrim {
     inset: 0 0 auto;
-    height: 54svh;
+    height: 46svh;
     z-index: 1;
-    background: linear-gradient(0deg, var(--bg) 0%, transparent 30%);
+    background: linear-gradient(0deg, var(--bg) 0%, transparent 22%);
   }
   .hero-3d .hero-content {
     position: relative;
     z-index: 2;
-    margin-top: -2.5rem;
+    margin-top: 0.5rem;
   }
 }
 .hero-3d .hero-content {
   width: 100%;
 }
+/* Three lines that end inside the scrim's opaque column (38rem) at every width. */
 .hero-3d h1 {
-  max-width: 13ch;
-  font-size: clamp(2.7rem, 1.4rem + 5vw, 6rem);
+  max-width: min(13ch, 38rem);
+  font-size: clamp(2.7rem, 1.6rem + 4.2vw, 5.4rem);
   line-height: 0.98;
   letter-spacing: -0.025em;
 }
@@ -2559,16 +2584,13 @@ tr.is-withdrawn td:last-child {
   max-width: 38rem;
 }
 .hero-credit {
-  width: 100%;
-  max-width: var(--wide);
-  margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
-  padding: 0 var(--gutter);
-  font-size: 0.75rem;
-  color: var(--ink-3);
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
 }
-.stats-band {
-  padding: clamp(1.5rem, 4vw, 2.75rem) 0 clamp(2rem, 5vw, 3.5rem);
-  border-bottom: 1px solid var(--rule);
+.hero-credit p {
+  max-width: 44rem;
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ink-3);
 }
 .hero-stats {
   display: grid;
@@ -2590,6 +2612,62 @@ tr.is-withdrawn td:last-child {
   font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
+}
+/* Home's four answers: where, how many, what it costs, when to start. */
+.answers-band {
+  padding: clamp(1.5rem, 4vw, 2.75rem) 0 clamp(2.5rem, 6vw, 4rem);
+  border-bottom: 1px solid var(--rule);
+}
+.answers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-5) var(--space-6);
+}
+.answer {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  height: 100%;
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--rule-strong);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 200ms var(--ease);
+}
+.answer:hover,
+.answer:focus-visible {
+  border-top-color: var(--accent);
+}
+.answer-q {
+  font: 500 var(--step--1) / 1.3 var(--sans);
+  letter-spacing: 0.02em;
+  color: var(--accent-ink);
+}
+.answer-a {
+  font: 350 var(--step-3) / 1.1 var(--serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.answer-note {
+  font-size: var(--step-0);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.answer-go {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.18em;
+  white-space: nowrap;
+}
+.answer:hover .answer-a {
+  color: var(--accent-ink);
+}
+.answer:hover .answer-go {
+  text-decoration-color: currentColor;
 }
 .question .eyebrow {
   margin-bottom: 0.6rem;

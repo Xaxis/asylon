@@ -6,7 +6,7 @@ What anyone can read without signing in: the threats, the village and its costs,
 
 ## Sub-features
 
-- home: a 3D hero (`components/VillageCanvas.tsx`, `lib/three/village-scene.ts`): the village for 30 drawn to the plan's homes, panel area and cropland on real USGS 3DEP terrain of a ridge above Bryant Creek (`site/public/terrain/ozarks.*`), day or moonlit night by theme; then the stats band, four question cards, what a village can and cannot defend, the globe beside the chosen region and two backups (`lib/choice.ts`), the ledger seal steps, and a closing call.
+- home: a 3D hero (`components/VillageCanvas.tsx`, `lib/three/village-scene.ts`): the village for 30 drawn to the plan's homes, panel area and cropland on real USGS 3DEP terrain of a ridge above Bryant Creek (`site/public/terrain/ozarks.*`), day or moonlit night by theme, the chosen region in its eyebrow; then four answers read from the data, never typed (where: the chosen region from `lib/choice.ts`; how many: the roadmap phases' `plan_size` and `plan_size_full`; what it costs: `components/HomeCost.tsx`, the build cost a person of the planned size in `data/derived/plan.json`, the default /village shows; when to start: Phase 0), four question cards, what a village can and cannot defend, the globe beside the chosen region and two backups (`lib/choice.ts`), the ledger seal steps, and a closing call.
 - page heads: every inner page's head carries faint contour lines of that same terrain, from `/terrain/contours.svg` (static, built with d3-contour) used as a CSS mask, so the colour follows the theme.
 - threats: 42 threats with odds, severity and what a village can do; one page each.
 - village: the capacity calculator (people 10 to 100, diet, region), an explorable 3D village that redraws for the chosen size (drag to turn), "What the parcel must give" from `parcelSpec()`, system diagram; numbers from `@asylon/model` `plan()`.
@@ -32,6 +32,7 @@ Runtime:
 B=http://localhost:4610
 for u in / /threats /threats/ai-labor-displacement /village /roadmap /roadmap/phase-0 /charter /charter/code-of-conduct /research /research/site-redteam /decisions /join /privacy; do curl -s -o /dev/null -w "%{http_code} $u\n" $B$u; done
 curl -s $B/ | sed 's/<!-- -->//g' | grep -o 'Chosen · [^<]*' | sort -u   # the chosen region on Home
+curl -s $B/ | sed 's/<!-- -->//g' | grep -o 'First village · [^<"]*\|[$][0-9]*k a person\|10, then 30, then 100' | sort -u   # Home's answers
 curl -s $B/roadmap | grep -o 'Growing to 100 takes it to [^(]*' | sort -u   # phase costs from the model
 curl -s $B/roadmap | sed 's/<!-- -->//g' | grep -o 'is about [0-9]* households, so each one[^(]*' | head -1   # one household's share
 curl -s $B/decisions | grep -o 'class="card decision[ "]' | wc -l   # one card per entry in data/decisions/*.json
@@ -44,7 +45,7 @@ node .claude/skills/verify/scripts/scene.mjs $B/village "canvas.calc-canvas.read
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B/terrain/contours.svg
 ```
 
-Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure and a household share; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats`; shots prints `"ok":true`; menu.mjs prints only `ok` lines.
+Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks), `First village · ` with the chosen region, a cost a person equal to /village's default "Per person" and the sizes `10, then 30, then 100`; the roadmap shows a dollar figure and a household share; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats`; shots prints `"ok":true`; menu.mjs prints only `ok` lines.
 
 ## Gotchas
 
