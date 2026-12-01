@@ -44,6 +44,70 @@
     }
   },
   {
+    "id": "systems-sanitation-expertise",
+    "area": "systems",
+    "question": "What sanitation and water expertise does the village need, and who provides it?",
+    "recommendation": "No sanitation expert among the members at 10 or 30 people. In Uruguay, the first choice, the village retains a professional on the environment ministry's register, with a degree valid in Uruguay, who designs the sewage, seeks its approvals and stays technically responsible for it at all times; a professional geologist sites the well and a laboratory tests the water. At least two trained members run and check the water and sewage day to day, every household sorts its waste, and one or two members return batteries, electronics, chemical containers and the health post's sharps through lawful channels. If the village builds a shared treatment plant, the law then asks for trained staff dedicated to running it, which makes it a member's part-time role. In New Zealand, the first backup, no operator licence applies: from 26 people the supply is registered with its operator named and run by trained or experienced people, samples go to an accredited laboratory, and licensed drainlayers build the septic systems. In Missouri a public water system has a certified chief operator, a member or a contract operator, a registered installer builds each septic system, and homes on their own systems need no certified wastewater operator.",
+    "verdict": "changed",
+    "reviewed": "2026-12-01",
+    "why": [
+      {
+        "text": "Uruguay's effluent decree of 2025 requires a discharge authorisation of a group of homes without a public sewer, and whoever holds one must have at all times a competent professional responsible for the system's design, start-up, upkeep and monitoring, with a qualifying degree, training in effluents and a place on the ministry's register; a treatment plant must also have trained staff dedicated to running it. A foreign degree counts there only on the University of the Republic's conditions, and wells and impact studies are signed by university professionals, so a member trained by the village could not sign.",
+        "sources": [
+          "impo2025dec226uy",
+          "impo1958ley12549uy",
+          "impo2004dec86pozosuy",
+          "impo2005dec349uy"
+        ]
+      },
+      {
+        "text": "WHO's guidance for small supplies has the person who runs the water check chlorine and turbidity on site, someone who does not run it test it, written procedures for a backup, and training for replacing people; for a piped supply under 5,000 people it recommends at least 12 faecal indicator samples a year. It gives no number of people to train.",
+        "sources": [
+          "who2012smallwsp",
+          "who2022gdwq"
+        ]
+      },
+      {
+        "text": "Uruguay's waste law makes every household sort its waste, allows final disposal only in an authorised landfill and forbids burning, and separate decrees send batteries, electronics, chemical containers and health care waste back through authorised channels. None of it asks for an expert.",
+        "sources": [
+          "impo2019ley19829uy",
+          "mambiente2024pngruy",
+          "impo2025dec227uy",
+          "impo2024dec292uy",
+          "impo2013dec152uy",
+          "impo2009dec586uy"
+        ]
+      },
+      {
+        "text": "In New Zealand a supply of 26 to 100 people is registered with its operator named, its work is done by suitably trained or experienced personnel with no specific qualification, and its samples go to an accredited laboratory; drainlaying is for licensed people, and each home's own septic system fits the West Coast's permitted limit. In Missouri a community water system needs a certified chief operator, onsite systems are installed by registered installers, and certified wastewater operators are required only of larger public systems.",
+        "sources": [
+          "nzleg2021watersvcs",
+          "nzta2024dwqar",
+          "nzta2026smallnet",
+          "nzleg2006pgda",
+          "wcrc2014landwater",
+          "mo2019csr6014",
+          "mocsr2021wwoperators",
+          "mocsr2020onsite"
+        ]
+      }
+    ],
+    "alternative": {
+      "text": "A sanitation expert as a member role from the first ten, trained by the village or recruited. It lost because in Uruguay the law asks for a registered professional with a degree valid there, which a member trained by the village cannot become, and because the daily work of septic tanks and a small supply is light enough for trained members, where one expert would leave no one to check them or stand in.",
+      "sources": [
+        "impo2025dec226uy",
+        "impo1958ley12549uy",
+        "who2012smallwsp"
+      ]
+    },
+    "would_change": "The environment ministry's list of which groups of homes need a discharge authorisation, if it leaves out a village this size, would drop the retained professional in Uruguay. A member with a degree valid in Uruguay on the ministry's register could hold the role in the village. A shared treatment plant, or a Table 6 limit a septic tank cannot meet, would make running the sewage a member's role sooner. A legal reading that the village's water is a regulated service would add the regulator's water safety plan, team and training.",
+    "changed": "New in this review. The skills list now has solid waste, counts the registered sewage professional where Uruguay's law requires one, needs wastewater from Phase 1 when the approvals are sought, and says that no Uruguayan rule certifies the water's operator.",
+    "link": {
+      "href": "/research/sites/uruguay-readiness",
+      "label": "Who keeps the water, sewage and waste safe"
+    }
+  },
+  {
     "id": "systems-power",
     "area": "systems",
     "question": "How is the village powered?",

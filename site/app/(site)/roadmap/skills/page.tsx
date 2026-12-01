@@ -28,7 +28,7 @@ const BASIS: Record<BasisKind, { label: string; tag: string; what: string }> = {
   law: {
     label: "Law",
     tag: styles.tagLaw ?? "",
-    what: "A rule that requires a certified person once the plan crosses the rule's threshold.",
+    what: "A rule that requires a certified or registered person once the plan crosses the rule's threshold, counted only where that rule is the law.",
   },
   "not-counted": {
     label: "Not counted",

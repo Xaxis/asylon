@@ -11,7 +11,8 @@
  *  - labour: a plan quantity times the hours an opened, dated source measured or budgeted for it,
  *    divided by a full-time work year and rounded up. That is the fewest members who could do the
  *    work if each gave it a full-time year; seasonal peaks need more hands, at any level;
- *  - law: a rule that requires a certified person once the plan crosses the rule's threshold;
+ *  - law: a rule that requires a certified or registered person once the plan crosses the rule's
+ *    threshold, counted only where the rule governs;
  *  - not counted: needed, but no source we opened gives a number. The catalog says why, skill by
  *    skill or with its general reason, and the count stays null rather than a guess.
  *
@@ -56,7 +57,7 @@ export interface PhaseSizes {
   sizes: number[];
 }
 export interface SkillContext {
-  /** The region the plans are for: the operator rule opened is Missouri's. */
+  /** The region the plans are for: each law rule governs only the places whose law was read. */
   region: { id: string; country: string };
   /** Signers on the treasury's council (`councilSigners` of its policy in data/contracts.json). */
   treasury_signers: number;
@@ -346,7 +347,29 @@ const RULES: Record<string, Rule> = {
     },
     governs: (ctx) => ctx.region.country === "US" && ctx.region.id.startsWith("us-mo-"),
     elsewhere:
-      "Missouri's rule, the one read so far, puts a public water system in the charge of a certified chief operator; the rule where the village is has not been read yet, so no number is given here. Someone must still treat and test the water.",
+      "No Uruguayan rule found certifies the person who runs a water supply, so no number is given. If the village's piped water is a regulated service to others, a legal reading the roadmap asks for before the purchase, Uruguay's regulator wants a water safety plan, written by a team with the technical experience it needs under a named leader, with training and a yearly sanitary inspection. Either way someone must treat the water and check its chlorine and turbidity on site, and WHO's guidance for small supplies has someone who does not run it check it too, with laboratory samples. New Zealand asks only for suitably trained or experienced people. Missouri's rule, the one counted where it governs, puts a public water system in the charge of a certified chief operator.",
+  },
+  wastewater: {
+    basis: "law",
+    level: 3,
+    inputs: ["wastewater_competent_professionals_min"],
+    quantities: [["land", "septic_systems"]],
+    text: () =>
+      "Uruguay's effluent decree of 2025: a group of homes not connected to a public sewer needs a discharge authorisation, and whoever holds one must have, at all times, a competent professional technically responsible for the design, start-up, upkeep and monitoring of its wastewater system, with a degree that qualifies them in Uruguay, specific training in effluents and a place on the environment ministry's register. The plan retains that professional; a member can hold the role only with such a degree. Members still inspect the systems, keep the records and book the licensed tankers that empty them.",
+    cell: (p, c) => {
+      const homes = quantity(p, "land", "septic_systems").value;
+      const n = c.get("wastewater_competent_professionals_min");
+      return {
+        count: n,
+        low: n,
+        high: n,
+        hours: null,
+        note: `${fmt(homes)} homes, each on its own septic system and none on a public sewer: one registered professional, retained or a member. No list found exempts a small group of homes.`,
+      };
+    },
+    governs: (ctx) => ctx.region.country === "UY",
+    elsewhere:
+      "Uruguay's effluent decree requires a registered professional responsible for a group of homes' sewage at all times. Missouri's and New Zealand's rules, also read, ask no certified or registered person to answer for homes on their own septic systems, only registered or licensed tradespeople to build them, and other places' rules have not been read, so no number is given. Members still inspect the systems, keep the records and book the tankers that empty them.",
   },
 };
 

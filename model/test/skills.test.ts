@@ -158,7 +158,34 @@ test("a certified water operator appears only once the supply is a public water 
   assert.deepEqual(counts(elsewhere), [null, null, null]);
   assert.equal(elsewhere.basis, "not-counted");
   assert.equal(elsewhere.level, null);
-  assert.match(elsewhere.text, /Missouri's rule.*has not been read yet/);
+  assert.match(elsewhere.text, /No Uruguayan rule found certifies/);
+});
+
+test("a registered wastewater professional is counted where Uruguay's decree governs, and only there", () => {
+  const UY: SkillContext = { ...CTX, region: { id: "uy-test", country: "UY" } };
+  const here = row(matrix({ ctx: UY }), "wastewater");
+  assert.equal(here.basis, "law");
+  assert.equal(here.level, 3);
+  // A group of homes on their own septic systems needs one at every size.
+  assert.deepEqual(counts(here), [1, 1, 1]);
+  assert.deepEqual(here.inputs, ["wastewater_competent_professionals_min"]);
+  assert.deepEqual(here.quantities, ["land.septic_systems"]);
+  assert.match(here.cells[0]?.note ?? "", /^5 homes, each on its own septic system/);
+  // The count follows the input, not a number typed into the rule.
+  const two = row(
+    matrix({ ctx: UY, inputs: withInput("wastewater_competent_professionals_min", 2) }),
+    "wastewater",
+  );
+  assert.deepEqual(counts(two), [2, 2, 2]);
+  // In Missouri the decree does not govern: not counted, and the reason says so.
+  const missouri = row(BASE, "wastewater");
+  assert.equal(missouri.basis, "not-counted");
+  assert.equal(missouri.level, null);
+  assert.deepEqual(counts(missouri), [null, null, null]);
+  assert.match(missouri.text, /Uruguay's effluent decree/);
+  // Wastewater is named for Phase 1, when the approvals are sought, wherever the village is.
+  assert.equal(here.phase, "1");
+  assert.equal(missouri.phase, "1");
 });
 
 test("a skill is first needed in its group's phase, an earlier one it names, or where the plan first counts it", () => {
