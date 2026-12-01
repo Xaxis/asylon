@@ -10,7 +10,7 @@ People interested sign in with a one-time code by email, then record their profi
 - members home and welcome: the member's stage and next steps.
 - profile, skills, directory: who the member is and what they bring; the directory shows only members who opted in.
 - agreements: read and sign each document by typed name or with a Bitcoin key (BIP-322); keys page manages the member's keys. A key must be a single-key native segwit (P2WPKH) address, and the ledger record of each key and key signature names its form (`signature_format`) and the verifier that read it (`verifier`), from `site/lib/signature.ts`.
-- pledges: pledge and withdraw; nothing moves money.
+- pledges: pledge and withdraw; nothing moves money. The page says where a pledge could lead, in the money path's order, with its summary strip (`components/MoneyPath.tsx`) linking to `/join#money`.
 - receipts: every ledger entry for the member, each as a JSON receipt at `/members/receipts/<seq>`.
 - phase-0: the household checklist with progress, read from `data/phase0.json` through `site/server/phase0.ts` (the same file the public page reads). Ticks are stored by item id in `asylon.checklist`; ids are never renamed, only added. Each item's "More" goes to its section of the public page's guidance (`/roadmap/phase-0#<guide>`) or a public page, never back into the portal.
 - account: export all data (`/members/account/export`) and delete the account.

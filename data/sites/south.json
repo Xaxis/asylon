@@ -638,14 +638,15 @@
     },
     "wildfire": {
       "score": 9,
-      "note": "Grey District mean rainfall is about 3,800 mm a year with a near-zero evapotranspiration deficit (2 mm), little changed by 2100 [@mfe2025nzclimateprojections]. Wildfire is rare.",
+      "note": "Grey District mean rainfall, mountains included, is about 3,800 mm a year with a near-zero evapotranspiration deficit (2 mm), little changed by 2100 [@mfe2025nzclimateprojections]; the Grey Valley point gets about 1,900 mm [@nasa2026powergreyvalley]. Wildfire is rare.",
       "sources": [
-        "mfe2025nzclimateprojections"
+        "mfe2025nzclimateprojections",
+        "nasa2026powergreyvalley"
       ]
     },
     "flood_landslide": {
       "score": 3,
-      "note": "July 2021: over 690 mm in under 72 hours, the Buller River's largest flood since 1926, about 2,000 Westport residents evacuated and 563 homes damaged [@wikipedia2026nzfloods2021]; another Buller state of emergency in February 2022, and AA Insurance temporarily stopped writing new Westport home and business policies in late December 2025 [@wikipedia2026westportnz]. Terraces in the Grey valley can be dry, but roads and bridges flood and slip.",
+      "note": "July 2021: over 690 mm in under 72 hours, the Buller River's largest flood since 1926, about 2,000 Westport residents evacuated and 563 homes damaged [@wikipedia2026nzfloods2021]; another Buller state of emergency in February 2022, and AA Insurance temporarily stopped writing new Westport home and business policies in late December 2025, the latest report found as of 2026-11-30 [@wikipedia2026westportnz]. Terraces in the Grey valley can be dry, but roads and bridges flood and slip.",
       "sources": [
         "wikipedia2026nzfloods2021",
         "wikipedia2026westportnz"
@@ -660,9 +661,10 @@
     "volcanic_note": "None of the South Island's volcanoes are active [@wikipedia2026nzvolcanism]; distal North Island ash is a remote possibility [@wikipedia2026oruanui].",
     "water": {
       "score": 10,
-      "note": "Grey District mean rainfall about 3,800 mm a year, rising 3% to 5% by 2081-2100 under SSP2-4.5 [@mfe2025nzclimateprojections]. Water is abundant year-round; the issue is too much, not too little.",
+      "note": "Grey District mean rainfall about 3,800 mm a year, a district-wide mean that includes the mountains, rising 3% to 5% by 2081-2100 under SSP2-4.5 [@mfe2025nzclimateprojections]; the Grey Valley point gets about 1,900 mm a year [@nasa2026powergreyvalley]. Water is abundant year-round; the issue is too much, not too little.",
       "sources": [
-        "mfe2025nzclimateprojections"
+        "mfe2025nzclimateprojections",
+        "nasa2026powergreyvalley"
       ]
     },
     "water_rights": {
@@ -779,7 +781,7 @@
         "why": "Remote, mild northern end of the coast with lifestyle blocks; single road access via the Buller."
       }
     ],
-    "micro_hydro_note": "This is the strongest NZ micro-hydro terrain: steep bush catchments with about 3,800 mm of rain a year and no drought signal to 2100 [@mfe2025nzclimateprojections]. A water permit (take, use, divert or dam) and bed-structure consent come from the West Coast Regional Council; its plan rules were not verified this session. Small schemes have run for a century, from Kaniere Forks (1911) and Arnold (1932) to Amethyst (2013) and Matiri (2020) [@wikipedia2026nzpowerstations]. Intakes must survive large floods and Alpine Fault landslides [@wikipedia2026nzfloods2021]."
+    "micro_hydro_note": "This is the strongest NZ micro-hydro terrain: steep bush catchments in a district averaging about 3,800 mm of rain a year, mountains included, and no drought signal to 2100 [@mfe2025nzclimateprojections]. A water permit (take, use, divert or dam) and bed-structure consent come from the West Coast Regional Council; its plan rules were not verified this session. Small schemes have run for a century, from Kaniere Forks (1911) and Arnold (1932) to Amethyst (2013) and Matiri (2020) [@wikipedia2026nzpowerstations]. Intakes must survive large floods and Alpine Fault landslides [@wikipedia2026nzfloods2021]."
   },
   {
     "id": "au-tas-northwest",

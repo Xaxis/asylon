@@ -6,7 +6,10 @@
 //   node scripts/check-data.ts
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { HOUSEHOLD_FIGURES } from "../model/src/household.ts";
 import { ROOT } from "./lib/repo.ts";
+
+const FIGURES = new Set<string>(HOUSEHOLD_FIGURES);
 
 const problems: string[] = [];
 const fail = (where: string, what: string) => problems.push(`${where}: ${what}`);
@@ -247,21 +250,21 @@ for (const file of walk(join(ROOT, "data/inputs"), ".json")) {
   const where = "data/phase0.json";
   // biome-ignore lint/suspicious/noExplicitAny: this is the code that checks the shape
   const p = (readJson(join(ROOT, where)) ?? {}) as Record<string, any>;
-  const days = (v: unknown) => Number.isInteger(v) && (v as number) > 0;
+  // The target's days are checked with /join's rule, below; here, what grounds them.
   const t = p.target ?? {};
-  if (!days(t.start_days) || !days(t.goal_days))
-    fail(where, "target.start_days and target.goal_days must be whole days above zero");
-  else if (t.start_days > t.goal_days) fail(where, "target starts after its goal");
   if (!text(t.why)) fail(where, "target has no why");
   if (!text(p.note)) fail(where, "no note");
-  // The target may be filled into any text; the guidance may also name an input, {in:id}, whose
-  // value the page prints, so a sourced number is read from data/inputs rather than typed.
+  // The target, {start} and {goal}, may be filled into any text; the guidance may also name an
+  // input by id, {id}, whose value the page prints, so a sourced number is read from data/inputs
+  // rather than typed.
+  if (inputIds.has("start") || inputIds.has("goal"))
+    fail(where, "an input named start or goal would be read as the target");
   const tokens = (w: string, s: unknown, inputsToo = false) => {
     for (const m of String(s).matchAll(/\{([^}]*)\}/g)) {
-      const id = /^in:([a-z0-9_]+)$/.exec(m[1] as string)?.[1];
-      if (m[1] === "start" || m[1] === "goal") continue;
-      if (inputsToo && id && inputIds.has(id)) continue;
-      fail(w, `unknown placeholder {${m[1]}}`);
+      const id = m[1] as string;
+      if (id === "start" || id === "goal") continue;
+      if (inputsToo && inputIds.has(id)) continue;
+      fail(w, `unknown placeholder {${id}}`);
     }
   };
   // [@key] citations in the page's text.
@@ -410,6 +413,112 @@ for (const file of walk(join(ROOT, "data/decisions"), ".json")) {
       fail(where, "link needs a label and a site path");
   }
 }
+
+// Roadmap, money path and contracts ---------------------------------------------------------------
+
+// Text in the roadmap may name a model input as {input_id}; the site fills in its value.
+const inputValue = new Map<string, unknown>();
+for (const file of walk(join(ROOT, "data/inputs"), ".json"))
+  for (const i of (readJson(file) ?? []) as { id: string; value: unknown }[])
+    inputValue.set(i.id, i.value);
+const NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split(
+  " ",
+);
+
+const roadmapFile = join(ROOT, "data/roadmap.json");
+const roadmap = readJson(roadmapFile) as { phases?: Record<string, unknown>[] } | undefined;
+const phaseIds: string[] = [];
+for (const p of roadmap?.phases ?? []) {
+  const where = `data/roadmap.json phase ${String(p.id)}`;
+  phaseIds.push(String(p.id));
+  for (const k of ["start_month", "timing"])
+    if (k in p) fail(where, `${k} is computed from the phases' months; remove it`);
+  const m = p.months;
+  if (m !== null && !(Array.isArray(m) && m.length === 2 && m[0] > 0 && m[0] <= m[1]))
+    fail(where, "months must be null or [shortest, longest], in months");
+  for (const t of JSON.stringify(p).matchAll(/\{([a-z0-9_]+)\}/g))
+    if (typeof inputValue.get(t[1] as string) !== "number")
+      fail(where, `{${t[1]}} names no input with a number`);
+  if (p.households !== undefined) {
+    const [lo, hi] = Array.isArray(p.households) ? (p.households as number[]) : [];
+    if (!(lo !== undefined && hi !== undefined && lo > 0 && lo <= hi))
+      fail(where, "households must be [fewest, most]");
+    else if (p.people !== `${lo} to ${hi} households`)
+      fail(where, `people must read "${lo} to ${hi} households"`);
+    // The founding circle's size, in words in the gate that opens it, must match the numbers.
+    const opening = JSON.stringify(roadmap?.phases?.[0]?.gates ?? []).toLowerCase();
+    if (
+      lo !== undefined &&
+      hi !== undefined &&
+      !opening.includes(`${NUMBER_WORDS[lo]} to ${NUMBER_WORDS[hi]}`)
+    )
+      fail("data/roadmap.json phase 0", "its gate must name the founding circle's size in words");
+  }
+}
+
+// The Phase 0 target /join puts in words: whole days, the goal longer than the start.
+const target = (readJson(join(ROOT, "data/phase0.json")) as { target?: Record<string, unknown> })
+  ?.target;
+const [startDays, goalDays] = [target?.start_days, target?.goal_days];
+if (
+  !Number.isInteger(startDays) ||
+  !Number.isInteger(goalDays) ||
+  Number(startDays) <= 0 ||
+  Number(goalDays) <= Number(startDays)
+)
+  fail("data/phase0.json", "target needs whole start_days and goal_days, the goal the longer");
+
+const contractList = (readJson(join(ROOT, "data/contracts.json")) ?? []) as Record<
+  string,
+  unknown
+>[];
+const contractIds = new Set(contractList.map((c) => String(c.id)));
+// Each contract opens with one plain sentence a household can read before the mechanism.
+for (const c of contractList) {
+  const where = `data/contracts.json ${String(c.id)}`;
+  if (!text(c.plain)) fail(where, "no plain-language lead");
+  else if (/P2WSH|SIGHASH|miniscript|descriptor|\bwsh\(|\btr\(/i.test(String(c.plain)))
+    fail(where, "the plain lead uses a technical term");
+}
+
+// The money path: data/money.json. Each step's phase is a roadmap phase, in order; nothing is paid
+// in Phase 0; the cooperative forms before any money moves, and capital waits in escrow before the
+// land trust buys.
+const money = readJson(join(ROOT, "data/money.json")) as
+  | { steps?: Record<string, unknown>[]; terms?: Record<string, unknown>[] }
+  | undefined;
+const PAYS = new Set(["none", "once", "month"]);
+const stepIds: string[] = [];
+let lastPhase = -1;
+for (const s of money?.steps ?? []) {
+  const where = `data/money.json ${String(s.id)}`;
+  if (!text(s.id) || stepIds.includes(String(s.id))) fail(where, "missing or duplicate id");
+  stepIds.push(String(s.id));
+  const at = phaseIds.indexOf(String(s.phase));
+  if (at < 0) fail(where, `phase ${String(s.phase)} is not a roadmap phase`);
+  if (at < lastPhase) fail(where, "steps must follow the roadmap's phase order");
+  lastPhase = Math.max(lastPhase, at);
+  for (const k of ["title", "what", "holds", "refund", "risk"] as const)
+    if (!text(s[k])) fail(where, `no ${k}`);
+  if (!PAYS.has(String(s.pays))) fail(where, `pays ${String(s.pays)}`);
+  if (!Array.isArray(s.size)) fail(where, "size must be a list of household figures");
+  else if ((s.pays === "none") !== (s.size.length === 0))
+    fail(where, "a step that pays nothing shows no amount, and one that pays shows one");
+  for (const id of [...(Array.isArray(s.size) ? s.size : []), s.risk_at].filter((x) => x !== null))
+    if (!FIGURES.has(String(id))) fail(where, `${String(id)} is not a householdMoney() figure`);
+  if (s.phase === "0" && s.pays !== "none") fail(where, "nothing is paid in Phase 0");
+  if (s.contract !== null && !contractIds.has(String(s.contract)))
+    fail(where, `contract ${String(s.contract)} is not in data/contracts.json`);
+  const ds = s.decisions as unknown[];
+  if (!Array.isArray(ds) || !ds.length) fail(where, "names no decision it follows");
+  else for (const d of ds) if (!decisionIds.has(String(d))) fail(where, `no decision ${String(d)}`);
+}
+const ORDER = ["join", "founding-fund", "escrow", "closing", "build"];
+const order = ORDER.map((id) => stepIds.indexOf(id));
+if (order.some((i) => i < 0) || order.some((i, k) => k > 0 && i < (order[k - 1] as number)))
+  fail("data/money.json", `steps must include, in this order: ${ORDER.join(", ")}`);
+for (const t of money?.terms ?? [])
+  if (!text(t.term) || !text(t.means)) fail("data/money.json terms", "a term needs its meaning");
 
 // -------------------------------------------------------------------------------------------------
 

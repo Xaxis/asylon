@@ -24,7 +24,7 @@
     {
       "id": "land",
       "why": "Everything above, plus homes, barns and paths.",
-      "how": "Ask for a boundary survey before an offer, and count only usable ground: steep slopes, flood zones and setbacks take land that the deed still counts. Add room for sewage, which this total leaves out: in Missouri, once members hold seven or more home sites, each site with its own septic system must be at least 0.92 acre, and 2 to 5 acres or more on shallow or steep soil, unless the village builds one central system. Keep every building off mapped flood ground: outside the towns, Ozark County is not in the federal flood insurance program and Douglas County has no record in it, and the program sells insurance only where a community has joined.",
+      "how": "Ask for a boundary survey before an offer, and count only usable ground: steep slopes, flood zones and setbacks take land that the deed still counts. In Missouri, once members hold seven or more home sites, each site with its own septic system must be at least 0.92 acre, and 2 to 5 acres or more on shallow or steep soil, unless the village builds one central system; this total counts the home sites at 0.92 acre from seven sites up, so add more where the soil is thin or steep. Keep every building off mapped flood ground: outside the towns, Ozark County is not in the federal flood insurance program and Douglas County has no record in it, and the program sells insurance only where a community has joined.",
       "sources": ["mocsr2026housingdev", "fema2026nfipcsb", "usc2026nfip4012", "usc2026nfip4106"]
     },
     {

@@ -3,9 +3,9 @@
     "id": "plan-timing",
     "area": "plan",
     "question": "How long should the plan allow from a founding circle to the first homes?",
-    "recommendation": "Allow years, not months. The roadmap now gives about three to six years from the founding circle to the first ten living on the land, and shows the range for every phase.",
+    "recommendation": "Allow years, not months. The roadmap gives every phase a range of years, starts each phase when the one before it ends, and adds the ranges up, so the timeline shows both the shortest likely path and how long it could take.",
     "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "reviewed": "2026-12-01",
     "why": [
       {
         "text": "A firm that has guided many US cohousing projects says planning approval, financing and finding members usually add up to three to five years from first meeting to move-in.",
@@ -29,7 +29,7 @@
       "sources": ["salmon2016quimper", "sharp2025heartwood"]
     },
     "would_change": "A survey of US cohousing or ecovillage projects showing that most reach move-in within about three years of forming.",
-    "changed": "The land and build phases were lengthened after comparing them with how long real US projects took. The earlier ranges sat at the optimistic end.",
+    "changed": "The land and build phases were lengthened after comparing them with how long real US projects took. The earlier ranges sat at the optimistic end. The timeline used to start each phase at a fixed month and stopped at ten years, which hid the long end of the range and part of the last phase; it now adds the phases up and runs to the end of the longest case.",
     "link": { "href": "/roadmap", "label": "The roadmap" }
   },
   {
@@ -65,9 +65,9 @@
     "id": "plan-gates",
     "area": "plan",
     "question": "What must be true before members' money moves and building begins?",
-    "recommendation": "Members' capital stays in escrow until clean title, tested water, the rules for the planned homes confirmed in writing and a priced build budget are in hand. Building begins only when about three-quarters of the first homes are committed with funds or a lender's approval. The water is run as a permitted public water system before it reaches 15 sites or connections, or 25 people, and in Missouri the state approves its construction first.",
+    "recommendation": "Members' capital stays in escrow until clean title, tested water, the rules for the planned homes confirmed in writing and a priced build budget are in hand. In Missouri the state approves the sewage plan before any home site is leased or built on. Building begins only when about three-quarters of the first homes are committed with funds or a lender's approval. The water is run as a permitted public water system before it reaches 15 service connections or 25 people, and the state approves its construction first.",
     "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "reviewed": "2026-12-01",
     "why": [
       {
         "text": "Galt's Gulch Chile sold lots on land not zoned for them, and its investors fell out over unpaid land and water rights. Liberstad in Norway sold plots, never secured the permissions, and closed in 2025.",
@@ -78,12 +78,12 @@
         "sources": ["cohousingus2016members"]
       },
       {
-        "text": "Under federal and Missouri drinking water law, a system with at least 15 service connections, or regularly serving an average of at least 25 people daily for at least 60 days a year, is a public water system.",
-        "sources": ["ecfr2026pws", "morev2026publicwater"]
+        "text": "Under federal and Missouri drinking water law, a system with at least 15 service connections, or regularly serving an average of at least 25 people daily for at least 60 days a year, is a public water system, and Missouri requires written authorization before one is built for 15 or more lots or tracts.",
+        "sources": ["ecfr2026pws", "morev2026publicwater", "mocsr2026pwspermit", "mocsr2026pwsdefs"]
       },
       {
-        "text": "Missouri requires written state authorization before building a water system that serves a subdivision, which its rules define as land divided, or proposed to be divided, into 15 or more lots or tracts as part of a common plan.",
-        "sources": ["mocsr2026pwspermit", "mocsr2026pwsdefs"]
+        "text": "Missouri's rule on sewage in housing developments counts a right to use a home site, even for a set term, as a lot, and needs the state's approval before any lot in a development of seven or more is leased or built on.",
+        "sources": ["mocsr2026housingdev"]
       }
     ],
     "alternative": {
@@ -91,7 +91,7 @@
       "sources": ["cohousingus2016members", "salmon2016quimper"]
     },
     "would_change": "A lender confirming in writing that it would finance a first rural cooperative with fewer homes committed.",
-    "changed": "The old gate asked for building permits before anyone's money was spent, which no real project can do: permits follow the land and the design, and the checks themselves cost money. Capital now waits in escrow until the checks pass, and two gates were added: about three-quarters of the first homes committed, and a permitted public water system before it reaches 15 sites or connections, or 25 people.",
+    "changed": "The old gate asked for building permits before anyone's money was spent, which no real project can do: permits follow the land and the design, and the checks themselves cost money. Capital now waits in escrow until the checks pass, and two gates were added: about three-quarters of the first homes committed, and a permitted public water system before it reaches 15 service connections or 25 people. A third gate followed from the Ozarks review: the state's approval of the sewage plan before any home site is leased.",
     "link": { "href": "/roadmap", "label": "The gates on the roadmap" }
   },
   {

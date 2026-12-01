@@ -3,7 +3,7 @@
   "target": {
     "start_days": 14,
     "goal_days": 90,
-    "why": "Ready.gov asks every household to keep at least several days of water and food [@readygov2026water; @readygov2026kit]. CDC's 2007 pandemic planning, since replaced, asked more. Where food and water might run short, it asked Americans abroad to keep enough for at least {in:pandemic_supply_weeks_min} and as long as {in:pandemic_supply_weeks_max} weeks. It asked communities to be ready to keep schools closed and people apart for up to {in:pandemic_measures_weeks} weeks in a severe pandemic, though a wave may pass a community in about {in:pandemic_wave_weeks} weeks [@cdc2007mitigation]. So the plan starts at {start}, CDC's least, a stock a household can gather this month. The goal of {goal} is this project's own: CDC's longest, rounded up to a season.",
+    "why": "Ready.gov asks every household to keep at least several days of water and food [@readygov2026water; @readygov2026kit]. CDC's 2007 pandemic planning, since replaced, asked more. Where food and water might run short, it asked Americans abroad to keep enough for at least {pandemic_supply_weeks_min} and as long as {pandemic_supply_weeks_max} weeks. It asked communities to be ready to keep schools closed and people apart for up to {pandemic_measures_weeks} weeks in a severe pandemic, though a wave may pass a community in about {pandemic_wave_weeks} weeks [@cdc2007mitigation]. So the plan starts at {start}, CDC's least, a stock a household can gather this month. The goal of {goal} is this project's own: CDC's longest, rounded up to a season.",
     "sources": ["readygov2026water", "readygov2026kit", "cdc2007mitigation"]
   },
   "groups": [
@@ -331,7 +331,7 @@
               "per": "household",
               "amount": 1,
               "unit": "signer",
-              "price": "signer_usd"
+              "price": "household_signer_usd"
             },
             {
               "what": "A steel backup for the seed words",
@@ -404,9 +404,9 @@
       "id": "water",
       "title": "Water",
       "text": [
-        "Ready.gov's rule is at least {in:household_water_gal_per_person_day} gallon a person a day, for drinking and washing. Children, nursing mothers and sick people may need more, and in very hot weather the need can double [@readygov2026water].",
-        "The simplest store is commercially bottled water, kept sealed in a cool, dark place, and it is what the cost here prices. If you fill your own, use food-grade containers, clean them first, and replace the water every {in:stored_water_replace_months} months [@readygov2026water]; a {in:water_container_gal} gallon container costs about ${in:water_container_usd} [@sportsmans2026aquatainer].",
-        "To make more from a stream, a rain barrel or a tap you no longer trust, let it settle, filter it, then bring it to a rolling boil for {in:water_boil_minutes} full minute, or add plain unscented bleach as Ready.gov directs [@readygov2026water]. Boil or bleach after the filter: a hollow-fibre filter removes bacteria and protozoa, but its maker claims nothing against viruses [@sawyer2026gravity]."
+        "Ready.gov's rule is at least {household_water_gal_per_person_day} gallon a person a day, for drinking and washing. Children, nursing mothers and sick people may need more, and in very hot weather the need can double [@readygov2026water].",
+        "The simplest store is commercially bottled water, kept sealed in a cool, dark place, and it is what the cost here prices. If you fill your own, use food-grade containers, clean them first, and replace the water every {stored_water_replace_months} months [@readygov2026water]; a {water_container_gal} gallon container costs about ${water_container_usd} [@sportsmans2026aquatainer].",
+        "To make more from a stream, a rain barrel or a tap you no longer trust, let it settle, filter it, then bring it to a rolling boil for {water_boil_minutes} full minute, or add plain unscented bleach as Ready.gov directs [@readygov2026water]. Boil or bleach after the filter: a hollow-fibre filter removes bacteria and protozoa, but its maker claims nothing against viruses [@sawyer2026gravity]."
       ]
     },
     {
@@ -414,7 +414,7 @@
       "title": "Food",
       "text": [
         "Buy a little more of what you already eat each time you shop, put the new behind the old, and eat from the front. That is the whole method, and it is why the food here is money spent early rather than money lost.",
-        "Dry staples keep longest. Sealed white rice, wheat and sugar keep for decades, and beans and oats for {in:store_shelf_life_rolled_oats_years} years or more, in a dry place below {in:store_max_temp_c} C [@church2026hscus; @byu2024storage]. Cooking oil, butter and peanut butter keep about {in:store_shelf_life_cooking_oil_years} year and need turning over [@byu2024storage].",
+        "Dry staples keep longest. Sealed white rice, wheat and sugar keep for decades, and beans and oats for {store_shelf_life_rolled_oats_years} years or more, in a dry place below {store_max_temp_c} C [@church2026hscus; @byu2024storage]. Cooking oil, butter and peanut butter keep about {store_shelf_life_cooking_oil_years} year and need turning over [@byu2024storage].",
         "The cost here prices BYU's staple list at the Church's home storage prices, as a fair guide to what shelf-stable food costs; your own pantry will look different [@byu2024storage; @church2026hscus]. Keep a hand can opener, and a way to cook without the grid (below)."
       ]
     },
@@ -432,14 +432,14 @@
       "text": [
         "A respirator protects only when it seals to the face, so choose a size that fits each person and check the seal each time it goes on [@niosh2024selection].",
         "An elastomeric half mask with P100 filters is the reusable choice. NIOSH and CDC describe it as a good alternative when N95s are short [@niosh2024selection; @cdc2026ehmr], it can be wiped clean and worn again [@casanova2024ehmr], and its filters last until they are damaged, soiled or hard to breathe through [@niosh1997pseries]. Children who cannot be fitted rely on clean air and on the household keeping its distance.",
-        "CDC's aim is {in:clean_air_ach_target} or more air changes an hour of clean air in a room people use [@cdc2025cleanair]. Put the purifier in the room a sick person would rest in, sized for that room [@housefresh2026mighty2; @housefresh2026core300]. A box fan with four MERV 13 filters taped to it also cleans air well, while the filters are fresh [@epa2026diy]."
+        "CDC's aim is {clean_air_ach_target} or more air changes an hour of clean air in a room people use [@cdc2025cleanair]. Put the purifier in the room a sick person would rest in, sized for that room [@housefresh2026mighty2; @housefresh2026core300]. A box fan with four MERV 13 filters taped to it also cleans air well, while the filters are fresh [@epa2026diy]."
       ]
     },
     {
       "id": "power",
       "title": "Power",
       "text": [
-        "A portable power station is a battery with sockets, charged from the wall while there is power and from a folding solar panel when there is not. The ones priced here hold about {in:power_station_wh} watt-hours in a lithium iron phosphate battery [@ecoflow2026river3plus; @ecoflow2026river2; @sportsmans2026yeti300]: sized for small things, such as lights, phones and a radio.",
+        "A portable power station is a battery with sockets, charged from the wall while there is power and from a folding solar panel when there is not. The ones priced here hold about {power_station_wh} watt-hours in a lithium iron phosphate battery [@ecoflow2026river3plus; @ecoflow2026river2; @sportsmans2026yeti300]: sized for small things, such as lights, phones and a radio.",
         "Ready.gov's basic kit lists a battery-powered or hand-crank radio with the NOAA weather band, and a backup battery for each phone [@readygov2026kit]. Charge everything when you buy it, top it up now and then, and use it once so everyone in the house knows how.",
         "A fuel generator is a different thing: never run one indoors (below)."
       ]
@@ -448,8 +448,8 @@
       "id": "warmth",
       "title": "Warmth and cooking",
       "text": [
-        "Cook outdoors. Camp stoves are for outdoor use only, and CDC warns never to use a portable gas camp stove indoors [@readygov2026food; @cdc2026cobasics]. An 8 oz canister runs a small stove for about {in:butane_canister_burn_hours} hours, less at full heat [@sportsmans2026stansport; @iwatani2026manual]. Commercially canned food can be eaten cold, straight from the can [@readygov2026food].",
-        "In an outage, never use generators, grills or other gasoline, propane or charcoal burning devices inside your home, garage or carport, or near doors, windows or vents; a generator belongs outside, more than {in:generator_min_distance_ft} feet from them. Never heat the house with a gas oven [@cdc2026copsa; @cdc2026cobasics]. Put battery carbon monoxide alarms near every sleeping area, and replace them every {in:co_alarm_replace_years} years [@cdc2026cobasics].",
+        "Cook outdoors. Camp stoves are for outdoor use only, and CDC warns never to use a portable gas camp stove indoors [@readygov2026food; @cdc2026cobasics]. An 8 oz canister runs a small stove for about {butane_canister_burn_hours} hours, less at full heat [@sportsmans2026stansport; @iwatani2026manual]. Commercially canned food can be eaten cold, straight from the can [@readygov2026food].",
+        "In an outage, never use generators, grills or other gasoline, propane or charcoal burning devices inside your home, garage or carport, or near doors, windows or vents; a generator belongs outside, more than {generator_min_distance_ft} feet from them. Never heat the house with a gas oven [@cdc2026copsa; @cdc2026cobasics]. Put battery carbon monoxide alarms near every sleeping area, and replace them every {co_alarm_replace_years} years [@cdc2026cobasics].",
         "To keep warm without power, choose one small room, close it off, and gather there with warm bedding and layers. What heats it safely, if anything, depends on your home, your climate and your fuel, so no heater is priced here."
       ]
     },
@@ -480,8 +480,8 @@
       "id": "first-aid",
       "title": "First aid",
       "text": [
-        "Stop the Bleed teaches how to stop serious bleeding. Most courses take no longer than {in:course_stop_the_bleed_hours} hours and are typically free [@acs2026stopthebleed]. A first aid and CPR course adds what to do for someone whose heart has stopped, until help comes. The Red Cross course priced here is part online and part a hands-on session, and its certificate lasts two years [@redcross2026course].",
-        "Wilderness first aid, {in:course_wfa_hours} hours of training for when help is hours away, is the next step if you can [@nols2026wfa]. The village plans for every adult to hold Stop the Bleed and CPR."
+        "Stop the Bleed teaches how to stop serious bleeding. Most courses take no longer than {course_stop_the_bleed_hours} hours and are typically free [@acs2026stopthebleed]. A first aid and CPR course adds what to do for someone whose heart has stopped, until help comes. The Red Cross course priced here is part online and part a hands-on session, and its certificate lasts two years [@redcross2026course].",
+        "Wilderness first aid, {course_wfa_hours} hours of training for when help is hours away, is the next step if you can [@nols2026wfa]. The village plans for every adult to hold Stop the Bleed and CPR."
       ],
       "links": [{ "href": "/research/threats/bio", "label": "Pandemics and biosecurity, the research" }]
     },
@@ -489,7 +489,7 @@
       "id": "radio",
       "title": "Radio",
       "text": [
-        "An amateur radio licence lets you talk lawfully over long distances with no network. The first licence, Technician, is a {in:ham_exam_questions_technician}-question exam [@arrl2026licensing], taken at a volunteer session whose fee is usually small or nothing [@arrl2026examsession; @hamstudy2026sessions], and it lasts {in:ham_license_term_years} years [@arrl2026licensing]. Each person who transmits needs their own licence.",
+        "An amateur radio licence lets you talk lawfully over long distances with no network. The first licence, Technician, is a {ham_exam_questions_technician}-question exam [@arrl2026licensing], taken at a volunteer session whose fee is usually small or nothing [@arrl2026examsession; @hamstudy2026sessions], and it lasts {ham_license_term_years} years [@arrl2026licensing]. Each person who transmits needs their own licence.",
         "For talking within the family, a GMRS licence costs the same FCC fee, needs no exam, and covers your immediate family [@ecfr2026fee11102; @ecfr2026gmrs1705]."
       ]
     },
@@ -512,10 +512,11 @@
       "id": "keys",
       "title": "Keys",
       "text": [
-        "If you hold bitcoin, hold the keys yourself, on a hardware signer, with the seed words stamped on steel and kept apart from the device. Before you rely on it, restore the backup once onto a second device, or a reset one, and check that it shows the same wallet.",
+        "If you hold bitcoin, hold the keys yourself, on a hardware signer, with the seed words stamped on steel and kept apart from the device. If the key may one day sign for a share of the village's escrow, choose a Ledger, a BitBox02 or a Jade: the village's research found only these three sign its timelocked contracts today. Before you rely on it, restore the backup once onto a second device, or a reset one, and check that it shows the same wallet.",
         "Once you are a member, you can prove a key in the portal, so you can sign the village's agreements with it. The same keys will later hold a share of the village's escrow."
       ],
       "links": [
+        { "href": "/research/bitcoin-contracts", "label": "The Bitcoin contracts research" },
         { "href": "/treasury", "label": "How the village will hold money" },
         { "href": "/join", "label": "How to join" }
       ]

@@ -131,7 +131,7 @@
             },
             {
               "id": "built_acres",
-              "label": "Building footprint",
+              "label": "Buildings and home sites",
               "value": {
                 "low": 0.1092,
                 "value": 0.1352,
@@ -193,6 +193,17 @@
               "inputs": []
             },
             {
+              "id": "septic_site_acres",
+              "label": "Ground the home sites add for their septic systems, at the state minimum",
+              "value": {
+                "low": 0,
+                "value": 0,
+                "high": 0
+              },
+              "unit": "acres",
+              "inputs": []
+            },
+            {
               "id": "price_usd_acre",
               "label": "Land price in this region",
               "value": {
@@ -227,7 +238,7 @@
             "value": 9381,
             "high": 19150
           },
-          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
+          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
         {
           "system": "water",
@@ -463,7 +474,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -475,8 +486,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -496,9 +507,9 @@
             }
           ],
           "capex": {
-            "low": 67130,
-            "value": 91010,
-            "high": 118400
+            "low": 65670,
+            "value": 89300,
+            "high": 116500
           },
           "opex_year": {
             "low": 155.7,
@@ -1937,16 +1948,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -2050,7 +2061,7 @@
       "totals": {
         "capex": {
           "low": 1517000,
-          "value": 1801000,
+          "value": 1800000,
           "high": 2396000
         },
         "opex_year": {
@@ -2060,7 +2071,7 @@
         },
         "capex_per_person": {
           "low": 151700,
-          "value": 180100,
+          "value": 180000,
           "high": 239600
         },
         "opex_per_person_year": {
@@ -2332,6 +2343,8 @@
         "school_students_per_teacher",
         "seed_steel_set_usd",
         "seedbank_kg_village",
+        "septic_site_acres_min",
+        "septic_site_rule_min_sites",
         "septic_usd_per_household",
         "signer_multisig_set_usd",
         "site_prep_usd_per_acre",
@@ -2470,11 +2483,11 @@
             },
             {
               "id": "built_acres",
-              "label": "Building footprint",
+              "label": "Buildings and home sites",
               "value": {
-                "low": 0.2885,
-                "value": 0.3675,
-                "high": 0.485
+                "low": 12.04,
+                "value": 12.07,
+                "high": 39.11
               },
               "unit": "acres",
               "inputs": [
@@ -2487,16 +2500,17 @@
                 "floor_m2_workshop_per_person",
                 "floor_school_age_fraction",
                 "quarantine_people_per_unit",
-                "quarantine_unit_area_sqft"
+                "quarantine_unit_area_sqft",
+                "septic_site_acres_min"
               ]
             },
             {
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 23.24,
-                "value": 31.95,
-                "high": 43.3
+                "low": 34.97,
+                "value": 43.65,
+                "high": 72.95
               },
               "unit": "acres",
               "inputs": [
@@ -2518,6 +2532,7 @@
                 "loss_postharvest_fraction",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "septic_site_acres_min",
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
@@ -2532,6 +2547,20 @@
               },
               "unit": "systems",
               "inputs": []
+            },
+            {
+              "id": "septic_site_acres",
+              "label": "Ground the home sites add for their septic systems, at the state minimum",
+              "value": {
+                "low": 11.59,
+                "value": 11.7,
+                "high": 38.74
+              },
+              "unit": "acres",
+              "inputs": [
+                "floor_m2_private_per_person",
+                "septic_site_acres_min"
+              ]
             },
             {
               "id": "price_usd_acre",
@@ -2559,16 +2588,16 @@
             }
           ],
           "capex": {
-            "low": 210500,
-            "value": 291900,
-            "high": 531500
+            "low": 262300,
+            "value": 343500,
+            "high": 611200
           },
           "opex_year": {
-            "low": 14370,
-            "value": 25390,
-            "high": 52070
+            "low": 14660,
+            "value": 25790,
+            "high": 52830
           },
-          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
+          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
         {
           "system": "water",
@@ -2804,7 +2833,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -2816,8 +2845,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -2840,9 +2869,9 @@
             }
           ],
           "capex": {
-            "low": 117600,
-            "value": 177300,
-            "high": 240500
+            "low": 116000,
+            "value": 175600,
+            "high": 238700
           },
           "opex_year": {
             "low": 3525,
@@ -4089,9 +4118,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 118300,
-                "value": 142800,
-                "high": 226700
+                "low": 118600,
+                "value": 143200,
+                "high": 227200
               },
               "unit": "USD/year",
               "inputs": [
@@ -4161,6 +4190,7 @@
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
                 "safe_room_usd",
+                "septic_site_acres_min",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -4191,9 +4221,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 13300,
-                "value": 24410,
-                "high": 43400
+                "low": 13340,
+                "value": 24470,
+                "high": 43510
               },
               "unit": "USD/year",
               "inputs": [
@@ -4265,6 +4295,7 @@
                 "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
                 "safe_room_usd",
+                "septic_site_acres_min",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -4305,16 +4336,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -4347,9 +4378,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 102600,
-                "value": 141000,
-                "high": 191100
+                "low": 154400,
+                "value": 192700,
+                "high": 322100
               },
               "unit": "USD",
               "inputs": [
@@ -4371,15 +4402,16 @@
                 "loss_postharvest_fraction",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "septic_site_acres_min",
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
             }
           ],
           "capex": {
-            "low": 12960,
-            "value": 24400,
-            "high": 46530
+            "low": 13940,
+            "value": 25390,
+            "high": 47520
           },
           "opex_year": {
             "low": 7877,
@@ -4406,42 +4438,42 @@
           "high": 22.23
         },
         "built_acres": {
-          "low": 0.2885,
-          "value": 0.3675,
-          "high": 0.485
+          "low": 12.04,
+          "value": 12.07,
+          "high": 39.11
         },
         "total_acres": {
-          "low": 23.24,
-          "value": 31.95,
-          "high": 43.3
+          "low": 34.97,
+          "value": 43.65,
+          "high": 72.95
         }
       },
       "totals": {
         "capex": {
-          "low": 3570000,
-          "value": 4386000,
-          "high": 6056000
+          "low": 3622000,
+          "value": 4438000,
+          "high": 6112000
         },
         "opex_year": {
-          "low": 118300,
-          "value": 142800,
-          "high": 226700
+          "low": 118600,
+          "value": 143200,
+          "high": 227200
         },
         "capex_per_person": {
-          "low": 119000,
-          "value": 146200,
-          "high": 201900
+          "low": 120700,
+          "value": 147900,
+          "high": 203700
         },
         "opex_per_person_year": {
-          "low": 3943,
-          "value": 4759,
-          "high": 7557
+          "low": 3954,
+          "value": 4773,
+          "high": 7574
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 1735000,
+          "swing_usd": 1734000,
           "direction": "high raises"
         },
         {
@@ -4704,6 +4736,8 @@
         "school_students_per_teacher",
         "seed_steel_set_usd",
         "seedbank_kg_village",
+        "septic_site_acres_min",
+        "septic_site_rule_min_sites",
         "septic_usd_per_household",
         "signer_multisig_set_usd",
         "site_prep_usd_per_acre",
@@ -4846,32 +4880,32 @@
             },
             {
               "id": "built_acres",
-              "label": "Building footprint",
+              "label": "Buildings and home sites",
               "value": {
-                "low": 0.9635,
-                "value": 1.228,
-                "high": 1.619
+                "low": 40.75,
+                "value": 40.84,
+                "high": 132.4
               },
               "unit": "acres",
               "inputs": [
                 "floor_m2_clinic_per_person",
                 "floor_m2_common_house_per_person",
-                "floor_m2_private_per_person",
                 "floor_m2_school_per_pupil",
                 "floor_m2_storage_per_person",
                 "floor_m2_workshop_per_person",
                 "floor_school_age_fraction",
                 "quarantine_people_per_unit",
-                "quarantine_unit_area_sqft"
+                "quarantine_unit_area_sqft",
+                "septic_site_acres_min"
               ]
             },
             {
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 77.43,
-                "value": 106.5,
-                "high": 144.3
+                "low": 117.1,
+                "value": 146.1,
+                "high": 245
               },
               "unit": "acres",
               "inputs": [
@@ -4892,6 +4926,7 @@
                 "loss_postharvest_fraction",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "septic_site_acres_min",
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
@@ -4906,6 +4941,20 @@
               },
               "unit": "systems",
               "inputs": []
+            },
+            {
+              "id": "septic_site_acres",
+              "label": "Ground the home sites add for their septic systems, at the state minimum",
+              "value": {
+                "low": 39.24,
+                "value": 39.62,
+                "high": 131.1
+              },
+              "unit": "acres",
+              "inputs": [
+                "floor_m2_private_per_person",
+                "septic_site_acres_min"
+              ]
             },
             {
               "id": "price_usd_acre",
@@ -4933,16 +4982,16 @@
             }
           ],
           "capex": {
-            "low": 616500,
-            "value": 813100,
-            "high": 1560000
+            "low": 791700,
+            "value": 988000,
+            "high": 1837000
           },
           "opex_year": {
-            "low": 47750,
-            "value": 84440,
-            "high": 173200
+            "low": 48710,
+            "value": 85800,
+            "high": 175800
           },
-          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
+          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
         {
           "system": "water",
@@ -5177,7 +5226,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -5189,8 +5238,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -5220,9 +5269,9 @@
             }
           ],
           "capex": {
-            "low": 296900,
-            "value": 495100,
-            "high": 699500
+            "low": 295200,
+            "value": 493400,
+            "high": 697800
           },
           "opex_year": {
             "low": 3525,
@@ -6462,9 +6511,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 352100,
-                "value": 433300,
-                "high": 708000
+                "low": 353300,
+                "value": 434600,
+                "high": 709800
               },
               "unit": "USD/year",
               "inputs": [
@@ -6533,6 +6582,7 @@
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
                 "safe_room_usd",
+                "septic_site_acres_min",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -6563,9 +6613,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 11970,
-                "value": 22220,
-                "high": 40300
+                "low": 12010,
+                "value": 22290,
+                "high": 40410
               },
               "unit": "USD/year",
               "inputs": [
@@ -6636,6 +6686,7 @@
                 "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
                 "safe_room_usd",
+                "septic_site_acres_min",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -6676,16 +6727,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -6718,9 +6769,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 341800,
-                "value": 469900,
-                "high": 636900
+                "low": 517100,
+                "value": 644800,
+                "high": 1082000
               },
               "unit": "USD",
               "inputs": [
@@ -6741,15 +6792,16 @@
                 "loss_postharvest_fraction",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "septic_site_acres_min",
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
             }
           ],
           "capex": {
-            "low": 17190,
-            "value": 28770,
-            "high": 50910
+            "low": 18020,
+            "value": 29460,
+            "high": 52060
           },
           "opex_year": {
             "low": 7877,
@@ -6776,42 +6828,42 @@
           "high": 74.03
         },
         "built_acres": {
-          "low": 0.9635,
-          "value": 1.228,
-          "high": 1.619
+          "low": 40.75,
+          "value": 40.84,
+          "high": 132.4
         },
         "total_acres": {
-          "low": 77.43,
-          "value": 106.5,
-          "high": 144.3
+          "low": 117.1,
+          "value": 146.1,
+          "high": 245
         }
       },
       "totals": {
         "capex": {
-          "low": 11320000,
-          "value": 14030000,
-          "high": 19580000
+          "low": 11490000,
+          "value": 14210000,
+          "high": 19770000
         },
         "opex_year": {
-          "low": 352100,
-          "value": 433300,
-          "high": 708000
+          "low": 353300,
+          "value": 434600,
+          "high": 709800
         },
         "capex_per_person": {
-          "low": 113200,
-          "value": 140300,
-          "high": 195800
+          "low": 114900,
+          "value": 142100,
+          "high": 197700
         },
         "opex_per_person_year": {
-          "low": 3521,
-          "value": 4333,
-          "high": 7080
+          "low": 3533,
+          "value": 4346,
+          "high": 7098
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 5777000,
+          "swing_usd": 5774000,
           "direction": "high raises"
         },
         {
@@ -6841,7 +6893,7 @@
         },
         {
           "id": "floor_m2_workshop_per_person",
-          "swing_usd": 686000,
+          "swing_usd": 685900,
           "direction": "high raises"
         },
         {
@@ -7074,6 +7126,8 @@
         "school_students_per_teacher",
         "seed_steel_set_usd",
         "seedbank_kg_village",
+        "septic_site_acres_min",
+        "septic_site_rule_min_sites",
         "septic_usd_per_household",
         "signer_multisig_set_usd",
         "site_prep_usd_per_acre",
@@ -7224,7 +7278,7 @@
             },
             {
               "id": "built_acres",
-              "label": "Building footprint",
+              "label": "Buildings and home sites",
               "value": {
                 "low": 0.1092,
                 "value": 0.1352,
@@ -7287,6 +7341,17 @@
               "inputs": []
             },
             {
+              "id": "septic_site_acres",
+              "label": "Ground the home sites add for their septic systems, at the state minimum",
+              "value": {
+                "low": 0,
+                "value": 0,
+                "high": 0
+              },
+              "unit": "acres",
+              "inputs": []
+            },
+            {
               "id": "price_usd_acre",
               "label": "Land price in this region",
               "value": {
@@ -7321,7 +7386,7 @@
             "value": 10450,
             "high": 21120
           },
-          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
+          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
         {
           "system": "water",
@@ -7557,7 +7622,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -7569,8 +7634,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -7590,9 +7655,9 @@
             }
           ],
           "capex": {
-            "low": 67140,
-            "value": 91030,
-            "high": 118400
+            "low": 65690,
+            "value": 89320,
+            "high": 116500
           },
           "opex_year": {
             "low": 155.7,
@@ -9036,16 +9101,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -9150,7 +9215,7 @@
       "totals": {
         "capex": {
           "low": 1662000,
-          "value": 1951000,
+          "value": 1950000,
           "high": 2547000
         },
         "opex_year": {
@@ -9160,7 +9225,7 @@
         },
         "capex_per_person": {
           "low": 166200,
-          "value": 195100,
+          "value": 195000,
           "high": 254700
         },
         "opex_per_person_year": {
@@ -9433,6 +9498,8 @@
         "school_students_per_teacher",
         "seed_steel_set_usd",
         "seedbank_kg_village",
+        "septic_site_acres_min",
+        "septic_site_rule_min_sites",
         "septic_usd_per_household",
         "signer_multisig_set_usd",
         "site_prep_usd_per_acre",
@@ -9578,11 +9645,11 @@
             },
             {
               "id": "built_acres",
-              "label": "Building footprint",
+              "label": "Buildings and home sites",
               "value": {
-                "low": 0.2885,
-                "value": 0.3675,
-                "high": 0.485
+                "low": 12.04,
+                "value": 12.07,
+                "high": 39.11
               },
               "unit": "acres",
               "inputs": [
@@ -9595,16 +9662,17 @@
                 "floor_m2_workshop_per_person",
                 "floor_school_age_fraction",
                 "quarantine_people_per_unit",
-                "quarantine_unit_area_sqft"
+                "quarantine_unit_area_sqft",
+                "septic_site_acres_min"
               ]
             },
             {
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 92.34,
-                "value": 124.9,
-                "high": 146.5
+                "low": 104.1,
+                "value": 136.6,
+                "high": 171.2
               },
               "unit": "acres",
               "inputs": [
@@ -9626,6 +9694,7 @@
                 "loss_postharvest_fraction",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "septic_site_acres_min",
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
@@ -9640,6 +9709,20 @@
               },
               "unit": "systems",
               "inputs": []
+            },
+            {
+              "id": "septic_site_acres",
+              "label": "Ground the home sites add for their septic systems, at the state minimum",
+              "value": {
+                "low": 11.59,
+                "value": 11.7,
+                "high": 38.74
+              },
+              "unit": "acres",
+              "inputs": [
+                "floor_m2_private_per_person",
+                "septic_site_acres_min"
+              ]
             },
             {
               "id": "price_usd_acre",
@@ -9667,16 +9750,16 @@
             }
           ],
           "capex": {
-            "low": 541600,
-            "value": 702400,
-            "high": 955300
+            "low": 593300,
+            "value": 754000,
+            "high": 1034000
           },
           "opex_year": {
-            "low": 16560,
-            "value": 28590,
-            "high": 57980
+            "low": 16840,
+            "value": 28990,
+            "high": 58740
           },
-          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
+          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
         {
           "system": "water",
@@ -9912,7 +9995,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -9924,8 +10007,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -9947,9 +10030,9 @@
             }
           ],
           "capex": {
-            "low": 117700,
-            "value": 177400,
-            "high": 240200
+            "low": 116000,
+            "value": 175700,
+            "high": 238400
           },
           "opex_year": {
             "low": 3525,
@@ -11202,9 +11285,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 121100,
-                "value": 146000,
-                "high": 230800
+                "low": 121400,
+                "value": 146400,
+                "high": 231300
               },
               "unit": "USD/year",
               "inputs": [
@@ -11273,6 +11356,7 @@
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
                 "safe_room_usd",
+                "septic_site_acres_min",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -11303,9 +11387,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 13600,
-                "value": 24950,
-                "high": 44250
+                "low": 13640,
+                "value": 25020,
+                "high": 44360
               },
               "unit": "USD/year",
               "inputs": [
@@ -11376,6 +11460,7 @@
                 "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
                 "safe_room_usd",
+                "septic_site_acres_min",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -11416,16 +11501,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -11458,9 +11543,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 407700,
-                "value": 551500,
-                "high": 646500
+                "low": 459300,
+                "value": 603200,
+                "high": 755600
               },
               "unit": "USD",
               "inputs": [
@@ -11482,15 +11567,16 @@
                 "loss_postharvest_fraction",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "septic_site_acres_min",
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
             }
           ],
           "capex": {
-            "low": 17750,
+            "low": 17800,
             "value": 29230,
-            "high": 51330
+            "high": 51370
           },
           "opex_year": {
             "low": 7877,
@@ -11517,42 +11603,42 @@
           "high": 22.23
         },
         "built_acres": {
-          "low": 0.2885,
-          "value": 0.3675,
-          "high": 0.485
+          "low": 12.04,
+          "value": 12.07,
+          "high": 39.11
         },
         "total_acres": {
-          "low": 92.34,
-          "value": 124.9,
-          "high": 146.5
+          "low": 104.1,
+          "value": 136.6,
+          "high": 171.2
         }
       },
       "totals": {
         "capex": {
-          "low": 3990000,
-          "value": 4820000,
-          "high": 6492000
+          "low": 4042000,
+          "value": 4872000,
+          "high": 6547000
         },
         "opex_year": {
-          "low": 121100,
-          "value": 146000,
-          "high": 230800
+          "low": 121400,
+          "value": 146400,
+          "high": 231300
         },
         "capex_per_person": {
-          "low": 133000,
-          "value": 160700,
-          "high": 216400
+          "low": 134700,
+          "value": 162400,
+          "high": 218200
         },
         "opex_per_person_year": {
-          "low": 4035,
-          "value": 4866,
-          "high": 7694
+          "low": 4047,
+          "value": 4879,
+          "high": 7711
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 1734000,
+          "swing_usd": 1733000,
           "direction": "high raises"
         },
         {
@@ -11587,7 +11673,7 @@
         },
         {
           "id": "kcal_per_person_day",
-          "swing_usd": 178900,
+          "swing_usd": 178200,
           "direction": "high raises"
         },
         {
@@ -11816,6 +11902,8 @@
         "school_students_per_teacher",
         "seed_steel_set_usd",
         "seedbank_kg_village",
+        "septic_site_acres_min",
+        "septic_site_rule_min_sites",
         "septic_usd_per_household",
         "signer_multisig_set_usd",
         "site_prep_usd_per_acre",
@@ -11965,32 +12053,32 @@
             },
             {
               "id": "built_acres",
-              "label": "Building footprint",
+              "label": "Buildings and home sites",
               "value": {
-                "low": 0.9635,
-                "value": 1.228,
-                "high": 1.619
+                "low": 40.75,
+                "value": 40.84,
+                "high": 132.4
               },
               "unit": "acres",
               "inputs": [
                 "floor_m2_clinic_per_person",
                 "floor_m2_common_house_per_person",
-                "floor_m2_private_per_person",
                 "floor_m2_school_per_pupil",
                 "floor_m2_storage_per_person",
                 "floor_m2_workshop_per_person",
                 "floor_school_age_fraction",
                 "quarantine_people_per_unit",
-                "quarantine_unit_area_sqft"
+                "quarantine_unit_area_sqft",
+                "septic_site_acres_min"
               ]
             },
             {
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 307.8,
-                "value": 416.4,
-                "high": 488.1
+                "low": 347.4,
+                "value": 456,
+                "high": 572.2
               },
               "unit": "acres",
               "inputs": [
@@ -12012,6 +12100,7 @@
                 "loss_postharvest_fraction",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "septic_site_acres_min",
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
@@ -12026,6 +12115,20 @@
               },
               "unit": "systems",
               "inputs": []
+            },
+            {
+              "id": "septic_site_acres",
+              "label": "Ground the home sites add for their septic systems, at the state minimum",
+              "value": {
+                "low": 39.24,
+                "value": 39.62,
+                "high": 131.1
+              },
+              "unit": "acres",
+              "inputs": [
+                "floor_m2_private_per_person",
+                "septic_site_acres_min"
+              ]
             },
             {
               "id": "price_usd_acre",
@@ -12053,16 +12156,16 @@
             }
           ],
           "capex": {
-            "low": 1679000,
-            "value": 2181000,
-            "high": 2976000
+            "low": 1854000,
+            "value": 2356000,
+            "high": 3247000
           },
           "opex_year": {
-            "low": 55040,
-            "value": 95110,
-            "high": 192900
+            "low": 55990,
+            "value": 96470,
+            "high": 195500
           },
-          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
+          "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
         {
           "system": "water",
@@ -12297,7 +12400,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -12309,8 +12412,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -12340,9 +12443,9 @@
             }
           ],
           "capex": {
-            "low": 292300,
-            "value": 490500,
-            "high": 694300
+            "low": 290700,
+            "value": 488800,
+            "high": 692500
           },
           "opex_year": {
             "low": 3525,
@@ -13588,9 +13691,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 361200,
-                "value": 443900,
-                "high": 721800
+                "low": 362400,
+                "value": 445300,
+                "high": 723600
               },
               "unit": "USD/year",
               "inputs": [
@@ -13658,6 +13761,7 @@
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
                 "safe_room_usd",
+                "septic_site_acres_min",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -13688,9 +13792,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 12270,
-                "value": 22770,
-                "high": 41150
+                "low": 12310,
+                "value": 22840,
+                "high": 41260
               },
               "unit": "USD/year",
               "inputs": [
@@ -13760,6 +13864,7 @@
                 "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
                 "safe_room_usd",
+                "septic_site_acres_min",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -13800,16 +13905,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -13842,9 +13947,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 1359000,
-                "value": 1838000,
-                "high": 2155000
+                "low": 1534000,
+                "value": 2013000,
+                "high": 2526000
               },
               "unit": "USD",
               "inputs": [
@@ -13866,15 +13971,16 @@
                 "loss_postharvest_fraction",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "septic_site_acres_min",
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
             }
           ],
           "capex": {
-            "low": 27720,
-            "value": 40110,
-            "high": 62440
+            "low": 29470,
+            "value": 41860,
+            "high": 64550
           },
           "opex_year": {
             "low": 7877,
@@ -13901,42 +14007,42 @@
           "high": 74.03
         },
         "built_acres": {
-          "low": 0.9635,
-          "value": 1.228,
-          "high": 1.619
+          "low": 40.75,
+          "value": 40.84,
+          "high": 132.4
         },
         "total_acres": {
-          "low": 307.8,
-          "value": 416.4,
-          "high": 488.1
+          "low": 347.4,
+          "value": 456,
+          "high": 572.2
         }
       },
       "totals": {
         "capex": {
-          "low": 12680000,
-          "value": 15440000,
-          "high": 21000000
+          "low": 12860000,
+          "value": 15620000,
+          "high": 21190000
         },
         "opex_year": {
-          "low": 361200,
-          "value": 443900,
-          "high": 721800
+          "low": 362400,
+          "value": 445300,
+          "high": 723600
         },
         "capex_per_person": {
-          "low": 126800,
-          "value": 154400,
-          "high": 210000
+          "low": 128600,
+          "value": 156200,
+          "high": 211900
         },
         "opex_per_person_year": {
-          "low": 3612,
-          "value": 4439,
-          "high": 7218
+          "low": 3624,
+          "value": 4453,
+          "high": 7236
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 5777000,
+          "swing_usd": 5775000,
           "direction": "high raises"
         },
         {
@@ -14200,6 +14306,8 @@
         "school_students_per_teacher",
         "seed_steel_set_usd",
         "seedbank_kg_village",
+        "septic_site_acres_min",
+        "septic_site_rule_min_sites",
         "septic_usd_per_household",
         "signer_multisig_set_usd",
         "site_prep_usd_per_acre",
@@ -14311,13 +14419,13 @@
         "well_depth_ft": {
           "value": 370,
           "low": 306,
-          "high": 446,
+          "high": 440,
           "unit": "ft"
         },
         "well_casing_ft": {
-          "value": 105,
+          "value": 84,
           "low": 84,
-          "high": 147,
+          "high": 126,
           "unit": "ft"
         },
         "build_cost_region_factor": {
@@ -14331,6 +14439,18 @@
           "low": 0.3,
           "high": 0.5,
           "unit": "cords/acre/yr"
+        },
+        "septic_site_acres_min": {
+          "value": 0.92,
+          "low": null,
+          "high": 3,
+          "unit": "acres/home site"
+        },
+        "septic_site_rule_min_sites": {
+          "value": 7,
+          "low": null,
+          "high": null,
+          "unit": "home sites"
         }
       }
     },
@@ -18801,9 +18921,9 @@
     },
     {
       "id": "seed_steel_set_usd",
-      "value": 180,
-      "low": 144,
-      "high": 235,
+      "value": 660,
+      "low": 528,
+      "high": 862,
       "unit": "USD",
       "kind": "estimate",
       "sources": [
@@ -18825,6 +18945,28 @@
       ]
     },
     {
+      "id": "septic_site_acres_min",
+      "value": null,
+      "low": null,
+      "high": null,
+      "unit": "acres/home site",
+      "kind": "spec",
+      "sources": [
+        "mocsr2026housingdev"
+      ]
+    },
+    {
+      "id": "septic_site_rule_min_sites",
+      "value": null,
+      "low": null,
+      "high": null,
+      "unit": "home sites",
+      "kind": "spec",
+      "sources": [
+        "mocsr2026housingdev"
+      ]
+    },
+    {
       "id": "septic_usd_per_household",
       "value": 6100,
       "low": 3000,
@@ -18838,25 +18980,21 @@
     },
     {
       "id": "signer_multisig_set_usd",
-      "value": 447,
-      "low": 150,
-      "high": 866,
+      "value": 1433,
+      "low": 1428,
+      "high": 1613,
       "unit": "USD",
       "kind": "estimate",
       "sources": [
-        "coinkite2026coldcard",
+        "ledger2026nanosplus",
+        "ledger2026nanox",
+        "ledger2026btcappdevices",
+        "bitbox2026shop",
         "blockstream2026jadestore",
-        "trezor2026safe5",
-        "seedsigner2026",
-        "foundation2026passport"
-      ],
-      "not_a_swing": {
-        "sides": [
-          "low",
-          "high"
-        ],
-        "why": "The design is three signers from three vendors; the low and high sets break that rule."
-      }
+        "blockstream2026storejadeplus",
+        "hiwonder2026wondermv",
+        "krux2026parts"
+      ]
     },
     {
       "id": "site_prep_usd_per_acre",

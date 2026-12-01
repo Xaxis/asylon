@@ -6,6 +6,8 @@ import { PageHead } from "@/components/PageHead";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
 import { contracts, PHASES } from "@/lib/agreements";
+import { pathLock, pathSigners } from "@/lib/keys";
+import styles from "../treasury.module.css";
 
 export const dynamicParams = false;
 
@@ -20,7 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const c = contracts().find((x) => x.id === id);
-  return c ? { title: c.name, description: c.purpose } : {};
+  return c ? { title: c.name, description: c.plain } : {};
 }
 
 export default async function ContractPage({ params }: { params: Promise<{ id: string }> }) {
@@ -38,11 +40,15 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
       <PageHead
         eyebrow={`Treasury · ${PHASES[c.phase]?.short ?? `Phase ${c.phase}`}`}
         title={c.name}
-        lede={c.purpose}
+        lede={c.plain}
       />
       <section className="section">
         <div className="wrap stack" style={{ "--stack": "2.5rem" } as React.CSSProperties}>
           <dl className="facts">
+            <div>
+              <dt>Purpose</dt>
+              <dd className="facts-text">{c.purpose}</dd>
+            </div>
             <div>
               <dt>Parties</dt>
               <dd className="facts-text">{c.parties.join(", ")}</dd>
@@ -74,7 +80,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
 
           {c.onchain.paths?.length ? (
             <div>
-              <h2 style={{ fontSize: "1.5rem" }}>Who can move it, and when</h2>
+              <h2 className={styles.sub}>Who can move it, and when</h2>
               {c.onchain.miniscript && c.onchain.miniscript !== "pk(member)" ? (
                 <p>
                   <Link href={`/treasury/lab?c=${c.id}`}>Try this contract on a test network</Link>:
@@ -92,8 +98,8 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
                   <tbody>
                     {c.onchain.paths.map((p) => (
                       <tr key={`${p.signers}-${p.timelock}`}>
-                        <td>{p.signers}</td>
-                        <td>{p.timelock ?? "At any time"}</td>
+                        <td>{pathSigners(p.signers)}</td>
+                        <td>{p.timelock ? pathLock(p.timelock) : "At any time"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -103,7 +109,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
           ) : null}
 
           <div>
-            <h2 style={{ fontSize: "1.5rem" }}>What can go wrong</h2>
+            <h2 className={styles.sub}>What can go wrong</h2>
             <TableScroll>
               <table className="data">
                 <thead>

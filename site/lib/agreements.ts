@@ -35,6 +35,8 @@ export const docBody = (d: PublicDoc) => d.body.replace(/^# .*\n+/, "");
 export interface Contract {
   id: string;
   name: string;
+  /** One sentence in plain words, shown before anything technical. */
+  plain: string;
   purpose: string;
   parties: string[];
   phase: number;
@@ -63,17 +65,30 @@ export const labContracts = () =>
   contracts().filter((c) => c.onchain.miniscript && c.onchain.miniscript !== "pk(member)");
 
 /** The last run of tools/contracts/regtest.ts over every contract, on a private Bitcoin Core node. */
-export interface ContractTests {
-  tested: string;
-  node: string;
-  libraries: Record<string, string>;
-  note: string;
-  ok: boolean;
+/** One form's run: paths spent, how many had a timelock, and how the node refused them early. */
+export interface PathTests {
   paths: number;
   timelocked: number;
   refused_relative: number;
   refused_absolute: number;
   byContract: Record<string, number>;
+}
+/** The SegWit run at the top level, the Taproot run under `taproot`, and the pledge's own test. */
+export interface ContractTests extends PathTests {
+  tested: string;
+  node: string;
+  libraries: Record<string, string>;
+  note: string;
+  ok: boolean;
+  taproot: PathTests;
+  assurance: {
+    form: "wsh" | "tr";
+    pledges: number;
+    short: string;
+    altered: string;
+    whole: string;
+    ok: boolean;
+  }[];
 }
 export const contractTests = () => readJson<ContractTests>("data/derived/contract-tests.json");
 

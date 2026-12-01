@@ -8,10 +8,11 @@ The `@asylon/model` package: every calculation the scripts and the site share, a
 
 - scoring (`src/scoring.ts`): criteria, threat-derived weights, the legal gate, ranking variants (`VARIANTS`, `rankUnder`).
 - sites (`src/sites.ts`): region facts to scores, gap filling by country medians, `topCount`, `chooseSites`.
-- capacity (`src/capacity.ts`): `plan(inputs, climate, opts)` sizes and costs a village with ranges and lists what is unpriced.
+- capacity (`src/capacity.ts`): `plan(inputs, climate, opts)` sizes and costs a village with ranges and lists what is unpriced. Regional inputs (`REGIONAL_INPUTS`, entries named `<id>_<region>`) stand in for general ones: well depth and casing, the building price factor, woodlot growth, and the smallest septic home site with the number of sites that brings it in (Missouri: 0.92 acre from seven), which the land total counts as `septic_site_acres` inside `built_acres`.
 - canonical: canonical JSON for hashing records.
 - merkle: leaves, trees, proofs and `verifyReceipt`.
 - ots: parse OpenTimestamps proofs, find Bitcoin attestations and pending calendar nodes.
+- household (`src/household.ts`): `householdMoney({ first, village, inputs, founders })` turns two plans (the first cluster and the village the land is bought for) into what one household pays by step of the money path in `data/money.json`: its part of the founding fund (the plan's legal capital cost plus a survey) and of the land (`escrow_held_usd`), split among the founders; holding the land a month (the entities' upkeep and property tax on the land alone); its share of building the first homes and the later ones; and each plan's running cost per household a month, with what it could lose by each step (`at_risk`). No loan payment: no lender's rate is an input. `HOUSEHOLD_FIGURES` lists the ids `check:data` holds `data/money.json` to. Tested in `model/test/household.test.ts` (the founders, the first cluster and the later households add up to the village's capital cost at each end of its range; twice the founders, half the share; only the founding fund is at risk before closing).
 - parcel: `parcelSpec(plan, inputs)` turns a plan into what a parcel must give: land, well yield, dry-season creek flow, the fall times flow that carries the electric load by micro-hydro (the inverse of the model's own hydro credit), panel area, septic sites. Tested in `model/test/parcel.test.ts` (the hydro threshold round-trips to no solar, battery or generator).
 - phase0 (`src/phase0.ts`): `phase0Plan(spec, inputs, people, target?)` sizes and prices `data/phase0.json` for one household: each line's quantity (per person or household, times the target's days where it has them, whole packs), its cost range from the price input's low and high, the totals by when (`month`, `quarter`, `year`, `all`, with `optional` kept out), and every unpriced line with its reason. `daysInWords` and `fillTarget` word the target ("two weeks", "three months"). Tested in `model/test/phase0.test.ts` (hand-worked arithmetic on a small spec, then the real checklist against the real inputs).
 
@@ -22,7 +23,7 @@ The `@asylon/model` package: every calculation the scripts and the site share, a
 
 ## How to check it
 
-Static: `pnpm --filter @asylon/model test` runs `model/test/capacity.test.ts`, `merkle.test.ts`, `ots.test.ts`, `parcel.test.ts`, `phase0.test.ts`, `sites.test.ts`; `pnpm typecheck`.
+Static: `pnpm --filter @asylon/model test` runs `model/test/capacity.test.ts`, `household.test.ts`, `merkle.test.ts`, `ots.test.ts`, `parcel.test.ts`, `phase0.test.ts`, `sites.test.ts`; `pnpm typecheck`.
 
 Runtime:
 

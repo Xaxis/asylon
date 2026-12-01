@@ -180,9 +180,10 @@ export default function Phase0Page() {
   const table: HouseholdTable = Object.fromEntries([...plans].map(([n, p]) => [n, figures(p)]));
   const t = data.target;
   const fill = (s: string) => fillTarget(s, t);
-  // The guidance names sourced numbers as {in:id}: printed from data/inputs, never typed.
+  // The guidance names sourced numbers by input id, {id}: printed from data/inputs, never typed.
+  // The target's {start} and {goal} are filled first.
   const fillInputs = (s: string) =>
-    fill(s).replace(/\{in:([a-z0-9_]+)\}/g, (_m, id: string) => {
+    fill(s).replace(/\{([a-z0-9_]+)\}/g, (_m, id: string) => {
       const v = inputs[id]?.value;
       if (typeof v !== "number") throw new Error(`phase-0: input ${id} has no value`);
       return v.toLocaleString("en-US", { maximumFractionDigits: 2 });

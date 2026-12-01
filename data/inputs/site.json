@@ -41,6 +41,58 @@
     "date": "2025-01"
   },
   {
+    "id": "septic_site_acres_min",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "acres/home site",
+    "kind": "spec",
+    "note": "The smallest home site allowed its own onsite septic system is set by state or local rules, so there is no general figure. A region's rule stands in where the research has read it (the Missouri Ozarks, septic_site_acres_min_us_mo_ozarks); elsewhere the model lists the ground as unpriced. Left null.",
+    "sources": [
+      "mocsr2026housingdev"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "septic_site_acres_min_us_mo_ozarks",
+    "value": 0.92,
+    "low": null,
+    "high": 3,
+    "unit": "acres/home site",
+    "kind": "spec",
+    "note": "Missouri's rule for residential housing developments (10 CSR 20-6.030): a lot with an individual onsite system must be at least 40,000 square feet, 0.92 acre, on more than 30 inches of acceptable soil at 0 to 14 percent slope. High: 3 acres, the upper size Table 1 sets for 18 to 30 inches of soil. Steep slopes need 5 acres or more and soil under 12 inches is not approved for absorption, which siting avoids. Smaller sites need one central system with state construction and operating permits, which the plan does not price. Applies only from septic_site_rule_min_sites_us_mo_ozarks home sites.",
+    "sources": [
+      "mocsr2026housingdev"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "septic_site_rule_min_sites",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "home sites",
+    "kind": "spec",
+    "note": "How many home sites bring a development under a rule on the smallest septic home site. Read only for Missouri (septic_site_rule_min_sites_us_mo_ozarks). Left null.",
+    "sources": [
+      "mocsr2026housingdev"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "septic_site_rule_min_sites_us_mo_ozarks",
+    "value": 7,
+    "low": null,
+    "high": null,
+    "unit": "home sites",
+    "kind": "spec",
+    "note": "Missouri: 'Only residential housing developments with seven (7) or more lots must receive approval for the method of sewage treatment and disposal', and the minimum lot size does not apply to developments that need no approval (10 CSR 20-6.030). A lot includes an undivided interest with exclusive use of a specific portion, so a co-op's home sites count.",
+    "sources": [
+      "mocsr2026housingdev"
+    ],
+    "date": "2026-12"
+  },
+  {
     "id": "well_drilled_usd_per_m",
     "value": 148,
     "low": 82,

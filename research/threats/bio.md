@@ -4,8 +4,8 @@
 `data/threats/bio.json`, the health module's numbers are in `data/inputs/health.json`, and every source is
 in `research/sources/threats-bio.json`.*
 
-Of all the threats in the Asylon model, disease is the one where a small, well-run village has the most
-real leverage. Viruses travel with people. A community that controls who arrives, and that can feed, heat
+Disease is a large threat against which a small, well-run village has real leverage. Viruses travel
+with people. A community that controls who arrives, and that can feed, heat
 and doctor itself for months without anyone needing to leave, can step out of the path of most epidemics.
 History has run this experiment many times, on Pacific islands, in a Colorado mountain town and on
 Antarctic bases, and the results are clear enough to design around. The same history also shows the
@@ -530,14 +530,15 @@ standing telemedicine arrangement with a licensed physician for prescriptions an
 ## 11. What this means for the plan
 
 - **Phase 0 (one household, this month):** an elastomeric respirator and spare filters for each adult, a box
-  of N95s, a HEPA purifier or a box-fan filter, three months of food and regular medicines, Stop the Bleed
-  and CPR, and a written rule for when the household closes its door.
+  of N95s, a HEPA purifier or a box-fan filter, food and regular medicines for two weeks to start and three
+  months as the goal, Stop the Bleed and CPR, and a written rule for when the household closes its door.
 - **Phase 1 (founding circle):** two or more Wilderness First Responders, a shared outbreak watch list,
   the alert levels agreed in writing, and a rehearsal of entry quarantine.
 - **Phase 2 (build):** the quarantine house first, then the clinic room; ventilation designed into shared
-  buildings; far-UVC in the common hall; six months of stores; an EMT; farm biosecurity from day one.
-- **Phase 3 (village of 30 to 100):** twelve months of stores, a midwife, dental training, powered
-  respirators, and a telemedicine agreement.
+  buildings; far-UVC in the common hall; twelve months of stores, the isolation target (section 10.1);
+  an EMT; farm biosecurity from day one.
+- **Phase 3 (village of 30 to 100):** twelve months of stores for every member, a midwife, dental
+  training, powered respirators, and a telemedicine agreement.
 
 ## Gaps we could not close
 

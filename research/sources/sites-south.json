@@ -6694,5 +6694,17 @@
     "type": "news",
     "accessed": "2026-11-30",
     "note": "A proposed 21-home rural land sharing community, a not-for-profit co-operative village in which each household buys a share, agrees to the constitution and builds its own house, on a 328 ha site at Koreelah in the north of Tenterfield Shire. Twelve objections (traffic, waste, fire danger, amenity); the council's planner recommended a deferred consent pending national parks access approval, and councillors resolved to inspect the site first. The outcome was not found."
+  },
+  {
+    "key": "nasa2026powergreyvalley",
+    "title": "POWER Climatology API: corrected precipitation (PRECTOTCORR) at 42.35 S, 171.55 E, the Grey Valley point",
+    "authors": "NASA Langley Research Center, POWER Project",
+    "publisher": "NASA Prediction Of Worldwide Energy Resources (POWER)",
+    "date": "2026",
+    "url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=PRECTOTCORR&community=AG&longitude=171.55&latitude=-42.35&format=JSON",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-01",
+    "note": "The 25-year climatology (January 2001 to December 2025) at the West Coast region's representative point in data/regions.csv: an annual mean of 5.32 mm a day, about 1,943 mm a year, with monthly means from 4.36 mm a day (February) to 6.15 (December). The same request scripts/geo-climate.ts makes for data/derived/climate.json. POWER's grid is about half a degree, so it smooths valley and mountain differences; the Grey District mean of about 3,800 mm in mfe2025nzclimateprojections includes the mountains."
   }
 ]

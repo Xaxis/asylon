@@ -275,7 +275,7 @@ which item ids a member has done, so an id is never renamed or reused.
 ```
 
 - **target**: `start_days`, the stock a household has this month; `goal_days`, the stock it works up
-  to. Whole days, start no longer than goal. Every page that states the target reads it from here.
+  to. Whole days, the goal longer than the start. Every page that states the target reads it from here.
   `why` says where the days come from and which part is the project's own choice; `sources` names
   the sources that ground them, each cited in `why`, so a page that states the target can cite them.
 - **when**: `month` (this month), `quarter` (within three months) or `year` (this year). The page
@@ -294,7 +294,7 @@ which item ids a member has done, so an id is never renamed or reused.
 - **guide**: the `household` section that says how. **link**: a public page instead. Neither may
   lead to `/members` or `/signin`: a public reader must never land on sign-in.
 - **household**: the page's guidance, one section per topic, anchored by `id`. Every section is
-  pointed at by an item. A sourced number in it is written `{in:<input id>}` and printed from
+  pointed at by an item. A sourced number in it is written `{<input id>}` and printed from
   `data/inputs/`, never typed, so the text cannot drift from the input.
 
 `check:data` validates all of it: the target, ids, `when`, every input a line names, exactly one way
@@ -375,3 +375,74 @@ array; a track writes only its own file and the site merges them (`/decisions`).
 - No model outputs typed into the text (costs, scores, sizes, ranks): link to the page that shows
   them. Sourced facts, such as a statute's threshold or a quoted price, are fine with their source.
 - `link.href` is a page of the site.
+
+## Roadmap: `data/roadmap.json`
+
+The phases, in order, each with its goal, checklist and gates (`text`, `basis`, `sources`).
+
+- `months` is how long the phase takes once the phase before it ends, `[shortest, longest]`, or
+  `null` for Phase 0, which runs alongside everything. Start and end dates are never written: the
+  site adds the lengths up (`site/lib/roadmap.ts`), shortest with shortest and longest with longest,
+  counted from the day the founding circle forms, and words the timing from them. `timing_note`
+  adds a sentence after it.
+- `households` (Phase 1 only) is the founding circle's size, `[fewest, most]`; `people` must read
+  "6 to 12 households" to match, and the gate that opens Phase 1 names the same numbers in words.
+- `plan_size` (and `plan_size_full`) is the village size the capacity model prices for the phase.
+- Text may name a model input as `{input_id}` (for example `{pws_people_threshold}`); the site
+  writes in the input's value, so a threshold the model uses is typed once. `check:data` fails on a
+  name with no numeric input.
+
+## Phase 0 target: `target` in `data/phase0.json`
+
+`{ "start_days": 14, "goal_days": 90 }`: how long a household should manage on its own, first
+and in time. /join says it in words (14 days is two weeks, 90 is three months); the checklist
+itself belongs to the Phase 0 track. The target's `why` and `sources`, which ground the days, are in
+the Phase 0 section above; a page that states the target can cite `sources`.
+
+## Money path: `data/money.json`
+
+The one path a household's money takes, in the order it moves, shown by the site's money path on
+/join, /roadmap, /treasury and the portal's pledges page. A design file: it follows the decisions
+it names and never types an amount.
+
+```json
+{
+  "id": "escrow",
+  "phase": "1",
+  "title": "Pledge your share of the land into escrow",
+  "what": "What the step is, in plain words.",
+  "pays": "none | once | month",
+  "size": ["land"],
+  "risk_at": "founding_fund",
+  "holds": "Who holds the money, and on what terms.",
+  "refund": "Whether and until when it can come back.",
+  "risk": "When and how it is at risk.",
+  "contract": "founding-escrow",
+  "decisions": ["plan-gates"],
+  "sources": ["key"]
+}
+```
+
+- `phase` is a roadmap phase id; steps follow the roadmap's order. Nothing is paid in Phase 0.
+- `size` names the household figures the step shows, ids of `householdMoney()` in
+  `model/src/household.ts` (`founding_fund`, `land`, `holding`, `build_first`, `build_later`,
+  `dues_first`, `dues`); empty exactly when `pays` is `none`. `risk_at` names the figure whose
+  `at_risk` (what a household could lose by then) the step shows, or `null`.
+- `contract` is an id in `data/contracts.json` or `null`; `decisions` are ids in
+  `data/decisions/*.json`, at least one.
+- The steps `join`, `founding-fund`, `escrow`, `closing` and `build` must appear in that order: the
+  cooperative forms before any money moves, and capital waits in escrow before the land is bought.
+- `terms` defines, in a sentence each, every word a household might not know (`term`, `means`).
+
+## Contracts: `data/contracts.json`
+
+Every money arrangement, one object each, read by /treasury, /treasury/<id>, the contract lab and
+`tools/contracts/regtest.ts`. The on-chain fields (`policy`, `miniscript`, `descriptor_wsh`,
+`taproot`, `compile`) are proven by the regtest run and change only with it. Each contract also has:
+
+- `plain`: one sentence a household can read before anything technical, shown first on
+  /treasury/<id>. It says who can move the money and when, in words. `check:data` refuses a
+  contract without one, or one that uses `P2WSH`, `SIGHASH`, `miniscript`, `descriptor`, `wsh(` or
+  `tr(`.
+- `onchain.paths[].signers`: who signs on a path, in words; key names in it (`member_r`, `C1..C5`)
+  are put in plain words by `site/lib/keys.ts`.

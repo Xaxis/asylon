@@ -1,0 +1,60 @@
+/* The roadmap's own layout: the timeline as a chart on wide screens and as a list on a phone. */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+.chart {
+  display: none;
+}
+/* After the rules above, so that on a wide screen these win. */
+@media (min-width: 40rem) {
+  .chart {
+    display: block;
+  }
+  .list {
+    display: none;
+  }
+}
+.list h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.list p {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+/* A phase's place on the whole span: the shortest likely path solid, the rest of the range light. */
+.track {
+  position: relative;
+  height: 0.75rem;
+  margin-top: 0.45rem;
+  border-radius: 3px;
+  background: var(--bg-sunk);
+}
+.track span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+.track .solid {
+  background: var(--d2);
+}
+.track .ongoing {
+  background: var(--d1);
+}
+.track .range {
+  background: var(--d0);
+  outline: 1px dashed var(--d2);
+  outline-offset: -1px;
+}
+
+/* A link under a phase's list, kept clear of its last item. */
+.after {
+  margin: 1rem 0 0;
+}

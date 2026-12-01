@@ -259,22 +259,23 @@ buildings [@ttpp2025ruralzonesdecision]. Read literally, clause 3(i) caps almost
 title at one house, so a 40 ha block holds one house plus up to 12 minor units clustered beside it.
 Read by its purpose (the officer described the similar Rural Lifestyle clause as grandparenting
 undersized lots) it would allow 10 houses plus 12 minor units. Anything more is a discretionary
-consent, not a prohibited or non-complying one. The Rural Zones topic is still under appeal with
-no consent order [@ttpp2026consentorders], so the old Grey District Plan rules also apply
-[@ttpp2026plan], and Variation 3 (notified 2026-11-30) leaves GRUZ-R3 unchanged
+consent, not a prohibited or non-complying one. The Rural Zones topic was still under appeal with
+no consent order as of 2026-11-30 [@ttpp2026consentorders], so the old Grey District Plan rules
+also apply [@ttpp2026plan], and Variation 3 (notified 2026-11-30) leaves GRUZ-R3 unchanged
 [@ttpp2026variation3summary]. Until the council confirms its reading in writing, the West Coast
-scores 5 on density, level with Tasman. Water is abundant:
-about 3,800 mm of rain a year, rising 3% to 5% by 2100, with almost no evapotranspiration deficit
-[@mfe2025nzclimateprojections], and small hydro has run here for a century (Kaniere Forks 1911,
+scores 5 on density, level with Tasman. Water is abundant: the Grey District averages about
+3,800 mm of rain a year, mountains included, rising 3% to 5% by 2100, with almost no
+evapotranspiration deficit [@mfe2025nzclimateprojections]; NASA's gridded climate record gives the
+Grey Valley point about 1,900 mm [@nasa2026powergreyvalley]. Small hydro has run here for a century (Kaniere Forks 1911,
 Arnold 1932) [@wikipedia2026nzpowerstations]. Wildfire is rare.
 
 The cost is the ground itself. The Alpine Fault runs along this coast, with a 75% chance of rupture
 in the next 50 years and a 4 in 5 chance that the quake is magnitude 8 or more
 [@af82026alpinefault]; a rupture would close the passes to Canterbury for a long time. Floods are
 severe: in July 2021 over 690 mm fell in under 72 hours and 563 Westport homes were damaged
-[@wikipedia2026nzfloods2021], and an insurer stopped writing new Westport policies in December 2025
-[@wikipedia2026westportnz]. Soils are wet and leached. Grey Hospital in Greymouth is 32 km away
-[@wikipedia2026wcdhbhospitals].
+[@wikipedia2026nzfloods2021], and in late December 2025 an insurer temporarily halted new Westport
+policies, the latest report found as of 2026-11-30 [@wikipedia2026westportnz]. Soils are wet and
+leached. Grey Hospital in Greymouth is 32 km away [@wikipedia2026wcdhbhospitals].
 
 Search areas: Grey valley terraces (Ahaura, Ngahere, Totara Flat, Ikamatua), the Inangahua valley
 and Reefton, the Arnold valley and Lake Brunner. What would end it: a site on a flood fan or the
