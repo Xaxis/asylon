@@ -6,7 +6,10 @@
 //   node scripts/check-data.ts
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { HOUSEHOLD_FIGURES } from "../model/src/household.ts";
 import { ROOT } from "./lib/repo.ts";
+
+const FIGURES = new Set<string>(HOUSEHOLD_FIGURES);
 
 const problems: string[] = [];
 const fail = (where: string, what: string) => problems.push(`${where}: ${what}`);
@@ -352,6 +355,8 @@ for (const s of money?.steps ?? []) {
   if (!Array.isArray(s.size)) fail(where, "size must be a list of household figures");
   else if ((s.pays === "none") !== (s.size.length === 0))
     fail(where, "a step that pays nothing shows no amount, and one that pays shows one");
+  for (const id of [...(Array.isArray(s.size) ? s.size : []), s.risk_at].filter((x) => x !== null))
+    if (!FIGURES.has(String(id))) fail(where, `${String(id)} is not a householdMoney() figure`);
   if (s.phase === "0" && s.pays !== "none") fail(where, "nothing is paid in Phase 0");
   if (s.contract !== null && !contractIds.has(String(s.contract)))
     fail(where, `contract ${String(s.contract)} is not in data/contracts.json`);
