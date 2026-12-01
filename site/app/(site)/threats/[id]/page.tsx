@@ -129,7 +129,7 @@ export default async function ThreatPage({ params }: { params: Promise<{ id: str
           ) : null}
 
           {t.infrastructure.length ? (
-            <div className="prose" style={{ marginTop: "3rem" }}>
+            <div style={{ marginTop: "3rem" }}>
               <h2>The village systems it tests</h2>
               <ul className="chips" aria-label="Village systems">
                 {t.infrastructure.map((id) => {
