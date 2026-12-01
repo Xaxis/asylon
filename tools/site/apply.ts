@@ -11,7 +11,10 @@
 // the stage moves with a ledger entry that carries no address, every decision is in the audit log,
 // and each is emailed. The second withdraws, applies again, is declined by a steward naming the
 // criterion, asks the stewards to reconsider, is declined again by the admin, cannot ask twice, and
-// is held to the cooling period the data file sets, counted from the first decline. On the way: applying before the
+// is held to the cooling period the data file sets, counted from the first decline. The admin's
+// question goes through the MCP server, with a token made on the Account page: list_applications
+// shows the queue without addresses, decide_application refuses a decline on beliefs, and the
+// question is audited under the token's name. On the way: applying before the
 // steps are done, a second open application, a bad answer and a non-steward's decision are each
 // refused on the server; the queue is closed to signed-out visitors, to members and (the admin's
 // copy) to stewards; the member's export carries their applications without steward addresses.
@@ -342,6 +345,54 @@ async function look(
   await ctx.close();
   ok(`${path} as ${name}: checked at 390 and 1440, light and dark${shot ? ", with shots" : ""}`);
 }
+
+// The MCP server, as an assistant holding a steward's token reaches it ---------------------------------
+
+/** Makes a token on the Account page with these scopes ticked; returns it, never printing it. */
+async function makeToken(who: Person, name: string, scopes: string[]): Promise<string> {
+  const page = await open(who, "/members/account");
+  const r = await post(who, "/members/account", formWith(page.html, "Make a token"), {
+    name,
+    days: "90",
+    scope: scopes,
+  });
+  const token = /data-token="[^"]*"[^>]*>(asy_[A-Za-z0-9_-]{43})</.exec(r.html)?.[1];
+  if (!token) throw new Error(`no token shown after making ${name} (HTTP ${r.status})`);
+  return token;
+}
+let rpcId = 1;
+/** Calls a tool; its structured answer, or its error text when it refused. */
+async function tool(token: string, name: string, args: Record<string, unknown>) {
+  const res = await fetch(`${ORIGIN}/api/mcp`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json, text/event-stream",
+      authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: rpcId++,
+      method: "tools/call",
+      params: { name, arguments: args },
+    }),
+  });
+  const text = await res.text();
+  if (res.status !== 200) throw new Error(`${name}: HTTP ${res.status} ${text.slice(0, 200)}`);
+  const result = (JSON.parse(text) as { result?: Record<string, unknown> }).result as
+    | {
+        isError?: boolean;
+        content?: { text?: string }[];
+        structuredContent?: Record<string, unknown>;
+      }
+    | undefined;
+  return {
+    error: result?.isError ? String(result.content?.[0]?.text ?? "") : null,
+    data: result?.structuredContent,
+    text: String(result?.content?.[0]?.text ?? ""),
+  };
+}
+const TOKEN_NAME = `apply proof ${stamp}`;
 
 // The walk ------------------------------------------------------------------------------------------
 
@@ -691,13 +742,63 @@ try {
     (await applications(a))[0]?.status === "pending" && (await events(appA.id)).length === 1,
     "a member posting a decision changes nothing",
   );
+  // The same queue through the MCP server, with a token the admin makes on the Account page.
+  const adminToken = await makeToken(admin, TOKEN_NAME, ["steward"]);
+  const listed = await tool(adminToken, "list_applications", {});
+  const inList = (
+    (listed.data?.applications ?? []) as { id: string; applicant: { display_name: string } }[]
+  ).find((x) => x.id === appA.id);
+  check(
+    !listed.error &&
+      inList?.applicant.display_name === "Test Applicant A" &&
+      (listed.data?.rests_on as unknown[] | undefined)?.length === 6 &&
+      String(listed.data?.never_counts).includes("AI or Bitcoin") &&
+      !/@example\.com/.test(listed.text),
+    "list_applications gives the open application, the six criteria and what never counts, and no address",
+  );
+  const belief = await tool(adminToken, "decide_application", {
+    id: appA.id,
+    move: "decline",
+    criterion: "beliefs",
+    note: "Their views on AI do not fit.",
+  });
+  const named = await tool(adminToken, "decide_application", {
+    id: appA.id,
+    move: "ask",
+    criterion: "skills",
+    note: "Which part of the water plan would you take on?",
+  });
+  check(
+    belief.error &&
+      named.error &&
+      (await applications(a))[0]?.status === "pending" &&
+      (await events(appA.id)).length === 1,
+    "decide_application refuses a decline on beliefs and a question naming a criterion, changing nothing",
+  );
   let t = Date.now() - 1000;
   const question = "Which part of the water plan would you take on first, and with whom?";
-  let d = await decide(admin, "/members/admin/applications", appA.id, "Ask", { note: question });
+  const askedVia = await tool(adminToken, "decide_application", {
+    id: appA.id,
+    move: "ask",
+    note: question,
+  });
   check(
-    d.then.includes("Asked. The application waits for their answer. They have been emailed."),
-    `the admin asks: "${d.then.join(" ")}"`,
+    !askedVia.error &&
+      String(askedVia.data?.said).includes(
+        "Asked. The application waits for their answer. They have been emailed.",
+      ),
+    `the admin asks through the MCP server: "${askedVia.data?.said ?? askedVia.error}"`,
   );
+  const [askAudit] = await q<{ detail: { via?: string; token?: string } }>(
+    `select detail from asylon.audit_log
+      where action = 'application.asked' and detail->>'applicationId' = $1 order by id desc limit 1`,
+    [appA.id],
+  );
+  check(
+    askAudit?.detail.via === "mcp" && askAudit.detail.token === TOKEN_NAME,
+    "the question is audited as coming through the token, by its name",
+  );
+  let d: Awaited<ReturnType<typeof decide>>;
   check(
     (await applications(a))[0]?.status === "more_info" &&
       (await events(appA.id)).join() === "submitted,asked" &&
@@ -1003,6 +1104,7 @@ try {
   );
 } finally {
   await browser?.close();
+  await db.query("delete from asylon.access_tokens where name = $1", [TOKEN_NAME]);
   // Every account this run made, deleted through its own Account page; directly if that fails.
   for (const who of made) {
     const gone = await deleteAccount(who);

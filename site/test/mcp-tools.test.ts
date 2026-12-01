@@ -165,6 +165,33 @@ const CASES: Record<ToolName, { good: unknown[]; bad: unknown[] }> = {
       { key: "plan.people", value: 40, reason: "Because.", by: "founder" },
     ],
   },
+  list_applications: { good: [{}], bad: [{ status: "pending" }] },
+  decide_application: {
+    good: [
+      {
+        id: "app_AbCdEf012_-9",
+        move: "approve",
+        criterion: "skills",
+        note: "Two seasons of market gardening.",
+      },
+      { id: "app_AbCdEf012_-9", move: "ask", note: "Which visit dates would suit you?" },
+      {
+        id: "app_AbCdEf012_-9",
+        move: "decline",
+        criterion: "participation",
+        note: "No calls or visits yet.",
+      },
+    ],
+    bad: [
+      {},
+      { id: "app_AbCdEf012_-9", move: "approve" },
+      { id: "app_short", move: "ask", note: "Which visit dates would suit you?" },
+      { id: "app_AbCdEf012_-9", move: "admit", note: "Welcome." },
+      { id: "app_AbCdEf012_-9", move: "decline", criterion: "beliefs", note: "Not a fit." },
+      { id: "app_AbCdEf012_-9", move: "ask", note: "x".repeat(2001) },
+      { id: "app_AbCdEf012_-9", move: "ask", note: "Why?", as: "admin" },
+    ],
+  },
   read_audit_log: {
     good: [{}, { limit: 10, action: "admin.proposal_" }],
     bad: [{ limit: 0 }, { limit: 201 }, { action: "x; drop" }, { action: "ADMIN" }],
@@ -214,7 +241,9 @@ test("a caller is offered only the tools its scopes allow", () => {
 
 test("every write says so in its hints, and every read is read-only", () => {
   for (const t of TOOLS) {
-    const writes = /^(propose|withdraw|feature|unfeature|hand|mark|decline|save)_/.test(t.name);
+    const writes = /^(propose|withdraw|feature|unfeature|hand|mark|decline|save|decide)_/.test(
+      t.name,
+    );
     assert.equal(t.hints.readOnlyHint, !writes, t.name);
     assert.equal(t.hints.openWorldHint, false, `${t.name} reaches nothing outside Asylon`);
     assert.ok(t.description.length > 60, `${t.name} says when to use it and what comes back`);

@@ -48,7 +48,10 @@ export interface Actor {
   email: string;
   steward: boolean;
   admin: boolean;
+  /** The access token's name, when the act came through /api/mcp. */
+  via?: string;
 }
+const through = (a: Actor) => (a.via ? { via: "mcp", token: a.via } : { via: "portal" });
 const roleOf = (a: Actor, applicant: boolean) =>
   applicant ? "applicant" : a.admin ? "admin" : "steward";
 
@@ -388,13 +391,20 @@ export async function decide(
   await audit({
     actor: a.email,
     action: `application.${KIND[d.move]}`,
-    detail: { applicationId: id, memberId: member.id, stage: app.stage, criterion },
+    detail: { applicationId: id, memberId: member.id, stage: app.stage, criterion, ...through(a) },
   });
   if (d.move === "approve")
     await audit({
       actor: a.email,
       action: "member.stage",
-      detail: { memberId: member.id, to: app.stage, note: d.note, criterion, applicationId: id },
+      detail: {
+        memberId: member.id,
+        to: app.stage,
+        note: d.note,
+        criterion,
+        applicationId: id,
+        ...through(a),
+      },
     });
   let mail: Mailed = "sent";
   try {

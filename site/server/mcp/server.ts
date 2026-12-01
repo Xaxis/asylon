@@ -4,12 +4,10 @@
  * content and the same JSON as text; a refusal is a tool error in plain words, never a protocol
  * error.
  *
- * Hooks for tools other work adds, once it merges. Each is a spec in site/lib/mcp-tools.ts (its
- * scope, an agent-facing description, a zod input) and a handler in ./handlers.ts that calls the
- * same server function the portal's form calls, with `actorOf(c)` as the viewer, so it is checked
- * and audited the same way:
- * - Applications (the pathway's application work): `list_applications` (steward) and
- *   `decide_application` (steward or admin, as that work's own rules say).
+ * A tool another piece of work adds is a spec in site/lib/mcp-tools.ts (its scope, an agent-facing
+ * description, a zod input) and a handler in ./handlers.ts that calls the same server function the
+ * portal's form calls, with the token's member as the actor and its name as `via`, so it is checked
+ * and audited the same way.
  */
 import "server-only";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";

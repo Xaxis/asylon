@@ -17,6 +17,7 @@ import {
 } from "./proposals.ts";
 import type { Scope } from "./scopes.ts";
 import { reasonSchema } from "./settings.ts";
+import { CRITERION_IDS, type Criterion } from "./stages.ts";
 
 /** "public" needs no token; the others need that scope. */
 export type ToolScope = "public" | Exclude<Scope, "read">;
@@ -339,9 +340,45 @@ export const TOOLS = [
     }),
     hints: change(false, false),
   }),
-  // Hooks for the tools other work adds, once it lands (see site/server/mcp/server.ts):
-  // - applications (the application agent's pathway work): read and decide applications, scopes
-  //   "steward" and "admin".
+  tool({
+    name: "list_applications",
+    title: "The open applications",
+    scope: "steward",
+    description:
+      "The applications waiting for the stewards, oldest first, as the queue shows them: who applied (display name and member id, never an address), from which stage to which, its status, the applicant's answers, the steps of the stage they applied from and whether each is done, the conversation so far, their earlier applications and decisions, and the stage history. It also gives the written criteria a decision may rest on and what may never count. Read it before decide_application.",
+    input: none,
+    hints: READ,
+  }),
+  tool({
+    name: "decide_application",
+    title: "Decide an application",
+    scope: "steward",
+    description:
+      "A steward's decision on one open application, exactly as the queue's form makes it: approve (the member moves to the stage applied for; an acceptance into the founding group, never membership of the co-operative), ask (a question; it stays open) or decline (the reason is what the applicant reads, and they may ask once to reconsider). Approve and decline name one written criterion from list_applications; no decision may rest on beliefs or the grounds it lists as never counting. The applicant is emailed and the decision is audited under you and this token. Nobody decides their own application. This decides someone's place in a village: say what you will decide, on which criterion and why, and have your person confirm it, before you call it.",
+    input: z.strictObject({
+      id: z
+        .string()
+        .regex(
+          /^app_[A-Za-z0-9_-]{12}$/,
+          "An application id is app_ and 12 letters, digits, _ or -.",
+        )
+        .describe("The application, from list_applications."),
+      move: z.enum(["approve", "ask", "decline"]),
+      criterion: z
+        .enum(CRITERION_IDS as [Criterion, ...Criterion[]])
+        .optional()
+        .describe("The written criterion an approval or decline rests on. Not for a question."),
+      note: z
+        .string()
+        .trim()
+        .min(3)
+        .max(2000)
+        .describe(
+          "Why, for the record; for ask, the question; for decline, the reason the applicant reads.",
+        ),
+    }),
+    hints: change(true, false),
+  }),
 ] as const;
 
 export type Tool = (typeof TOOLS)[number];

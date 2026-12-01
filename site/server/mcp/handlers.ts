@@ -10,14 +10,18 @@ import { choice } from "@/lib/choice";
 import { siteData } from "@/lib/location";
 import type { InputOf, ToolName } from "@/lib/mcp-tools";
 import { toolsFor } from "@/lib/mcp-tools";
+import { Decision } from "@/lib/pathway";
+import { pathway } from "@/lib/pathway-data";
 import { countries, pointReport } from "@/lib/point";
 import { STATUS_LABEL } from "@/lib/proposals";
 import { list, readJson } from "@/lib/repo";
 import { roadmap } from "@/lib/roadmap";
 import { SETTING_KEYS, valueWords } from "@/lib/settings";
 import { sources, sourceUrl } from "@/lib/sources";
+import { CRITERIA, CRITERION_IDS } from "@/lib/stages";
 import { categoryLabel, DEFENSIBILITY, rangeText, SEVERITY, threats } from "@/lib/threats";
 import { villageData } from "@/lib/village";
+import { decide as decideApplication, queue } from "../applications";
 import { maskEmail } from "../auth/people";
 import { pg } from "../db";
 import {
@@ -545,6 +549,61 @@ export const HANDLERS: Handlers = {
             : (r.actor ?? null),
         detail: scrub(r.detail),
       })),
+    };
+  },
+
+  async list_applications(_i, c) {
+    need(c, "steward");
+    const p = pathway();
+    const masked = (e: string | null) => (e ? maskEmail(e) : null);
+    const items = await queue();
+    return {
+      rests_on: CRITERION_IDS.filter((k) => k !== "request").map((k) => ({
+        id: k,
+        text: CRITERIA[k],
+      })),
+      never_counts: p.never.text,
+      applications: items.map(({ app, member, steps, events, history, earlier }) => ({
+        id: app.id,
+        applicant: { member_id: member.id, display_name: member.display_name, stage: member.stage },
+        from_stage: app.from_stage,
+        stage: app.stage,
+        status: app.status,
+        applied: app.created_at,
+        reconsiders: app.reconsiders,
+        answers: app.answers,
+        steps: steps.map((q) => ({ step: q.title, done: q.done, have: q.have, need: q.need })),
+        conversation: events.map((e) => ({
+          at: e.at,
+          role: e.role,
+          kind: e.kind,
+          message: e.message,
+        })),
+        earlier: earlier.map((x) => ({ ...x, decided_by: masked(x.decided_by) })),
+        stage_history: history.map((h) => ({ ...h, by_email: masked(h.by_email) })),
+      })),
+      queue_page: `${c.origin}/members/stewards/applications`,
+    };
+  },
+
+  async decide_application(i, c) {
+    need(c, "steward");
+    if (i.move === "ask" && i.criterion)
+      throw new Refusal("A question names no criterion: leave criterion out when move is ask.");
+    const d = Decision.safeParse(
+      i.move === "ask"
+        ? { move: i.move, note: i.note }
+        : { move: i.move, criterion: i.criterion, note: i.note },
+    );
+    if (!d.success)
+      throw new Refusal(d.error.issues[0]?.message ?? "That decision is not complete.");
+    const r = await decideApplication(actorOf(c), i.id, d.data);
+    if (!r.ok) throw new Refusal(r.message);
+    return {
+      decided: true,
+      said: r.message,
+      mail: r.mail ?? "sent",
+      queue_page: `${c.origin}/members/stewards/applications`,
     };
   },
 
