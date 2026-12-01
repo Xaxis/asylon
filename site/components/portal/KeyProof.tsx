@@ -20,7 +20,8 @@ export function KeyProof({
   const [address, setAddress] = useState("");
   const message = keyChallenge(memberId, address.trim() || "<your address>", day);
   return (
-    <form {...form} className="panel stack" key={state?.ok ? state.at : "form"}>
+    // The key comes before the spread: after one, JSX falls back to createElement and React warns.
+    <form key={state?.ok ? state.at : "form"} {...form} className="panel stack">
       <h2>Prove a key</h2>
       <ol className="steps">
         <li>
