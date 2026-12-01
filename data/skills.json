@@ -1,44 +1,91 @@
 {
-  "note": "The capabilities a village needs, grouped by the system they keep running. Members rate themselves: 1 = some experience, 2 = competent without supervision, 3 = could teach it or do it professionally. How many people a village of a given size needs in each comes from the infrastructure model, not from this list.",
+  "note": "The capabilities a village needs, grouped by the system they keep running. Members rate themselves: 1 = some experience, 2 = competent without supervision, 3 = could teach it or do it professionally. How many members a village of a given size needs in each is worked out in model/src/skills.ts from the infrastructure model, from labour hours and from the law, wherever an opened source gives a number, and shown on the roadmap's skills page.",
   "levels": {
     "1": "Some experience",
     "2": "Competent on my own",
     "3": "Could teach it, or do it professionally"
   },
+  "not_counted": "No source we opened gives how many people a village of this size needs, so no number is given.",
   "groups": [
     {
       "id": "food",
       "label": "Food",
+      "phase": "2",
+      "phase_why": "Gardens, stores and the first animals begin when the first ten live on the land.",
       "skills": [
         { "id": "market-gardening", "label": "Market gardening", "why": "Most of a village's vegetables, intensively, on a few acres." },
-        { "id": "field-crops", "label": "Grain and field crops", "why": "Staple calories: grain, beans, potatoes, at field scale." },
-        { "id": "orchard", "label": "Orchards and perennials", "why": "Fruit, nuts and long-lived food that outlasts bad years." },
+        {
+          "id": "field-crops",
+          "label": "Grain and field crops",
+          "why": "Staple calories: grain, beans, potatoes, at field scale.",
+          "not_counted": "The plan sizes the cropland but not yet its crops or machinery, and the labour an acre of grain takes depends mostly on the machinery."
+        },
+        {
+          "id": "orchard",
+          "label": "Orchards and perennials",
+          "why": "Fruit, nuts and long-lived food that outlasts bad years.",
+          "not_counted": "The plan does not yet size an orchard."
+        },
         { "id": "livestock", "label": "Livestock husbandry", "why": "Small ruminants, poultry, dairy: care, breeding, slaughter." },
         { "id": "seed-saving", "label": "Seed saving", "why": "Keeping open-pollinated varieties going without a supplier." },
-        { "id": "food-preservation", "label": "Food preservation", "why": "Canning, fermenting, drying, curing, cold storage." },
-        { "id": "greenhouse", "label": "Greenhouses and season extension", "why": "Food through winter and through a cold, dim year." },
+        {
+          "id": "food-preservation",
+          "label": "Food preservation",
+          "why": "Canning, fermenting, drying, curing, cold storage.",
+          "not_counted": "No source we opened gives the hours it takes to put up a village's harvest."
+        },
+        {
+          "id": "greenhouse",
+          "label": "Greenhouses and season extension",
+          "why": "Food through winter and through a cold, dim year.",
+          "not_counted": "The high tunnel's work is part of the garden's, and no source we opened measures it on its own."
+        },
         { "id": "soil", "label": "Soil fertility and composting", "why": "Fertility without bought inputs." },
-        { "id": "cooking-scale", "label": "Cooking at scale", "why": "Feeding many from shared kitchens." }
+        {
+          "id": "cooking-scale",
+          "label": "Cooking at scale",
+          "why": "Feeding many from shared kitchens.",
+          "not_counted": "The plan has a common house but has not set how many meals a week are shared, so its cooks cannot be counted."
+        }
       ]
     },
     {
       "id": "water",
       "label": "Water and sanitation",
+      "phase": "2",
+      "phase_why": "Water comes first when people move onto the land: source, storage and treatment, tested.",
       "skills": [
         { "id": "water-systems", "label": "Wells, springs and water systems", "why": "Finding, protecting, pumping and storing water." },
         { "id": "water-treatment", "label": "Water treatment and testing", "why": "Safe drinking water, tested, without a utility." },
-        { "id": "wastewater", "label": "Wastewater and composting toilets", "why": "Sanitation that protects the water and the soil." },
+        {
+          "id": "wastewater",
+          "label": "Wastewater and composting toilets",
+          "why": "Sanitation that protects the water and the soil.",
+          "not_counted": "The plan gives each household its own septic system; no source we opened gives the hours it takes to keep them."
+        },
         { "id": "plumbing", "label": "Plumbing", "why": "Pipes, fixtures, heaters and their repair." }
       ]
     },
     {
       "id": "energy",
       "label": "Energy",
+      "phase": "2",
+      "phase_why": "Power and heat are built for the first ten.",
       "skills": [
         { "id": "electrical", "label": "Electrical work", "why": "Wiring, panels, protection, safety." },
-        { "id": "solar-pv", "label": "Solar power systems", "why": "Design, install and maintain photovoltaics." },
+        {
+          "id": "solar-pv",
+          "label": "Solar power systems",
+          "why": "Design, install and maintain photovoltaics.",
+          "not_counted": "No source we opened gives the hours it takes to keep an off-grid array of this size running."
+        },
         { "id": "batteries", "label": "Batteries and microgrids", "why": "Storage, inverters, and running an islanded grid." },
-        { "id": "micro-hydro", "label": "Micro-hydro", "why": "Steady power from a stream, where there is one." },
+        {
+          "id": "micro-hydro",
+          "label": "Micro-hydro",
+          "why": "Steady power from a stream, where there is one.",
+          "not_counted": "Only where the parcel has a stream with enough fall and flow; the plan assumes none until a parcel is measured."
+        },
         { "id": "wood-heat", "label": "Wood heat and biomass", "why": "Heat from the woodlot: stoves, boilers, firewood." },
         { "id": "small-engines", "label": "Engines and generators", "why": "Keeping motors, pumps and backup generators running." }
       ]
@@ -46,13 +93,25 @@
     {
       "id": "build",
       "label": "Building and making",
+      "phase": "2",
+      "phase_why": "Shelter for the first ten and a common house are built in Phase 2.",
       "skills": [
-        { "id": "carpentry", "label": "Carpentry and framing", "why": "Homes, barns and repairs." },
+        {
+          "id": "carpentry",
+          "label": "Carpentry and framing",
+          "why": "Homes, barns and repairs.",
+          "not_counted": "The plan prices the homes as contracted work, so it counts no builders; repairs and later building are not measured."
+        },
         { "id": "masonry", "label": "Masonry and concrete", "why": "Foundations, cisterns, ovens, earth-sheltered rooms." },
         { "id": "welding", "label": "Welding and metalwork", "why": "Fabrication and repair of tools and machines." },
         { "id": "machining", "label": "Machining", "why": "Making parts no one will ship." },
         { "id": "heavy-equipment", "label": "Heavy equipment", "why": "Earthworks, roads, ponds, clearing." },
-        { "id": "forestry", "label": "Forestry and sawmilling", "why": "Timber from the land, safely felled and milled." },
+        {
+          "id": "forestry",
+          "label": "Forestry and sawmilling",
+          "why": "Timber from the land, safely felled and milled.",
+          "not_counted": "No source we opened times felling and hauling firewood; cutting and splitting it are counted under wood heat."
+        },
         { "id": "mechanics", "label": "Vehicle and farm machine repair", "why": "Tractors and vehicles kept going for decades." },
         { "id": "textiles", "label": "Textiles and sewing", "why": "Clothing, repair, wool from fleece to garment." },
         { "id": "leather-craft", "label": "Leather and other crafts", "why": "Boots, harness, and the useful arts." }
@@ -61,13 +120,25 @@
     {
       "id": "health",
       "label": "Health",
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
       "skills": [
-        { "id": "physician", "label": "Physician", "why": "Diagnosis, prescribing and minor surgery." },
+        {
+          "id": "physician",
+          "label": "Physician",
+          "why": "Diagnosis, prescribing and minor surgery.",
+          "not_counted": "The plan keeps a hospital within reach for surgery, serious trauma and complicated births, and trains members as first responders, EMTs and a midwife rather than counting a physician."
+        },
         { "id": "nursing", "label": "Nursing", "why": "Care, triage, chronic illness, long-term care." },
         { "id": "emergency-medicine", "label": "EMT or paramedic", "why": "Trauma and emergencies far from a hospital." },
         { "id": "midwifery", "label": "Midwifery", "why": "Safe births in a village of young families." },
         { "id": "dentistry", "label": "Dentistry", "why": "Teeth fail whether or not there is a dentist in town." },
-        { "id": "pharmacy", "label": "Pharmacy", "why": "Medicines: storage, substitution, safe use." },
+        {
+          "id": "pharmacy",
+          "label": "Pharmacy",
+          "why": "Medicines: storage, substitution, safe use.",
+          "not_counted": "The plan stocks a year of medicines for every member, but no source we opened sets who should keep them."
+        },
         { "id": "mental-health", "label": "Mental health care", "why": "Counselling and care through hard times." },
         { "id": "veterinary", "label": "Veterinary care", "why": "Animals, and the diseases that jump from them." },
         { "id": "public-health", "label": "Public health and infection control", "why": "Quarantine, hygiene, outbreak response." },
@@ -77,32 +148,75 @@
     {
       "id": "systems",
       "label": "Communications and systems",
+      "phase": "2",
+      "phase_why": "Radio and satellite links and an offline library are set up for the first ten.",
       "skills": [
         { "id": "radio", "label": "Amateur radio", "why": "Communication when networks are down, licensed and lawful." },
         { "id": "networking", "label": "Networking", "why": "The village's own network, links and mesh." },
         { "id": "software", "label": "Software", "why": "Keeping the village's tools running and owned." },
         { "id": "security", "label": "Computer security", "why": "Keys, privacy, and resisting intrusion." },
         { "id": "electronics", "label": "Electronics repair", "why": "Fixing what can't be replaced." },
-        { "id": "bitcoin-ops", "label": "Bitcoin custody and nodes", "why": "Multisig, key ceremonies, running nodes." }
+        {
+          "id": "bitcoin-ops",
+          "label": "Bitcoin custody and nodes",
+          "why": "Multisig, key ceremonies, running nodes.",
+          "phase": "1",
+          "phase_why": "Founding pledges sit in escrows the members hold keys to, and the treasury's council signs from Phase 1."
+        }
       ]
     },
     {
       "id": "people",
       "label": "People and governance",
+      "phase": "2",
+      "phase_why": "The first ten live together on the land from Phase 2.",
       "skills": [
         { "id": "teaching", "label": "Teaching", "why": "The village school: children and adults." },
-        { "id": "childcare", "label": "Childcare", "why": "Care that frees parents to work and children to thrive." },
+        {
+          "id": "childcare",
+          "label": "Childcare",
+          "why": "Care that frees parents to work and children to thrive.",
+          "not_counted": "The plan has not yet set how the village shares childcare."
+        },
         { "id": "elder-care", "label": "Elder care", "why": "Dignity for the old and the frail." },
-        { "id": "facilitation", "label": "Facilitation", "why": "Meetings that decide well." },
-        { "id": "mediation", "label": "Mediation", "why": "Resolving conflict before it hardens." },
-        { "id": "law", "label": "Law", "why": "Entities, land, contracts, and staying lawful." },
-        { "id": "accounting", "label": "Accounting", "why": "Honest books, published." },
+        {
+          "id": "facilitation",
+          "label": "Facilitation",
+          "why": "Meetings that decide well.",
+          "phase": "1",
+          "phase_why": "The founding circle adopts its charter by consent in Phase 1."
+        },
+        {
+          "id": "mediation",
+          "label": "Mediation",
+          "why": "Resolving conflict before it hardens.",
+          "phase": "1",
+          "phase_why": "A founding circle works through its disagreements before anyone pledges capital, in Phase 1."
+        },
+        {
+          "id": "law",
+          "label": "Law",
+          "why": "Entities, land, contracts, and staying lawful.",
+          "phase": "1",
+          "phase_why": "The founding circle forms the cooperative and the land trust and contracts for land in Phase 1.",
+          "not_counted": "The plan retains a lawyer where the land lies to form the land trust and the cooperative; members need not be lawyers."
+        },
+        {
+          "id": "accounting",
+          "label": "Accounting",
+          "why": "Honest books, published.",
+          "phase": "1",
+          "phase_why": "The founding fund and the escrowed pledges need honest books from Phase 1.",
+          "not_counted": "The plan prices the yearly tax filings as paid work; who keeps the books day to day is not counted."
+        },
         { "id": "music-arts", "label": "Music and the arts", "why": "Meaning, festival, and morale. Infrastructure too." }
       ]
     },
     {
       "id": "safety",
       "label": "Safety",
+      "phase": "2",
+      "phase_why": "From the day the first ten live on the land.",
       "skills": [
         { "id": "firefighting", "label": "Firefighting", "why": "Structure and wildland fire, as a volunteer brigade." },
         { "id": "search-rescue", "label": "Search and rescue", "why": "Finding and carrying people out of rough country." },

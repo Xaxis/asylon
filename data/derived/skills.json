@@ -1,0 +1,2555 @@
+{
+  "computed_by": "scripts/build-skills.ts",
+  "model": "model/src/skills.ts",
+  "built": "2026-12-01",
+  "region": {
+    "id": "us-mo-ozarks",
+    "name": "Missouri Ozarks",
+    "rank": 1,
+    "chosen_by": "choice.primary"
+  },
+  "diet": "plant",
+  "sizes": [
+    10,
+    30,
+    100
+  ],
+  "levels": {
+    "1": "Some experience",
+    "2": "Competent on my own",
+    "3": "Could teach it, or do it professionally"
+  },
+  "phases": [
+    {
+      "id": "0",
+      "label": "Phase 0",
+      "title": "One household, today",
+      "sizes": []
+    },
+    {
+      "id": "1",
+      "label": "Phase 1",
+      "title": "The founding circle and the land",
+      "sizes": []
+    },
+    {
+      "id": "2",
+      "label": "Phase 2",
+      "title": "Build for the first ten",
+      "sizes": [
+        10
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Phase 3",
+      "title": "A village of 30, then up to 100",
+      "sizes": [
+        30,
+        100
+      ]
+    }
+  ],
+  "notes": [
+    "count is the fewest members needed at level 2 or 3 (competent on their own, or able to teach it); null means needed, not counted.",
+    "A labour count is the yearly hours divided by a full-time work year, rounded up: the fewest members who could do the work if each gave it a full-time year.",
+    "low and high take every input's low (or high) together with the plan quantity's, a wider range than the capacity model's root-sum-square.",
+    "Counts are for different skills and are not summed: one member often holds several."
+  ],
+  "groups": [
+    {
+      "id": "food",
+      "label": "Food"
+    },
+    {
+      "id": "water",
+      "label": "Water and sanitation"
+    },
+    {
+      "id": "energy",
+      "label": "Energy"
+    },
+    {
+      "id": "build",
+      "label": "Building and making"
+    },
+    {
+      "id": "health",
+      "label": "Health"
+    },
+    {
+      "id": "systems",
+      "label": "Communications and systems"
+    },
+    {
+      "id": "people",
+      "label": "People and governance"
+    },
+    {
+      "id": "safety",
+      "label": "Safety"
+    }
+  ],
+  "rows": [
+    {
+      "group": "food",
+      "id": "market-gardening",
+      "label": "Market gardening",
+      "why": "Most of a village's vegetables, intensively, on a few acres.",
+      "level": 2,
+      "basis": "labour",
+      "text": "The plan's hand-dug garden at the hours market gardens under three acres worked: 1,957 an acre a year on average, 933 to 2,994 across the farms. Their hours include selling and delivery, which a village feeding itself mostly skips. Planting and harvest peaks need more hands, at any level.",
+      "inputs": [
+        "labour_garden_hours_per_acre_year",
+        "work_hours_per_fte_year"
+      ],
+      "quantities": [
+        "food.garden_m2"
+      ],
+      "quantity_inputs": [
+        "diet_share_potatoes_roots_plant_dairy_eggs",
+        "diet_share_vegetables_plant_dairy_eggs",
+        "kcal_per_person_day",
+        "loss_planting_margin_fraction",
+        "loss_postharvest_fraction",
+        "nutr_cabbage_kcal_per_kg",
+        "nutr_carrot_kcal_per_kg",
+        "nutr_potato_kcal_per_kg",
+        "yield_intensive_cabbage_kg_m2",
+        "yield_intensive_carrot_kg_m2",
+        "yield_intensive_potato_kg_m2"
+      ],
+      "phase": "2",
+      "phase_why": "Gardens, stores and the first animals begin when the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": {
+            "low": 46.73234734822699,
+            "value": 205.86223306284995,
+            "high": 579.3636233354499
+          },
+          "note": "0.11 acres of garden: about 210 hours a year (47 to 580), the work of 0.1 full-time members."
+        },
+        {
+          "people": 30,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": {
+            "low": 140.19704204468096,
+            "value": 617.5383406653967,
+            "high": 1737.868919952716
+          },
+          "note": "0.32 acres of garden: about 620 hours a year (140 to 1,700), the work of 0.3 full-time members."
+        },
+        {
+          "people": 100,
+          "count": 1,
+          "low": 1,
+          "high": 3,
+          "hours": {
+            "low": 467.3234734822699,
+            "value": 2058.6223306284996,
+            "high": 5793.6362333544985
+          },
+          "note": "1.05 acres of garden: about 2,100 hours a year (470 to 5,800), the work of 1 full-time member."
+        }
+      ],
+      "sources": [
+        "hendrickson2005grower",
+        "opm2026divisor"
+      ]
+    },
+    {
+      "group": "food",
+      "id": "field-crops",
+      "label": "Grain and field crops",
+      "why": "Staple calories: grain, beans, potatoes, at field scale.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The plan sizes the cropland but not yet its crops or machinery, and the labour an acre of grain takes depends mostly on the machinery.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Gardens, stores and the first animals begin when the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "food",
+      "id": "orchard",
+      "label": "Orchards and perennials",
+      "why": "Fruit, nuts and long-lived food that outlasts bad years.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The plan does not yet size an orchard.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Gardens, stores and the first animals begin when the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "food",
+      "id": "livestock",
+      "label": "Livestock husbandry",
+      "why": "Small ruminants, poultry, dairy: care, breeding, slaughter.",
+      "level": 2,
+      "basis": "labour",
+      "text": "The plan's laying hens and dairy goats at the hours extension budgets give them: 3 a hen and 15 a doe a year. Goats are milked every day of the year, so someone must be able to cover for their keeper. Meat animals for a diet with more meat, and the guardian dogs, are not counted.",
+      "inputs": [
+        "labour_dairy_goat_hours_per_doe_year",
+        "labour_hen_hours_per_year",
+        "work_hours_per_fte_year"
+      ],
+      "quantities": [
+        "food.hens",
+        "food.dairy_goats"
+      ],
+      "quantity_inputs": [
+        "diet_share_dairy_plant_dairy_eggs",
+        "diet_share_eggs_plant_dairy_eggs",
+        "kcal_per_person_day",
+        "live_goat_kcal_per_year",
+        "live_hen_kcal_per_year"
+      ],
+      "phase": "2",
+      "phase_why": "Gardens, stores and the first animals begin when the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 1,
+          "low": 0,
+          "high": 1,
+          "hours": {
+            "low": 0,
+            "value": 34.683,
+            "high": 63.489000000000004
+          },
+          "note": "5 hens and 1 dairy goat: about 35 hours a year (0 to 63), the work of 0.02 full-time members. At the low end of its range the plan's diet has no eggs or milk, so no animals."
+        },
+        {
+          "people": 30,
+          "count": 1,
+          "low": 0,
+          "high": 1,
+          "hours": {
+            "low": 0,
+            "value": 104.03999999999999,
+            "high": 190.47
+          },
+          "note": "15 hens and 4 dairy goats: about 100 hours a year (0 to 190), the work of 0.05 full-time members. At the low end of its range the plan's diet has no eggs or milk, so no animals."
+        },
+        {
+          "people": 100,
+          "count": 1,
+          "low": 0,
+          "high": 1,
+          "hours": {
+            "low": 0,
+            "value": 346.83,
+            "high": 634.89
+          },
+          "note": "50 hens and 13 dairy goats: about 350 hours a year (0 to 630), the work of 0.2 full-time members. At the low end of its range the plan's diet has no eggs or milk, so no animals."
+        }
+      ],
+      "sources": [
+        "opm2026divisor",
+        "psu2022dairygoat",
+        "psu2023poultry"
+      ]
+    },
+    {
+      "group": "food",
+      "id": "seed-saving",
+      "label": "Seed saving",
+      "why": "Keeping open-pollinated varieties going without a supplier.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Gardens, stores and the first animals begin when the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "food",
+      "id": "food-preservation",
+      "label": "Food preservation",
+      "why": "Canning, fermenting, drying, curing, cold storage.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives the hours it takes to put up a village's harvest.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Gardens, stores and the first animals begin when the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "food",
+      "id": "greenhouse",
+      "label": "Greenhouses and season extension",
+      "why": "Food through winter and through a cold, dim year.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The high tunnel's work is part of the garden's, and no source we opened measures it on its own.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Gardens, stores and the first animals begin when the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "food",
+      "id": "soil",
+      "label": "Soil fertility and composting",
+      "why": "Fertility without bought inputs.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Gardens, stores and the first animals begin when the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "food",
+      "id": "cooking-scale",
+      "label": "Cooking at scale",
+      "why": "Feeding many from shared kitchens.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The plan has a common house but has not set how many meals a week are shared, so its cooks cannot be counted.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Gardens, stores and the first animals begin when the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "water",
+      "id": "water-systems",
+      "label": "Wells, springs and water systems",
+      "why": "Finding, protecting, pumping and storing water.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Water comes first when people move onto the land: source, storage and treatment, tested.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "water",
+      "id": "water-treatment",
+      "label": "Water treatment and testing",
+      "why": "Safe drinking water, tested, without a utility.",
+      "level": 3,
+      "basis": "law",
+      "text": "Missouri's operator rule: a public water system must be in the charge of a certified chief operator, with a standby (a second certified member, a neighbouring system or a contract operator). The plan's slow sand filter makes it a Class C plant, whose certificate takes 1.5 years of operating experience, so a member who will hold it starts in Phase 2. The plan prices a contract operator; a certified member keeps the water in the village's hands.",
+      "inputs": [
+        "pws_chief_operators_min",
+        "pws_connections_threshold",
+        "pws_operator_class_c_experience_years",
+        "pws_people_threshold"
+      ],
+      "quantities": [
+        "shelter.households"
+      ],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Water comes first when people move onto the land: source, storage and treatment, tested.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": "Not yet a public water system (under 25 people and 15 homes), so no rule sets a number; someone must still treat and test the water."
+        },
+        {
+          "people": 30,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": null,
+          "note": "A public water system from 25 people or 15 homes: one certified chief operator, a member or the contract operator the plan prices."
+        },
+        {
+          "people": 100,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": null,
+          "note": "A public water system from 25 people or 15 homes: one certified chief operator, a member or the contract operator the plan prices."
+        }
+      ],
+      "sources": [
+        "ecfr2026pws",
+        "epa2026publicwater",
+        "mo2019csr6014",
+        "mocsr2026pwsdefs",
+        "mocsr2026pwspermit"
+      ]
+    },
+    {
+      "group": "water",
+      "id": "wastewater",
+      "label": "Wastewater and composting toilets",
+      "why": "Sanitation that protects the water and the soil.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The plan gives each household its own septic system; no source we opened gives the hours it takes to keep them.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Water comes first when people move onto the land: source, storage and treatment, tested.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "water",
+      "id": "plumbing",
+      "label": "Plumbing",
+      "why": "Pipes, fixtures, heaters and their repair.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Water comes first when people move onto the land: source, storage and treatment, tested.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "energy",
+      "id": "electrical",
+      "label": "Electrical work",
+      "why": "Wiring, panels, protection, safety.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Power and heat are built for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "energy",
+      "id": "solar-pv",
+      "label": "Solar power systems",
+      "why": "Design, install and maintain photovoltaics.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives the hours it takes to keep an off-grid array of this size running.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Power and heat are built for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "energy",
+      "id": "batteries",
+      "label": "Batteries and microgrids",
+      "why": "Storage, inverters, and running an islanded grid.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Power and heat are built for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "energy",
+      "id": "micro-hydro",
+      "label": "Micro-hydro",
+      "why": "Steady power from a stream, where there is one.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "Only where the parcel has a stream with enough fall and flow; the plan assumes none until a parcel is measured.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Power and heat are built for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "energy",
+      "id": "wood-heat",
+      "label": "Wood heat and biomass",
+      "why": "Heat from the woodlot: stoves, boilers, firewood.",
+      "level": 2,
+      "basis": "labour",
+      "text": "Cutting and splitting the plan's firewood at 43.5 minutes a cubic metre of solid wood, a chain saw and a wedge splitter's time in the studies reviewed. Felling and hauling from the woodlot are not timed, so this is a floor. The homes are built to a passive standard, which keeps the woodpile small.",
+      "inputs": [
+        "firewood_cord_solid_ft3",
+        "labour_firewood_processing_min_per_m3",
+        "work_hours_per_fte_year"
+      ],
+      "quantities": [
+        "energy.firewood_cords"
+      ],
+      "quantity_inputs": [
+        "firewood_kwh_per_mbtu",
+        "firewood_mbtu_per_cord_softwood",
+        "floor_m2_clinic_min",
+        "floor_m2_common_house_min",
+        "floor_m2_common_house_per_person",
+        "floor_m2_private_per_person",
+        "floor_m2_school_per_pupil",
+        "floor_m2_workshop_min",
+        "floor_school_age_fraction",
+        "heat_wh_per_m2_hdd_passive",
+        "stove_efficiency_epa_certified"
+      ],
+      "phase": "2",
+      "phase_why": "Power and heat are built for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": {
+            "low": 0.902969869728528,
+            "value": 2.9529940308344,
+            "high": 10.780706019686066
+          },
+          "note": "1.8 cords a year: about 3 hours a year (1 to 11), the work of less than 0.01 full-time members."
+        },
+        {
+          "people": 30,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": {
+            "low": 2.4561987433885437,
+            "value": 8.190534611663601,
+            "high": 30.17851615891358
+          },
+          "note": "5 cords a year: about 8 hours a year (2 to 30), the work of less than 0.01 full-time members."
+        },
+        {
+          "people": 100,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": {
+            "low": 8.17727100071616,
+            "value": 27.279883677508,
+            "high": 100.51215723851867
+          },
+          "note": "16.6 cords a year: about 27 hours a year (8 to 100), the work of 0.01 full-time members."
+        }
+      ],
+      "sources": [
+        "lindroos2008firewood",
+        "opm2026divisor",
+        "stelzer2017mu"
+      ]
+    },
+    {
+      "group": "energy",
+      "id": "small-engines",
+      "label": "Engines and generators",
+      "why": "Keeping motors, pumps and backup generators running.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Power and heat are built for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "build",
+      "id": "carpentry",
+      "label": "Carpentry and framing",
+      "why": "Homes, barns and repairs.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The plan prices the homes as contracted work, so it counts no builders; repairs and later building are not measured.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Shelter for the first ten and a common house are built in Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "build",
+      "id": "masonry",
+      "label": "Masonry and concrete",
+      "why": "Foundations, cisterns, ovens, earth-sheltered rooms.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Shelter for the first ten and a common house are built in Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "build",
+      "id": "welding",
+      "label": "Welding and metalwork",
+      "why": "Fabrication and repair of tools and machines.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Shelter for the first ten and a common house are built in Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "build",
+      "id": "machining",
+      "label": "Machining",
+      "why": "Making parts no one will ship.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Shelter for the first ten and a common house are built in Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "build",
+      "id": "heavy-equipment",
+      "label": "Heavy equipment",
+      "why": "Earthworks, roads, ponds, clearing.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Shelter for the first ten and a common house are built in Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "build",
+      "id": "forestry",
+      "label": "Forestry and sawmilling",
+      "why": "Timber from the land, safely felled and milled.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened times felling and hauling firewood; cutting and splitting it are counted under wood heat.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Shelter for the first ten and a common house are built in Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "build",
+      "id": "mechanics",
+      "label": "Vehicle and farm machine repair",
+      "why": "Tractors and vehicles kept going for decades.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Shelter for the first ten and a common house are built in Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "build",
+      "id": "textiles",
+      "label": "Textiles and sewing",
+      "why": "Clothing, repair, wool from fleece to garment.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Shelter for the first ten and a common house are built in Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "build",
+      "id": "leather-craft",
+      "label": "Leather and other crafts",
+      "why": "Boots, harness, and the useful arts.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Shelter for the first ten and a common house are built in Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "health",
+      "id": "physician",
+      "label": "Physician",
+      "why": "Diagnosis, prescribing and minor surgery.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The plan keeps a hospital within reach for surgery, serious trauma and complicated births, and trains members as first responders, EMTs and a midwife rather than counting a physician.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "health",
+      "id": "nursing",
+      "label": "Nursing",
+      "why": "Care, triage, chronic illness, long-term care.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "health",
+      "id": "emergency-medicine",
+      "label": "EMT or paramedic",
+      "why": "Trauma and emergencies far from a hospital.",
+      "level": 3,
+      "basis": "plan",
+      "text": "The plan's EMTs: one for every 30 members, and at least one from the first ten.",
+      "inputs": [
+        "staff_people_per_emt"
+      ],
+      "quantities": [
+        "health.emt"
+      ],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": 1,
+          "low": 1,
+          "high": 2,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": 4,
+          "low": 2,
+          "high": 4,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "health",
+      "id": "midwifery",
+      "label": "Midwifery",
+      "why": "Safe births in a village of young families.",
+      "level": 3,
+      "basis": "plan",
+      "text": "The plan's trained midwife, a certified professional midwife or a nurse-midwife, backed by an obstetric unit within transfer distance.",
+      "inputs": [
+        "staff_midwifery_min"
+      ],
+      "quantities": [
+        "health.midwives"
+      ],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "health",
+      "id": "dentistry",
+      "label": "Dentistry",
+      "why": "Teeth fail whether or not there is a dentist in town.",
+      "level": 2,
+      "basis": "plan",
+      "text": "The plan's members trained in emergency dentistry, more than one so that one can be away. They are trained for emergencies, not as dentists.",
+      "inputs": [
+        "staff_dental_trained_min"
+      ],
+      "quantities": [
+        "health.dental"
+      ],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 2,
+          "low": 2,
+          "high": 2,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": 2,
+          "low": 2,
+          "high": 2,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": 2,
+          "low": 2,
+          "high": 2,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "aad2021appendix"
+      ]
+    },
+    {
+      "group": "health",
+      "id": "pharmacy",
+      "label": "Pharmacy",
+      "why": "Medicines: storage, substitution, safe use.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The plan stocks a year of medicines for every member, but no source we opened sets who should keep them.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "health",
+      "id": "mental-health",
+      "label": "Mental health care",
+      "why": "Counselling and care through hard times.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "health",
+      "id": "veterinary",
+      "label": "Veterinary care",
+      "why": "Animals, and the diseases that jump from them.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "health",
+      "id": "public-health",
+      "label": "Public health and infection control",
+      "why": "Quarantine, hygiene, outbreak response.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "health",
+      "id": "first-aid",
+      "label": "Wilderness first aid",
+      "why": "Everyone should have it.",
+      "level": 2,
+      "basis": "plan",
+      "text": "The plan's Wilderness First Responders: one for every 10 members, so that one is always on site. Every adult also learns to stop bleeding and give CPR.",
+      "inputs": [
+        "staff_people_per_wfr"
+      ],
+      "quantities": [
+        "health.wfr"
+      ],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "A health post and trained first responders open with the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 1,
+          "low": 1,
+          "high": 2,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": 3,
+          "low": 2,
+          "high": 4,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": 10,
+          "low": 7,
+          "high": 13,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "systems",
+      "id": "radio",
+      "label": "Amateur radio",
+      "why": "Communication when networks are down, licensed and lawful.",
+      "level": 2,
+      "basis": "plan",
+      "text": "The plan's amateur radio licence for every household, so each can reach the region when other networks are down.",
+      "inputs": [],
+      "quantities": [
+        "comms.ham_handhelds"
+      ],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Radio and satellite links and an offline library are set up for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 5,
+          "low": 5,
+          "high": 5,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": 13,
+          "low": 13,
+          "high": 13,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": 44,
+          "low": 44,
+          "high": 44,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "systems",
+      "id": "networking",
+      "label": "Networking",
+      "why": "The village's own network, links and mesh.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Radio and satellite links and an offline library are set up for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "systems",
+      "id": "software",
+      "label": "Software",
+      "why": "Keeping the village's tools running and owned.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Radio and satellite links and an offline library are set up for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "systems",
+      "id": "security",
+      "label": "Computer security",
+      "why": "Keys, privacy, and resisting intrusion.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Radio and satellite links and an offline library are set up for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "systems",
+      "id": "electronics",
+      "label": "Electronics repair",
+      "why": "Fixing what can't be replaced.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "Radio and satellite links and an offline library are set up for the first ten.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "systems",
+      "id": "bitcoin-ops",
+      "label": "Bitcoin custody and nodes",
+      "why": "Multisig, key ceremonies, running nodes.",
+      "level": 2,
+      "basis": "plan",
+      "text": "The treasury's council signers in the contract designs: each holds a key, signs on the council's decisions and helps refresh the coins each quarter.",
+      "inputs": [],
+      "quantities": [
+        "contracts.treasury"
+      ],
+      "quantity_inputs": [],
+      "phase": "1",
+      "phase_why": "Founding pledges sit in escrows the members hold keys to, and the treasury's council signs from Phase 1.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 5,
+          "low": 5,
+          "high": 5,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": 5,
+          "low": 5,
+          "high": 5,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": 5,
+          "low": 5,
+          "high": 5,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "people",
+      "id": "teaching",
+      "label": "Teaching",
+      "why": "The village school: children and adults.",
+      "level": 3,
+      "basis": "plan",
+      "text": "The plan's teachers: one for every 8 school-age children, in a school that mixes ages.",
+      "inputs": [
+        "school_students_per_teacher"
+      ],
+      "quantities": [
+        "knowledge.teachers"
+      ],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "The first ten live together on the land from Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 1,
+          "low": 1,
+          "high": 1,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": 1,
+          "low": 1,
+          "high": 2,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": 3,
+          "low": 2,
+          "high": 5,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "nces2024table20810",
+        "oecd2026eagstr",
+        "veenman1995multigrade"
+      ]
+    },
+    {
+      "group": "people",
+      "id": "childcare",
+      "label": "Childcare",
+      "why": "Care that frees parents to work and children to thrive.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The plan has not yet set how the village shares childcare.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "The first ten live together on the land from Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "people",
+      "id": "elder-care",
+      "label": "Elder care",
+      "why": "Dignity for the old and the frail.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "The first ten live together on the land from Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "people",
+      "id": "facilitation",
+      "label": "Facilitation",
+      "why": "Meetings that decide well.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "1",
+      "phase_why": "The founding circle adopts its charter by consent in Phase 1.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "people",
+      "id": "mediation",
+      "label": "Mediation",
+      "why": "Resolving conflict before it hardens.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "1",
+      "phase_why": "A founding circle works through its disagreements before anyone pledges capital, in Phase 1.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "people",
+      "id": "law",
+      "label": "Law",
+      "why": "Entities, land, contracts, and staying lawful.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The plan retains a lawyer where the land lies to form the land trust and the cooperative; members need not be lawyers.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "1",
+      "phase_why": "The founding circle forms the cooperative and the land trust and contracts for land in Phase 1.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "people",
+      "id": "accounting",
+      "label": "Accounting",
+      "why": "Honest books, published.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "The plan prices the yearly tax filings as paid work; who keeps the books day to day is not counted.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "1",
+      "phase_why": "The founding fund and the escrowed pledges need honest books from Phase 1.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "people",
+      "id": "music-arts",
+      "label": "Music and the arts",
+      "why": "Meaning, festival, and morale. Infrastructure too.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "The first ten live together on the land from Phase 2.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "safety",
+      "id": "firefighting",
+      "label": "Firefighting",
+      "why": "Structure and wildland fire, as a volunteer brigade.",
+      "level": 2,
+      "basis": "plan",
+      "text": "The plan's members in the local volunteer fire brigade, so the village adds to its neighbours' response and trains with them.",
+      "inputs": [
+        "neighbor_vfd_members"
+      ],
+      "quantities": [
+        "security.fire_brigade_members"
+      ],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "From the day the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": 3,
+          "low": 2,
+          "high": 6,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": 3,
+          "low": 2,
+          "high": 6,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": 3,
+          "low": 2,
+          "high": 6,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "aldrich2012resilience",
+        "aldrich2015social"
+      ]
+    },
+    {
+      "group": "safety",
+      "id": "search-rescue",
+      "label": "Search and rescue",
+      "why": "Finding and carrying people out of rough country.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "From the day the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "safety",
+      "id": "emergency-management",
+      "label": "Emergency planning",
+      "why": "Drills, stores, plans, and working with the county.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "From the day the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    },
+    {
+      "group": "safety",
+      "id": "cbrn",
+      "label": "Radiation and hazmat awareness",
+      "why": "Measuring fallout and sheltering well.",
+      "level": null,
+      "basis": "not-counted",
+      "text": "No source we opened gives how many people a village of this size needs, so no number is given.",
+      "inputs": [],
+      "quantities": [],
+      "quantity_inputs": [],
+      "phase": "2",
+      "phase_why": "From the day the first ten live on the land.",
+      "cells": [
+        {
+          "people": 10,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 30,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        },
+        {
+          "people": 100,
+          "count": null,
+          "low": null,
+          "high": null,
+          "hours": null,
+          "note": ""
+        }
+      ],
+      "sources": []
+    }
+  ],
+  "sources": [
+    "aad2021appendix",
+    "aldrich2012resilience",
+    "aldrich2015social",
+    "ecfr2026pws",
+    "epa2026publicwater",
+    "hendrickson2005grower",
+    "lindroos2008firewood",
+    "mo2019csr6014",
+    "mocsr2026pwsdefs",
+    "mocsr2026pwspermit",
+    "nces2024table20810",
+    "oecd2026eagstr",
+    "opm2026divisor",
+    "psu2022dairygoat",
+    "psu2023poultry",
+    "stelzer2017mu",
+    "veenman1995multigrade"
+  ]
+}

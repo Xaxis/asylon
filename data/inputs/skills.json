@@ -1,0 +1,79 @@
+[
+  {
+    "id": "work_hours_per_fte_year",
+    "value": 2087,
+    "low": null,
+    "high": null,
+    "unit": "hours/year",
+    "kind": "spec",
+    "note": "A full-time work year: 2,087 paid hours, the average over the 28-year calendar cycle of 260 to 262 workdays of 8 hours, which US federal pay law divides annual pay by (5 U.S.C. 5504(b)). Paid hours include holidays and leave, so a full-time year works fewer; a count of members made with it is a floor.",
+    "sources": ["opm2026divisor"],
+    "date": "2026-12"
+  },
+  {
+    "id": "labour_garden_hours_per_acre_year",
+    "value": 1957,
+    "low": 933,
+    "high": 2994,
+    "unit": "hours/acre/year",
+    "kind": "measured",
+    "note": "Labour hours an acre a year on six market gardens under three acres (0.5 to 2.7 acres in active production), mostly in Wisconsin and all but one organic, tracked by the growers from 2002 to 2004: average 1,957, range 933 to 2,994 (Hendrickson, Tables 3 and 4). Farms of 3 to 6 acres averaged 1,000. The hours include marketing, sales and deliveries, which a village feeding itself mostly does not do, and the farm with the most hours grew berries as a main crop, so the average is likely high for a village garden of roots, cabbage and potatoes. Six farms, not a random sample.",
+    "sources": ["hendrickson2005grower"],
+    "date": "2005-10"
+  },
+  {
+    "id": "labour_hen_hours_per_year",
+    "value": 3.0,
+    "low": 2.4,
+    "high": null,
+    "unit": "hours/hen/year",
+    "kind": "estimate",
+    "note": "Penn State's 2020 sample budget for a 50-hen brown egg flock kept to 70 weeks of age budgets 120 hours of maintenance and 30 of collecting and packaging eggs: 150 hours, 3.0 a hen. Its 100-hen organic budget has 180 and 60: 240 hours, 2.4 a hen (low). Each budget covers one flock's laying life, taken here as a year's work. Packaging eggs for sale is in the hours; a village eating its own eggs does less of it.",
+    "sources": ["psu2023poultry"],
+    "date": "2020"
+  },
+  {
+    "id": "labour_dairy_goat_hours_per_doe_year",
+    "value": 15,
+    "low": null,
+    "high": null,
+    "unit": "hours/doe/year",
+    "kind": "estimate",
+    "note": "Penn State's sample dairy goat budget, per doe a year for a 50-doe herd milked ten months: 15 hours of family and hired labour, the same as its initial resource requirements (15 hours x 50 does = 750 hours). A herd of a few does probably takes more time per doe than a 50-doe dairy (an assumption, not measured), so this is a floor for a village herd.",
+    "sources": ["psu2022dairygoat"],
+    "date": "2021"
+  },
+  {
+    "id": "labour_firewood_processing_min_per_m3",
+    "value": 43.5,
+    "low": 22.2,
+    "high": 99.8,
+    "unit": "min/m3 solid wood",
+    "kind": "measured",
+    "note": "Minutes to cut firewood to length and split it, per cubic metre of solid wood on bark. Value: a chain saw and a wedge splitter, 43.5 (Granqvist 1993, in Lindroos's Table 1). Low: a blade cutter and wedge splitter, 22.2 (Swartstrom 1986, same table). High: Lindroos's own operators, aged 60 to 79, with a separate cutter and splitter on mixed logs, 39.9 + 59.9 = 99.8 (Table 7). Processing only: felling, hauling from the woodlot and stacking are not in these times.",
+    "sources": ["lindroos2008firewood"],
+    "date": "2008"
+  },
+  {
+    "id": "pws_chief_operators_min",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "certified chief operators",
+    "kind": "spec",
+    "note": "Missouri, 10 CSR 60-14.010(4)(A): the owner of a community public water system places each treatment facility and distribution system under the responsible charge of a chief operator certified at or above its classification; (4)(A)6 also requires a standby replacement chief operator available at all times, such as a second employee certified at that level, a mutual assistance agreement with a neighbouring system, or a pre-arranged contract operator. A contract operator may serve as chief operator under a written agreement ((4)(F)). Table 1 classes filtration, slow sand included, as a Class C treatment facility, and Table 2 classes a distribution system serving up to 3,300 people with hypochlorite as its only treatment as DS I.",
+    "sources": ["mo2019csr6014"],
+    "date": "2019-01"
+  },
+  {
+    "id": "pws_operator_class_c_experience_years",
+    "value": 1.5,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "Missouri, 10 CSR 60-14.020 Table 1: a Class C water treatment certificate needs one and a half years of water treatment facility operating experience, of which one year may be equivalent experience from education or closely related work.",
+    "sources": ["mo2019csr6014"],
+    "date": "2019-01"
+  }
+]

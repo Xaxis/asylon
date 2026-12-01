@@ -277,6 +277,27 @@ It records the last run of every non-malleable spending path of every contract i
 does not cover. Rerun it and commit the file whenever a policy changes. The contract lab page
 (`/treasury/lab`) prints its numbers.
 
+## Skills: `data/skills.json` and `data/derived/skills.json`
+
+`data/skills.json` is the catalog members rate themselves against (ids are stored in the portal, so
+keep them stable). Each group names the roadmap phase its skills are first needed in and why; a skill
+may name an earlier `phase` with its `phase_why`, and a `not_counted` reason where the catalog's
+general `not_counted` is not the whole story. No numbers go here.
+
+```json
+{ "id": "law", "label": "Law", "why": "Entities, land, contracts, and staying lawful.",
+  "phase": "1", "phase_why": "Why it is needed that early.", "not_counted": "Why no number is given." }
+```
+
+`scripts/build-skills.ts` runs `skillMatrix` (`model/src/skills.ts`) over the chosen region's plans
+in `data/derived/plan.json` and writes `data/derived/skills.json`: `sizes`, `phases`, `groups`, and
+one entry in `rows` per skill, in catalog order, with `basis` (`plan`, `labour`, `law` or
+`not-counted`), `level` (2 or 3, null when not counted), `text` (where the number comes from),
+`inputs` and their `sources`, `quantities` read from the plan, `phase` and `phase_why`, and `cells`,
+one per size: `count` (whole members at level 2 or 3, or null: needed, not counted), `low`, `high`,
+`hours` for a labour basis, and a `note`. A skill gets a count only from a plan quantity, sourced
+hours (`data/inputs/skills.json`) or a law; never from a number typed into the catalog.
+
 ## Decisions: `data/decisions/<track>.json`
 
 The plan's main recommendations, each as last re-examined. One file per research track, each an

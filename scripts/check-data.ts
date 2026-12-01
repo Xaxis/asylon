@@ -390,6 +390,90 @@ if (order.some((i) => i < 0) || order.some((i, k) => k > 0 && i < (order[k - 1] 
 for (const t of money?.terms ?? [])
   if (!text(t.term) || !text(t.means)) fail("data/money.json terms", "a term needs its meaning");
 
+// Skills matrix -----------------------------------------------------------------------------------
+// data/skills.json is the catalog; data/derived/skills.json is what scripts/build-skills.ts made of
+// it (model/src/skills.ts). Every skill has one row with a cell for each plan size, a count that is a
+// whole number or null, a basis the page can explain and a phase on the roadmap; every source a row
+// names exists.
+
+{
+  type Skill = {
+    id?: unknown;
+    label?: unknown;
+    why?: unknown;
+    phase?: unknown;
+    phase_why?: unknown;
+  };
+  type Group = Skill & { skills?: (Skill & { not_counted?: unknown })[] };
+  const roadmapPhases = new Set(
+    ((readJson(join(ROOT, "data/roadmap.json")) as { phases?: { id: string }[] }).phases ?? []).map(
+      (p) => p.id,
+    ),
+  );
+  const catalog = readJson(join(ROOT, "data/skills.json")) as {
+    not_counted?: unknown;
+    groups?: Group[];
+  };
+  const order: string[] = [];
+  if (!text(catalog.not_counted)) fail("data/skills.json", "no general not_counted reason");
+  for (const g of catalog.groups ?? []) {
+    const where = `data/skills.json ${String(g.id)}`;
+    if (!text(g.id) || !text(g.label)) fail(where, "a group needs an id and a label");
+    if (!roadmapPhases.has(String(g.phase)) || !text(g.phase_why))
+      fail(where, "a group needs a roadmap phase and why");
+    for (const s of g.skills ?? []) {
+      const at = `data/skills.json ${String(s.id)}`;
+      if (!text(s.id) || !text(s.label) || !text(s.why)) fail(at, "a skill needs id, label, why");
+      if (order.includes(String(s.id))) fail(at, "duplicate skill id");
+      order.push(String(s.id));
+      if (s.phase !== undefined && (!roadmapPhases.has(String(s.phase)) || !text(s.phase_why)))
+        fail(at, "a skill's own phase must be on the roadmap and say why");
+      if (s.not_counted !== undefined && !text(s.not_counted)) fail(at, "empty not_counted");
+    }
+  }
+  const derived = join(ROOT, "data/derived/skills.json");
+  const where = "data/derived/skills.json";
+  if (!existsSync(derived)) fail(where, "missing; run node scripts/build-skills.ts");
+  else {
+    const d = readJson(derived) as {
+      sizes?: number[];
+      rows?: {
+        id: string;
+        basis: string;
+        level: unknown;
+        text: unknown;
+        phase: unknown;
+        phase_why: unknown;
+        sources?: string[];
+        cells?: { people: number; count: unknown; low: unknown; high: unknown }[];
+      }[];
+    };
+    const rows = d.rows ?? [];
+    if (rows.map((r) => r.id).join() !== order.join())
+      fail(where, "rows do not match data/skills.json; rerun node scripts/build-skills.ts");
+    const BASES = new Set(["plan", "labour", "law", "not-counted"]);
+    const whole = (v: unknown) => v === null || (Number.isInteger(v) && (v as number) >= 0);
+    for (const r of rows) {
+      const at = `${where} ${r.id}`;
+      if (!BASES.has(r.basis)) fail(at, `basis ${r.basis}`);
+      if (!text(r.text)) fail(at, "no text saying where the number comes from");
+      if (!roadmapPhases.has(String(r.phase)) || !text(r.phase_why)) fail(at, "phase");
+      const cells = r.cells ?? [];
+      if (cells.map((c) => c.people).join() !== (d.sizes ?? []).join())
+        fail(at, "needs one cell for each plan size");
+      for (const c of cells)
+        if (!whole(c.count) || !whole(c.low) || !whole(c.high))
+          fail(at, `the count at ${c.people} is not a whole number or null`);
+      if (r.basis === "not-counted") {
+        if (r.level !== null || cells.some((c) => c.count !== null))
+          fail(at, "not counted, yet has a level or a count");
+      } else if (!(r.level === 2 || r.level === 3) || cells.every((c) => c.count === null))
+        fail(at, "counted, yet has no level or no count at any size");
+      for (const k of r.sources ?? []) if (!sources.has(k)) fail(at, `unknown source ${k}`);
+    }
+  }
+}
+
 // -------------------------------------------------------------------------------------------------
 
 const unused = [...sources.keys()].filter((k) => !cited.has(k));
