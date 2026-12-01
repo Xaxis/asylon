@@ -763,17 +763,18 @@ table.data th.r {
   color: var(--ink-2);
   white-space: nowrap;
 }
-.tag.defend {
-  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
-  color: var(--accent-ink);
+/* What a village can do, wherever it shows: a dot in the level's colour, the words in ink. */
+.tag:is(.defend, .soften, .cannot) {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--level) 55%, var(--rule));
 }
-.tag.soften {
-  border-color: color-mix(in srgb, var(--earth) 60%, transparent);
-  color: var(--earth);
-}
-.tag.cannot {
-  border-color: color-mix(in srgb, var(--signal) 60%, transparent);
-  color: var(--signal);
+.tag:is(.defend, .soften, .cannot)::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--level);
 }
 
 .note {
@@ -1515,11 +1516,112 @@ tr.is-withdrawn td:last-child {
   text-decoration: none;
 }
 
-/* Threat matrix -------------------------------------------------------------------------------- */
-/* The sequential ramp (--d0 faint to --d3 strong), shared by the threat matrix and the site map:
-   one hue, light to dark in light mode and dark to light in dark mode, each validated against its
-   own surface (adjacent steps CVD dE >= 14, normal-vision dE >= 15.9). The
-   fill shape carries the same levels, so colour never works alone, and the table repeats it all. */
+/* What a village can do ------------------------------------------------------------------------- */
+/* One variable, one colour set, everywhere it shows: the threat chart's marks, Home's bar, the
+   legends, tags and limit notes. Three levels in the threat data's own words: it can defend
+   (green), it can only soften (ochre), it cannot touch (brick, the strongest mark, because it is
+   the limit that matters most). Each mode is stepped for its own surface and checked with the
+   dataviz validator as an all-pairs set (any two can sit side by side): light on #f9f7f2, worst
+   CVD dE 9.9, normal-vision dE 16.1; dark on #151a18, worst CVD dE 10.2, normal-vision dE 15.2;
+   every mark at least 3:1 on both page surfaces. "Fully defends" shares the defend colour and
+   adds a ring, and every use pairs the colour with its words. */
+:root {
+  --can-defend: #499971;
+  --can-soften: #ae6700;
+  --cannot-touch: #8c2e23;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --can-defend: #55a57d;
+    --can-soften: #c0851f;
+    --cannot-touch: #c04637;
+  }
+}
+:root[data-theme="dark"] {
+  --can-defend: #55a57d;
+  --can-soften: #c0851f;
+  --cannot-touch: #c04637;
+}
+.defend {
+  --level: var(--can-defend);
+}
+.soften {
+  --level: var(--can-soften);
+}
+.cannot {
+  --level: var(--cannot-touch);
+}
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--level, var(--ink-3));
+}
+.swatch.full {
+  box-shadow:
+    0 0 0 2px var(--bg-raised),
+    0 0 0 3.5px var(--level);
+}
+.level-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+.level-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.level-legend .level-n {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* The same legend as figures: the count large above each swatch and its words. */
+.level-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--space-4);
+}
+.level-figures li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  column-gap: var(--space-2);
+  font-size: var(--step-0);
+  color: var(--ink-2);
+}
+.level-figures .level-n {
+  grid-column: 1 / -1;
+  order: -1;
+  margin-bottom: var(--space-2);
+  font: 300 clamp(2.6rem, 2rem + 2vw, 3.8rem) / 1 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+/* A thin segmented bar: one whole, its parts in the legend's colours, no text on it. */
+.level-bar {
+  display: flex;
+  gap: 2px;
+  height: 0.5rem;
+  margin-top: var(--space-5);
+}
+.level-seg {
+  min-width: 0.5rem;
+  border-radius: 999px;
+  background: var(--level);
+}
+
+/* The sequential ramp (--d0 faint to --d3 strong), for magnitudes: the site map's rank and the
+   roadmap's bars. One hue, light to dark in light mode and dark to light in dark mode, each
+   validated against its own surface (adjacent steps CVD dE >= 14, normal-vision dE >= 15.9). */
 
 :root {
   --d0: #c4e0b9;
@@ -1794,14 +1896,8 @@ tr.is-withdrawn td:last-child {
   border-left: 2px solid var(--rule-strong);
   padding: 0.1rem 0 0.1rem 1rem;
 }
-.limit.defend {
-  border-color: var(--accent);
-}
-.limit.soften {
-  border-color: var(--earth);
-}
-.limit.cannot {
-  border-color: var(--signal);
+.limit:is(.defend, .soften, .cannot) {
+  border-color: var(--level);
 }
 .limit p {
   margin: 0.4rem 0 0;
@@ -2681,37 +2777,6 @@ tr.is-withdrawn td:last-child {
 .question p.muted {
   margin: 0;
 }
-.defense-bar {
-  margin: 0;
-}
-.defense-track {
-  display: flex;
-  gap: 2px;
-  height: 1.4rem;
-  max-width: 46rem;
-}
-.defense-seg {
-  border-radius: 4px;
-  min-width: 4px;
-}
-.defense-seg.d0,
-.swatch.d0 {
-  background: var(--d0);
-  outline: 1px solid var(--ink-3);
-  outline-offset: -1px;
-}
-.defense-seg.d1,
-.swatch.d1 {
-  background: var(--d1);
-}
-.defense-seg.d2,
-.swatch.d2 {
-  background: var(--d2);
-}
-.defense-seg.d3,
-.swatch.d3 {
-  background: var(--d3);
-}
 .defense-legend {
   display: flex;
   flex-wrap: wrap;
@@ -2720,13 +2785,13 @@ tr.is-withdrawn td:last-child {
   font-size: 0.85rem;
   color: var(--ink-2);
 }
-.swatch {
-  display: inline-block;
-  width: 0.8rem;
-  height: 0.8rem;
+/* The roadmap's legend keys are bars, so square. */
+.swatch.d2,
+.swatch.rm-swatch-range {
   border-radius: 3px;
-  margin-right: 0.35rem;
-  vertical-align: -0.05em;
+}
+.swatch.d2 {
+  background: var(--d2);
 }
 .leaders {
   list-style: none;
@@ -3533,32 +3598,15 @@ a.question:hover .q-go {
   align-items: center;
 }
 .limits-panel {
+  margin: 0;
   background: var(--bg-raised);
   border: 1px solid var(--rule);
   border-radius: calc(var(--radius) * 2);
   padding: clamp(1.25rem, 3vw, 2rem);
   box-shadow: var(--shadow);
 }
-.limits-nums {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0 0 1.25rem;
-}
-.limits-nums div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-}
-.limits-nums dd {
-  margin: 0;
-  font: 300 clamp(2.6rem, 2rem + 2vw, 3.8rem) / 1 var(--serif);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-.limits-nums dt {
-  margin-top: 0.35rem;
-  font-size: 0.85rem;
-  color: var(--ink-2);
+.limits-panel figcaption {
+  margin-bottom: var(--space-4);
 }
 .trust-band {
   background: var(--bg-raised);

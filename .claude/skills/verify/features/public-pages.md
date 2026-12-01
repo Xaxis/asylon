@@ -53,4 +53,5 @@ Proves it when: every line is `200`; Home shows `Chosen · Eastern North America
 - The 3D scenes load three.js only in the browser and add `ready` to their canvas when drawn; with no WebGL they stay hidden and the page still reads. SwiftShader is slow: keep scene geometry light, or the screenshot times out.
 - Numbers in prose are read from `data/` or the model. If a page shows a number that is in neither, that is a bug, not a typo.
 - `pnpm check:text` fails on any em or en dash, including in recipes and comments.
+- What a village can do about a threat has one vocabulary (the threat data's: Largely defends, Can soften, Cannot touch, and Fully defends once any threat has it) and one colour set, `--can-defend`, `--can-soften` and `--cannot-touch` in `globals.css`, checked with the dataviz validator for both modes. Home's panel, the threat chart, `.tag` and `.limit` all read them; `components/VillageLevels.tsx` is the shared legend and bar, and a level with no threats is left out of every legend.
 - React separates text from values with `<!-- -->` in server HTML; strip it (`sed 's/<!-- -->//g'`) before grepping for a sentence with a number in it.

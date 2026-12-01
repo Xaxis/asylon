@@ -3,6 +3,7 @@ import { GlobeCanvas } from "@/components/GlobeCanvas";
 import { HomeCost } from "@/components/HomeCost";
 import { SealDiagram } from "@/components/SealDiagram";
 import { VillageCanvas } from "@/components/VillageCanvas";
+import { LevelBar, LevelLegend } from "@/components/VillageLevels";
 import { choice } from "@/lib/choice";
 import { GROUPS, globeRegions, siteData } from "@/lib/location";
 import { villageSizes } from "@/lib/parcel";
@@ -47,6 +48,8 @@ export default function Home() {
   const data = siteData();
   const levels = [3, 2, 1, 0].map((level) => ({
     level,
+    label: DEFENSIBILITY[level]?.short ?? "",
+    tag: DEFENSIBILITY[level]?.tag ?? "",
     n: all.filter((t) => t.defensibility.level === level).length,
   }));
   const plan = choice();
@@ -186,45 +189,18 @@ export default function Home() {
               <Link href="/threats">See every threat, its odds and its limits</Link>
             </p>
           </div>
-          <figure className="defense-bar limits-panel">
-            <dl className="limits-nums">
-              {[
-                { n: (levels[0]?.n ?? 0) + (levels[1]?.n ?? 0), label: "protected", cls: "d2" },
-                { n: levels[2]?.n ?? 0, label: "softened", cls: "d1" },
-                { n: levels[3]?.n ?? 0, label: "beyond reach", cls: "d0" },
-              ].map((k) => (
-                <div key={k.label}>
-                  <dt>
-                    <span className={`swatch ${k.cls}`} aria-hidden="true" />
-                    {k.label}
-                  </dt>
-                  <dd>{k.n}</dd>
-                </div>
-              ))}
-            </dl>
-            <div
-              className="defense-track"
-              role="img"
-              aria-label={levels.map((l) => `${DEFENSIBILITY[l.level]?.short}: ${l.n}`).join(", ")}
-            >
-              {levels.map((l) =>
-                l.n ? (
-                  <span
-                    key={l.level}
-                    className={`defense-seg d${l.level}`}
-                    style={{ flexGrow: l.n }}
-                  />
-                ) : null,
-              )}
-            </div>
-            <figcaption className="defense-legend">
-              {levels.map((l) => (
-                <span key={l.level} className="tm-key">
-                  <span className={`swatch d${l.level}`} aria-hidden="true" />
-                  {DEFENSIBILITY[l.level]?.short} ({l.n})
-                </span>
-              ))}
+          <figure className="limits-panel">
+            <figcaption className="label">
+              What a village can do, of {all.length} threats
             </figcaption>
+            <LevelLegend levels={levels} className="level-figures" />
+            <LevelBar
+              levels={levels}
+              label={levels
+                .filter((l) => l.n > 0)
+                .map((l) => `${l.label}: ${l.n}`)
+                .join(", ")}
+            />
           </figure>
         </div>
       </section>
