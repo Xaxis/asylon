@@ -4,7 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./admin.module.css";
 
-const ITEMS = [{ href: "/members/admin", label: "Overview" }];
+const ITEMS = [
+  { href: "/members/admin", label: "Overview" },
+  { href: "/members/admin/documents", label: "Documents" },
+];
 
 export function AdminNav() {
   const path = usePathname();

@@ -3,8 +3,30 @@
  * makes goes through its own server action, which checks the admin and writes the audit log.
  */
 import "server-only";
-import { pg } from "./db";
+import { ROOT } from "@/lib/repo";
+import { pg, withClient } from "./db";
+import { publishedVersions, type RegisterFile, readRegister } from "./documents";
 import { env } from "./env";
+
+/** A version in agreements/ and what the database holds of it. */
+export type DocState =
+  | { state: "published"; at: Date }
+  | { state: "unpublished" }
+  // Published, but the file no longer hashes the same: publishing stops until it is a new version.
+  | { state: "changed"; at: Date; published: string };
+
+/** Every version in agreements/, with what the database holds of it. */
+export async function register(): Promise<(RegisterFile & DocState)[]> {
+  const files = readRegister(ROOT);
+  const held = await withClient((c) => publishedVersions(c));
+  return files.map((f) => {
+    const h = held.get(`${f.id}@${f.version}`);
+    if (!h) return { ...f, state: "unpublished" };
+    if (h.sha256 !== f.sha256)
+      return { ...f, state: "changed", at: h.published_at, published: h.sha256 };
+    return { ...f, state: "published", at: h.published_at };
+  });
+}
 
 export interface Overview {
   members: { total: number; week: number; month: number; byStage: Record<string, number> };

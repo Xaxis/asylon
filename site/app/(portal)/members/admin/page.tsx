@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Fragment } from "react";
 import { TableScroll } from "@/components/TableScroll";
 import { SITE } from "@/lib/site";
 import { STAGES } from "@/lib/stages";
-import { overview } from "@/server/admin";
+import { overview, register } from "@/server/admin";
 import { requireAdmin } from "@/server/auth/viewer";
 import { formatAmount } from "@/server/pledges";
 import styles from "./admin.module.css";
@@ -23,8 +24,10 @@ const plural = (x: number, one: string, many = `${one}s`) => `${n(x)} ${x === 1 
 
 export default async function Admin() {
   await requireAdmin();
-  const o = await overview();
+  const [o, docs] = await Promise.all([overview(), register()]);
   const l = o.ledger;
+  const unpublished = docs.filter((d) => d.state === "unpublished");
+  const changed = docs.filter((d) => d.state === "changed");
   return (
     <>
       <header>
@@ -87,6 +90,18 @@ export default async function Admin() {
           <p style={{ margin: 0 }}>
             {plural(o.keys.keys, "Bitcoin key")} proven, by {plural(o.keys.members, "member")}.
           </p>
+          <p style={{ margin: 0 }} data-unpublished={unpublished.length}>
+            {unpublished.length
+              ? `Not yet published: ${unpublished.map((d) => `${d.id} v${d.version}`).join(", ")}. `
+              : "Every version in agreements/ is published. "}
+            <Link href="/members/admin/documents">Documents</Link>
+          </p>
+          {changed.length ? (
+            <p className="form-error" style={{ margin: 0 }}>
+              Changed after publishing: {changed.map((d) => `${d.id} v${d.version}`).join(", ")}.
+              Publishing stops until each is restored.
+            </p>
+          ) : null}
         </section>
 
         <section className="panel stack" aria-labelledby="pledges">

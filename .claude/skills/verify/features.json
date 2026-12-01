@@ -396,6 +396,14 @@
       "tests": []
     },
     {
+      "id": "page:/members/admin/documents",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/documents/page.tsx",
+      "reach": "http://localhost:4610/members/admin/documents",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "page:/members/agreements",
       "kind": "page",
       "entry": "site/app/(portal)/members/agreements/page.tsx",
