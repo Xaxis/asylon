@@ -239,7 +239,7 @@ which item ids a member has done, so an id is never renamed or reused.
 ```json
 {
   "note": "The page's lede. {start} and {goal} are filled in with the target in words.",
-  "target": { "start_days": 14, "goal_days": 90, "why": "Why these, citing as it goes [@key]." },
+  "target": { "start_days": 14, "goal_days": 90, "why": "Why these, citing as it goes [@key].", "sources": ["key"] },
   "groups": [
     {
       "id": "home",
@@ -276,6 +276,8 @@ which item ids a member has done, so an id is never renamed or reused.
 
 - **target**: `start_days`, the stock a household has this month; `goal_days`, the stock it works up
   to. Whole days, start no longer than goal. Every page that states the target reads it from here.
+  `why` says where the days come from and which part is the project's own choice; `sources` names
+  the sources that ground them, each cited in `why`, so a page that states the target can cite them.
 - **when**: `month` (this month), `quarter` (within three months) or `year` (this year). The page
   lists items in that order and totals each.
 - **lines**: what to have. `amount` is per person or per household (`per`); a number is a whole

@@ -1,5 +1,38 @@
 [
   {
+    "id": "pandemic_supply_weeks_min",
+    "value": 2,
+    "low": null,
+    "high": null,
+    "unit": "weeks",
+    "kind": "spec",
+    "note": "CDC 2007 pandemic mitigation guidance (since superseded), on Americans abroad: in areas with potentially limited water and food availability, maintain supplies of food and water to last at least two and as long as 12 weeks. This is the least. Read from an Internet Archive capture of the guidance PDF (2024-10-09).",
+    "sources": ["cdc2007mitigation"],
+    "date": "2007-02"
+  },
+  {
+    "id": "pandemic_supply_weeks_max",
+    "value": 12,
+    "low": null,
+    "high": null,
+    "unit": "weeks",
+    "kind": "spec",
+    "note": "The same CDC 2007 passage: supplies of food and water to last at least two and as long as 12 weeks. This is the most.",
+    "sources": ["cdc2007mitigation"],
+    "date": "2007-02"
+  },
+  {
+    "id": "pandemic_measures_weeks",
+    "value": 12,
+    "low": null,
+    "high": null,
+    "unit": "weeks",
+    "kind": "spec",
+    "note": "CDC 2007: communities should be prepared to maintain school dismissal, childcare closure and social distancing for up to 12 weeks in a Category 4 or 5 pandemic, because a mitigated wave may be lower but longer than the 6 to 8 weeks a wave may average in one community.",
+    "sources": ["cdc2007mitigation"],
+    "date": "2007-02"
+  },
+  {
     "id": "household_water_gal_per_person_day",
     "value": 1,
     "low": 1,

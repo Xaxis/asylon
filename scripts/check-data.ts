@@ -277,6 +277,14 @@ for (const file of walk(join(ROOT, "data/inputs"), ".json")) {
   tokens(where, p.note);
   tokens(where, t.why, true);
   cites(where, t.why);
+  // The target's days are a choice other pages state, so it names the sources that ground it,
+  // and its why cites each of them.
+  const grounds = Array.isArray(t.sources) ? (t.sources as unknown[]) : [];
+  if (!grounds.length) fail(where, "target names no sources");
+  for (const k of grounds)
+    if (!sources.has(String(k))) fail(where, `target source ${String(k)} is unknown`);
+    else if (!String(t.why).includes(`@${String(k)}`))
+      fail(where, `target source ${String(k)} is not cited in its why`);
   const guides = new Set<string>();
   for (const g of p.household ?? []) {
     const w = `${where} household ${g.id}`;

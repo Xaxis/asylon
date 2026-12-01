@@ -3,7 +3,8 @@
   "target": {
     "start_days": 14,
     "goal_days": 90,
-    "why": "Ready.gov asks every household for at least several days of water and food [@readygov2026water; @readygov2026kit]. The plan starts at {start}, a stock a household can gather this month, and works toward {goal}. That is longer than a pandemic wave usually lasts in one community, about {in:pandemic_wave_weeks} weeks in CDC's planning [@cdc2007mitigation], so a household that can stay home that long can let a wave pass by."
+    "why": "Ready.gov asks every household to keep at least several days of water and food [@readygov2026water; @readygov2026kit]. CDC's 2007 pandemic planning, since replaced, asked more. Where food and water might run short, it asked Americans abroad to keep enough for at least {in:pandemic_supply_weeks_min} and as long as {in:pandemic_supply_weeks_max} weeks. It asked communities to be ready to keep schools closed and people apart for up to {in:pandemic_measures_weeks} weeks in a severe pandemic, though a wave may pass a community in about {in:pandemic_wave_weeks} weeks [@cdc2007mitigation]. So the plan starts at {start}, CDC's least, a stock a household can gather this month. The goal of {goal} is this project's own: CDC's longest, rounded up to a season.",
+    "sources": ["readygov2026water", "readygov2026kit", "cdc2007mitigation"]
   },
   "groups": [
     {
