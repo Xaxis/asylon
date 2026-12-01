@@ -4,12 +4,12 @@
  * free of I/O: data/pathway.json is parsed here by the site and by scripts/check-data.ts alike, and
  * every function takes what it needs as arguments, so the tests can hold it to its word.
  *
- * Admission rests on the same written criteria for everyone (CRITERIA, research/legal-governance.md
- * 6.7): nothing here scores, ranks or compares people.
+ * Admission rests on the same written criteria for everyone (CRITERIA), the conditions that follow
+ * from what the village is for (law-fair-housing in data/decisions/legal.json): nothing here scores,
+ * ranks or compares people, and nothing asks what anyone believes or what they own beyond the share.
  */
 import { z } from "zod";
 import {
-  CAPITAL,
   CRITERION_IDS,
   type Criterion,
   RELOCATE,
@@ -46,10 +46,11 @@ export const AVAILABILITY = {
   not_yet: "Not yet",
 } as const;
 
+/** How a household would meet the share at cost: paying it, or the mutual aid work valued into it. */
 export const MEANS = {
-  pay: "We could pay them",
-  work: "We would ask to work them off",
-  mix: "Partly paid, partly worked off",
+  pay: "We could pay it",
+  work: "We would pay it with mutual aid work",
+  mix: "Partly paid, partly in mutual aid work",
   unsure: "Not sure yet",
 } as const;
 
@@ -59,10 +60,11 @@ const keysOf = <T extends Record<string, string>>(o: T) =>
 /**
  * What an application asks, parsed at the edge: a form that does not match is refused whole, with
  * the first problem in words. data/pathway.json words each question; this says what it accepts.
+ * Only what the criteria need: no question asks for wealth beyond the share, or tests a belief.
  */
 export const Answers = z.strictObject({
   charter_accept: z.literal(true, {
-    error: "Accept the charter as the basis for founding, or apply once you can.",
+    error: "Accept the charter's rules as the basis for founding, or apply once you can.",
   }),
   charter_questions: said("Your questions about the charter", 0, 2000, ""),
   hours_per_month: z.coerce
@@ -78,13 +80,12 @@ export const Answers = z.strictObject({
     "Say a little more about what you have done and could take on: a few sentences.",
   ),
   skills_note: said(
-    "What you bring",
+    "The work you could do",
     20,
     2000,
-    "Say a little more about what you bring or would learn.",
+    "Say a little more about the work you could do or would learn.",
   ),
-  means: z.enum(keysOf(MEANS), "Say how your household would meet the share and dues."),
-  capital_band: z.enum(keysOf(CAPITAL), "Choose a band, or rather not say."),
+  means: z.enum(keysOf(MEANS), "Say how your household would meet the share."),
   relocate_window: z.enum(keysOf(RELOCATE), "Say when your household could move."),
   anything_else: said("Anything else", 0, 2000, ""),
 });
@@ -158,6 +159,8 @@ export const PathwayFile = z
     kind: z.literal("design"),
     note: prose,
     fairness: Cited,
+    who_decides: Cited,
+    never: Cited,
     accommodation: Cited,
     cooling_days: z.number().int().min(1).max(3650),
     cooling_why: prose,
@@ -210,7 +213,7 @@ export const PathwayFile = z
       if (asked.filter((a) => a === id).length !== 1)
         issue(`question ${id} must be worded exactly once`, ["questions"]);
     // A cited text lists exactly the sources it cites.
-    for (const key of ["fairness", "accommodation"] as const) {
+    for (const key of ["fairness", "who_decides", "never", "accommodation"] as const) {
       const cited = [...new Set([...p[key].text.matchAll(CITE)].map((m) => m[1] as string))];
       const listed = p[key].sources;
       if (cited.sort().join() !== [...new Set(listed)].sort().join())
@@ -325,11 +328,21 @@ export const asStage = (stage: string) => `a ${stageOf(stage).label.toLowerCase(
 export const applyFor = (to: string) =>
   to === "founding" ? `be ${asStage(to)}` : `become ${asStage(to)}`;
 
+/**
+ * What an accepted application gives, in words. Before the co-operative exists the stewards accept
+ * people into the founding group only: membership of the co-operative is its elected board's to
+ * decide once it is formed (law-fair-housing), so nothing here says anyone is admitted to it.
+ */
+export const acceptance = (to: string) =>
+  to === "founding"
+    ? "accepted into the founding circle, and recommended for membership when the co-operative is formed"
+    : `accepted as ${asStage(to)}`;
+
 /** What each status reads as, to the applicant and to the stewards. */
 export const STATUS_LABEL: Record<Status, string> = {
   pending: "With the stewards",
   more_info: "The stewards asked for more",
-  approved: "Approved",
+  approved: "Accepted",
   declined: "Declined",
   withdrawn: "Withdrawn",
 };
@@ -337,8 +350,9 @@ export const STATUS_LABEL: Record<Status, string> = {
 export type Move = "ask" | "answer" | "approve" | "decline" | "withdraw";
 
 /**
- * The state machine. The stewards ask, approve or decline; the applicant answers or withdraws.
- * Approved, declined and withdrawn are final: a new application starts afresh.
+ * The state machine. The stewards ask, accept ("approve") or decline; the applicant answers or
+ * withdraws. Accepted, declined and withdrawn are final: a new application starts afresh, and asking
+ * for a decline to be reconsidered is a new application too (canReconsider).
  */
 export const MOVES: Record<Status, Partial<Record<Move, Status>>> = {
   pending: { ask: "more_info", approve: "approved", decline: "declined", withdraw: "withdrawn" },
@@ -408,6 +422,8 @@ export interface PastApplication {
   stage: string;
   status: Status;
   decided_at: Date | null;
+  /** Set when it asked the stewards to reconsider a decline: its own decline adds no wait. */
+  reconsiders?: string | null;
 }
 
 export type ApplyCheck =
@@ -421,6 +437,28 @@ export type ApplyCheck =
 /** When a declined application's cooling period ends. */
 export const coolingEnds = (p: Pathway, decidedAt: Date) =>
   new Date(decidedAt.getTime() + p.cooling_days * 86_400_000);
+
+export type ReconsiderCheck =
+  | { ok: true; until: Date }
+  /** status: only a decline can be reconsidered; once: it has been, or is itself a reconsidering;
+   * passed: the cooling period is over, so applying again is the way. */
+  | { ok: false; why: "status" | "once" | "passed" };
+
+/**
+ * Whether the applicant may ask the stewards to look again at a decline: once for each decline, and
+ * only while its cooling period lasts. A decline of a reconsidering is final until the period ends.
+ */
+export function canReconsider(
+  p: Pathway,
+  app: { status: Status; decided_at: Date | null; reconsiders: string | null },
+  askedBefore: boolean,
+  now: Date,
+): ReconsiderCheck {
+  if (app.status !== "declined" || !app.decided_at) return { ok: false, why: "status" };
+  if (app.reconsiders !== null || askedBefore) return { ok: false, why: "once" };
+  const until = coolingEnds(p, app.decided_at);
+  return now < until ? { ok: true, until } : { ok: false, why: "passed" };
+}
 
 /**
  * Whether a person may apply now, and for what: only for the stage after their own, only when its
@@ -437,8 +475,9 @@ export function canApply(
   if (at.applications.some((a) => isOpen(a.status))) return { ok: false, why: "open", to };
   const missing = stageQuests(p, at.stage, at.evidence).filter((q) => !q.done);
   if (missing.length) return { ok: false, why: "steps", to, missing };
+  // A reconsidering that is declined too waits only as long as the decline it asked about.
   const declined = at.applications
-    .filter((a) => a.stage === to && a.status === "declined" && a.decided_at)
+    .filter((a) => a.stage === to && a.status === "declined" && a.decided_at && !a.reconsiders)
     .map((a) => coolingEnds(p, a.decided_at as Date))
     .sort((a, b) => b.getTime() - a.getTime())[0];
   if (declined && at.now < declined) return { ok: false, why: "cooling", to, until: declined };

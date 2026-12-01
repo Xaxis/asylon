@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { type AnswerDefaults, AnswerFields } from "@/components/portal/AnswerFields";
 import { QuestList, StatusTag, Thread } from "@/components/portal/Path";
-import { applyFor, coolingEnds, isOpen, stepOf } from "@/lib/pathway";
+import { acceptance, applyFor, coolingEnds, isOpen, stepOf } from "@/lib/pathway";
 import { pathway } from "@/lib/pathway-data";
 import { CRITERIA, stageOf } from "@/lib/stages";
 import { standing } from "@/server/applications";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
-import { apply, reply, withdrawIt } from "./actions";
+import { apply, reconsiderIt, reply, withdrawIt } from "./actions";
 
 export const metadata: Metadata = { title: "Application" };
 export const dynamic = "force-dynamic";
@@ -20,6 +20,7 @@ const SAID = {
   sent: "Sent. Your application is with the stewards. They answer here and by email.",
   answered: "Sent. Your answer is with the stewards.",
   withdrawn: "Withdrawn. You can apply again whenever you are ready.",
+  reconsider: "Sent. The stewards will look at their decision again, and answer here and by email.",
 } as const;
 
 export default async function ApplyPage({
@@ -29,7 +30,7 @@ export default async function ApplyPage({
 }) {
   const viewer = await requireViewer();
   const [st, q] = await Promise.all([standing(viewer.memberId), searchParams]);
-  const { member, check, steps, applications } = st;
+  const { member, check, steps, applications, reconsider } = st;
   const said = (Object.keys(SAID) as (keyof typeof SAID)[]).find((k) => q[k] === "1");
   const open = applications.find((a) => isOpen(a.status));
   const past = applications.filter((a) => !isOpen(a.status));
@@ -46,7 +47,6 @@ export default async function ApplyPage({
     taking_part: "",
     skills_note: "",
     means: "",
-    capital_band: member.capital_band,
     relocate_window: member.relocate_window,
     anything_else: "",
   };
@@ -63,6 +63,11 @@ export default async function ApplyPage({
           The questions follow the written criteria, the same for everyone. Only you, the stewards
           and the admin read your answers.
         </p>
+        <p className="muted">
+          Being accepted gives you a place in the founding group, not membership of the
+          co-operative, which the board its members elect decides once it is formed.{" "}
+          <Link href="/join#how">How joining works</Link> says who decides, and what never counts.
+        </p>
       </header>
 
       {said ? (
@@ -74,15 +79,16 @@ export default async function ApplyPage({
       {open ? (
         <section className="panel stack" aria-labelledby="open">
           <h2 id="open">
-            Your application to {applyFor(open.stage)} <StatusTag status={open.status} />
+            {open.reconsiders ? "Your request to reconsider: " : "Your application to "}
+            {applyFor(open.stage)} <StatusTag status={open.status} />
           </h2>
           <p className="muted" style={{ margin: 0 }}>
             Sent {day.format(open.created_at)}, from {stageOf(open.from_stage).label.toLowerCase()}.
             {open.status === "pending"
-              ? " The stewards answer by approving it, asking you something, or declining it with the criterion it rests on and a reason."
+              ? " The stewards answer by accepting it, asking you something, or declining it with the criterion it rests on and a reason."
               : " The stewards asked you something. Answer below, and change any of your answers if you like."}
           </p>
-          <Thread events={open.events} reader="applicant" />
+          <Thread events={open.events} reader="applicant" reconsidering={!!open.reconsiders} />
         </section>
       ) : null}
 
@@ -167,6 +173,27 @@ export default async function ApplyPage({
         </section>
       ) : null}
 
+      {!open && reconsider ? (
+        <ActionForm
+          action={reconsiderIt}
+          submit="Ask them to reconsider"
+          busy="Sending…"
+          className="panel stack"
+        >
+          <h2 id="reconsider">Ask the stewards to reconsider</h2>
+          <p style={{ margin: 0 }}>
+            If you think the decision misreads the criterion it names, or something it rests on has
+            changed, say why and the stewards look at it again, with your reasons beside their
+            decision. You can ask once, until {day.format(reconsider.until)}.
+          </p>
+          <input type="hidden" name="application_id" value={reconsider.id} />
+          <label className="field">
+            <span>Why it should be looked at again</span>
+            <textarea name="why" rows={5} maxLength={2000} minLength={20} required />
+          </label>
+        </ActionForm>
+      ) : null}
+
       {past.length ? (
         <section className="panel stack" aria-labelledby="earlier">
           <h2 id="earlier">Earlier applications</h2>
@@ -178,7 +205,8 @@ export default async function ApplyPage({
               data-past={a.status}
             >
               <h3 style={{ fontSize: "1.05rem", margin: 0 }}>
-                To {applyFor(a.stage)} <StatusTag status={a.status} />
+                {a.reconsiders ? "Reconsidering, to " : "To "}
+                {applyFor(a.stage)} <StatusTag status={a.status} />
               </h3>
               <p className="muted" style={{ margin: 0, fontSize: "0.9rem" }}>
                 Sent {day.format(a.created_at)}
@@ -186,9 +214,12 @@ export default async function ApplyPage({
                   ? `, decided ${day.format(a.decided_at)}`
                   : `, closed ${day.format(a.updated_at)}`}
                 {a.status === "declined" && a.decided_at
-                  ? `. You could apply again from ${day.format(coolingEnds(pathway(), a.decided_at))}.`
+                  ? `. You could apply again from ${day.format(coolingEnds(pathway(), past.find((f) => f.id === a.reconsiders)?.decided_at ?? a.decided_at))}.`
                   : "."}
               </p>
+              {a.status === "approved" ? (
+                <p style={{ margin: 0 }}>You were {acceptance(a.stage)}.</p>
+              ) : null}
               {a.criterion ? (
                 <p style={{ margin: 0 }}>The criterion it rests on: {CRITERIA[a.criterion]}.</p>
               ) : null}

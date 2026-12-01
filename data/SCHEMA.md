@@ -494,6 +494,8 @@ it (`PathwayFile`) for the site and for `check:data` alike.
   "kind": "design",
   "note": "The paragraph that opens How joining works.",
   "fairness": { "text": "Why the criteria are the same for everyone, citing [@key].", "sources": ["key"] },
+  "who_decides": { "text": "Who decides, what an acceptance gives, and how to ask again, citing [@key].", "sources": ["key"] },
+  "never": { "text": "What no decision may rest on, citing [@key].", "sources": ["key"] },
   "accommodation": { "text": "How a step is adjusted for a disability, citing [@key].", "sources": ["key"] },
   "cooling_days": 90,
   "cooling_why": "Why that long, and that it is the project's choice.",
@@ -536,9 +538,18 @@ it (`PathwayFile`) for the site and for `check:data` alike.
   `site/lib/stages.ts`. Never "fit".
 - Step `id`s and steward `mark`s are stored, so each is unique and never renamed or reused.
 - **questions** word each field of the application form (`Answers` in `site/lib/pathway.ts`)
-  exactly once, with the criterion it bears on, or `null` for a free note.
+  exactly once, with the criterion it bears on, or `null` for a free note. They ask only what the
+  lawful criteria need (`law-fair-housing` in `data/decisions/legal.json`): nothing scored on a
+  belief, and nothing about what a household owns beyond the share at cost.
+- **who_decides** says who decides before the co-operative exists (the stewards, the founder among
+  them), that an acceptance is a place in the founding group and never membership of the
+  co-operative, and that a decline can be reconsidered once. **never** lists what no decision may
+  rest on. Both show on /join and, without their citation marks, at the head of the stewards'
+  queue.
 - **cooling_days**: after a decline, the same stage can be applied for again once this many days
-  have passed. A withdrawn application waits for nothing.
+  have passed, and until then the applicant may ask the stewards, once, to reconsider it (a new
+  application naming the declined one, `reconsiders` in `asylon.applications`). A withdrawn
+  application waits for nothing.
 
 `check:data` fails on anything the parser refuses, a cited text that does not list exactly what it
 cites, and a `signed` step whose document has no `agreements/` folder.

@@ -517,3 +517,30 @@ li[data-state="later"] .stageBody h3 {
   display: grid;
   gap: var(--space-1);
 }
+.rules {
+  display: grid;
+  gap: var(--space-3);
+}
+.rules h2,
+.rules p {
+  margin: 0;
+}
+.rules ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: var(--space-1);
+}
+.reconsider {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.reconsider h4,
+.reconsider p {
+  margin: 0;
+}

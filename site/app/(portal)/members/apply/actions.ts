@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { type ActionState, failed, firstIssue } from "@/lib/action";
 import { Answers, answersFrom } from "@/lib/pathway";
-import { answer, submit, withdraw } from "@/server/applications";
+import { answer, reconsider, submit, withdraw } from "@/server/applications";
 import { requireViewer } from "@/server/auth/viewer";
 
 /** Control characters other than tab, newline and carriage return. */
@@ -49,4 +49,18 @@ export async function withdrawIt(_prev: ActionState, form: FormData): Promise<Ac
   if (!r.ok) return failed(r.message);
   revalidatePath("/members", "layout");
   redirect("/members/apply?withdrawn=1");
+}
+
+/** Asks the stewards to look again at a decline, saying why. */
+export async function reconsiderIt(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const viewer = await requireViewer();
+  const why = String(form.get("why") ?? "").trim();
+  if (why.length < 20 || why.length > 2000)
+    return failed("Say why the decision should be looked at again: a few sentences.");
+  if ([...why].some(controlChar))
+    return failed("Your reasons have characters that can't be stored.");
+  const r = await reconsider(viewer, String(form.get("application_id") ?? ""), why);
+  if (!r.ok) return failed(r.message);
+  revalidatePath("/members", "layout");
+  redirect("/members/apply?reconsider=1");
 }

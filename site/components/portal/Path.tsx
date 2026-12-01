@@ -30,7 +30,7 @@ export function StatusTag({ status }: { status: keyof typeof STATUS_LABEL }) {
  * step not yet done, or, when nothing waits on the member, what happens now.
  */
 export function NextStep({ standing }: { standing: Standing }) {
-  const { member, steps, check, applications } = standing;
+  const { member, steps, check, applications, reconsider } = standing;
   const open = applications.find((a) => isOpen(a.status));
   const missing = steps.filter((q) => !q.done);
   const done = steps.length - missing.length;
@@ -44,18 +44,21 @@ export function NextStep({ standing }: { standing: Standing }) {
     text = asked?.message ?? "They would like to know a little more before they decide.";
     action = { href: "/members/apply", label: "Answer them" };
   } else if (open) {
-    title = `Your application to ${applyFor(open.stage)} is with the stewards`;
+    title = open.reconsiders
+      ? "Your request to reconsider is with the stewards"
+      : `Your application to ${applyFor(open.stage)} is with the stewards`;
     text = `You sent it on ${day.format(open.created_at)}. They answer here and by email, and every decision names the written criterion it rests on.`;
     action = { href: "/members/apply", label: "See your application" };
   } else if (check.ok) {
     title = `You can apply to ${applyFor(check.to)}`;
     text =
-      "Every step for your stage is done. The application is short: the charter, taking part, skills, means, and when you could move.";
+      "Every step for your stage is done. The application is short: the charter's rules, taking part, the work, the share, and when you could move.";
     action = { href: "/members/apply", label: `Apply to ${applyFor(check.to)}` };
   } else if (check.why === "cooling") {
     title = `You can apply again from ${day.format(check.until)}`;
-    text =
-      "Your last application was declined, with the criterion it rested on and a reason. Your steps and records stay as they are meanwhile.";
+    text = reconsider
+      ? `Your last application was declined, with the criterion it rested on and a reason. If you think it misreads the criterion, you can ask the stewards to reconsider, once, until ${day.format(reconsider.until)}. Your steps and records stay as they are meanwhile.`
+      : "Your last application was declined, with the criterion it rested on and a reason. Your steps and records stay as they are meanwhile.";
     action = { href: "/members/apply", label: "Read the decision" };
   } else if (missing[0]) {
     const q = missing[0];
@@ -106,9 +109,12 @@ const WHEN = new Intl.DateTimeFormat("en-US", {
 export function Thread({
   events,
   reader,
+  reconsidering = false,
 }: {
   events: ApplicationEvent[];
   reader: "applicant" | "stewards";
+  /** The application asks the stewards to look again at a decline. */
+  reconsidering?: boolean;
 }) {
   const who = (e: ApplicationEvent) =>
     e.role === "applicant"
@@ -119,10 +125,10 @@ export function Thread({
         ? "The stewards"
         : e.actor;
   const what: Record<ApplicationEvent["kind"], string> = {
-    submitted: "sent the application",
+    submitted: reconsidering ? "asked the stewards to reconsider" : "sent the application",
     asked: "asked",
     answered: "answered",
-    approved: "approved it",
+    approved: "accepted it",
     declined: "declined it",
     withdrawn: "withdrew it",
   };

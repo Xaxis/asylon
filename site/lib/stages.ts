@@ -45,17 +45,21 @@ export const STAGES = [
 ] as const;
 
 /**
- * The written criteria a steward's move on someone's path must rest on, the same for everyone
- * (research/legal-governance.md 6.7): never "fit" or compatibility, which courts have rejected.
- * Recorded with every move a steward makes. db/migrations/0004_stage_criterion.sql lists the same ids.
+ * The written criteria a steward's move on someone's path must rest on, the same for everyone. They
+ * are the conditions that follow from what the village is for, which is what Uruguay's co-operative
+ * law allows, Uruguay first, and what fair housing law in the United States expects (the decision
+ * law-fair-housing in data/decisions/legal.json): its rules, the farm and community work, living
+ * there, the share at cost or the mutual aid work that pays it, and taking part. Never belief, fit
+ * or compatibility. Recorded with every move a steward makes; db/migrations/0004_stage_criterion.sql
+ * lists the same ids, which stay as they are while the words follow the law.
  */
 export const CRITERIA = {
-  charter: "Accepts the charter and its agreements",
-  participation: "Takes part as agreed: calls, Phase 0, visits, participation hours",
-  skills: "Brings, or is learning, skills the village needs",
-  means: "Can pay the share and dues, or has agreed a work-in-lieu path",
-  provisional: "The provisional year, completed or ended by either side",
-  safety: "Conduct that bears on others' safety, judged case by case",
+  charter: "Accepts the charter's rules and the co-operative's statutes, whatever their own views",
+  participation: "Takes part as agreed: calls, Phase 0, visits and the duties of membership",
+  skills: "Does, or will learn, the farm and community work the village requires",
+  means: "Can pay the share at cost, or has agreed the mutual aid work that pays it",
+  provisional: "Intends to live in the village, through a provisional year either side may end",
+  safety: "Keeps the rules of conduct where others' safety is at stake",
   request: "At the member's own request",
 } as const;
 export type Criterion = keyof typeof CRITERIA;
@@ -65,9 +69,9 @@ export const CRITERION_IDS = Object.keys(CRITERIA) as Criterion[];
 export const CRITERION_SHORT: Record<Criterion, string> = {
   charter: "The charter",
   participation: "Taking part",
-  skills: "Skills",
+  skills: "The work",
   means: "Means",
-  provisional: "The provisional year",
+  provisional: "Living there",
   safety: "Safety",
   request: "Own request",
 };

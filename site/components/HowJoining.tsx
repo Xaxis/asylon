@@ -14,7 +14,12 @@ export const ADVANCE_TEXT = {
 /** The sources the section cites, for the page's source list. */
 export function howJoiningSources(): string[] {
   const p = pathway();
-  return [...p.fairness.sources, ...p.accommodation.sources];
+  return [
+    ...p.fairness.sources,
+    ...p.who_decides.sources,
+    ...p.never.sources,
+    ...p.accommodation.sources,
+  ];
 }
 
 /**
@@ -72,13 +77,19 @@ export function HowJoining() {
           <div className="limit">
             <h3>How the stewards answer</h3>
             <p>
-              Each application is approved, answered with a question, or declined, and every
+              Each application is accepted, answered with a question, or declined, and every
               decision names the criterion it rests on, with a note you can read. After a decline
               you can apply for the same stage again once {p.cooling_days} days have passed.{" "}
               {p.cooling_why}
             </p>
             <p>
               <CitedText text={p.fairness.text} />
+            </p>
+            <p>
+              <CitedText text={p.who_decides.text} />
+            </p>
+            <p>
+              <CitedText text={p.never.text} />
             </p>
             <p>
               <CitedText text={p.accommodation.text} />

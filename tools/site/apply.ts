@@ -7,17 +7,18 @@
 //
 // Two applicants. The first signs up, takes the steps the portal can see (profile, letter of
 // intent, code of conduct, skills, Phase 0) and one only a steward can record (the introductory
-// call), applies to become a candidate, is asked for more by the admin, answers, and is approved:
+// call), applies to become a candidate, is asked for more by the admin, answers, and is accepted:
 // the stage moves with a ledger entry that carries no address, every decision is in the audit log,
 // and each is emailed. The second withdraws, applies again, is declined by a steward naming the
-// criterion, and is held to the cooling period the data file sets. On the way: applying before the
+// criterion, asks the stewards to reconsider, is declined again by the admin, cannot ask twice, and
+// is held to the cooling period the data file sets, counted from the first decline. On the way: applying before the
 // steps are done, a second open application, a bad answer and a non-steward's decision are each
 // refused on the server; the queue is closed to signed-out visitors, to members and (the admin's
 // copy) to stewards; the member's export carries their applications without steward addresses.
 //
 // The walk posts the portal's own forms as a browser without JavaScript would, so it is light on
 // the box. With LOOK=1 (the default) it also opens the member home, the application form, the
-// queues and the stewards' page in Chromium at 390 and 1440 px, light and dark, checks each with
+// queues (one with a request to reconsider) and the stewards' page in Chromium at 390 and 1440 px, light and dark, checks each with
 // axe and for sideways scroll, saves shots, and checks the milestone shows once, still under
 // reduced motion. Run it under bin/heavy when it looks. LOOK=0 skips the browser.
 //
@@ -380,7 +381,6 @@ const good = {
     "I joined the last introductory call and I can help write up the water plan this winter.",
   skills_note: "Mostly hands on: I have kept a vegetable garden and fixed small engines for years.",
   means: "mix",
-  capital_band: "undisclosed",
   relocate_window: "within_5y",
   anything_else: "",
 };
@@ -455,6 +455,7 @@ const applications = (who: Person) =>
     decided_at: Date | null;
     decided_by: string | null;
     criterion: string | null;
+    reconsiders: string | null;
   }>("select * from asylon.applications where member_id = $1 order by created_at", [who.id]);
 const events = async (id: string) =>
   (
@@ -478,7 +479,7 @@ async function decide(
   who: Person,
   queue: string,
   id: string,
-  button: "Approve" | "Ask" | "Decline",
+  button: "Accept" | "Ask" | "Decline",
   fields: Record<string, string>,
 ): Promise<Seen & { then: string[] }> {
   const page = await open(who, queue);
@@ -686,11 +687,20 @@ try {
       "Done: Rate yourself on at least 3 skills",
       good.taking_part,
       good.charter_questions,
-      "Approve",
+      "Accept",
       "Ask for more",
       "Decline",
     ].every((w) => item.includes(w)),
     "the admin's queue shows the application with its steps and answers by criterion, and the three decisions",
+  );
+  const rules = textOf(part(queue.html, 'aria-labelledby="rules"', "</section>"));
+  check(
+    rules.includes("What a decision rests on") &&
+      rules.includes("Accepts the charter's rules and the co-operative's statutes") &&
+      rules.includes("including what someone thinks of AI or Bitcoin, are never a test") &&
+      rules.includes("it is not membership of the co-operative") &&
+      !rules.includes("[@"),
+    "the queue opens with the lawful criteria, what never counts, and who decides",
   );
   check(
     /<a [^>]*href="\/members\/admin\/applications"[^>]*>Applications<\/a>/.test(queue.html),
@@ -746,24 +756,26 @@ try {
     "it is back with the stewards, with the answers as they now stand",
   );
 
-  // Approve.
-  d = await decide(admin, "/members/admin/applications", appA.id, "Approve", {
+  // Accept.
+  d = await decide(admin, "/members/admin/applications", appA.id, "Accept", {
     note: "No criterion named.",
   });
   check(
     d.status === 200 &&
       d.said.some((s) => /criterion/i.test(s)) &&
       (await applications(a))[0]?.status === "pending",
-    `an approval without a criterion is refused: "${d.said.join(" ")}"`,
+    `an acceptance without a criterion is refused: "${d.said.join(" ")}"`,
   );
   t = Date.now() - 1000;
-  d = await decide(admin, "/members/admin/applications", appA.id, "Approve", {
+  d = await decide(admin, "/members/admin/applications", appA.id, "Accept", {
     criterion: "participation",
     note: "Steps done; took part in the call and answered the question well.",
   });
   check(
-    d.then.includes("Approved. Test Applicant A is now a candidate. They have been emailed."),
-    `the admin approves: "${d.then.join(" ")}"`,
+    d.then.includes(
+      "Accepted. Test Applicant A is now accepted as a candidate. They have been emailed.",
+    ),
+    `the admin accepts: "${d.then.join(" ")}"`,
   );
   const [moved] = await q<{ stage: string }>("select stage from asylon.members where id = $1", [
     a.id,
@@ -804,8 +816,10 @@ try {
       (await events(appA.id)).join() === "submitted,asked,answered,approved" &&
       (await audited(ADMIN, "application.approved", since, appA.id)) === 1 &&
       (await audited(ADMIN, "member.stage", since, appA.id)) === 1 &&
-      !!mailed(A, t, "You are now a candidate"),
-    "the application is approved by the admin on the criterion, audited twice, and mailed",
+      !!mailed(A, t, "You are accepted as a candidate")?.text.includes(
+        "not membership of the co-operative",
+      ),
+    "the application is accepted by the admin on the criterion, audited twice, and mailed as a place in the founding group",
   );
   home = await open(a, "/members");
   check(
@@ -815,7 +829,7 @@ try {
     "the journey marks them a candidate, correspondent reached, and the next step is the charter",
   );
   page = await open(a, "/members/apply");
-  check(page.html.includes('data-past="approved"'), "their application page keeps the approval");
+  check(page.html.includes('data-past="approved"'), "their application page keeps the acceptance");
 
   if (LOOK) {
     // The milestone: once, with the seal drawn, and still there (without the drawing) for anyone
@@ -896,8 +910,11 @@ try {
       declined.criterion === "participation" &&
       (await audited(STEWARD, "application.declined", since, appB.id)) === 1 &&
       declineMail?.text.includes(reason) &&
-      declineMail.text.includes(longDay.format(again)),
-    `declined by the steward on the criterion, audited, and mailed with the reason and ${until}`,
+      declineMail.text.includes(longDay.format(again)) &&
+      declineMail.text.includes(
+        `ask the stewards to reconsider it, once, until ${longDay.format(again)}`,
+      ),
+    `declined by the steward on the criterion, audited, and mailed with the reason, ${until}, and a reconsideration offered`,
   );
   const [stillB] = await q<{ stage: string }>("select stage from asylon.members where id = $1", [
     b.id,
@@ -905,13 +922,73 @@ try {
   check(stillB?.stage === "correspondent", "the decline leaves their stage as it was");
   home = await open(b, "/members");
   check(
-    nextStep(home.html).includes(`You can apply again from ${until}`),
-    `their home says when they can apply again (${COOLING_DAYS} days on)`,
+    nextStep(home.html).includes(`You can apply again from ${until}`) &&
+      nextStep(home.html).includes(`ask the stewards to reconsider, once, until ${until}`),
+    `their home says when they can apply again (${COOLING_DAYS} days on), and that they can ask once to reconsider`,
   );
   r = await post(b, "/members/apply", form, good);
   check(
     inPlace(r) && (await applications(b)).length === 2,
     "applying before then is refused on the server",
+  );
+
+  // Asking the stewards to reconsider: once, with reasons, decided afresh.
+  page = await open(b, "/members/apply");
+  check(page.html.includes('id="reconsider"'), "their application page offers a reconsideration");
+  const askAgain = formWith(page.html, "Ask them to reconsider");
+  r = await post(b, "/members/apply", askAgain, { why: "Too short." });
+  check(
+    inPlace(r) && (await applications(b)).length === 2,
+    `a request to reconsider without reasons is refused: ${came(r)}`,
+  );
+  const why =
+    "The call was short because the line dropped; I have since done the water and first aid items of my Phase 0.";
+  r = await post(b, "/members/apply", askAgain, { why });
+  const appB2 = (await applications(b)).at(-1);
+  check(
+    r.status === 303 &&
+      appB2?.status === "pending" &&
+      appB2.reconsiders === appB.id &&
+      (await applications(b)).at(-2)?.status === "declined" &&
+      (await events(appB2.id)).join() === "submitted" &&
+      (await audited(B, "application.reconsider", since, appB2.id)) === 1,
+    `they ask the stewards to reconsider, with reasons, and the decline stays on record: ${came(r)}`,
+  );
+  page = await open(admin, "/members/admin/applications");
+  const recItem = textOf(part(page.html, `data-application="${appB2.id}"`, "</article>"));
+  check(
+    recItem.includes("They ask the stewards to reconsider") &&
+      recItem.includes(reason) &&
+      recItem.includes(why) &&
+      recItem.includes("asked the stewards to reconsider"),
+    "the queue shows the decline they ask about, its reason, and their reasons",
+  );
+  await look(admin, "/members/admin/applications", "apply-reconsider");
+  t = Date.now() - 1000;
+  d = await decide(admin, "/members/admin/applications", appB2.id, "Decline", {
+    criterion: "participation",
+    note: "We would still like to meet you on a second call first; please join the next one.",
+  });
+  const secondMail = mailed(B, t, "About your application to become a candidate");
+  check(
+    d.then.includes("Declined. They have been emailed.") &&
+      (await applications(b)).at(-1)?.status === "declined" &&
+      (await audited(ADMIN, "application.declined", since, appB2.id)) === 1 &&
+      !!secondMail?.text.includes("looked again") &&
+      secondMail.text.includes(`You can apply again from ${longDay.format(again)}`) &&
+      !secondMail.text.includes("reconsider it, once"),
+    `the admin declines it again, and the mail keeps the first wait and offers nothing more: "${d.then.join(" ")}"`,
+  );
+  r = await post(b, "/members/apply", askAgain, { why });
+  check(
+    inPlace(r) && (await applications(b)).length === 3,
+    `a second request to reconsider is refused on the server: ${came(r)}`,
+  );
+  home = await open(b, "/members");
+  check(
+    nextStep(home.html).includes(`You can apply again from ${until}`) &&
+      !nextStep(home.html).includes("reconsider"),
+    "the wait still ends when the first decline's does, with no second reconsideration",
   );
   await look(b, "/members/apply", "apply-declined");
 

@@ -1,9 +1,9 @@
+import Link from "next/link";
 import { decideApplication } from "@/app/(portal)/members/stewards/applications/actions";
 import { ActionForm } from "@/components/portal/ActionForm";
-import { type AnswerId, AVAILABILITY, applyFor, MEANS } from "@/lib/pathway";
+import { type AnswerId, AVAILABILITY, acceptance, applyFor, MEANS } from "@/lib/pathway";
 import { pathway } from "@/lib/pathway-data";
 import {
-  CAPITAL,
   CRITERIA,
   CRITERION_IDS,
   CRITERION_SHORT,
@@ -25,13 +25,11 @@ function said(id: AnswerId, value: unknown): string {
   const pick = (m: Record<string, string>) => m[String(value)] ?? String(value);
   switch (id) {
     case "charter_accept":
-      return value === true ? "Accepts it as the basis for founding" : "Not accepted";
+      return value === true ? "Accepts its rules as the basis for founding" : "Not accepted";
     case "availability":
       return pick(AVAILABILITY);
     case "means":
       return pick(MEANS);
-    case "capital_band":
-      return pick(CAPITAL);
     case "relocate_window":
       return pick(RELOCATE);
     case "hours_per_month":
@@ -72,6 +70,8 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
     answers: questions.filter((q) => q.criterion === c),
   })).filter((g) => g.steps.length || g.answers.length);
   const free = questions.filter((q) => q.criterion === null);
+  // A request to reconsider: the decline it asks about, as it was decided.
+  const first = app.reconsiders ? earlier.find((e) => e.id === app.reconsiders) : undefined;
   return (
     <article
       className={`panel ${s.item}`}
@@ -84,12 +84,27 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
         <StatusTag status={app.status} />
       </div>
       <p className={s.meta}>
-        {member.email}
-        {member.home_region ? ` · ${member.home_region}` : ""} · applied{" "}
+        {member.email} · {app.reconsiders ? "asked to reconsider" : "applied"}{" "}
         {day.format(app.created_at)} to {applyFor(app.stage)}, from{" "}
         {stageOf(app.from_stage).label.toLowerCase()} · waiting {waited(app.updated_at)} day
         {waited(app.updated_at) === 1 ? "" : "s"}
       </p>
+
+      {first ? (
+        <section className={s.reconsider} aria-label="The decision they ask you to reconsider">
+          <h4>They ask the stewards to reconsider</h4>
+          <p>
+            Declined {first.decided_at ? day.format(first.decided_at) : ""}
+            {first.decided_by ? ` by ${first.decided_by}` : ""}
+            {first.criterion ? `, on ${CRITERIA[first.criterion]}` : ""}.
+          </p>
+          {first.decision_note ? <p>The reason given: {first.decision_note}</p> : null}
+          <p className="muted">
+            Their reasons for looking again are in the thread below. Decide it afresh on the same
+            criteria; a second decline is final until the waiting period ends.
+          </p>
+        </section>
+      ) : null}
 
       {app.answers ? (
         <div className={s.criteria}>
@@ -152,7 +167,7 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
         </p>
       )}
 
-      <Thread events={events} reader="stewards" />
+      <Thread events={events} reader="stewards" reconsidering={!!app.reconsiders} />
 
       <details className={s.history}>
         <summary>Their history</summary>
@@ -169,7 +184,7 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
             </li>
           ))}
           {earlier.map((e) => (
-            <li key={e.created_at.toISOString()}>
+            <li key={e.id}>
               An application to {applyFor(e.stage)}, {day.format(e.created_at)}:{" "}
               {e.status.replace("_", " ")}
               {e.criterion ? `, on ${CRITERION_SHORT[e.criterion]}` : ""}.
@@ -185,8 +200,8 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
       ) : (
         <div className={s.decisions}>
           <details>
-            <summary>Approve</summary>
-            <ActionForm action={decideApplication} submit="Approve" busy="Approving…">
+            <summary>Accept</summary>
+            <ActionForm action={decideApplication} submit="Accept" busy="Accepting…">
               <input type="hidden" name="application_id" value={app.id} />
               <input type="hidden" name="move" value="approve" />
               <input type="hidden" name="back" value={back} />
@@ -196,7 +211,9 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
                 <textarea name="note" rows={3} maxLength={2000} minLength={3} required />
               </label>
               <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
-                Moves them to {stageOf(app.stage).label.toLowerCase()}, with a ledger entry.
+                They are {acceptance(app.stage)}, and move to{" "}
+                {stageOf(app.stage).label.toLowerCase()} with a ledger entry. A place in the
+                founding group, not membership of the co-operative.
               </p>
             </ActionForm>
           </details>
@@ -224,13 +241,41 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
                 <textarea name="note" rows={3} maxLength={2000} minLength={10} required />
               </label>
               <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
-                They can apply again after {pathway().cooling_days} days.
+                {app.reconsiders
+                  ? `This is final until ${pathway().cooling_days} days after the first decline; then they can apply again.`
+                  : `They can ask you to reconsider, once, or apply again after ${pathway().cooling_days} days.`}
               </p>
             </ActionForm>
           </details>
         </div>
       )}
     </article>
+  );
+}
+
+/**
+ * What a decision may rest on, and what it never may, at the head of the queue: the written criteria
+ * only (law-fair-housing in data/decisions/legal.json), in the words the applicant reads.
+ */
+function Rules() {
+  const p = pathway();
+  const plain = (t: string) => t.replace(/\s*\[@[^\]]+\]/g, "");
+  return (
+    <section className={`panel ${s.rules}`} aria-labelledby="rules">
+      <h2 id="rules">What a decision rests on</h2>
+      <ul>
+        {CRITERION_IDS.filter((c) => c !== "request").map((c) => (
+          <li key={c}>
+            <strong>{CRITERION_SHORT[c]}:</strong> {CRITERIA[c]}.
+          </li>
+        ))}
+      </ul>
+      <p>{plain(p.never.text)}</p>
+      <p className="muted">
+        {plain(p.who_decides.text)} The sources are in{" "}
+        <Link href="/join#how">How joining works</Link>.
+      </p>
+    </section>
   );
 }
 
@@ -264,6 +309,8 @@ export async function ApplicationQueue({
           {just}
         </p>
       ) : null}
+
+      <Rules />
 
       <section className={s.queue} aria-labelledby="pending">
         <h2 id="pending">Waiting for a decision ({pending.length})</h2>

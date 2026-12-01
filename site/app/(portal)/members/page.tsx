@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Milestone } from "@/components/portal/Milestone";
 import { Journey, NextStep } from "@/components/portal/Path";
-import { asStage } from "@/lib/pathway";
+import { acceptance, asStage } from "@/lib/pathway";
 import { stageOf } from "@/lib/stages";
 import { standing } from "@/server/applications";
 import { requireViewer } from "@/server/auth/viewer";
@@ -56,7 +56,7 @@ export default async function Overview() {
           title={`You are now ${asStage(member.stage)}`}
           text={
             approved
-              ? `The stewards approved your application on ${fmt.format(moved.at)}. ${stage.next || stage.short}`
+              ? `The stewards accepted your application on ${fmt.format(moved.at)}: you are ${acceptance(member.stage)}. ${stage.next || stage.short}`
               : `Since ${fmt.format(moved.at)}. ${stage.next || stage.short}`
           }
         />

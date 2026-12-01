@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { type AnswerId, AVAILABILITY, MEANS, type Question } from "@/lib/pathway";
 import { pathway } from "@/lib/pathway-data";
-import { CAPITAL, CRITERIA, CRITERION_SHORT, type Criterion, RELOCATE } from "@/lib/stages";
+import { CRITERIA, CRITERION_SHORT, type Criterion, RELOCATE } from "@/lib/stages";
 import { skills as skillCatalog, skillLabel } from "@/server/skills";
 import s from "./Path.module.css";
 
@@ -14,7 +14,6 @@ export interface AnswerDefaults {
   taking_part: string;
   skills_note: string;
   means: string;
-  capital_band: string;
   relocate_window: string;
   anything_else: string;
 }
@@ -157,8 +156,6 @@ export function AnswerFields({
         return <Choices key={q.id} q={q} options={AVAILABILITY} value={String(v)} />;
       case "means":
         return <Choices key={q.id} q={q} options={MEANS} value={String(v)} />;
-      case "capital_band":
-        return <Pick key={q.id} q={q} options={CAPITAL} value={String(v)} />;
       case "relocate_window":
         return <Pick key={q.id} q={q} options={RELOCATE} value={String(v)} />;
       case "taking_part":

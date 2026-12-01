@@ -2,26 +2,31 @@
  * Applications to move along the path, and the steps a steward records. What may happen is decided
  * by the pure functions in lib/pathway.ts (canApply, nextStatus); this module reads the member's
  * own records for them and stores what they allow, each change in one transaction, audited, and
- * mailed to the applicant when the stewards decide. An approval moves the stage in the same
+ * mailed to the applicant when the stewards decide. An acceptance moves the stage in the same
  * transaction, so its ledger entry is made exactly as a steward's move makes it.
  *
- * Who decides: the stewards, as on the stewards page, the admin among them (the charter gives
- * admission to the cooperative's membership circle; until it exists, the stewards stand in for
- * it). No one decides their own application.
+ * Who decides: the stewards, as on the stewards page, the admin among them. They accept people into
+ * the founding group only. Membership of the co-operative is decided, once it exists, by the board
+ * its members elect, with appeal to their assembly (law-fair-housing in data/decisions/legal.json,
+ * Uruguay first); until then a declined applicant may ask the stewards to reconsider, once. No one
+ * decides their own application.
  */
 import "server-only";
 import {
   type Answers,
   type ApplyCheck,
+  acceptance,
   applyFor,
-  asStage,
   canApply,
+  canReconsider,
   coolingEnds,
   type Decision,
   type Evidence,
   type Move,
   nextStatus,
+  type PastApplication,
   type QuestState,
+  type ReconsiderCheck,
   STATUS_LABEL,
   type Status,
   StoredAnswers,
@@ -60,6 +65,8 @@ export interface Application {
   decided_by: string | null;
   criterion: Criterion | null;
   decision_note: string;
+  /** The declined application this one asks the stewards to reconsider, if it does. */
+  reconsiders: string | null;
 }
 
 export type EventKind = "submitted" | "asked" | "answered" | "approved" | "declined" | "withdrawn";
@@ -91,6 +98,18 @@ export function whyNot(check: Exclude<ApplyCheck, { ok: true }>): string {
   }
 }
 
+/** Why a decline cannot be reconsidered now, in words. */
+export function whyNotAgain(why: Exclude<ReconsiderCheck, { ok: true }>["why"]): string {
+  switch (why) {
+    case "status":
+      return "Only a declined application can be reconsidered.";
+    case "once":
+      return "The stewards have looked at this decision again already. You can apply afresh once the waiting period is over.";
+    case "passed":
+      return "The waiting period is over, so you can simply apply again.";
+  }
+}
+
 /** Reads stored answers, keeping a row that no longer parses visible rather than hiding it. */
 function answersOf(raw: unknown): StoredAnswers | null {
   const r = StoredAnswers.safeParse(raw);
@@ -107,6 +126,8 @@ export interface Standing {
   evidence: Evidence;
   steps: QuestState[];
   check: ApplyCheck;
+  /** The latest application, when it is a decline the member may still ask to have reconsidered. */
+  reconsider: { id: string; until: Date } | null;
   applications: (Omit<Application, "answers"> & {
     answers: StoredAnswers | null;
     events: ApplicationEvent[];
@@ -127,11 +148,17 @@ export async function standing(memberId: string): Promise<Standing> {
          where application_id = any(${rows.map((r) => r.id)}) order by at, id`
     : [];
   const p = pathway();
+  const now = new Date();
+  // Only the latest application can be reconsidered: anything after a decline supersedes it.
+  const last = rows[0];
+  // Nothing comes after the latest, so it has not been asked for yet.
+  const again = last?.from_stage === member.stage ? canReconsider(p, last, false, now) : null;
   return {
     member,
     evidence,
     steps: stageQuests(p, member.stage, evidence),
-    check: canApply(p, { stage: member.stage, evidence, applications: rows, now: new Date() }),
+    check: canApply(p, { stage: member.stage, evidence, applications: rows, now }),
+    reconsider: last && again?.ok ? { id: last.id, until: again.until } : null,
     applications: rows.map((r) => ({
       ...withAnswers(r),
       events: events.filter((e) => e.application_id === r.id),
@@ -160,8 +187,9 @@ export async function submit(a: Actor, answers: Answers): Promise<Result> {
       Member[]
     >`select * from asylon.members where id = ${a.memberId} for update`;
     if (!m) return { ok: false, message: "There is no such member." };
-    const past = await tx<{ stage: string; status: Status; decided_at: Date | null }[]>`
-      select stage, status, decided_at from asylon.applications where member_id = ${m.id}`;
+    const past = await tx<PastApplication[]>`
+      select stage, status, decided_at, reconsiders from asylon.applications
+       where member_id = ${m.id}`;
     const check = canApply(p, {
       stage: m.stage,
       evidence: await evidenceOf(m),
@@ -187,6 +215,55 @@ export async function submit(a: Actor, answers: Answers): Promise<Result> {
     ok: true,
     message: `Sent. Your application to ${applyFor(out.to as string)} is with the stewards.`,
   };
+}
+
+/**
+ * Asks the stewards to look again at a decline, saying why: a new application for the same stage,
+ * with the same answers, naming the one declined, so that decision stays on record as it was made.
+ * Once a decline, while its cooling period lasts; the database holds it to once besides.
+ */
+export async function reconsider(a: Actor, id: string, why: string): Promise<Result> {
+  const p = pathway();
+  const out = await pg().begin(async (tx): Promise<Result & { id?: string; to?: Stage }> => {
+    const [m] = await tx<
+      Member[]
+    >`select * from asylon.members where id = ${a.memberId} for update`;
+    const [row] = await tx<Row[]>`
+      select * from asylon.applications where id = ${id} and member_id = ${a.memberId}`;
+    if (!m || !row) return { ok: false, message: "There is no such application." };
+    // Compared in the database: a timestamp read into JavaScript loses its microseconds.
+    const later = await tx<{ id: string; reconsiders: string | null; status: Status }[]>`
+      select l.id, l.reconsiders, l.status
+        from asylon.applications l join asylon.applications d on d.id = ${id}
+       where l.member_id = ${m.id} and l.id <> d.id and l.created_at > d.created_at`;
+    const check = canReconsider(
+      p,
+      row,
+      later.some((r) => r.reconsiders === id),
+      new Date(),
+    );
+    if (!check.ok) return { ok: false, message: whyNotAgain(check.why) };
+    if (later.length || m.stage !== row.from_stage)
+      return {
+        ok: false,
+        message: "Your path has moved on since that decision. Apply afresh from where you are.",
+      };
+    const fresh = newId("app");
+    await tx`insert into asylon.applications (id, member_id, from_stage, stage, answers, reconsiders)
+             values (${fresh}, ${m.id}, ${row.from_stage}, ${row.stage},
+                     ${tx.json(row.answers as StoredAnswers)}, ${id})`;
+    await tx`insert into asylon.application_events (application_id, actor, role, kind, message, answers)
+             values (${fresh}, ${a.email}, 'applicant', 'submitted', ${why},
+                     ${tx.json(row.answers as StoredAnswers)})`;
+    return { ok: true, message: "", id: fresh, to: row.stage };
+  });
+  if (!out.ok) return out;
+  await audit({
+    actor: a.email,
+    action: "application.reconsider",
+    detail: { applicationId: out.id, reconsiders: id, stage: out.to },
+  });
+  return { ok: true, message: "Sent. The stewards will look at their decision again." };
 }
 
 /** Locks an application for a change, with the move the state machine allows, or why not. */
@@ -249,8 +326,8 @@ const KIND: Record<Decision["move"], EventKind> = {
 };
 
 /**
- * A steward's decision: ask for more (the application stays open), approve (the member moves to
- * the stage applied for, in the same transaction) or decline (with the criterion and a reason the
+ * A steward's decision: ask for more (the application stays open), accept (the member moves to the
+ * stage applied for, in the same transaction) or decline (with the criterion and a reason the
  * applicant reads). Each is audited and mailed to the applicant.
  */
 export async function decide(
@@ -259,7 +336,11 @@ export async function decide(
   d: Decision,
 ): Promise<Result & { mail?: Mailed }> {
   const out = await pg().begin(
-    async (tx): Promise<Result & { member?: Member; app?: Omit<Application, "answers"> }> => {
+    async (
+      tx,
+    ): Promise<
+      Result & { member?: Member; app?: Omit<Application, "answers">; coolsFrom?: Date | null }
+    > => {
       const l = await locked(tx, a, id, d.move);
       if (!l.ok) return l;
       const criterion = d.move === "ask" ? null : d.criterion;
@@ -287,11 +368,17 @@ export async function decide(
       }
       await tx`insert into asylon.application_events (application_id, actor, role, kind, message)
                values (${id}, ${a.email}, ${roleOf(a, false)}, ${KIND[d.move]}, ${d.note})`;
+      // A reconsidering's wait runs from the decline it asked about (canApply).
+      const [first] = l.row.reconsiders
+        ? await tx<{ decided_at: Date | null }[]>`
+            select decided_at from asylon.applications where id = ${l.row.reconsiders}`
+        : [];
       return {
         ok: true,
         message: "",
         member: m,
         app: { ...l.row, status: l.to, decided_at: decidedAt },
+        coolsFrom: first?.decided_at ?? decidedAt,
       };
     },
   );
@@ -311,7 +398,9 @@ export async function decide(
     });
   let mail: Mailed = "sent";
   try {
-    await sendMail(decisionMail(member, app, d, `${id}-${KIND[d.move]}-${Date.now()}`));
+    await sendMail(
+      decisionMail(member, app, d, `${id}-${KIND[d.move]}-${Date.now()}`, out.coolsFrom),
+    );
   } catch (e) {
     mail = e instanceof MailNotConfigured ? "unconfigured" : "failed";
     if (mail === "failed") console.error("application mail failed", id, (e as Error).message);
@@ -328,7 +417,7 @@ export function saidOf(status: Status, stage: Stage, name: string, mail: Mailed)
     status === "more_info"
       ? "Asked. The application waits for their answer."
       : status === "approved"
-        ? `Approved. ${name || "The applicant"} is now ${asStage(stage)}.`
+        ? `Accepted. ${name || "The applicant"} is now ${acceptance(stage)}.`
         : status === "declined"
           ? "Declined."
           : `${STATUS_LABEL[status]}.`;
@@ -352,9 +441,11 @@ export async function saidFor(id: string, mail: Mailed): Promise<string | null> 
 /** The email an applicant gets for each decision: what was decided, and where to go next. */
 export function decisionMail(
   m: Pick<Member, "email" | "display_name">,
-  app: Pick<Application, "stage" | "decided_at">,
+  app: Pick<Application, "stage" | "decided_at" | "reconsiders">,
   d: Decision,
   key: string,
+  /** When the wait after a decline starts: the first decline's date for a reconsidering. */
+  coolsFrom: Date | null = app.decided_at,
 ) {
   const origin = env().PUBLIC_ORIGIN;
   const hello = m.display_name ? `Hello ${m.display_name.split(" ")[0]},` : "Hello,";
@@ -368,21 +459,26 @@ export function decisionMail(
       `You can answer it, and change your answers if you like, at ${origin}/members/apply.`,
     ];
   } else if (d.move === "approve") {
-    subject = `You are now ${asStage(app.stage)}`;
+    subject = `You are ${acceptance(app.stage)}`;
     lines = [
-      `The stewards approved your application to ${applyFor(app.stage)}.`,
+      `The stewards accepted your application: you are ${acceptance(app.stage)}.`,
       `Their note: ${d.note}`,
       `The criterion it rests on: ${CRITERIA[d.criterion]}.`,
+      "This is the founding group's decision, not membership of the co-operative: once the co-operative is formed, the board its members elect decides who joins.",
       `Your path and the steps ahead are at ${origin}/members.`,
     ];
   } else {
-    const until = coolingEnds(pathway(), app.decided_at ?? new Date());
+    const until = day.format(coolingEnds(pathway(), coolsFrom ?? new Date()));
     subject = `About your application to ${applyFor(app.stage)}`;
     lines = [
-      `The stewards have declined your application to ${applyFor(app.stage)}, for now.`,
+      app.reconsiders
+        ? `The stewards looked again at your application to ${applyFor(app.stage)}, and have declined it, for now.`
+        : `The stewards have declined your application to ${applyFor(app.stage)}, for now.`,
       `The criterion it rests on: ${CRITERIA[d.criterion]}.`,
       `Their reason: ${d.note}`,
-      `You can apply again from ${day.format(until)}. Your steps and records stay as they are. ${origin}/members/apply`,
+      app.reconsiders
+        ? `You can apply again from ${until}. Your steps and records stay as they are. ${origin}/members/apply`
+        : `If you think the decision misreads the criterion, you can ask the stewards to reconsider it, once, until ${until}, saying why. Otherwise you can apply again from ${until}. Your steps and records stay as they are. ${origin}/members/apply`,
     ];
   }
   const text = [hello, ...lines].join("\n\n");
@@ -408,7 +504,16 @@ export interface QueueItem {
     note: string;
     criterion: string | null;
   }[];
-  earlier: { stage: Stage; status: Status; created_at: Date; criterion: Criterion | null }[];
+  earlier: {
+    id: string;
+    stage: Stage;
+    status: Status;
+    created_at: Date;
+    decided_at: Date | null;
+    decided_by: string | null;
+    criterion: Criterion | null;
+    decision_note: string;
+  }[];
 }
 
 /** Open applications, oldest first, each with the applicant's steps, answers and history. */
@@ -428,7 +533,8 @@ export async function queue(): Promise<QueueItem[]> {
         select from_stage, to_stage, at, by_email, note, criterion from asylon.stage_history
          where member_id = ${r.member_id} order by at desc`,
       pg()<QueueItem["earlier"]>`
-        select stage, status, created_at, criterion from asylon.applications
+        select id, stage, status, created_at, decided_at, decided_by, criterion, decision_note
+          from asylon.applications
          where member_id = ${r.member_id} and id <> ${r.id} order by created_at desc`,
     ]);
     items.push({

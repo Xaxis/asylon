@@ -8,8 +8,10 @@ import { test } from "node:test";
 import {
   ANSWER_IDS,
   Answers,
+  acceptance,
   answersFrom,
   canApply,
+  canReconsider,
   Decision,
   type Evidence,
   MOVES,
@@ -60,7 +62,6 @@ const good = {
   taking_part: "Joined the introductory call and started on water and first aid at home.",
   skills_note: "Market gardening, and learning to keep bees.",
   means: "work",
-  capital_band: "none",
   relocate_window: "within_2y",
   anything_else: "",
 };
@@ -131,13 +132,14 @@ test("the parser refuses a pathway out of order, a typed number, a twice-used id
     }),
     false,
   );
-  assert.equal(
-    broken((p) => {
-      p.fairness.sources.pop();
-    }),
-    false,
-    "a cited text lists what it cites",
-  );
+  for (const key of ["fairness", "who_decides", "never", "accommodation"] as const)
+    assert.equal(
+      broken((p) => {
+        p[key].sources.pop();
+      }),
+      false,
+      `${key} lists what it cites`,
+    );
 });
 
 test("each kind of step is done exactly when the member's records reach it", () => {
@@ -266,6 +268,11 @@ test("after a decline, the same stage waits for the cooling period; a withdrawal
   });
   // A decline for another stage does not hold this one back.
   assert.deepEqual(at([{ ...declined(1), stage: "founding" }]), { ok: true, to: "candidate" });
+  // Asking for a reconsideration never lengthens the wait: its decline counts from the first.
+  assert.deepEqual(
+    at([declined(pathway.cooling_days), { ...declined(1), reconsiders: "app_first" }]),
+    { ok: true, to: "candidate" },
+  );
 });
 
 // The state machine ---------------------------------------------------------------------------------
@@ -340,19 +347,76 @@ test("bad answers are refused, each with words a person can act on", () => {
   refused({ charter_accept: undefined }, /Accept the charter/);
   refused({ charter_accept: "yes" }, /Accept the charter/);
   refused({ availability: "maybe" }, /calls and visits/);
-  refused({ means: "investor" }, /share and dues/);
-  refused({ capital_band: "1000000" }, /band/);
+  refused({ means: "investor" }, /meet the share/);
   refused({ relocate_window: "tomorrow" }, /could move/);
   refused({ hours_per_month: "lots" }, /number/);
   refused({ hours_per_month: "2.5" }, /whole number/);
   refused({ hours_per_month: "401" }, /400/);
   refused({ taking_part: `   ${"short".padEnd(20)}   ` }, /a few sentences/);
-  refused({ skills_note: "Gardens." }, /what you bring/);
+  refused({ skills_note: "Gardens." }, /the work you could do/);
   refused({ anything_else: "x".repeat(2001) }, /at most 2000/);
   refused({ charter_questions: "hello\u0000world" }, /can't be stored/);
   refused({ taking_part: 42 }, /as text/);
   const extra = Answers.safeParse({ ...parse({}).data, stage: "founding" });
   assert.equal(extra.success, false, "a field the form does not have is refused");
+  const wealth = Answers.safeParse({ ...parse({}).data, capital_band: "250k_plus" });
+  assert.equal(wealth.success, false, "nothing asks what a household owns beyond the share");
+});
+
+test("the questions ask only what the lawful criteria need, and every one is worded", () => {
+  assert.deepEqual([...ANSWER_IDS].sort(), [
+    "anything_else",
+    "availability",
+    "charter_accept",
+    "charter_questions",
+    "hours_per_month",
+    "means",
+    "relocate_window",
+    "skills_note",
+    "taking_part",
+  ]);
+  assert.deepEqual(pathway.questions.map((q) => q.id).sort(), [...ANSWER_IDS].sort());
+});
+
+test("an acceptance gives a place in the founding group, never membership of the co-operative", () => {
+  assert.equal(acceptance("candidate"), "accepted as a candidate");
+  assert.equal(
+    acceptance("founding"),
+    "accepted into the founding circle, and recommended for membership when the co-operative is formed",
+  );
+  for (const stage of STAGE_IDS)
+    assert.doesNotMatch(acceptance(stage), /member of the co-operative/);
+});
+
+test("a decline may be reconsidered once, by asking while its cooling period lasts", () => {
+  const declined = (days: number, reconsiders: string | null = null) => ({
+    status: "declined" as Status,
+    decided_at: daysAgo(days),
+    reconsiders,
+  });
+  const ok = canReconsider(pathway, declined(1), false, now);
+  assert.ok(ok.ok);
+  assert.equal(
+    ok.ok && ok.until.getTime(),
+    daysAgo(1).getTime() + pathway.cooling_days * 86_400_000,
+    "until the decline's own cooling period ends",
+  );
+  assert.deepEqual(canReconsider(pathway, declined(1), true, now), { ok: false, why: "once" });
+  assert.deepEqual(
+    canReconsider(pathway, declined(1, "app_first"), false, now),
+    { ok: false, why: "once" },
+    "a declined reconsidering is final",
+  );
+  assert.deepEqual(canReconsider(pathway, declined(pathway.cooling_days), false, now), {
+    ok: false,
+    why: "passed",
+  });
+  assert.ok(canReconsider(pathway, declined(pathway.cooling_days - 1), false, now).ok);
+  for (const status of STATUSES.filter((x) => x !== "declined"))
+    assert.deepEqual(
+      canReconsider(pathway, { status, decided_at: daysAgo(1), reconsiders: null }, false, now),
+      { ok: false, why: "status" },
+    );
 });
 
 test("a decision names a written criterion and a note; a decline never rests on the person's own request", () => {
