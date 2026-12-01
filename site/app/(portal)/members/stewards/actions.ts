@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { type ActionState, done, failed } from "@/lib/action";
 import { CRITERION_IDS, type Criterion, STAGE_IDS, type Stage } from "@/lib/stages";
+import { clearMark, recordMark } from "@/server/applications";
 import { audit } from "@/server/audit";
 import { esc, frame, MailNotConfigured, sendMail } from "@/server/auth/mail";
 import { requireSteward } from "@/server/auth/viewer";
@@ -26,6 +27,36 @@ export async function changeStage(_prev: ActionState, form: FormData): Promise<A
   await setStage(memberId, to, steward.email, note, criterion);
   revalidatePath("/members", "layout");
   return done("Moved.");
+}
+
+/** Records a step the portal cannot see for itself (data/pathway.json: a call, a visit). */
+export async function recordStep(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const steward = await requireSteward();
+  const note = String(form.get("note") ?? "")
+    .trim()
+    .slice(0, 500);
+  const r = await recordMark(
+    steward,
+    String(form.get("member_id") ?? ""),
+    String(form.get("mark") ?? ""),
+    note,
+  );
+  if (!r.ok) return failed(r.message);
+  revalidatePath("/members", "layout");
+  return done(r.message);
+}
+
+/** Takes back a step recorded in error. */
+export async function clearStep(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const steward = await requireSteward();
+  const r = await clearMark(
+    steward,
+    String(form.get("member_id") ?? ""),
+    String(form.get("mark") ?? ""),
+  );
+  if (!r.ok) return failed(r.message);
+  revalidatePath("/members", "layout");
+  return done(r.message);
 }
 
 export async function postNotice(_prev: ActionState, form: FormData): Promise<ActionState> {

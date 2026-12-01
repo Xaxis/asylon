@@ -6,6 +6,7 @@ import styles from "./admin.module.css";
 
 const ITEMS = [
   { href: "/members/admin", label: "Overview" },
+  { href: "/members/admin/applications", label: "Applications" },
   { href: "/members/admin/documents", label: "Documents" },
   { href: "/members/admin/stewards", label: "Stewards" },
   { href: "/members/admin/members", label: "Members" },
