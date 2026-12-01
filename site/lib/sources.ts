@@ -12,6 +12,8 @@ export interface Source {
   type?: string;
   accessed?: string;
   note?: string;
+  /** The name a citation goes by when its authors would not shorten well ("FRED", "Ready.gov"). */
+  short?: string;
   /** Which research tracks cite it. */
   tracks: string[];
 }

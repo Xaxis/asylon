@@ -396,6 +396,13 @@ p {
 .stack > * + * {
   margin-top: var(--stack, 1rem);
 }
+/* Wider stacks, on the spacing scale: 24 and 48 px. */
+.stack-5 {
+  --stack: var(--space-5);
+}
+.stack-7 {
+  --stack: var(--space-7);
+}
 
 /* Header ---------------------------------------------------------------------------------------- */
 
@@ -3159,14 +3166,17 @@ tr.is-withdrawn td:last-child {
   color: var(--ink-2);
   font-size: var(--step--1);
 }
+/* The eyebrow clears the big number in the card's corner (.q-num). */
 .question .eyebrow {
+  margin-right: 4.75rem;
   margin-bottom: 0.6rem;
-  font-size: 0.78rem;
-  color: var(--accent-ink);
+  font-size: var(--step--2);
+  color: var(--tint, var(--accent-ink));
 }
 .question h2 {
-  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.7rem);
+  max-width: 18ch;
   margin-bottom: 0.5rem;
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.7rem);
 }
 .question p.muted {
   margin: 0;
@@ -4032,12 +4042,6 @@ a.question:focus-visible::before {
   opacity: 0.35;
   font-variant-numeric: lining-nums;
 }
-.question .eyebrow {
-  color: var(--tint, var(--accent-ink));
-}
-.question h2 {
-  max-width: 18ch;
-}
 .question .q-go {
   margin-top: auto;
   padding-top: 0.9rem;
@@ -4053,11 +4057,12 @@ a.question:hover .q-go {
   background:
     radial-gradient(60rem 30rem at 18% 50%, var(--accent-wash), transparent 70%), var(--bg);
 }
+/* The globe sticks beside the list of regions while it scrolls (.where-grid > .globe). */
 .where-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: center;
+  align-items: start;
 }
 @media (max-width: 860px) {
   .where-grid {
@@ -4096,12 +4101,6 @@ a.question:hover .q-go {
   border-left: 3px solid var(--water);
 }
 
-.question .eyebrow {
-  margin-right: 4.75rem;
-}
-.where-grid {
-  align-items: start;
-}
 .where-grid > .globe {
   position: sticky;
   top: 5.5rem;

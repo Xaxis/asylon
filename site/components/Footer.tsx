@@ -45,6 +45,9 @@ export function Footer() {
             <li>
               <Link href="/roadmap/phase-0">Phase 0 checklist</Link>
             </li>
+            <li>
+              <Link href="/roadmap/skills">Skills the village needs</Link>
+            </li>
           </ul>
         </nav>
         <nav aria-labelledby="footer-part">

@@ -148,6 +148,9 @@ export default function RoadmapPage() {
           <Link className="btn" href="/roadmap/phase-0">
             The Phase 0 checklist
           </Link>
+          <Link className="btn quiet" href="/roadmap/skills">
+            The skills it needs
+          </Link>
         </p>
       </PageHead>
 

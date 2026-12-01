@@ -135,7 +135,7 @@ export function ChoiceSection() {
   if (!primary) return null;
   return (
     <section className="section" aria-labelledby="choice">
-      <div className="wrap stack" style={{ "--stack": "1.5rem" } as React.CSSProperties}>
+      <div className="wrap stack stack-5">
         <div className="prose">
           <h2 id="choice">The choice</h2>
           <p>

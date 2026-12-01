@@ -1,0 +1,35 @@
+[
+  {
+    "id": "site-primary",
+    "area": "place",
+    "question": "Which region should the first village be built in, for a village meant to be as safe as practical?",
+    "recommendation": "Make Uruguay's Lavalleja hills the primary, with New Zealand's West Coast as the backup for households that qualify for residence there and the Missouri Ozarks as the fallback if Uruguay's law fails. Choose by protection first, among the regions where every founding household can lawfully live, own the land and build a village.",
+    "verdict": "changed",
+    "reviewed": "2026-12-01",
+    "why": [
+      {
+        "text": "\"As safe as practical\" is the language of ALARP, where safety yields only when the cost of more is disproportionate to the benefit. Weighing practicality equal to protection puts the Ozarks first on advantages that serve only US citizens: a member who is not American would need an employer, family or an investment of US$800,000 or more to settle there.",
+        "sources": ["wikipedia2026alarp", "lii2026usc1153"]
+      },
+      {
+        "text": "Uruguay is thousands of kilometres from every likely nuclear target, and in the largest nuclear-winter case modelled, with trade cut off, nobody there goes without food whether or not livestock is kept, against 305.9 of 312.2 million in the United States.",
+        "sources": ["xia2022si", "fas2026status"]
+      },
+      {
+        "text": "Its government was the most stable of the three countries in the World Bank's 2025 estimates (Uruguay 1.30, New Zealand 1.18, United States -0.30), and it grants permanent residence to any foreigner with income sufficient for upkeep, at any age: 205 US citizens received it in 2025, 48 of them over 65.",
+        "sources": ["worldbank2026wgi", "gubuy2026residenciapermanenteuy", "dnm2026residenciasconcedidas2025uy"]
+      },
+      {
+        "text": "New Zealand is better protected still, but only selected households can live there: its skilled routes close at 55 and its investor route asks NZ$5 million, while US families headed by someone aged 55 to 74 hold the highest median net worth, the households most able to fund the land.",
+        "sources": ["inz2026skilledmigrant", "inz2026aipvisa", "fed2023scf"]
+      }
+    ],
+    "alternative": {
+      "text": "New Zealand's West Coast as the primary. It is better protected from pandemics (cumulative excess deaths of 19 per 100,000 to mid 2024, against Uruguay's 259) and has abundant water. It lost because a co-operative there can buy rural land without consent only once at least three quarters of it is held by citizens or ordinarily resident members, which most expected members cannot become, and because a great Alpine Fault earthquake is more likely than not in the next 50 years.",
+      "sources": ["owid2025excessdeaths", "linz2026whoneedsconsent", "linz2026ordinarilyresident", "af82026alpinefault"]
+    },
+    "would_change": "A count of committed founding households showing that nearly all can win New Zealand residence on their own, or New Zealand opening a residence route on proof of income, would put the West Coast first. A written refusal from Lavalleja to consider recategorising land for a co-operative's cluster of homes, a Uruguayan law limiting rural land to citizens or long-term residents before the land is bought, or founding households unwilling to leave the United States would put the Ozarks back first.",
+    "changed": "The model's choosing rule still picks the Ozarks, because it weighs practicality equal to protection, and its ranking and the regions' roles are unchanged. This review recommends Uruguay as the primary and the Ozarks as the second backup; the owner decides, through a setting on the site.",
+    "link": { "href": "/research/sites/primary-review", "label": "The primary review" }
+  }
+]
