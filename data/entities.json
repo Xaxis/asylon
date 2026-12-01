@@ -1,5 +1,229 @@
 [
   {
+    "id": "uy-coop-agraria",
+    "name": "Agrarian co-operative (cooperativa agraria, Ley 18.407, arts. 108 to 116)",
+    "jurisdictions": [
+      "Uruguay"
+    ],
+    "holds_land": true,
+    "liability": "The statutes choose: members liable only up to the shares they subscribed, or also for a supplementary amount the statutes must state, which for an agrarian co-operative has no statutory cap.",
+    "entry_exit": "At least five members to form. Admission by the board with appeal to the assembly; exclusion under the statutes. Each member must carry out the agrarian activity the statutes require. A leaving member is repaid their shares at nominal or adjusted value; the statutes may cap repayments at 5 percent of paid-in capital a year and suspend them for up to two years after losses.",
+    "transfer_restrictions": "Reserves and other assets are never shared out among members, and what remains on liquidation goes to INACOOP, so a majority cannot cash the land out. Whether the statutes can also bar a sale of the land is for a notary.",
+    "governance": "One vote per member; the charter is adopted into the statutes.",
+    "tax": "Fully exempt from IRAE (corporate income tax) and half exempt from most other national taxes, but not IVA, health fund or employer pension contributions. A yearly INACOOP levy of 0.15 percent of income, waived while income stays at or under 500,000 UI.",
+    "securities_risk": "As worded since 2025, the Central Bank's charter reaches anyone who calls on the public or a specific group to invest for a return from others' efforts, so membership must be the price of homes at cost, never a return. A household in the United States still brings its own state's law with it.",
+    "financing": "May arrange and administer credit for its members from national, foreign and international bodies. No lender has been asked.",
+    "bitcoin": "A treasury in its own multisig provides no service to others, which reads as outside the Central Bank's virtual asset rules (not confirmed); whether an escrow agent holding one key of a member's escrow is a provider is open. Tax on its bitcoin not reviewed.",
+    "onchain_recognition": "An electronic signature binds parties who agreed to accept it; only an advanced signature with an accredited certificate equals a handwritten one, and an electronic document has a certain date only with an accredited time stamp. The founding act needs notarially certified signatures.",
+    "cost_to_form": "Notary at the official tariff: statutes UR 20 to 50, approval UR 12 to 40, protocolisation UR 6, plus signature certificates and half the registry fee. Lawyers not priced.",
+    "annual_cost": "The AIN reviews the financial statements each year at no fee; an accountant at no less than the profession's hourly tariff; the INACOOP levy above its threshold.",
+    "examples": "None sourced for a residential community.",
+    "verdict": "Best landholder in Uruguay, the first choice: built for a farm held in common, a permitted owner of rural land, and never sold off for private gain. A notary must confirm that one formed under the 2008 law counts as a permitted owner, and how the statutes define the farm work each member must do.",
+    "sources": [
+      "impo2008ley18407uy",
+      "impo2007ley18092uy",
+      "inacoop2026pasosformalizar",
+      "gubuy2025inscripcioncoop",
+      "gubuy2025visacioncoop",
+      "impo2025ley16696art37uy",
+      "impo2024ley20345uy",
+      "impo2009ley18600uy",
+      "aeu2025arancel",
+      "aeu2026honorarios2s",
+      "dgr2026portal",
+      "cceau2026arancel"
+    ]
+  },
+  {
+    "id": "uy-coop-vivienda-usuarios",
+    "name": "Users' housing co-operative (cooperativa de vivienda de usuarios, Ley 18.407, arts. 117 to 140)",
+    "jurisdictions": [
+      "Uruguay"
+    ],
+    "holds_land": "Only where housing is allowed: rural land is barred from residential subdivision, so part of the land must first become suburban",
+    "liability": "As for any co-operative, the statutes choose: members liable only up to the shares they subscribed, or also for a stated supplement of no more than twenty times that.",
+    "entry_exit": "At least ten members. Each household holds a right of use of its home with no end date, by a document with notarial certification that lasts as long as both sides keep their obligations. A member who leaves within ten years of receiving a home gets the appraised value of their share less 10 percent if the board finds the reason justified, or less 25 percent if not; a leaving member vacates within 90 days and is repaid in stages. Before a home is allocated the board decides an exclusion, with appeals; after, it takes a court.",
+    "transfer_restrictions": "The household must live in the home and may not rent or assign it. Homes are provided at cost, with no speculation of any kind, and surpluses are never shared out.",
+    "governance": "One vote per member; where a home's two partners are joint members beside single members, a single member's vote counts double. At least two-thirds of members present to amend the statutes.",
+    "tax": "Not reviewed.",
+    "securities_risk": "Lowest of the Uruguayan forms: the law requires homes at cost and allows no speculation.",
+    "financing": "Shares are made of members' prior savings or their work on the build, by the method the co-operative adopts, plus what they repay on its loan. To borrow under the state's housing programmes every member must meet the lender's income caps. No lender has been asked.",
+    "bitcoin": "Not reviewed.",
+    "onchain_recognition": "As for the agrarian co-operative; each document of use needs notarial certification.",
+    "cost_to_form": "Registry fees in full; notary at the official tariff. Lawyers not priced.",
+    "annual_cost": "Registration with the housing ministry and a yearly certificate of regularity, free but needing an accountant's report; an INACOOP levy once homes are occupied.",
+    "examples": "None sourced for a group like this one.",
+    "verdict": "The holder for the homes in Uruguay once part of the land is suburban: the closest statutory match found in any country to a right to live, not invest. It cannot fix the planning problem, and a lawyer must fit the charter's buyout to its statutory repayment.",
+    "sources": [
+      "impo2008ley18407uy",
+      "impo2008ley18308uy",
+      "inacoop2026pasosformalizar",
+      "gubuy2025certregularidadvivienda"
+    ]
+  },
+  {
+    "id": "uy-agrarian-society",
+    "name": "Agrarian society or association (sociedad or asociación agraria, Ley 17.777)",
+    "jurisdictions": [
+      "Uruguay"
+    ],
+    "holds_land": true,
+    "liability": "Limited.",
+    "entry_exit": "An association has variable capital: a member may leave within 30 days after the annual accounts and is repaid by the balance sheet, subject to debts and liquidity, and the statutes may require a minimum stay. Members who dissent from a change to the statutes may withdraw.",
+    "transfer_restrictions": "On liquidation, rural land can be partitioned.",
+    "governance": "A society votes in proportion to contributions unless agreed otherwise.",
+    "tax": "Not reviewed.",
+    "securities_risk": "Not reviewed.",
+    "financing": "Not reviewed.",
+    "bitcoin": "Not reviewed.",
+    "onchain_recognition": "By agreement, as for any Uruguayan body.",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Not reviewed.",
+    "examples": "None sourced.",
+    "verdict": "Its object is limited to agrarian activity, which does not include housing a village, and it is weaker than a co-operative on equality and permanence. Usable for a small farming partnership.",
+    "sources": [
+      "impo2004ley17777uy",
+      "impo2007ley18092uy",
+      "impo2009ley18600uy"
+    ]
+  },
+  {
+    "id": "uy-fideicomiso",
+    "name": "Trust (fideicomiso, Ley 17.703)",
+    "jurisdictions": [
+      "Uruguay"
+    ],
+    "holds_land": "Only with the Executive's authorisation, property by property",
+    "liability": "Its assets are a separate patrimony, registered with the DGR.",
+    "entry_exit": "By the trust deed; the trustee cannot be a beneficiary.",
+    "transfer_restrictions": "By the deed.",
+    "governance": "The trustee decides.",
+    "tax": "Taxed like a personal company.",
+    "securities_risk": "Not reviewed.",
+    "financing": "Not reviewed.",
+    "bitcoin": "Not reviewed.",
+    "onchain_recognition": "By contract.",
+    "cost_to_form": "A notarial fee of 3 percent of the base value, as for a sale.",
+    "annual_cost": "Not reviewed.",
+    "examples": "None sourced.",
+    "verdict": "With no term set it lasts at most 30 years, too short for a village meant to last generations, so not the landholder. Possibly useful for a fixed-term purpose, such as holding pooled money during a purchase.",
+    "sources": [
+      "impo2003ley17703uy",
+      "impo2007ley18092uy",
+      "aeu2025arancel"
+    ]
+  },
+  {
+    "id": "uy-asociacion-civil",
+    "name": "Civil association (asociación civil)",
+    "jurisdictions": [
+      "Uruguay"
+    ],
+    "holds_land": "Only with the Executive's authorisation",
+    "liability": "Not reviewed.",
+    "entry_exit": "Not reviewed.",
+    "transfer_restrictions": "Not reviewed.",
+    "governance": "Not reviewed.",
+    "tax": "Not reviewed.",
+    "securities_risk": "Not reviewed.",
+    "financing": "Not reviewed.",
+    "bitcoin": "Not reviewed.",
+    "onchain_recognition": "Not reviewed.",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Not reviewed.",
+    "examples": "None sourced.",
+    "verdict": "Not among the permitted owners of rural land. Could serve as a non-profit research and education arm, like the optional institute in the US design.",
+    "sources": [
+      "impo2007ley18092uy"
+    ]
+  },
+  {
+    "id": "nz-coop-company",
+    "name": "Co-operative company (Co-operative Companies Act 1996)",
+    "jurisdictions": [
+      "New Zealand"
+    ],
+    "holds_land": true,
+    "liability": "Not reviewed: the Companies Act 1993, under which it is an ordinary company, was not opened.",
+    "entry_exit": "A member who stops transacting may surrender their shares, and the board may require it after 12 months. The company pays no more than the shares' nominal value or the amount paid up, as an unsecured debt, so a household's money in its house comes back under its licence instead.",
+    "transfer_restrictions": "Set by the constitution. Homes are held by licences tied to members' shares, since a unit plan, a cross lease, a company lease or a lease of part of the land for more than 35 years is a subdivision.",
+    "governance": "Members who use the company hold at least 60 percent of the votes, and only they vote unless the constitution says otherwise; one vote per household must be written into the constitution. Each year the board resolves, with reasons, whether it has remained a co-operative company. At least one director must live in New Zealand, or in Australia and direct an Australian company.",
+    "tax": "Not reviewed.",
+    "securities_risk": "Not reviewed under New Zealand law. Shares come back at no more than their nominal value.",
+    "financing": "Not reviewed. No lender has been asked.",
+    "bitcoin": "May hold its own treasury. An outside escrow agent holding a key for members may be a virtual asset service provider with anti-money-laundering duties, a question for a lawyer.",
+    "onchain_recognition": "An electronic signature meets a legal requirement for a signature if it identifies the signer and their approval and is as reliable as the purpose needs, and is presumed reliable when the means of signing is linked to and controlled by the signer alone. Land transfers and company filings follow their own registers.",
+    "cost_to_form": "NZ$136.55 including GST to incorporate; no fee listed to register as a co-operative company. Lawyers not priced.",
+    "annual_cost": "Company annual return NZ$57.20 including GST.",
+    "examples": "None sourced for a residential community.",
+    "verdict": "Best form in New Zealand: one company holds the land and the homes, with licences tied to members' shares that fall outside the tenancy Act. It can buy rural land without consent only once at least three quarters of it is held by citizens and ordinarily resident members. A lawyer must confirm that house sites and village services are a co-operative activity.",
+    "sources": [
+      "nzleg1996cca",
+      "nzco2026fees",
+      "nzco2026directors",
+      "nzleg1991rma",
+      "nzleg1986rta",
+      "nzleg2017ccla",
+      "dia2026vasp",
+      "linz2026whoneedsconsent",
+      "linz2026sensitivelandnz",
+      "linz2026ordinarilyresident"
+    ]
+  },
+  {
+    "id": "nz-incorporated-society",
+    "name": "Incorporated society (Incorporated Societies Act 2022)",
+    "jurisdictions": [
+      "New Zealand"
+    ],
+    "holds_land": true,
+    "liability": "Not reviewed.",
+    "entry_exit": "Any 10 or more people may incorporate one, and it must keep at least 10 members.",
+    "transfer_restrictions": "No member may hold a disposable interest in its property.",
+    "governance": "Set by its constitution.",
+    "tax": "Not reviewed.",
+    "securities_risk": "Not run for members' financial gain: it may not distribute surplus to them or have share capital they hold, though it may trade and deal with a member on arm's-length terms.",
+    "financing": "Not reviewed.",
+    "bitcoin": "Not reviewed.",
+    "onchain_recognition": "As for the co-operative company.",
+    "cost_to_form": "NZ$102.22 including GST.",
+    "annual_cost": "No annual return fee listed; penalties for filing late.",
+    "examples": "None sourced.",
+    "verdict": "A permanent steward like the US land trust: it can own the land for good and lease the whole holding to the co-operative for 35 years or less, at the cost of a second body to run. It cannot give households a stake in their homes.",
+    "sources": [
+      "nzleg2022isa",
+      "nzco2026isfees",
+      "nzleg1991rma",
+      "nzleg2017ccla"
+    ]
+  },
+  {
+    "id": "nz-trust",
+    "name": "Trust or charitable trust board (Trusts Act 2019, Charitable Trusts Act 1957)",
+    "jurisdictions": [
+      "New Zealand"
+    ],
+    "holds_land": true,
+    "liability": "Not reviewed.",
+    "entry_exit": "By the deed.",
+    "transfer_restrictions": "By the deed.",
+    "governance": "The trustees decide, or a charitable trust board.",
+    "tax": "Not reviewed.",
+    "securities_risk": "Not reviewed.",
+    "financing": "Not reviewed.",
+    "bitcoin": "Not reviewed.",
+    "onchain_recognition": "By contract.",
+    "cost_to_form": "Not reviewed.",
+    "annual_cost": "Not reviewed.",
+    "examples": "None sourced.",
+    "verdict": "An ordinary trust lasts at most 125 years; only a charitable trust may continue indefinitely, and housing chosen members is not obviously charitable. A trust is an overseas person if more than 25 percent of its board, of the beneficial interest in its property or of its control is overseas, so it is no easier than a company for new arrivals.",
+    "sources": [
+      "nzleg2019trusts",
+      "nzleg1957cta",
+      "linz2026ownershipcontrol"
+    ]
+  },
+  {
     "id": "member-llc",
     "name": "Member-managed LLC",
     "jurisdictions": [
@@ -189,7 +413,7 @@
     "cost_to_form": "Missouri chapter 357: USD 50 for the first USD 50,000 of capital stock; articles acknowledged before a notary and recorded with the county recorder. Drafting not estimated here.",
     "annual_cost": "State report fees plus audit or review (not reviewed).",
     "examples": "Co-op City, New York (Forman).",
-    "verdict": "Best fit for the residential community.",
+    "verdict": "Best fit for the residential community in the United States.",
     "sources": [
       "forman1975",
       "landreth1985",
@@ -314,7 +538,7 @@
     "cost_to_form": "Missouri nonprofit articles USD 25, plus lease and covenant drafting. (Wyoming example USD 50.)",
     "annual_cost": "Missouri nonprofit annual registration report USD 10 online, plus ground lease administration.",
     "examples": "The Farm, Tennessee: 1,750 acres preserved in a trust. Dancing Rabbit, Missouri: members lease plots from the Dancing Rabbit Land Trust, with a separate nonprofit for outreach.",
-    "verdict": "Best landholder: permanent, capture-resistant, familiar to recorders and title insurers.",
+    "verdict": "Best landholder in the United States: permanent, capture-resistant, familiar to recorders and title insurers.",
     "sources": [
       "usc42s12704",
       "cfr501c3",
