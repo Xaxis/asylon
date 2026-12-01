@@ -220,7 +220,7 @@
       "horizon_years": 25,
       "annual_rate": 0.0018,
       "basis": "model",
-      "note": "Cassidy and Mani (2022): a 1 in 6 chance of a VEI 7 eruption this century. Over 25 years: 1 - (5/6)^(25/100) = 4.5%; over 50 years 8.7%; equivalent annual rate 1 - (5/6)^(1/100) = 0.18%. VEI 8 super-eruptions add little: return period 17,000 years (95% interval 5,200 to 48,000; Rougier et al. 2018), so 1 - (1 - 1/17,000)^25 = 0.15% (0.05 to 0.48%). Yellowstone specifically: about 1 in 730,000 per year (USGS), 0.003% in 25 years. One published estimate exists for VEI 7, so p_low equals p_high.",
+      "note": "Cassidy and Mani (2022): a 1 in 6 chance of a VEI 7 eruption this century. Over 25 years: 1 - (5/6)^(25/100) = 4.5%; over 50 years 8.7%; equivalent annual rate 1 - (5/6)^(1/100) = 0.18%. VEI 8 super-eruptions add little: return period 17,000 years (95% interval 5,200 to 48,000; Rougier et al. 2018), so 1 - (1 - 1/17,000)^25 = 0.15% (0.05 to 0.48%). Yellowstone specifically: about 1 in 730,000 per year (USGS), 0.003% in 25 years. One published estimate exists for VEI 7, so the low and high estimates are the same.",
       "sources": [
         "cassidy2022volcanic",
         "birmingham2022volcano",
@@ -256,7 +256,7 @@
         "growing",
         "isolation"
       ],
-      "note": "Ocean-buffered and Southern Hemisphere sites lose less growing season in sunlight-reduction scenarios; the nuclear track's nuclear_winter_food measure is the best available proxy."
+      "note": "Ocean-buffered and Southern Hemisphere sites lose less growing season in sunlight-reduction scenarios; the nuclear track's measure of food in a nuclear winter is the best available proxy."
     },
     "infrastructure": [
       "food",
@@ -287,7 +287,7 @@
       "horizon_years": 25,
       "annual_rate": 1.9e-06,
       "basis": "model",
-      "note": "Global-scale case (1 km or larger): average interval about 520,000 years (National Academies 2019), so 25/520,000 = 0.0048% in 25 years (p_high). About 873 of roughly 923 such asteroids are found and none is on a collision course (NASA, December 2025), so the residual from undiscovered ones is about 0.0048% x 50/923 = 0.00026% (p_low). Long-period comets are not covered. Regional case (140 m): average interval 20,000 years (National Academies) or a rate of 9.1e-5 per year (Nugent et al. 2025), so 0.12% to 0.23% in 25 years anywhere on Earth.",
+      "note": "Global-scale case (1 km or larger): average interval about 520,000 years (National Academies 2019), so 25/520,000 = 0.0048% in 25 years (the high estimate). About 873 of roughly 923 such asteroids are found and none is on a collision course (NASA, December 2025), so the residual from undiscovered ones is about 0.0048% x 50/923 = 0.00026% (the low estimate). Long-period comets are not covered. Regional case (140 m): average interval 20,000 years (National Academies) or a rate of 9.1e-5 per year (Nugent et al. 2025), so 0.12% to 0.23% in 25 years anywhere on Earth.",
       "sources": [
         "nasem2019neo",
         "nugent2025neo",
@@ -707,7 +707,7 @@
       "horizon_years": 25,
       "annual_rate": null,
       "basis": "model",
-      "note": "Lower bound only. Lloyd's 2015 food system shock scenario (simultaneous falls in maize 10%, soybean 11%, wheat 7%, rice 7%; wheat, maize and soybean prices up to quadruple) is described as 'a class of events with a probability thought to be well within the benchmark return period of 1:200 years'. At exactly 1 in 200 a year: 1 - (1 - 0.005)^25 = 12% over 25 years; 'well within' means more frequent, so the true figure is higher, by an amount the source does not give (p_high left null). Climate change raises it further: simultaneous climate risk to wheat rose 16.8% between 1967-1990 and 1991-2012 (Gaupp et al.), and models underestimate concurrent losses (Kornhuber et al.). Milder global food price spikes are far more frequent: the FAO index peaked in 2008, 2011 and 2022, three in fifteen years.",
+      "note": "Lower bound only. Lloyd's 2015 food system shock scenario (simultaneous falls in maize 10%, soybean 11%, wheat 7%, rice 7%; wheat, maize and soybean prices up to quadruple) is described as 'a class of events with a probability thought to be well within the benchmark return period of 1:200 years'. At exactly 1 in 200 a year: 1 - (1 - 0.005)^25 = 12% over 25 years; 'well within' means more frequent, so the true figure is higher, by an amount the source does not give, so no high estimate is set. Climate change raises it further: simultaneous climate risk to wheat rose 16.8% between 1967-1990 and 1991-2012 (Gaupp et al.), and models underestimate concurrent losses (Kornhuber et al.). Milder global food price spikes are far more frequent: the FAO index peaked in 2008, 2011 and 2022, three in fifteen years.",
       "sources": [
         "lloyds2015foodshock",
         "gaupp2020breadbasket",

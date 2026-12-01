@@ -50,5 +50,5 @@ Proves it when: every line is `200`; Home shows `Chosen · Eastern North America
 - The Village calculator is a client component: curl sees the server-rendered default (30 people, plant diet, the chosen region). To check interaction, drive it in Playwright (shots does not): scene.mjs `--click 100` presses the 100 button, and the screenshot should show about 44 homes and longer solar rows than at 30.
 - The 3D scenes load three.js only in the browser and add `ready` to their canvas when drawn; with no WebGL they stay hidden and the page still reads. SwiftShader is slow: keep scene geometry light, or the screenshot times out.
 - Numbers in prose are read from `data/` or the model. If a page shows a number that is in neither, that is a bug, not a typo.
-- `pnpm check:text` fails on any em or en dash, including in recipes and comments.
+- `pnpm check:text` fails on any em or en dash, including in recipes and comments; on a phrase from a replaced design (`SUPERSEDED` in `scripts/check-text.ts`, each with what replaced it) unless the sentence marks it as the past; and on a snake_case field name in the prose of `data/*.json` or `data/threats/*.json` (put code in backticks or say it in words).
 - React separates text from values with `<!-- -->` in server HTML; strip it (`sed 's/<!-- -->//g'`) before grepping for a sentence with a number in it.
