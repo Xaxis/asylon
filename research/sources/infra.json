@@ -3320,8 +3320,8 @@
     "url": "https://gis.dnr.mo.gov/host/rest/services/geology/water_wells/MapServer/1",
     "doi": null,
     "type": "dataset",
-    "accessed": "2026-11-30",
-    "note": "Queried 2026-11-30 for domestic wells (well type Domestic) inside the Ozark, Douglas and Howell county boundaries from the department's county boundary service, depth fields only: 9,078 records, 8,933 with a total depth. All of them: total depth median 350 ft, quartiles 280 and 430. Wells completed 2010 or later (2,702 with a depth): median 370 ft, quartiles 306 and 446; casing length median 105 ft, quartiles 84 and 147 (1,412 records); static water level median 160 ft, quartiles 102 and 220; casing steel in 1,379 of the 1,411 records naming a material, plastic in 31. Many locations are only to a section centre, so a few wells near a county line may fall in the neighbouring county."
+    "accessed": "2026-12-01",
+    "note": "Queried 2026-12-01 for domestic wells (WELL_TYPE 'Domestic') inside the Ozark and Douglas county polygons of the department's county boundary service, the land search area, listing every matching object id first so no record is skipped or counted twice: Ozark 2,220 records, Douglas 2,853, none in both; 4,971 with a total depth. All of them: total depth median 355 ft, quartiles 280 and 427. Wells completed 2010 or later (1,711 records, 1,687 with a depth): median 370 ft, quartiles 306 and 440 (Ozark 369, Douglas 380); casing length median 84 ft, quartiles 84 and 126 (1,013 records, 501 of them exactly 84 ft); static water level median 160 ft, quartiles 118.5 and 220 (1,678 records); casing steel in 983 of the 1,012 records naming a material, plastic in 29. Quartiles are inclusive. Many locations are only to a section centre, so a few wells near a county line may fall in the neighbouring county. An earlier query (2026-11-30) also took in Howell County, which is outside the land search."
   },
   {
     "key": "mell2017ems",

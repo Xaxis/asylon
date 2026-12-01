@@ -580,8 +580,9 @@ county rules to confirm. As of 2026-11-30:
   [@moauditor2023ozarkco] [@moauditor2020douglasco]. Outside their towns neither county takes part
   in the federal flood insurance program [@fema2026nfipcsb], so there is no county floodplain permit
   either. An audit's silence is not proof, so each clerk's written answer is still the first step.
-- **The vote cuts both ways.** Next door, Stone County's voters narrowly kept their county zoning in
-  April 2026 after residents petitioned to end it [@ksmu2026stonecountypz]. A county here could adopt
+- **The vote cuts both ways.** In Stone County, a third class county two counties west of Ozark
+  County beyond Taney [@mdnr2026countyclass], voters narrowly kept their county zoning in April 2026
+  after residents petitioned to end it [@ksmu2026stonecountypz]. A county here could adopt
   zoning the same way.
 - **Precedent.** East Wind was founded in Ozark County on May 1, 1974. It grew "from eleven to over
   thirty in a small amount of time" and has run a nut butter business since 1981
@@ -636,7 +637,7 @@ accountable operator meet each rule's written requirements [@mocsr2026housingdev
   Only a "major water user", one able to withdraw 100,000 gallons a day or more, must register
   [@morev2026majorwater] [@morev2026majorwaterreg].
 - **Wells.** Domestic wells in Ozark and Douglas counties report a median of 30 gallons a minute at
-  completion, and only 17 of 4,794 report under 5 [@mdnr2026wellyield].
+  completion, and only 17 of 4,685 report under 5 [@mdnr2026wellyield].
 - **Dams.** The state dam safety law "shall not apply to any dam which is not or will not be in
   excess of thirty-five feet in height" [@morev2026dams].
 - **Hydro resource.** Statewide small hydro density is middling [@doe2006lowpowerhydro]. The asset

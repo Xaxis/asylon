@@ -41,7 +41,7 @@
           "sources": ["frankel2009newmadrid"]
         },
         {
-          "text": "Ice storms rate Relatively High in Ozark and Howell counties, and severe storms account for nearly all disaster declarations: 12 of the 13 major declarations naming these counties since fiscal 2010, COVID aside, list flooding.",
+          "text": "Ice storms rate Relatively High in Ozark County and Relatively Moderate in Douglas County, and severe storms account for nearly all disaster declarations: since fiscal 2010, COVID aside, 11 major declarations name Ozark County and 9 name Douglas, and 11 of the 12 that name either list flooding.",
           "sources": ["fema2025nri", "fema2026declarations"]
         },
         {
@@ -72,8 +72,8 @@
             "sources": ["wiki2026ozarks", "usgs1997ha730d", "modnr2026sinkholes", "noaa2025mo"]
           },
           {
-            "text": "A water system designed from the start to meet the public water system rules that apply once 25 people live there.",
-            "sources": ["epa2026publicwater"]
+            "text": "A water system designed from the start to meet the public water system rules that apply from 15 service connections or 25 people.",
+            "sources": ["epa2026publicwater", "morev2026publicwater"]
           },
           {
             "text": "Where a spring gives steady flow, low-head hydro of the kind the old mills used, with any dam kept under 35 feet.",

@@ -129,9 +129,9 @@ also need water clearer than 1 NTU [@viqua2026manual], so the sand filter comes 
 pump and household filters are the fallback. In cold water a slow sand bed works more slowly. Pipes
 freeze where they are not buried below the frost line. Drilling costs 25 to 65 USD a foot
 [@oldani2025driller], and steel casing 33 to 130 [@maday2023bobvila]. A well's depth belongs to its
-parcel, but the state's records show what is typical: domestic wells drilled since 2010 in the
-Missouri Ozarks have a median depth of 370 ft, half of them between 306 and 446, with about 105 ft
-of steel casing [@mdnr2026waterwells]. The model prices that well for the region until the
+parcel, but the state's records show what is typical: domestic wells drilled since 2010 in Ozark
+and Douglas counties have a median depth of 370 ft, half of them between 306 and 440, with about
+84 ft of steel casing [@mdnr2026waterwells]. The model prices that well for the region until the
 calculator is given the parcel's own depth; a region without such records leaves it unpriced. Water
 there stands a median 160 ft below the ground, so the hand pump, priced for a 50 ft water level
 [@simplepump2026deep], will cost more in that region.
@@ -275,8 +275,8 @@ is a small ductless heat pump in each home, about 4,400 USD installed (2,000 to 
 normals give 1,540 cooling degree days (base 65 F) against 4,277 heating
 [@ncei2026springfieldnormals], and summer is when a December-sized array has power to spare. In the
 darkest, coldest weeks, though, a heat pump would add its load to the month that sizes the whole
-power system, and ice storm risk is rated relatively high in two of the three Ozark counties studied
-[@fema2025nri]. So the plan pairs the two: a heat pump in every home for cooling and the mild
+power system, and ice storm risk is rated relatively high in Ozark County and relatively moderate in
+Douglas County, the two the land search covers [@fema2025nri]. So the plan pairs the two: a heat pump in every home for cooling and the mild
 months, and wood, which needs no electricity, for the dark months and for outages, in the common
 house and in a low-output stove wherever members want one. The model prices a heat pump in every
 home and adds no panels for it, since it runs on the summer surplus. No opened source prices the

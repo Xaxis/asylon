@@ -463,7 +463,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -475,8 +475,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -496,9 +496,9 @@
             }
           ],
           "capex": {
-            "low": 67130,
-            "value": 91010,
-            "high": 118400
+            "low": 65670,
+            "value": 89300,
+            "high": 116500
           },
           "opex_year": {
             "low": 155.7,
@@ -2049,9 +2049,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1517000,
-          "value": 1801000,
-          "high": 2396000
+          "low": 1515000,
+          "value": 1799000,
+          "high": 2395000
         },
         "opex_year": {
           "low": 52530,
@@ -2059,9 +2059,9 @@
           "high": 95420
         },
         "capex_per_person": {
-          "low": 151700,
-          "value": 180100,
-          "high": 239600
+          "low": 151500,
+          "value": 179900,
+          "high": 239500
         },
         "opex_per_person_year": {
           "low": 5253,
@@ -2804,7 +2804,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -2816,8 +2816,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -2840,9 +2840,9 @@
             }
           ],
           "capex": {
-            "low": 117600,
-            "value": 177300,
-            "high": 240500
+            "low": 116000,
+            "value": 175600,
+            "high": 238700
           },
           "opex_year": {
             "low": 3525,
@@ -4418,9 +4418,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3570000,
-          "value": 4386000,
-          "high": 6056000
+          "low": 3568000,
+          "value": 4384000,
+          "high": 6054000
         },
         "opex_year": {
           "low": 118300,
@@ -4428,9 +4428,9 @@
           "high": 226700
         },
         "capex_per_person": {
-          "low": 119000,
-          "value": 146200,
-          "high": 201900
+          "low": 118900,
+          "value": 146100,
+          "high": 201800
         },
         "opex_per_person_year": {
           "low": 3943,
@@ -5177,7 +5177,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -5189,8 +5189,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -5220,9 +5220,9 @@
             }
           ],
           "capex": {
-            "low": 296900,
-            "value": 495100,
-            "high": 699500
+            "low": 295200,
+            "value": 493400,
+            "high": 697800
           },
           "opex_year": {
             "low": 3525,
@@ -7557,7 +7557,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -7569,8 +7569,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -7590,9 +7590,9 @@
             }
           ],
           "capex": {
-            "low": 67140,
-            "value": 91030,
-            "high": 118400
+            "low": 65690,
+            "value": 89320,
+            "high": 116500
           },
           "opex_year": {
             "low": 155.7,
@@ -9149,9 +9149,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1662000,
-          "value": 1951000,
-          "high": 2547000
+          "low": 1660000,
+          "value": 1949000,
+          "high": 2545000
         },
         "opex_year": {
           "low": 53540,
@@ -9159,9 +9159,9 @@
           "high": 96760
         },
         "capex_per_person": {
-          "low": 166200,
-          "value": 195100,
-          "high": 254700
+          "low": 166000,
+          "value": 194900,
+          "high": 254500
         },
         "opex_per_person_year": {
           "low": 5354,
@@ -9912,7 +9912,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -9924,8 +9924,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -9947,9 +9947,9 @@
             }
           ],
           "capex": {
-            "low": 117700,
-            "value": 177400,
-            "high": 240200
+            "low": 116000,
+            "value": 175700,
+            "high": 238400
           },
           "opex_year": {
             "low": 3525,
@@ -11529,9 +11529,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3990000,
-          "value": 4820000,
-          "high": 6492000
+          "low": 3988000,
+          "value": 4818000,
+          "high": 6490000
         },
         "opex_year": {
           "low": 121100,
@@ -11539,9 +11539,9 @@
           "high": 230800
         },
         "capex_per_person": {
-          "low": 133000,
-          "value": 160700,
-          "high": 216400
+          "low": 132900,
+          "value": 160600,
+          "high": 216300
         },
         "opex_per_person_year": {
           "low": 4035,
@@ -12297,7 +12297,7 @@
               "value": {
                 "low": 93.27,
                 "value": 112.8,
-                "high": 135.9
+                "high": 134.1
               },
               "unit": "m",
               "inputs": [
@@ -12309,8 +12309,8 @@
               "label": "Well casing",
               "value": {
                 "low": 25.6,
-                "value": 32,
-                "high": 44.81
+                "value": 25.6,
+                "high": 38.4
               },
               "unit": "m",
               "inputs": [
@@ -12340,9 +12340,9 @@
             }
           ],
           "capex": {
-            "low": 292300,
-            "value": 490500,
-            "high": 694300
+            "low": 290700,
+            "value": 488800,
+            "high": 692500
           },
           "opex_year": {
             "low": 3525,
@@ -14311,13 +14311,13 @@
         "well_depth_ft": {
           "value": 370,
           "low": 306,
-          "high": 446,
+          "high": 440,
           "unit": "ft"
         },
         "well_casing_ft": {
-          "value": 105,
+          "value": 84,
           "low": 84,
-          "high": 147,
+          "high": 126,
           "unit": "ft"
         },
         "build_cost_region_factor": {
