@@ -78,7 +78,9 @@ export default async function Connect() {
       <section className="panel stack" aria-labelledby="code">
         <h2 id="code">Claude Code</h2>
         <p style={{ margin: 0 }}>In a terminal:</p>
-        <CodeBlock>{code}</CodeBlock>
+        <CodeBlock>
+          <code>{code}</code>
+        </CodeBlock>
         <p style={{ margin: 0 }}>
           <CopyButton text={code} label="Copy the line" />
         </p>
@@ -91,7 +93,9 @@ export default async function Connect() {
           and restart. It runs the <code>mcp-remote</code> bridge with Node, which sends your token
           with every request.
         </p>
-        <CodeBlock>{desktop}</CodeBlock>
+        <CodeBlock>
+          <code>{desktop}</code>
+        </CodeBlock>
         <p style={{ margin: 0 }}>
           <CopyButton text={desktop} label="Copy the config" />
         </p>

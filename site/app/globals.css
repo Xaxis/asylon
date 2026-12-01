@@ -296,8 +296,10 @@ p {
   padding: 0.1em 0.35em;
   border-radius: 3px;
 }
-/* The scroller stays transparent and the code carries the colour (tools/lib/scrollers.ts). */
-.prose pre {
+/* The scroller stays transparent and the code carries the colour (tools/lib/scrollers.ts). A
+   CodeBlock outside prose (a portal panel) scrolls the same way, never the page. */
+.prose pre,
+.code-block {
   font-family: var(--mono);
   font-size: 0.82rem;
   line-height: 1.55;
@@ -306,7 +308,8 @@ p {
   overflow-x: auto;
   padding: 0;
 }
-.prose pre code {
+.prose pre code,
+.code-block code {
   display: block;
   min-width: max-content;
   background: var(--bg-sunk);
@@ -2772,7 +2775,8 @@ tr.is-withdrawn td:last-child {
 
 .checklist {
   display: grid;
-  gap: 2.25rem;
+  /* At least 40 px between one group's last line and the next group's heading (tools/lib/spacing.ts). */
+  gap: 2.75rem;
   max-width: 46rem;
 }
 .checklist-group h2 {
