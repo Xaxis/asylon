@@ -299,12 +299,21 @@ try {
   check((await versions()) === n0, "nothing was written by the refused saves");
   await admin.page.reload();
 
-  // The ranking: leave the published primary out and weigh protection more.
+  // The ranking: leave the published primary out and weigh protection more. Under the published
+  // floors the regions every household can reach are then in too few countries for the rule, and
+  // the preview says so, with what to change, before any save; a lower residency floor opens more.
   const rank = form("location.ranking");
   await rank.getByLabel("Protection or practicality").fill("0.6");
   await rank.getByText("Regions left out").click();
   await rank.getByLabel(name(PUBLISHED), { exact: true }).check();
-  const preview = rank.locator("dl dd").first();
+  const problem = rank.locator("[data-problem]");
+  await problem.waitFor();
+  check(
+    /the rule needs three.*lower a floor/.test((await problem.textContent()) ?? ""),
+    "with the research's primary left out, the preview says the rule cannot choose and what to change",
+  );
+  await rank.getByRole("combobox", { name: /^Residency/ }).selectOption("5");
+  const preview = rank.locator("[data-pick=shown] dd");
   await preview.getByText(/with backups/).waitFor();
   const previewed = ((await preview.locator("strong").textContent()) ?? "").trim();
   check(
@@ -332,6 +341,7 @@ try {
   check(
     rv?.value.balance === 0.6 &&
       JSON.stringify(rv.value.exclude) === JSON.stringify([PUBLISHED]) &&
+      JSON.stringify(rv.value.floors) === JSON.stringify({ residency: 5 }) &&
       rv.set_by === admin.id &&
       rv.set_by_role === "admin",
     "the version row holds exactly what was changed, set by the admin",
@@ -358,7 +368,9 @@ try {
   await until(
     "/location",
     (t) =>
-      t.includes("Ranked with the founder's weighting: protection 60%, practicality 40%") &&
+      t.includes(
+        "Ranked with the founder's weighting: residency at least 5 of 10, not 6; protection 60%, practicality 40%",
+      ) &&
       t.includes(`The research's own rule picks ${name(PUBLISHED)}.`) &&
       t.includes(`left out`) &&
       t.includes("Testing the founder's weighting."),
