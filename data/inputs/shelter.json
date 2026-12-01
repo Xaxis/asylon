@@ -338,7 +338,7 @@
     "high": null,
     "unit": "ratio",
     "kind": "design",
-    "note": "A region's contract building price as a share of the 178 USD/ft2 base (build_usd_per_ft2_stick_contracted), applied to every building method because each is priced from that base. 1 for candidate regions in the Census Northeast and West, whose medians (179.30 and 176.87) the base averages to within 1 percent, and for regions outside the US, which are priced in US dollars at US prices. Candidate regions in the Midwest and the South carry their own measured factor (build_cost_region_factor_<region>).",
+    "note": "A region's contract building price as a share of the 178 USD/ft2 base (build_usd_per_ft2_stick_contracted), applied to every building method because each is priced from that base. 1 for candidate regions in the Census Northeast and West, whose medians (179.30 and 176.87) the base averages to within 1 percent, and for regions outside the US without a factor of their own, which are priced in US dollars at US prices. Candidate regions in the Midwest and the South, and the New Zealand West Coast and Nelson-Tasman, carry their own measured factor (build_cost_region_factor_<region>).",
     "sources": [
       "census2026soccontract"
     ],
@@ -421,6 +421,36 @@
       "census2026soccontract"
     ],
     "date": "2025"
+  },
+  {
+    "id": "build_cost_region_factor_nz_west_coast",
+    "value": 0.8937,
+    "low": null,
+    "high": null,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "New dwellings consented in the West Coast Region in the year ended September 2026: 155 dwellings, 22,747 m2, NZD 71,000,610 (Stats NZ regional series), so 3,121.32 NZD/m2. At fx_nzd_per_usd 1.8228 that is 1,712.38 USD/m2, or 159.09 USD/ft2 at 10.7639 ft2 per m2. Over the 178 base of build_usd_per_ft2_stick_contracted: 159.09 / 178 = 0.8937. Consent values are the builder's estimate declared at consent, excluding land, and cover all new dwellings, where the US base is the contract price of single-family houses; the sample is small. The base's own range carries the uncertainty, so this factor has none.",
+    "sources": [
+      "statsnz2026consentssep",
+      "fed2026h10",
+      "census2026soccontract"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "build_cost_region_factor_nz_nelson_tasman",
+    "value": 0.9593,
+    "low": null,
+    "high": null,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "New dwellings consented in the Tasman Region in the year ended September 2026: 280 dwellings, 41,610 m2, NZD 139,410,672 (Stats NZ regional series), so 3,350.41 NZD/m2. At fx_nzd_per_usd 1.8228 that is 1,838.06 USD/m2, or 170.76 USD/ft2 at 10.7639 ft2 per m2. Over the 178 base of build_usd_per_ft2_stick_contracted: 170.76 / 178 = 0.9593. Nelson city is a separate region and is not included. Consent values are the builder's estimate declared at consent, excluding land, and cover all new dwellings, where the US base is the contract price of single-family houses. The base's own range carries the uncertainty, so this factor has none.",
+    "sources": [
+      "statsnz2026consentssep",
+      "fed2026h10",
+      "census2026soccontract"
+    ],
+    "date": "2026-09"
   },
   {
     "id": "build_usd_per_ft2_stick_owner",

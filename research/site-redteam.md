@@ -31,6 +31,14 @@ only lawful route to a village on one lot is the rural land sharing schedule of 
 Production SEPP, which there applies in Tenterfield Shire alone [@nswlegis2025sepppp]
 [@nswlegis2026seppcurrent].
 
+**2026-12-01, the primary.** With the method fixed, the rule put the Missouri Ozarks first, 26th of
+52 on protection and first overall because practicality weighs as much as protection. A further
+review, [The primary region](/research/sites/primary-review), asked whether that rule fits a village
+meant to be as safe as practical. It recommends choosing by protection among the regions every
+founding household can lawfully reach, which makes Uruguay's Lavalleja hills the primary, New
+Zealand's West Coast the backup for households that qualify there, and the Ozarks the fallback if
+Uruguay's law fails. It changed no ranking, weight or role: the choice is the owner's.
+
 ## Verdict
 
 - **The top four are a tie, ordered by assumptions rather than evidence.** Overall scores are 6.66,

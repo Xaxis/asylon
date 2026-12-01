@@ -37,6 +37,10 @@
           "sources": ["worldbank2026wgi"]
         },
         {
+          "text": "Much of its practical lead is citizenship, not place: a founding member who is not American would need an employer, family or an investment of US$800,000 or more to settle in the United States.",
+          "sources": ["lii2026usc1153"]
+        },
+        {
           "text": "The New Madrid zone, about 250 km east, has produced several magnitude 7 to 8 earthquakes in 4,500 years; in 2009 the USGS put the chance of an earthquake like one of the 1811-12 shocks within 50 years at about 7 to 10%.",
           "sources": ["frankel2009newmadrid"]
         },
@@ -109,8 +113,12 @@
           "sources": ["impo2014ley19283uy", "impo2007ley18092uy"]
         },
         {
-          "text": "In the largest nuclear-winter case, Uruguay keeps far more of its modelled crop and fish calories than the United States does.",
-          "sources": ["xia2022si"]
+          "text": "No likely nuclear target lies within thousands of kilometres, and in the largest nuclear-winter case modelled, with trade cut off, nobody in Uruguay goes without food whether or not livestock is kept.",
+          "sources": ["xia2022si", "fas2026status"]
+        },
+        {
+          "text": "The World Bank rated Uruguay's political stability the highest of the three countries compared in 2025: 1.30, against New Zealand's 1.18 and the United States' -0.30.",
+          "sources": ["worldbank2026wgi"]
         },
         {
           "text": "A departmental hospital with a surgical block renovated in 2024 sits in Minas, the region's town.",
@@ -119,8 +127,16 @@
       ],
       "against": [
         {
-          "text": "Rural land is excluded from residential subdivision, so a cluster of homes needs the department to recategorise the land first.",
-          "sources": ["impo2008ley18308uy"]
+          "text": "Rural land is excluded from residential subdivision, so a cluster of homes needs the department to recategorise the land first, a discretionary decision with no Lavalleja precedent for a rural cluster found.",
+          "sources": ["impo2008ley18308uy", "lavalleja2019directricesdec3571"]
+        },
+        {
+          "text": "Land borders with Brazil and Argentina make a pandemic closure harder than an island's: cumulative excess deaths to mid 2024 were 259 per 100,000, against New Zealand's 19.",
+          "sources": ["owid2025excessdeaths"]
+        },
+        {
+          "text": "The homicide rate, 11.2 per 100,000 in 2023, is about twice the US rate, though concentrated in Montevideo.",
+          "sources": ["owid2026homicide", "presidencia2026homicidiosuy"]
         },
         {
           "text": "The sierra soils are shallow and drought-prone, and the 2020 to 2023 drought lasted 28 of 45 months.",
@@ -155,7 +171,7 @@
         ]
       },
       "next": [
-        "Before Phase 3, ask Lavalleja's planning office how a cooperative's cluster of homes is recategorised, and how long it takes."
+        "Ask Lavalleja's planning office, with a local urbanist, for a written reading of two or three candidate farms near Minas or Solís de Mataojo: their category, whether a Programa de Actuación Integrada for a co-operative's cluster of homes would be considered, and how long it takes. That answer decides whether Uruguay can lead."
       ]
     },
     {
@@ -174,6 +190,10 @@
         {
           "text": "Residence routes run to age 55 for skilled workers and business investors, and Americans file the most Active Investor Plus applications.",
           "sources": ["inz2026skilledmigrant", "inz2026businessinvestor", "inz2026aipstats"]
+        },
+        {
+          "text": "The sea border works: New Zealand closed it to all but citizens and residents in March 2020, and its cumulative excess deaths to mid 2024 were 19 per 100,000, against 259 in Uruguay and 434 in the United States.",
+          "sources": ["nzherald2020border", "owid2025excessdeaths"]
         }
       ],
       "against": [
@@ -192,6 +212,10 @@
             "linz2026ordinarilyresident",
             "ttpp2026consentorders"
           ]
+        },
+        {
+          "text": "Only selected households can settle: the skilled routes close at 55, the investor route asks NZ$5 million and the retirement visa is temporary, while US families headed by someone aged 55 to 74 hold the highest median net worth.",
+          "sources": ["inz2026skilledmigrant", "inz2026aipvisa", "inz2026retirementvisa", "fed2023scf"]
         }
       ],
       "parcel": {
@@ -214,7 +238,8 @@
         ]
       },
       "next": [
-        "Only for members who hold or can earn New Zealand residence: a route for chosen households, not the group as a whole."
+        "Only for members who hold or can earn New Zealand residence: a route for chosen households, not the group as a whole.",
+        "Count the committed founding households that could win New Zealand residence on their own. If nearly all can, the West Coast's stronger protection argues for it to lead."
       ]
     }
   ]
