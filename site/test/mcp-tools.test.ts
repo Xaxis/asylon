@@ -30,6 +30,7 @@ const CASES: Record<ToolName, { good: unknown[]; bad: unknown[] }> = {
     bad: [{}, { id: "" }, { id: "../etc/passwd" }, { id: "UY-Lavalleja" }, { id: 7 }],
   },
   get_choice: { good: [{}], bad: [{ rule: "balanced" }] },
+  get_settings: { good: [{}], bad: [{ key: "plan.people" }] },
   get_source: {
     good: [{ key: "xia2022nuclearwinter" }],
     bad: [{}, { key: "Xia 2022" }, { key: "-x" }, { key: "a".repeat(81) }],
@@ -144,6 +145,26 @@ const CASES: Record<ToolName, { good: unknown[]; bad: unknown[] }> = {
       { id: "", reason: "Inside a missile field's footprint." },
     ],
   },
+  save_setting: {
+    good: [
+      { key: "plan.people", value: 40, reason: "Start smaller while the land is bought." },
+      {
+        key: "location.pin",
+        value: { primary: "uy-sierras", backups: ["nz-west-coast", "us-mo-ozarks"] },
+        reason: "Kept as decided.",
+      },
+      { key: "location.ranking", value: null, reason: "Back to the research's ranking." },
+    ],
+    bad: [
+      {},
+      { key: "plan.people", value: 40 },
+      { key: "plan.people", value: 40, reason: "" },
+      { key: "plan.people", value: 40, reason: "x".repeat(501) },
+      { key: "admin.email", value: "x", reason: "Because." },
+      { key: "plan.people", value: "forty", reason: "Because." },
+      { key: "plan.people", value: 40, reason: "Because.", by: "founder" },
+    ],
+  },
   read_audit_log: {
     good: [{}, { limit: 10, action: "admin.proposal_" }],
     bad: [{ limit: 0 }, { limit: 201 }, { action: "x; drop" }, { action: "ADMIN" }],
@@ -193,7 +214,7 @@ test("a caller is offered only the tools its scopes allow", () => {
 
 test("every write says so in its hints, and every read is read-only", () => {
   for (const t of TOOLS) {
-    const writes = /^(propose|withdraw|feature|unfeature|hand|mark|decline)_/.test(t.name);
+    const writes = /^(propose|withdraw|feature|unfeature|hand|mark|decline|save)_/.test(t.name);
     assert.equal(t.hints.readOnlyHint, !writes, t.name);
     assert.equal(t.hints.openWorldHint, false, `${t.name} reaches nothing outside Asylon`);
     assert.ok(t.description.length > 60, `${t.name} says when to use it and what comes back`);

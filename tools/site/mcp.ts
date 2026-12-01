@@ -26,7 +26,7 @@ import { join, resolve } from "node:path";
 import { type Browser, type BrowserContext, chromium } from "playwright-core";
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
-import { CHROMIUM_ARGS } from "../lib/chromium.ts";
+import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const siteRequire = createRequire(join(ROOT, "site/package.json"));
@@ -244,40 +244,10 @@ async function makeToken(who: Who, name: string, scopes: string[]): Promise<stri
   return token;
 }
 
-const RELOADS = new Set([
-  "reloadPage",
-  "serverComponentChanges",
-  "staticParamsChanged",
-  "addedPage",
-  "removedPage",
-  "middlewareChanges",
-  "clientChanges",
-  "serverOnlyChanges",
-  "turbopack-message",
-]);
-/** A hot-reload message that would reload or patch the page. */
-function reloads(m: string | Buffer): boolean {
-  if (typeof m !== "string") return false;
-  try {
-    return RELOADS.has((JSON.parse(m) as { type?: string }).type ?? "");
-  } catch {
-    return false;
-  }
-}
-
 let browser: Browser | undefined;
 async function contextOf(who: Who): Promise<BrowserContext> {
   browser ??= await chromium.launch({ args: CHROMIUM_ARGS });
-  const ctx = await browser.newContext({ baseURL: ORIGIN });
-  // A dev server rebuilds whenever any checkout's files change. The hot-reload socket stays
-  // connected, so the page hydrates, but its reload messages are dropped, so a page is never
-  // reloaded under a step.
-  await ctx.routeWebSocket(/\/_next\/(webpack-)?hmr/, (ws) => {
-    const server = ws.connectToServer();
-    server.onMessage((m) => {
-      if (!reloads(m)) ws.send(m);
-    });
-  });
+  const ctx = await withoutHotReload(await browser.newContext({ baseURL: ORIGIN }));
   // The session's cookies go as a header: Chrome will not take a __Host- cookie for plain http
   // through the protocol, though it keeps the one the server sets.
   await ctx.setExtraHTTPHeaders({ cookie: cookieHeader(who.jar) });
@@ -321,6 +291,7 @@ await q(
   [ADMIN],
 );
 const made: string[] = [];
+let settingsTouched = false;
 try {
   // Signed out.
   const init = await rpc("initialize", {
@@ -545,6 +516,86 @@ try {
     "the member's export holds their token and proposal, never the token's hash",
   );
 
+  // The founder's settings, under the admin page's own rules. A save is made and undone only while
+  // nothing is set: a setting in force is the founder's.
+  const versions = async () =>
+    (await q<{ n: number }>("select count(*)::int as n from asylon.settings_versions"))[0]?.n ?? 0;
+  const v0 = await versions();
+  const before = await call("get_settings", {});
+  const inForce = (before.data?.in_force ?? []) as { key: string }[];
+  check(
+    !before.error && Array.isArray(before.data?.in_force) && Array.isArray(before.data?.at_default),
+    "signed out, get_settings says what is set and what is at the default",
+  );
+  check(
+    !(await toolNames(memberToken)).includes("save_setting"),
+    "a member's token is not offered save_setting",
+  );
+  const memberSave = await call(
+    "save_setting",
+    { key: "plan.people", value: 40, reason: "A member tries to set it." },
+    memberToken,
+  );
+  check(memberSave.error, "a member's save_setting call is refused");
+  const tiny = await call(
+    "save_setting",
+    { key: "plan.people", value: 5, reason: "Too small to be a village." },
+    adminToken,
+  );
+  check(tiny.error && /planned for/.test(tiny.error), `a village of 5 is refused: "${tiny.error}"`);
+  const bare = await call(
+    "save_setting",
+    { key: "plan.people", value: 40, reason: "" },
+    adminToken,
+  );
+  check(bare.error, "a save with no reason is refused");
+  check((await versions()) === v0, "nothing was written by the refused saves");
+  if (inForce.length === 0) {
+    const published = (await call("get_choice", {})).data?.published_people as number;
+    const size = published === 40 ? 50 : 40;
+    const saved = await call(
+      "save_setting",
+      { key: "plan.people", value: size, reason: `Proof run ${stamp}.` },
+      adminToken,
+    );
+    settingsTouched = true;
+    check(
+      !saved.error && typeof saved.data?.version === "number",
+      "the admin saves a village size",
+    );
+    const after = await call("get_choice", {});
+    check(after.data?.people === size, `get_choice now plans for ${size} people`);
+    const shown = await call("get_settings", {});
+    const people = (
+      (shown.data?.in_force ?? []) as { key: string; reason: string; set_by: string }[]
+    ).find((x) => x.key === "plan.people");
+    check(
+      people?.reason === `Proof run ${stamp}.` && people.set_by === "the founder",
+      "get_settings shows the reason and says the founder set it",
+    );
+    const [audited] = await q<{ detail: { via?: string; token?: string } }>(
+      "select detail from asylon.audit_log where action = 'admin.setting_saved' order by id desc limit 1",
+    );
+    check(
+      audited?.detail.via === "mcp" && audited.detail.token === `proof admin ${stamp}`,
+      "the save is audited under the token's name",
+    );
+    const reset = await call(
+      "save_setting",
+      { key: "plan.people", value: null, reason: `Proof run ${stamp} ends.` },
+      adminToken,
+    );
+    check(!reset.error, "the admin puts it back to the published default");
+    check(
+      (await call("get_choice", {})).data?.people === published,
+      "and get_choice plans for the published size again",
+    );
+  } else {
+    console.log(
+      `  (a setting is in force, so no save is made: ${inForce.map((x) => x.key).join(", ")})`,
+    );
+  }
+
   // A real MCP client: the SDK's own, over Streamable HTTP.
   const { Client } = siteRequire("@modelcontextprotocol/sdk/client/index.js");
   const { StreamableHTTPClientTransport } = siteRequire(
@@ -607,6 +658,16 @@ try {
 } finally {
   await browser?.close();
   if (made.length) await db.query("delete from asylon.proposals where id = any($1)", [made]);
+  // The versions this run saved, and their ledger entries while no batch holds them.
+  if (settingsTouched) {
+    await db.query(
+      "delete from asylon.ledger_entries where kind = 'setting' and batch_id is null and ref_id in (select 'plan.people#' || id from asylon.settings_versions where reason like $1)",
+      [`Proof run ${stamp}%`],
+    );
+    await db.query("delete from asylon.settings_versions where reason like $1", [
+      `Proof run ${stamp}%`,
+    ]);
+  }
   // This run's tokens, if it stopped before the accounts were deleted.
   await db.query("delete from asylon.access_tokens where name = any($1)", [
     [`proof ${stamp}`, `proof admin ${stamp}`],

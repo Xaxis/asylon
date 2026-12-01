@@ -16,6 +16,7 @@ import {
   STATUSES,
 } from "./proposals.ts";
 import type { Scope } from "./scopes.ts";
+import { reasonSchema } from "./settings.ts";
 
 /** "public" needs no token; the others need that scope. */
 export type ToolScope = "public" | Exclude<Scope, "read">;
@@ -113,7 +114,16 @@ export const TOOLS = [
     title: "The current choice and its rule",
     scope: "public",
     description:
-      "The published site choice: the primary region and its backups with why and against (each point with source keys), the rule that picked them (protection first among the regions every household can reach), the legal floors, each rule's own mechanical pick, and the variants the red team tried.",
+      "The choice the site shows now: the primary region and its backups in force (under the founder's settings, if any, with how they were picked), beside the research's own decision; the rule that picked them (protection first among the regions every household can reach), the legal floors, the village size in force, and the write-up's why and against for each region it covers (each point with source keys).",
+    input: none,
+    hints: READ,
+  }),
+  tool({
+    name: "get_settings",
+    title: "The founder's settings in force",
+    scope: "public",
+    description:
+      "What the founder has set that changes the public site, as every page discloses it: the ranking (location.ranking), a pinned primary and backups (location.pin) and the village size (plan.people). For each: the value, the same value in words, the reason given, when, by whom (the founder, or a steward by name) and its version. A key not listed is at the published default. get_choice shows the choice these settings lead to.",
     input: none,
     hints: READ,
   }),
@@ -314,8 +324,22 @@ export const TOOLS = [
     }),
     hints: READ,
   }),
+  tool({
+    name: "save_setting",
+    title: "Change one of the founder's settings",
+    scope: "admin",
+    description:
+      "Saves one setting as a new version, exactly as the admin page's form does: the value is checked by the same rules, the change and its reason are written to the audit log and as a public ledger entry, and every public page follows it from its next visit and says what was set. Keys and values: plan.people, a whole number of people; location.pin, {primary, backups: [id, id]} with region ids from list_regions; location.ranking, an object shaped as get_settings shows it. null puts a key back to its published default. Read get_settings first, and say what you will change and why before you do: it is public and permanent in the record.",
+    input: z.strictObject({
+      key: z.enum(["location.ranking", "location.pin", "plan.people"]),
+      value: z
+        .union([z.number(), z.record(z.string(), z.unknown()), z.null()])
+        .describe("The new value for the key, or null for the published default."),
+      reason: reasonSchema.describe("Why, shown publicly with the setting."),
+    }),
+    hints: change(false, false),
+  }),
   // Hooks for the tools other work adds, once it lands (see site/server/mcp/server.ts):
-  // - settings (site/server/settings.ts): read and save the founder's settings, scope "admin".
   // - applications (the application agent's pathway work): read and decide applications, scopes
   //   "steward" and "admin".
 ] as const;

@@ -6,6 +6,7 @@
  */
 import "server-only";
 import { type InputMap, POINT_SOURCES, plan, REGIONAL_INPUTS } from "@asylon/model";
+import { choice } from "@/lib/choice";
 import { siteData } from "@/lib/location";
 import type { InputOf, ToolName } from "@/lib/mcp-tools";
 import { toolsFor } from "@/lib/mcp-tools";
@@ -13,6 +14,7 @@ import { countries, pointReport } from "@/lib/point";
 import { STATUS_LABEL } from "@/lib/proposals";
 import { list, readJson } from "@/lib/repo";
 import { roadmap } from "@/lib/roadmap";
+import { SETTING_KEYS, valueWords } from "@/lib/settings";
 import { sources, sourceUrl } from "@/lib/sources";
 import { categoryLabel, DEFENSIBILITY, rangeText, SEVERITY, threats } from "@/lib/threats";
 import { villageData } from "@/lib/village";
@@ -28,6 +30,7 @@ import {
   propose,
   withdraw,
 } from "../proposals";
+import { applySetting, readSettings } from "../settings";
 import type { Caller } from "./caller";
 
 /** A refusal the caller should read: answered as a tool error in plain words. */
@@ -223,8 +226,10 @@ export const HANDLERS: Handlers = {
     };
   },
 
-  get_choice(_i, c) {
+  async get_choice(_i, c) {
     const data = siteData();
+    // The same choice every public page shows: under the founder's settings, if any are in force.
+    const ch = choice(await readSettings());
     const write = readJson<{
       decided?: string;
       note?: string;
@@ -238,18 +243,33 @@ export const HANDLERS: Handlers = {
         next: unknown;
       }[];
     }>("data/site-choice.json");
-    const name = (id: string) => data.regions.find((r) => r.id === id)?.name ?? id;
+    const name = (id: string) => ch.names[id] ?? data.regions.find((r) => r.id === id)?.name ?? id;
+    const primary = ch.regions.find((r) => r.role === "primary");
     return {
-      rule: data.rule,
+      rule: ch.rule,
       rule_in_words:
-        data.rule === "protection"
+        ch.rule === "protection"
           ? "Protection first, among the regions every founding household can reach: residency, foreign land and density at or above the floors."
           : "The balanced rule: the region in the top five under the most variants.",
       reach_floors: data.reach_floors,
       decided: write.decided ?? null,
-      plan_people: write.plan_people ?? null,
-      primary: { id: data.choice.primary, name: name(data.choice.primary) },
-      backups: data.choice.backups.map((id) => ({ id, name: name(id) })),
+      how_picked:
+        ch.how === "pin"
+          ? "The founder pinned these regions (get_settings says why)."
+          : ch.how === "ranking"
+            ? "The rule picked these under the founder's ranking settings (get_settings says which)."
+            : "The research's own decision.",
+      backups_from: ch.backupsFrom,
+      people: ch.people,
+      published_people: ch.publishedPeople,
+      primary: primary ? { id: primary.id, name: name(primary.id), rank: primary.rank } : null,
+      backups: ch.regions
+        .filter((r) => r.role === "backup")
+        .map((r) => ({ id: r.id, name: name(r.id), rank: r.rank })),
+      research_decision: {
+        primary: { id: ch.published.primary, name: name(ch.published.primary) },
+        backups: ch.published.backups.map((id) => ({ id, name: name(id) })),
+      },
       write_up: write.regions.map((w) => ({
         id: w.id,
         name: name(w.id),
@@ -263,6 +283,31 @@ export const HANDLERS: Handlers = {
       variants: data.variants.map((v) => v.label),
       protection_variants: data.protection_variants.map((v) => v.label),
       link: `${c.origin}/location`,
+    };
+  },
+
+  async get_settings(_i, c) {
+    const s = await readSettings();
+    if (!s.held)
+      throw new Refusal(
+        "The settings could not be read just now, so what is in force is unknown. Try again shortly.",
+      );
+    const names = choice(s).names;
+    return {
+      in_force: SETTING_KEYS.filter((k) => s.values[k] !== undefined).map((k) => {
+        const v = s.versions[k];
+        return {
+          key: k,
+          value: s.values[k],
+          in_words: valueWords(k, s.values[k], names),
+          reason: v?.reason ?? null,
+          set_at: v?.setAt ?? null,
+          set_by: v?.setBy ?? null,
+          version: v?.id ?? null,
+        };
+      }),
+      at_default: SETTING_KEYS.filter((k) => s.values[k] === undefined),
+      link: `${c.origin}/location#settings`,
     };
   },
 
@@ -500,6 +545,18 @@ export const HANDLERS: Handlers = {
             : (r.actor ?? null),
         detail: scrub(r.detail),
       })),
+    };
+  },
+
+  async save_setting(i, c) {
+    need(c, "admin");
+    const r = await applySetting(actorOf(c), i.key, i.value, i.reason);
+    if (!r.ok) throw new Refusal(r.message);
+    return {
+      saved: true,
+      version: r.version,
+      message: r.message,
+      public_page: `${c.origin}/location#settings`,
     };
   },
 };

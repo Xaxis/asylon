@@ -8,9 +8,6 @@
  * scope, an agent-facing description, a zod input) and a handler in ./handlers.ts that calls the
  * same server function the portal's form calls, with `actorOf(c)` as the viewer, so it is checked
  * and audited the same way:
- * - Settings (site/server/settings.ts, the settings work): `get_settings` (public: what is in force,
- *   from `readSettings`) and `save_setting` (admin: `saveSetting(key, value, reason, viewer)`,
- *   which takes a Viewer; build one from the token's member, steward and admin flags).
  * - Applications (the pathway's application work): `list_applications` (steward) and
  *   `decide_application` (steward or admin, as that work's own rules say).
  */
