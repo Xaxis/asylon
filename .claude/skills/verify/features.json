@@ -396,6 +396,14 @@
       "tests": []
     },
     {
+      "id": "page:/members/admin/audit",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/audit/page.tsx",
+      "reach": "http://localhost:4610/members/admin/audit",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "page:/members/admin/documents",
       "kind": "page",
       "entry": "site/app/(portal)/members/admin/documents/page.tsx",
