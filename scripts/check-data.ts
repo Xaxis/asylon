@@ -473,12 +473,50 @@ const contractList = (readJson(join(ROOT, "data/contracts.json")) ?? []) as Reco
   unknown
 >[];
 const contractIds = new Set(contractList.map((c) => String(c.id)));
-// Each contract opens with one plain sentence a household can read before the mechanism.
+// The latest text of a Register document, agreements/<id>/v<n>.md, or undefined if there is none.
+function registerText(id: unknown): string | undefined {
+  if (typeof id !== "string" || !/^[a-z0-9-]+$/.test(id)) return undefined;
+  const dir = join(ROOT, "agreements", id);
+  if (!existsSync(dir)) return undefined;
+  const latest = Math.max(
+    ...readdirSync(dir).map((f) => Number(/^v(\d+)\.md$/.exec(f)?.[1] ?? Number.NaN)),
+  );
+  return Number.isFinite(latest) ? readFileSync(join(dir, `v${latest}.md`), "utf8") : undefined;
+}
+// Each contract opens with one plain sentence a household can read before the mechanism, and
+// names the Register document that governs it, if one does.
 for (const c of contractList) {
   const where = `data/contracts.json ${String(c.id)}`;
   if (!text(c.plain)) fail(where, "no plain-language lead");
   else if (/P2WSH|SIGHASH|miniscript|descriptor|\bwsh\(|\btr\(/i.test(String(c.plain)))
     fail(where, "the plain lead uses a technical term");
+  if ("agreement" in c && !registerText(c.agreement))
+    fail(where, `agreement ${String(c.agreement)} has no agreements/<id>/v<n>.md`);
+}
+const contractAgreement = new Map(contractList.map((c) => [String(c.id), c.agreement]));
+
+// A gate that holds back a contract's money is written into that contract's agreement: every piece
+// of the gate's conditions (after its first colon, split at commas, semicolons and "and") appears in
+// the agreement's latest version, so the release terms and the roadmap cannot drift apart.
+for (const p of roadmap?.phases ?? []) {
+  for (const g of (p.gates ?? []) as Record<string, unknown>[]) {
+    if (g.releases === undefined) continue;
+    const where = `data/roadmap.json phase ${String(p.id)} gate releasing ${String(g.releases)}`;
+    const doc = registerText(contractAgreement.get(String(g.releases)));
+    if (!doc) {
+      fail(where, "names no contract with an agreement");
+      continue;
+    }
+    const body = doc.replace(/\*\*/g, "").replace(/\s+/g, " ").toLowerCase();
+    const gate = String(g.text);
+    const conditions = gate.slice(gate.indexOf(":") + 1).replace(/\.$/, "");
+    for (const piece of conditions.split(/[;,]|\band\b/).map((x) => x.trim().toLowerCase()))
+      if (piece && !body.includes(piece))
+        fail(
+          where,
+          `agreement ${String(contractAgreement.get(String(g.releases)))} omits "${piece}"`,
+        );
+  }
 }
 
 // The money path: data/money.json. Each step's phase is a roadmap phase, in order; nothing is paid
@@ -509,6 +547,15 @@ for (const s of money?.steps ?? []) {
   if (s.phase === "0" && s.pays !== "none") fail(where, "nothing is paid in Phase 0");
   if (s.contract !== null && !contractIds.has(String(s.contract)))
     fail(where, `contract ${String(s.contract)} is not in data/contracts.json`);
+  if (!("agreement" in s)) fail(where, "no agreement (an agreements/<id> folder, or null)");
+  else if (s.agreement !== null && !registerText(s.agreement))
+    fail(where, `agreement ${String(s.agreement)} has no agreements/<id>/v<n>.md`);
+  const governs = s.contract === null ? undefined : contractAgreement.get(String(s.contract));
+  if (governs !== undefined && s.agreement !== governs)
+    fail(
+      where,
+      `its contract is governed by ${String(governs)}, so the step's agreement must be too`,
+    );
   const ds = s.decisions as unknown[];
   if (!Array.isArray(ds) || !ds.length) fail(where, "names no decision it follows");
   else for (const d of ds) if (!decisionIds.has(String(d))) fail(where, `no decision ${String(d)}`);

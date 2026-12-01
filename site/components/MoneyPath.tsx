@@ -86,6 +86,11 @@ function Step({ s, m, asks }: { s: MoneyStep; m: Path; asks: Record<string, stri
             <Link href={`/treasury/${s.contract}`}>How the contract works</Link> ·{" "}
           </>
         ) : null}
+        {s.agreement ? (
+          <>
+            <Link href={`/charter/${s.agreement}`}>The draft agreement</Link> ·{" "}
+          </>
+        ) : null}
         Decided in:{" "}
         {s.decisions.map((d, i) => (
           <span key={d}>

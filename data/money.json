@@ -14,6 +14,7 @@
       "refund": "There is nothing to refund.",
       "risk": "None with the project, because you pay it nothing.",
       "contract": null,
+      "agreement": null,
       "decisions": ["law-founding-money"],
       "sources": []
     },
@@ -29,6 +30,7 @@
       "refund": "There is nothing to refund.",
       "risk": "None in money yet.",
       "contract": null,
+      "agreement": null,
       "decisions": ["law-founding-money", "law-three-layers"],
       "sources": ["rsmo4092201", "rsmo4091102", "cfr230506", "cfr230502"]
     },
@@ -44,6 +46,7 @@
       "refund": "Only what is left unspent, returned in proportion to what each household paid.",
       "risk": "All of it, from the day it is paid. If no land passes the checks, what was spent on checking is gone.",
       "contract": null,
+      "agreement": "founding-fund",
       "decisions": ["law-founding-money", "plan-financing"],
       "sources": ["forman1975", "salmon2016quimper"]
     },
@@ -59,6 +62,7 @@
       "refund": "Yes. If the purchase has not closed by the refund date in the escrow agreement, you alone can take it back after that date. Until that date any two of the three keys can move it, so the cooperative and the agent together could release it without you; the agreement lets them only when its conditions are met.",
       "risk": "While it waits, only your founding fund is at risk, apart from the price of bitcoin, which can fall before the purchase price is fixed in dollars.",
       "contract": "founding-escrow",
+      "agreement": "escrow",
       "decisions": ["bitcoin-contract-designs", "plan-gates", "law-founding-money"],
       "sources": ["bip65", "bip113"]
     },
@@ -74,6 +78,7 @@
       "refund": "No. From here your share of the land has been spent on the land.",
       "risk": "Your founding fund and your land share are at risk until the village is built. If it never is, nothing guarantees their return.",
       "contract": "founding-escrow",
+      "agreement": "escrow",
       "decisions": ["plan-gates", "law-ground-lease", "law-founding-money"],
       "sources": ["cheadle2014galtsgulch", "nowiki2026liberstad"]
     },
@@ -89,6 +94,7 @@
       "refund": "No. It pays costs as they fall due.",
       "risk": "It is spent as it is paid, not saved.",
       "contract": null,
+      "agreement": "occupancy",
       "decisions": ["plan-financing"],
       "sources": []
     },
@@ -104,6 +110,7 @@
       "refund": "No.",
       "risk": "Everything paid in is at risk until the village is built, and members may have to guarantee the cooperative's construction loan, which puts more than they paid at risk.",
       "contract": null,
+      "agreement": "occupancy",
       "decisions": ["plan-financing", "plan-gates", "plan-way-in"],
       "sources": ["cohousingus2016members", "salmon2016quimper"]
     },
@@ -119,6 +126,7 @@
       "refund": "No. Dues pay costs as they fall due.",
       "risk": "They are spent as they are paid, not saved.",
       "contract": "dues",
+      "agreement": "occupancy",
       "decisions": ["bitcoin-dues"],
       "sources": []
     },
@@ -134,6 +142,7 @@
       "refund": "This is your money coming back to you.",
       "risk": "Until an installment is funded you rely on the village to pay it as the charter says. Once it is funded, the village cannot take it back before its date.",
       "contract": "exit-buyback",
+      "agreement": "occupancy",
       "decisions": ["bitcoin-contract-designs"],
       "sources": ["bip65"]
     }

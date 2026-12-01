@@ -26,6 +26,8 @@ export interface MoneyStep {
   refund: string;
   risk: string;
   contract: string | null;
+  /** The Register document that governs the step, read at /charter/<id>. */
+  agreement: string | null;
   decisions: string[];
   sources: string[];
 }
