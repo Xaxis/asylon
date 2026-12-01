@@ -1,0 +1,280 @@
+# Uruguay readiness: the Lavalleja hills as the primary
+
+Since 2026-12-01 the published rule picks Uruguay's Lavalleja hills (`uy-sierras`) as the first
+village's region, as the review of the primary region explains. The costed plan followed at once,
+but every regional input in it was a United States stand-in, and the parcel checklist named
+Missouri's surveys and rules. This write-up records what was found to replace them, what was not,
+and the sewage and water rules a cluster of homes meets in Lavalleja. Everything is as of 2026-12-01
+unless dated otherwise. It is research for a Uruguayan notary, urbanist and engineer to test, not
+legal advice.
+
+## At a glance
+
+| Piece | Result |
+| --- | --- |
+| Well depth | measured: `well_depth_ft_uy_sierras` 148 ft (102 to 190), from 359 wells in Dinagua's public records |
+| Well casing | not measured: the construction rule sets a cement seal of at least 10 m, but no record gives casing lengths, so the casing stays unpriced |
+| Building price | measured: `build_cost_region_factor_uy_sierras` 1.0289, from the housing ministry's turnkey contract for 30 homes in Minas |
+| Woodlot growth | measured: `woodlot_cords_per_acre_year_uy_sierras` 2.16 (1.51 to 3.22), planted eucalyptus regrowing after cutting in the southeast |
+| Septic site area | no rule found: no Uruguayan or Lavalleja rule sets a least area of ground for an onsite system, so both septic inputs stay absent |
+| Parcel checks | all nine have a Uruguayan method in `data/parcel.json` |
+| Sewage and water gates | Uruguay has no threshold in homes, connections or people; section 4 gives the rules and suggested gate wording |
+| Parcel facts | CONEAT for the two catastral sections under the search places and for the department; the nearest open flow gauges, whose records are not published |
+
+## 1. Regional inputs
+
+### Well depth and casing
+
+Dinagua publishes its well records through a public map service [@dinagua2026pozosgs]. Two layers
+cover Lavalleja: the wells registered with a use permit (181 with a depth, permits starting 2015 to
+2026) and the works owners have declared to its inventory (186 wells with a depth, 123 of all
+declared works for domestic use). Dropping 8 declared wells that repeat a registered one at the same
+place and depth leaves 359 wells. Their median depth is 45 m (148 ft), with quartiles of 31 and
+58 m (102 and 190 ft); the 61 declared domestic wells have a median of 40 m (131 ft). Most are
+drilled in fissured rock. Many serve farms, bottlers and small towns rather than one household, so
+a house well may be a little shallower. The registered wells are permitted a median flow of
+3.5 m3 an hour (quartiles 1.4 and 5.0), with water standing at a median 6 m and pumped down to
+20 m [@dinagua2026pozosgs]. This is `well_depth_ft_uy_sierras`.
+
+Uruguay's construction rule for drilled wells (Decreto 86/004) requires a firm registered with the
+water authority, a site log and a completion report with the lithology and pumping tests, a
+production test of at least 12 hours (24 for a public supply), chlorine disinfection, and, in a
+partly cased well, a cement seal from the surface "hasta el encaje del tubo de revestimiento con la
+roca sana, alcanzando como mínimo una longitud de 10 (diez) metros" [@impo2004dec86pozosuy]. That
+sets the least casing a rock well can have, not a typical length, and the records hold no casing
+lengths. So `well_casing_ft_uy_sierras` is left out and the plan lists the casing as unpriced.
+The national layer of all works, which might carry more detail, failed for Lavalleja with a numeric
+error on Dinagua's server.
+
+### Building price
+
+No Uruguayan agency was found to publish a price per m2 for a new house. The national cadastre
+publishes no construction unit values, MEVIR's site did not answer and its archived reports give no
+costs, the builders' chamber publishes only cost indices, and the architects' society refused
+automated requests. The nearest thing is what the housing ministry (MVOT) pays for turnkey homes, and it paid for some
+in Minas, Lavalleja's capital. Its tender for 30 homes there opened offers on 13 October 2022 and was
+awarded on 22 November 2024 at UYU 2,876,125.01 a home before tax, UYU 3,508,872.51 with VAT, with
+the land as a separate line [@mvot2024minaslp10]. The ministry pays the social security on the
+building labour itself, on a taxable wage of UYU 16,714,300 for the 30 homes; the unified
+construction rate is 71.8 percent [@bps2026aporteconstruccion], which adds UYU 400,028.91 a home,
+so UYU 3,908,901.43 in all. The tender adjusts the price only by INE's construction cost index from
+the month before offers opened [@mvot2022minaspliego], so the index for publicly funded housing
+(ICCVPu, 100.24 in September 2022 and 119.64 in October 2026 [@ine2026iccv]) brings it to UYU
+4,665,414 at October 2026 prices.
+
+The tender sets the homes' mix and size: 10 to 20 percent with one bedroom and 35 to 40 m2, 60 to 70
+percent with two and 55 to 60 m2, and 20 to 30 percent with three and 70 to 75 m2, walls counted in
+[@mvot2022minaspliego]. The average home is therefore 54.0 to 62.5 m2. At the middle, 58.25 m2, the
+price is UYU 80,093 a m2. At `fx_uyu_per_usd` (40.629 [@bcu2026cotizaciones]) that is USD 1,971.32
+a m2, or USD 183.14 a ft2, against the plan's base of USD 178 a ft2 for a contractor-built US house
+[@census2026soccontract]. So `build_cost_region_factor_uy_sierras` is 183.14 / 178 = 1.0289:
+building in Lavalleja costs about what it costs in the US Northeast and West. The ends of the mix
+give 0.96 and 1.11.
+
+Two other official figures agree within the base's own range (0.88 to 1.38 of it), so, as for the
+other regional factors, the base's range carries the uncertainty and the factor has none.
+
+- The same ministry's 20 homes in Florida, the next department west, priced at October 2024 and
+  awarded on 18 November 2026, work out the same way at 1.29 [@mvot2026floridalp6].
+- Its 2026 maximum values for cooperative housing built traditionally, 2,345 UR for a two-bedroom
+  home of 55 m2 with land and site works, are 1.07 of the base at `uyu_per_ur` 1,948.97
+  [@mvot2026rm54].
+
+These are small homes, some joined, built to a state tender, where the US base is privately
+contracted single-family houses. The 4 percent levy for the professionals' fund is left out.
+
+### Woodlot growth
+
+Lavalleja's native hill forest grows slowly: Uruguay's greenhouse gas inventory gives secondary
+native forest still growing 2 m3 a hectare a year, and mature forest none [@mvotma2017ingei2014].
+The forestry law also forbids cutting it except for the farm's own domestic use and fencing, or
+with the forestry directorate's permit [@impo1987ley15939uy], and domestic use means heat, cooking
+and rustic building on the holding [@impo1988dec452uy]. A village could burn its own native wood,
+but not much of it, and could not sell or move it freely.
+
+The firewood woodlot a village would keep cutting is planted eucalyptus. For the southeast
+(Canelones, Maldonado, Rocha, Lavalleja and Florida), INIA and university researchers use 12.1 m3 a
+hectare a year for *Eucalyptus globulus* regrowing from the stumps after the first harvest, and
+assume 30 percent less for the cut after that [@balmelli2023eucalyptussureste]. The national
+investment agency maps 12 to 18 for the species on the southeast's forestry soils
+[@uruguayxxi2021forestal]. First plantings measured at 7 years in 66 plots in Rocha, Lavalleja and
+Florida grew 13.4 [@pintos2026globulus], and the agriculture ministry's costing of a farm shelter
+woodlot cut for firewood every 5 years from year 10 uses 15 [@mgap2023ndc2costos].
+
+So `woodlot_cords_per_acre_year_uy_sierras` is 2.16 cords an acre a year (12.1 m3 a hectare), from
+1.51 (the third cut) to 3.22 (the top of the mapped range), at 14.29 ft3 an acre per m3 a hectare
+and 80 ft3 of solid wood a cord. That is six or seven times Missouri's 0.33. The volumes include
+bark, 14 to 19 percent of *E. globulus* volume in an INIA trial [@resquin2012globulus]; on Missouri's
+bole basis each figure would be about a sixth lower. Two limits matter more than the number. A
+planting gives no firewood for about 10 years, so until then the wood is bought. And the figure is
+for a woodlot that is planted, tended and cut, not for whatever trees a parcel happens to hold.
+
+### Septic site area
+
+Missouri sets a least lot for a home with its own septic system once a development reaches seven
+home sites, and the plan counts that ground as `septic_site_acres_min` from
+`septic_site_rule_min_sites`. No such rule was found for Uruguay or Lavalleja, so both inputs stay
+absent and the plan lists the septic ground as unpriced. What the rules do say:
+
+- Lavalleja's departmental guidelines (Decreto 3571, article 65) require each home without a sewer
+  to have a suitable system of its own, a sealed pit or septic tank, placed if possible in the front
+  setback and at least 2 m from the boundary [@lavalleja2019directricesdec3571]. Since 2023 the
+  sanitary drawings must show the pit's or tank's capacity and its distance to the boundaries and to
+  watercourses, with no distance set [@lavalleja2023dec3854].
+- Effluent let into the ground must meet national limits under a plan for the land it goes on, and
+  may not go on floodable or saturated ground or within 50 m of a watercourse's flood plain
+  (Decreto 226/025, article 49) [@impo2025dec226uy].
+- In suburban zones Lavalleja allows at most 2 homes on a lot up to 5,000 m2 and 4 on one up to
+  10,000 m2, with at least 2,000 m2 for each home [@lavalleja2023dec3854], and its suburban lot
+  table lists drinking water and sanitation by "technically viable solutions"
+  [@lavalleja2019directricesdec3571]. That is a density rule for all homes in those zones, not a
+  septic rule, so it is not entered as one. If the homes are built on suburban land, 13 homes need at
+  least 2.6 hectares (6.4 acres) under it, more than the plan's 0.37 acre for buildings and home sites.
+
+## 2. Parcel checks for Uruguay
+
+`data/parcel.json` now carries a `by_country.UY` method for every check, and the checklist shows it
+whenever the chosen region is in Uruguay. None of the nine now borrows Missouri's method.
+
+- **Cropland and pasture.** Look the padrón up in the ministry's CONEAT service by department and
+  number [@mgap2026consultaconeat]. The index rates grazing for beef, mutton and wool against a
+  national mean of 100 [@mgap2026coneatuy], so for fields and gardens read the soil groups on the
+  ministry's map [@mgap2026suelosconeat] and dig test holes.
+- **Woodlot.** Native forest may be cut only for the farm's own use or with a permit
+  [@impo1987ley15939uy] [@impo1988dec452uy]; plan on planted eucalyptus, which gives no wood for
+  about 10 years [@mgap2023ndc2costos].
+- **Land.** National law keeps rural land out of any subdivision for homes [@impo2008ley18308uy] and,
+  with few exceptions, forbids rural lots under 5 hectares [@impo1946ley10723uy]. Lavalleja asks at
+  least 10 hectares on natural land in its protection zones [@lavalleja2023dec3854]. The homes
+  therefore need part of the land recategorised as suburban, which is the "housing co-operative for
+  the homes, once part of the land is rezoned" the plan already lists as unpriced. A development of
+  more than 10 hectares, or within 2 km of a town's suburban edge, needs prior environmental
+  authorisation [@impo2005dec349uy].
+- **Well.** Only a firm registered with DINAGUA may drill, with a pumping test of at least 12 hours
+  (24 for a public supply), a cement seal at least 10 m long and disinfection
+  [@impo2004dec86pozosuy]. The method quotes the depth and permitted flow of Lavalleja's wells
+  [@dinagua2026pozosgs].
+- **Stream and hydro.** Measure the dry-season flow as before [@nrcan2004microhydro]. Surface water
+  is public [@impo1967constitucionuy]; taking it by pump or diversion needs DINAGUA's approval of the
+  works and a right of use [@dinagua2025instructivo], granted only if the stream keeps its
+  environmental flow [@impo2018dec368uy]. A small turbine can sell its surplus to UTE as a
+  microgenerator [@impo2010dec173microgeneracionuy] [@ute2026microgeneracionuy].
+- **Solar.** Panels face north. Near Minas the darkest month is June, with about a third of
+  December's sunlight [@nasa2026powerminas].
+- **Septic.** As in section 1, with the discharge authorisation a group of homes needs (section 4).
+
+## 3. Parcel facts
+
+`scripts/geo-parcel.ts` now reads two Uruguayan sources for the Lavalleja hills.
+
+- **CONEAT.** The ministry's map service rates every rural padrón with the CONEAT index, the
+  area-weighted mean of its soil groups' capacity for beef, mutton and wool, 100 being the national
+  mean [@mgap2026coneatuy] [@mgap2026coneatservice]. The two places the site choice names to search around, Solís de
+  Mataojo and Estación Solís (located by OpenStreetMap [@osm2026solisnominatim]), lie in Lavalleja's
+  catastral sections 2 and 13. The script weights each padrón by its cadastral area and writes, for
+  each section and the whole department, the mean index and the share of land rated 100 or more and
+  under 50. The checklist sets those shares against the cropland the plan needs. The index marks
+  good ground; it does not prove cropland.
+- **Flow gauges.** Dinagua's public station catalogue lists each gauge's river, drainage area and
+  first year [@dinagua2026catalogo]. The nearest open flow gauge to Estación Solís is Paso Roldán on
+  the Río Santa Lucía, 11 km away, draining 1,078 km2 since 1969; to Solís de Mataojo, the Pan de
+  Azúcar gauge on Ruta 9, 29 km away, draining 318 km2 since 1956. The open data catalogue holds only
+  Dinagua's water levels for 2017 to 2019, not flows [@dinagua2022nivel2019], and the hydrological
+  observatory refused automated requests [@ma2026herramientashidricas]. So the checklist names the
+  gauges for a buyer to ask Dinagua about and shows no flows. A parcel's own stream still has to be
+  measured at its lowest.
+
+## 4. Sewage and drinking water for a group of homes
+
+The roadmap has two gates written from Missouri and US law: Phase 1's fourth (the state approves
+how the village's sewage will be treated before any home site is leased or built on, required in
+Missouri from seven home sites) and Phase 2's third (a permitted public water system before the
+water serves 15 connections or 25 people). Uruguay has no rule of either shape. Nothing found
+counts homes, connections or people. Its controls attach instead to the kind of land, the kind of
+discharge, and whether drinking water reaches others through pipes.
+
+### Who approves the sewage of a group of homes
+
+- **The environment ministry, for the discharge.** Decreto 226/025, in force since 13 November 2025,
+  replaced the 1979 effluent rule (Decreto 253/979). It requires a discharge authorisation for
+  "complejos de viviendas o complejos turísticos, cuando no se encuentren conectados a red pública de
+  saneamiento", granted for at most 3 years at a time [@impo2025dec226uy]. The ministry was to list
+  within four months which activities need one, by size and load; that list was not found, so how
+  many homes make a "complex" is not settled.
+- **National technical approval and the Intendencia, for the system.** For any new subdivision or
+  urbanisation, sewage must go to the existing network or to "un sistema técnicamente avalado por el
+  Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente (MVOTMA) y aprobado por la
+  Intendencia Municipal para cada caso" (Ley 18.308, article 38) [@impo2008ley18308uy]. That
+  ministry's environmental powers have since passed to the Ministry of Environment; which ministry
+  now gives this technical approval was not confirmed. Lavalleja repeats the rule, lets housing
+  groups use other solutions judged by its technical offices, requires them to meet the national
+  rules and the ministry's conditions for housing groups, and allows treatment ponds on rural land
+  only for a whole town [@lavalleja2019directricesdec3571].
+- **Prior environmental authorisation, for a large or near-town development.** A development of
+  more than 10 hectares, or within 2 km of a town's suburban edge, needs it first (Decreto 349/005,
+  article 2, item 24) [@impo2005dec349uy].
+- **The Intendencia, for each home's system.** The sanitary drawings of the building permit show
+  the pit's or tank's capacity and distances [@lavalleja2023dec3854].
+
+So in Lavalleja the village's sewage needs approval from its first group of homes, not from a
+seventh home site, and from three hands: the environment ministry's discharge authorisation, the
+national technical approval with the Intendencia's, and, near a town or over 10 hectares, prior
+environmental authorisation.
+
+### When a shared water supply is regulated
+
+- **The public service is the state's.** Since the 2004 reform, "El servicio público de saneamiento
+  y el servicio público de abastecimiento de agua para el consumo humano serán prestados exclusiva y
+  directamente por personas jurídicas estatales", and surface and ground water are public property
+  (Constitución, article 47) [@impo1967constitucionuy]. OSE provides drinking water throughout the
+  country [@impo1952ley11907uy].
+- **Piped supply to others is regulated.** The regulator URSEA's remit covers drinking water carried
+  "a través de redes, en forma regular o permanente, en cuanto se destine total o parcialmente a
+  terceros", with no size threshold [@impo2002ley17598uy]. The national drinking water standard
+  (UNIT 833 through Decreto 375/011) applies to such water and forbids supplying any water not fit to
+  drink; only the Ministry of Public Health grants temporary exceptions [@impo2011dec375uy].
+- **DINAGUA, for taking the water.** A well only for drinking, washing and livestock needs no
+  authorisation (Código de Aguas, article 49; Decreto 86/004, article 1) [@impo1978codigoaguasuy]
+  [@impo2004dec86pozosuy]. Every other private use of public water, whatever the use, needs DINAGUA's
+  approval of the works and a right of use [@dinagua2025instructivo], and every well must be drilled
+  by a registered firm [@impo2004dec86pozosuy]. A village well that also waters gardens needs it.
+
+What was not settled, and needs a Uruguayan lawyer's written reading before the purchase: whether a
+co-operative piping water from its own well to its members' homes is supplying "third parties";
+whether that makes it a public service reserved to the state, so that OSE must supply or consent;
+and whether the Ministry of Public Health must approve it. No source opened answers these.
+
+### Suggested gate wording
+
+These keep the roadmap's two gates and give their Uruguayan reading. They are suggestions for the
+roadmap's owner; the roadmap itself is unchanged.
+
+- **Phase 1, gate 1** could name the written reading it needs in Lavalleja: "Before any member's
+  escrowed capital is released to buy: clean title, water proven by test, the rules for the planned
+  homes confirmed in writing (in Lavalleja, the Intendencia's written reading of the land's category
+  and of recategorising the home sites as suburban, and a lawyer's written reading of how the
+  village may supply its own drinking water), and a priced build budget."
+- **Phase 1, gate 4**, in Uruguay: "Before any home site is leased or built on, the village's sewage
+  has the approvals Uruguay requires of a group of homes without a public sewer: the environment
+  ministry's discharge authorisation, the national technical approval and the Intendencia's
+  approval of the system, and prior environmental authorisation if the land is over 10 hectares or
+  within 2 km of a town's suburban edge. Uruguay sets no number of homes below which this does not
+  apply."
+- **Phase 2, gate 3**, in Uruguay, and better moved to Phase 1, since nothing waits for a size:
+  "Before the village pipes drinking water to its homes, it holds DINAGUA's right of use for the
+  source, its water meets the national drinking water standard, and it has the written legal
+  reading on whether its supply is regulated or must come through OSE."
+
+## What is still a stand-in
+
+- **The well's casing.** The rule sets a least seal, not a length, and the records hold no casing
+  lengths; the plan leaves the casing unpriced.
+- **Septic ground.** No least area for an onsite system, so the plan leaves it unpriced; suburban
+  land's 2,000 m2 a home would be a larger need if the homes are built there.
+- **Every other price.** The plan is still priced in United States dollars at United States prices
+  for everything except the building factor; only the regional inputs above are Lavalleja's.
+- **Stream flows.** The nearest gauges are named, but their flow records are not open.
+- **The building factor's homes.** The Minas contract is for small homes, some joined, built to a
+  state tender; a co-operative's homes may cost more or less for each m2.
+- **The open legal questions** in section 4, and the ministry's list of which housing groups need a
+  discharge authorisation.

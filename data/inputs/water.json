@@ -1117,6 +1117,20 @@
     "date": "2026-12"
   },
   {
+    "id": "well_depth_ft_uy_sierras",
+    "value": 148,
+    "low": 102,
+    "high": 190,
+    "unit": "ft",
+    "kind": "measured",
+    "note": "Total depth of wells in Lavalleja department in Dinagua's public records, read 2026-12-01: the 181 wells registered with a use permit (permits starting 2015 to 2026) and 178 more declared to its inventory of works, leaving out 8 declared wells that repeat a registered one at the same place and depth. Of the 359, the median depth is 45 m (148 ft); low and high are the quartiles, 31 and 58 m (102 and 190 ft). The 61 wells declared for domestic use have a median of 40 m (131 ft). Most are drilled in fissured rock, and many serve farms, bottlers and small towns rather than a household. The plan uses it for the Lavalleja hills unless the parcel's own depth is given. Uruguay's construction rule requires a registered driller and, in a partly cased well, a cement seal at least 10 m deep; casing lengths are not in the records, so the casing stays unpriced.",
+    "sources": [
+      "dinagua2026pozosgs",
+      "impo2004dec86pozosuy"
+    ],
+    "date": "2026-12"
+  },
+  {
     "id": "well_casing_ft",
     "value": null,
     "low": null,

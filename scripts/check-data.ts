@@ -7,6 +7,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { HOUSEHOLD_FIGURES } from "../model/src/household.ts";
+import { PARCEL_NEED_IDS } from "../model/src/parcel.ts";
 import { PathwayFile } from "../site/lib/pathway.ts";
 import { ROOT } from "./lib/repo.ts";
 
@@ -565,7 +566,7 @@ for (const p of roadmap?.phases ?? []) {
 
 // The money path: data/money.json. Each step's phase is a roadmap phase, in order; nothing is paid
 // in Phase 0; the cooperative forms before any money moves, and capital waits in escrow before the
-// land trust buys.
+// land is bought.
 const money = readJson(join(ROOT, "data/money.json")) as
   | { steps?: Record<string, unknown>[]; terms?: Record<string, unknown>[] }
   | undefined;
@@ -610,6 +611,54 @@ if (order.some((i) => i < 0) || order.some((i, k) => k > 0 && i < (order[k - 1] 
   fail("data/money.json", `steps must include, in this order: ${ORDER.join(", ")}`);
 for (const t of money?.terms ?? [])
   if (!text(t.term) || !text(t.means)) fail("data/money.json terms", "a term needs its meaning");
+
+// Parcel checks -----------------------------------------------------------------------------------
+// data/parcel.json: one check for every threshold the model computes, each with why, how and
+// sources, written for `written_for`; `by_country` writes the same check for another candidate
+// country, which the checklist uses in its place there.
+{
+  const where = "data/parcel.json";
+  const parcel = (readJson(join(ROOT, where)) ?? {}) as {
+    written_for?: { country?: unknown; place?: unknown };
+    checks?: Record<string, unknown>[];
+  };
+  const countries = new Set(
+    readFileSync(join(ROOT, "data/regions.csv"), "utf8")
+      .split("\n")
+      .slice(1)
+      .map((line) => line.split(",")[2])
+      .filter(Boolean),
+  );
+  const home = String(parcel.written_for?.country);
+  if (!countries.has(home) || !text(parcel.written_for?.place))
+    fail(where, "written_for needs a candidate country's ISO code and the place in words");
+  const method = (at: string, m: Record<string, unknown>, needsWhy: boolean) => {
+    if (needsWhy ? !text(m.why) : m.why !== undefined && !text(m.why)) fail(at, "no why");
+    if (!text(m.how)) fail(at, "no how");
+    if (!Array.isArray(m.sources) || !m.sources.length) fail(at, "cites nothing");
+  };
+  const seen = new Set<string>();
+  for (const c of parcel.checks ?? []) {
+    const at = `${where} ${String(c.id)}`;
+    if (!(PARCEL_NEED_IDS as readonly string[]).includes(String(c.id)))
+      fail(at, "id is not a ParcelNeedId (model/src/parcel.ts)");
+    if (seen.has(String(c.id))) fail(at, "duplicate id");
+    seen.add(String(c.id));
+    method(at, c, true);
+    if (c.by_country === undefined) continue;
+    if (!c.by_country || typeof c.by_country !== "object" || Array.isArray(c.by_country)) {
+      fail(at, "by_country must map ISO codes to methods");
+      continue;
+    }
+    for (const [code, m] of Object.entries(c.by_country as Record<string, unknown>)) {
+      if (!countries.has(code) || code === home)
+        fail(at, `by_country ${code} is not another candidate country`);
+      if (!m || typeof m !== "object") fail(`${at} ${code}`, "not a method");
+      else method(`${at} ${code}`, m as Record<string, unknown>, false);
+    }
+  }
+  for (const id of PARCEL_NEED_IDS) if (!seen.has(id)) fail(where, `no check for ${id}`);
+}
 
 // Terrain -----------------------------------------------------------------------------------------
 // Every region that is chosen or could be (top five under any variant of either ranking rule) has

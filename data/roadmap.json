@@ -45,38 +45,48 @@
         12,
         30
       ],
-      "goal": "Land with clean title, proven water and the approvals the plan needs, held by a land trust whose rules bar its sale without a supermajority of members and trustees. Members' capital stays in escrow until every check has passed, so until then only the small founding fund for the checks is at risk.",
+      "goal": "Land with clean title, proven water and the approvals the plan needs, held for good by a body whose rules bar its sale without a supermajority, in a form the law where it lies allows: each household secure in its home, never as an investment, and free to leave with its money by the charter's formula. Members' capital stays in escrow until every check has passed, so until then only the small founding fund for the checks is at risk.",
       "checklist": [
-        "Form the cooperative, with the founding households as its first members; retain a lawyer where the land lies and a development partner who has taken a group like this to move-in",
-        "Have a securities lawyer approve in writing, for every household's state, the founding fund, the membership, the escrowed pledges and any member loans, before any is offered",
+        "Form the cooperative, with the founding households as its first members (in Uruguay an agrarian co-operative, in New Zealand a co-operative company, in the United States a cooperative association); retain a lawyer where the land lies, in Uruguay a notary too, and a development partner who has taken a group like this to move-in",
+        "Have a lawyer approve in writing the founding fund, the membership, the escrowed pledges and any member loans before any is offered, under the law where the land lies and where each paying household lives: in Uruguay, so that members' money pays for homes at cost and is never offered for a return; for a household in the United States, a securities lawyer for its state",
         "Pay the founding fund into the cooperative, as a shared expense for the checks on land",
-        "Form the land trust, so that it can sign the purchase contract as the buyer",
+        "Make ready the body that will hold the land, so that it can sign the purchase contract as the buyer: in Uruguay the agrarian co-operative itself, with only natural persons as members; in New Zealand the co-operative company, once citizens and members ordinarily resident there hold at least three quarters of it; in the United States a land trust, formed beside the cooperative",
         "Shortlist two or three parcels that meet the parcel conditions, under contracts the circle can walk away from if a check fails",
-        "Test water, soil and title on each; confirm in writing which zoning, septic, water and building rules apply to the planned homes",
+        "Test water, soil and title on each; confirm in writing which zoning, septic, water and building rules apply to the planned homes, and in Lavalleja get the Intendencia's written reading of each farm's land category and of recategorising the home sites as suburban, and a lawyer's written reading of how the village may supply its own drinking water",
         "Price the first homes and shared systems, and write the financing plan: what each household puts in, what the cooperative borrows and from whom, and what each household then pays a month",
         "Adopt the charter, reviewed by the lawyer, by consent of the founding circle, with the buy-in, the trial period, the buyout formula and how buyouts are paid written into it, before anyone pledges capital",
+        "Settle how each household will hold its home, secure while it is a member and never as an investment: in Uruguay a notarised right of use with no end date from a housing co-operative of users, once part of the land is suburban, with the first households in the farm housing the law allows until then; in New Zealand a licence to occupy tied to the household's share; in the United States an occupancy agreement with the cooperative, on the land trust's ground lease",
         "Pledge capital into per-member escrows: any two of the member, the cooperative and an independent escrow agent can release it under the escrow agreement, and the member alone can take it back after a set date if the purchase has not closed",
-        "At closing, the land trust takes title and signs the ground lease with the cooperative the same day"
+        "At closing, the body that will hold the land takes title, and in the United States the land trust signs the ground lease with the cooperative the same day"
       ],
       "gates": [
         {
-          "text": "Before any member's escrowed capital is released to buy: clean title, water proven by test, the rules for the planned homes confirmed in writing, and a priced build budget.",
+          "text": "Before any member's escrowed capital is released to buy: clean title, water proven by test, the rules for the planned homes confirmed in writing (in Lavalleja, the Intendencia's written reading of the land's category and of recategorising the home sites as suburban, and a lawyer's written reading of how the village may supply its own drinking water), and a priced build budget.",
           "releases": "founding-escrow",
-          "basis": "Projects that sold places before securing title, zoning and water collapsed; those that bought land first lasted. Building permits and loans come later, but the facts that decide whether a village can be built at all can be checked before closing.",
+          "basis": "Projects that sold places before securing title, zoning and water collapsed; those that bought land first lasted. Building permits and loans come later, but the facts that decide whether a village can be built at all can be checked before closing. In Lavalleja rural land is barred from residential subdivision until part of it is recategorised as suburban, drinking water piped to others is regulated whatever the size, and OSE is charged with the drinking water service throughout the country, so both readings come before the purchase.",
           "sources": [
             "cheadle2014galtsgulch",
             "nowiki2026liberstad",
-            "dancingrabbit2026history"
+            "dancingrabbit2026history",
+            "impo2008ley18308uy",
+            "lavalleja2019directricesdec3571",
+            "impo2002ley17598uy",
+            "impo1952ley11907uy"
           ]
         },
         {
-          "text": "The land trust takes title at closing and leases the land to the cooperative the same day; its rules bar a sale without a supermajority of members and trustees.",
+          "text": "At closing: the body that will hold the land for good (in Uruguay the agrarian co-operative, in New Zealand the co-operative company, in the United States a land trust) takes title; where it is a land trust, it leases the land to the cooperative the same day; and its rules bar a sale without a supermajority of members, and of trustees where it has them.",
           "releases": "founding-escrow",
-          "basis": "Lasting communities hold land in trusts, cooperatives or very long leases. Homes on community land trust ground leases, with the trust watching for trouble, went into foreclosure far less often than market mortgages in 2009.",
+          "basis": "Lasting communities hold land in trusts, cooperatives or very long leases. Homes on community land trust ground leases, with the trust watching for trouble, went into foreclosure far less often than market mortgages in 2009. In Uruguay an agrarian co-operative may buy land for common use, is a permitted owner of rural land, and never shares its reserves and other assets out among its members, so a majority cannot cash the land out. In New Zealand a company more than a quarter owned or controlled by overseas persons needs consent to buy rural land of 5 ha or more, so the co-operative buys once citizens and members who have lived there a year on residence visas hold at least three quarters of it.",
           "sources": [
             "dancingrabbit2026faq",
             "dewiki2026siebenlinden",
-            "thaden2010clt"
+            "thaden2010clt",
+            "impo2008ley18407uy",
+            "impo2007ley18092uy",
+            "linz2026sensitivelandnz",
+            "linz2026whoneedsconsent",
+            "linz2026ordinarilyresident"
           ]
         },
         {
@@ -88,10 +98,26 @@
           ]
         },
         {
-          "text": "Before any home site is leased or built on, the state has approved how the village's sewage will be treated. Missouri requires this for a housing development of seven or more home sites, and the plan's village passes that line.",
-          "basis": "Missouri's rule on sewage in residential housing developments, last amended in 2025, counts any exclusive right to use a piece of land, even for a set term, as a lot, so a cooperative's home sites are lots. Seven or more need the state's approval before any is leased or built on, based on a geohydrologic evaluation, a soils report and a plat.",
+          "text": "Before any home site is leased or built on, the village's sewage has every approval the law where the land lies requires. In Uruguay a group of homes without a public sewer needs the environment ministry's discharge authorisation, the national technical approval and the Intendencia's approval of the system, and prior environmental authorisation if the land is over 10 hectares or within 2 km of a town's suburban edge; no number of homes below which this does not apply has been found. Where the village is in Missouri, it needs the state's approval, which Missouri requires for a housing development of seven or more home sites, and the plan's village passes that line.",
+          "basis": "Uruguay's effluent decree of 2025 requires a discharge authorisation for groups of homes not connected to a public sewer, and the ministry's promised list of which ones, by size and load, was not found. The planning law sends the sewage of any new urbanisation to a system technically approved by the national ministry and approved by the Intendencia for each case, which Lavalleja's directives repeat, and a development over 10 hectares or within 2 km of a town's suburban edge needs prior environmental authorisation. Missouri's rule on sewage in residential housing developments, last amended in 2025, counts any exclusive right to use a piece of land, even for a set term, as a lot, so a cooperative's home sites are lots. Seven or more need the state's approval before any is leased or built on, based on a geohydrologic evaluation, a soils report and a plat.",
           "sources": [
+            "impo2025dec226uy",
+            "impo2008ley18308uy",
+            "lavalleja2019directricesdec3571",
+            "impo2005dec349uy",
             "mocsr2026housingdev"
+          ]
+        },
+        {
+          "text": "Before the village pipes drinking water to its homes, it holds every approval the law where the land lies requires for the source and the supply. In Uruguay that is DINAGUA's right of use for the source, water that meets the national drinking water standard, and the written legal reading on whether its supply is regulated or must come through OSE; no rule found waits for a number of homes or people.",
+          "basis": "In Uruguay a well only for drinking, washing and livestock needs no authorisation, but every other private use of public water needs DINAGUA's approval of the works and a right of use, and every well is drilled by a registered firm, so a village well that also waters gardens needs it. Drinking water piped to others is regulated with no size threshold, and the national standard forbids supplying water unfit to drink. OSE is charged with the drinking water service throughout the country, and whether a co-operative piping its own well water to its members supplies others was not settled. Since none of this waits for a size, it is a gate before building, not before growth. Where the village is in Missouri, the public water system gate in Phase 2 applies as well.",
+          "sources": [
+            "impo1978codigoaguasuy",
+            "impo2004dec86pozosuy",
+            "dinagua2025instructivo",
+            "impo2002ley17598uy",
+            "impo2011dec375uy",
+            "impo1952ley11907uy"
           ]
         }
       ]
@@ -137,7 +163,7 @@
           ]
         },
         {
-          "text": "Before its water serves {pws_connections_threshold} service connections or {pws_people_threshold} people, the village runs it as a permitted public water system, with the state's approval to build it first.",
+          "text": "Where the village is in Missouri: before its water serves {pws_connections_threshold} service connections or {pws_people_threshold} people, the village runs it as a permitted public water system, with the state's approval to build it first.",
           "basis": "Under the federal drinking water rules, a system with at least {pws_connections_threshold} service connections, or regularly serving an average of at least {pws_people_threshold} people daily for at least 60 days a year, is a public water system. Missouri also requires its approval before a water system is built for 15 or more lots or sites.",
           "sources": [
             "ecfr2026pws",

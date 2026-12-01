@@ -9,6 +9,7 @@ import { TableScroll } from "@/components/TableScroll";
 import { type ParcelChecklist, type ParcelRow, parcelChecklist } from "@/lib/parcel";
 import { hydroExamples, parcelNumber, parcelRange, parcelValue } from "@/lib/parcel-format";
 import { SITE } from "@/lib/site";
+import { inSentence, listText } from "@/lib/text";
 
 export const metadata: Metadata = {
   title: "Parcel checklist",
@@ -80,6 +81,108 @@ function Soils({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
         county's mix, or benches where beds can be built up. A soil class describes a map unit's
         main soils, not every acre in it.
         <Cites keys={["wiki2026ozarks", "nrcs2026sdafarmland"]} />
+      </p>
+    </div>
+  );
+}
+
+function Coneat({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
+  const areas = p.facts?.coneat;
+  const land = p.rows.find((r) => r.need.id === "land")?.need.value.value;
+  if (!areas?.length || !land) return null;
+  return (
+    <div className="parcel-facts">
+      <p>
+        How much of the ground is good in the search sections, by CONEAT, the ministry&apos;s
+        productivity index, on which 100 is the national mean. A parcel of{" "}
+        {parcelValue("acres", land)} with each section&apos;s mix would hold the acres in the last
+        column rated 100 or more, against the {parcelValue("acres", row.need.value.value)} needed:
+      </p>
+      <TableScroll label="CONEAT productivity in the search sections">
+        <table className="data">
+          <thead>
+            <tr>
+              <th scope="col">Where</th>
+              <th scope="col" className="num">
+                Mean index
+              </th>
+              <th scope="col" className="num">
+                Rated 100 or more
+              </th>
+              <th scope="col" className="num">
+                Rated under 50
+              </th>
+              <th scope="col" className="num">
+                In a parcel that size
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {areas.map((a) => (
+              <tr key={a.area}>
+                <th scope="row">{a.name}</th>
+                <td className="num">{a.mean_index}</td>
+                <td className="num">{pct(a.at_or_above_mean_pct)}</td>
+                <td className="num">{pct(a.below_50_pct)}</td>
+                <td className="num">
+                  {parcelValue("acres", (a.at_or_above_mean_pct / 100) * land)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
+      <p className="muted">
+        The index rates a padrón&apos;s capacity for beef, mutton and wool, averaged over its soil
+        groups, so it marks good ground rather than proving cropland. Shares are of the land in
+        rural padrones, weighted by their cadastral area.
+        <Cites keys={["mgap2026coneatuy", "mgap2026coneatservice"]} />
+      </p>
+    </div>
+  );
+}
+
+function FlowGauges({ p }: { p: ParcelChecklist }) {
+  const gauges = p.facts?.flow_gauges;
+  if (!gauges?.length) return null;
+  return (
+    <div className="parcel-facts">
+      <p>The nearest of Dinagua&apos;s gauges that measure flow, to ask Dinagua about:</p>
+      <TableScroll label="Dinagua flow gauges near the search places">
+        <table className="data">
+          <thead>
+            <tr>
+              <th scope="col">Gauge</th>
+              <th scope="col">Nearest search place</th>
+              <th scope="col" className="num">
+                Drains
+              </th>
+              <th scope="col" className="num">
+                Since
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {gauges.map((g) => (
+              <tr key={g.station}>
+                <th scope="row">
+                  {g.name}, {g.river}
+                </th>
+                <td>
+                  {g.near}, {g.km} km
+                </td>
+                <td className="num">{g.drainage_km2.toLocaleString("en-US")} km²</td>
+                <td className="num">{g.from_year}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
+      <p className="muted">
+        Their flow records are not in the open data catalogue, which holds only water levels for
+        2017 to 2019, so this page shows no flows. A big river&apos;s gauge says little about a
+        parcel&apos;s own stream: measure that one at its lowest.
+        <Cites keys={["dinagua2026catalogo", "dinagua2022nivel2019"]} />
       </p>
     </div>
   );
@@ -188,8 +291,15 @@ function Need({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
           <strong>How to check.</strong> {row.how}
           <Cites keys={row.sources} />
         </p>
+        {row.writtenFor ? (
+          <p className="muted">
+            Written for {row.writtenFor}; how to check this here is not written yet.
+          </p>
+        ) : null}
         {need.id === "cropland" ? <Soils p={p} row={row} /> : null}
+        {need.id === "cropland" ? <Coneat p={p} row={row} /> : null}
         {need.id === "stream" ? <Gauges p={p} row={row} /> : null}
+        {need.id === "stream" ? <FlowGauges p={p} /> : null}
       </div>
     </li>
   );
@@ -214,9 +324,10 @@ export default function ParcelPage() {
       >
         {p.writtenFor ? (
           <p className="note">
-            The ways to check below were written for {p.writtenFor}, where the research began, and
-            name its surveys and rules. The thresholds are this region's; the ways to check them
-            here, with its own soil, water and septic rules, are not written yet.
+            The thresholds are this region&apos;s. The ways to check for{" "}
+            {listText(p.rows.filter((x) => x.writtenFor).map((x) => inSentence(x.need.label)))} were
+            written for {p.writtenFor}, where the research began, and name its surveys and rules;
+            how to check them here is not written yet.
           </p>
         ) : null}
         <p className="head-actions no-print">

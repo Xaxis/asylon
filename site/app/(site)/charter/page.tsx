@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 
 const LAYERS = [
   {
-    name: "The land trust",
-    does: "Holds the land for the village. A nonprofit whose board is split three ways, so no one faction controls it, and whose rules bar a sale without a supermajority of members and trustees. That makes the land hard to take, not impossible: a debt secured on it, unpaid property tax or a court's order can still force a sale.",
-    link: "One ground lease, 99 years, renewing",
+    name: "The landholder",
+    does: "Holds the land for the village for good, so that no member, creditor or buyer can break it up: its rules bar a sale without a supermajority. That makes the land hard to take, not impossible: a debt secured on it, unpaid tax or a court's order can still force a sale. In Uruguay, the first choice, it is an agrarian co-operative of the members, which owns and farms the land; in New Zealand, a co-operative company; in the United States, a land trust whose board is split three ways, so no one faction controls it.",
+    link: "In Uruguay the charter, written into both co-operatives' statutes; in New Zealand one company holds both; in the United States one ground lease, 99 years, renewing",
   },
   {
     name: "The village cooperative",
-    does: "Runs the village: homes, work, money and decisions. One member, one vote, and a share that is bought back at a fair price when someone leaves.",
-    link: "An occupancy agreement for each household",
+    does: "Runs the village: homes, work, money and decisions. One member, one vote, and a share that is bought back at a fair price when someone leaves. In Uruguay a housing co-operative of users builds and holds the homes once part of the land may carry them; in New Zealand the co-operative company that holds the land holds the homes too; in the United States the cooperative owns them on its lease.",
+    link: "A secure right to each home: a notarised right of use in Uruguay, a licence tied to the household's share in New Zealand, an occupancy agreement in the United States",
   },
   {
     name: "The members",
@@ -46,7 +46,9 @@ export default function CharterPage() {
             <h2 id="structure">The structure</h2>
             <p>
               The land, the running of the village and the people each sit in a layer of their own,
-              with a written agreement between each layer and the next.
+              with a written agreement between each layer and the next. Each layer takes a form the
+              law where the land lies allows, so the forms differ by country, the first choice
+              first.
             </p>
             <p className="muted">
               Beside all three sits the Register: every agreement as a plain text whose fingerprint
@@ -78,6 +80,12 @@ export default function CharterPage() {
         <section className="section" aria-labelledby="text">
           <div className="wrap doc-title">
             <h2 id="text">The charter, draft {charter.version}</h2>
+            {/\bLand Trust\b/.test(charter.body) ? (
+              <p className="muted">
+                This draft names the form for the United States, a land trust and its ground lease.
+                Where the land is in Uruguay or New Zealand, the forms above take their place.
+              </p>
+            ) : null}
           </div>
           <DocReader doc={charter} />
         </section>
@@ -91,7 +99,9 @@ export default function CharterPage() {
               Every legal form that could hold the land or run the village was weighed against what
               the village needs: permanence, one member one vote, a fair way out, and no way for a
               buyer to take it over. The full reasoning is in the{" "}
-              <Link href="/research/legal-governance">legal and governance research</Link>.
+              <Link href="/research/legal-governance">legal and governance research</Link>. The
+              table weighs the forms in the United States; Uruguay's and New Zealand's are weighed
+              in the <Link href="/research/legal-backups">legal research for those countries</Link>.
             </p>
           </div>
           <TableScroll>
