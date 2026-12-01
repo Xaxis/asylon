@@ -2,11 +2,11 @@
   "kind": "design",
   "note": "Everyone takes the same steps, published here, and is judged on the same written criteria. Most steps you complete in the portal, and it notices on its own; a few, like joining a call or visiting, a steward records. When the steps for your stage are done, you can apply for the next one. The stewards answer each application by approving it, asking you for more, or declining it, and every decision names the criterion it rests on.",
   "fairness": {
-    "text": "The criteria are the charter's, applied the same way to everyone, because fair housing law covers who may live in the village [@usc42s3604]. Fit or compatibility is never a reason [@robinson1979coop], and no one needs a sponsor or a reference from a member [@fhjc2012edgewater].",
+    "text": "The criteria are the charter's, applied the same way to everyone, wherever the village is built. In the United States fair housing law requires it [@usc42s3604]; elsewhere the project holds itself to the same rule. Fit or compatibility is never a reason [@robinson1979coop], and no one needs a sponsor or a reference from a member [@fhjc2012edgewater].",
     "sources": ["usc42s3604", "robinson1979coop", "fhjc2012edgewater"]
   },
   "accommodation": {
-    "text": "Any step can be adjusted for a disability that rules out the usual one, as the law requires [@usc42s3604] [@giebeler2003accommodation]. Say so in your application, or to the stewards, and the step is changed for you, not waived for everyone.",
+    "text": "Any step can be adjusted for a disability that rules out the usual one, as United States law requires [@usc42s3604] [@giebeler2003accommodation] and as the project does wherever the village is. Say so in your application, or to the stewards, and the step is changed for you, not waived for everyone.",
     "sources": ["usc42s3604", "giebeler2003accommodation"]
   },
   "cooling_days": 90,
