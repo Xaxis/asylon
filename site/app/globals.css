@@ -3178,11 +3178,27 @@ tr.is-withdrawn td:last-child {
   line-height: 1;
   color: var(--ink);
 }
-.calc-controls .control-value .linkish {
-  margin-left: 0.6rem;
+/* The people slider's value, and the three sizes the plan names as a segmented control. */
+.calc-size {
+  align-items: center;
+  margin-top: var(--space-3);
+}
+.calc-presets {
+  margin: 0;
+  min-width: 0;
+}
+.calc-presets button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-block: 0;
+  font-variant-numeric: tabular-nums;
+}
+.segmented button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .calc-totals {
-  margin-top: 0;
+  margin: 0;
 }
 .calc-totals .facts-note {
   font-family: var(--sans);
@@ -3275,6 +3291,9 @@ tr.is-withdrawn td:last-child {
   font-weight: 560;
   font-variant-numeric: tabular-nums;
 }
+.calc-unpriced {
+  max-width: var(--measure);
+}
 .calc-unpriced h3 {
   font-size: 1.1rem;
   margin: 0 0 0.4rem;
@@ -3328,14 +3347,101 @@ tr.is-withdrawn td:last-child {
 
 /* Village system diagram ---------------------------------------------------------------------------- */
 
-.flow-scroll {
-  overflow-x: auto;
-}
 .flow-svg {
   display: block;
   width: 100%;
-  min-width: 46rem;
   height: auto;
+}
+.flow-tall {
+  display: none;
+}
+@media (max-width: 720px) {
+  .flow-wide {
+    display: none;
+  }
+  .flow-tall {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+  .flow-tall > li {
+    position: relative;
+  }
+  /* A down arrow between the three stages. */
+  .flow-tall > li + li::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--space-5) + 0.2rem);
+    left: 1rem;
+    width: 0;
+    height: calc(var(--space-5) - 0.4rem);
+    border-left: 1.5px solid var(--ink-3);
+  }
+  .flow-tall .label {
+    margin: 0 0 var(--space-2);
+  }
+  .flow-tall ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .flow-tall ul li {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    background: var(--bg-raised);
+    font-size: var(--step--1);
+  }
+  .flow-tall-sources li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  .flow-tall-systems li {
+    border-color: var(--accent);
+  }
+  .flow-tall ul.flow-tall-village {
+    gap: 0;
+    padding: var(--space-2);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-raised));
+  }
+  .flow-tall ul.flow-tall-village li {
+    padding-block: 0.1rem;
+    border: 0;
+    background: none;
+  }
+  .flow-tall-power {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--accent-ink);
+  }
+}
+.flow-dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--ink-3);
+  translate: 0 0.05rem;
+}
+.flow-dot.btc {
+  background: var(--btc);
+}
+.flow-dot.water {
+  background: var(--water);
+}
+.flow-dot.lichen {
+  background: var(--lichen);
+}
+.flow-dot.earth {
+  background: var(--earth);
 }
 .flow-node {
   fill: var(--bg-raised);
@@ -3397,6 +3503,13 @@ tr.is-withdrawn td:last-child {
 }
 .flow-head {
   fill: var(--ink-3);
+}
+.flow-head.power {
+  fill: var(--accent);
+}
+.flow-note {
+  font: italic 13px var(--sans);
+  fill: var(--accent-ink);
 }
 .flow figcaption {
   margin-top: 0.75rem;
@@ -3590,7 +3703,7 @@ tr.is-withdrawn td:last-child {
   font-variant-numeric: tabular-nums;
 }
 .calc-scene {
-  margin: 0 0 1.5rem;
+  margin: 0;
   border-radius: 10px;
   overflow: hidden;
   background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-horizon) 70%);

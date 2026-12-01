@@ -123,16 +123,22 @@ export function VillageCalculator({
             onChange={(e) => setPeople(Number(e.target.value))}
             aria-valuetext={`${people} people`}
           />
-          <p className="control-value">
+          <div className="control-value calc-size">
             <span className="calc-people">{people}</span>
-            <span>
+            <fieldset className="segmented calc-presets">
+              <legend className="sr-only">The sizes in the plan</legend>
               {[10, 30, 100].map((n) => (
-                <button key={n} type="button" className="linkish" onClick={() => setPeople(n)}>
+                <button
+                  key={n}
+                  type="button"
+                  aria-pressed={people === n}
+                  onClick={() => setPeople(n)}
+                >
                   {n}
                 </button>
               ))}
-            </span>
-          </p>
+            </fieldset>
+          </div>
         </div>
         <fieldset className="control">
           <legend className="control-label">Diet</legend>
@@ -170,24 +176,6 @@ export function VillageCalculator({
         </div>
       </div>
 
-      <figure className="calc-scene">
-        <VillageCanvas
-          mode="explore"
-          households={households}
-          panelM2={panelM2}
-          cropAcres={p.land.cropland_acres.value}
-          className="calc-canvas"
-          label={`The village for ${people}: ${households} homes around a common house, ${Math.round(panelM2)} square metres of solar panels and ${Math.round(p.land.cropland_acres.value)} acres of fields, on real Ozark terrain`}
-        />
-        <figcaption>
-          {households} homes, {Math.round(panelM2).toLocaleString("en-US")} m² of panels and{" "}
-          {num(p.land.cropland_acres.value, "acres")} of fields, drawn to scale on a ridge above
-          Bryant Creek, Missouri (
-          {terrainUrl ? <a href={terrainUrl}>USGS elevation</a> : "USGS elevation"}). Drag to turn
-          it. The ground stays the Ozarks whichever region sets the climate.
-        </figcaption>
-      </figure>
-
       <dl className="hero-stats calc-totals" aria-live="polite">
         <div>
           <dt>To build</dt>
@@ -212,6 +200,24 @@ export function VillageCalculator({
           </dd>
         </div>
       </dl>
+
+      <figure className="calc-scene">
+        <VillageCanvas
+          mode="explore"
+          households={households}
+          panelM2={panelM2}
+          cropAcres={p.land.cropland_acres.value}
+          className="calc-canvas"
+          label={`The village for ${people}: ${households} homes around a common house, ${Math.round(panelM2)} square metres of solar panels and ${Math.round(p.land.cropland_acres.value)} acres of fields, on real Ozark terrain`}
+        />
+        <figcaption>
+          {households} homes, {Math.round(panelM2).toLocaleString("en-US")} m² of panels and{" "}
+          {num(p.land.cropland_acres.value, "acres")} of fields, drawn to scale on a ridge above
+          Bryant Creek, Missouri (
+          {terrainUrl ? <a href={terrainUrl}>USGS elevation</a> : "USGS elevation"}). Drag to turn
+          it. The ground stays the Ozarks whichever region sets the climate.
+        </figcaption>
+      </figure>
 
       <div className="calc-grid">
         <section aria-labelledby="calc-systems">
