@@ -2988,7 +2988,9 @@ tr.is-withdrawn td:last-child {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0 0 clamp(1.25rem, 3vw, 2rem);
+  /* Room under the sticky nav, kept even when the words fill the frame (a long credit, a short
+     window, a phone), so the eyebrow never sits against the bar. */
+  padding: clamp(5.5rem, 14svh, 9rem) 0 clamp(1.25rem, 3vw, 2rem);
   border-bottom: 0;
   background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-horizon) 55%, var(--bg) 100%);
 }
