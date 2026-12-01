@@ -6,12 +6,15 @@
 //
 // Signed out it offers the public read tools only, and models a point without scoring what a point
 // cannot give. A browser page of another site is refused, and so is a token that is unknown,
-// revoked or expired. A new member makes a token on the Account page, proposes a place and is
+// revoked or expired. A new member signs in and makes a token on the Account page, both over plain
+// HTTP as a browser without JavaScript would (the sign-in API, then the page's own forms), so the
+// run needs no browser until the shots. The member proposes a place and is
 // offered no steward or admin tool. The admin makes a token, reads every proposal, features one and
 // finds it on /location without the proposer's name or address, takes it off again and reads the
 // audit log, where no address is shown whole. A real MCP client (the SDK's) connects and lists the
 // tools. The new pages are checked with axe and photographed at phone and desk widths, light and
-// dark (SHOTS=0 skips that). Both test accounts are deleted through their Account pages at the end,
+// dark (SHOTS=0 skips them; they need a browser, so run the whole under heavy). Both test accounts
+// are deleted through their Account pages' forms at the end,
 // which removes their tokens and proposals; the run's proposals are removed whatever happens.
 //
 // Tokens are held in memory and never printed. The database is the production one until launch:
@@ -20,7 +23,7 @@
 import { mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
-import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
+import { type Browser, type BrowserContext, chromium } from "playwright-core";
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS } from "../lib/chromium.ts";
@@ -143,51 +146,126 @@ function latestCode(email: string, after: number): string {
   throw new Error(`No sign-in mail for ${email}`);
 }
 
+/** A signed-in member over HTTP: their cookies, as a browser would hold them. */
 interface Who {
-  ctx: BrowserContext;
-  page: Page;
+  jar: Map<string, string>;
   id: string;
+  email: string;
 }
 
-async function newContext(browser: Browser): Promise<BrowserContext> {
-  const ctx = await browser.newContext({ baseURL: ORIGIN });
-  // A dev server rebuilds whenever any checkout's files change; without its hot-reload socket a
-  // page is never reloaded under a test.
-  await ctx.routeWebSocket(/\/_next\/(webpack-)?hmr/, () => {});
-  return ctx;
+function keep(jar: Map<string, string>, res: Response) {
+  for (const c of res.headers.getSetCookie()) {
+    const [pair = "", ...attrs] = c.split(";");
+    const at = pair.indexOf("=");
+    const name = pair.slice(0, at).trim();
+    const gone = attrs.some((a) => /^\s*max-age=0\s*$/i.test(a));
+    if (gone) jar.delete(name);
+    else jar.set(name, pair.slice(at + 1).trim());
+  }
+}
+const cookieHeader = (jar: Map<string, string>) => [...jar].map(([k, v]) => `${k}=${v}`).join("; ");
+
+async function http(jar: Map<string, string>, path: string, init: RequestInit = {}) {
+  const headers = new Headers(init.headers);
+  headers.set("cookie", cookieHeader(jar));
+  headers.set("origin", ORIGIN);
+  const res = await fetch(`${ORIGIN}${path}`, { ...init, headers, redirect: "manual" });
+  keep(jar, res);
+  return res;
 }
 
-async function signIn(browser: Browser, email: string): Promise<Who> {
-  const ctx = await newContext(browser);
-  const page = await ctx.newPage();
-  await page.goto("/signin");
-  await page.getByLabel("Email").fill(email);
+async function signIn(email: string): Promise<Who> {
+  const jar = new Map<string, string>();
+  const json = { "content-type": "application/json" };
   const sent = Date.now() - 1000;
-  await page.getByRole("button", { name: "Email me a code" }).click();
-  await page.getByLabel("Code").waitFor();
-  await page.getByLabel("Code").fill(latestCode(email, sent));
-  await page.waitForURL(/\/members/);
+  const asked = await http(jar, "/api/auth/code", {
+    method: "POST",
+    headers: json,
+    body: JSON.stringify({ email }),
+  });
+  if (asked.status !== 200)
+    throw new Error(`code for ${email}: ${asked.status} ${await asked.text()}`);
+  const code = latestCode(email, sent);
+  const verified = await http(jar, "/api/auth/verify", {
+    method: "POST",
+    headers: json,
+    body: JSON.stringify({ email, code }),
+  });
+  if (verified.status !== 200) throw new Error(`verify ${email}: ${verified.status}`);
   const [m] = await q<{ id: string }>("select id from asylon.members where email = $1", [email]);
   if (!m) throw new Error(`${email} signed in but has no member row`);
-  return { ctx, page, id: m.id };
+  return { jar, id: m.id, email };
+}
+
+const htmlText = (v: string) =>
+  v
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
+/**
+ * Submits the form on a page that contains `marker`, as a browser without JavaScript does: its
+ * hidden fields (React's action reference among them) and the given fields, posted to the page.
+ */
+async function submitForm(
+  who: Who,
+  path: string,
+  marker: string,
+  fields: [string, string][],
+): Promise<{ status: number; html: string; location: string | null }> {
+  const page = await (await http(who.jar, path)).text();
+  const form = [...page.matchAll(/<form\b[\s\S]*?<\/form>/g)]
+    .map((m) => m[0])
+    .find((f) => f.includes(marker));
+  if (!form) throw new Error(`no form with ${marker} on ${path}`);
+  const body = new FormData();
+  for (const tag of form.match(/<input\b[^>]*>/g) ?? []) {
+    const attrs = Object.fromEntries(
+      [...tag.matchAll(/([\w$:-]+)="([^"]*)"/g)].map((m) => [m[1], htmlText(m[2] ?? "")]),
+    );
+    if (attrs.type === "hidden" && attrs.name) body.append(attrs.name, attrs.value ?? "");
+  }
+  for (const [k, v] of fields) body.append(k, v);
+  const res = await http(who.jar, path, { method: "POST", body });
+  return { status: res.status, html: await res.text(), location: res.headers.get("location") };
 }
 
 /** Makes a token on the Account page with these scopes ticked; returns it, never printing it. */
 async function makeToken(who: Who, name: string, scopes: string[]): Promise<string> {
-  await who.page.goto("/members/account");
-  const form = who.page.locator("form", {
-    has: who.page.getByRole("button", { name: "Make a token" }),
-  });
-  await form.getByLabel("Name").fill(name);
-  for (const s of scopes) await form.locator(`input[name=scope][value=${s}]`).check();
-  await form.getByRole("button", { name: "Make a token" }).click();
-  const shown = who.page.locator("[data-token]");
-  await shown.waitFor({ timeout: 20_000 });
-  return ((await shown.textContent()) ?? "").trim();
+  const res = await submitForm(who, "/members/account", "Make a token", [
+    ["name", name],
+    ["days", "90"],
+    ...scopes.map((s): [string, string] => ["scope", s]),
+  ]);
+  const token = /data-token="[^"]*"[^>]*>(asy_[A-Za-z0-9_-]{43})</.exec(res.html)?.[1];
+  if (!token) throw new Error(`no token shown after making ${name} (HTTP ${res.status})`);
+  return token;
 }
 
-async function look(ctx: BrowserContext, path: string, name: string, part?: string) {
+let browser: Browser | undefined;
+async function contextOf(who: Who): Promise<BrowserContext> {
+  browser ??= await chromium.launch({ args: CHROMIUM_ARGS });
+  const ctx = await browser.newContext({ baseURL: ORIGIN });
+  // A dev server rebuilds whenever any checkout's files change; without its hot-reload socket a
+  // page is never reloaded under a step.
+  await ctx.routeWebSocket(/\/_next\/(webpack-)?hmr/, () => {});
+  await ctx.addCookies(
+    [...who.jar].map(([name, value]) => ({
+      name,
+      value,
+      url: ORIGIN,
+      secure: true,
+      sameSite: "Lax" as const,
+    })),
+  );
+  return ctx;
+}
+
+async function look(who: Who, path: string, name: string, part?: string) {
   if (!LOOK) return;
+  const ctx = await contextOf(who);
   for (const scheme of ["light", "dark"] as const) {
     for (const width of [390, 1440]) {
       const page = await ctx.newPage();
@@ -207,12 +285,12 @@ async function look(ctx: BrowserContext, path: string, name: string, part?: stri
       await page.close();
     }
   }
+  await ctx.close();
 }
 
 // --- the run ---
 
 await db.connect();
-const browser = await chromium.launch({ args: CHROMIUM_ARGS });
 const made: string[] = [];
 try {
   // Signed out.
@@ -276,15 +354,15 @@ try {
   check(malformed.status === 401, "a malformed token is refused (401)");
 
   // A member.
-  const member = await signIn(browser, MEMBER);
+  const member = await signIn(MEMBER);
   await q("update asylon.members set display_name = $1 where id = $2", [PROPOSER_NAME, member.id]);
-  await member.page.goto("/members/account");
-  const scopeBoxes = await member.page
-    .locator("input[name=scope]")
-    .evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
+  const account = await (await http(member.jar, "/members/account")).text();
+  const scopeBoxes = (account.match(/<input\b[^>]*name="scope"[^>]*>/g) ?? []).map(
+    (tag) => /value="([a-z]+)"/.exec(tag)?.[1],
+  );
   check(
     scopeBoxes.join() === "read,propose",
-    "a member may give a token read and propose, nothing more",
+    `a member may give a token read and propose, nothing more (offered: ${scopeBoxes.join() || "none"})`,
   );
   const memberToken = await makeToken(member, `proof ${stamp}`, ["propose"]);
   check(/^asy_[A-Za-z0-9_-]{43}$/.test(memberToken), "the Account page shows the new token once");
@@ -353,7 +431,7 @@ try {
   );
 
   // The founder.
-  const admin = await signIn(browser, ADMIN);
+  const admin = await signIn(ADMIN);
   const adminToken = await makeToken(admin, `proof admin ${stamp}`, [
     "propose",
     "steward",
@@ -398,13 +476,8 @@ try {
     !location.includes("33.98") && !location.includes(PROPOSER_NAME) && !ADDRESS.test(location),
     "without the precise point, the proposer's name or any address",
   );
-  await look(
-    admin.ctx,
-    "/location#considering",
-    "location-considering",
-    "section:has(#considering)",
-  );
-  await look(admin.ctx, "/members/admin/candidates", "admin-candidates");
+  await look(admin, "/location#considering", "location-considering", "section:has(#considering)");
+  await look(admin, "/members/admin/candidates", "admin-candidates");
 
   const back = await call(
     "decline_proposal",
@@ -453,18 +526,18 @@ try {
   );
 
   // The pages.
-  await look(member.ctx, "/members/places", "member-places");
-  await look(member.ctx, "/members/account/connect", "account-connect");
-  await look(member.ctx, "/members/account", "account");
+  await look(member, "/members/places", "member-places");
+  await look(member, "/members/account/connect", "account-connect");
+  await look(member, "/members/account", "account");
   if (LOOK) ok("the new pages photographed and checked with axe at 390 and 1440, light and dark");
 
   // Ending tokens.
-  await member.page.goto("/members/account");
-  await member.page
-    .locator(`[data-token-row="proof ${stamp}"]`)
-    .getByRole("button", { name: "Revoke" })
-    .click();
-  await member.page.locator(`[data-token-row="proof ${stamp}"]`).getByText("Revoked").waitFor();
+  const [row] = await q<{ id: string }>(
+    "select id from asylon.access_tokens where member_id = $1 and name = $2",
+    [member.id, `proof ${stamp}`],
+  );
+  const revoking = await submitForm(member, "/members/account", `value="${row?.id}"`, []);
+  check(/Revoked/.test(revoking.html), "the member revokes the token on the Account page");
   const revoked = await rpc("tools/list", {}, { token: memberToken });
   check(revoked.status === 401, "a revoked token is refused at once");
   await q(
@@ -476,14 +549,12 @@ try {
   check(expired.status === 401, "an expired token is refused");
 
   // Leaving: both test accounts deleted through their own Account pages.
-  for (const [w, email] of [
-    [member, MEMBER],
-    [admin, ADMIN],
-  ] as const) {
-    await w.page.goto("/members/account");
-    await w.page.getByLabel("Type your email address to confirm").fill(email);
-    await w.page.getByRole("button", { name: "Delete my account" }).click();
-    await w.page.waitForURL(/\/\?goodbye=1$/);
+  for (const w of [member, admin]) {
+    const gone = await submitForm(w, "/members/account", "Delete my account", [
+      ["confirm", w.email],
+    ]);
+    if (!(gone.status === 303 && /goodbye=1/.test(gone.location ?? "")))
+      throw new Error(`deleting ${w.id}: HTTP ${gone.status}`);
   }
   const left = await q<{ n: string }>(
     `select (select count(*) from asylon.access_tokens where member_id in ($1, $2))
@@ -495,7 +566,7 @@ try {
     "deleting the accounts removed their tokens and the declined proposal",
   );
 } finally {
-  await browser.close();
+  await browser?.close();
   if (made.length) await db.query("delete from asylon.proposals where id = any($1)", [made]);
   await db.query("delete from asylon.members where email = $1", [MEMBER]);
   await db.end();
