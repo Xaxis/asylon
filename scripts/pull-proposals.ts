@@ -12,7 +12,19 @@ import { join } from "node:path";
 import { SUPABASE_ROOT_CA } from "../site/server/supabase-ca.ts";
 import { DATA, ROOT, writeJson } from "./lib/repo.ts";
 
-const pg = createRequire(join(ROOT, "site/package.json"))("pg") as typeof import("pg");
+// pg is the site's dependency, not the model's (which type-checks scripts/), so only the few calls
+// made here are typed.
+interface PgClient {
+  connect(): Promise<void>;
+  query<R>(sql: string, params?: unknown[]): Promise<{ rows: R[] }>;
+  end(): Promise<void>;
+}
+const pg = createRequire(join(ROOT, "site/package.json"))("pg") as {
+  Client: new (config: {
+    connectionString: string;
+    ssl: false | { ca: string; rejectUnauthorized: boolean };
+  }) => PgClient;
+};
 
 const url = process.env.DATABASE_URL;
 if (!url)
