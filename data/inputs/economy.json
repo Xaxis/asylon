@@ -624,7 +624,7 @@
     "high": 80443,
     "unit": "USD/BTC",
     "kind": "price",
-    "note": "Bitcoin spot price on 2026-11-30, USD 59,749. November 2026 daily range USD 58,818 (Nov 21) to 80,443 (Nov 5): a 27% fall within the month. Dated; it will be wrong by the time anyone reads it.",
+    "note": "Bitcoin spot price on 2026-11-30, USD 59,749. November 2026: USD 77,521 on Nov 1 to 59,749 on Nov 30, a 23% fall over the month; the daily range ran from 80,443 (Nov 5) to 58,818 (Nov 21), 27% from high to low. Dated; it will be wrong by the time anyone reads it.",
     "sources": [
       "coingecko2026btc30d"
     ],

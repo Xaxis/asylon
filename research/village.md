@@ -534,7 +534,8 @@ median effective rate of the candidate states [@taxfoundation2026property], home
 entities' filings. Hydro power the village
 cannot use can mine bitcoin [@luxor2026hashrateindex], but only water that would otherwise spill,
 never ahead of heat, food or medicine; revenue falls with every halving [@bitcoincore2026consensus]
-and with the price, which dropped 27 percent in November 2026 [@coingecko2026btc30d].
+and with the price, which fell from 77,521 USD on 2026-11-01 to 59,749 USD on 2026-11-30, about
+23 percent, after a 27 percent slide from the month's high to its low [@coingecko2026btc30d].
 
 **What fails first.** Remote income, which depends on the internet and on employers. Then the
 treasury's price, and then its keys: a lost or stolen key is a governance failure, not a technical
