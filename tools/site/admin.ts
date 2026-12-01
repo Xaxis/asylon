@@ -35,7 +35,29 @@ if (!MAIL_DIR || !DATABASE_URL)
   throw new Error("MAIL_DIR and DATABASE_URL must be set (node --env-file=.env).");
 mkdirSync(SHOTS, { recursive: true });
 
-const ADMIN = "test-admin@example.com";
+// ADMIN_EMAIL on the server. Two runs at once each need their own, since each deletes its admin at
+// the end: give the server and the run another test address with ADMIN.
+const ADMIN = process.env.ADMIN ?? "test-admin@example.com";
+/** The hot-reload messages that refresh or reload a dev page (next/dist/server/dev/hot-reloader-types.js). */
+const RELOADS = new Set([
+  "reloadPage",
+  "serverComponentChanges",
+  "staticParamsChanged",
+  "addedPage",
+  "removedPage",
+  "turbopack-message",
+  "serverOnlyChanges",
+  "clientChanges",
+  "middlewareChanges",
+]);
+function reloads(m: string | Buffer): boolean {
+  if (typeof m !== "string") return false;
+  try {
+    return RELOADS.has(String(JSON.parse(m).type));
+  } catch {
+    return false;
+  }
+}
 // The steward named in OWNER_EMAILS. Another test address may stand in while a change is being
 // worked on, so the shared one keeps its daily codes for the final runs.
 const STEWARD = process.env.STEWARD ?? "test-steward@example.com";
@@ -91,6 +113,15 @@ interface Who {
 
 async function signIn(browser: Browser, email: string): Promise<Who> {
   const ctx = await browser.newContext({ baseURL: ORIGIN });
+  // next dev watches every worktree and reloads open pages when any of them changes. The page
+  // needs its hot-reload socket to hydrate, so it connects, but the messages that refresh or reload
+  // the page are dropped: a step never meets a reloading page.
+  await ctx.routeWebSocket(/\/_next\/(webpack-)?hmr/, (ws) => {
+    const server = ws.connectToServer();
+    server.onMessage((m) => {
+      if (!reloads(m)) ws.send(m);
+    });
+  });
   const page = await ctx.newPage();
   await page.goto("/signin");
   await page.getByLabel("Email").fill(email);
