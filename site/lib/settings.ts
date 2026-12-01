@@ -1,0 +1,315 @@
+/**
+ * The founder's settings: what each one may hold, parsed at the edge, and how each is said in
+ * words. A setting is the founder's choice, never research: every page that follows one says so,
+ * beside what the research's own rule picks. No server imports, so the admin form, the public
+ * pages and the tests share it. The database side is site/server/settings.ts.
+ */
+import {
+  CRITERIA,
+  type LocationSettings,
+  SEVERITY_STEP,
+  SEVERITY_STEP_CHOICES,
+  UNKNOWN_P_CHOICES,
+} from "@asylon/model";
+import { z } from "zod";
+import { capitalise, inSentence, listText, percent, timesWord } from "./text.ts";
+
+export const SETTING_KEYS = ["location.ranking", "location.pin", "plan.people"] as const;
+export type SettingKey = (typeof SETTING_KEYS)[number];
+
+/** The founder's own choice of regions, overriding the rule. */
+export interface Pin {
+  primary: string;
+  backups: [string, string];
+  /** Why, in a sentence shown on the public pages. */
+  reason: string;
+}
+
+/** Each setting's value. A key left out is at its published default. */
+export interface Settings {
+  "location.ranking"?: LocationSettings;
+  "location.pin"?: Pin;
+  "plan.people"?: number;
+}
+
+/** The version that put a setting in force. */
+export interface Version {
+  id: number;
+  key: SettingKey;
+  reason: string;
+  /** ISO date and time. */
+  setAt: string;
+  /** Who, in words a public page may show: "the founder", or a steward's name. Never an address. */
+  setBy: string;
+}
+
+export interface InForce {
+  /**
+   * Whether the settings were read from the database. When false, every value is the published
+   * default and no page may say that a setting applies: it could not know.
+   */
+  held: boolean;
+  values: Settings;
+  /** The version behind each value in `values`, by key. */
+  versions: Partial<Record<SettingKey, Version>>;
+}
+
+/** Nothing read: the published defaults, and nothing to say about settings. */
+export const PUBLISHED: InForce = { held: false, values: {}, versions: {} };
+
+/** What the schemas check values against: the scored regions and the published village size. */
+export interface Context {
+  regions: readonly { id: string; country: string; name?: string }[];
+  /** `plan_people` in data/site-choice.json. */
+  people: number;
+}
+
+export const BALANCE = { min: 0.2, max: 0.8, step: 0.05, published: 0.5 } as const;
+export const SCALE = { min: 0, max: 3, step: 0.25 } as const;
+export const PEOPLE = { min: 10, max: 100 } as const;
+export const SEVERITY_STEPS = [
+  SEVERITY_STEP_CHOICES.low,
+  SEVERITY_STEP,
+  SEVERITY_STEP_CHOICES.high,
+];
+
+/** A number from min to max, on one of the steps from min. */
+const onStep = (min: number, max: number, step: number, what: string) =>
+  z
+    .number({ error: `${what} must be a number.` })
+    .min(min, `${what} must be at least ${min}.`)
+    .max(max, `${what} must be at most ${max}.`)
+    .refine((v) => {
+      const n = (v - min) / step;
+      return Math.abs(n - Math.round(n)) < 1e-9;
+    }, `${what} moves in steps of ${step}.`);
+
+const CRITERION_IDS = CRITERIA.map((c) => c.id) as [string, ...string[]];
+
+/**
+ * Ranking settings with every field at its published default dropped, so a value in force is
+ * exactly what differs from the research. Nothing left means the published ranking: undefined.
+ */
+export function normalRanking(s: LocationSettings): LocationSettings | undefined {
+  const out: LocationSettings = {};
+  if (s.balance !== undefined && Math.abs(s.balance - BALANCE.published) > 1e-9)
+    out.balance = Math.round(s.balance * 100) / 100;
+  if (s.gate === false) out.gate = false;
+  if (s.severityStep !== undefined && s.severityStep !== SEVERITY_STEP)
+    out.severityStep = s.severityStep;
+  if (s.unknownP !== undefined && s.unknownP !== null) out.unknownP = s.unknownP;
+  if (s.equalResilience) out.equalResilience = true;
+  const scale = Object.fromEntries(
+    CRITERIA.flatMap((c) => {
+      const v = s.scale?.[c.id];
+      return v === undefined || v === 1 ? [] : [[c.id, v]];
+    }),
+  );
+  if (Object.keys(scale).length) out.scale = scale;
+  if (s.exclude?.length) out.exclude = [...new Set(s.exclude)].sort();
+  return Object.keys(out).length ? out : undefined;
+}
+
+/** The schema for each key's value, against the regions that exist. */
+export function schemas(ctx: Context) {
+  const ids = ctx.regions.map((r) => r.id) as [string, ...string[]];
+  const country = new Map(ctx.regions.map((r) => [r.id, r.country]));
+  const region = z.enum(ids, { error: "That is not one of the scored regions." });
+  const ranking = z
+    .strictObject({
+      balance: onStep(BALANCE.min, BALANCE.max, BALANCE.step, "Protection's share").optional(),
+      gate: z.boolean().optional(),
+      severityStep: z
+        .literal(SEVERITY_STEPS, {
+          error: `The severity step is one of ${SEVERITY_STEPS.join(", ")}.`,
+        })
+        .optional(),
+      unknownP: z
+        .literal([...UNKNOWN_P_CHOICES], {
+          error: `Unknown odds are left out or one of ${UNKNOWN_P_CHOICES.map(percent).join(", ")}.`,
+        })
+        .nullable()
+        .optional(),
+      equalResilience: z.boolean().optional(),
+      scale: z
+        .partialRecord(
+          z.enum(CRITERION_IDS, { error: "That is not one of the criteria." }),
+          onStep(SCALE.min, SCALE.max, SCALE.step, "A multiplier"),
+        )
+        .optional(),
+      exclude: z.array(region).optional(),
+    })
+    .refine((s) => {
+      // The rule needs a primary and two backups, each from another country.
+      const out = new Set(s.exclude ?? []);
+      return new Set(ctx.regions.filter((r) => !out.has(r.id)).map((r) => r.country)).size >= 3;
+    }, "Leave regions in at least three countries, or the rule cannot choose a primary and two backups.")
+    .transform((s) => normalRanking(s as LocationSettings) ?? null);
+  const pin = z
+    .strictObject({
+      primary: region,
+      backups: z.tuple([region, region], { error: "Choose two backups." }),
+      reason: z
+        .string()
+        .trim()
+        .min(3, "Say why, in a sentence: it is shown beside the choice.")
+        .max(300, "Keep the reason to 300 characters."),
+    })
+    .refine(
+      (p) => new Set([p.primary, ...p.backups]).size === 3,
+      "The primary and the two backups must be three different regions.",
+    )
+    .transform((p): Pin => p as Pin);
+  const people = z
+    .number({ error: "The village size must be a number." })
+    .int("The village size is a whole number of people.")
+    .min(PEOPLE.min, `The village is planned for ${PEOPLE.min} to ${PEOPLE.max} people.`)
+    .max(PEOPLE.max, `The village is planned for ${PEOPLE.min} to ${PEOPLE.max} people.`)
+    .transform((n) => (n === ctx.people ? null : n));
+  return {
+    "location.ranking": ranking,
+    "location.pin": pin,
+    "plan.people": people,
+    country,
+  } as const;
+}
+
+export const reasonSchema = z
+  .string()
+  .trim()
+  .min(3, "Give a reason, for the record: it is shown with the setting.")
+  .max(500, "Keep the reason to 500 characters.");
+
+/** A value as stored: null puts the key back to its published default. */
+export type Parsed =
+  | { ok: true; value: LocationSettings | Pin | number | null }
+  | { ok: false; message: string };
+
+/** One key's value, parsed. Anything the schema refuses is refused, never repaired. */
+export function parseValue(key: SettingKey, raw: unknown, ctx: Context): Parsed {
+  if (raw === null) return { ok: true, value: null };
+  const r = schemas(ctx)[key].safeParse(raw);
+  if (!r.success) return { ok: false, message: r.error.issues[0]?.message ?? "Not a valid value." };
+  return { ok: true, value: r.data };
+}
+
+/** A row of asylon.settings_versions, the latest for its key. */
+export interface Row {
+  id: number;
+  key: string;
+  value: unknown;
+  reason: string;
+  set_at: Date | string;
+  set_by: string;
+}
+
+/**
+ * The settings in force from the latest row of each key. A row whose key or value the schema
+ * refuses is left out (and named in `refused`), so a page never shows a setting the database does
+ * not validly hold. A null value is the published default and is not "in force".
+ */
+export function fromRows(rows: readonly Row[], ctx: Context): InForce & { refused: string[] } {
+  const values: Settings = {};
+  const versions: InForce["versions"] = {};
+  const refused: string[] = [];
+  for (const row of rows) {
+    if (!(SETTING_KEYS as readonly string[]).includes(row.key)) {
+      refused.push(`${row.key}: not a setting`);
+      continue;
+    }
+    const key = row.key as SettingKey;
+    const p = parseValue(key, row.value, ctx);
+    if (!p.ok) {
+      refused.push(`${key} (version ${row.id}): ${p.message}`);
+      continue;
+    }
+    if (p.value === null) continue;
+    (values as Record<SettingKey, unknown>)[key] = p.value;
+    versions[key] = {
+      id: Number(row.id),
+      key,
+      reason: row.reason,
+      setAt: new Date(row.set_at).toISOString(),
+      setBy: row.set_by,
+    };
+  }
+  return { held: true, values, versions, refused };
+}
+
+/**
+ * Reads the settings with `query`, or falls back to the published defaults when it fails: the
+ * database unreachable, or not configured. Never throws.
+ */
+export async function loadSettings(
+  query: () => Promise<readonly Row[]>,
+  ctx: Context,
+  onError: (e: unknown) => void = () => {},
+): Promise<InForce> {
+  try {
+    const { refused, ...inForce } = fromRows(await query(), ctx);
+    if (refused.length) onError(new Error(`settings refused: ${refused.join("; ")}`));
+    return inForce;
+  } catch (e) {
+    onError(e);
+    return PUBLISHED;
+  }
+}
+
+/** True when nothing differs from the published defaults, as far as anyone can say. */
+export const isPublished = (s: InForce) => Object.keys(s.values).length === 0;
+
+const MULTIPLIER: Record<number, string> = {
+  0: "not counted",
+  0.5: "counted half",
+  2: "counted double",
+};
+
+/** Each way the ranking differs from the published one, in words. */
+export function rankingWords(s: LocationSettings, names: Record<string, string> = {}): string[] {
+  const label = new Map(CRITERIA.map((c) => [c.id, inSentence(c.label)]));
+  const words: string[] = [];
+  if (s.balance !== undefined)
+    words.push(
+      `protection ${Math.round(s.balance * 100)}%, practicality ${Math.round((1 - s.balance) * 100)}%`,
+    );
+  if (s.gate === false) words.push("no legal gate on practicality");
+  if (s.severityStep !== undefined)
+    words.push(`each level of severity counting ${timesWord(s.severityStep)} the one below`);
+  if (s.unknownP !== undefined && s.unknownP !== null)
+    words.push(`threats with no published odds counted at ${percent(s.unknownP)}`);
+  if (s.equalResilience) words.push("every protection criterion weighed the same");
+  for (const [id, v] of Object.entries(s.scale ?? {}))
+    words.push(`${label.get(id) ?? id} ${MULTIPLIER[v] ?? `counted ${v} times`}`);
+  if (s.exclude?.length) words.push(`${listText(s.exclude.map((id) => names[id] ?? id))} left out`);
+  return words;
+}
+
+/** "Ranked with the founder's weighting: protection 60%, practicality 40%." */
+export const rankingSentence = (s: LocationSettings, names: Record<string, string> = {}) =>
+  `Ranked with the founder's weighting: ${rankingWords(s, names).join("; ")}.`;
+
+/** A reason as the end of a sentence: trimmed, with a full stop if it has no closing mark. */
+export const asSentence = (s: string) => {
+  const t = capitalise(s.trim());
+  return /[.!?]$/.test(t) ? t : `${t}.`;
+};
+
+/** "Chosen by the founder: <reason>" */
+export const pinSentence = (p: Pin) => `Chosen by the founder: ${asSentence(p.reason)}`;
+
+/** "Planned for 50 people, the founder's choice; the research plans for 30." */
+export const peopleSentence = (people: number, published: number) =>
+  `Planned for ${people} people, the founder's choice; the research plans for ${published}.`;
+
+/** A backup in the primary's country fails for the same national reasons: the rule avoids it. */
+export function pinWarnings(p: Pin, ctx: Context): string[] {
+  const country = new Map(ctx.regions.map((r) => [r.id, r.country]));
+  const name = new Map(ctx.regions.map((r) => [r.id, r.name ?? r.id]));
+  const home = country.get(p.primary);
+  return p.backups
+    .filter((b) => country.get(b) === home)
+    .map(
+      (b) =>
+        `${name.get(b)} is in the same country as ${name.get(p.primary)}, so it can fail for the same national reasons; the rule picks backups from other countries.`,
+    );
+}
