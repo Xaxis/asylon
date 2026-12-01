@@ -28,6 +28,9 @@ const s = (v: unknown) => (v === undefined || v === null ? "" : String(v));
 const count = (v: unknown, one: string, many = `${one}s`) =>
   `${s(v)} ${Number(v) === 1 ? one : many}`;
 const list = (v: unknown) => (Array.isArray(v) ? v : []);
+/** Names the access token an act came through, when it came through the MCP server. */
+const via = (d: Record<string, unknown>) =>
+  d.via === "mcp" ? `, through the token "${s(d.token)}"` : "";
 
 /** What each recorded action did, in a line. */
 function what(r: Row): string {
@@ -46,7 +49,21 @@ function what(r: Row): string {
     case "admin.steward_removed":
       return "Removed a steward";
     case "admin.sessions_ended":
-      return `Ended ${count(d.count, "session")}`;
+      return d.tokens
+        ? `Ended ${count(d.count, "session")} and revoked ${count(d.tokens, "access token")}`
+        : `Ended ${count(d.count, "session")}`;
+    case "admin.token_revoked":
+      return `Revoked the access token "${s(d.name)}"`;
+    case "admin.proposal_feature":
+      return `Featured the proposed place ${s(d.name)}${via(d)}`;
+    case "admin.proposal_unfeature":
+      return `Took ${s(d.name)} off the site${via(d)}`;
+    case "admin.proposal_research":
+      return `Handed ${s(d.name)} to research${via(d)}`;
+    case "admin.proposal_score":
+      return `Marked ${s(d.name)} scored as ${s(d.region)}${via(d)}`;
+    case "admin.proposal_decline":
+      return `Declined the proposed place ${s(d.name)}${via(d)}`;
     case "admin.limits_cleared":
       return `Cleared ${count(d.count, "sign-in limit")} on ${s(d.email)}`;
     case "admin.member_erased":
