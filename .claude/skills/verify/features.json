@@ -404,6 +404,22 @@
       "tests": []
     },
     {
+      "id": "page:/members/admin/members",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/members/page.tsx",
+      "reach": "http://localhost:4610/members/admin/members",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/admin/members/[id]",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/members/[id]/page.tsx",
+      "reach": "http://localhost:4610/members/admin/members/[id]",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "page:/members/admin/stewards",
       "kind": "page",
       "entry": "site/app/(portal)/members/admin/stewards/page.tsx",

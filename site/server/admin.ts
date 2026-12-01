@@ -7,6 +7,7 @@ import { ROOT } from "@/lib/repo";
 import { pg, withClient } from "./db";
 import { publishedVersions, type RegisterFile, readRegister } from "./documents";
 import { env } from "./env";
+import type { Member } from "./members";
 
 /** A version in agreements/ and what the database holds of it. */
 export type DocState =
@@ -135,5 +136,99 @@ export async function overview(): Promise<Overview> {
     // Whether a key is present, never the key.
     mail: env().RESEND_API_KEY !== undefined,
     build: process.env.ASYLON_BUILD ?? "dev",
+  };
+}
+
+export interface MemberRow {
+  id: string;
+  email: string;
+  display_name: string;
+  stage: string;
+  created_at: Date;
+  sessions: number;
+}
+
+/** Every member, newest first, with how many live sessions each has. */
+export async function members(): Promise<MemberRow[]> {
+  return pg()<MemberRow[]>`
+    select m.id, m.email, m.display_name, m.stage, m.created_at,
+           (select count(*) from asylon.sessions s
+             where s.member_id = m.id and s.idle_until > now() and s.ends_at > now()) as sessions
+      from asylon.members m order by m.created_at desc limit 1000`;
+}
+
+/** One member's whole record, for the admin's member page. */
+export async function memberRecord(id: string) {
+  const sql = pg();
+  const [member] = await sql<(Member & { updated_at: Date })[]>`
+    select * from asylon.members where id = ${id}`;
+  if (!member) return null;
+  const [history, signatures, keys, pledges, counts, appointed] = await Promise.all([
+    sql<
+      {
+        from_stage: string | null;
+        to_stage: string;
+        at: Date;
+        by_email: string | null;
+        note: string;
+        criterion: string | null;
+      }[]
+    >`
+      select from_stage, to_stage, at, by_email, note, criterion
+        from asylon.stage_history where member_id = ${id} order by at desc`,
+    sql<
+      {
+        doc_id: string;
+        doc_version: number;
+        signed_name: string;
+        key_address: string | null;
+        signed_at: Date;
+        revoked_at: Date | null;
+      }[]
+    >`
+      select doc_id, doc_version, signed_name, key_address, signed_at, revoked_at
+        from asylon.signatures where member_id = ${id} order by signed_at desc`,
+    sql<
+      {
+        address: string;
+        network: string;
+        label: string;
+        verified_at: Date;
+        revoked_at: Date | null;
+      }[]
+    >`
+      select address, network, label, verified_at, revoked_at
+        from asylon.keys where member_id = ${id} order by verified_at desc`,
+    sql<
+      {
+        kind: string;
+        amount: number;
+        unit: string;
+        condition: string;
+        status: string;
+        created_at: Date;
+        withdrawn_at: Date | null;
+      }[]
+    >`
+      select kind, amount, unit, condition, status, created_at, withdrawn_at
+        from asylon.pledges where member_id = ${id} order by created_at desc`,
+    sql<{ sessions: number; entries: number; skills: number; checklist: number }[]>`
+      select (select count(*) from asylon.sessions
+               where member_id = ${id} and idle_until > now() and ends_at > now()) as sessions,
+             (select count(*) from asylon.ledger_entries where member_id = ${id}) as entries,
+             (select count(*) from asylon.member_skills where member_id = ${id}) as skills,
+             (select count(*) from asylon.checklist where member_id = ${id}) as checklist`,
+    sql<{ appointed_at: Date }[]>`
+      select appointed_at from asylon.steward_appointments
+       where member_id = ${id} and removed_at is null`,
+  ]);
+  return {
+    member,
+    history: [...history],
+    signatures: [...signatures],
+    keys: [...keys],
+    pledges: [...pledges],
+    counts: counts[0] ?? { sessions: 0, entries: 0, skills: 0, checklist: 0 },
+    appointedAt: appointed[0]?.appointed_at ?? null,
   };
 }

@@ -1,0 +1,268 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ActionForm } from "@/components/portal/ActionForm";
+import { TableScroll } from "@/components/TableScroll";
+import { CAPITAL, CRITERIA, RELOCATE, stageOf } from "@/lib/stages";
+import { memberRecord } from "@/server/admin";
+import { limitsOf } from "@/server/auth/limits";
+import { isSettingsSteward } from "@/server/auth/stewards";
+import { requireAdmin } from "@/server/auth/viewer";
+import { formatAmount } from "@/server/pledges";
+import styles from "../../admin.module.css";
+import { clearLimits, endSessions, erase } from "../actions";
+
+export const metadata: Metadata = { title: "Admin: member" };
+export const dynamic = "force-dynamic";
+
+const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+const when = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "UTC",
+});
+const KIND: Record<string, string> = { capital: "Capital", dues: "Dues", labor: "Work" };
+const label = <T extends Record<string, string>>(map: T, key: string) =>
+  (map as Record<string, string>)[key] ?? key;
+
+export default async function MemberRecord({ params }: { params: Promise<{ id: string }> }) {
+  const admin = await requireAdmin();
+  const { id } = await params;
+  const r = await memberRecord(id);
+  if (!r) notFound();
+  const m = r.member;
+  const limits = await limitsOf(m.email);
+  const self = m.id === admin.memberId;
+  const steward = isSettingsSteward(m.email)
+    ? "By the site's settings"
+    : r.appointedAt
+      ? `Appointed ${day.format(r.appointedAt)}`
+      : "No";
+
+  return (
+    <>
+      <header>
+        <p className="label">Admin: member</p>
+        <h1>{m.display_name || "No name yet"}</h1>
+        <p className={`lede ${styles.wrapAny}`}>
+          {m.email} · {stageOf(m.stage).label} · joined {day.format(m.created_at)}
+        </p>
+      </header>
+
+      <div className={styles.grid}>
+        <section className="panel stack" aria-labelledby="record">
+          <h2 id="record">Record</h2>
+          <dl className={styles.facts}>
+            <dt>Region, country</dt>
+            <dd>{[m.home_region, m.country].filter(Boolean).join(", ") || "Not given"}</dd>
+            <dt>Household</dt>
+            <dd>
+              {m.household_adults} adult{m.household_adults === 1 ? "" : "s"},{" "}
+              {m.household_children} child{m.household_children === 1 ? "" : "ren"}
+            </dd>
+            <dt>Could move</dt>
+            <dd>{label(RELOCATE, m.relocate_window)}</dd>
+            <dt>Capital, as a band</dt>
+            <dd>{label(CAPITAL, m.capital_band)}</dd>
+            <dt>Hours a month</dt>
+            <dd>{m.hours_per_month}</dd>
+            <dt>Skills, Phase 0 items</dt>
+            <dd>
+              {r.counts.skills}, {r.counts.checklist}
+            </dd>
+            <dt>In the directory</dt>
+            <dd>{m.directory_opt_in ? "Yes" : "No"}</dd>
+            <dt>Notices by email</dt>
+            <dd>{m.email_updates ? "Yes" : "No"}</dd>
+            <dt>Steward</dt>
+            <dd>{steward}</dd>
+            <dt>Ledger entries</dt>
+            <dd>{r.counts.entries}</dd>
+          </dl>
+          {m.about ? <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{m.about}</p> : null}
+        </section>
+
+        <section className="panel stack" aria-labelledby="path">
+          <h2 id="path">Path</h2>
+          {r.history.length ? (
+            <ul className={styles.rows}>
+              {r.history.map((h) => (
+                <li key={`${h.at.toISOString()}-${h.to_stage}`}>
+                  <div className={styles.rowMain}>
+                    <p className={styles.rowTitle}>
+                      {h.from_stage ? `${stageOf(h.from_stage).label} to ` : ""}
+                      {stageOf(h.to_stage).label}
+                    </p>
+                    <p className="muted" style={{ fontSize: "0.9rem" }}>
+                      {when.format(h.at)} UTC, by {h.by_email ?? "the portal"}
+                    </p>
+                    {h.criterion ? (
+                      <p style={{ fontSize: "0.9rem" }}>
+                        Criterion: {label(CRITERIA, h.criterion)}
+                      </p>
+                    ) : null}
+                    {h.note ? <p style={{ fontSize: "0.9rem" }}>{h.note}</p> : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted" style={{ margin: 0 }}>
+              Still where everyone starts: interested.
+            </p>
+          )}
+        </section>
+      </div>
+
+      <section className="panel stack" aria-labelledby="signed">
+        <h2 id="signed">Agreements, keys and pledges</h2>
+        {r.signatures.length ? (
+          <TableScroll label="Signatures">
+            <table className="data">
+              <thead>
+                <tr>
+                  <th scope="col">Signed</th>
+                  <th scope="col">As</th>
+                  <th scope="col">When</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.signatures.map((s) => (
+                  <tr key={`${s.doc_id}@${s.doc_version}`}>
+                    <td>
+                      {s.doc_id} v{s.doc_version}
+                      {s.key_address ? " (with a key)" : ""}
+                      {s.revoked_at ? `, withdrawn ${day.format(s.revoked_at)}` : ""}
+                    </td>
+                    <td>{s.signed_name}</td>
+                    <td>{day.format(s.signed_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
+        ) : (
+          <p className="muted" style={{ margin: 0 }}>
+            Nothing signed yet.
+          </p>
+        )}
+        {r.keys.length ? (
+          <ul className={styles.rows}>
+            {r.keys.map((k) => (
+              <li key={k.address}>
+                <div className={styles.rowMain}>
+                  <p>
+                    <code className={styles.wrapAny}>{k.address}</code>
+                  </p>
+                  <p className="muted" style={{ fontSize: "0.9rem" }}>
+                    {k.label ? `${k.label}, ` : ""}
+                    {k.network}, proven {day.format(k.verified_at)}
+                    {k.revoked_at ? `, revoked ${day.format(k.revoked_at)}` : ""}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted" style={{ margin: 0 }}>
+            No Bitcoin keys proven.
+          </p>
+        )}
+        {r.pledges.length ? (
+          <ul className={styles.rows}>
+            {r.pledges.map((p) => (
+              <li key={`${p.created_at.toISOString()}-${p.kind}`}>
+                <div className={styles.rowMain}>
+                  <p>
+                    {KIND[p.kind] ?? p.kind}: {formatAmount(p.amount, p.unit)}
+                    {p.condition ? `, if ${p.condition}` : ""}
+                  </p>
+                  <p className="muted" style={{ fontSize: "0.9rem" }}>
+                    Pledged {day.format(p.created_at)}
+                    {p.withdrawn_at ? `, withdrawn ${day.format(p.withdrawn_at)}` : ""}
+                  </p>
+                </div>
+                <span className={p.status === "active" ? "tag defend" : "tag"}>{p.status}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted" style={{ margin: 0 }}>
+            No pledges.
+          </p>
+        )}
+      </section>
+
+      <div className={styles.grid}>
+        {self ? (
+          <section className="panel stack" aria-labelledby="sessions">
+            <h2 id="sessions">Sessions</h2>
+            <p style={{ margin: 0 }}>
+              This is you, signed in on {r.counts.sessions} browser
+              {r.counts.sessions === 1 ? "" : "s"}. Your own sessions are on your Account page.
+            </p>
+          </section>
+        ) : (
+          <ActionForm
+            action={endSessions}
+            submit="End all sessions"
+            busy="Signing out…"
+            quiet
+            className="panel stack"
+          >
+            <h2>Sessions</h2>
+            <p style={{ margin: 0 }}>
+              Signed in on {r.counts.sessions} browser{r.counts.sessions === 1 ? "" : "s"} now.
+              Ending them all signs the member out everywhere, as when a device is lost.
+            </p>
+            <input type="hidden" name="member_id" value={m.id} />
+            <label className="check">
+              <input type="checkbox" name="confirm" required />
+              <span>Sign them out everywhere</span>
+            </label>
+          </ActionForm>
+        )}
+
+        <ActionForm
+          action={clearLimits}
+          submit="Clear sign-in limits"
+          busy="Clearing…"
+          quiet
+          className="panel stack"
+        >
+          <h2>Sign-in limits</h2>
+          <p style={{ margin: 0 }}>
+            {limits.length
+              ? `${limits.length} limit${limits.length === 1 ? "" : "s"} counting against this address now, the last ending ${when.format(
+                  limits.reduce((a, b) => (a.reset_at > b.reset_at ? a : b)).reset_at,
+                )} UTC.`
+              : "Nothing is counting against this address now."}
+          </p>
+          <input type="hidden" name="email" value={m.email} />
+        </ActionForm>
+      </div>
+
+      {self ? null : (
+        <ActionForm
+          action={erase}
+          submit="Erase this member"
+          busy="Erasing…"
+          quiet
+          className="panel stack danger"
+        >
+          <h2>Erase this member</h2>
+          <p style={{ margin: 0 }}>
+            What the privacy notice promises a member who deletes their account, done for them:
+            their profile, skills, pledges, keys, signatures and sessions are deleted now. Their
+            ledger entries keep only their hash, so others&apos; receipts in the same batch still
+            verify; the content and salt of theirs are erased. It cannot be undone.
+          </p>
+          <input type="hidden" name="member_id" value={m.id} />
+          <label className="field">
+            <span>Type their email address to confirm</span>
+            <input name="confirm" type="email" autoComplete="off" required />
+          </label>
+        </ActionForm>
+      )}
+    </>
+  );
+}

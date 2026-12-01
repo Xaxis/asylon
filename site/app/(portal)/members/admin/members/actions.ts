@@ -1,0 +1,79 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { type ActionState, done, failed } from "@/lib/action";
+import { audit } from "@/server/audit";
+import { clearLimitsOf } from "@/server/auth/limits";
+import { maskEmail, parseEmail } from "@/server/auth/people";
+import { endAllSessions } from "@/server/auth/sessions";
+import { requireAdmin } from "@/server/auth/viewer";
+import { pg } from "@/server/db";
+import { eraseMember } from "@/server/members";
+
+const plural = (x: number, one: string) => `${x} ${one}${x === 1 ? "" : "s"}`;
+
+async function emailOf(memberId: string): Promise<string | undefined> {
+  const [m] = await pg()<
+    { email: string }[]
+  >`select email from asylon.members where id = ${memberId}`;
+  return m?.email;
+}
+
+/** Signs a member out everywhere, as when a device is lost. */
+export async function endSessions(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const memberId = String(form.get("member_id") ?? "");
+  if (!(await emailOf(memberId))) return failed("There is no such member.");
+  if (memberId === admin.memberId) return failed("That's you. Use your Account page instead.");
+  if (form.get("confirm") !== "on") return failed("Confirm that you are signing them out.");
+  const count = await endAllSessions(memberId);
+  await audit({ actor: admin.email, action: "admin.sessions_ended", detail: { memberId, count } });
+  revalidatePath("/members/admin/members", "layout");
+  return done(
+    count
+      ? `Ended ${plural(count, "session")}. They sign in again with a new code.`
+      : "They had no sessions to end.",
+  );
+}
+
+/** Ends the sign-in limits counted against one address, member or not, for someone locked out. */
+export async function clearLimits(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const email = parseEmail(form.get("email"));
+  if (!email) return failed("That doesn't look like an email address.");
+  const count = await clearLimitsOf(email);
+  await audit({
+    actor: admin.email,
+    action: "admin.limits_cleared",
+    detail: { email: maskEmail(email), count },
+  });
+  revalidatePath("/members/admin/members", "layout");
+  return done(
+    count
+      ? `Cleared ${plural(count, "sign-in limit")} on ${email}. They can ask for a code now.`
+      : `There were no sign-in limits on ${email}.`,
+  );
+}
+
+/**
+ * Deletes a member's account for them, exactly as the Account page does it for themselves
+ * (eraseMember), behind their address typed out in full.
+ */
+export async function erase(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const memberId = String(form.get("member_id") ?? "");
+  const email = await emailOf(memberId);
+  if (!email) return failed("There is no such member.");
+  if (memberId === admin.memberId) return failed("That's you. Use your Account page instead.");
+  if (
+    String(form.get("confirm") ?? "")
+      .trim()
+      .toLowerCase() !== email
+  )
+    return failed("Type the member's email address exactly to confirm.");
+  await eraseMember(memberId);
+  await audit({ actor: admin.email, action: "admin.member_erased", detail: { memberId } });
+  revalidatePath("/members", "layout");
+  redirect("/members/admin/members?erased=1");
+}
