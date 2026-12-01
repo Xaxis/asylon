@@ -20,6 +20,7 @@ legal advice.
 | Parcel checks | all nine have a Uruguayan method in `data/parcel.json` |
 | Sewage and water gates | Uruguay has no threshold in homes, connections or people; section 4 gives the rules and suggested gate wording |
 | Parcel facts | CONEAT for the two catastral sections under the search places and for the department; the nearest open flow gauges, whose records are not published |
+| Sanitation expertise | no sanitation expert among the members at 10 or 30; a registered professional retained for the sewage at all times, trained members for daily running, and a waste skill added; section 5 |
 
 ## 1. Regional inputs
 
@@ -265,6 +266,169 @@ roadmap's owner; the roadmap itself is unchanged.
   source, its water meets the national drinking water standard, and it has the written legal
   reading on whether its supply is regulated or must come through OSE."
 
+## 5. Who keeps the water, sewage and waste safe
+
+On 2026-12-01 the owner asked whether the village needs a sanitation expert among its members, or
+what the right skills are. The rules in section 4 decide much of the answer, because they say who
+must sign, who must answer for a system and who must test it. Everything here is as of 2026-12-01.
+
+### What Uruguay's law asks of people
+
+- **A registered professional for the sewage, at all times.** Every activity that needs a discharge
+  authorisation, which a group of homes without a public sewer does, "deberán contar -en todo
+  momento- con un profesional competente como responsable técnico" of its wastewater. That person
+  answers for the system's design, start-up and upkeep and for following its effect on the
+  environment, holds a degree that qualifies them, has specific training in liquid effluents, and
+  is on the environment ministry's register. The village names the professional and reports a
+  change within a month, keeps records, files operation reports the professional endorses, and
+  reports incidents at once. The application itself carries the operating, monitoring and
+  contingency plans, and for effluent let into the ground the site's soils, geology and
+  hydrogeology. A treatment plant must also have staff dedicated to running it, trained, and
+  instructed or supervised by the professional [@impo2025dec226uy].
+- **A degree valid in Uruguay.** Foreign professional degrees count on conditions the University of
+  the Republic sets, subject to treaties, and its rector countersigns those revalidated
+  [@impo1958ley12549uy]. A member with a foreign engineering degree cannot sign for the sewage until
+  that is done; which treaties help which countries' degrees was not read.
+- **University professionals for the other approvals.** An environmental impact study and its
+  summary carry the signature of a university professional whose field fits the project
+  [@impo2005dec349uy]. A well is sited and designed by a professional geologist qualified through
+  the University, and drilled by a registered firm whose own competent technician answers to the
+  owner and the state [@impo2004dec86pozosuy].
+- **Licensed tankers.** Septic tankers hold the Intendencia's licence and may unload only at an
+  authorised plant or into a sewer, never on land [@impo2025dec226uy].
+- **No certified operator for the water.** No Uruguayan rule found certifies the person who runs a
+  water supply. If the village's piped water is a regulated service to others, the question section
+  4 leaves open, the regulator's rule asks for a water safety plan for the system, with variants for
+  systems under 2,000 people, written by a team with the technical experience it needs under a named
+  leader, with training programmes, a sanitary inspection and a simplified internal audit each year,
+  records kept ten years, and word to the regulator and the Ministry of Public Health within four
+  hours of a failure that could soon put health at risk [@ursea2022textoordenado]. The water must
+  meet the national standard either way [@impo2011dec375uy]. The effluent decree also lists the
+  treatment of drinking water for a population among the activities that need a discharge
+  authorisation [@impo2025dec226uy]; whether a village's own filter falls under it was not settled.
+- **Reporting illness.** Doctors and health institutions notify the listed diseases, and whoever is
+  responsible for a community must notify any unusual event or possible risk to health
+  [@impo2012dec41uy].
+
+### What public health guidance asks
+
+WHO's guidance for small community supplies puts the routine checks (chlorine residual, pH and
+turbidity) in the hands of whoever runs the supply, and the compliance tests in the hands of
+"someone not involved in the day-to-day operation of the water supply, such as a designated and
+appropriately trained community member or a public health officer/inspector". Written procedures are there so
+that "operators and backup support know what to do and when", operators should be trained to
+minimum competency standards, and training should allow the "timely replacement of staff"
+[@who2012smallwsp]. For a piped supply serving fewer than 5,000 people the Guidelines recommend at
+least 12 samples a year for faecal indicators, with chlorine, turbidity and pH tested more often and
+on site; at least 0.2 mg/l of free chlorine should reach the tap, and E. coli calls for immediate
+investigation [@who2022gdwq]. For sanitation, a septic tank gives only primary treatment, leach
+fields belong at least 15 m from any drinking water source, containment is emptied before it can
+overflow, and anyone who handles sludge needs training, protective gear and vaccination, with
+training renewed as people come and go [@who2018sanitation]. None of these documents says how many
+people to train. They describe two roles, the person who runs the system and the person who checks
+it, and a backup for the first.
+
+### Solid waste
+
+Every generator answers for its waste at every stage, residents must sort household waste and set it
+out, and final disposal is lawful only in an authorised landfill [@impo2019ley19829uy]. Burning waste
+is forbidden: the article sits in the law's landfill chapter, and the national waste plan reads it
+as a general ban [@impo2019ley19829uy] [@mambiente2024pngruy]. Departmental collection reaches rural
+areas only in some cases, and for Lavalleja the plan lists only digester bales and gardens in Solís
+de Mataojo for organic waste [@mambiente2024pngruy]. No text read requires a permit to compost one's
+own organic waste, or says it needs none.
+
+Four of the village's streams have their own rules:
+
+- **Batteries.** Stationary storage over 2 kWh, which the village's battery bank is, and the
+  batteries of vehicles and farm machinery go back only through authorised channels, never into
+  household waste, buried or burned; the 2025 decree replaced the lead-acid rule of 2003
+  [@impo2025dec227uy].
+- **Electrical and electronic equipment**, including what generates current, is kept apart from
+  other waste and handed in through approved plans [@impo2024dec292uy]. Whether solar panels count
+  as general or specialised equipment was not settled.
+- **Crop chemical and veterinary containers** are triple rinsed, punctured and delivered to a
+  reception centre in an approved plan, and never reused for food or water [@impo2013dec152uy].
+- **The health post's waste** needs a plan the Ministry of Public Health approves, with sharps in
+  rigid containers and contaminated waste stored no more than 48 hours unless refrigerated; no
+  exemption for a small post was found [@impo2009dec586uy].
+
+None of this needs an expert. It needs every household to sort, and one or two members who know the
+rules, keep the records and arrange the returns.
+
+### In the backups
+
+**New Zealand.** A village of 10 people sharing a bore among its homes is a shared domestic
+supplier, outside the duties of a drinking water supplier, so long as it serves no more than 25
+people living in homes [@nzleg2021watersvcs]. At 30 and at 100 it is a small networked supply of 26
+to 100 people: registered with the regulator, with the owner and operator named, a safety plan or the
+regulator's acceptable solution, and samples analysed by an accredited laboratory
+[@nzleg2021watersvcs] [@nzta2024dwqar]. The rules ask only that work on a supply be done by
+"suitably trained or experienced personnel", with E. coli, coliforms and turbidity checked at least
+every 3 months, and the regulator says no specific qualification applies to the operator
+[@nzta2024dwqar] [@nzta2026smallnet]. Each home's septic system needs a building consent
+[@nzleg2004building] [@nzleg1992buildingcode], and the regional plan permits a discharge of about 10
+people's effluent at least 50 m from a drinking water bore, so a system for each household fits,
+while one shared system would need a resource consent [@wcrc2014landwater]. Drainlaying and sanitary
+plumbing are for licensed tradespeople, or others under their supervision [@nzleg2006pgda], so the
+village hires them to build and repair the drains, and members run and check the systems.
+
+**Missouri.** A community water system, from 15 connections or 25 residents, is in the charge of a
+certified chief operator, who may be a contract operator under a written agreement
+[@mocsr2026pwsdefs] [@mo2019csr6014]. Each home's septic system is installed by an installer
+registered with the state's health department, apart from a homeowner installing their own under
+state law, and soil evaluators and percolation testers come from the state's lists
+[@mocsr2020onsite]. Certified wastewater operators are required only of treatment systems serving a
+population equivalent over 200 that a town, district, county, regulated sewer company or government
+runs, unless the state decides a system needs one [@mocsr2021wwoperators], so homes on their own
+septic systems need none. The state approves the sewage method once there are seven home sites
+[@mocsr2026housingdev].
+
+In every country the same shape holds: outside professionals design, approve, build and test, and
+the members run and check the systems day to day.
+
+### The judgment
+
+Each part of the work, and who should do it:
+
+| Part | Who | How it changes from 10 to 100 |
+| --- | --- | --- |
+| Design and approvals | An outside professional. In Uruguay, a professional on the environment ministry's register with a degree valid there designs the sewage, seeks its approvals and stays technically responsible; a professional geologist sites the well; a university professional signs any impact study | The same at every size. A member could take the sewage role only with a degree valid in Uruguay and a place on the register, which becomes worth seeking at 100, not before |
+| Daily running and testing | A skill trained across several members: at least two, so the one who runs the water is not the one who checks it, and either can stand in. They test chlorine and turbidity, sample for the laboratory, inspect the tanks, book the tankers and keep the records the authorisation asks for | Two at 10. More hands as the systems grow, and if the village builds a shared treatment plant, which the plan does not yet, the decree's dedicated, trained operating staff make running it a part-time member role, under the professional |
+| Solid waste | Every household sorts; one or two members keep the returns and the records | The same, with more volume |
+| Hygiene and outbreak response | The public health skill, trained across members beside the health post, who also report unusual illness | Grows with the health post; at 100 a member with nursing or public health training leads it |
+
+So the village does not need a sanitation expert among its members at 10 or 30 people, and the law
+would not let a member trained by the village sign for its sewage anyway. What it needs is a
+retained professional, members trained to run and check the systems, and the waste habits of every
+household. The catalog gains a solid waste skill, counts the registered professional in Uruguay as a
+law-based need, and moves wastewater to Phase 1, when the approvals are sought.
+
+### Does a septic system for each home still fit?
+
+In part. Lavalleja asks each home without a sewer for a system of its own, a sealed pit or a septic
+tank [@lavalleja2019directricesdec3571], so a tank for each home is the local form. But the homes
+together are a group of homes without a public sewer, and that changes four things:
+
+- **One authorisation for the group.** Whoever holds the group of homes seeks the discharge
+  authorisation, with the wastewater project for all of them, a named professional, operating and
+  monitoring plans, reports as often as the ministry sets, and renewal at least every 3 years
+  [@impo2025dec226uy]. The planning law asks for
+  the system's national technical approval and the Intendencia's for each case [@impo2008ley18308uy].
+- **What reaches the ground must meet a limit.** Effluent let into the ground must meet the decree's
+  Table 6 under a land application plan with monitoring, away from flood plains and saturated soil
+  [@impo2025dec226uy]. A septic tank alone gives only primary treatment [@who2018sanitation]. Table 6
+  is published as an image that was not read, so whether a tank and drain field meet it, or each home
+  needs further treatment or a sealed pit emptied by tanker, is not settled.
+- **Sludge goes by licensed tanker** to an authorised plant [@impo2025dec226uy].
+- **The professional is a running cost**, for as long as the systems run, not a fee paid once.
+
+The model is unchanged. What this touches in it: `septic_usd_per_household` is a United States price
+for a conventional tank and drain field, which may be too little if Table 6 asks for more
+treatment; `land.septic_systems` counts one system for each household, which still holds as the
+local form; the plan has no line yet for the professional's fees, the authorisation's monitoring and
+reports, or emptying by tanker; and `septic_site_acres_min` stays absent for Uruguay.
+
 ## What is still a stand-in
 
 - **The well's casing.** The rule sets a least seal, not a length, and the records hold no casing
@@ -278,3 +442,7 @@ roadmap's owner; the roadmap itself is unchanged.
   state tender; a co-operative's homes may cost more or less for each m2.
 - **The open legal questions** in section 4, and the ministry's list of which housing groups need a
   discharge authorisation.
+- **Sanitation's open points** in section 5: the effluent decree's Table 6 limits for disposal on
+  land, the ministry's register of competent professionals and what it asks of them, which foreign
+  degrees treaties admit, whether solar panels are general or specialised electronic equipment, and
+  whether the battery and electronics collection networks reach rural Lavalleja yet.

@@ -75,5 +75,16 @@
     "note": "Missouri, 10 CSR 60-14.020 Table 1: a Class C water treatment certificate needs one and a half years of water treatment facility operating experience, of which one year may be equivalent experience from education or closely related work.",
     "sources": ["mo2019csr6014"],
     "date": "2019-01"
+  },
+  {
+    "id": "wastewater_competent_professionals_min",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "registered competent professionals",
+    "kind": "spec",
+    "note": "Uruguay, Decreto 226/025. Art. 51 n) requires a discharge authorisation of 'Complejos de viviendas o complejos turísticos, cuando no se encuentren conectados a red pública de saneamiento'; the ministry's list of which, by size and load, was not found. Art. 55: every activity under a discharge authorisation must have 'en todo momento' a competent professional as technical responsible for its wastewater, who takes on the design, start-up and upkeep of the system and the monitoring of its impact, with 'título habilitante, formación específica y suficiente en gestión de efluentes líquidos' and entered 'en el registro que el Ministerio de Ambiente lleve al efecto'. Art. 56 c): the holder designates that professional and reports any change within a month. One at a time is the least the decree allows; it sets no number above one.",
+    "sources": ["impo2025dec226uy"],
+    "date": "2025-11"
   }
 ]

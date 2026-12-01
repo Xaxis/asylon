@@ -56,12 +56,23 @@
       "phase_why": "Water comes first when people move onto the land: source, storage and treatment, tested.",
       "skills": [
         { "id": "water-systems", "label": "Wells, springs and water systems", "why": "Finding, protecting, pumping and storing water." },
-        { "id": "water-treatment", "label": "Water treatment and testing", "why": "Safe drinking water, tested, without a utility." },
+        {
+          "id": "water-treatment",
+          "label": "Water treatment and testing",
+          "why": "Safe drinking water without a utility: chlorine and turbidity checked on site, samples to a laboratory, and someone who does not run the system checking it."
+        },
         {
           "id": "wastewater",
           "label": "Wastewater and composting toilets",
-          "why": "Sanitation that protects the water and the soil.",
-          "not_counted": "The plan gives each household its own septic system; no source we opened gives the hours it takes to keep them."
+          "why": "Sanitation that protects the water and the soil: septic tanks and toilets inspected, emptied by licensed tankers, and kept on record.",
+          "phase": "1",
+          "phase_why": "The roadmap needs the sewage approved before any home site is built on, in Phase 1. In Uruguay that application carries the operating, monitoring and contingency plans the village will follow, under a registered professional it has named."
+        },
+        {
+          "id": "solid-waste",
+          "label": "Solid waste and recycling",
+          "why": "Sorting at the source, composting, and getting batteries, electronics, chemical containers and sharps to lawful collectors.",
+          "not_counted": "The law makes every household sort its waste and forbids burning it, but sets no number of people to manage it, and no source we opened gives the hours."
         },
         { "id": "plumbing", "label": "Plumbing", "why": "Pipes, fixtures, heaters and their repair." }
       ]
@@ -141,7 +152,11 @@
         },
         { "id": "mental-health", "label": "Mental health care", "why": "Counselling and care through hard times." },
         { "id": "veterinary", "label": "Veterinary care", "why": "Animals, and the diseases that jump from them." },
-        { "id": "public-health", "label": "Public health and infection control", "why": "Quarantine, hygiene, outbreak response." },
+        {
+          "id": "public-health",
+          "label": "Public health and infection control",
+          "why": "Quarantine, hygiene, outbreak response, and reporting unusual illness to the health authorities."
+        },
         { "id": "first-aid", "label": "Wilderness first aid", "why": "Everyone should have it." }
       ]
     },
