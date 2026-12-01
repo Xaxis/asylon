@@ -3,16 +3,19 @@
 // inputs, and asks the parcel nothing.
 import type { InputMap, Plan, Range } from "./capacity.ts";
 
-export type ParcelNeedId =
-  | "cropland"
-  | "pasture"
-  | "woodlot"
-  | "land"
-  | "well"
-  | "stream"
-  | "hydro"
-  | "solar"
-  | "septic";
+/** Every threshold a parcel is checked against; data/parcel.json has one check for each. */
+export const PARCEL_NEED_IDS = [
+  "cropland",
+  "pasture",
+  "woodlot",
+  "land",
+  "well",
+  "stream",
+  "hydro",
+  "solar",
+  "septic",
+] as const;
+export type ParcelNeedId = (typeof PARCEL_NEED_IDS)[number];
 
 export interface ParcelNeed {
   id: ParcelNeedId;
