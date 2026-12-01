@@ -35,6 +35,8 @@ One file per research track, an array:
 ```
 
 `type` is one of: paper, report, dataset, law, government, forecast, survey, news, book, web.
+`short` (optional) is the name a citation goes by when its authors would not shorten well, such as
+"FRED" for series a central bank publishes through FRED; at most 28 characters.
 Key format: first author or organization, year, one or two words, lowercase, no spaces
 (`metaculus2026agi`, `usgs2023nshm`). Reuse an existing key when citing the same document.
 

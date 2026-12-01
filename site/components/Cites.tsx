@@ -1,10 +1,18 @@
 import { CITE, citedKeys } from "@/lib/cite";
 import { type Source, sources } from "@/lib/sources";
 
+/** Whether the letters of `a` appear in `b` in order: CDC in CDCP, IRENA's IREA in IRENA. */
+const within = (a: string, b: string) => {
+  let i = 0;
+  for (const c of b) if (c === a[i]) i++;
+  return i === a.length;
+};
+
 /** "Xia et al. 2022", "USGS 2026": who and when, short enough to sit inside a sentence. */
 export function shortCite(s: Source | undefined, key: string): string {
   if (!s) return key;
   const year = s.date?.match(/\d{4}/)?.[0] ?? "";
+  if (s.short) return year ? `${s.short} ${year}` : s.short;
   const raw = (s.authors && !/contributors/i.test(s.authors) ? s.authors : s.publisher) ?? key;
   let who: string;
   const person = raw.match(/^([A-Z][\p{L}'-]+), [A-Z]\./u);
@@ -13,16 +21,20 @@ export function shortCite(s: Source | undefined, key: string): string {
     who = people > 1 || /;| and | & /.test(raw) ? `${person[1]} et al.` : (person[1] ?? raw);
   } else {
     who = raw.split(/[,;(]/)[0]?.trim() ?? raw;
-    // A long body goes by the acronym it leads with (NOAA National Centers...), else by its
-    // initials: Homeland Infrastructure Foundation-Level Data is HIFLD.
+    // A long body goes by the acronym it leads with (NOAA National Centers...), else by the one
+    // its publisher goes by when that matches its initials (CDC, not CDCP; EPA, not UEPA), else
+    // by its initials: Homeland Infrastructure Foundation-Level Data is HIFLD.
     const lead = who.match(/^([A-Z]{3,})\s/)?.[1];
+    const initials = who
+      .split(/[\s-]+/)
+      .filter((w) => /^[A-Z]/.test(w))
+      .map((w) => w[0])
+      .join("");
+    const known = s.publisher?.replace(/^U\.?S\.? /, "").match(/^([A-Z]{3,7})\b(?![.\w])/)?.[1];
     if (who.length > 28 && lead) who = lead;
-    else if (who.length > 28)
-      who = who
-        .split(/[\s-]+/)
-        .filter((w) => /^[A-Z]/.test(w))
-        .map((w) => w[0])
-        .join("");
+    else if (who.length > 28 && known && (within(known, initials) || within(initials, known)))
+      who = known;
+    else if (who.length > 28) who = initials;
   }
   return year ? `${who} ${year}` : who;
 }

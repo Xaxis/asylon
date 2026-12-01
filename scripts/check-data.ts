@@ -64,6 +64,8 @@ for (const file of walk(join(ROOT, "research/sources"), ".json")) {
     if (typeof s.type !== "string" || !TYPES.has(s.type)) fail(where, `type ${String(s.type)}`);
     if (typeof s.accessed !== "string" || !/^\d{4}-\d{2}(-\d{2})?$/.test(s.accessed))
       fail(where, "accessed must be a date");
+    if (s.short !== undefined && (typeof s.short !== "string" || !s.short || s.short.length > 28))
+      fail(where, "short must be a name of 1 to 28 characters");
     // A key reused across tracks must name the same document (its link may differ: a DOI in one
     // file, the publisher's page in another).
     const seen = sources.get(s.key);

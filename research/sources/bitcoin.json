@@ -1525,6 +1525,7 @@
   },
   {
     "key": "fred2026cbbtcusd",
+    "short": "FRED",
     "title": "Coinbase Bitcoin (CBBTCUSD), daily",
     "authors": "Coinbase via Federal Reserve Bank of St. Louis",
     "publisher": "FRED",
@@ -1537,6 +1538,7 @@
   },
   {
     "key": "fred2026dtb3",
+    "short": "FRED",
     "title": "3-Month Treasury Bill Secondary Market Rate (DTB3)",
     "authors": "Board of Governors of the Federal Reserve System via FRED",
     "publisher": "FRED",
@@ -1549,6 +1551,7 @@
   },
   {
     "key": "fred2026dgs1",
+    "short": "FRED",
     "title": "Market Yield on U.S. Treasury Securities at 1-Year Constant Maturity (DGS1)",
     "authors": "Board of Governors of the Federal Reserve System via FRED",
     "publisher": "FRED",
@@ -1561,6 +1564,7 @@
   },
   {
     "key": "fred2026cpi",
+    "short": "FRED",
     "title": "Consumer Price Index for All Urban Consumers: All Items (CPIAUCSL)",
     "authors": "U.S. Bureau of Labor Statistics via FRED",
     "publisher": "FRED",

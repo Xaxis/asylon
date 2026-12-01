@@ -925,6 +925,7 @@
   },
   {
     "key": "church2026hscca",
+    "short": "Latter-day Saints",
     "title": "Home Storage Center Order Form (Canada), prices effective January 1, 2026",
     "authors": "The Church of Jesus Christ of Latter-day Saints",
     "publisher": "Intellectual Reserve, Inc.",
@@ -937,6 +938,7 @@
   },
   {
     "key": "church2026hscus",
+    "short": "Latter-day Saints",
     "title": "Home Storage Center Order Form (U.S.), prices effective January 1, 2026",
     "authors": "The Church of Jesus Christ of Latter-day Saints",
     "publisher": "Intellectual Reserve, Inc.",
@@ -5317,6 +5319,7 @@
   },
   {
     "key": "readygov2026water",
+    "short": "Ready.gov",
     "title": "Water (emergency water supply)",
     "authors": "US Department of Homeland Security / FEMA, Ready.gov",
     "publisher": "Ready.gov",
