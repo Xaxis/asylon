@@ -505,6 +505,16 @@ try {
     "read_audit_log shows each decision",
   );
   check(!ADDRESS.test(log.text), "the audit log tool shows no address whole");
+  const auditPage = await (await http(admin.jar, "/members/admin/audit")).text();
+  check(
+    auditPage.includes(`Featured the proposed place ${PLACE}, through the token`),
+    "the admin's audit page says what was featured and through which token",
+  );
+  const exported = await (await http(member.jar, "/members/account/export")).text();
+  check(
+    exported.includes(`proof ${stamp}`) && exported.includes(pid) && !/token_hash/.test(exported),
+    "the member's export holds their token and proposal, never the token's hash",
+  );
 
   // A real MCP client: the SDK's own, over Streamable HTTP.
   const { Client } = siteRequire("@modelcontextprotocol/sdk/client/index.js");
