@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
 import type { ActionState } from "@/lib/action";
+import { useKeptForm } from "./useKeptForm";
 
 /**
  * A form posting to a server action. Works without JavaScript (the action runs and the page
- * renders again); with it, the result shows in place and the button says what is happening.
+ * renders again); with it, the result shows in place and the button says what is happening. A
+ * refused form keeps what was typed; an accepted one is cleared to its (new) defaults.
  */
 export function ActionForm({
   action,
@@ -22,9 +23,9 @@ export function ActionForm({
   className?: string;
   children?: React.ReactNode;
 }) {
-  const [state, formAction, pending] = useActionState(action, null);
+  const { state, pending, form } = useKeptForm(action, { clear: true });
   return (
-    <form action={formAction} className={className}>
+    <form {...form} className={className}>
       {children}
       <div className="form-foot">
         <button type="submit" className={quiet ? "btn quiet" : "btn"} disabled={pending}>

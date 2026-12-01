@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { type ActionState, done, failed } from "@/lib/action";
-import { STAGE_IDS, type Stage } from "@/lib/stages";
+import { CRITERION_IDS, type Criterion, STAGE_IDS, type Stage } from "@/lib/stages";
 import { audit } from "@/server/audit";
 import { esc, frame, MailNotConfigured, sendMail } from "@/server/auth/mail";
 import { requireSteward } from "@/server/auth/viewer";
@@ -17,10 +17,13 @@ export async function changeStage(_prev: ActionState, form: FormData): Promise<A
   const note = String(form.get("note") ?? "")
     .trim()
     .slice(0, 500);
+  const criterion = String(form.get("criterion") ?? "") as Criterion;
   if (!STAGE_IDS.includes(to)) return failed("Choose a stage.");
+  if (!CRITERION_IDS.includes(criterion))
+    return failed("Name the written criterion this rests on.");
   if (to !== "interested" && to !== "correspondent" && note.length < 3)
     return failed("Say briefly why, for the record.");
-  await setStage(memberId, to, steward.email, note);
+  await setStage(memberId, to, steward.email, note, criterion);
   revalidatePath("/members", "layout");
   return done("Moved.");
 }

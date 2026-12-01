@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
-import { STAGES, stageOf } from "@/lib/stages";
+import { CRITERIA, STAGES, stageOf } from "@/lib/stages";
 import { requireSteward } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { changeStage, postNotice } from "./actions";
@@ -61,6 +61,10 @@ export default async function Stewards() {
 
       <section className="panel stack" aria-labelledby="members">
         <h2 id="members">Members</h2>
+        <p className="muted">
+          Every move names the written criterion it rests on, the same for everyone. Fit or
+          compatibility is never a reason: fair housing law covers who may live here.
+        </p>
         <TableScroll label="Stewards table">
           <table className="data">
             <thead>
@@ -101,6 +105,16 @@ export default async function Stewards() {
                           {STAGES.map((s) => (
                             <option key={s.id} value={s.id}>
                               {s.label}
+                            </option>
+                          ))}
+                        </select>
+                        <select name="criterion" defaultValue="" aria-label="Criterion" required>
+                          <option value="" disabled>
+                            The written criterion it rests on
+                          </option>
+                          {Object.entries(CRITERIA).map(([id, label]) => (
+                            <option key={id} value={id}>
+                              {label}
                             </option>
                           ))}
                         </select>

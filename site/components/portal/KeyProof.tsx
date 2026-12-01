@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import type { ActionState } from "@/lib/action";
 import { keyChallenge } from "@/lib/register";
 import { CopyButton } from "./CopyButton";
+import { useKeptForm } from "./useKeptForm";
 
 export function KeyProof({
   action,
@@ -14,11 +15,12 @@ export function KeyProof({
   memberId: string;
   day: string;
 }) {
-  const [state, formAction, pending] = useActionState(action, null);
+  // An accepted proof starts a fresh form through the key below, its own state included.
+  const { state, pending, form } = useKeptForm(action, { clear: false });
   const [address, setAddress] = useState("");
   const message = keyChallenge(memberId, address.trim() || "<your address>", day);
   return (
-    <form action={formAction} className="panel stack" key={state?.ok ? state.at : "form"}>
+    <form {...form} className="panel stack" key={state?.ok ? state.at : "form"}>
       <h2>Prove a key</h2>
       <ol className="steps">
         <li>

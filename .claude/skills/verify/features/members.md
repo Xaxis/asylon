@@ -14,7 +14,8 @@ People interested sign in with a one-time code by email, then record their profi
 - receipts: every ledger entry for the member, each as a JSON receipt at `/members/receipts/<seq>`.
 - phase-0: the household checklist with progress.
 - account: export all data (`/members/account/export`) and delete the account.
-- stewards: steward-only view to move members between stages.
+- stewards: steward-only view to move members between stages. Every move names the written criterion it rests on (`CRITERIA` in `site/lib/stages.ts`, the `criterion` column of `asylon.stage_history`, migration 0004); the server refuses a move without one.
+- Forms: every portal form posts through `useKeptForm` (`site/components/portal/useKeptForm.ts`), so a refused submission keeps what was typed and an accepted one clears to the new defaults.
 - cron: `/api/cron/daily` with `Authorization: Bearer $CRON_SECRET` upgrades proofs, seals and stamps a batch, sweeps expired codes.
 
 ## How to reach it
@@ -35,7 +36,7 @@ curl -s -o /dev/null -w "%{http_code}\n" $B/api/cron/daily                     #
 node --env-file=.env tools/site/portal.ts; echo "exit $?"
 ```
 
-Proves it when: `/members` redirects to `/signin`; the cron without a secret is `401`; portal.ts exits `0` after signing in a fresh member, completing every step, signing one agreement by name and one with a generated Bitcoin key, pledging and withdrawing, being moved by the steward, sealing and stamping a batch, checking a receipt independently and deleting both test accounts. It ends `all 37 checks passed; shots in <dir>` (37 on 2026-11-30).
+Proves it when: `/members` redirects to `/signin`; the cron without a secret is `401`; portal.ts exits `0` after signing in a fresh member, completing every step, signing one agreement by name and one with a generated Bitcoin key, pledging and withdrawing, being refused a move that names no criterion and then moved by the steward with one (the form keeping its stage and note across the refusal, and the member's export recording the criterion), sealing and stamping a batch, checking a receipt independently and deleting both test accounts. It ends `all 39 checks passed; shots in <dir>` (39 on 2026-11-30).
 
 ## Gotchas
 

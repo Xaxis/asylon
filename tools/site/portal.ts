@@ -205,6 +205,13 @@ try {
   await row.locator("summary").click();
   await row.getByLabel("New stage").selectOption("candidate");
   await row.getByLabel("Note").fill("Visited and invited, in the test.");
+  // A move must name the written criterion it rests on: the server refuses one that does not,
+  // even when the browser's own required check is taken away.
+  await row.getByLabel("Criterion").evaluate((el) => el.removeAttribute("required"));
+  await row.getByRole("button", { name: "Move" }).click();
+  await row.getByText("Name the written criterion this rests on.").waitFor();
+  ok("a move that names no criterion is refused");
+  await row.getByLabel("Criterion").selectOption("participation");
   await row.getByRole("button", { name: "Move" }).click();
   await row.getByText("Moved.").waitFor();
   ok("the steward moves the member to candidate");
@@ -220,6 +227,14 @@ try {
   check(
     (await page.locator(".stage-track li[data-state=now]").textContent())?.includes("Candidate"),
     "the member's path shows candidate",
+  );
+  const exported = (await (await page.request.get("/members/account/export")).json()) as {
+    stage_history: { to_stage: string; criterion: string | null }[];
+  };
+  check(
+    exported.stage_history.at(-1)?.to_stage === "candidate" &&
+      exported.stage_history.at(-1)?.criterion === "participation",
+    "the member's own export records the move with its criterion",
   );
 
   // The nightly run: seal and stamp.

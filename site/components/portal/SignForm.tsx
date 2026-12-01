@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { ActionState } from "@/lib/action";
 import { signatureStatement } from "@/lib/register";
 import { CopyButton } from "./CopyButton";
+import { useKeptForm } from "./useKeptForm";
 
 export function SignForm({
   action,
@@ -20,7 +21,7 @@ export function SignForm({
   at: string;
   keys: string[];
 }) {
-  const [state, formAction, pending] = useActionState(action, null);
+  const { state, pending, form } = useKeptForm(action, { clear: false });
   const [name, setName] = useState(defaultName);
   const [address, setAddress] = useState("");
   const statement = useMemo(
@@ -28,7 +29,7 @@ export function SignForm({
     [doc, name, memberId, at],
   );
   return (
-    <form action={formAction} className="panel stack">
+    <form {...form} className="panel stack">
       <h2>Sign</h2>
       <input type="hidden" name="doc_id" value={doc.id} />
       <input type="hidden" name="doc_version" value={doc.version} />

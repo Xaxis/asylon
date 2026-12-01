@@ -42,6 +42,23 @@ export const STAGES = [
   },
 ] as const;
 
+/**
+ * The written criteria a steward's move on someone's path must rest on, the same for everyone
+ * (research/legal-governance.md 6.7): never "fit" or compatibility, which courts have rejected.
+ * Recorded with every move a steward makes. db/migrations/0004_stage_criterion.sql lists the same ids.
+ */
+export const CRITERIA = {
+  charter: "Accepts the charter and its agreements",
+  participation: "Takes part as agreed: calls, Phase 0, visits, participation hours",
+  skills: "Brings, or is learning, skills the village needs",
+  means: "Can pay the share and dues, or has agreed a work-in-lieu path",
+  provisional: "The provisional year, completed or ended by either side",
+  safety: "Conduct that bears on others' safety, judged case by case",
+  request: "At the member's own request",
+} as const;
+export type Criterion = keyof typeof CRITERIA;
+export const CRITERION_IDS = Object.keys(CRITERIA) as Criterion[];
+
 export type Stage = (typeof STAGES)[number]["id"];
 export const STAGE_IDS = STAGES.map((s) => s.id) as Stage[];
 export const stageOf = (id: string) => STAGES.find((s) => s.id === id) ?? STAGES[0];

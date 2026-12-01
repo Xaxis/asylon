@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { STAGE_IDS, type Stage } from "@/lib/stages";
+import { type Criterion, STAGE_IDS, type Stage } from "@/lib/stages";
 import { audit } from "./audit";
 import { pg } from "./db";
 import { appendEntry } from "./ledger";
@@ -59,8 +59,17 @@ export function profileComplete(m: Member): boolean {
   return m.display_name.trim() !== "" && m.home_region.trim() !== "" && m.about.trim().length >= 40;
 }
 
-/** Moves a member to a stage, with history, an audit line and a ledger entry. */
-export async function setStage(memberId: string, to: Stage, by: string, note = ""): Promise<void> {
+/**
+ * Moves a member to a stage, with history, an audit line and a ledger entry. A steward's move names
+ * the written criterion it rests on; a move the portal makes itself has none.
+ */
+export async function setStage(
+  memberId: string,
+  to: Stage,
+  by: string,
+  note = "",
+  criterion: Criterion | null = null,
+): Promise<void> {
   if (!STAGE_IDS.includes(to)) throw new Error("Unknown stage.");
   await pg().begin(async (tx) => {
     const [m] = await tx<
@@ -69,8 +78,8 @@ export async function setStage(memberId: string, to: Stage, by: string, note = "
     if (!m) throw new Error("No such member.");
     if (m.stage === to) return;
     await tx`update asylon.members set stage = ${to}, stage_changed_at = now(), updated_at = now() where id = ${memberId}`;
-    await tx`insert into asylon.stage_history (member_id, from_stage, to_stage, by_email, note)
-             values (${memberId}, ${m.stage}, ${to}, ${by}, ${note})`;
+    await tx`insert into asylon.stage_history (member_id, from_stage, to_stage, by_email, note, criterion)
+             values (${memberId}, ${m.stage}, ${to}, ${by}, ${note}, ${criterion})`;
     await appendEntry(tx, {
       kind: "stage",
       refId: memberId,
@@ -78,7 +87,7 @@ export async function setStage(memberId: string, to: Stage, by: string, note = "
       record: { type: "stage", member: memberId, from: m.stage, to, at: new Date().toISOString() },
     });
   });
-  await audit({ actor: by, action: "member.stage", detail: { memberId, to, note } });
+  await audit({ actor: by, action: "member.stage", detail: { memberId, to, note, criterion } });
 }
 
 /** Interested becomes correspondent on its own once the profile is done and intent is signed. */

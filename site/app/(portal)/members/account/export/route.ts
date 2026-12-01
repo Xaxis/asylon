@@ -14,7 +14,7 @@ export async function GET(req: Request) {
     exported_at: new Date().toISOString(),
     member,
     stage_history:
-      await pg()`select from_stage, to_stage, at, note from asylon.stage_history where member_id = ${id} order by at`,
+      await pg()`select from_stage, to_stage, at, note, criterion from asylon.stage_history where member_id = ${id} order by at`,
     skills:
       await pg()`select skill_id, level from asylon.member_skills where member_id = ${id} order by skill_id`,
     checklist:
