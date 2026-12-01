@@ -327,9 +327,14 @@ build if a threshold has no check.
 }
 ```
 
-`id` is a `ParcelNeedId`: cropland, pasture, woodlot, land, well, stream, hydro, solar, septic.
-`written_for` (`{country, place}`) says whose surveys and rules the checks name; where the chosen
-region is in another country, the page says its own checks are not written yet.
+`id` is a `ParcelNeedId` (`PARCEL_NEED_IDS`): cropland, pasture, woodlot, land, well, stream, hydro,
+solar, septic, one check each. `written_for` (`{country, place}`) says whose surveys and rules the
+default `why`, `how` and `sources` name. `by_country` writes the same check for another candidate
+country, keyed by its ISO code: `{"UY": {"how": "...", "sources": ["key"], "why": "optional"}}`. The
+checklist uses the chosen region's country's entry where there is one (its `why` only if given),
+else the default with a note that this country's way to check it is not written yet. `check:data`
+fails on an unknown id, a missing or repeated check, a method without `how` or sources, or a
+`by_country` code that is not another country in `data/regions.csv`.
 
 ## The choice: `data/site-choice.json` and `data/derived/sites.json`
 
@@ -357,10 +362,16 @@ and those where the general value is `standing_in`; pages that show a cost say w
 
 ## Parcel facts: `data/derived/parcel-facts.json`
 
-Written by `scripts/geo-parcel.ts` from USGS NWIS gauges and NRCS soil survey farmland classes, per
-region: `regions.<id>.gauges[]` (site, drainage, monthly median and lowest flow in L/s, the driest
-month) and `regions.<id>.soils[]` (survey area, percent prime, prime if drained, statewide
-importance, not prime). The parcel checklist compares the model's thresholds with them.
+Written by `scripts/geo-parcel.ts`, per region, with the region's own `sources`. In the United
+States, from USGS NWIS gauges and NRCS soil survey farmland classes: `regions.<id>.gauges[]` (site,
+drainage, monthly median and lowest flow in L/s, the driest month) and `regions.<id>.soils[]` (survey
+area, percent prime, prime if drained, statewide importance, not prime). In Uruguay, from MGAP's
+CONEAT map service and Dinagua's station catalogue: `regions.<id>.coneat[]` (each catastral section
+that holds a search place, then the whole department: padrones, hectares, the area-weighted mean
+index, the percent of land rated 100 or more and under 50) and `regions.<id>.flow_gauges[]` (the
+nearest open flow gauge to each search place: station, river, drainage, first year, distance; no
+flows, which are not published openly). The parcel checklist compares the model's thresholds with
+them.
 
 ## Terrain: `site/public/terrain/<region id>.{bin,json}` and `index.json`
 
@@ -369,7 +380,8 @@ any variant of either ranking rule in `data/derived/sites.json`, so whichever re
 ground: a 2.4 km square around the region's scored point (the Missouri Ozarks: around the USGS gauge
 on Bryant Creek; Uruguay's Lavalleja hills: around Solís de Mataojo, its parcel search area). Heights
 come from USGS 3DEP in the United States, Uruguay's national terrain model (IDE Uruguay, bare earth,
-2.5 m, each cell the mean of the pixels inside it) in Uruguay, and the Copernicus DEM GLO-30
+2.5 m, each cell the mean of the pixels inside it) in Uruguay, the West Coast LiDAR survey (LINZ,
+bare earth, 1 m, the same mean) for the New Zealand West Coast, and the Copernicus DEM GLO-30
 elsewhere (a surface model that includes trees and buildings). The `.bin` is heights in decimetres
 above `min_m` (Uint16, little-endian, row 0 north), then one flow byte a cell; the `.json` gives
 `region`, `source` (a source key), `attribution` (the notice the data's licence asks for, or null),
@@ -377,8 +389,8 @@ above `min_m` (Uint16, little-endian, row 0 north), then one flow byte a cell; t
 village stands on (`above_creek` false where no village-sized square stands 12 m above a creek).
 `index.json` lists the regions built. The village drawn there illustrates the plan's size; it is not
 a parcel. `check:data` fails if a candidate has no terrain, a file is the wrong size, a Copernicus
-square lacks its notice, or an IDE Uruguay square does not name the provider, the licence and the
-sheets.
+square lacks its notice, an IDE Uruguay square does not name the provider, the licence and the
+sheets, or a LINZ square does not name the survey, its licensor and host, CC BY 4.0 and the change.
 
 ## Contract tests: `data/derived/contract-tests.json`
 

@@ -86,21 +86,27 @@ function copTile(lat: number, lon: number): string {
   return `Copernicus_DSM_COG_10_${ns}_${ew}_DEM`;
 }
 
-/** Latitude and longitude to UTM zone 21 south (Uruguay's grid; the ellipsoid is WGS84's). */
-function utm21s(lat: number, lon: number): [number, number] {
+/** A transverse Mercator grid: the ellipsoid's flattening, central meridian and false origin. */
+type Tm = { f: number; lon0: number; fe: number; fn: number };
+/** Uruguay's: SIRGAS-ROU98 / UTM zone 21 south (WGS84's ellipsoid). */
+const UTM21S: Tm = { f: 1 / 298.257223563, lon0: -57, fe: 500000, fn: 10000000 };
+/** New Zealand's: NZGD2000 / New Zealand Transverse Mercator 2000 (GRS80). */
+const NZTM: Tm = { f: 1 / 298.257222101, lon0: 173, fe: 1600000, fn: 10000000 };
+
+/** Latitude and longitude to easting and northing on a transverse Mercator grid (Kruger series). */
+function tm(lat: number, lon: number, p: Tm): [number, number] {
   const a = 6378137;
-  const f = 1 / 298.257223563;
   const k0 = 0.9996;
-  const n = f / (2 - f);
+  const n = p.f / (2 - p.f);
   const A = (a / (1 + n)) * (1 + (n * n) / 4 + n ** 4 / 64);
   const alpha = [
     n / 2 - (2 * n * n) / 3 + (5 * n ** 3) / 16,
     (13 * n * n) / 48 - (3 * n ** 3) / 5,
     (61 * n ** 3) / 240,
   ];
-  const e = Math.sqrt(f * (2 - f));
+  const e = Math.sqrt(p.f * (2 - p.f));
   const phi = (lat * Math.PI) / 180;
-  const lam = ((lon + 57) * Math.PI) / 180; // zone 21's central meridian is 57 W
+  const lam = ((lon - p.lon0) * Math.PI) / 180;
   const t = Math.sinh(Math.atanh(Math.sin(phi)) - e * Math.atanh(e * Math.sin(phi)));
   const xi = Math.atan(t / Math.cos(lam));
   const eta = Math.atanh(Math.sin(lam) / Math.sqrt(1 + t * t));
@@ -110,7 +116,121 @@ function utm21s(lat: number, lon: number): [number, number] {
     E += al * Math.cos(2 * (j + 1) * xi) * Math.sinh(2 * (j + 1) * eta);
     N += al * Math.sin(2 * (j + 1) * xi) * Math.cosh(2 * (j + 1) * eta);
   });
-  return [500000 + k0 * A * E, 10000000 + k0 * A * N];
+  return [p.fe + k0 * A * E, p.fn + k0 * A * N];
+}
+
+/** A block of a projected raster: its pixels, its north-west corner and pixel size, in metres. */
+type Window = {
+  label: string;
+  data: Float32Array;
+  e0: number;
+  n1: number;
+  w: number;
+  h: number;
+  res: number;
+  nodata: number | null;
+};
+type Extent = { e0: number; e1: number; n0: number; n1: number };
+type Image = Awaited<ReturnType<Awaited<ReturnType<typeof fromArrayBuffer>>["getImage"]>>;
+
+/** The corners of `bbox` on grid `p`: the projected extent to read. */
+function extent(bbox: Bbox, p: Tm): Extent {
+  const [west, south, east, north] = bbox;
+  const xy = [tm(north, west, p), tm(north, east, p), tm(south, west, p), tm(south, east, p)];
+  return {
+    e0: Math.min(...xy.map((u) => u[0])),
+    e1: Math.max(...xy.map((u) => u[0])),
+    n0: Math.min(...xy.map((u) => u[1])),
+    n1: Math.max(...xy.map((u) => u[1])),
+  };
+}
+
+/** The part of a projected GeoTIFF that covers an extent, with a small margin; null if none. */
+async function windowOf(image: Image, x: Extent, label: string): Promise<Window | null> {
+  const [bx0, , , by1] = image.getBoundingBox();
+  const [res] = image.getResolution();
+  if (bx0 === undefined || by1 === undefined || !res)
+    throw new Error(`${label}: no georeferencing`);
+  const [W, H] = [image.getWidth(), image.getHeight()];
+  const x0 = Math.max(0, Math.floor((x.e0 - bx0) / res) - 4);
+  const x1 = Math.min(W, Math.ceil((x.e1 - bx0) / res) + 4);
+  const y0 = Math.max(0, Math.floor((by1 - x.n1) / res) - 4);
+  const y1 = Math.min(H, Math.ceil((by1 - x.n0) / res) + 4);
+  if (x1 <= x0 || y1 <= y0) return null;
+  const [data] = (await image.readRasters({
+    window: [x0, y0, x1, y1],
+  })) as unknown as Float32Array[];
+  if (!data) throw new Error(`${label}: no raster`);
+  return {
+    label,
+    data,
+    e0: bx0 + x0 * res,
+    n1: by1 - y0 * res,
+    w: x1 - x0,
+    h: y1 - y0,
+    res,
+    nodata: image.getGDALNoData(),
+  };
+}
+
+/** The mean of a window's pixels whose centres lie within the cell around (E, N); NaN if none. */
+function cellMean(w: Window, E: number, Nn: number): number {
+  const half = CELL_M / 2;
+  const xa = Math.max(0, Math.ceil((E - half - w.e0) / w.res - 0.5));
+  const xb = Math.min(w.w - 1, Math.floor((E + half - w.e0) / w.res - 0.5));
+  const ya = Math.max(0, Math.ceil((w.n1 - (Nn + half)) / w.res - 0.5));
+  const yb = Math.min(w.h - 1, Math.floor((w.n1 - (Nn - half)) / w.res - 0.5));
+  let sum = 0;
+  let count = 0;
+  for (let y = ya; y <= yb; y++)
+    for (let x = xa; x <= xb; x++) {
+      const v = w.data[y * w.w + x] as number;
+      if (w.nodata !== null && v === w.nodata) continue;
+      if (!(v > -1000)) continue;
+      sum += v;
+      count++;
+    }
+  return count ? sum / count : Number.NaN;
+}
+
+/**
+ * The N by N grid over `bbox`, row 0 north, each cell the mean of the fine pixels inside it. Where
+ * tiles overlap, a cell takes the tile `owner` names for it (the sheet that holds it), else the
+ * first with pixels there. A cell no window covers is NaN, which build() refuses as a gap.
+ */
+function cellMeans(
+  bbox: Bbox,
+  windows: Window[],
+  p: Tm,
+  owner?: (lat: number, lon: number) => string,
+): Float32Array {
+  const [west, south, east, north] = bbox;
+  const heights = new Float32Array(N * N);
+  for (let r = 0; r < N; r++)
+    for (let c = 0; c < N; c++) {
+      const lat = north - ((r + 0.5) / N) * (north - south);
+      const lon = west + ((c + 0.5) / N) * (east - west);
+      const [E, Nn] = tm(lat, lon, p);
+      let v = Number.NaN;
+      const mine = owner?.(lat, lon);
+      const order = mine
+        ? [...windows].sort((a, b) => +(b.label === mine) - +(a.label === mine))
+        : windows;
+      for (const w of order) {
+        if (E < w.e0 || E >= w.e0 + w.w * w.res || Nn > w.n1 || Nn <= w.n1 - w.h * w.res) continue;
+        v = cellMean(w, E, Nn);
+        if (!Number.isNaN(v)) break;
+      }
+      heights[r * N + c] = v;
+    }
+  return heights;
+}
+
+/** A grid cached in data/raw/cache, or null. */
+async function cachedGrid(file: string): Promise<Float32Array | null> {
+  if (!existsSync(file)) return null;
+  const b = await readFile(file);
+  return new Float32Array(b.buffer, b.byteOffset, N * N).slice();
 }
 
 /**
@@ -151,11 +271,11 @@ async function ideDeliveries(): Promise<Map<string, string>> {
 }
 
 /**
- * Uruguay's national terrain model over `bbox`: each cell the mean of the 2.5 m pixels inside it,
- * row 0 north. Reads only the window it needs from each sheet; the result is cached.
+ * Uruguay's national terrain model over `bbox`, its 2.5 m pixels averaged into each cell. Whole
+ * sheets are downloaded and cached (about 20 MB each), since the server resets the many range reads
+ * a window needs; the grid is cached too.
  */
-async function ideuy(bbox: Bbox, name: string): Promise<Dem & { sheets: string[] }> {
-  const file = join(CACHE, `ideuy-${name}-${N}.f32`);
+async function ideuy(bbox: Bbox, name: string): Promise<Dem & { notice: string }> {
   const [west, south, east, north] = bbox;
   const corners: [number, number][] = [
     [north, west],
@@ -164,32 +284,16 @@ async function ideuy(bbox: Bbox, name: string): Promise<Dem & { sheets: string[]
     [south, east],
   ];
   const sheets = [...new Set(corners.map(([la, lo]) => ideSheet(la, lo)))].sort();
-  if (existsSync(file)) {
-    const b = await readFile(file);
-    return {
-      heights: new Float32Array(b.buffer, b.byteOffset, N * N).slice(),
-      source: "ideuy2026mdt",
-      sheets,
-    };
-  }
+  const notice = ideNotice(sheets);
+  const file = join(CACHE, `ideuy-${name}-${N}.f32`);
+  const hit = await cachedGrid(file);
+  if (hit) return { heights: hit, source: "ideuy2026mdt", notice };
   const where = await ideDeliveries();
-  const utm = corners.map(([la, lo]) => utm21s(la, lo));
-  const [e0, e1] = [Math.min(...utm.map((u) => u[0])), Math.max(...utm.map((u) => u[0]))];
-  const [n0, n1] = [Math.min(...utm.map((u) => u[1])), Math.max(...utm.map((u) => u[1]))];
-  type Window = {
-    data: Float32Array;
-    e0: number;
-    n1: number;
-    w: number;
-    h: number;
-    res: number;
-    nodata: number | null;
-  };
-  const windows = new Map<string, Window>();
+  const x = extent(bbox, UTM21S);
+  const windows: Window[] = [];
   for (const sheet of sheets) {
     const r = where.get(sheet);
     if (!r) throw new Error(`IDE Uruguay has no terrain sheet ${sheet}`);
-    // Whole sheets (about 20 MB), cached: the server resets the many range reads a window needs.
     const sheetFile = join(CACHE, `ideuy-${sheet}.tif`);
     if (!existsSync(sheetFile)) {
       const buf = await download(
@@ -203,60 +307,86 @@ async function ideuy(bbox: Bbox, name: string): Promise<Dem & { sheets: string[]
     const tiff = await fromArrayBuffer(
       raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer,
     );
-    const image = await tiff.getImage();
-    const [bx0, , , by1] = image.getBoundingBox();
-    const [res] = image.getResolution();
-    if (bx0 === undefined || by1 === undefined || !res)
-      throw new Error(`${sheet}: no georeferencing`);
-    const [W, H] = [image.getWidth(), image.getHeight()];
-    const x0 = Math.max(0, Math.floor((e0 - bx0) / res) - 4);
-    const x1 = Math.min(W, Math.ceil((e1 - bx0) / res) + 4);
-    const y0 = Math.max(0, Math.floor((by1 - n1) / res) - 4);
-    const y1 = Math.min(H, Math.ceil((by1 - n0) / res) + 4);
-    if (x1 <= x0 || y1 <= y0) continue;
-    const [data] = (await image.readRasters({
-      window: [x0, y0, x1, y1],
-    })) as unknown as Float32Array[];
-    if (!data) throw new Error(`${sheet}: no raster`);
-    windows.set(sheet, {
-      data,
-      e0: bx0 + x0 * res,
-      n1: by1 - y0 * res,
-      w: x1 - x0,
-      h: y1 - y0,
-      res,
-      nodata: image.getGDALNoData(),
-    });
+    const w = await windowOf(await tiff.getImage(), x, sheet);
+    if (w) windows.push(w);
   }
-  const heights = new Float32Array(N * N);
-  for (let r = 0; r < N; r++)
-    for (let c = 0; c < N; c++) {
-      const lat = north - ((r + 0.5) / N) * (north - south);
-      const lon = west + ((c + 0.5) / N) * (east - west);
-      const w = windows.get(ideSheet(lat, lon));
-      if (!w) throw new Error(`${name}: no sheet read for ${lat}, ${lon}`);
-      const [E, Nn] = utm21s(lat, lon);
-      // Every pixel whose centre lies within the cell.
-      const half = CELL_M / 2;
-      const xa = Math.max(0, Math.ceil((E - half - w.e0) / w.res - 0.5));
-      const xb = Math.min(w.w - 1, Math.floor((E + half - w.e0) / w.res - 0.5));
-      const ya = Math.max(0, Math.ceil((w.n1 - (Nn + half)) / w.res - 0.5));
-      const yb = Math.min(w.h - 1, Math.floor((w.n1 - (Nn - half)) / w.res - 0.5));
-      let sum = 0;
-      let count = 0;
-      for (let y = ya; y <= yb; y++)
-        for (let x = xa; x <= xb; x++) {
-          const v = w.data[y * w.w + x] as number;
-          if (w.nodata !== null && v === w.nodata) continue;
-          if (!(v > -1000)) continue;
-          sum += v;
-          count++;
-        }
-      heights[r * N + c] = count ? sum / count : Number.NaN;
-    }
+  const heights = cellMeans(bbox, windows, UTM21S, ideSheet);
   await mkdir(CACHE, { recursive: true });
   await writeFile(file, Buffer.from(heights.buffer));
-  return { heights, source: "ideuy2026mdt", sheets };
+  return { heights, source: "ideuy2026mdt", notice };
+}
+
+/**
+ * New Zealand's 1 m LiDAR terrain models, one survey per region listed here, from the public
+ * bucket Toitū Te Whenua Land Information New Zealand keeps (CC BY 4.0). Other New Zealand regions
+ * use Copernicus.
+ */
+const LINZ = "https://nz-elevation.s3.ap-southeast-2.amazonaws.com";
+const LINZ_SURVEYS: Record<string, { path: string; source: string; title: string; by: string }> = {
+  "nz-west-coast": {
+    path: "west-coast/west-coast_2020-2022/dem_1m/2193",
+    source: "linz2026westcoastdem",
+    title: "West Coast LiDAR 1m DEM (2020-2024)",
+    by: "West Coast Regional Council (licensor), Aerial Surveys (producer) and Toitū Te Whenua Land Information New Zealand",
+  },
+};
+type Tile = { id: string; bbox: Bbox; href: string };
+
+/** A survey's tiles, each with its bounds in degrees and its file, from its STAC items. Cached. */
+async function linzTiles(path: string): Promise<Tile[]> {
+  const file = join(CACHE, `linz-${path.split("/")[1]}-tiles.json`);
+  if (existsSync(file)) return JSON.parse(await readFile(file, "utf8")) as Tile[];
+  const base = `${LINZ}/${path}`;
+  const rel = (h: string) => `${base}/${h.replace(/^\.\//, "")}`;
+  const collection = (await download(`${base}/collection.json`, (r) => r.json())) as {
+    links: { rel: string; href: string }[];
+  };
+  const items = collection.links.filter((l) => l.rel === "item").map((l) => rel(l.href));
+  const out: Tile[] = [];
+  for (let i = 0; i < items.length; i += 32)
+    out.push(
+      ...(await Promise.all(
+        items.slice(i, i + 32).map(async (url) => {
+          const item = (await download(url, (r) => r.json())) as {
+            id: string;
+            bbox: Bbox;
+            assets: Record<string, { href: string }>;
+          };
+          const asset = Object.values(item.assets)[0];
+          if (!asset) throw new Error(`${path}: tile ${item.id} has no file`);
+          return { id: item.id, bbox: item.bbox, href: rel(asset.href) };
+        }),
+      )),
+    );
+  await mkdir(CACHE, { recursive: true });
+  await writeFile(file, JSON.stringify(out));
+  return out;
+}
+
+/** A New Zealand survey's 1 m heights over `bbox`, averaged into each cell. Cached. */
+async function linz(bbox: Bbox, name: string, id: string): Promise<Dem & { notice: string }> {
+  const survey = LINZ_SURVEYS[id];
+  if (!survey) throw new Error(`no LINZ survey listed for ${id}`);
+  const notice = `${survey.title}, from ${survey.by}, under CC BY 4.0; averaged from 1 m to ${CELL_M.toFixed(1)} m cells`;
+  const file = join(CACHE, `linz-${name}-${N}.f32`);
+  const hit = await cachedGrid(file);
+  if (hit) return { heights: hit, source: survey.source, notice };
+  const [west, south, east, north] = bbox;
+  const tiles = (await linzTiles(survey.path)).filter(
+    (t) => t.bbox[0] < east && t.bbox[2] > west && t.bbox[1] < north && t.bbox[3] > south,
+  );
+  if (!tiles.length) throw new Error(`${id}: the ${survey.title} has no tile over the square`);
+  const x = extent(bbox, NZTM);
+  const windows: Window[] = [];
+  for (const t of tiles) {
+    // Cloud-optimised tiles: only the window is read, by range requests.
+    const w = await windowOf(await (await fromUrl(t.href)).getImage(), x, t.id);
+    if (w) windows.push(w);
+  }
+  const heights = cellMeans(bbox, windows, NZTM);
+  await mkdir(CACHE, { recursive: true });
+  await writeFile(file, Buffer.from(heights.buffer));
+  return { heights, source: survey.source, notice };
 }
 
 /**
@@ -364,15 +494,16 @@ async function build(
   const bbox: Bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat];
   // The Ozarks keeps its cache name from before regions were generalised.
   const name = id === "us-mo-ozarks" ? "bryant" : id;
-  const dem =
+  const dem: Dem & { notice?: string } =
     country === "US"
       ? await usgs(bbox, name)
       : country === "UY"
         ? await ideuy(bbox, name)
-        : await copernicus(bbox, name);
+        : LINZ_SURVEYS[id]
+          ? await linz(bbox, name, id)
+          : await copernicus(bbox, name);
   const { heights: z, source } = dem;
-  const attribution =
-    source === "copernicus2026glo30" ? COP_NOTICE : "sheets" in dem ? ideNotice(dem.sheets) : null;
+  const attribution = source === "copernicus2026glo30" ? COP_NOTICE : (dem.notice ?? null);
   for (const v of z) if (!(v > -1000)) throw new Error(`${id}: the elevation raster has gaps`);
 
   // Flow accumulation (D8): every cell passes its water, and what it received, to its lowest

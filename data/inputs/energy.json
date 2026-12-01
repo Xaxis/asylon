@@ -1260,6 +1260,26 @@
     "date": "2016-10"
   },
   {
+    "id": "woodlot_cords_per_acre_year_uy_sierras",
+    "value": 2.16,
+    "low": 1.51,
+    "high": 3.22,
+    "unit": "cords/acre/yr",
+    "kind": "measured",
+    "note": "A planted eucalyptus woodlot cut for firewood and left to regrow from the stumps, for the Lavalleja hills. Value: 12.1 m3/ha/yr, the growth Uruguay's forest researchers use for Eucalyptus globulus regrowing after the first harvest in the southeast (Canelones, Maldonado, Rocha, Lavalleja and Florida). Low: 30 percent less, 8.47 m3/ha/yr, the fall they assume for the cut after that. High: 18 m3/ha/yr, the top of the 12 to 18 the national investment agency maps for E. globulus on the southeast's forestry soils. First plantings in the same departments, measured at 7 years in 66 plots, grew 13.4 m3/ha/yr, and the ministry's costing of a farm shelter woodlot cut for firewood every 5 years from year 10 uses 15. Converted at 14.29 ft3 an acre per m3 a hectare and 80 ft3 of solid wood a cord. The volumes include bark, 14 to 19 percent of E. globulus volume in an INIA trial, so on Missouri's bole basis each figure would be about a sixth lower. A planting gives no firewood for about 10 years, so until then the wood is bought. The hills' native forest grows about 2 m3/ha/yr (0.36 cords) where it is still growing, and the forestry law forbids cutting it except for the farm's own use (heat, cooking, rustic building and fences) or with a permit.",
+    "sources": [
+      "balmelli2023eucalyptussureste",
+      "uruguayxxi2021forestal",
+      "pintos2026globulus",
+      "mgap2023ndc2costos",
+      "resquin2012globulus",
+      "mvotma2017ingei2014",
+      "impo1987ley15939uy",
+      "impo1988dec452uy"
+    ],
+    "date": "2023-04"
+  },
+  {
     "id": "hydro_power_w_per_lps_m",
     "value": 9.81,
     "low": null,
