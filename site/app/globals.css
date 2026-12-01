@@ -1329,42 +1329,6 @@ table.data th.r {
     white-space: nowrap;
   }
 }
-.stage-track {
-  list-style: none;
-  margin: 1rem 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.35rem;
-  counter-reset: stage;
-}
-.stage-track li {
-  position: relative;
-  padding-top: 0.9rem;
-  font-size: 0.8rem;
-  color: var(--ink-3);
-  border-top: 3px solid var(--rule);
-}
-.stage-track li[data-state="past"] {
-  border-color: var(--accent);
-  color: var(--ink-2);
-}
-.stage-track li[data-state="now"] {
-  border-color: var(--accent);
-  color: var(--ink);
-  font-weight: 600;
-}
-.stage-track li[data-state="now"]::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: 0;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-wash);
-}
 .grid.three {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
@@ -1389,26 +1353,6 @@ table.data th.r {
   font-size: 2rem;
   color: var(--ink);
   line-height: 1;
-}
-@media (max-width: 40rem) {
-  .stage-track {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .stage-track li {
-    border-top: 0;
-    border-left: 3px solid var(--rule);
-    padding: 0.35rem 0 0.35rem 0.9rem;
-  }
-  .stage-track li[data-state="past"],
-  .stage-track li[data-state="now"] {
-    border-color: var(--accent);
-  }
-  .stage-track li[data-state="now"]::before {
-    top: 50%;
-    left: -7px;
-    transform: translateY(-50%);
-  }
 }
 .doc-row {
   display: grid;

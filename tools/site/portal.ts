@@ -203,9 +203,14 @@ try {
   await submit(page, "Save progress", /^Saved\. 2 of \d+ done\.$/);
 
   await page.goto("/members");
+  const now = page.locator("li[aria-current=step]");
   check(
-    (await page.locator(".steps li[data-done]").count()) === 5,
-    "all five first steps show as done",
+    (await now.getAttribute("data-stage")) === "correspondent" &&
+      (await now.locator("li[data-quest=code-of-conduct][data-done]").count()) === 1 &&
+      ((await now.locator("li[data-quest=skills]:not([data-done])").textContent()) ?? "").includes(
+        "2 of 3",
+      ),
+    "the path marks a correspondent, the code of conduct done and skills at 2 of 3",
   );
 
   // The steward moves the member along and posts a notice.
@@ -235,7 +240,7 @@ try {
   await page.goto("/members");
   check((await page.getByText("Test notice").count()) > 0, "the member sees the steward's notice");
   check(
-    (await page.locator(".stage-track li[data-state=now]").textContent())?.includes("Candidate"),
+    (await page.locator("li[aria-current=step]").textContent())?.includes("Candidate"),
     "the member's path shows candidate",
   );
   const exported = (await (await page.request.get("/members/account/export")).json()) as {

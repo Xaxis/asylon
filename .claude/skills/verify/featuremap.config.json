@@ -14,7 +14,8 @@
     { "kind": "cli", "label": "admin-e2e", "entry": "tools/site/admin.ts", "reach": "node --env-file=.env tools/site/admin.ts", "area": "members" },
     { "kind": "cli", "label": "mcp-e2e", "entry": "tools/site/mcp.ts", "reach": "node --env-file=.env tools/site/mcp.ts", "area": "members" },
     { "kind": "cli", "label": "pull-proposals", "entry": "scripts/pull-proposals.ts", "reach": "node --env-file=.env scripts/pull-proposals.ts", "area": "location" },
-    { "kind": "cli", "label": "settings-e2e", "entry": "tools/site/settings.ts", "reach": "node --env-file=.env tools/site/settings.ts", "area": "members" }
+    { "kind": "cli", "label": "settings-e2e", "entry": "tools/site/settings.ts", "reach": "node --env-file=.env tools/site/settings.ts", "area": "members" },
+    { "kind": "cli", "label": "apply-e2e", "entry": "tools/site/apply.ts", "reach": "node --env-file=.env tools/site/apply.ts", "area": "members" }
   ],
   "ignore": ["data/raw/**"],
   "url": "http://localhost:4610"

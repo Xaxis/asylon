@@ -1,0 +1,546 @@
+/*
+ * The path in the portal: the next step, the journey through the stages with this stage's steps,
+ * the milestone when a stage is reached, the application form and the stewards' queue. Calm on
+ * purpose: progress is the person's own, never compared with anyone's. Tokens from globals.css.
+ */
+
+/* The next step, always at the top of the member home. */
+.next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  border-left: 3px solid var(--accent);
+}
+.next h2 {
+  margin: 0;
+}
+.next p {
+  margin: 0;
+}
+.nextActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-top: var(--space-1);
+}
+
+/* The journey: one row a stage, a line joining their marks. */
+.journey {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: grid;
+}
+.journey > li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--space-4);
+  position: relative;
+  padding-bottom: var(--space-5);
+}
+.journey > li:last-child {
+  padding-bottom: 0;
+}
+/* The line down to the next stage. */
+.journey > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(1rem - 1px);
+  top: 2rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--rule);
+}
+.journey > li[data-state="past"]::before {
+  background: var(--accent);
+}
+.node {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 600 var(--step--1) / 1 var(--mono);
+  border: 2px solid var(--rule-strong);
+  color: var(--ink-3);
+  background: var(--bg-raised);
+  position: relative;
+  z-index: 1;
+}
+li[data-state="past"] > .node {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+li[data-state="now"] > .node {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 4px var(--accent-wash);
+}
+.stageBody {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-top: 0.2rem;
+}
+.stageBody > * {
+  margin: 0;
+}
+.stageBody h3 {
+  font-size: var(--step-1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+li[data-state="next"] .stageBody h3,
+li[data-state="later"] .stageBody h3 {
+  color: var(--ink-2);
+}
+.here {
+  font: 600 var(--step--2) / 1.4 var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent-wash);
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+.small {
+  font-size: var(--step--1);
+}
+
+/* This stage's steps, and how many are done. */
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+.progress {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1 1 8rem;
+  max-width: 14rem;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-sunk);
+  overflow: hidden;
+  color: var(--accent);
+}
+.progress::-webkit-progress-bar {
+  background: var(--bg-sunk);
+  border-radius: 999px;
+}
+.progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 999px;
+}
+.progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 999px;
+}
+.quests {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.quests > li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+.check {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--rule-strong);
+  display: grid;
+  place-items: center;
+  font-size: var(--step--1);
+  line-height: 1;
+  color: var(--bg);
+  margin-top: 0.1rem;
+}
+.quests > li[data-done] .check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.quests p {
+  margin: 0;
+}
+.questTitle {
+  font-weight: 560;
+}
+.quests > li[data-done] .questTitle {
+  color: var(--ink-2);
+}
+.how {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+.tally {
+  font: 500 var(--step--1) / 1.4 var(--mono);
+  color: var(--ink-3);
+  margin-left: var(--space-2);
+}
+.ahead summary {
+  cursor: pointer;
+  font-size: var(--step--1);
+  color: var(--accent-ink);
+}
+.ahead ul {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.2rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+/* The application along the path: where it stands, between this stage and the next. */
+.applied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  font-size: var(--step--1);
+}
+.applied p {
+  margin: 0;
+}
+.status {
+  font: 600 var(--step--2) / 1.4 var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-sunk);
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
+}
+.status[data-status="pending"] {
+  color: var(--water);
+}
+.status[data-status="more_info"] {
+  color: var(--earth);
+}
+.status[data-status="approved"] {
+  color: var(--accent-ink);
+  background: var(--accent-wash);
+}
+.status[data-status="declined"],
+.status[data-status="withdrawn"] {
+  color: var(--ink-3);
+}
+
+/* The milestone: a stage reached. A seal that draws itself once, unless motion is unwelcome. */
+.milestone {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+  padding: var(--space-5);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: linear-gradient(
+    135deg,
+    var(--accent-wash),
+    color-mix(in oklab, var(--accent-wash) 30%, var(--bg-raised))
+  );
+}
+.milestone h2 {
+  margin: 0;
+  font-size: var(--step-2);
+}
+.milestone p {
+  margin: 0;
+}
+.milestoneText {
+  display: grid;
+  gap: var(--space-2);
+}
+.seal {
+  width: 4rem;
+  height: 4rem;
+  color: var(--accent);
+}
+.seal circle,
+.seal path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .milestone {
+    animation: rise 700ms var(--ease) both;
+  }
+  .seal circle {
+    stroke-dasharray: 160;
+    stroke-dashoffset: 160;
+    animation: draw 1400ms var(--ease) 200ms forwards;
+  }
+  .seal path {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: draw 700ms var(--ease) 1100ms forwards;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (max-width: 30rem) {
+  .milestone {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The application form: one fieldset a criterion. */
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+.section {
+  margin: 0;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.section legend {
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  padding: 0 0.4rem;
+  margin-left: -0.4rem;
+}
+.criterion {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--accent-ink);
+}
+.choices {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+/* A hint outside a .field (a checkbox, a set of choices) reads like the ones inside. */
+.section :global(.hint) {
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+.choices legend {
+  font-size: var(--step--1);
+  font-weight: 560;
+  color: var(--ink-2);
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+.skillList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.skillList li {
+  font-size: var(--step--2);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-sunk);
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+
+/* What happened to an application, in order. */
+.thread {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.thread > li {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--rule-strong);
+  background: var(--bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.thread > li[data-role="applicant"] {
+  border-left-color: var(--water);
+}
+.thread > li[data-role="steward"],
+.thread > li[data-role="admin"] {
+  border-left-color: var(--accent);
+}
+.thread p {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.when {
+  font-size: var(--step--1);
+  color: var(--ink-3);
+}
+
+/* The stewards' queue: one application a panel, its evidence by criterion. */
+.queue {
+  display: grid;
+  gap: var(--space-5);
+}
+.item {
+  display: grid;
+  gap: var(--space-4);
+}
+.item > * {
+  margin: 0;
+  min-width: 0;
+}
+.itemHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  align-items: baseline;
+}
+.itemHead h3 {
+  margin: 0;
+  font-size: var(--step-2);
+}
+.meta {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.criteria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+}
+.criteria > section {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg);
+  min-width: 0;
+}
+.criteria h4 {
+  margin: 0;
+  font-size: var(--step-0);
+}
+.criteria ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--step--1);
+}
+.criteria dl {
+  margin: 0;
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--step--1);
+}
+.criteria dt {
+  color: var(--ink-3);
+}
+.criteria dd {
+  margin: 0 0 var(--space-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.met {
+  color: var(--accent-ink);
+}
+.unmet {
+  color: var(--signal);
+}
+.decisions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+.decisions > details {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-raised);
+  min-width: 0;
+}
+.decisions summary {
+  cursor: pointer;
+  font-weight: 560;
+}
+.decisions form {
+  margin-top: var(--space-3);
+}
+.history summary {
+  cursor: pointer;
+  color: var(--accent-ink);
+}
+.history ul {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.2rem;
+  font-size: var(--step--1);
+  display: grid;
+  gap: var(--space-1);
+}
+.rules {
+  display: grid;
+  gap: var(--space-3);
+}
+.rules h2,
+.rules p {
+  margin: 0;
+}
+.rules ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: var(--space-1);
+}
+.reconsider {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.reconsider h4,
+.reconsider p {
+  margin: 0;
+}

@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { HOUSEHOLD_FIGURES } from "../model/src/household.ts";
 import { PARCEL_NEED_IDS } from "../model/src/parcel.ts";
+import { PathwayFile } from "../site/lib/pathway.ts";
 import { ROOT } from "./lib/repo.ts";
 
 const FIGURES = new Set<string>(HOUSEHOLD_FIGURES);
@@ -845,6 +846,23 @@ if (existsSync(proposalsFile)) {
       if (!/^https?:\/\//.test(String(l.url)) || !words(l.says, 3))
         fail(at, "a lead needs url and says");
   }
+}
+
+// The path to join ---------------------------------------------------------------------------------
+// data/pathway.json is read through the same parser the site uses (site/lib/pathway.ts): the stages
+// in order, every step with how the portal knows it is done and the written criteria it bears on,
+// each question worded once, each cited text listing exactly what it cites. Here, beside that: a
+// document a step asks someone to sign exists in the Register.
+{
+  const where = "data/pathway.json";
+  const parsed = PathwayFile.safeParse(readJson(join(ROOT, where)));
+  if (!parsed.success)
+    for (const i of parsed.error.issues) fail(where, `${i.path.join(".")} ${i.message}`);
+  else
+    for (const s of parsed.data.stages)
+      for (const q of s.quests)
+        if (q.evidence.kind === "signed" && registerText(q.evidence.doc) === undefined)
+          fail(where, `${q.id} asks for ${q.evidence.doc}, which has no agreements/ folder`);
 }
 
 // -------------------------------------------------------------------------------------------------

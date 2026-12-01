@@ -5,6 +5,7 @@ import { TableScroll } from "@/components/TableScroll";
 import { SITE } from "@/lib/site";
 import { STAGES } from "@/lib/stages";
 import { overview, register } from "@/server/admin";
+import { openCounts } from "@/server/applications";
 import { requireAdmin } from "@/server/auth/viewer";
 import { formatAmount } from "@/server/pledges";
 import { sealNow, stampNow } from "./actions";
@@ -26,7 +27,7 @@ const plural = (x: number, one: string, many = `${one}s`) => `${n(x)} ${x === 1 
 
 export default async function Admin() {
   await requireAdmin();
-  const [o, docs] = await Promise.all([overview(), register()]);
+  const [o, docs, apps] = await Promise.all([overview(), register(), openCounts()]);
   const l = o.ledger;
   const unpublished = docs.filter((d) => d.state === "unpublished");
   const changed = docs.filter((d) => d.state === "changed");
@@ -55,6 +56,17 @@ export default async function Admin() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="panel" aria-labelledby="applications">
+        <h2 id="applications">Applications</h2>
+        <p style={{ margin: 0 }} data-pending={apps.pending}>
+          {apps.pending
+            ? `${plural(apps.pending, "application")} waiting for a decision`
+            : "No application is waiting for a decision"}
+          {apps.more_info ? `, ${n(apps.more_info)} waiting on the applicant` : ""}.{" "}
+          <Link href="/members/admin/applications">The queue</Link>
+        </p>
       </section>
 
       <div className={styles.grid}>

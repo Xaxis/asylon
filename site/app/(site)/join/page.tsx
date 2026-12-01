@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Cites } from "@/components/Cites";
+import { HowJoining, howJoiningSources } from "@/components/HowJoining";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { PortalLink } from "@/components/PortalLink";
@@ -97,15 +98,17 @@ export default function JoinPage() {
             </ol>
           </div>
           <p className="muted narrow">
-            You move yourself from interested to correspondent. After that, the stewards and the
-            people already further along invite you onward, by consent, with a note that you can
-            read. Every such decision names the written criterion it rests on, and the criteria are
-            the same for everyone: the charter, taking part, skills, the means to pay the share or
-            an agreed way to work it off, and conduct that bears on others&apos; safety.
-            &ldquo;Fit&rdquo; is never a reason.
+            You move yourself from interested to correspondent. After that, you apply for each stage
+            once its published steps are done, and the stewards decide, with a note that you can
+            read. Every decision names the written criterion it rests on, and the criteria are the
+            same for everyone: the charter, taking part, skills, the means to pay the share or an
+            agreed way to work it off, and conduct that bears on others&apos; safety.
+            &ldquo;Fit&rdquo; is never a reason. <a href="#how">How joining works</a>
           </p>
         </div>
       </section>
+
+      <HowJoining />
 
       <section className="section" aria-labelledby="money">
         <div className="wrap">
@@ -182,7 +185,7 @@ export default function JoinPage() {
 
       <section className="section" aria-label="Sources">
         <div className="wrap">
-          <SourceList keys={target.sources} />
+          <SourceList keys={[...target.sources, ...howJoiningSources()]} />
         </div>
       </section>
     </>

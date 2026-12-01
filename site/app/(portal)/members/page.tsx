@@ -1,58 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { STAGES, stageOf } from "@/lib/stages";
+import { Milestone } from "@/components/portal/Milestone";
+import { Journey, NextStep } from "@/components/portal/Path";
+import { acceptance, asStage } from "@/lib/pathway";
+import { stageOf } from "@/lib/stages";
+import { standing } from "@/server/applications";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
-import { getMember, profileComplete, progress } from "@/server/members";
+import { progress } from "@/server/members";
 
 export const metadata: Metadata = { title: "Members" };
 export const dynamic = "force-dynamic";
 
 const fmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+/** How long after a move the home still marks it, the first time it is opened. */
+const MILESTONE_DAYS = 30;
 
 export default async function Overview() {
   const viewer = await requireViewer();
-  const [member, p, notices] = await Promise.all([
-    getMember(viewer.memberId),
+  const [st, p, notices, history] = await Promise.all([
+    standing(viewer.memberId),
     progress(viewer.memberId),
     pg()<{ id: string; title: string; body: string; created_at: Date }[]>`
       select id, title, body, created_at from asylon.notices order by created_at desc limit 3`,
+    pg()<{ from_stage: string | null; to_stage: string; at: Date }[]>`
+      select from_stage, to_stage, at from asylon.stage_history
+       where member_id = ${viewer.memberId} order by at`,
   ]);
+  const member = st.member;
   const stage = stageOf(member.stage);
-  const steps = [
-    {
-      done: profileComplete(member),
-      href: "/members/profile",
-      title: "Introduce yourself",
-      text: "A name, where you live, and a few lines about why you are here.",
-    },
-    {
-      done: p.skills > 0,
-      href: "/members/skills",
-      title: "Share your skills",
-      text: "So the village can see what it already has and what it still needs.",
-    },
-    {
-      done: p.signed.includes("letter-of-intent"),
-      href: "/members/agreements",
-      title: "Sign the letter of intent",
-      text: "Non-binding. It says you mean it, and is anchored in Bitcoin.",
-    },
-    {
-      done: p.checklist > 0,
-      href: "/members/phase-0",
-      title: "Start your own Phase 0",
-      text: "The preparation every household can do now, wherever it lives.",
-    },
-    {
-      done: p.keys > 0,
-      href: "/members/keys",
-      title: "Prove a Bitcoin key (optional)",
-      text: "Lets you sign agreements with a key you control, not only your email.",
-    },
-  ];
-  const left = steps.filter((s) => !s.done).length;
-  const index = STAGES.findIndex((s) => s.id === member.stage);
+  // When each stage was last reached: the first stage is reached on joining.
+  const reached: Record<string, Date> = { interested: member.created_at };
+  for (const h of history) reached[h.to_stage] = h.at;
+  const moved = history.at(-1);
+  const recent =
+    moved &&
+    moved.to_stage === member.stage &&
+    moved.from_stage !== null &&
+    Date.now() - moved.at.getTime() < MILESTONE_DAYS * 86_400_000;
+  const approved = st.applications.find((a) => a.status === "approved" && a.stage === member.stage);
 
   return (
     <>
@@ -64,47 +50,21 @@ export default async function Overview() {
         <p className="lede">{stage.short}</p>
       </header>
 
-      <section className="panel" aria-labelledby="path">
-        <h2 id="path">Your path</h2>
-        <ol className="stage-track" aria-label="Stages">
-          {STAGES.filter((s) => s.id !== "alumni").map((s, i) => (
-            <li key={s.id} data-state={i < index ? "past" : i === index ? "now" : "next"}>
-              <span>{s.label}</span>
-            </li>
-          ))}
-        </ol>
-        {stage.next ? <p style={{ marginBottom: 0 }}>{stage.next}</p> : null}
-        <p className="muted" style={{ marginBottom: 0, fontSize: "0.85rem" }}>
-          At this stage since {fmt.format(member.stage_changed_at)}.
-        </p>
-      </section>
+      {recent && moved ? (
+        <Milestone
+          id={`${member.id}:${member.stage}:${moved.at.toISOString()}`}
+          title={`You are now ${asStage(member.stage)}`}
+          text={
+            approved
+              ? `The stewards accepted your application on ${fmt.format(moved.at)}: you are ${acceptance(member.stage)}. ${stage.next || stage.short}`
+              : `Since ${fmt.format(moved.at)}. ${stage.next || stage.short}`
+          }
+        />
+      ) : null}
 
-      <section className="panel" aria-labelledby="next">
-        <h2 id="next">{left ? "Next steps" : "All first steps done"}</h2>
-        <p className="muted">
-          {left
-            ? `${left} of ${steps.length} left. Each one takes a few minutes.`
-            : "Thank you. The stewards will be in touch about calls and visits."}
-        </p>
-        <ul className="steps">
-          {steps.map((s, i) => (
-            <li key={s.href} data-done={s.done ? "" : undefined}>
-              <span className="mark" aria-hidden="true">
-                {s.done ? "✓" : i + 1}
-              </span>
-              <div>
-                <p>
-                  <Link href={s.href}>{s.title}</Link>
-                  {s.done ? <span className="sr-only"> (done)</span> : null}
-                </p>
-                <p className="muted" style={{ fontSize: "0.9rem" }}>
-                  {s.text}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <NextStep standing={st} />
+
+      <Journey standing={st} reached={reached} />
 
       {notices.length ? (
         <section className="panel" aria-labelledby="notices">

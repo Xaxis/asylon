@@ -504,6 +504,79 @@ and in time. /join says it in words (14 days is two weeks, 90 is three months); 
 itself belongs to the Phase 0 track. The target's `why` and `sources`, which ground the days, are in
 the Phase 0 section above; a page that states the target can cite `sources`.
 
+## The path to join: `data/pathway.json`
+
+The published steps ("quests") each stage asks of everyone before they can apply for the next, the
+questions an application asks, and how long a declined applicant waits. A design file: the portal's
+member home, its application form and the stewards' queue read it, and /join shows it as "How
+joining works", so the bar a person meets is the one anyone can read. `site/lib/pathway.ts` parses
+it (`PathwayFile`) for the site and for `check:data` alike.
+
+```json
+{
+  "kind": "design",
+  "note": "The paragraph that opens How joining works.",
+  "fairness": { "text": "Why the criteria are the same for everyone, citing [@key].", "sources": ["key"] },
+  "who_decides": { "text": "Who decides, what an acceptance gives, and how to ask again, citing [@key].", "sources": ["key"] },
+  "never": { "text": "What no decision may rest on, citing [@key].", "sources": ["key"] },
+  "accommodation": { "text": "How a step is adjusted for a disability, citing [@key].", "sources": ["key"] },
+  "cooling_days": 90,
+  "cooling_why": "Why that long, and that it is the project's choice.",
+  "stages": [
+    {
+      "stage": "correspondent",
+      "next": "candidate",
+      "advance": "application",
+      "summary": "One or two sentences: where this stage is, and what finishing it opens.",
+      "quests": [
+        {
+          "id": "skills",
+          "title": "Rate yourself on at least {n} skills",
+          "why": "Why it matters, in one sentence.",
+          "how": "How it is completed, in the person's words.",
+          "evidence": { "kind": "skills", "at_least": 3 },
+          "criteria": ["skills"]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "means", "criterion": "means", "label": "The question as asked", "hint": "One line under it." }
+  ]
+}
+```
+
+- **stages** follow the path in order from `interested`, each `next` the stage after it; `alumni`
+  is never a next stage. `advance` says how the stage moves on once its steps are done:
+  `automatic` (the portal moves the person, as interested becomes correspondent), `application`
+  (they apply, and the stewards decide) or `stewards` (the stewards move them; no steps).
+- **evidence** is how the portal knows a step is done, always from the member's own records:
+  `profile` (the profile is complete), `signed` with `doc` (an `agreements/<doc>/` document signed
+  and not withdrawn, any version), `skills` or `phase0` with `at_least` (that many skills
+  self-assessed, learning counts; that many Phase 0 items ticked), `key` (a Bitcoin key proven
+  and not revoked) and `steward` with `mark` (a step a steward records, such as a call or a visit;
+  the mark is stored in `asylon.member_marks`). A counted step says `{n}` in its title and the
+  page writes in `at_least`, so the number is typed once.
+- **criteria** are the written criteria the step bears on, ids of `CRITERIA` in
+  `site/lib/stages.ts`. Never "fit".
+- Step `id`s and steward `mark`s are stored, so each is unique and never renamed or reused.
+- **questions** word each field of the application form (`Answers` in `site/lib/pathway.ts`)
+  exactly once, with the criterion it bears on, or `null` for a free note. They ask only what the
+  lawful criteria need (`law-fair-housing` in `data/decisions/legal.json`): nothing scored on a
+  belief, and nothing about what a household owns beyond the share at cost.
+- **who_decides** says who decides before the co-operative exists (the stewards, the founder among
+  them), that an acceptance is a place in the founding group and never membership of the
+  co-operative, and that a decline can be reconsidered once. **never** lists what no decision may
+  rest on. Both show on /join and, without their citation marks, at the head of the stewards'
+  queue.
+- **cooling_days**: after a decline, the same stage can be applied for again once this many days
+  have passed, and until then the applicant may ask the stewards, once, to reconsider it (a new
+  application naming the declined one, `reconsiders` in `asylon.applications`). A withdrawn
+  application waits for nothing.
+
+`check:data` fails on anything the parser refuses, a cited text that does not list exactly what it
+cites, and a `signed` step whose document has no `agreements/` folder.
+
 ## Money path: `data/money.json`
 
 The one path a household's money takes, in the order it moves, shown by the site's money path on

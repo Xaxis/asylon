@@ -1,10 +1,13 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
+import { type Evidence, stageQuests, stepOf } from "@/lib/pathway";
+import { pathway } from "@/lib/pathway-data";
 import { type Criterion, STAGE_IDS, type Stage } from "@/lib/stages";
 import { audit } from "./audit";
 import { endAllSessions } from "./auth/sessions";
 import { pg } from "./db";
 import { appendEntry } from "./ledger";
+import type { Sql } from "./sql";
 
 export interface Member {
   id: string;
@@ -60,6 +63,22 @@ export function profileComplete(m: Member): boolean {
   return m.display_name.trim() !== "" && m.home_region.trim() !== "" && m.about.trim().length >= 40;
 }
 
+/** What the portal knows of a member for the published steps (data/pathway.json). */
+export async function evidenceOf(m: Member): Promise<Evidence> {
+  const [p, marks] = await Promise.all([
+    progress(m.id),
+    pg()<{ mark: string }[]>`select mark from asylon.member_marks where member_id = ${m.id}`,
+  ]);
+  return {
+    profile: profileComplete(m),
+    signed: p.signed,
+    skills: p.skills,
+    phase0: p.checklist,
+    keys: p.keys,
+    marks: marks.map((r) => r.mark),
+  };
+}
+
 /**
  * Moves a member to a stage, with history, an audit line and a ledger entry. A steward's move names
  * the written criterion it rests on; a move the portal makes itself has none.
@@ -71,37 +90,56 @@ export async function setStage(
   note = "",
   criterion: Criterion | null = null,
 ): Promise<void> {
-  if (!STAGE_IDS.includes(to)) throw new Error("Unknown stage.");
-  await pg().begin(async (tx) => {
-    const [m] = await tx<
-      { stage: Stage }[]
-    >`select stage from asylon.members where id = ${memberId} for update`;
-    if (!m) throw new Error("No such member.");
-    if (m.stage === to) return;
-    await tx`update asylon.members set stage = ${to}, stage_changed_at = now(), updated_at = now() where id = ${memberId}`;
-    await tx`insert into asylon.stage_history (member_id, from_stage, to_stage, by_email, note, criterion)
-             values (${memberId}, ${m.stage}, ${to}, ${by}, ${note}, ${criterion})`;
-    await appendEntry(tx, {
-      kind: "stage",
-      refId: memberId,
-      memberId,
-      record: { type: "stage", member: memberId, from: m.stage, to, at: new Date().toISOString() },
-    });
-  });
+  await pg().begin((tx) => moveStage(tx, memberId, to, by, note, criterion));
   await audit({ actor: by, action: "member.stage", detail: { memberId, to, note, criterion } });
 }
 
-/** Interested becomes correspondent on its own once the profile is done and intent is signed. */
+/**
+ * setStage's work inside a transaction the caller holds (an approved application moves the stage
+ * in the same transaction that closes it): history, and a ledger entry that names no address. The
+ * caller writes the audit line. Returns the stage moved from, or null when already there.
+ */
+export async function moveStage(
+  tx: Sql,
+  memberId: string,
+  to: Stage,
+  by: string,
+  note: string,
+  criterion: Criterion | null,
+): Promise<Stage | null> {
+  if (!STAGE_IDS.includes(to)) throw new Error("Unknown stage.");
+  const [m] = await tx<
+    { stage: Stage }[]
+  >`select stage from asylon.members where id = ${memberId} for update`;
+  if (!m) throw new Error("No such member.");
+  if (m.stage === to) return null;
+  await tx`update asylon.members set stage = ${to}, stage_changed_at = now(), updated_at = now() where id = ${memberId}`;
+  await tx`insert into asylon.stage_history (member_id, from_stage, to_stage, by_email, note, criterion)
+           values (${memberId}, ${m.stage}, ${to}, ${by}, ${note}, ${criterion})`;
+  await appendEntry(tx, {
+    kind: "stage",
+    refId: memberId,
+    memberId,
+    record: { type: "stage", member: memberId, from: m.stage, to, at: new Date().toISOString() },
+  });
+  return m.stage;
+}
+
+/**
+ * A stage that moves on by itself (data/pathway.json: interested, today) moves the member on once
+ * every one of its published steps is done.
+ */
 export async function maybePromote(memberId: string): Promise<boolean> {
   const m = await getMember(memberId);
-  if (m.stage !== "interested" || !profileComplete(m)) return false;
-  const p = await progress(memberId);
-  if (!p.signed.includes("letter-of-intent")) return false;
+  const step = stepOf(pathway(), m.stage);
+  if (step?.advance !== "automatic") return false;
+  const steps = stageQuests(pathway(), m.stage, await evidenceOf(m));
+  if (!steps.every((s) => s.done)) return false;
   await setStage(
     memberId,
-    "correspondent",
+    step.next,
     "system",
-    "Profile complete and letter of intent signed.",
+    `The published steps are done: ${steps.map((s) => s.title).join("; ")}.`,
   );
   return true;
 }

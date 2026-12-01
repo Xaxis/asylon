@@ -19,6 +19,17 @@ export async function GET(req: Request) {
       await pg()`select skill_id, level from asylon.member_skills where member_id = ${id} order by skill_id`,
     checklist:
       await pg()`select item_id, done_at from asylon.checklist where member_id = ${id} order by done_at`,
+    // Steps a steward recorded, and applications with what passed on each (never which steward).
+    steps_recorded:
+      await pg()`select mark, at, note from asylon.member_marks where member_id = ${id} order by at`,
+    applications:
+      await pg()`select id, from_stage, stage, answers, status, created_at, updated_at, decided_at,
+                        criterion, decision_note, reconsiders
+                   from asylon.applications where member_id = ${id} order by created_at`,
+    application_events: await pg()`
+      select e.application_id, e.at, e.role, e.kind, e.message
+        from asylon.application_events e join asylon.applications a on a.id = e.application_id
+       where a.member_id = ${id} order by e.at, e.id`,
     pledges: await pg()`select * from asylon.pledges where member_id = ${id} order by created_at`,
     keys: await pg()`select address, network, label, challenge, signature, verified_at, revoked_at from asylon.keys where member_id = ${id}`,
     signatures:
