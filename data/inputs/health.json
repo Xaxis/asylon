@@ -1,16 +1,18 @@
 [
   {
     "id": "isolation_capability_months",
-    "value": 6,
-    "low": 3,
+    "value": 12,
+    "low": 6,
     "high": 12,
     "unit": "months",
     "kind": "design",
-    "note": "How long the village can stay closed to unquarantined contact with stores on hand. 3 months covers one community wave (CDC planned 6 to 8 weeks per wave and 12 weeks of measures; UK planning assumed 15-week waves and 3 to 5 months of initial activity); 6 months bridges to a pandemic vaccine (CDC: up to 6 months after emergence); 12 months is the Phase 3 target for an engineered or severe event. Suggested phasing: 3 months at Phase 1, 6 at Phase 2, 12 at Phase 3.",
+    "note": "How long the village can stay closed to unquarantined contact with stores on hand. 3 months covers one community wave (CDC planned 6 to 8 weeks per wave and 12 weeks of measures; UK planning assumed 15-week waves and 3 to 5 months of initial activity); 6 months (low) is how long influenza plans expect before a pandemic vaccine (CDC: up to 6 months after emergence). That is an influenza figure: for COVID-19 the first US vaccine authorization came on 2020-12-11, more than ten months after WHO declared the emergency on 2020-01-30. So the plan's default is 12 months, enough to wait out a new virus on the COVID-19 timetable, and the target for an engineered or severe event. Every plan is stocked for this target from the first residents, whatever the village's size.",
     "sources": [
       "cdc2007mitigation",
       "dh2011pandemic",
-      "qualls2017mitigation"
+      "qualls2017mitigation",
+      "who2020pheic",
+      "fda2020eua"
     ],
     "date": "2026-11"
   },

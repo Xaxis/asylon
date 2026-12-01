@@ -1,6 +1,6 @@
 {
   "computed_by": "scripts/build-data.ts",
-  "built": "2026-11-30",
+  "built": "2026-12-01",
   "missing_research": [],
   "fallout": {
     "decay_km": 510,
@@ -686,13 +686,13 @@
       "why_considered": "Cheap land, long season, many springs",
       "rank": 1,
       "resilience": 5.48,
-      "feasibility": 8.32,
-      "overall": 6.75,
+      "feasibility": 8.21,
+      "overall": 6.71,
       "gated": null,
       "variant_ranks": [
         1,
         1,
-        4,
+        5,
         1,
         4,
         1,
@@ -724,9 +724,9 @@
         "island": 0,
         "residency": 10,
         "foreign_land": 9,
-        "land_cost": 5.38,
+        "land_cost": 5.63,
         "building": 9,
-        "density_legal": 9,
+        "density_legal": 8,
         "water_rights": 9,
         "hydro_permit": 7,
         "property_rights": 8.12,
@@ -755,7 +755,7 @@
         "solar_kwh_m2_day": 4.39,
         "wind_from_deg": 270,
         "pop_density": 5.3,
-        "land_cost_usd_acre": 4819,
+        "land_cost_usd_acre": 4414.5,
         "researched": {
           "soil": 4,
           "wildfire": 6,
@@ -765,7 +765,7 @@
           "water_rights": 9,
           "hydro_permit": 7,
           "building": 9,
-          "density_legal": 9,
+          "density_legal": 8,
           "tax": 8,
           "firearms": 9,
           "community": 8,
@@ -859,7 +859,20 @@
           "solar_worst_month_kwh_m2_day": 2.12,
           "gdd5": 3364,
           "hdd18": 2445,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            -0.1,
+            1.8,
+            7.5,
+            13.3,
+            18.3,
+            23.2,
+            25.6,
+            25.1,
+            20.9,
+            13.7,
+            7.3,
+            1.8
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -905,18 +918,19 @@
       ],
       "confidence": "medium",
       "strengths": [
-        "Building codes and county zoning only after a public vote",
+        "Third class counties: no power to adopt a building code, and zoning only after a public vote",
         "A living intentional community precedent (East Wind, since 1974)",
-        "Cheap land with springs and creeks (median about 4,600 USD/acre)",
-        "Low property tax and permissive water rules",
+        "Cheap land with springs and creeks (40 to 120 acres: median about 3,900 USD/acre)",
+        "Riparian water law, low property tax, farmland taxed on its farm value",
         "Dams under 35 feet outside state dam safety rules"
       ],
       "weaknesses": [
-        "Frequent storm and flood disaster declarations",
+        "Downwind of several likely nuclear targets",
+        "Frequent storm and flood disaster declarations, and no flood insurance outside the towns",
         "Karst: sinkholes carry surface water, and any sewage in it, to springs",
-        "Hot summers and intensifying drought",
+        "State sewage and drinking water permits once home sites or residents pass set numbers",
         "Thin, poor upland soils",
-        "Hospital 40 km away"
+        "Hot summers and intensifying drought"
       ]
     },
     {
@@ -935,14 +949,14 @@
       "variant_ranks": [
         2,
         3,
-        5,
+        4,
         3,
         10,
         5,
         3,
-        4,
+        3,
         1,
-        3
+        2
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -1102,7 +1116,20 @@
           "solar_worst_month_kwh_m2_day": 2.26,
           "gdd5": 3891,
           "hdd18": 1247,
-          "frost_free_months": 8,
+          "temp_monthly_c": [
+            22.6,
+            22,
+            19.8,
+            16.4,
+            12.9,
+            10.1,
+            9.1,
+            10.6,
+            11.9,
+            14.8,
+            17.6,
+            20.6
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -1185,7 +1212,7 @@
         2,
         6,
         3,
-        5
+        4
       ],
       "scores": {
         "nuclear_distance": 4.92,
@@ -1349,7 +1376,20 @@
           "solar_worst_month_kwh_m2_day": 1.59,
           "gdd5": 2508,
           "hdd18": 3062,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            -2.1,
+            -0.7,
+            4,
+            10.2,
+            15.3,
+            19.4,
+            21.6,
+            21.3,
+            18,
+            11.2,
+            4.9,
+            0.2
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -1395,7 +1435,7 @@
       ],
       "confidence": "medium",
       "strengths": [
-        "Building code applies only where a county adopts it",
+        "Pocahontas County publishes no building code, zoning or subdivision ordinance (2026-11)",
         "Very low property tax (0.35%)",
         "Very low density and cheap land",
         "Headwaters of eight rivers",
@@ -1407,7 +1447,8 @@
         "Few listings in Pocahontas itself",
         "Full hospitals 50 to 60 km and Level I 109 km",
         "No town of 5,000 within about 50 km",
-        "Local code and zoning adoption unverified"
+        "No vote protects against a future county code; Greenbrier next door enforces one",
+        "State health approval for every added dwelling and for shared sewage over 1,000 gallons a day"
       ]
     },
     {
@@ -1426,7 +1467,7 @@
       "variant_ranks": [
         4,
         10,
-        2,
+        1,
         2,
         1,
         20,
@@ -1597,7 +1638,20 @@
           "solar_worst_month_kwh_m2_day": 1.34,
           "gdd5": 2219,
           "hdd18": 2529,
-          "frost_free_months": 9,
+          "temp_monthly_c": [
+            14.8,
+            15.1,
+            14,
+            11.9,
+            10.1,
+            8.1,
+            7.1,
+            7.9,
+            9,
+            10,
+            11.6,
+            13.6
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -1656,248 +1710,6 @@
       ]
     },
     {
-      "id": "au-nsw-new-england",
-      "name": "New England Tablelands, New South Wales",
-      "country": "AU",
-      "group": "south",
-      "lat": -30.5,
-      "lon": 151.7,
-      "why_considered": "Cool highland farming on the mainland",
-      "rank": 5,
-      "resilience": 7.45,
-      "feasibility": 5.51,
-      "overall": 6.41,
-      "gated": null,
-      "variant_ranks": [
-        5,
-        19,
-        1,
-        5,
-        2,
-        28,
-        15,
-        3,
-        4,
-        7
-      ],
-      "scores": {
-        "nuclear_distance": 10,
-        "fallout_upwind": 9.33,
-        "city_distance": 8.8,
-        "isolation": 6.99,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 8,
-        "wildfire": 4,
-        "geomagnetic": 10,
-        "climate_2075": 5,
-        "nuclear_winter_food": 10,
-        "water": 5.73,
-        "growing": 7.5,
-        "hydro": 5.07,
-        "solar": 10,
-        "rule_of_law": 7.78,
-        "political_stability": 6.4,
-        "privacy": 3,
-        "island": 10,
-        "residency": 4,
-        "foreign_land": 6,
-        "land_cost": 7.82,
-        "building": 4,
-        "density_legal": 3,
-        "water_rights": 5,
-        "hydro_permit": 4,
-        "property_rights": 8.97,
-        "tax": 4,
-        "community": 6,
-        "healthcare": 8,
-        "resupply": 9,
-        "firearms": 2
-      },
-      "filled": [],
-      "facts": {
-        "id": "au-nsw-new-england",
-        "country": "AU",
-        "lat": -30.5,
-        "lon": 151.7,
-        "city_500k_km": 270,
-        "pop_within_200km": 531950,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 1169,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": -36.8,
-        "relief_20km_m": 368,
-        "precip_mm": 882,
-        "gdd5": 3279,
-        "solar_kwh_m2_day": 5.2,
-        "wind_from_deg": 264,
-        "pop_density": 3.6,
-        "land_cost_usd_acre": 2099,
-        "researched": {
-          "soil": 5,
-          "wildfire": 4,
-          "flood_landslide": 8,
-          "tsunami": 10,
-          "water": 5,
-          "water_rights": 5,
-          "hydro_permit": 4,
-          "building": 4,
-          "density_legal": 3,
-          "tax": 4,
-          "firearms": 2,
-          "community": 6,
-          "resupply": 9,
-          "healthcare": 8,
-          "climate_2075": 5
-        },
-        "wjp_rule_of_law": 0.8,
-        "wgi_political_stability": 0.78,
-        "ipri_property_rights": 8.037,
-        "nuclear_winter_food_pct": 24.2,
-        "country_scores": {
-          "privacy": 3,
-          "residency": 4,
-          "foreign_land": 6
-        },
-        "island": "island_country"
-      },
-      "nearest_target": {
-        "id": "au-pine-gap",
-        "name": "Joint Defence Facility Pine Gap",
-        "km": 1924
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Brisbane",
-            "country": "Australia",
-            "population": 1860000,
-            "km": 363
-          },
-          "city_500k": {
-            "name": "Newcastle",
-            "country": "Australia",
-            "population": 540796,
-            "km": 270
-          },
-          "city_100k": {
-            "name": "Newcastle",
-            "country": "Australia",
-            "population": 540796,
-            "km": 270
-          },
-          "town_10k": {
-            "name": "Armidale",
-            "country": "Australia",
-            "population": 22673,
-            "km": 3
-          },
-          "pop_within_100km": 31234,
-          "pop_within_200km": 267947,
-          "major_highway_km": 4,
-          "secondary_highway_km": 55,
-          "corridor_km": 4
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Newer Volcanics Province",
-            "country": "Australia",
-            "km": 1169,
-            "last_eruption": -2900,
-            "type": "Volcanic field"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Gemini-Oscostar",
-            "km": 2125,
-            "last_eruption": 1996
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": null
-        },
-        "relief": {
-          "elevation_m": 1034,
-          "relief_20km_m": 368,
-          "relief_sd_m": 59,
-          "land_fraction": 1,
-          "geomagnetic_lat": -36.8
-        },
-        "climate": {
-          "temp_mean_c": 14,
-          "temp_coldest_month_c": 6.7,
-          "temp_warmest_month_c": 20.9,
-          "temp_min_coldest_c": -4.8,
-          "temp_max_warmest_c": 38.4,
-          "precip_mm": 882,
-          "precip_driest_month_mm": 31,
-          "solar_kwh_m2_day": 5.2,
-          "solar_worst_month_kwh_m2_day": 2.86,
-          "gdd5": 3279,
-          "hdd18": 1651,
-          "frost_free_months": 5,
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 33867,
-          "pop_100km": 94229,
-          "pop_200km": 531950
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "au-canberra",
-          "name": "Canberra (national command)",
-          "km": 584,
-          "share": 0.026
-        },
-        {
-          "id": "au-sydney-city",
-          "name": "Sydney (city)",
-          "km": 383,
-          "share": 0.022
-        },
-        {
-          "id": "au-garden-island",
-          "name": "Fleet Base East, Garden Island, Sydney",
-          "km": 376,
-          "share": 0.022
-        },
-        {
-          "id": "au-williamtown",
-          "name": "RAAF Base Williamtown",
-          "km": 256,
-          "share": 0.019
-        },
-        {
-          "id": "au-melbourne-city",
-          "name": "Melbourne (city)",
-          "km": 1022,
-          "share": 0.015
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Cheapest land of the three regions (median about USD 2,100/acre in 2026 H1)",
-        "Armidale's 24-hour hospital with surgery and a university town on the doorstep",
-        "High plateau far inland: no tsunami exposure and a cool climate that warming makes milder",
-        "Dual occupancy, secondary and rural workers' dwellings permissible with consent in RU1"
-      ],
-      "weaknesses": [
-        "Large minimum lot sizes (100 to 300 ha) for a dwelling entitlement",
-        "Drying winters projected (up to -26% by 2090) and a severe drought in 2019",
-        "Black Summer fires destroyed homes near Drake and Ebor",
-        "Irrigation needs a water access licence bought in the market; no simple route for hydro",
-        "NSW's 2025 gun law reforms and owner-builder limits are strict"
-      ]
-    },
-    {
       "id": "nz-nelson-tasman",
       "name": "Nelson-Tasman and Golden Bay, New Zealand",
       "country": "NZ",
@@ -1905,22 +1717,22 @@
       "lat": -41.1,
       "lon": 172.9,
       "why_considered": "Sunniest region of New Zealand, horticulture, top-ranked island refuge country",
-      "rank": 6,
+      "rank": 5,
       "resilience": 7.68,
       "feasibility": 5.28,
       "overall": 6.37,
       "gated": null,
       "variant_ranks": [
-        6,
+        5,
         15,
         3,
-        6,
+        5,
         3,
-        29,
+        28,
         19,
         2,
         13,
-        8
+        7
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -2084,7 +1896,20 @@
           "solar_worst_month_kwh_m2_day": 1.5,
           "gdd5": 2992,
           "hdd18": 1756,
-          "frost_free_months": 12,
+          "temp_monthly_c": [
+            17.5,
+            17.8,
+            16.4,
+            14.1,
+            12.1,
+            10,
+            8.9,
+            9.4,
+            10.6,
+            12,
+            13.8,
+            15.9
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -2152,13 +1977,13 @@
       "lat": 45.9,
       "lon": -68.6,
       "why_considered": "Cheap land, water, potato farming, far from most targets",
-      "rank": 7,
+      "rank": 6,
       "resilience": 5.73,
       "feasibility": 7.05,
       "overall": 6.36,
       "gated": null,
       "variant_ranks": [
-        7,
+        6,
         4,
         13,
         11,
@@ -2167,7 +1992,7 @@
         7,
         9,
         6,
-        9
+        8
       ],
       "scores": {
         "nuclear_distance": 3.87,
@@ -2331,7 +2156,20 @@
           "solar_worst_month_kwh_m2_day": 1.14,
           "gdd5": 1611,
           "hdd18": 5012,
-          "frost_free_months": 3,
+          "temp_monthly_c": [
+            -11.5,
+            -10.2,
+            -5.1,
+            3,
+            10.2,
+            15.4,
+            18.7,
+            17.8,
+            13.8,
+            6.8,
+            -0.2,
+            -7.3
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -2389,6 +2227,275 @@
         "Subdivision rules for three or more dwellings in the unorganized territory",
         "Every hydropower project needs a state permit",
         "Few towns of 5,000 people within an hour"
+      ]
+    },
+    {
+      "id": "us-ak-lynn-canal",
+      "name": "Southeast Alaska: Lynn Canal (Haines, Juneau, Gustavus)",
+      "country": "US",
+      "group": "naw",
+      "lat": 59.236,
+      "lon": -135.445,
+      "why_considered": "Abundant hydro, far from the contiguous US, maritime climate, no state income tax",
+      "rank": 7,
+      "resilience": 5.41,
+      "feasibility": 7.45,
+      "overall": 6.35,
+      "gated": null,
+      "variant_ranks": [
+        7,
+        11,
+        7,
+        7,
+        6,
+        16,
+        6,
+        12,
+        19,
+        9
+      ],
+      "scores": {
+        "nuclear_distance": 10,
+        "fallout_upwind": 8.7,
+        "city_distance": 10,
+        "isolation": 9,
+        "seismic": 0.3,
+        "volcanic": 3.89,
+        "tsunami": 5,
+        "flood_landslide": 3,
+        "wildfire": 8,
+        "geomagnetic": 3.04,
+        "climate_2075": 7,
+        "nuclear_winter_food": 0.03,
+        "water": 9.5,
+        "growing": 2,
+        "hydro": 10,
+        "solar": 1.27,
+        "rule_of_law": 5.11,
+        "political_stability": 1,
+        "privacy": 4,
+        "island": 0,
+        "residency": 10,
+        "foreign_land": 9,
+        "land_cost": 5.49,
+        "building": 8,
+        "density_legal": 8,
+        "water_rights": 8,
+        "hydro_permit": 5,
+        "property_rights": 8.12,
+        "tax": 8,
+        "community": 7,
+        "healthcare": 3,
+        "resupply": 4,
+        "firearms": 10
+      },
+      "filled": [
+        "land_cost"
+      ],
+      "facts": {
+        "id": "us-ak-lynn-canal",
+        "country": "US",
+        "lat": 59.236,
+        "lon": -135.445,
+        "city_500k_km": 1362,
+        "pop_within_200km": 80163,
+        "quakes_m6_150km": 6,
+        "quakes_m7_300km": 5,
+        "volcano_nearest_km": 129,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 62.4,
+        "relief_20km_m": 1455,
+        "precip_mm": 3351,
+        "gdd5": 387,
+        "solar_kwh_m2_day": 2.53,
+        "wind_from_deg": 243,
+        "pop_density": 0.34,
+        "land_cost_usd_acre": null,
+        "researched": {
+          "soil": 4,
+          "wildfire": 8,
+          "flood_landslide": 3,
+          "tsunami": 5,
+          "water": 9,
+          "water_rights": 8,
+          "hydro_permit": 5,
+          "building": 8,
+          "density_legal": 8,
+          "tax": 8,
+          "firearms": 10,
+          "community": 7,
+          "resupply": 4,
+          "healthcare": 3,
+          "climate_2075": 7
+        },
+        "wjp_rule_of_law": 0.68,
+        "wgi_political_stability": -0.3,
+        "ipri_property_rights": 7.655,
+        "nuclear_winter_food_pct": -99.7,
+        "country_scores": {
+          "privacy": 4,
+          "residency": 10,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "us-fort-greely",
+        "name": "Fort Greely (Ground-Based Midcourse Defense interceptors)",
+        "km": 753
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Vancouver",
+            "country": "Canada",
+            "population": 2313328,
+            "km": 1362
+          },
+          "city_500k": {
+            "name": "Vancouver",
+            "country": "Canada",
+            "population": 2313328,
+            "km": 1362
+          },
+          "city_100k": {
+            "name": "Anchorage",
+            "country": "United States of America",
+            "population": 260283,
+            "km": 825
+          },
+          "town_10k": {
+            "name": "Juneau",
+            "country": "United States of America",
+            "population": 30711,
+            "km": 120
+          },
+          "pop_within_100km": 955,
+          "pop_within_200km": 55303,
+          "major_highway_km": 561,
+          "secondary_highway_km": 0,
+          "corridor_km": 0
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Atlin Volcanic Field",
+            "country": "Canada",
+            "km": 129,
+            "last_eruption": null,
+            "type": "Pyroclastic cone(s)"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Wrangell",
+            "km": 559,
+            "last_eruption": 1912
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 6,
+          "quakes_m6_150km": 6,
+          "quakes_m7_300km": 5,
+          "quake_largest_300km": {
+            "mag": 7.8,
+            "place": "The 1958 Lituya Bay, Alaska Earthquake and Tsunami",
+            "year": 1958
+          }
+        },
+        "relief": {
+          "elevation_m": 30,
+          "relief_20km_m": 1455,
+          "relief_sd_m": 425,
+          "land_fraction": 0.78,
+          "geomagnetic_lat": 62.4
+        },
+        "climate": {
+          "temp_mean_c": 0.1,
+          "temp_coldest_month_c": -7.5,
+          "temp_warmest_month_c": 10.1,
+          "temp_min_coldest_c": -31.1,
+          "temp_max_warmest_c": 23.9,
+          "precip_mm": 3351,
+          "precip_driest_month_mm": 146,
+          "solar_kwh_m2_day": 2.53,
+          "solar_worst_month_kwh_m2_day": 0.2,
+          "gdd5": 387,
+          "hdd18": 6538,
+          "temp_monthly_c": [
+            -7.5,
+            -7.4,
+            -6.3,
+            -1.3,
+            2.5,
+            6.8,
+            10.1,
+            9.7,
+            6,
+            1,
+            -5.5,
+            -7.1
+          ],
+          "proj_2050_dT_c": 1.24,
+          "proj_2050_dT_spread_c": [
+            1.09,
+            1.35
+          ],
+          "proj_2050_dP_pct": -1.5,
+          "proj_2050_dP_spread_pct": [
+            -4.8,
+            2
+          ]
+        },
+        "population": {
+          "pop_50km": 4122,
+          "pop_100km": 5179,
+          "pop_200km": 80163
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "us-fort-greely",
+          "name": "Fort Greely (Ground-Based Midcourse Defense interceptors)",
+          "km": 753,
+          "share": 0.056
+        },
+        {
+          "id": "us-jber",
+          "name": "Joint Base Elmendorf-Richardson, Anchorage (F-22)",
+          "km": 818,
+          "share": 0.055
+        },
+        {
+          "id": "us-clear",
+          "name": "Clear SFS (UEWR and LRDR early-warning radars)",
+          "km": 913,
+          "share": 0.048
+        },
+        {
+          "id": "us-kodiak",
+          "name": "Coast Guard Air Station Kodiak",
+          "km": 1003,
+          "share": 0.024
+        },
+        {
+          "id": "us-port-anchorage",
+          "name": "Port of Anchorage",
+          "km": 826,
+          "share": 0.022
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Lowest wildfire risk of any Alaska option: Haines Borough 6th and Juneau 5th national percentile for risk to homes [@usfs2026wrc]",
+        "Haines General Use zone allows any use, multifamily, campgrounds and RV parks by right, with no land use permit [@hainesborough2026hbc18] [@cvn2019generaluse]",
+        "No residential building code outside Juneau [@akbeacon2024codes]",
+        "Abundant rain and steep creeks; hydro is the region's main power source [@wikipedia2026snettisham] [@aea2026hydro]",
+        "No state income or sales tax, plus the PFD [@akpfd2026amount]"
+      ],
+      "weaknesses": [
+        "Landslides and outburst floods: two deaths on Beach Road in 2020, Juneau GLOFs in 2023 and 2026 [@cvn2023slides] [@cbj2026flood]",
+        "Fjord landslide tsunamis (Lituya Bay 1958, Tracy Arm 2025) [@wikipedia2026lituya] [@wikipedia2026tracyarm]",
+        "Fragile ferry and air links; the only road crosses Canada [@wikipedia2026hainesway] [@cvn2025stranded]",
+        "No hospital in Haines or Gustavus [@searhc2026haines]",
+        "Scarce private land inside the Tongass; no current listings found [@wikipedia2026tongass]",
+        "Electricity costs at risk: a 2019 cable failure left a $100 million-plus bill and looming rate increases in 2026 [@cvn2026aptrates]"
       ]
     },
     {
@@ -2578,7 +2685,20 @@
           "solar_worst_month_kwh_m2_day": 0.16,
           "gdd5": 970,
           "hdd18": 5271,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            -5.8,
+            -4.3,
+            -3.4,
+            1.9,
+            7.2,
+            11.7,
+            14.1,
+            13.7,
+            10,
+            4.2,
+            -2.3,
+            -4.6
+          ],
           "proj_2050_dT_c": 1.47,
           "proj_2050_dT_spread_c": [
             1.2,
@@ -2645,259 +2765,260 @@
       ]
     },
     {
-      "id": "us-ak-lynn-canal",
-      "name": "Southeast Alaska: Lynn Canal (Haines, Juneau, Gustavus)",
-      "country": "US",
-      "group": "naw",
-      "lat": 59.236,
-      "lon": -135.445,
-      "why_considered": "Abundant hydro, far from the contiguous US, maritime climate, no state income tax",
+      "id": "au-nsw-new-england",
+      "name": "New England Tablelands, New South Wales",
+      "country": "AU",
+      "group": "south",
+      "lat": -30.5,
+      "lon": 151.7,
+      "why_considered": "Cool highland farming on the mainland",
       "rank": 9,
-      "resilience": 5.41,
-      "feasibility": 7.45,
+      "resilience": 7.49,
+      "feasibility": 5.39,
       "overall": 6.35,
       "gated": null,
       "variant_ranks": [
         9,
-        11,
-        7,
-        7,
+        21,
+        2,
         6,
-        16,
-        6,
-        12,
-        19,
+        2,
+        30,
+        18,
+        4,
+        4,
         11
       ],
       "scores": {
         "nuclear_distance": 10,
-        "fallout_upwind": 8.7,
-        "city_distance": 10,
-        "isolation": 9,
-        "seismic": 0.3,
-        "volcanic": 3.89,
-        "tsunami": 5,
-        "flood_landslide": 3,
-        "wildfire": 8,
-        "geomagnetic": 3.04,
-        "climate_2075": 7,
-        "nuclear_winter_food": 0.03,
-        "water": 9.5,
-        "growing": 2,
-        "hydro": 10,
-        "solar": 1.27,
-        "rule_of_law": 5.11,
-        "political_stability": 1,
-        "privacy": 4,
-        "island": 0,
-        "residency": 10,
-        "foreign_land": 9,
-        "land_cost": 5.44,
-        "building": 8,
-        "density_legal": 8,
-        "water_rights": 8,
-        "hydro_permit": 5,
-        "property_rights": 8.12,
-        "tax": 8,
-        "community": 7,
-        "healthcare": 3,
-        "resupply": 4,
-        "firearms": 10
+        "fallout_upwind": 9.33,
+        "city_distance": 8.8,
+        "isolation": 7.63,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 8,
+        "wildfire": 4,
+        "geomagnetic": 10,
+        "climate_2075": 5,
+        "nuclear_winter_food": 10,
+        "water": 5.73,
+        "growing": 7.5,
+        "hydro": 5.07,
+        "solar": 10,
+        "rule_of_law": 7.78,
+        "political_stability": 6.4,
+        "privacy": 3,
+        "island": 10,
+        "residency": 3,
+        "foreign_land": 6,
+        "land_cost": 7.82,
+        "building": 4,
+        "density_legal": 5,
+        "water_rights": 5,
+        "hydro_permit": 4,
+        "property_rights": 8.97,
+        "tax": 4,
+        "community": 6,
+        "healthcare": 6,
+        "resupply": 7,
+        "firearms": 2
       },
-      "filled": [
-        "land_cost"
-      ],
+      "filled": [],
       "facts": {
-        "id": "us-ak-lynn-canal",
-        "country": "US",
-        "lat": 59.236,
-        "lon": -135.445,
-        "city_500k_km": 1362,
-        "pop_within_200km": 80163,
-        "quakes_m6_150km": 6,
-        "quakes_m7_300km": 5,
-        "volcano_nearest_km": 129,
+        "id": "au-nsw-new-england",
+        "country": "AU",
+        "lat": -30.5,
+        "lon": 151.7,
+        "city_500k_km": 270,
+        "pop_within_200km": 531950,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 1169,
         "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 62.4,
-        "relief_20km_m": 1455,
-        "precip_mm": 3351,
-        "gdd5": 387,
-        "solar_kwh_m2_day": 2.53,
-        "wind_from_deg": 243,
-        "pop_density": 0.34,
-        "land_cost_usd_acre": null,
+        "geomagnetic_lat": -36.8,
+        "relief_20km_m": 368,
+        "precip_mm": 882,
+        "gdd5": 3279,
+        "solar_kwh_m2_day": 5.2,
+        "wind_from_deg": 264,
+        "pop_density": 0.9,
+        "land_cost_usd_acre": 2099,
         "researched": {
-          "soil": 4,
-          "wildfire": 8,
-          "flood_landslide": 3,
-          "tsunami": 5,
-          "water": 9,
-          "water_rights": 8,
-          "hydro_permit": 5,
-          "building": 8,
-          "density_legal": 8,
-          "tax": 8,
-          "firearms": 10,
-          "community": 7,
-          "resupply": 4,
-          "healthcare": 3,
-          "climate_2075": 7
+          "soil": 5,
+          "wildfire": 4,
+          "flood_landslide": 8,
+          "tsunami": 10,
+          "water": 5,
+          "water_rights": 5,
+          "hydro_permit": 4,
+          "building": 4,
+          "density_legal": 5,
+          "tax": 4,
+          "firearms": 2,
+          "community": 6,
+          "resupply": 7,
+          "healthcare": 6,
+          "climate_2075": 5
         },
-        "wjp_rule_of_law": 0.68,
-        "wgi_political_stability": -0.3,
-        "ipri_property_rights": 7.655,
-        "nuclear_winter_food_pct": -99.7,
+        "wjp_rule_of_law": 0.8,
+        "wgi_political_stability": 0.78,
+        "ipri_property_rights": 8.037,
+        "nuclear_winter_food_pct": 24.2,
         "country_scores": {
-          "privacy": 4,
-          "residency": 10,
-          "foreign_land": 9
+          "privacy": 3,
+          "residency": 3,
+          "foreign_land": 6
         },
-        "island": "mainland"
+        "island": "island_country"
       },
       "nearest_target": {
-        "id": "us-fort-greely",
-        "name": "Fort Greely (Ground-Based Midcourse Defense interceptors)",
-        "km": 753
+        "id": "au-pine-gap",
+        "name": "Joint Defence Facility Pine Gap",
+        "km": 1924
       },
       "context": {
         "cities": {
           "city_1m": {
-            "name": "Vancouver",
-            "country": "Canada",
-            "population": 2313328,
-            "km": 1362
+            "name": "Brisbane",
+            "country": "Australia",
+            "population": 1860000,
+            "km": 363
           },
           "city_500k": {
-            "name": "Vancouver",
-            "country": "Canada",
-            "population": 2313328,
-            "km": 1362
+            "name": "Newcastle",
+            "country": "Australia",
+            "population": 540796,
+            "km": 270
           },
           "city_100k": {
-            "name": "Anchorage",
-            "country": "United States of America",
-            "population": 260283,
-            "km": 825
+            "name": "Newcastle",
+            "country": "Australia",
+            "population": 540796,
+            "km": 270
           },
           "town_10k": {
-            "name": "Juneau",
-            "country": "United States of America",
-            "population": 30711,
-            "km": 120
+            "name": "Armidale",
+            "country": "Australia",
+            "population": 22673,
+            "km": 3
           },
-          "pop_within_100km": 955,
-          "pop_within_200km": 55303,
-          "major_highway_km": 561,
-          "secondary_highway_km": 0,
-          "corridor_km": 0
+          "pop_within_100km": 31234,
+          "pop_within_200km": 267947,
+          "major_highway_km": 4,
+          "secondary_highway_km": 55,
+          "corridor_km": 4
         },
         "hazards": {
           "volcano_nearest": {
-            "name": "Atlin Volcanic Field",
-            "country": "Canada",
-            "km": 129,
-            "last_eruption": null,
-            "type": "Pyroclastic cone(s)"
+            "name": "Newer Volcanics Province",
+            "country": "Australia",
+            "km": 1169,
+            "last_eruption": -2900,
+            "type": "Volcanic field"
           },
           "volcano_nearest_active_since_1900": {
-            "name": "Wrangell",
-            "km": 559,
-            "last_eruption": 1912
+            "name": "Gemini-Oscostar",
+            "km": 2125,
+            "last_eruption": 1996
           },
           "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 6,
-          "quakes_m6_150km": 6,
-          "quakes_m7_300km": 5,
-          "quake_largest_300km": {
-            "mag": 7.8,
-            "place": "The 1958 Lituya Bay, Alaska Earthquake and Tsunami",
-            "year": 1958
-          }
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": null
         },
         "relief": {
-          "elevation_m": 30,
-          "relief_20km_m": 1455,
-          "relief_sd_m": 425,
-          "land_fraction": 0.78,
-          "geomagnetic_lat": 62.4
+          "elevation_m": 1034,
+          "relief_20km_m": 368,
+          "relief_sd_m": 59,
+          "land_fraction": 1,
+          "geomagnetic_lat": -36.8
         },
         "climate": {
-          "temp_mean_c": 0.1,
-          "temp_coldest_month_c": -7.5,
-          "temp_warmest_month_c": 10.1,
-          "temp_min_coldest_c": -31.1,
-          "temp_max_warmest_c": 23.9,
-          "precip_mm": 3351,
-          "precip_driest_month_mm": 146,
-          "solar_kwh_m2_day": 2.53,
-          "solar_worst_month_kwh_m2_day": 0.2,
-          "gdd5": 387,
-          "hdd18": 6538,
-          "frost_free_months": 2,
-          "proj_2050_dT_c": 1.24,
-          "proj_2050_dT_spread_c": [
-            1.09,
-            1.35
+          "temp_mean_c": 14,
+          "temp_coldest_month_c": 6.7,
+          "temp_warmest_month_c": 20.9,
+          "temp_min_coldest_c": -4.8,
+          "temp_max_warmest_c": 38.4,
+          "precip_mm": 882,
+          "precip_driest_month_mm": 31,
+          "solar_kwh_m2_day": 5.2,
+          "solar_worst_month_kwh_m2_day": 2.86,
+          "gdd5": 3279,
+          "hdd18": 1651,
+          "temp_monthly_c": [
+            20.9,
+            19.7,
+            17.5,
+            14.1,
+            10.2,
+            7.7,
+            6.7,
+            7.8,
+            11.6,
+            14.9,
+            17.7,
+            19.4
           ],
-          "proj_2050_dP_pct": -1.5,
-          "proj_2050_dP_spread_pct": [
-            -4.8,
-            2
-          ]
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
         },
         "population": {
-          "pop_50km": 4122,
-          "pop_100km": 5179,
-          "pop_200km": 80163
+          "pop_50km": 33867,
+          "pop_100km": 94229,
+          "pop_200km": 531950
         }
       },
       "fallout_from": [
         {
-          "id": "us-fort-greely",
-          "name": "Fort Greely (Ground-Based Midcourse Defense interceptors)",
-          "km": 753,
-          "share": 0.056
+          "id": "au-canberra",
+          "name": "Canberra (national command)",
+          "km": 584,
+          "share": 0.026
         },
         {
-          "id": "us-jber",
-          "name": "Joint Base Elmendorf-Richardson, Anchorage (F-22)",
-          "km": 818,
-          "share": 0.055
-        },
-        {
-          "id": "us-clear",
-          "name": "Clear SFS (UEWR and LRDR early-warning radars)",
-          "km": 913,
-          "share": 0.048
-        },
-        {
-          "id": "us-kodiak",
-          "name": "Coast Guard Air Station Kodiak",
-          "km": 1003,
-          "share": 0.024
-        },
-        {
-          "id": "us-port-anchorage",
-          "name": "Port of Anchorage",
-          "km": 826,
+          "id": "au-sydney-city",
+          "name": "Sydney (city)",
+          "km": 383,
           "share": 0.022
+        },
+        {
+          "id": "au-garden-island",
+          "name": "Fleet Base East, Garden Island, Sydney",
+          "km": 376,
+          "share": 0.022
+        },
+        {
+          "id": "au-williamtown",
+          "name": "RAAF Base Williamtown",
+          "km": 256,
+          "share": 0.019
+        },
+        {
+          "id": "au-melbourne-city",
+          "name": "Melbourne (city)",
+          "km": 1022,
+          "share": 0.015
         }
       ],
       "confidence": "medium",
       "strengths": [
-        "Lowest wildfire risk of any Alaska option: Haines Borough 6th and Juneau 5th national percentile for risk to homes [@usfs2026wrc]",
-        "Haines General Use zone allows any use, multifamily, campgrounds and RV parks by right, with no land use permit [@hainesborough2026hbc18] [@cvn2019generaluse]",
-        "No residential building code outside Juneau [@akbeacon2024codes]",
-        "Abundant rain and steep creeks; hydro is the region's main power source [@wikipedia2026snettisham] [@aea2026hydro]",
-        "No state income or sales tax, plus the PFD [@akpfd2026amount]"
+        "Cheapest land of the three regions (median about USD 2,100/acre in 2026 H1)",
+        "A written consent route for a co-operative village on one lot in Tenterfield Shire (Schedule 5 of the Primary Production SEPP), with its density set in the instrument",
+        "High plateau far inland: no tsunami exposure and a cool climate that warming makes milder",
+        "Tenterfield's 24-hour emergency department, with surgery at Glen Innes and Armidale"
       ],
       "weaknesses": [
-        "Landslides and outburst floods: two deaths on Beach Road in 2020, Juneau GLOFs in 2023 and 2026 [@cvn2023slides] [@cbj2026flood]",
-        "Fjord landslide tsunamis (Lituya Bay 1958, Tracy Arm 2025) [@wikipedia2026lituya] [@wikipedia2026tracyarm]",
-        "Fragile ferry and air links; the only road crosses Canada [@wikipedia2026hainesway] [@cvn2025stranded]",
-        "No hospital in Haines or Gustavus [@searhc2026haines]",
-        "Scarce private land inside the Tongass; no current listings found [@wikipedia2026tongass]",
-        "Electricity costs at risk: a 2019 cable failure left a $100 million-plus bill and looming rate increases in 2026 [@cvn2026aptrates]"
+        "No investor or retiree visa: residence is open only to skilled members under 45 or the employer-sponsored",
+        "Outside Tenterfield and Inverell shires, large minimum lots (100 to 300 ha) and only a few homes per entitled lot",
+        "The village route is a discretionary consent that neighbours have contested, and a council can leave the schedule",
+        "Drying winters projected (up to -26% by 2090) and a severe drought in 2019",
+        "Black Summer fires destroyed homes near Drake and Ebor",
+        "Irrigation needs a water access licence bought in the market; no simple route for hydro",
+        "NSW's 2025 gun law reforms and owner-builder limits are strict"
       ]
     },
     {
@@ -3087,7 +3208,20 @@
           "solar_worst_month_kwh_m2_day": 0.14,
           "gdd5": 724,
           "hdd18": 6273,
-          "frost_free_months": 3,
+          "temp_monthly_c": [
+            -9.7,
+            -7.9,
+            -6.5,
+            0.4,
+            5.9,
+            10.7,
+            13,
+            11.8,
+            7.1,
+            0.2,
+            -7.1,
+            -8.4
+          ],
           "proj_2050_dT_c": 1.36,
           "proj_2050_dT_spread_c": [
             1.13,
@@ -3336,7 +3470,20 @@
           "solar_worst_month_kwh_m2_day": 0.88,
           "gdd5": 1555,
           "hdd18": 4678,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            -7.8,
+            -7.9,
+            -3,
+            3,
+            8.8,
+            13.9,
+            17.8,
+            18.1,
+            14.7,
+            7.6,
+            1.2,
+            -4.6
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -3416,7 +3563,7 @@
         10,
         5,
         22,
-        17,
+        16,
         7,
         25,
         13
@@ -3583,7 +3730,20 @@
           "solar_worst_month_kwh_m2_day": 1.16,
           "gdd5": 1600,
           "hdd18": 5044,
-          "frost_free_months": 3,
+          "temp_monthly_c": [
+            -10.1,
+            -9.6,
+            -5.4,
+            1.7,
+            9.2,
+            14.4,
+            18.4,
+            19,
+            14.3,
+            7,
+            -0.5,
+            -7.5
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -3826,7 +3986,20 @@
           "solar_worst_month_kwh_m2_day": 0.5,
           "gdd5": 1729,
           "hdd18": 3019,
-          "frost_free_months": 5,
+          "temp_monthly_c": [
+            5.5,
+            5.3,
+            6.2,
+            8.4,
+            11.1,
+            13.6,
+            14.8,
+            14.6,
+            13.2,
+            10.4,
+            7.7,
+            5.9
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -3898,12 +4071,12 @@
       "gated": "density_legal",
       "variant_ranks": [
         14,
-        21,
+        20,
         9,
         16,
         22,
         23,
-        18,
+        17,
         8,
         26,
         15
@@ -4070,7 +4243,20 @@
           "solar_worst_month_kwh_m2_day": 1.16,
           "gdd5": 2007,
           "hdd18": 2741,
-          "frost_free_months": 6,
+          "temp_monthly_c": [
+            15.1,
+            15.6,
+            13.7,
+            10.9,
+            8.8,
+            6.7,
+            6,
+            6.7,
+            8.1,
+            9.6,
+            11.5,
+            13.5
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -4317,7 +4503,20 @@
           "solar_worst_month_kwh_m2_day": 0.78,
           "gdd5": 1362,
           "hdd18": 5066,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -7.6,
+            -7,
+            -2.6,
+            2.6,
+            9.2,
+            12.7,
+            17.6,
+            17.6,
+            12.3,
+            4.5,
+            -2.4,
+            -8
+          ],
           "proj_2050_dT_c": 1.27,
           "proj_2050_dT_spread_c": [
             1.11,
@@ -4570,7 +4769,20 @@
           "solar_worst_month_kwh_m2_day": 1.13,
           "gdd5": 1586,
           "hdd18": 4917,
-          "frost_free_months": 3,
+          "temp_monthly_c": [
+            -10.4,
+            -9.4,
+            -4.5,
+            3.3,
+            10.3,
+            15.4,
+            18.4,
+            17.4,
+            13.6,
+            6.6,
+            -0.1,
+            -6.5
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -4813,7 +5025,20 @@
           "solar_worst_month_kwh_m2_day": 2.28,
           "gdd5": 2916,
           "hdd18": 2496,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            0.7,
+            2.4,
+            6.8,
+            12.1,
+            16.7,
+            20.9,
+            22.5,
+            22.3,
+            19,
+            13,
+            6.9,
+            2.8
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -4893,7 +5118,7 @@
         18,
         19,
         12,
-        16,
+        15,
         23,
         11,
         21
@@ -5060,7 +5285,20 @@
           "solar_worst_month_kwh_m2_day": 0.82,
           "gdd5": 1329,
           "hdd18": 5147,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -7.9,
+            -7.4,
+            -2.9,
+            2.5,
+            8.8,
+            12.5,
+            17.5,
+            17.4,
+            12.1,
+            4.2,
+            -2.6,
+            -8.1
+          ],
           "proj_2050_dT_c": 1.3,
           "proj_2050_dT_spread_c": [
             1.18,
@@ -5309,7 +5547,20 @@
           "solar_worst_month_kwh_m2_day": 2.04,
           "gdd5": 3274,
           "hdd18": 2269,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            1.3,
+            3.2,
+            8,
+            13.3,
+            18.1,
+            22.3,
+            24.1,
+            23.9,
+            20.5,
+            14.1,
+            7.7,
+            3.4
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -5552,7 +5803,20 @@
           "solar_worst_month_kwh_m2_day": 0.07,
           "gdd5": 877,
           "hdd18": 5775,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -8.3,
+            -7.8,
+            -4.6,
+            1.5,
+            6.9,
+            11.4,
+            14.3,
+            12.8,
+            8.3,
+            1.9,
+            -3.6,
+            -6.9
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -5796,7 +6060,20 @@
           "solar_worst_month_kwh_m2_day": 0.98,
           "gdd5": 1810,
           "hdd18": 3949,
-          "frost_free_months": 3,
+          "temp_monthly_c": [
+            -3,
+            -1.6,
+            2.2,
+            5.8,
+            11,
+            14.9,
+            20.4,
+            19.6,
+            14.8,
+            7.6,
+            1.3,
+            -3.2
+          ],
           "proj_2050_dT_c": 1.36,
           "proj_2050_dT_spread_c": [
             1.29,
@@ -5877,7 +6154,7 @@
       "gated": "residency",
       "variant_ranks": [
         22,
-        20,
+        19,
         27,
         21,
         29,
@@ -6045,7 +6322,20 @@
           "solar_worst_month_kwh_m2_day": 0.09,
           "gdd5": 1297,
           "hdd18": 5513,
-          "frost_free_months": 3,
+          "temp_monthly_c": [
+            -11.4,
+            -10.2,
+            -5.4,
+            2,
+            9.5,
+            14.3,
+            17.7,
+            15.6,
+            10.3,
+            2.9,
+            -3.1,
+            -8
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -6289,7 +6579,20 @@
           "solar_worst_month_kwh_m2_day": 1.65,
           "gdd5": 2331,
           "hdd18": 2525,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            5.4,
+            5.5,
+            6.7,
+            8.4,
+            11.8,
+            15.4,
+            19.7,
+            19.6,
+            17.7,
+            13.1,
+            7.9,
+            4.9
+          ],
           "proj_2050_dT_c": 1.12,
           "proj_2050_dT_spread_c": [
             1,
@@ -6536,7 +6839,20 @@
           "solar_worst_month_kwh_m2_day": 2.45,
           "gdd5": 4431,
           "hdd18": 724,
-          "frost_free_months": 7,
+          "temp_monthly_c": [
+            21.8,
+            21.7,
+            20.3,
+            17.7,
+            14.1,
+            12.5,
+            11.9,
+            13.5,
+            15.1,
+            17.5,
+            18.9,
+            20.9
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -6785,7 +7101,20 @@
           "solar_worst_month_kwh_m2_day": 1.43,
           "gdd5": 1844,
           "hdd18": 2936,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            16,
+            15.8,
+            13.6,
+            10.3,
+            7.5,
+            4.8,
+            4.2,
+            5.4,
+            7.4,
+            9.1,
+            11.6,
+            14.2
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -6866,7 +7195,7 @@
         41,
         11,
         34,
-        2
+        3
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -6889,7 +7218,7 @@
         "political_stability": 6.4,
         "privacy": 3,
         "island": 10,
-        "residency": 4,
+        "residency": 3,
         "foreign_land": 6,
         "land_cost": 4.21,
         "building": 5,
@@ -6946,7 +7275,7 @@
         "nuclear_winter_food_pct": 24.2,
         "country_scores": {
           "privacy": 3,
-          "residency": 4,
+          "residency": 3,
           "foreign_land": 6
         },
         "island": "island_country"
@@ -7026,7 +7355,20 @@
           "solar_worst_month_kwh_m2_day": 1.51,
           "gdd5": 1611,
           "hdd18": 3137,
-          "frost_free_months": 3,
+          "temp_monthly_c": [
+            14.5,
+            14.4,
+            12.8,
+            9.8,
+            7.4,
+            5.8,
+            5.1,
+            5.3,
+            6.6,
+            8.4,
+            10.9,
+            12.3
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -7271,7 +7613,20 @@
           "solar_worst_month_kwh_m2_day": 0.06,
           "gdd5": 959,
           "hdd18": 7033,
-          "frost_free_months": 1,
+          "temp_monthly_c": [
+            -16.8,
+            -13.4,
+            -11.6,
+            -0.7,
+            8.3,
+            13.9,
+            15.2,
+            12.6,
+            6.2,
+            -2.7,
+            -12.3,
+            -14.6
+          ],
           "proj_2050_dT_c": 1.73,
           "proj_2050_dT_spread_c": [
             1.42,
@@ -7524,7 +7879,20 @@
           "solar_worst_month_kwh_m2_day": 0.92,
           "gdd5": 557,
           "hdd18": 4838,
-          "frost_free_months": 0,
+          "temp_monthly_c": [
+            9.9,
+            10.5,
+            8,
+            5.1,
+            2.5,
+            0,
+            -0.8,
+            0.4,
+            2.4,
+            4.4,
+            6.4,
+            8.6
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -7771,7 +8139,20 @@
           "solar_worst_month_kwh_m2_day": 1.19,
           "gdd5": 2039,
           "hdd18": 2970,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            3.3,
+            3.8,
+            5.5,
+            7.5,
+            11.3,
+            14.5,
+            19.4,
+            19.8,
+            16.7,
+            11.1,
+            5.8,
+            2.7
+          ],
           "proj_2050_dT_c": 0.88,
           "proj_2050_dT_spread_c": [
             0.82,
@@ -8022,7 +8403,20 @@
           "solar_worst_month_kwh_m2_day": 0.67,
           "gdd5": 1502,
           "hdd18": 3640,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            1.7,
+            1.8,
+            3.6,
+            6.4,
+            10.8,
+            13.4,
+            16.2,
+            16.3,
+            12.9,
+            8.1,
+            3.8,
+            1.1
+          ],
           "proj_2050_dT_c": 0.86,
           "proj_2050_dT_spread_c": [
             0.82,
@@ -8272,7 +8666,20 @@
           "solar_worst_month_kwh_m2_day": 0.48,
           "gdd5": 647,
           "hdd18": 6625,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -11.1,
+            -10.6,
+            -6.8,
+            -1.7,
+            5.5,
+            9.9,
+            12.1,
+            11.6,
+            7,
+            0.6,
+            -6.9,
+            -11.9
+          ],
           "proj_2050_dT_c": 1.09,
           "proj_2050_dT_spread_c": [
             1.02,
@@ -8358,7 +8765,7 @@
         25,
         38,
         34,
-        41,
+        42,
         17,
         31,
         34,
@@ -8527,7 +8934,20 @@
           "solar_worst_month_kwh_m2_day": 1.13,
           "gdd5": 1624,
           "hdd18": 4847,
-          "frost_free_months": 3,
+          "temp_monthly_c": [
+            -10.2,
+            -9.2,
+            -4.2,
+            3.5,
+            10.7,
+            15.7,
+            18.6,
+            17.6,
+            13.8,
+            6.7,
+            0,
+            -6.3
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -8774,7 +9194,20 @@
           "solar_worst_month_kwh_m2_day": 0.77,
           "gdd5": 1562,
           "hdd18": 3449,
-          "frost_free_months": 5,
+          "temp_monthly_c": [
+            2.6,
+            2.6,
+            4.2,
+            6.7,
+            10.7,
+            13.2,
+            16.4,
+            16.6,
+            13.5,
+            8.8,
+            4.7,
+            2.1
+          ],
           "proj_2050_dT_c": 0.56,
           "proj_2050_dT_spread_c": [
             0.43,
@@ -9027,7 +9460,20 @@
           "solar_worst_month_kwh_m2_day": 1.13,
           "gdd5": 1614,
           "hdd18": 4239,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -3.8,
+            -2.5,
+            1.2,
+            4.5,
+            9.7,
+            13.6,
+            19.5,
+            18.9,
+            14,
+            6.9,
+            0.5,
+            -4
+          ],
           "proj_2050_dT_c": 1.38,
           "proj_2050_dT_spread_c": [
             1.33,
@@ -9114,7 +9560,7 @@
         43,
         20,
         36,
-        4
+        5
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -9137,7 +9583,7 @@
         "political_stability": 6.4,
         "privacy": 3,
         "island": 10,
-        "residency": 4,
+        "residency": 3,
         "foreign_land": 6,
         "land_cost": 6.26,
         "building": 5,
@@ -9194,7 +9640,7 @@
         "nuclear_winter_food_pct": 24.2,
         "country_scores": {
           "privacy": 3,
-          "residency": 4,
+          "residency": 3,
           "foreign_land": 6
         },
         "island": "island_country"
@@ -9274,7 +9720,20 @@
           "solar_worst_month_kwh_m2_day": 1.46,
           "gdd5": 1701,
           "hdd18": 3047,
-          "frost_free_months": 5,
+          "temp_monthly_c": [
+            14.2,
+            14,
+            12.7,
+            10.1,
+            7.9,
+            6.3,
+            5.6,
+            5.9,
+            7.2,
+            8.9,
+            11,
+            12.5
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -9519,7 +9978,20 @@
           "solar_worst_month_kwh_m2_day": 1.11,
           "gdd5": 1605,
           "hdd18": 4166,
-          "frost_free_months": 3,
+          "temp_monthly_c": [
+            -4.9,
+            -4.5,
+            -1.2,
+            3.9,
+            9.1,
+            13.8,
+            17.7,
+            17.6,
+            14.6,
+            9.6,
+            4,
+            -1.2
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -9580,6 +10052,265 @@
       ]
     },
     {
+      "id": "pt-centro",
+      "name": "Central Portugal interior (Cova da Beira, below Serra da Estrela)",
+      "country": "PT",
+      "group": "eu",
+      "lat": 40.14,
+      "lon": -7.5,
+      "why_considered": "Easy residency, cheap land, mild climate",
+      "rank": 37,
+      "resilience": 5.03,
+      "feasibility": 6.04,
+      "overall": 5.51,
+      "gated": null,
+      "variant_ranks": [
+        37,
+        39,
+        35,
+        42,
+        44,
+        31,
+        35,
+        38,
+        22,
+        39
+      ],
+      "scores": {
+        "nuclear_distance": 10,
+        "fallout_upwind": 8.27,
+        "city_distance": 3.88,
+        "isolation": 2.7,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 7,
+        "wildfire": 1,
+        "geomagnetic": 10,
+        "climate_2075": 3,
+        "nuclear_winter_food": 0.35,
+        "water": 6.33,
+        "growing": 7,
+        "hydro": 6.96,
+        "solar": 9.19,
+        "rule_of_law": 4.89,
+        "political_stability": 6,
+        "privacy": 6,
+        "island": 0,
+        "residency": 8,
+        "foreign_land": 9,
+        "land_cost": 5.49,
+        "building": 4,
+        "density_legal": 4,
+        "water_rights": 6,
+        "hydro_permit": 5,
+        "property_rights": 6.89,
+        "tax": 4,
+        "community": 5,
+        "healthcare": 6,
+        "resupply": 7,
+        "firearms": 3
+      },
+      "filled": [
+        "land_cost"
+      ],
+      "facts": {
+        "id": "pt-centro",
+        "country": "PT",
+        "lat": 40.14,
+        "lon": -7.5,
+        "city_500k_km": 147,
+        "pop_within_200km": 7075914,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 330,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 43.4,
+        "relief_20km_m": 724,
+        "precip_mm": 899,
+        "gdd5": 3550,
+        "solar_kwh_m2_day": 4.59,
+        "wind_from_deg": 283,
+        "pop_density": 33.3,
+        "land_cost_usd_acre": null,
+        "researched": {
+          "soil": 4,
+          "wildfire": 1,
+          "flood_landslide": 7,
+          "tsunami": 10,
+          "water": 6,
+          "water_rights": 6,
+          "hydro_permit": 5,
+          "building": 4,
+          "density_legal": 4,
+          "tax": 4,
+          "firearms": 3,
+          "community": 5,
+          "resupply": 7,
+          "healthcare": 6,
+          "climate_2075": 3
+        },
+        "wjp_rule_of_law": 0.67,
+        "wgi_political_stability": 0.7,
+        "ipri_property_rights": 7.102,
+        "nuclear_winter_food_pct": -96.5,
+        "country_scores": {
+          "privacy": 6,
+          "residency": 8,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "es-rota",
+        "name": "Naval Station Rota (US Aegis destroyers)",
+        "km": 404
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Porto",
+            "country": "Portugal",
+            "population": 1337000,
+            "km": 147
+          },
+          "city_500k": {
+            "name": "Porto",
+            "country": "Portugal",
+            "population": 1337000,
+            "km": 147
+          },
+          "city_100k": {
+            "name": "Coimbra",
+            "country": "Portugal",
+            "population": 106582,
+            "km": 78
+          },
+          "town_10k": {
+            "name": "Covilhã",
+            "country": "Portugal",
+            "population": 24828,
+            "km": 16
+          },
+          "pop_within_100km": 238945,
+          "pop_within_200km": 2993342,
+          "major_highway_km": 2,
+          "secondary_highway_km": 32,
+          "corridor_km": 2
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Calatrava Volcanic Field",
+            "country": "Spain",
+            "km": 330,
+            "last_eruption": -3600,
+            "type": "Volcanic field"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Tenerife",
+            "km": 1563,
+            "last_eruption": 1909
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": {
+            "mag": 6,
+            "place": "2 km SW of Alcochete, Portugal",
+            "year": 1909
+          }
+        },
+        "relief": {
+          "elevation_m": 481,
+          "relief_20km_m": 724,
+          "relief_sd_m": 139,
+          "land_fraction": 1,
+          "geomagnetic_lat": 43.4
+        },
+        "climate": {
+          "temp_mean_c": 14.7,
+          "temp_coldest_month_c": 6.3,
+          "temp_warmest_month_c": 25,
+          "temp_min_coldest_c": -5.4,
+          "temp_max_warmest_c": 43.2,
+          "precip_mm": 899,
+          "precip_driest_month_mm": 9,
+          "solar_kwh_m2_day": 4.59,
+          "solar_worst_month_kwh_m2_day": 1.81,
+          "gdd5": 3550,
+          "hdd18": 1819,
+          "temp_monthly_c": [
+            6.3,
+            7.1,
+            9.7,
+            12.5,
+            16.2,
+            21.1,
+            24.6,
+            25,
+            21.6,
+            15.8,
+            9.7,
+            6.6
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 232873,
+          "pop_100km": 1167419,
+          "pop_200km": 7075914
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "pt-porto-city",
+          "name": "Porto (city)",
+          "km": 147,
+          "share": 0.106
+        },
+        {
+          "id": "pt-lisbon-city",
+          "name": "Lisbon (city)",
+          "km": 212,
+          "share": 0.053
+        },
+        {
+          "id": "fr-ile-longue",
+          "name": "Ile Longue SSBN base, Brest",
+          "km": 939,
+          "share": 0.042
+        },
+        {
+          "id": "gb-faslane",
+          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
+          "km": 1782,
+          "share": 0.011
+        },
+        {
+          "id": "fr-brest",
+          "name": "Brest naval base",
+          "km": 948,
+          "share": 0.01
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "The easiest residency door in this group for ordinary Americans [@portugalist2026d7]",
+        "Open land market and abandoned villages to restore",
+        "Mild winters and long season"
+      ],
+      "weaknesses": [
+        "Extreme wildfire exposure [@wikipedia2025ptfires]",
+        "Drying climate [@ipcc2021spm]",
+        "Naturalisation moving to 10 years [@chambers2026ptnationality]",
+        "High modelled famine exposure at 150 Tg [@xia2022si]"
+      ]
+    },
+    {
       "id": "us-co-north-fork",
       "name": "Western Colorado: North Fork Valley (Paonia)",
       "country": "US",
@@ -9587,13 +10318,13 @@
       "lat": 38.87,
       "lon": -107.59,
       "why_considered": "Orchards and organic farming, upwind of the Front Range",
-      "rank": 37,
+      "rank": 38,
       "resilience": 4.26,
       "feasibility": 7.12,
       "overall": 5.51,
       "gated": null,
       "variant_ranks": [
-        37,
+        38,
         38,
         37,
         38,
@@ -9602,7 +10333,7 @@
         26,
         43,
         18,
-        39
+        40
       ],
       "scores": {
         "nuclear_distance": 5.64,
@@ -9766,7 +10497,20 @@
           "solar_worst_month_kwh_m2_day": 2.33,
           "gdd5": 1493,
           "hdd18": 4719,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -7,
+            -5.8,
+            -0.7,
+            3.4,
+            8.6,
+            15.6,
+            19,
+            17.3,
+            12.8,
+            5.5,
+            -0.6,
+            -6.7
+          ],
           "proj_2050_dT_c": 1.9,
           "proj_2050_dT_spread_c": [
             1.8,
@@ -9831,252 +10575,6 @@
       ]
     },
     {
-      "id": "pt-centro",
-      "name": "Central Portugal interior (Cova da Beira, below Serra da Estrela)",
-      "country": "PT",
-      "group": "eu",
-      "lat": 40.14,
-      "lon": -7.5,
-      "why_considered": "Easy residency, cheap land, mild climate",
-      "rank": 38,
-      "resilience": 5.03,
-      "feasibility": 6.03,
-      "overall": 5.51,
-      "gated": null,
-      "variant_ranks": [
-        38,
-        39,
-        35,
-        42,
-        44,
-        31,
-        35,
-        38,
-        22,
-        40
-      ],
-      "scores": {
-        "nuclear_distance": 10,
-        "fallout_upwind": 8.27,
-        "city_distance": 3.88,
-        "isolation": 2.7,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 7,
-        "wildfire": 1,
-        "geomagnetic": 10,
-        "climate_2075": 3,
-        "nuclear_winter_food": 0.35,
-        "water": 6.33,
-        "growing": 7,
-        "hydro": 6.96,
-        "solar": 9.19,
-        "rule_of_law": 4.89,
-        "political_stability": 6,
-        "privacy": 6,
-        "island": 0,
-        "residency": 8,
-        "foreign_land": 9,
-        "land_cost": 5.44,
-        "building": 4,
-        "density_legal": 4,
-        "water_rights": 6,
-        "hydro_permit": 5,
-        "property_rights": 6.89,
-        "tax": 4,
-        "community": 5,
-        "healthcare": 6,
-        "resupply": 7,
-        "firearms": 3
-      },
-      "filled": [
-        "land_cost"
-      ],
-      "facts": {
-        "id": "pt-centro",
-        "country": "PT",
-        "lat": 40.14,
-        "lon": -7.5,
-        "city_500k_km": 147,
-        "pop_within_200km": 7075914,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 330,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 43.4,
-        "relief_20km_m": 724,
-        "precip_mm": 899,
-        "gdd5": 3550,
-        "solar_kwh_m2_day": 4.59,
-        "wind_from_deg": 283,
-        "pop_density": 33.3,
-        "land_cost_usd_acre": null,
-        "researched": {
-          "soil": 4,
-          "wildfire": 1,
-          "flood_landslide": 7,
-          "tsunami": 10,
-          "water": 6,
-          "water_rights": 6,
-          "hydro_permit": 5,
-          "building": 4,
-          "density_legal": 4,
-          "tax": 4,
-          "firearms": 3,
-          "community": 5,
-          "resupply": 7,
-          "healthcare": 6,
-          "climate_2075": 3
-        },
-        "wjp_rule_of_law": 0.67,
-        "wgi_political_stability": 0.7,
-        "ipri_property_rights": 7.102,
-        "nuclear_winter_food_pct": -96.5,
-        "country_scores": {
-          "privacy": 6,
-          "residency": 8,
-          "foreign_land": 9
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "es-rota",
-        "name": "Naval Station Rota (US Aegis destroyers)",
-        "km": 404
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Porto",
-            "country": "Portugal",
-            "population": 1337000,
-            "km": 147
-          },
-          "city_500k": {
-            "name": "Porto",
-            "country": "Portugal",
-            "population": 1337000,
-            "km": 147
-          },
-          "city_100k": {
-            "name": "Coimbra",
-            "country": "Portugal",
-            "population": 106582,
-            "km": 78
-          },
-          "town_10k": {
-            "name": "Covilhã",
-            "country": "Portugal",
-            "population": 24828,
-            "km": 16
-          },
-          "pop_within_100km": 238945,
-          "pop_within_200km": 2993342,
-          "major_highway_km": 2,
-          "secondary_highway_km": 32,
-          "corridor_km": 2
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Calatrava Volcanic Field",
-            "country": "Spain",
-            "km": 330,
-            "last_eruption": -3600,
-            "type": "Volcanic field"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Tenerife",
-            "km": 1563,
-            "last_eruption": 1909
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": {
-            "mag": 6,
-            "place": "2 km SW of Alcochete, Portugal",
-            "year": 1909
-          }
-        },
-        "relief": {
-          "elevation_m": 481,
-          "relief_20km_m": 724,
-          "relief_sd_m": 139,
-          "land_fraction": 1,
-          "geomagnetic_lat": 43.4
-        },
-        "climate": {
-          "temp_mean_c": 14.7,
-          "temp_coldest_month_c": 6.3,
-          "temp_warmest_month_c": 25,
-          "temp_min_coldest_c": -5.4,
-          "temp_max_warmest_c": 43.2,
-          "precip_mm": 899,
-          "precip_driest_month_mm": 9,
-          "solar_kwh_m2_day": 4.59,
-          "solar_worst_month_kwh_m2_day": 1.81,
-          "gdd5": 3550,
-          "hdd18": 1819,
-          "frost_free_months": 6,
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 232873,
-          "pop_100km": 1167419,
-          "pop_200km": 7075914
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "pt-porto-city",
-          "name": "Porto (city)",
-          "km": 147,
-          "share": 0.106
-        },
-        {
-          "id": "pt-lisbon-city",
-          "name": "Lisbon (city)",
-          "km": 212,
-          "share": 0.053
-        },
-        {
-          "id": "fr-ile-longue",
-          "name": "Ile Longue SSBN base, Brest",
-          "km": 939,
-          "share": 0.042
-        },
-        {
-          "id": "gb-faslane",
-          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
-          "km": 1782,
-          "share": 0.011
-        },
-        {
-          "id": "fr-brest",
-          "name": "Brest naval base",
-          "km": 948,
-          "share": 0.01
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "The easiest residency door in this group for ordinary Americans [@portugalist2026d7]",
-        "Open land market and abandoned villages to restore",
-        "Mild winters and long season"
-      ],
-      "weaknesses": [
-        "Extreme wildfire exposure [@wikipedia2025ptfires]",
-        "Drying climate [@ipcc2021spm]",
-        "Naturalisation moving to 10 years [@chambers2026ptnationality]",
-        "High modelled famine exposure at 150 Tg [@xia2022si]"
-      ]
-    },
-    {
       "id": "us-wa-northeast",
       "name": "Northeast Washington (Stevens, Ferry, Pend Oreille)",
       "country": "US",
@@ -10095,7 +10593,7 @@
         40,
         39,
         35,
-        30,
+        29,
         28,
         42,
         29,
@@ -10263,7 +10761,20 @@
           "solar_worst_month_kwh_m2_day": 0.78,
           "gdd5": 1703,
           "hdd18": 4572,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -6.8,
+            -5.5,
+            -0.4,
+            4.7,
+            10.9,
+            14.9,
+            20.4,
+            19.8,
+            13.8,
+            5.6,
+            -1.3,
+            -6.8
+          ],
           "proj_2050_dT_c": 1.23,
           "proj_2050_dT_spread_c": [
             1.11,
@@ -10512,7 +11023,20 @@
           "solar_worst_month_kwh_m2_day": 0.95,
           "gdd5": 1682,
           "hdd18": 5321,
-          "frost_free_months": 3,
+          "temp_monthly_c": [
+            -14.7,
+            -13,
+            -4.4,
+            3.6,
+            10.6,
+            16.5,
+            19.9,
+            18.8,
+            13.9,
+            5.3,
+            -2.5,
+            -10.8
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -10755,7 +11279,20 @@
           "solar_worst_month_kwh_m2_day": 0.77,
           "gdd5": 1143,
           "hdd18": 5710,
-          "frost_free_months": 1,
+          "temp_monthly_c": [
+            -9.5,
+            -8.9,
+            -4.6,
+            0.6,
+            8.2,
+            11.9,
+            16.3,
+            15.6,
+            10.3,
+            2.8,
+            -4.7,
+            -10.4
+          ],
           "proj_2050_dT_c": 1.2,
           "proj_2050_dT_spread_c": [
             1.01,
@@ -11009,7 +11546,20 @@
           "solar_worst_month_kwh_m2_day": 1.23,
           "gdd5": 1013,
           "hdd18": 4131,
-          "frost_free_months": 0,
+          "temp_monthly_c": [
+            12.6,
+            12.5,
+            10.5,
+            7.1,
+            4,
+            1.2,
+            0.6,
+            2.1,
+            4.2,
+            6.1,
+            8.6,
+            11.2
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -11115,7 +11665,7 @@
         "island": 0,
         "residency": 3,
         "foreign_land": 7,
-        "land_cost": 5.44,
+        "land_cost": 5.49,
         "building": 5,
         "density_legal": 6,
         "water_rights": 7,
@@ -11256,7 +11806,20 @@
           "solar_worst_month_kwh_m2_day": 0.19,
           "gdd5": 412,
           "hdd18": 7992,
-          "frost_free_months": 0,
+          "temp_monthly_c": [
+            -16.6,
+            -15.1,
+            -12.7,
+            -4.9,
+            3.4,
+            8.7,
+            10.7,
+            9,
+            3.5,
+            -3.7,
+            -13.7,
+            -16
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -11327,7 +11890,7 @@
       "why_considered": "Clay belt farmland, lakes, very low density",
       "rank": 44,
       "resilience": 5.46,
-      "feasibility": 5.12,
+      "feasibility": 5.13,
       "overall": 5.29,
       "gated": null,
       "variant_ranks": [
@@ -11335,7 +11898,7 @@
         41,
         45,
         44,
-        42,
+        41,
         36,
         42,
         41,
@@ -11365,7 +11928,7 @@
         "island": 0,
         "residency": 3,
         "foreign_land": 7,
-        "land_cost": 5.44,
+        "land_cost": 5.49,
         "building": 3,
         "density_legal": 4,
         "water_rights": 6,
@@ -11506,7 +12069,20 @@
           "solar_worst_month_kwh_m2_day": 0.89,
           "gdd5": 1611,
           "hdd18": 5448,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -14.8,
+            -13.8,
+            -7.3,
+            2,
+            10.2,
+            16,
+            19.1,
+            18,
+            13.7,
+            5.6,
+            -1.6,
+            -9.8
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -11576,7 +12152,7 @@
       "why_considered": "Microclimate valley, homesteading culture",
       "rank": 45,
       "resilience": 5.13,
-      "feasibility": 5.22,
+      "feasibility": 5.23,
       "overall": 5.18,
       "gated": null,
       "variant_ranks": [
@@ -11614,7 +12190,7 @@
         "island": 0,
         "residency": 8,
         "foreign_land": 3,
-        "land_cost": 5.44,
+        "land_cost": 5.49,
         "building": 5,
         "density_legal": 4,
         "water_rights": 6,
@@ -11755,7 +12331,20 @@
           "solar_worst_month_kwh_m2_day": 1.37,
           "gdd5": 1060,
           "hdd18": 4207,
-          "frost_free_months": 0,
+          "temp_monthly_c": [
+            13.4,
+            13.6,
+            10.6,
+            6.6,
+            3.5,
+            0.6,
+            -0.3,
+            1.1,
+            3.3,
+            5.8,
+            8.6,
+            11.5
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -11863,7 +12452,7 @@
         "island": 0,
         "residency": 2,
         "foreign_land": 5,
-        "land_cost": 5.44,
+        "land_cost": 5.49,
         "building": 4,
         "density_legal": 2,
         "water_rights": 7,
@@ -12004,7 +12593,20 @@
           "solar_worst_month_kwh_m2_day": 0.04,
           "gdd5": 956,
           "hdd18": 4970,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -3.8,
+            -3.7,
+            -1.5,
+            3.3,
+            7.6,
+            11.4,
+            14.2,
+            13.4,
+            9.6,
+            4.3,
+            -0.1,
+            -2.5
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -12108,7 +12710,7 @@
         "island": 0,
         "residency": 2,
         "foreign_land": 5,
-        "land_cost": 5.44,
+        "land_cost": 5.49,
         "building": 4,
         "density_legal": 2,
         "water_rights": 7,
@@ -12249,7 +12851,20 @@
           "solar_worst_month_kwh_m2_day": 0.13,
           "gdd5": 597,
           "hdd18": 6004,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -6.5,
+            -6.4,
+            -4.4,
+            -1,
+            3.8,
+            9.3,
+            12.1,
+            11,
+            7.1,
+            1.9,
+            -3,
+            -5.6
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -12354,7 +12969,7 @@
         "island": 3,
         "residency": 2,
         "foreign_land": 9,
-        "land_cost": 5.44,
+        "land_cost": 5.49,
         "building": 6,
         "density_legal": 4,
         "water_rights": 7,
@@ -12491,7 +13106,20 @@
           "solar_worst_month_kwh_m2_day": 0.21,
           "gdd5": 1082,
           "hdd18": 3914,
-          "frost_free_months": 4,
+          "temp_monthly_c": [
+            2.5,
+            2.5,
+            3.7,
+            6.1,
+            8.6,
+            11.3,
+            13.1,
+            12.6,
+            10.8,
+            7.9,
+            5,
+            3.1
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -12735,7 +13363,20 @@
           "solar_worst_month_kwh_m2_day": 1.01,
           "gdd5": 1165,
           "hdd18": 4711,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -5,
+            -4.3,
+            -0.3,
+            4.7,
+            9.1,
+            13.2,
+            14.8,
+            14.6,
+            10.2,
+            6.1,
+            1.1,
+            -3.5
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -12840,7 +13481,7 @@
         "island": 10,
         "residency": 1,
         "foreign_land": 4,
-        "land_cost": 5.44,
+        "land_cost": 5.49,
         "building": 5,
         "density_legal": 4,
         "water_rights": 7,
@@ -12982,7 +13623,20 @@
           "solar_worst_month_kwh_m2_day": 0.02,
           "gdd5": 77,
           "hdd18": 7069,
-          "frost_free_months": 0,
+          "temp_monthly_c": [
+            -6.7,
+            -6.4,
+            -5.7,
+            -3.4,
+            -0.6,
+            4.8,
+            6.8,
+            5.7,
+            2.5,
+            -1.8,
+            -5.2,
+            -6.5
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -13088,7 +13742,7 @@
         "island": 10,
         "residency": 1,
         "foreign_land": 3,
-        "land_cost": 5.44,
+        "land_cost": 5.49,
         "building": 5,
         "density_legal": 3,
         "water_rights": 5,
@@ -13229,7 +13883,20 @@
           "solar_worst_month_kwh_m2_day": 0.08,
           "gdd5": 954,
           "hdd18": 3796,
-          "frost_free_months": 6,
+          "temp_monthly_c": [
+            5.2,
+            4.9,
+            5.1,
+            6.1,
+            7.3,
+            9.3,
+            10.9,
+            11.2,
+            10.3,
+            8.5,
+            6.7,
+            5.7
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -13334,7 +14001,7 @@
         "island": 0,
         "residency": 2,
         "foreign_land": 2,
-        "land_cost": 5.44,
+        "land_cost": 5.49,
         "building": 3,
         "density_legal": 1,
         "water_rights": 4,
@@ -13476,7 +14143,20 @@
           "solar_worst_month_kwh_m2_day": 1.23,
           "gdd5": 1070,
           "hdd18": 4945,
-          "frost_free_months": 2,
+          "temp_monthly_c": [
+            -5.8,
+            -5.3,
+            -1,
+            4.1,
+            8.4,
+            12.7,
+            14.3,
+            13.9,
+            9.8,
+            5.8,
+            0.4,
+            -4.3
+          ],
           "proj_2050_dT_c": null,
           "proj_2050_dT_spread_c": null,
           "proj_2050_dP_pct": null,
@@ -13538,7 +14218,7 @@
     "primary": "us-mo-ozarks",
     "backups": [
       "uy-sierras",
-      "au-nsw-new-england"
+      "nz-west-coast"
     ]
   }
 }

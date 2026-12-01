@@ -240,6 +240,18 @@
     "note": "License classes, question counts (35, 35, 50) and the 10-year license term."
   },
   {
+    "key": "ashenhurst2017saferooms",
+    "title": "Design guidance for building safe rooms",
+    "authors": "Ashenhurst, S.",
+    "publisher": "The Construction Specifier",
+    "date": "2017-11-20",
+    "url": "https://www.constructionspecifier.com/?p=48769",
+    "doi": null,
+    "type": "news",
+    "accessed": "2026-11-30",
+    "note": "Trade magazine. Community safe rooms differ widely in cost, but single-use safe rooms tend to range from 150 to 240 USD/ft2; in 2008 accepted safe rooms ran 700 to 32,000 ft2 at an average construction cost of 188 USD/ft2; an 8 x 8 ft residential safe room can be built for under 10,000 USD (citing FEMA)."
+  },
+  {
     "key": "asicminervalue2026a16xp",
     "title": "Canaan Avalon A16XP-300T",
     "authors": "ASIC Miner Value",
@@ -502,6 +514,54 @@
     "type": "dataset",
     "accessed": "2026-11-30",
     "note": "US city average retail prices, October 2026: eggs grade A large USD 2.320/dozen (USD 3.488 in September 2025); field-grown tomatoes USD 2.084/lb; white potatoes USD 0.990/lb."
+  },
+  {
+    "key": "bls2026cpiu",
+    "title": "Consumer Price Index for All Urban Consumers: All Items, US City Average (CUUR0000SA0)",
+    "authors": "US Bureau of Labor Statistics",
+    "publisher": "US Bureau of Labor Statistics",
+    "date": "2026-11",
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Not seasonally adjusted, 1982-84 = 100. 2019 average 255.657; October 2026 337.511. Used to bring a 2019 contract operator price to 2026."
+  },
+  {
+    "key": "bls2026ppischool",
+    "title": "Producer Price Index by Industry: New School Building Construction (PCU236222236222)",
+    "authors": "US Bureau of Labor Statistics",
+    "publisher": "US Bureau of Labor Statistics",
+    "date": "2026-11",
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/PCU236222236222",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Not seasonally adjusted. 2017 average 153.850; 2021 average 180.413; October 2026 246.556 (preliminary). Used to bring 2017 and 2021 safe room costs to 2026."
+  },
+  {
+    "key": "bls2026ppistone",
+    "title": "Producer Price Index by Commodity: Nonmetallic Mineral Products: Construction Sand, Gravel, and Crushed Stone (WPU1321)",
+    "authors": "US Bureau of Labor Statistics",
+    "publisher": "US Bureau of Labor Statistics",
+    "date": "2026-11",
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/WPU1321",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Not seasonally adjusted. August 2022 426.326; January 2025 520.421; October 2026 562.372 (preliminary, revisable for four months). Used to bring a 2022 gravel price to 2026."
+  },
+  {
+    "key": "bls2026ppiwarehouse",
+    "title": "Producer Price Index by Industry: New Warehouse Building Construction (PCU236221236221)",
+    "authors": "US Bureau of Labor Statistics",
+    "publisher": "US Bureau of Labor Statistics",
+    "date": "2026-11",
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/PCU236221236221",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Not seasonally adjusted. 2021 average 174.364; August 2022 230.562; October 2022 235.889; October 2026 250.628 (preliminary, revisable for four months). Used to bring a 2022 post-frame building price to 2026."
   },
   {
     "key": "bls2026telework",
@@ -1080,6 +1140,18 @@
     "note": "DOT 4B, 4BA, 4BW, 4E cylinders: 5-year hydrostatic baseline, 12-year volumetric option for coated cylinders in non-corrosive service, 5-year external visual alternative for LP-gas."
   },
   {
+    "key": "cullen2008pasture",
+    "title": "Simulating pasture growth rates in Australian and New Zealand grazing systems",
+    "authors": "Cullen, B. R.; Eckard, R. J.; Callow, M. N.; Johnson, I. R.; Chapman, D. F.; Rawnsley, R. P.; Garcia, S. C.; White, T.; Snow, V. O.",
+    "publisher": "Australian Journal of Agricultural Research 59, 761-768",
+    "date": "2008",
+    "url": "https://era.dpi.qld.gov.au/id/eprint/1068/1/CullenSimulatingPasture.pdf",
+    "doi": "10.1071/AR07371",
+    "type": "paper",
+    "accessed": "2026-11-30",
+    "note": "DairyMod and SGS Pasture Model tested against measured growth rates from ten experiments at eight sites, cool temperate to subtropical. Table 2, minimum temperature for photosynthesis/respiration: perennial ryegrass cv. Victorian (winter-dormant, dryland) 5 C; cv. GR Impact (winter-active) 3.5 C; annual ryegrass 1 C; optimum 20 C in all."
+  },
+  {
     "key": "darksky2025luminaires",
     "title": "DarkSky Approved Luminaires program packet (V3)",
     "authors": "DarkSky International",
@@ -1222,6 +1294,18 @@
     "type": "report",
     "accessed": "2026-11-30",
     "note": "Modeled savings of the 2024 over the 2021 IECC by climate zone (zone 6: 13.23 percent site, zone 7: 13.84, zone 8: 14.29) and 2021-IECC site EUIs; documents the ceiling rollback to R-49 and 2.5 ACH50 in zones 6 to 8."
+  },
+  {
+    "key": "doe2026pvbenchmarks",
+    "title": "Solar Photovoltaic System Cost Benchmarks",
+    "authors": "US Department of Energy; Lawrence Berkeley National Laboratory; National Laboratory of the Rockies; Sandia National Laboratories",
+    "publisher": "US Department of Energy",
+    "date": "2026-09-02",
+    "url": "https://www.energy.gov/eere/solar/solar-photovoltaic-system-cost-benchmarks",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "2025Q1 benchmarks in 2024 USD. Residential 8 kWdc PV only: minimum sustainable price 2.78, modeled market price 2.95 USD/Wdc, O&M 34 USD/kWdc-yr. With a 13.5 kWh battery and 5 kW battery inverter: 4.33 and 4.59 USD/Wdc, O&M 64. Commercial 250 kWdc PV only 1.95 and 1.98; with 250 kWh 2.96 and 2.98. Tariffs count in the market price, not the sustainable price; subsidies excluded. Commercial system detail: the text and Figure 2 caption give 500 kWh of storage (two pad-mounted 250 kWh cabinets, each with a 62.5 kWac bidirectional inverter, 4-hour discharge, domestic content); Figure 2 puts the delivered ESS at 697 USD/kWdc (MMP) of 2,980. Residential Figure 3: ESS 689 USD/kWdc of 4,590."
   },
   {
     "key": "doulton2026catalog",
@@ -1752,6 +1836,18 @@
     "note": "Also opened Production_Crops_Livestock_E_Oceania.zip. Yield (kg/ha) 2019-2024 for Norway, Sweden and Finland (flag A, official figures reported by the countries) and New Zealand (grains official; most horticultural rows flag E, FAO estimates)."
   },
   {
+    "key": "fda2020eua",
+    "title": "FDA Takes Key Action in Fight Against COVID-19 By Issuing Emergency Use Authorization for First COVID-19 Vaccine",
+    "authors": "US Food and Drug Administration",
+    "publisher": "US Food and Drug Administration (GovDelivery bulletin)",
+    "date": "2020-12-11",
+    "url": "https://content.govdelivery.com/accounts/USFDA/bulletins/2b0c525",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "The first US emergency use authorization of a COVID-19 vaccine (Pfizer-BioNTech, ages 16 and up), issued 2020-12-11. The fda.gov copy of the release returned 404; this is the agency's own e-mail bulletin."
+  },
+  {
     "key": "fed2026h10",
     "title": "H.10 Foreign Exchange Rates (Weekly), release of November 23, 2026",
     "authors": "Board of Governors of the Federal Reserve System",
@@ -1762,6 +1858,18 @@
     "type": "dataset",
     "accessed": "2026-11-30",
     "note": "Noon buying rates in New York, 2026-11-16 to 2026-11-20. AUD, NZD and GBP are quoted as USD per unit and were inverted; CAD, NOK and SEK are quoted per USD. GBP: 1.3185, 1.3217, 1.3151, 1.3114 and 1.3104 USD."
+  },
+  {
+    "key": "fema2014p320",
+    "title": "Taking Shelter from the Storm: Building a Safe Room for Your Home or Small Business (FEMA P-320, fourth edition)",
+    "authors": "Federal Emergency Management Agency",
+    "publisher": "Federal Emergency Management Agency",
+    "date": "2014-12",
+    "url": "https://www.weather.gov/media/bis/FEMA_P-320_2014_508.pdf",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Section 3.10: a safe room built with a new home costs about 8,000 to 9,500 USD for 8 x 8 ft and 14,000 to 17,000 for 14 x 14 ft, in 2013 dollars; retrofits cost more; small prefabricated units from about 3,000. Designs meet ICC 500. The December 2024 sixth edition at fema.gov returned HTTP 403 and was not opened."
   },
   {
     "key": "fema2022planning",
@@ -1786,6 +1894,18 @@
     "type": "government",
     "accessed": "2026-11-30",
     "note": "2024 IRC and IBC seismic design category maps (from the USGS 2018 NSHM and ASCE/SEI 7-22) for the conterminous US and Alaska, with the IRC SDS thresholds for categories A to E. Regional SDCs in this research were read by eye from the maps."
+  },
+  {
+    "key": "fema2026saferoomfaq",
+    "title": "Frequently Asked Questions About Building Science (safe rooms)",
+    "authors": "FEMA",
+    "publisher": "Federal Emergency Management Agency",
+    "date": "2026-04-15",
+    "url": "https://web.archive.org/web/20260415081349/https://www.fema.gov/emergency-managers/risk-management/building-science/faq?page=2",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "fema.gov returns HTTP 403 to automated access; read through the Internet Archive capture of 2026-04-15. New-home safe room built to FEMA P-320: basic cost (materials, labor, contingency) about 9,400 to 13,100 USD for 8 x 8 ft and 18,900 to 25,500 for 14 x 14 ft, excluding the door assembly; tested residential safe room doors 2,500 to 3,200 (2021); prefabricated units 5,000 to 6,000. Tornado community safe rooms: 5 ft2 per standing or seated occupant, 10 for a wheelchair, 30 for a bed or stretcher; residential tornado safe rooms 3 ft2 in one- and two-family dwellings."
   },
   {
     "key": "fhb2019clt",
@@ -1834,6 +1954,18 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Driveway gravel about USD 50 to 100 per cubic yard delivered and spread; most gravel driveways 8 to 12 inches deep, ideally 12 in three 4-inch layers; base stone USD 15 to 25 per cubic yard, materials only; a stabilized base adds USD 3 to 7 per square foot."
+  },
+  {
+    "key": "fixr2022polebarn",
+    "title": "Cost to Build a Pole Barn",
+    "authors": "Graham, A.",
+    "publisher": "Fixr",
+    "date": "2022-10-13",
+    "url": "https://www.fixr.com/costs/pole-barn",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Post-frame pole barn 20 to 60 USD/ft2 with labor; modular 20 to 25; metal 15 to 25; national average 72,000 USD for 1,600 ft2 with wood walls."
   },
   {
     "key": "fixr2025chimney",
@@ -1918,6 +2050,18 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "A main water line, from the street to a house, costs USD 75 to 225 a foot installed, most paying 100 to 200; trenchless 75 to 150 a foot; digging and backfilling a trench 175 to 225 a foot, the method typically used for new installations. Lines lie at least 1 ft deep, 2 to 3 ft depending on soil and climate."
+  },
+  {
+    "key": "fixr2026ductless",
+    "title": "Ductless Heat Pump Cost",
+    "authors": "Fixr",
+    "publisher": "Fixr",
+    "date": "2026-11-23",
+    "url": "https://www.fixr.com/costs/ductless-heat-pump",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Average installed cost 4,400 USD, most projects 2,000 to 8,000; first zone 2,000 to 5,000, each added zone 2,000 to 3,000."
   },
   {
     "key": "fixr2026oilboiler",
@@ -2712,6 +2856,18 @@
     "note": "Abstract read via the OpenAlex record (publisher PDF blocked automated access): organic, local Nordic food vision using 0.21 ha of arable land per diet per year; meat down 81%."
   },
   {
+    "key": "kcur2025alphagal",
+    "title": "Missouri ticks are causing a red-meat allergy: What to know about alpha-gal syndrome",
+    "authors": "Smith, R.",
+    "publisher": "KCUR (Kansas City Public Radio)",
+    "date": "2025-11-05",
+    "url": "https://www.kcur.org/environment-agriculture/2025-11-05/missouri-ticks-are-causing-a-red-meat-allergy-what-to-know-about-alpha-gal-syndrome",
+    "doi": null,
+    "type": "news",
+    "accessed": "2026-11-30",
+    "note": "The lone star tick is the most common tick in Missouri. CDC counts at least 450,000 people in the US with alpha-gal syndrome; reactions are delayed 2 to 10 hours and can come from mammal meat and, for some, dairy, lard or gelatin."
+  },
+  {
     "key": "kearny1987nwss",
     "title": "Nuclear War Survival Skills (Updated and Expanded 1987 Edition)",
     "authors": "Kearny, Cresson H.",
@@ -3012,6 +3168,18 @@
     "note": "Read 2026-11-30: hashprice USD 25.91/PH/day, network hashrate 1002.39 EH/s, projected difficulty 145.09 T, BTC USD 59,795. The ASIC price index values did not load for automated reading (also checked https://hashrateindex.com/rigs)."
   },
   {
+    "key": "macrumors2025tsatellite",
+    "title": "T-Mobile's Starlink-Powered T-Satellite Service Officially Launches",
+    "authors": "MacRumors staff",
+    "publisher": "MacRumors",
+    "date": "2025-07-23",
+    "url": "https://www.macrumors.com/2025/07/23/t-mobile-starlink-launch/",
+    "doi": null,
+    "type": "news",
+    "accessed": "2026-11-30",
+    "note": "T-Satellite left beta on 2025-07-23; it uses over 650 Starlink satellites for texting (iMessage and SMS, no data at launch) from more than 600 phone models, and is open to AT&T and Verizon customers."
+  },
+  {
     "key": "maday2023bobvila",
     "title": "How Much Does Well Drilling Cost?",
     "authors": "Maday, R.",
@@ -3060,6 +3228,30 @@
     "note": "Removes the schedule method; reference-building R-values by climate zone (roof 6.6, wall 1.6, floors 2.5 to 3.0, slab 1.5 to 1.7, windows 0.46 to 0.50); minimums roof 2.6, wall 1.0, floor 1.3; climate zones by territorial authority. Fifth edition usable for consents submitted before 2026-11-27."
   },
   {
+    "key": "mdc2019bears",
+    "title": "MDC holds black bear open house at Powder Valley Nature Center July 30",
+    "authors": "Missouri Department of Conservation",
+    "publisher": "Missouri Department of Conservation",
+    "date": "2019-07",
+    "url": "https://mdc.mo.gov/node/239113",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "New MDC research estimates 540 to 840 black bears in Missouri, up from 350 in a 2012 study; bears are no longer confined to the remote Ozarks."
+  },
+  {
+    "key": "mdc2026coolseason",
+    "title": "Cool-Season Grasslands",
+    "authors": "Missouri Department of Conservation",
+    "publisher": "Missouri Department of Conservation",
+    "date": "2026",
+    "url": "https://mdc.mo.gov/your-property/improve-your-property/habitat-management/grassland-management/cool-season-grasslands",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Cool-season grasses start growing early in spring when soil temperatures reach 40 F, slow or go dormant in summer when soil reaches 78 F, grow again as soils cool in late summer and fall, and go dormant in the cold winter months."
+  },
+  {
     "key": "mdh2024hometreatment",
     "title": "Home Water Treatment",
     "authors": "Minnesota Department of Health, Environmental Health Division",
@@ -3084,6 +3276,42 @@
     "note": "Secure poultry and livestock in a predator-proof pen protected by electric fencing or guard animals."
   },
   {
+    "key": "mdnr2020contractoperator",
+    "title": "Contract Operator Agreement (PUB2833)",
+    "authors": "Missouri Department of Natural Resources",
+    "publisher": "Missouri Department of Natural Resources",
+    "date": "2020-03-01",
+    "url": "https://dnr.mo.gov/print/document-search/pub2833",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Owners must have a certified chief operator, employed, contracted or volunteer; a contract operator agreement must give the visit frequency, the minimum emergency response time and the operator's certification (10 CSR 60-14.010(4)(F)). The sample agreement has the operator collect and submit the monthly bacteriological samples. No prices."
+  },
+  {
+    "key": "mdnr2023primacyfee",
+    "title": "The Drinking Water Primacy Fee: What Does the Fee Do for You? (PUB2229)",
+    "authors": "Missouri Department of Natural Resources",
+    "publisher": "Missouri Department of Natural Resources",
+    "date": "2023-02-27",
+    "url": "https://dnr.mo.gov/print/document-search/pub2229",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "The primacy fee funds testing for drinking water contaminants, inspections, compliance and technical assistance; the Department of Health and Senior Services receives part of it for the State Public Health Laboratory's bacteriological testing of water systems, which costs systems much less than the open market; vulnerability assessments cut required monitoring by about 75 percent."
+  },
+  {
+    "key": "mdnr2026pwsfees",
+    "title": "Public Drinking Water Fee Structure",
+    "authors": "Missouri Department of Natural Resources",
+    "publisher": "Missouri Department of Natural Resources",
+    "date": "2026",
+    "url": "https://dnr.mo.gov/water/business-industry-other-entities/fees/public-drinking",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Fees in 10 CSR 60-16, effective 2022-01-01. Primacy fee per connection (meters up to 1 inch): 50 USD minimum for 1 to 10 connections, 5.28 per connection for 11 to 10,000. Laboratory services and program administration fee: transient 150; groundwater up to 7,599 connections 300; groundwater 7,600 or more 500; surface water 750 (a year). Operator certification: application and exam 50, three-year renewal 60, reciprocity 75."
+  },
+  {
     "key": "mdnr2026waterwells",
     "title": "Water Well (layer 1 of the water wells map service): Missouri water well construction records",
     "authors": "Missouri Department of Natural Resources, Missouri Geological Survey",
@@ -3094,6 +3322,18 @@
     "type": "dataset",
     "accessed": "2026-11-30",
     "note": "Queried 2026-11-30 for domestic wells (well type Domestic) inside the Ozark, Douglas and Howell county boundaries from the department's county boundary service, depth fields only: 9,078 records, 8,933 with a total depth. All of them: total depth median 350 ft, quartiles 280 and 430. Wells completed 2010 or later (2,702 with a depth): median 370 ft, quartiles 306 and 446; casing length median 105 ft, quartiles 84 and 147 (1,412 records); static water level median 160 ft, quartiles 102 and 220; casing steel in 1,379 of the 1,411 records naming a material, plastic in 31. Many locations are only to a section centre, so a few wells near a county line may fall in the neighbouring county."
+  },
+  {
+    "key": "mell2017ems",
+    "title": "Emergency Medical Services Response Times in Rural, Suburban, and Urban Areas",
+    "authors": "Mell, H. K.; Mumma, S. N.; Hiestand, B.; Carr, B. G.; Holland, T.; Stopyra, J.",
+    "publisher": "JAMA Surgery 152(10):983-984",
+    "date": "2017-10",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5831456",
+    "doi": "10.1001/jamasurg.2017.2230",
+    "type": "paper",
+    "accessed": "2026-11-30",
+    "note": "1.8 million 911 encounters from 485 US EMS agencies in 2015. Call to arrival: median 6 minutes urban and suburban, 13 (IQR 8 to 19) rural, 90th percentile 26 rural."
   },
   {
     "key": "mempool2026difficulty",
@@ -3372,6 +3612,42 @@
     "note": "Open-hardware laptop: EUR 1,299 assembled plus a required CPU module (RK3588 16 GB +EUR 450, QCS6490 8 GB +EUR 300); 8 x 18650 LiFePO4 cells, 12 Ah at 3.2 V, about 5 h runtime."
   },
   {
+    "key": "mo2019csr6014",
+    "title": "10 CSR 60-14, Operator Certification",
+    "authors": "Missouri Safe Drinking Water Commission",
+    "publisher": "Missouri Secretary of State, Code of State Regulations",
+    "date": "2019-01-29",
+    "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/10csr/10c60-14.pdf",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-11-30",
+    "note": "14.010(4): the owner places each treatment facility and distribution system under the responsible charge of a certified chief operator with a certificate at or above the system classification; a contract operator under a written agreement may serve."
+  },
+  {
+    "key": "mo2019csr604",
+    "title": "10 CSR 60-4, Contaminant Levels and Monitoring (including 10 CSR 60-4.055 Disinfection Requirements)",
+    "authors": "Missouri Safe Drinking Water Commission",
+    "publisher": "Missouri Secretary of State, Code of State Regulations",
+    "date": "2019-01-29",
+    "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/10csr/10c60-4.pdf",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-11-30",
+    "note": "4.055 applies to public water systems the department has required to disinfect; sources under the direct influence of surface water must meet contact time and removal credits; only free chlorine or chloramines are accepted as the disinfectant entering distribution, at least 0.5 mg/L free chlorine or 1.0 chloramines; 0.2 mg/L residual in the distribution system."
+  },
+  {
+    "key": "modhss2026ticks",
+    "title": "Tickborne Disease",
+    "authors": "Missouri Department of Health and Senior Services",
+    "publisher": "Missouri Department of Health and Senior Services",
+    "date": "2026-11",
+    "url": "https://health.mo.gov/conditions-diseases/communicable-diseases/tickborne-disease",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Undated page, seen 2026-11-30. Reported in Missouri: Rocky Mountain spotted fever, ehrlichiosis, tularemia, Heartland virus, Bourbon virus, Lyme or a Lyme-like disease and southern tick-associated rash illness; tick bites can also cause alpha-gal syndrome. Advises DEET on skin, permethrin on clothing and prompt removal."
+  },
+  {
     "key": "moe2026nzallowance",
     "title": "Allowances for families who homeschool",
     "authors": null,
@@ -3396,6 +3672,30 @@
     "note": "Certificate of exemption required; child taught 'as well as and as regularly as' at school."
   },
   {
+    "key": "mopsc2019carriageoaks",
+    "title": "Surrebuttal testimony of Carl Richard Mills, File No. WA-2018-0370 (Carriage Oaks Estates water system, Stone County)",
+    "authors": "Mills, C. R.",
+    "publisher": "Missouri Public Service Commission (EFIS)",
+    "date": "2019-04-09",
+    "url": "https://efis.psc.mo.gov/Document/Display/148540",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "A small Ozarks subdivision's certificate case. The contract operator (Ozarks Clean Water) proposed 4,980 USD a year to manage and maintain both the water and sewer systems, about half (2,490) attributable to the water; the Commission staff's operations and maintenance cost was 2,277. An attached operator proposal includes two visits a month to the well, a monthly water sample to the lab and reports to the Department of Natural Resources."
+  },
+  {
+    "key": "morev2026netmetering",
+    "title": "Section 386.890 RSMo, Net Metering and Easy Connection Act",
+    "authors": "Missouri General Assembly",
+    "publisher": "Missouri Revisor of Statutes",
+    "date": "2022",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=386.890",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-11-30",
+    "note": "Text as amended through 2022 (L. 2007 S.B. 54, A.L. 2018, A.L. 2022). Every retail electric supplier, rural electric cooperatives included, must offer net metering to customer-generators of up to 100 kW, first come first served to 5 percent of its peak load; credits expire after 12 months; simple contracts for systems of 10 kW or less."
+  },
+  {
     "key": "morrison2026strawbale",
     "title": "How Much Will It Cost?",
     "authors": "Morrison, Andrew",
@@ -3418,6 +3718,54 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Maintenance water intake 2 to 3 times dry matter intake, generally 1.5 to 3.3 L/day; lactation raises it to 4 to 5 times dry matter intake."
+  },
+  {
+    "key": "mu2024stockpile",
+    "title": "Stockpile tall fescue to save on labor, cost and time",
+    "authors": "University of Missouri Extension",
+    "publisher": "University of Missouri Extension",
+    "date": "2024-08-13",
+    "url": "https://extension.missouri.edu/news/stockpile-tall-fescue-to-save-on-labor-cost-and-time",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Fescue is Missouri's main forage; stockpile from mid-August and graze from December; one acre of stockpiled fescue feeds a 1,200 lb cow for 60 days or more."
+  },
+  {
+    "key": "mu2024winterfeeding",
+    "title": "Three steps to prepare for winter feeding of livestock",
+    "authors": "University of Missouri Extension",
+    "publisher": "University of Missouri Extension",
+    "date": "2024-11-25",
+    "url": "https://extension.missouri.edu/news/three-steps-to-prepare-for-winter-feeding-of-livestock",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Worked example feeds hay from January 1 to April 10, 99 days; stockpiled fescue pasture makes excellent winter feed in Missouri; 20 percent waste allowance; goats and sheep eat a little more than 3 percent of body weight in dry matter."
+  },
+  {
+    "key": "mu2025nuts",
+    "title": "Mizzou's Agroforestry Center is nuts for the holidays",
+    "authors": "University of Missouri",
+    "publisher": "University of Missouri (Show Me Mizzou)",
+    "date": "2025-12-17",
+    "url": "https://showme.missouri.edu/2025/mizzous-agroforestry-center-is-nuts-for-the-holidays",
+    "doi": null,
+    "type": "news",
+    "accessed": "2026-11-30",
+    "note": "Chestnuts, black walnuts, pecans and hazelnuts are grown and improved by the University of Missouri Center for Agroforestry, whose aim is a regional tree nut industry for Missouri."
+  },
+  {
+    "key": "muext2017saferooms",
+    "title": "Storm Shelters and Safe Rooms (EMW1025)",
+    "authors": "University of Missouri Extension",
+    "publisher": "University of Missouri Extension",
+    "date": "2017-05",
+    "url": "https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pub/pdf/commdm/emw1025.pdf",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-11-30",
+    "note": "All of Missouri is in Wind Zone IV (gusts can exceed 250 mph), with 5 to 15 recorded tornadoes per 2,470 square miles over much of the state, which warrants a shelter as the preferred protection. Date is the PDF file date."
   },
   {
     "key": "muller2020landcare",
@@ -3540,6 +3888,30 @@
     "note": "Module prices seen 2026-11: LONGi, Canadian Solar TOPCon, Mission, REC, JA Solar."
   },
   {
+    "key": "ncei2026springfieldmonthly",
+    "title": "U.S. Climate Normals 1991-2020, monthly mean temperature, Springfield, MO (USW00013995)",
+    "authors": "NOAA National Centers for Environmental Information",
+    "publisher": "NOAA National Centers for Environmental Information",
+    "date": "2021",
+    "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00013995&dataTypes=MLY-TAVG-NORMAL&format=json",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "MLY-TAVG-NORMAL, F: Jan 34.3, Feb 38.7, Mar 47.6, Apr 57.0, May 66.0, Jun 74.9, Jul 79.2, Aug 78.2, Sep 70.3, Oct 58.6, Nov 46.7, Dec 37.4 (in C: 1.3, 3.7, 8.7, 13.9, 18.9, 23.8, 26.2, 25.7, 21.3, 14.8, 8.2, 3.0)."
+  },
+  {
+    "key": "ncei2026springfieldnormals",
+    "title": "U.S. Climate Normals 1991-2020, annual heating and cooling degree days, Springfield, MO (USW00013995)",
+    "authors": "NOAA National Centers for Environmental Information",
+    "publisher": "NOAA National Centers for Environmental Information",
+    "date": "2021",
+    "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00013995&dataTypes=ANN-CLDD-NORMAL,ANN-HTDD-NORMAL&format=json",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Annual normals, base 65 F: 4,277.3 heating degree days and 1,539.9 cooling degree days (2,376 and 855 in degrees C). Springfield is the nearest first-order station to the Ozarks region, about 100 km north."
+  },
+  {
     "key": "nces2024table20810",
     "title": "Table 208.10. Public elementary and secondary pupil/teacher ratios, by selected school and teacher characteristics: Selected years, fall 1990 through fall 2022",
     "authors": null,
@@ -3574,6 +3946,18 @@
     "type": "law",
     "accessed": "2026-11-30",
     "note": "Applies to transformers with high-side wye-grounded windings above 200 kV; benchmark 8 V/km and supplemental 12 V/km peak geoelectric fields. Adoption date not stated in the text opened; date given is the access date."
+  },
+  {
+    "key": "nerc2026gannon",
+    "title": "May 2024 Geomagnetic Disturbance Event Review",
+    "authors": "North American Electric Reliability Corporation",
+    "publisher": "North American Electric Reliability Corporation (staff report)",
+    "date": "2026-01",
+    "url": "https://www.nerc.com/globalassets/programs/rapa/gmd/reference-documents/may-2024-gmd-event-review.pdf",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-11-30",
+    "note": "May 10-12, 2024, the largest geomagnetic disturbance in over two decades, G3 to G5. The bulk power system remained stable; isolated transformer alarms and protective trips; no transformer outages attributed to GIC were reported, and one GIC-related outage (a failed surge arrester, 14.6 hours)."
   },
   {
     "key": "nfpa2017hiz",
@@ -3646,6 +4030,18 @@
     "type": "dataset",
     "accessed": "2026-11-30",
     "note": "System price 2.68 USD/Wdc (2023), 30-year life, 0.7 percent/yr baseline degradation, fixed O&M 30 USD/kWdc-yr."
+  },
+  {
+    "key": "nlr2025atbcombattery",
+    "title": "Commercial Battery Storage: 2025 Annual Technology Baseline",
+    "authors": "National Laboratory of the Rockies",
+    "publisher": "National Laboratory of the Rockies (formerly NREL)",
+    "date": "2025",
+    "url": "https://atb.nlr.gov/electricity/2025/commercial_battery_storage",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Figure 1 (read from the image): overnight capital cost of a 1 MW, 4-hour commercial battery for 2024, 403 USD/kWh in 2023 dollars: LFP battery cabinets 204, bidirectional inverter 25, SBOS 5, EBOS 59, installation labor 2, permitting and interconnection 4, sales tax 17, contingency 15, EPC overhead 49, profit 23. LFP cells; fixed O&M 4 percent of capital cost a year; 85 percent round trip; 15-year life; about one cycle a day."
   },
   {
     "key": "nlr2026pvwatts",
@@ -4272,6 +4668,18 @@
     "note": "Abstract read via the OpenAlex record: organic yields 19.2% (+/-3.7%) lower than conventional across 115 studies; 9% and 8% lower with multi-cropping and rotations."
   },
   {
+    "key": "poolweb2026stenner",
+    "title": "Stenner 45MHP10 adjustable chemical feed pumps and pump-and-tank packages",
+    "authors": "Poolweb",
+    "publisher": "Poolweb",
+    "date": "2026-11",
+    "url": "https://www.poolweb.com/search/suggest.json?q=45mhp10&resources[type]=product&resources[limit]=10",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Seen 2026-11-30 through the store's search API. 45MHP10 adjustable pump (100 psi, 10 gallons a day, 120 V) 481.65 to 529.14 USD by tubing; with a 7.5 gallon tank 692.14; with a 15 gallon tank 779.36; with a 30 gallon tank 961.19 (220 V) to 974.79."
+  },
+  {
     "key": "powerflex2026catalog",
     "title": "Powerflex Fence online catalog (hi-tensile wire, electric netting, energizers, woven wire, T-posts, insulators)",
     "authors": "Powerflex Fence",
@@ -4402,6 +4810,42 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Librem 14 at USD 1,799 (i7-10710U, 16 GB, 500 GB). The product page (https://puri.sm/products/librem-14/) describes PureBoot tamper detection with the Librem Key."
+  },
+  {
+    "key": "pvmag2026accupower",
+    "title": "Austria's Accupower launches residential sodium-ion battery",
+    "authors": "Sánchez Molina, P.",
+    "publisher": "pv magazine",
+    "date": "2026-03-03",
+    "url": "https://www.pv-magazine.com/2026/03/03/austrias-accupower-launches-residential-sodium-ion-battery/",
+    "doi": null,
+    "type": "news",
+    "accessed": "2026-11-30",
+    "note": "Natec Home: 7.68 kWh, 3.8 kW, reference price 3,990 EUR (4,625 USD); operates -30 to 50 C, about 90 percent of nominal performance below zero; 8,000 cycles to 80 percent, 20 to 25 years claimed."
+  },
+  {
+    "key": "pvmag2026auroracell",
+    "title": "AuroraCell launches 9.7 kWh sodium-ion chromium oxide residential battery",
+    "authors": "Bellini, E.",
+    "publisher": "pv magazine",
+    "date": "2026-10-07",
+    "url": "https://www.pv-magazine.com/2026/10/07/auroracell-launches-9-7-kwh-sodium-ion-chromium-oxide-residential-battery/",
+    "doi": null,
+    "type": "news",
+    "accessed": "2026-11-30",
+    "note": "48 V sodium-ion NCO pack, 9.744 kWh, 20,000 cycles at 100 percent depth claimed, 20-year warranty; charge 0 to 60 C, discharge -40 to 60 C; UL9540A listed among certifications; compatible with Victron, Schneider, SMA and other 48 V inverters. No price given."
+  },
+  {
+    "key": "pvmag2026unigrid",
+    "title": "Unigrid unveils sodium-ion residential energy storage systems",
+    "authors": "Zientara, B.",
+    "publisher": "pv magazine",
+    "date": "2026-07-08",
+    "url": "https://www.pv-magazine.com/2026/07/08/unigrid-unveils-sodium-ion-residential-energy-storage-systems/",
+    "doi": null,
+    "type": "news",
+    "accessed": "2026-11-30",
+    "note": "Na+Casa: 9.25 kWh usable, NaCrO2 cathode, 10,000 cycles at 100 percent depth claimed; first European installs, US launch expected by end of 2026; priced to compete with lithium-ion (no figure)."
   },
   {
     "key": "qcsupply2026fencing",
@@ -5304,6 +5748,18 @@
     "note": "740 W of PV with a 12 or 24 V motor; about 1 to 5 gpm depending on cylinder; replaced by the Inline Manual-Solar system; custom pricing."
   },
   {
+    "key": "sintef2014stablewood",
+    "title": "StableWood: New solutions and technologies for heating of buildings with low heating demand: stable heat release and distribution from batch combustion of wood",
+    "authors": "Bugge, M.; Skreiberg, Ø.; Seljeskog, M.; Lundquist, A. B. (eds.)",
+    "publisher": "SINTEF Energy Research",
+    "date": "2014-11",
+    "url": "https://www.sintef.no/globalassets/_div.-opprydding-2023/stablewood_web.pdf",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-11-30",
+    "note": "ISBN 978-82-594-3660-3. Passive house peak heat load 10 W/m2 (1 kW for 100 m2); low-energy and passive houses need stoves without an excessive peak, down to 2 kW nominal; airtight envelopes with balanced ventilation need separate combustion air and flue circuits."
+  },
+  {
     "key": "slu2023rasprices",
     "title": "Priser för material till RAS (PM)",
     "authors": "Frank, J. (SLU Viltskadecenter)",
@@ -5580,6 +6036,30 @@
     "note": "Child must be enrolled at school or receive home education from a registered home educator."
   },
   {
+    "key": "teagasc2018dairycows",
+    "title": "Managing dairy cows and grass, 11 April 2018",
+    "authors": "Teagasc",
+    "publisher": "Teagasc (Agriculture and Food Development Authority, Ireland)",
+    "date": "2018-04-11",
+    "url": "https://teagasc.ie/wp-content/uploads/media/website/publications/2018/managing-dairy-cows-110418.pdf",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Advisory note: previous research indicates that for every 1 C that soil temperature is above 6 C, grass growth increases by 15 kg DM/ha."
+  },
+  {
+    "key": "teagasc2021grassgrow",
+    "title": "How does grass grow?",
+    "authors": "Teagasc",
+    "publisher": "Teagasc (Agriculture and Food Development Authority, Ireland)",
+    "date": "2021-04-15",
+    "url": "https://teagasc.ie/news--events/daily/how-does-grass-grow/",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Grass growth picks up significantly when soil temperature at 10 cm passes 5 C; timothy may start lower, white clover and other legumes at about 8 C."
+  },
+  {
     "key": "telstra2026sat",
     "title": "Telstra Satellite now available",
     "authors": null,
@@ -5650,6 +6130,18 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "Non-customers $10 per month; texting and select satellite-ready apps in most outdoor US areas."
+  },
+  {
+    "key": "tmobile2026tsatellite",
+    "title": "T-Satellite",
+    "authors": "T-Mobile",
+    "publisher": "T-Mobile",
+    "date": "2026-11-30",
+    "url": "https://www.t-mobile.com/coverage/satellite-phone-service",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Seen 2026-11-30: texting and select apps from compatible phones where the sky is visible, 10 USD a month per line or included in some plans; text to 911 by satellite for customers of any carrier; service may be delayed, limited or unavailable. Runs on Starlink satellites."
   },
   {
     "key": "trezor2026safe3",
@@ -5914,6 +6406,18 @@
     "type": "government",
     "accessed": "2026-11-30",
     "note": "Appendix 2 Tables A2-1 to A2-3 (estimated calorie needs by age, sex and activity; pregnancy and lactation increments; reference man 70 kg, woman 57 kg) and Appendix 1 protein RDAs by age-sex group. Opened the PDF and extracted the tables."
+  },
+  {
+    "key": "usfs2016mofia",
+    "title": "Missouri inventory summary tables, 2013",
+    "authors": "USDA Forest Service, Northern Research Station, Forest Inventory and Analysis",
+    "publisher": "USDA Forest Service",
+    "date": "2016-10",
+    "url": "https://www.fs.usda.gov/nrs/pubs/download/MO_forestinventory_summarytables.pdf",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Table MO-2: 15,452.5 thousand acres of forest land. MO-3: oak-hickory 12,448.4 thousand acres, most on sites rated 20 to 84 ft3/acre/yr. MO-21: net growth of live trees 402.5 million ft3/yr on all forest land. MO-22: oak-hickory 296.4. Growth is for 2004-2008 to 2009-2013 remeasurements; volumes are boles of trees 5 in d.b.h. and larger."
   },
   {
     "key": "usfs2023ncdeorder",

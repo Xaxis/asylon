@@ -369,9 +369,10 @@ lasted from 30 January 2020 to 5 May 2023 [@who2020pheic; @who2023pheic]. Antarc
 possible: the South Pole station is resupplied only from November to mid-February, with up to 42 people in
 winter [@nsf2026southpole].
 
-Asylon's design target (`isolation_capability_months` in `data/inputs/health.json`) is 3 months at Phase 1,
-6 at Phase 2 and 12 at Phase 3: one wave, then the time to a vaccine, then a margin for an engineered or
-prolonged event. "Isolated" means no unquarantined in-person contact. The village still talks to the world
+Asylon's design target (`isolation_capability_months` in `data/inputs/health.json`) is 12 months: one
+wave, then the time to a vaccine, then a margin for a vaccine that comes later, as COVID-19's first US
+authorization came more than ten months after the emergency was declared [@fda2020eua], or for an
+engineered or prolonged event. Every plan is stocked for it from the first residents. "Isolated" means no unquarantined in-person contact. The village still talks to the world
 and still receives contactless deliveries.
 
 ### 10.2 Entry quarantine protocol

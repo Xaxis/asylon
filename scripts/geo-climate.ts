@@ -3,7 +3,8 @@
  * - NASA POWER's long-term monthly climatology at the region's point: temperature (mean, mean daily
  *   minimum and maximum), precipitation, and all-sky solar irradiance on a horizontal surface.
  *   From it: annual and worst-month solar, growing degree days above 5 C (from monthly means, an
- *   approximation), and frost-free months (months whose mean daily minimum stays above 0 C).
+ *   approximation), and the twelve monthly mean temperatures (the model counts the months too cold
+ *   for pasture to grow from them).
  * - Open-Meteo's climate API, which serves CMIP6 HighResMIP model output downscaled to about 10 km:
  *   the change in annual mean temperature and precipitation between 1991-2010 and 2031-2050, as the
  *   mean of three models. HighResMIP's future runs follow a high-emissions pathway (SSP5-8.5), so
@@ -122,7 +123,6 @@ for (const r of await regions()) {
   // Heating degree days, base 18 C, from monthly means. Like gdd5 this undercounts: a month whose
   // mean is near or above 18 C still has cold nights and cold spells that a monthly mean averages away.
   const hdd18 = months.reduce((s, m) => s + Math.max(0, 18 - m.t) * m.days, 0);
-  const frostFreeMonths = months.filter((m) => m.tmin > 0).length;
   const solarWorst = Math.min(...months.map((m) => m.solar));
 
   const base = await projection(r.id, r.lat, r.lon, "1991-01-01", "2010-12-31");
@@ -148,7 +148,7 @@ for (const r of await regions()) {
     solar_worst_month_kwh_m2_day: round(solarWorst, 2),
     gdd5: round(gdd5, 0),
     hdd18: round(hdd18, 0),
-    frost_free_months: frostFreeMonths,
+    temp_monthly_c: months.map((m) => round(m.t, 1)),
     proj_2050_dT_c: dT.length ? round(avg(dT) ?? 0, 2) : null,
     proj_2050_dT_spread_c: dT.length
       ? [round(Math.min(...dT), 2), round(Math.max(...dT), 2)]

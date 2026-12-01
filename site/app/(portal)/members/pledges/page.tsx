@@ -41,6 +41,10 @@ export default async function Pledges() {
           inflated later. It binds no one and moves no money. Real commitments come later, into
           escrow you hold a key to, under a written agreement with a legal entity.
         </p>
+        <p>
+          A pledge here is not an offer to buy a membership, and no one will ask you for money until
+          a securities lawyer has approved how it is taken.
+        </p>
       </header>
 
       <section className="panel" aria-labelledby="how">
@@ -57,7 +61,7 @@ export default async function Pledges() {
             <span className="mark">2</span>
             <p>
               <strong>Founding: an assurance contract.</strong> Founders commit together or not at
-              all. Each places funds in a 2-of-3 multisig escrow (the member, the founding LLC, an
+              all. Each places funds in a 2-of-3 multisig escrow (the member, the cooperative, an
               independent agent) with a timelocked refund to the member if the land purchase
               doesn&apos;t close by a fixed date.
             </p>

@@ -30,7 +30,8 @@
       "items": [
         { "id": "self-custody", "label": "Hold your own Bitcoin keys, with a tested backup", "why": "If you hold bitcoin, hold the keys yourself; test a restore before you rely on it.", "link": "/treasury" },
         { "id": "prove-key", "label": "Prove a key here, so you can sign with it", "why": "The same keys will later hold a share of the village's escrow.", "link": "/members/keys" },
-        { "id": "debt-cash", "label": "Pay down debt and keep a cash cushion", "why": "Freedom to move needs room to move.", "link": "/roadmap/phase-0" }
+        { "id": "debt-cash", "label": "Pay down debt and keep a cash cushion", "why": "Freedom to move needs room to move.", "link": "/roadmap/phase-0" },
+        { "id": "know-your-means", "label": "Work out what your household could put in if the village goes ahead, and how", "why": "Most of what the village costs is its buildings, and most of the buildings are homes. Know your home equity, your savings and what a lender would lend you, or what work you could give instead.", "link": "/roadmap" }
       ]
     },
     {

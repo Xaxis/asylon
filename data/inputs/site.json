@@ -1,16 +1,17 @@
 [
   {
     "id": "road_usd_per_km_gravel",
-    "value": 120000,
-    "low": 53000,
-    "high": 160000,
+    "value": 158000,
+    "low": 70000,
+    "high": 211000,
     "unit": "USD/km",
     "kind": "estimate",
-    "note": "Rural single-lane gravel access road, surfacing only, from Fixr's gravel driveway guide (dated 2022-08, older than the 2025 price rule; no newer road cost source could be opened). Gravel delivered and spread costs USD 50 to 100 per cubic yard and a gravel way is built 8 to 12 inches deep, ideally 12 in three 4-inch layers. A 4 m wide lane (an assumption) 1 km long at 12 inches is 1,595 cubic yards: value at USD 75, high at USD 100; low is 8 inches at USD 50. Excludes clearing the corridor (site_prep_usd_per_acre), excavation, ditches, culverts, geotextile and turnouts. Replace with a local contractor's per-km quote.",
+    "note": "Rural single-lane gravel access road, surfacing only. Built from Fixr's gravel driveway guide, dated 2022-08 and not updated since (no newer road cost source could be opened): gravel delivered and spread costs USD 50 to 100 per cubic yard, laid 8 to 12 inches deep, ideally 12 in three 4-inch layers. A 4 m wide lane (an assumption) 1 km long at 12 inches is 1,595 cubic yards: USD 120,000 at 75 a yard (high 160,000 at 100; low 53,000 at 8 inches and 50) in August 2022. Brought to 2026 with the BLS producer price index for construction sand, gravel and crushed stone (WPU1321), 426.326 in August 2022 and 562.372 in October 2026 (preliminary), a factor of 1.319: value 158,000, low 70,000, high 211,000. The index tracks the stone, not the hauling and spreading labor, so this is an estimate. Excludes clearing the corridor (site_prep_usd_per_acre), excavation, ditches, culverts, geotextile and turnouts. Replace with a local contractor's per-km quote.",
     "sources": [
-      "fixr2022gravel"
+      "fixr2022gravel",
+      "bls2026ppistone"
     ],
-    "date": "2022-08"
+    "date": "2026-10"
   },
   {
     "id": "road_km_default",

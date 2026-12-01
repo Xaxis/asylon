@@ -1,6 +1,6 @@
 // Checks every dataset against the data contract (data/SCHEMA.md): each source entry is complete
 // and its key unique, every source key cited anywhere (data files and research write-ups) exists,
-// and threats, regions, countries and model inputs hold values on their stated scales. Prints each
+// and threats, regions, countries, model inputs and decisions hold values on their stated scales. Prints each
 // problem and exits 1 if there is any.
 //
 //   node scripts/check-data.ts
@@ -238,6 +238,46 @@ for (const file of walk(join(ROOT, "data/inputs"), ".json")) {
     if (["measured", "spec", "price"].includes(String(i.kind)) && !(i.sources as unknown[])?.length)
       fail(where, `a ${String(i.kind)} value cites nothing`);
     if (i.kind === "price" && !text(i.date)) fail(where, "a price has no date");
+  }
+}
+
+// Decisions ---------------------------------------------------------------------------------------
+
+const AREAS = new Set(["place", "law", "money", "systems", "plan"]);
+const VERDICTS = new Set(["stands", "refined", "changed"]);
+const decisionIds = new Set<string>();
+const cites = (where: string, p: unknown, what: string) => {
+  const point = p as { text?: unknown; sources?: unknown };
+  if (!text(point?.text)) fail(where, `${what} has no text`);
+  if (!Array.isArray(point?.sources) || !point.sources.length) fail(where, `${what} cites nothing`);
+};
+for (const file of walk(join(ROOT, "data/decisions"), ".json")) {
+  const list = readJson(file);
+  if (!Array.isArray(list)) {
+    fail(rel(file), "must be an array");
+    continue;
+  }
+  for (const d of list as Record<string, unknown>[]) {
+    const where = `${rel(file)} ${String(d.id)}`;
+    if (!text(d.id) || decisionIds.has(String(d.id))) fail(where, "missing or duplicate id");
+    decisionIds.add(String(d.id));
+    if (!AREAS.has(String(d.area))) fail(where, `area ${String(d.area)}`);
+    if (!VERDICTS.has(String(d.verdict))) fail(where, `verdict ${String(d.verdict)}`);
+    for (const k of ["question", "recommendation", "would_change"] as const)
+      if (!text(d[k])) fail(where, `no ${k}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d.reviewed))) fail(where, "reviewed is not a date");
+    if (d.verdict !== "stands" && !text(d.changed))
+      fail(where, "a refined or changed decision must say what changed");
+    if (d.verdict === "stands" && d.changed !== undefined)
+      fail(where, "stands, yet says it changed");
+    const why = d.why as unknown[];
+    if (!Array.isArray(why) || why.length < 1 || why.length > 4)
+      fail(where, "needs one to four reasons");
+    else for (const [i, w] of why.entries()) cites(where, w, `reason ${i + 1}`);
+    cites(where, d.alternative, "the alternative");
+    const link = d.link as { href?: unknown; label?: unknown } | undefined;
+    if (!text(link?.label) || !/^\/[a-z0-9/-]*$/.test(String(link?.href)))
+      fail(where, "link needs a label and a site path");
   }
 }
 

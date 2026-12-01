@@ -893,7 +893,7 @@
     },
     "density_legal": {
       "score": 2,
-      "note": "Tasmanian Planning Scheme (State Planning Provisions as in force 2026-11): in the Rural Zone, Residential use is discretionary only for a single dwelling or a secondary residence (90 m2 or less, one per dwelling), and every other residential use, including multiple dwellings, is prohibited (cl. 20.2); the subdivision acceptable solution is 40 ha (20.5.1 A1). In the Agriculture Zone residential use is discretionary but must be required as part of an agricultural use (21.3.1 P4) [@tpc2026spp]. Visitor Accommodation and Community Meeting and Entertainment are discretionary in the Rural Zone, the only visible frame for shared buildings.",
+      "note": "Tasmanian Planning Scheme (State Planning Provisions as in force 2026-11): in the Rural Zone, Residential use is discretionary only for a single dwelling or a secondary residence (90 m2 or less, one per dwelling), and every other residential use, including multiple dwellings, is prohibited (cl. 20.2); the subdivision acceptable solution is 40 ha (20.5.1 A1). In the Agriculture Zone residential use is discretionary but must be required as part of an agricultural use (21.3.1 P4) [@tpc2026spp]. Visitor Accommodation and Community Meeting and Entertainment are discretionary in the Rural Zone, the only visible frame for shared buildings. Re-read on 2026-11-30 in SPP v19.1: amendment 01-2026, effective 2026-11-25, raised the secondary residence limit from 60 to 90 m2 and makes one Permitted beside an existing single dwelling in both zones [@tpc2026spp]. The score stays 2: the Agriculture Zone test asks whether the farm itself needs each home, which a village of 10 to 100 cannot show on one title, so the practical route is still several 40 ha titles each with a house and a secondary residence.",
       "sources": [
         "tpc2026spp"
       ]
@@ -1091,7 +1091,7 @@
     },
     "density_legal": {
       "score": 2,
-      "note": "Tasmanian Planning Scheme (State Planning Provisions as in force 2026-11): in the Rural Zone, Residential use is discretionary only for a single dwelling or a secondary residence (90 m2 or less, one per dwelling), and every other residential use, including multiple dwellings, is prohibited (cl. 20.2); the subdivision acceptable solution is 40 ha (20.5.1 A1). In the Agriculture Zone residential use is discretionary but must be required as part of an agricultural use (21.3.1 P4) [@tpc2026spp]. Visitor Accommodation and Community Meeting and Entertainment are discretionary in the Rural Zone, the only visible frame for shared buildings. The Huon Valley Local Provisions Schedule took effect on 20 July 2024 [@huonvalley2026planningscheme].",
+      "note": "Tasmanian Planning Scheme (State Planning Provisions as in force 2026-11): in the Rural Zone, Residential use is discretionary only for a single dwelling or a secondary residence (90 m2 or less, one per dwelling), and every other residential use, including multiple dwellings, is prohibited (cl. 20.2); the subdivision acceptable solution is 40 ha (20.5.1 A1). In the Agriculture Zone residential use is discretionary but must be required as part of an agricultural use (21.3.1 P4) [@tpc2026spp]. Visitor Accommodation and Community Meeting and Entertainment are discretionary in the Rural Zone, the only visible frame for shared buildings. Re-read on 2026-11-30 in SPP v19.1: amendment 01-2026, effective 2026-11-25, raised the secondary residence limit from 60 to 90 m2 and makes one Permitted beside an existing single dwelling in both zones [@tpc2026spp]. The score stays 2: the Agriculture Zone test asks whether the farm itself needs each home, which a village of 10 to 100 cannot show on one title, so the practical route is still several 40 ha titles each with a house and a secondary residence. The Huon Valley Local Provisions Schedule took effect on 20 July 2024 [@huonvalley2026planningscheme].",
       "sources": [
         "tpc2026spp",
         "huonvalley2026planningscheme"
@@ -1184,19 +1184,20 @@
   },
   {
     "id": "au-nsw-new-england",
-    "admin_area": "Armidale Regional, Uralla, Walcha and Glen Innes Severn councils (Northern Tablelands, New South Wales)",
-    "towns": "Armidale, Uralla, Walcha, Guyra, Glen Innes",
+    "admin_area": "Tenterfield Shire, where a rural land sharing community is still lawful on one lot, and Armidale Regional, Uralla, Walcha and Glen Innes Severn councils (Northern Tablelands, New South Wales); representative point near Armidale",
+    "towns": "Tenterfield, Glen Innes, Armidale, Uralla, Walcha, Guyra",
     "pop_density": {
-      "value": 3.6,
+      "value": 0.9,
       "unit": "people/km2",
-      "note": "Armidale Regional Council: 30,707 people (2018), 3.56 per km2 [@wikipedia2026armidalecouncil]. Around it: Walcha 0.49, Glen Innes Severn 1.61 and Uralla 1.87 per km2 (2016 census) [@wikipedia2026walchashire][@wikipedia2026glenninnessevern][@wikipedia2026urallashire].",
+      "note": "Scored for Tenterfield Shire, the part of the region where one lot can lawfully hold a village (see density_legal): 6,628 people (2016 census) on 7,332 km2, about 0.9 per km2 [@wikipedia2026tenterfieldshire]. Elsewhere in the region: Armidale Regional 3.56 per km2 (30,707 people, 2018) [@wikipedia2026armidalecouncil]; Walcha 0.49, Glen Innes Severn 1.61 and Uralla 1.87 per km2 (2016 census) [@wikipedia2026walchashire][@wikipedia2026glenninnessevern][@wikipedia2026urallashire]. Until 2026-11-30 this field held Armidale's 3.6.",
       "sources": [
+        "wikipedia2026tenterfieldshire",
         "wikipedia2026armidalecouncil",
         "wikipedia2026walchashire",
         "wikipedia2026glenninnessevern",
         "wikipedia2026urallashire"
       ],
-      "date": "2018"
+      "date": "2016"
     },
     "hospital": {
       "value": 4.5,
@@ -1290,9 +1291,14 @@
       ]
     },
     "density_legal": {
-      "score": 3,
-      "note": "Minimum lot sizes in the RU1 Primary Production zone, which set the dwelling entitlement, are 200 ha in Armidale Regional and Uralla, 300 ha in Glen Innes Severn and 100 ha in Walcha and Tenterfield, with 40 ha pockets (RU4 near Armidale, near Glencoe) (NSW Planning Portal layers, opened 2026-11-30) [@nswplanning2026lotsize]. Walcha's 2021 DCP covers dwellings, dual occupancies (attached or detached), secondary dwellings and rural workers' dwellings in RU1 and RU4, with consent, and its note on clause 4.2A also allows a dwelling on a smaller lot created before 2012 where one was then permissible, on an existing holding, or to replace a lawful dwelling [@walcha2021dcp]. The 2019 primary production SEPP repealed the Rural Lands SEPP 2008 and SEPPs 30, 52 and 62 [@nswplanning2026pprdsepp]; whether the old SEPP 15 rural landsharing route survives was not confirmed.",
+      "score": 5,
+      "note": "Rescored from 3 to 5 on 2026-11-30, for Tenterfield Shire. The old SEPP 15 rural landsharing route survives as Schedule 5 of the Primary Production SEPP 2021, which applies as part of a closed list of LEPs that includes Tenterfield 2013 and Inverell 2012 but not Armidale Regional, Uralla, Walcha or Glen Innes Severn. On land in a rural zone (not environmentally sensitive, wilderness or forestry land) council may consent to 3 or more dwellings on a single lot of at least 10 ha, built no higher than 8 m, off prime crop and pasture land and slopes over 18 degrees; density is 4 dwellings plus 1 for every 4 ha above 10 ha (54 plus 1 per 6 ha above 210 ha, at most 80), people housed may not exceed 4 times that, and the lot may never be subdivided [@nswlegis2025sepppp]. The schedule has been amended only to remove Tweed (2022) and Bellingen (2023) at their councils' request [@nswlegis2025sepplh] [@planningportal2022tweedrlsc], and the 2025-04-04 text was still the version in force on 2026-02-03 [@nswlegis2026seppcurrent]. Tenterfield's council has weighed such a scheme before: a 21-home co-operative village on 328 ha at Koreelah drew 12 objections in 2013, with the planner recommending a deferred consent [@tenterfieldstar2013koreelah]. It is a discretionary consent, not a right, and a council can take itself off the list. In the four core shires the ceiling is a few homes per entitled lot: RU1 minimum lots are 200 ha in Armidale Regional and Uralla, 300 ha in Glen Innes Severn and 100 ha in Walcha and Tenterfield (NSW Planning Portal layers, opened 2026-11-30) [@nswplanning2026lotsize], and Walcha's 2021 DCP allows dwellings, dual occupancies, secondary dwellings and rural workers' dwellings with consent [@walcha2021dcp]; scored for those shires alone this would stay 3.",
       "sources": [
+        "nswlegis2025sepppp",
+        "nswlegis2025sepplh",
+        "nswlegis2026seppcurrent",
+        "planningportal2022tweedrlsc",
+        "tenterfieldstar2013koreelah",
         "nswplanning2026lotsize",
         "walcha2021dcp",
         "nswplanning2026pprdsepp"
@@ -1327,18 +1333,24 @@
       ]
     },
     "resupply": {
-      "score": 9,
-      "note": "Armidale (23,967 people, 2021) is at the junction of the New England Highway and Waterfall Way [@wikipedia2026armidale], with airports at Armidale and Tamworth [@nswdpe2022nenwplan].",
+      "score": 7,
+      "note": "Scored for Tenterfield Shire (9 at Armidale until 2026-11-30). Tenterfield (4,066 people, 2016) is on the New England Highway [@wikipedia2026tenterfield] and Glen Innes (6,219, 2021) [@wikipedia2026gleninnes] is about 81 km south and Armidale (23,967, 2021), at the junction of the New England Highway and Waterfall Way [@wikipedia2026armidale], about 167 km, both in a straight line [@osm2026nominatim], with airports at Armidale and Tamworth [@nswdpe2022nenwplan].",
       "sources": [
+        "wikipedia2026tenterfield",
+        "wikipedia2026gleninnes",
         "wikipedia2026armidale",
+        "osm2026nominatim",
         "nswdpe2022nenwplan"
       ]
     },
     "healthcare": {
-      "score": 8,
-      "note": "Armidale Hospital, 4.5 km straight line, has a 24-hour emergency department and surgical, medical and maternity services [@nswhealth2026armidale]; Tamworth is 97.7 km away. Outlying search areas such as Walcha and Glen Innes are farther from Armidale.",
+      "score": 6,
+      "note": "Scored for Tenterfield Shire (8 at Armidale until 2026-11-30). Tenterfield Hospital has 24-hour emergency care, inpatient beds and medical imaging but lists no surgery [@nswhealth2026tenterfield]; the nearest surgery is Glen Innes Hospital (24-hour emergency, maternity and surgical procedures), 81 km in a straight line from Tenterfield's hospital, and Armidale Hospital is 167 km [@nswhealth2026gleninnes] [@nswhealth2026armidale] [@osm2026nominatim]. A parcel in the south of the shire is nearer Glen Innes.",
       "sources": [
-        "nswhealth2026armidale"
+        "nswhealth2026tenterfield",
+        "nswhealth2026gleninnes",
+        "nswhealth2026armidale",
+        "osm2026nominatim"
       ]
     },
     "climate_2075": {
@@ -1351,12 +1363,14 @@
     "privacy_local": null,
     "strengths": [
       "Cheapest land of the three regions (median about USD 2,100/acre in 2026 H1)",
-      "Armidale's 24-hour hospital with surgery and a university town on the doorstep",
+      "A written consent route for a co-operative village on one lot in Tenterfield Shire (Schedule 5 of the Primary Production SEPP), with its density set in the instrument",
       "High plateau far inland: no tsunami exposure and a cool climate that warming makes milder",
-      "Dual occupancy, secondary and rural workers' dwellings permissible with consent in RU1"
+      "Tenterfield's 24-hour emergency department, with surgery at Glen Innes and Armidale"
     ],
     "weaknesses": [
-      "Large minimum lot sizes (100 to 300 ha) for a dwelling entitlement",
+      "No investor or retiree visa: residence is open only to skilled members under 45 or the employer-sponsored",
+      "Outside Tenterfield and Inverell shires, large minimum lots (100 to 300 ha) and only a few homes per entitled lot",
+      "The village route is a discretionary consent that neighbours have contested, and a council can leave the schedule",
       "Drying winters projected (up to -26% by 2090) and a severe drought in 2019",
       "Black Summer fires destroyed homes near Drake and Ebor",
       "Irrigation needs a water access licence bought in the market; no simple route for hydro",
@@ -1365,8 +1379,12 @@
     "confidence": "medium",
     "search_areas": [
       {
+        "name": "Tenterfield Shire, rural zones outside forestry and wilderness land",
+        "why": "The only part of the tablelands where Schedule 5 lets a co-operative put 3 to 80 dwellings on one lot of 10 ha or more; the south of the shire is nearest Glen Innes Hospital's surgery. Black Summer burned near Drake, so siting must answer fire first."
+      },
+      {
         "name": "Walcha Shire",
-        "why": "RU1 minimum lot 100 ha (half Armidale's) and a DCP that allows dual occupancies and rural workers' dwellings; the least dense shire (0.49 per km2)."
+        "why": "RU1 minimum lot 100 ha (half Armidale's) and a DCP that allows dual occupancies and rural workers' dwellings; the least dense shire (0.49 per km2). A few homes per lot, not a village, without buying several entitled lots."
       },
       {
         "name": "Uralla and Kentucky",

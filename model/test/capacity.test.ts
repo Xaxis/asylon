@@ -36,7 +36,7 @@ const SITE: SiteClimate = {
   solar_worst_month_kwh_m2_day: 1,
   temp_mean_c: 7,
   hdd18: 4000,
-  frost_free_months: 5,
+  temp_monthly_c: [-6, -4, 1, 7, 13, 18, 21, 20, 15, 8, 2, -4],
   land_cost_usd_acre: 5000,
 };
 const site = (over: Partial<SiteClimate>): SiteClimate => ({ ...SITE, ...over });
@@ -148,11 +148,27 @@ test("a short growing season needs more cropland; a long one gets no credit past
   assert.ok(qty(short, "food", "garden_m2") > qty(ref, "food", "garden_m2"));
 });
 
-test("fewer frost-free months mean more days on stored hay", () => {
-  const long = plan(INPUTS, site({ frost_free_months: 8 }), opts());
-  const short = plan(INPUTS, site({ frost_free_months: 4 }), opts());
-  assert.ok(qty(short, "food", "winter_feeding_days") > qty(long, "food", "winter_feeding_days"));
-  assert.ok(qty(short, "food", "hay_t") > qty(long, "food", "hay_t"));
+// A year with `cold` months far below any pasture threshold and the rest far above it.
+const year = (cold: number) => Array.from({ length: 12 }, (_, i) => (i < cold ? -10 : 20));
+
+test("hay lasts through the months too cold for grass, within the inputs' bounds", () => {
+  const days = (cold: number) =>
+    qty(plan(INPUTS, site({ temp_monthly_c: year(cold) }), opts()), "food", "winter_feeding_days");
+  near(days(3), (3 * 365) / 12, 1e-9, "three cold months");
+  near(days(7), (7 * 365) / 12, 1e-9, "seven cold months");
+  assert.equal(
+    days(0),
+    INPUTS.live_winter_feeding_days_nz_south_island?.value,
+    "never below the mildest",
+  );
+  assert.equal(
+    days(12),
+    INPUTS.live_winter_feeding_days_subarctic?.value,
+    "never above the subarctic",
+  );
+  const mild = plan(INPUTS, site({ temp_monthly_c: year(3) }), opts());
+  const cold = plan(INPUTS, site({ temp_monthly_c: year(7) }), opts());
+  assert.ok(qty(cold, "food", "hay_t") > qty(mild, "food", "hay_t"));
 });
 
 test("a wetter site needs half the roof to live on rain", () => {
@@ -335,7 +351,8 @@ const v = (id: string): number => {
   assert.ok(typeof x === "number", `${id} has a value`);
   return x;
 };
-const NZ = site({ id: "nz-test", country: "NZ" });
+/** A region whose law the research does not price. */
+const ELSEWHERE = site({ id: "no-test", country: "NO" });
 
 test("site work is priced from the footprint, the households and the road, at its design length until the parcel says", () => {
   const unknown = plan(INPUTS, site({ land_cost_usd_acre: null }), opts());
@@ -365,7 +382,7 @@ test("site work is priced from the footprint, the households and the road, at it
 test("legal costs are built from their parts and agree with the inputs' own totals", () => {
   const legal = sys(base, "legal");
   // Outside the United States only the escrow fee is priced, on the same land.
-  const escrow = sys(plan(INPUTS, NZ, opts()), "legal").capex.value;
+  const escrow = sys(plan(INPUTS, ELSEWHERE, opts()), "legal").capex.value;
   assert.ok(escrow > 0);
   near(legal.capex.value - escrow, v("legal_formation_usd"), 1e-9, "formation");
   near(legal.opex_year.value, v("legal_annual_usd"), 1e-9, "a year in good standing");
@@ -384,28 +401,37 @@ test("legal costs are built from their parts and agree with the inputs' own tota
 });
 
 test("United States law is priced only in the United States", () => {
-  const nz = plan(INPUTS, NZ, opts());
+  const no = plan(INPUTS, ELSEWHERE, opts());
   assert.deepEqual(
-    sys(nz, "legal").quantities.map((x) => x.id),
+    sys(no, "legal").quantities.map((x) => x.id),
     ["entities", "escrow_held_usd"],
     "no attorney hours, only the escrow agent",
   );
-  assert.equal(sys(nz, "legal").opex_year.value, 0);
-  assert.equal(sys(nz, "land").opex_year.value, 0);
-  assert.ok(nz.unpriced.some((u) => u.system === "legal" && /NZ/.test(u.why)));
-  assert.ok(nz.unpriced.some((u) => u.what === "Property tax" && /NZ/.test(u.why)));
+  assert.equal(sys(no, "legal").opex_year.value, 0);
+  assert.equal(sys(no, "land").opex_year.value, 0);
+  assert.ok(no.unpriced.some((u) => u.system === "legal" && /NO/.test(u.why)));
+  assert.ok(no.unpriced.some((u) => u.what === "Property tax" && /NO/.test(u.why)));
   assert.ok(!base.unpriced.some((u) => u.what === "Property tax"));
   assert.throws(() => plan(INPUTS, site({ country: "" }), opts()), /country/);
 });
 
-test("Uruguayan and New South Wales law are priced from their own inputs, lawyers left unpriced", () => {
+test("Uruguayan, New Zealand and New South Wales law are priced from their own inputs, lawyers left unpriced", () => {
   const uy = plan(INPUTS, site({ id: "uy-test", country: "UY" }), opts());
+  const nz = plan(INPUTS, site({ id: "nz-test", country: "NZ" }), opts());
   const nsw = plan(INPUTS, site({ id: "au-nsw-test", country: "AU" }), opts());
   // The escrow fee is the same everywhere on the same land; outside a priced law it is all there is.
-  const escrow = sys(plan(INPUTS, NZ, opts()), "legal").capex.value;
+  const escrow = sys(plan(INPUTS, ELSEWHERE, opts()), "legal").capex.value;
   const uyForm = v("uy_coop_formation_uyu") / v("fx_uyu_per_usd");
   const nswForm = v("nsw_coop_formation_filing_aud") / v("fx_aud_per_usd");
-  assert.ok(uyForm > 0 && nswForm > 0);
+  const nzForm = v("nz_coop_formation_filing_nzd") / v("fx_nzd_per_usd");
+  assert.ok(uyForm > 0 && nswForm > 0 && nzForm > 0);
+  near(sys(nz, "legal").capex.value - escrow, nzForm, 1e-9, "the co-operative company registered");
+  near(
+    sys(nz, "legal").opex_year.value,
+    v("nz_coop_annual_return_nzd") / v("fx_nzd_per_usd"),
+    1e-9,
+    "the company's annual return",
+  );
   near(sys(uy, "legal").capex.value - escrow, uyForm, 1e-9, "the agrarian co-operative formed");
   near(
     sys(nsw, "legal").capex.value - escrow,
@@ -425,7 +451,7 @@ test("Uruguayan and New South Wales law are priced from their own inputs, lawyer
     1e-9,
     "annual return",
   );
-  for (const p of [uy, nsw]) {
+  for (const p of [uy, nz, nsw]) {
     assert.equal(qty(p, "legal", "entities"), 1);
     assert.ok(p.unpriced.some((u) => u.system === "legal" && /lawyer/i.test(u.what)));
     assert.ok(!p.unpriced.some((u) => /land trust/i.test(u.what)));
@@ -433,6 +459,7 @@ test("Uruguayan and New South Wales law are priced from their own inputs, lawyer
   // Lawyers' fees are null, so unpriced; once filled they are priced.
   assert.equal(INPUTS.uy_lawyer_fees_uyu?.value, null, "fixture: no Uruguayan lawyer fees");
   assert.equal(INPUTS.nsw_lawyer_fees_aud?.value, null, "fixture: no NSW lawyer fees");
+  assert.equal(INPUTS.nz_lawyer_fees_nzd?.value, null, "fixture: no New Zealand lawyer fees");
   const uyLawyer = plan(
     withValue(INPUTS, "uy_lawyer_fees_uyu", 100_000),
     site({ id: "uy-test", country: "UY" }),
@@ -582,7 +609,7 @@ test("a region's measured inputs stand in for the general ones, ranges and all",
   // Only the inputs a region may measure are taken from it.
   assert.deepEqual(
     [...REGIONAL_INPUTS],
-    ["well_depth_ft", "well_casing_ft", "build_cost_region_factor"],
+    ["well_depth_ft", "well_casing_ft", "build_cost_region_factor", "woodlot_cords_per_acre_year"],
   );
   assert.throws(
     () =>
@@ -597,7 +624,7 @@ test("the escrow fee follows the published schedule: the amount picks the tier, 
   const acres = base.land.total_acres.value;
   const fee = (held: number) =>
     sys(
-      plan(noRanges(), site({ country: "NZ", land_cost_usd_acre: held / acres }), opts()),
+      plan(noRanges(), site({ country: "NO", land_cost_usd_acre: held / acres }), opts()),
       "legal",
     ).capex.value;
   const tier = (n: number, held: number) =>
@@ -614,7 +641,7 @@ test("the escrow fee follows the published schedule: the amount picks the tier, 
   near(fee(200_001), 3_800, 1e-9, "the bottom of the fourth tier, held at its minimum");
   // No land price, nothing held, no fee.
   assert.equal(
-    sys(plan(INPUTS, site({ country: "NZ", land_cost_usd_acre: null }), opts()), "legal").capex
+    sys(plan(INPUTS, site({ country: "NO", land_cost_usd_acre: null }), opts()), "legal").capex
       .value,
     0,
   );
@@ -691,6 +718,144 @@ test("costs that were unpriced are now in capital, each moving with its own inpu
     /survey/i,
   ])
     assert.ok(!base.unpriced.some((u) => gone.test(u.what)), `${gone} is priced`);
+});
+
+test("the re-examined systems are priced, each from its own input", () => {
+  const FT2 = 10.763910417;
+  const at = (inputs: InputMap, o: Partial<PlanOptions> = {}, where: SiteClimate = SITE) =>
+    plan(inputs, where, opts(o));
+  const rise = (id: string, s: string, o: Partial<PlanOptions> = {}) =>
+    sys(at(withValue(INPUTS, id, 2 * v(id)), o), s).capex.value - sys(at(INPUTS, o), s).capex.value;
+  const households = qty(base, "shelter", "households");
+
+  // Stores go in post-frame buildings at their own price, never dearer than a home.
+  assert.equal(qty(base, "shelter", "storage_usd_ft2"), v("build_usd_per_ft2_outbuilding"));
+  assert.ok(qty(base, "shelter", "build_usd_ft2") > v("build_usd_per_ft2_outbuilding"));
+  near(
+    rise("build_usd_per_ft2_outbuilding", "shelter"),
+    qty(base, "shelter", "storage_m2") * FT2 * v("build_usd_per_ft2_outbuilding"),
+    1e-9,
+    "stores",
+  );
+  const dearBarn = at(withValue(INPUTS, "build_usd_per_ft2_outbuilding", 10_000));
+  assert.equal(
+    qty(dearBarn, "shelter", "storage_usd_ft2"),
+    qty(dearBarn, "shelter", "build_usd_ft2"),
+    "a barn dearer than a home is built as a home",
+  );
+
+  // One safe room for every safe_room_occupants people.
+  assert.equal(qty(base, "shelter", "safe_rooms"), Math.ceil(30 / v("safe_room_occupants")));
+  assert.equal(
+    qty(at(INPUTS, { people: 100 }), "shelter", "safe_rooms"),
+    Math.ceil(100 / v("safe_room_occupants")),
+  );
+  near(
+    rise("safe_room_usd", "shelter"),
+    qty(base, "shelter", "safe_rooms") * v("safe_room_usd"),
+    1e-9,
+    "safe room",
+  );
+
+  // A contractor installs the battery bank at the installed price; members buy modules.
+  const kwh = qty(base, "energy", "battery_kwh");
+  near(
+    rise("battery_installed_usd_per_kwh", "energy"),
+    kwh * v("battery_installed_usd_per_kwh"),
+    1e-9,
+    "installed bank",
+  );
+  assert.equal(rise("battery_installed_usd_per_kwh", "energy", { builder: "owner" }), 0);
+  const ownerKwh = qty(at(INPUTS, { builder: "owner" }), "energy", "battery_kwh");
+  assert.ok(
+    rise("lfp_usd_per_kwh_retail", "energy", { builder: "owner" }) >=
+      ownerKwh * v("lfp_usd_per_kwh_retail"),
+  );
+  // The modules are what wear out, whoever installed them.
+  const opexRise = (id: string, o: Partial<PlanOptions>) =>
+    sys(at(withValue(INPUTS, id, 2 * v(id)), o), "energy").opex_year.value -
+    sys(at(INPUTS, o), "energy").opex_year.value;
+  near(
+    opexRise("lfp_usd_per_kwh_retail", {}),
+    (kwh * v("lfp_usd_per_kwh_retail")) / v("lfp_calendar_life_years"),
+    1e-9,
+    "module replacement",
+  );
+  assert.equal(opexRise("battery_installed_usd_per_kwh", {}), 0);
+
+  // A small heat pump in every home.
+  assert.equal(qty(base, "energy", "heat_pumps"), households);
+  near(
+    rise("minisplit_usd_per_home", "energy"),
+    households * v("minisplit_usd_per_home"),
+    1e-9,
+    "heat pumps",
+  );
+
+  // From 25 people, a United States supply is a public water system: an operator, testing, chlorine.
+  const below = Math.floor(v("pws_people_threshold") - 1);
+  const small = at(INPUTS, { people: below });
+  const waterOpexRise = (id: string, people: number) =>
+    sys(at(withValue(INPUTS, id, 2 * v(id)), { people }), "water").opex_year.value -
+    sys(at(INPUTS, { people }), "water").opex_year.value;
+  near(
+    waterOpexRise("pws_operator_usd_per_year", 30),
+    v("pws_operator_usd_per_year"),
+    1e-9,
+    "operator",
+  );
+  near(
+    waterOpexRise("pws_sampling_usd_per_year", 30),
+    v("pws_sampling_usd_per_year"),
+    1e-9,
+    "testing",
+  );
+  near(rise("chlorinator_usd", "water"), v("chlorinator_usd"), 1e-9, "chlorinator");
+  assert.equal(
+    waterOpexRise("pws_operator_usd_per_year", below),
+    0,
+    "no operator below the threshold",
+  );
+  assert.match(sys(base, "water").note, /public water system/);
+  assert.doesNotMatch(sys(small, "water").note, /public water system/);
+  // Fifteen homes make one too, however few live in them.
+  const homes = v("pws_connections_threshold");
+  const onePerHome = withValue(INPUTS, "floor_cohousing_persons_per_unit", 1);
+  const water = (inputs: InputMap, people: number) => sys(at(inputs, { people }), "water");
+  assert.match(water(onePerHome, homes).note, /public water system/);
+  assert.doesNotMatch(water(onePerHome, homes - 1).note, /public water system/);
+  assert.ok(homes < v("pws_people_threshold"), "the homes rule binds first at one per home");
+  // Elsewhere the rule is the country's own, and listed as unpriced rather than guessed.
+  const uy = { ...SITE, id: "uy-test", country: "UY" };
+  const shared = (p: Plan) => p.unpriced.some((u) => /shared drinking water/.test(u.what));
+  assert.ok(shared(at(INPUTS, {}, uy)));
+  assert.ok(!shared(base) && !shared(at(INPUTS, { people: below }, uy)));
+});
+
+test("a region's own woodlot growth sizes its woodlot", () => {
+  const slow = 0.25;
+  const there = plan(
+    INPUTS,
+    {
+      ...SITE,
+      regional: {
+        woodlot_cords_per_acre_year: { value: slow, low: null, high: null, unit: "cords/acre/yr" },
+      },
+    },
+    opts(),
+  );
+  near(
+    qty(there, "energy", "woodlot_acres"),
+    qty(there, "energy", "firewood_cords") / slow,
+    1e-12,
+    "regional growth",
+  );
+  near(
+    qty(base, "energy", "woodlot_acres"),
+    qty(base, "energy", "firewood_cords") / v("woodlot_cords_per_acre_year"),
+    1e-12,
+    "general growth",
+  );
 });
 
 test("the generator burns fuel only for what the sun and the stream leave", () => {

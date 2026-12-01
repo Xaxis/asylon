@@ -2457,7 +2457,7 @@
     "doi": null,
     "type": "government",
     "accessed": "2026-11-30",
-    "note": "6-point system (qualification 3-6, registration 3-6, income 3-6 at 1.5x/2x/3x threshold, up to 3 for NZ work); job or offer with accredited employer required; fee from NZ$6,450."
+    "note": "6-point system (qualification 3-6, registration 3-6, income 3-6 at 1.5x/2x/3x threshold, up to 3 for NZ work); job or offer with accredited employer required; fee from NZ$6,450. Re-read on 2026-11-30 through the Internet Archive capture of 2026-10-05 (https://web.archive.org/web/20261005085213/https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/): principal applicants must be 55 or younger, and there are now three pathways, Points-based, Skilled Work Experience (5 years' relevant experience, 2 of them in New Zealand) and Trades and Technician (a qualification and 4 years' experience, 18 months of it in New Zealand)."
   },
   {
     "key": "inz2026straighttores",
@@ -4797,7 +4797,7 @@
     "doi": null,
     "type": "law",
     "accessed": "2026-11-30",
-    "note": "Read through the TPSO viewer API for the version in force on 2026-11-30 (SPP v19.1)."
+    "note": "Read through the TPSO viewer API for the version in force on 2026-11-30 (SPP v19.1), and re-read in full as the v19.1 PDF (SPP-20261127-v19.1, downloaded from the same service). Amendment 01-2026, effective 2026-11-25, raised a secondary residence from 60 m2 to 90 m2. Rural Zone (cl. 20.2): Residential is Permitted only for a home business, alterations, or a secondary residence with an existing single dwelling; Discretionary only for a single dwelling or a secondary residence; every other use, multiple dwellings included, is Prohibited. Agriculture Zone (cl. 21.2): Residential not listed as Permitted is Discretionary, and cl. 21.3.1 P4 requires it to be needed as part of an agricultural use (its scale, complexity, operational needs and the occupier's need to attend to it) or to sit on land that cannot be farmed; a sensitive use needs a 200 m boundary setback as the acceptable solution (cl. 21.4.2 A2)."
   },
   {
     "key": "treasury2026firbfees",
@@ -6562,5 +6562,137 @@
     "type": "law",
     "accessed": "2026-11-30",
     "note": "Art. 4: permanent residence for a foreigner with 'el propósito de establecerse en forma definitiva' who shows a criminal record certificate, a health card and means of living: a job offer, registered self-employment, documents as a businessperson, or, for a retiree, pensioner or rentier, that 'sus ingresos le permitan solventar sus gastos en el país'. No amount is set."
+  },
+  {
+    "key": "dnm2026residenciasconcedidas2025uy",
+    "title": "Anuario estadístico 2025, capítulo 9: Residencias concedidas 2025",
+    "authors": "Dirección Nacional de Migración, Ministerio del Interior (Uruguay)",
+    "publisher": "Ministerio del Interior (Uruguay)",
+    "date": "2026-05",
+    "url": "https://www.gub.uy/ministerio-interior/sites/ministerio-interior/files/2026-05/Residencias%20concedidas%202025.pdf",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Cuadro 9.01: 3,885 permanent residences granted in 2025 under the general route, 205 of them to United States citizens. Cuadro 9.03: of those 205, 21 were under 18, 15 aged 18 to 29, 121 aged 30 to 65 and 48 over 65. The Mercosur (8,986) and arraigo routes are counted in separate tables."
+  },
+  {
+    "key": "dnm2026residenciasiniciadas2025uy",
+    "title": "Anuario estadístico 2025, capítulo 8: Residencias iniciadas 2025",
+    "authors": "Dirección Nacional de Migración, Ministerio del Interior (Uruguay)",
+    "publisher": "Ministerio del Interior (Uruguay)",
+    "date": "2026-06",
+    "url": "https://www.gub.uy/ministerio-interior/sites/ministerio-interior/files/2026-06/Residencias%20Iniciadas%202025.pdf",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Cuadro 8.01: 398 United States citizens began a permanent residence application under the general route in 2025, 70 of them in November. Cuadro 8.04 by age: 27 under 18, 41 aged 18 to 29, 265 aged 30 to 65 and 65 over 65."
+  },
+  {
+    "key": "lamanana2020extranjerizacionuy",
+    "title": "¿En qué consiste el proyecto de ley que busca limitar la extranjerización de la tierra?",
+    "authors": "Redacción",
+    "publisher": "La Mañana (Montevideo)",
+    "date": "2020-11-26",
+    "url": "https://www.xn--lamaana-7za.uy/politica/en-que-consiste-el-proyecto-de-ley-que-busca-limitar-la-extranjerizacion-de-la-tierra",
+    "doi": null,
+    "type": "news",
+    "accessed": "2026-11-30",
+    "note": "A bill tabled on 22 July 2020 by nine of the thirteen Frente Amplio senators, then before the Senate's livestock and agriculture committee: a foreign individual could acquire rural land only with legal citizenship, 10 years of continuous residence, Uruguayan children and 5 years of residence, or 5 years of marriage or union with a Uruguayan and residence; companies constituted abroad or mostly owned by foreigners could not. Its status in the 2025 to 2030 legislature was not found."
+  },
+  {
+    "key": "inz2026aipstats",
+    "title": "Active Investor Plus Visa overview",
+    "authors": "Immigration New Zealand",
+    "publisher": "Immigration New Zealand",
+    "date": "2026-09",
+    "url": "https://web.archive.org/web/20260920053229/https://www.immigration.govt.nz/about-us/news-centre/investor-category",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Internet Archive capture of 2026-09-20; the live site refused automated requests. From 1 April 2025 to 2 September 2026: 904 applications received and 467 approved (Table 3). By nationality the United States leads with 293 applications covering 891 people, ahead of China (168) and Hong Kong (118) (Table 4)."
+  },
+  {
+    "key": "linz2026oiareform",
+    "title": "Reform of the Overseas Investment Act",
+    "authors": "Toitū Te Whenua Land Information New Zealand",
+    "publisher": "Toitū Te Whenua Land Information New Zealand",
+    "date": "2026",
+    "url": "https://linz.govt.nz/our-work/overseas-investment-regulation/reform-overseas-investment-act",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "The Overseas Investment (National Interest Test and Other Matters) Amendment Act came into effect on 6 March 2026 and applies to applications lodged from then. It consolidates the tests into one national interest test for all assets other than farmland, fishing quota and residential land, whose existing consent pathways remain."
+  },
+  {
+    "key": "nswhealth2026tenterfield",
+    "title": "Tenterfield Hospital",
+    "authors": "NSW Health",
+    "publisher": "NSW Government",
+    "date": null,
+    "url": "https://www.nsw.gov.au/departments-and-agencies/nsw-health/service-directory/tenterfield-hospital",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Emergency care 24 hours, 7 days; inpatient services, outpatient and specialist clinics, medical imaging, community and allied health. No surgical service is listed."
+  },
+  {
+    "key": "nswhealth2026gleninnes",
+    "title": "Glen Innes Hospital",
+    "authors": "NSW Health",
+    "publisher": "NSW Government",
+    "date": null,
+    "url": "https://www.nsw.gov.au/departments-and-agencies/nsw-health/service-directory/glen-innes-hospital",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-11-30",
+    "note": "Emergency care 24 hours, 7 days; general inpatient services, maternity care, surgical procedures and outpatient clinics."
+  },
+  {
+    "key": "wikipedia2026tenterfield",
+    "title": "Tenterfield, New South Wales",
+    "authors": "Wikipedia contributors",
+    "publisher": "Wikipedia",
+    "date": null,
+    "url": "https://en.wikipedia.org/wiki/Tenterfield,_New_South_Wales",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Population 4,066 (2016 census); elevation 850 m."
+  },
+  {
+    "key": "wikipedia2026gleninnes",
+    "title": "Glen Innes, New South Wales",
+    "authors": "Wikipedia contributors",
+    "publisher": "Wikipedia",
+    "date": null,
+    "url": "https://en.wikipedia.org/wiki/Glen_Innes,_New_South_Wales",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Population 6,219 (2021 census)."
+  },
+  {
+    "key": "wikipedia2026tenterfieldshire",
+    "title": "Tenterfield Shire",
+    "authors": "Wikipedia contributors",
+    "publisher": "Wikipedia",
+    "date": null,
+    "url": "https://en.wikipedia.org/wiki/Tenterfield_Shire",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Local government area in the New England region beside the New England Highway: 7,332 km2, 6,628 people at the 2016 census."
+  },
+  {
+    "key": "tenterfieldstar2013koreelah",
+    "title": "Koreelah debates village proposal",
+    "authors": "Tenterfield Star",
+    "publisher": "Tenterfield Star",
+    "date": "2013-07-31",
+    "url": "https://www.tenterfieldstar.com.au/story/1672056/koreelah-debates-village-proposal/",
+    "doi": null,
+    "type": "news",
+    "accessed": "2026-11-30",
+    "note": "A proposed 21-home rural land sharing community, a not-for-profit co-operative village in which each household buys a share, agrees to the constitution and builds its own house, on a 328 ha site at Koreelah in the north of Tenterfield Shire. Twelve objections (traffic, waste, fire danger, amenity); the council's planner recommended a deferred consent pending national parks access approval, and councillors resolved to inspect the site first. The outcome was not found."
   }
 ]

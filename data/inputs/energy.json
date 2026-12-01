@@ -1041,9 +1041,24 @@
     "high": 1400,
     "unit": "USD per stove",
     "kind": "price",
-    "note": "An EPA-certified freestanding wood stove from US Stove's own shop, 2026-11-30: the US1100E-L (1,200 sq ft, 68,000 BTU, non-catalytic, runs without electricity) at USD 1,099.99, the price also of its Ashley and Vogelzang 1,200 and 2,000 sq ft models; high is its 2,500 sq ft stove with a blower at 1,399.99, sized for the common house. Chimney not included. These are entry-level steel stoves; heavier cast or soapstone stoves of the same certification cost more.",
+    "note": "An EPA-certified freestanding wood stove from US Stove's own shop, 2026-11-30: the US1100E-L (1,200 sq ft, 68,000 BTU, non-catalytic, runs without electricity) at USD 1,099.99, the price also of its Ashley and Vogelzang 1,200 and 2,000 sq ft models; high is its 2,500 sq ft stove with a blower at 1,399.99, sized for the common house. Chimney not included. These are entry-level steel stoves; heavier cast or soapstone stoves of the same certification cost more. Sizing caution: this stove is rated up to 68,000 BTU/h (about 20 kW), while a Passive House is designed for a peak heat load of 10 W/m2, 1 kW for 100 m2, so in a small Passive House home it would give many times the heat the rooms can use; SINTEF's handbook on stoves for low-energy and passive houses calls for units down to 2 kW nominal, with a sealed combustion air supply in an airtight house. Such stoves cost more and were not priced.",
     "sources": [
-      "usstove2026woodstoves"
+      "usstove2026woodstoves",
+      "sintef2014stablewood"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "minisplit_usd_per_home",
+    "value": 4400,
+    "low": 2000,
+    "high": 8000,
+    "unit": "USD/home",
+    "kind": "price",
+    "note": "One small single-zone ductless heat pump (mini-split) per home, for summer cooling and dehumidifying and for heat in the mild months. Fixr's 2026 guide: about 4,400 USD installed on average, most systems 2,000 to 8,000 depending on size and zoning, of which labor for a single zone is 300 to 2,000; ENERGY STAR units have SEER 15 and HSPF 8 or better. A Passive House home is designed for a peak heat load of 10 W/m2, about 1 kW for 100 m2, so the smallest units suffice. Cooling falls in summer, when a December-sized array has power to spare; heating with it in the darkest month would add load to the month that sizes the array, which is why the plan keeps wood for the dark months and outages.",
+    "sources": [
+      "fixr2026ductless",
+      "sintef2014stablewood"
     ],
     "date": "2026-11"
   },
@@ -1240,12 +1255,26 @@
     "high": 1.1,
     "unit": "cords/acre/yr",
     "kind": "estimate",
-    "note": "Design sustainable firewood yield from a managed woodlot. Value 0.5 cords (40 ft3, 2.8 m3/ha): northern New England net growth 0.47 to 0.54 and Nordic 0.55 to 0.88 cords/acre/yr, with managed stands capturing part of the mortality inland. Low 0.25: Alaska (0.24 net) and dry inland Northwest sites. High 1.1: Pacific Northwest west side (Oregon 1.12, Washington 1.11). Harvest no more than growth, and leave snags and some dead wood for soil and wildlife.",
+    "note": "Design sustainable firewood yield from a managed woodlot. Value 0.5 cords (40 ft3, 2.8 m3/ha): northern New England net growth 0.47 to 0.54 and Nordic 0.55 to 0.88 cords/acre/yr, with managed stands capturing part of the mortality inland. Low 0.25: Alaska (0.24 net) and dry inland Northwest sites. High 1.1: Pacific Northwest west side (Oregon 1.12, Washington 1.11). For the Missouri Ozarks the measured figure is lower than the value: Missouri's forest land grew a net 402.5 million ft3 of live trees a year on 15.45 million acres in the 2013 inventory, 26.0 ft3 an acre, about 0.33 cords at 80 ft3 of solid wood a cord, and its oak-hickory forests 23.8 ft3 (296.4 million on 12.45 million acres), about 0.30, though most of that oak-hickory sits on sites rated to grow 20 to 84 ft3 an acre a year when fully stocked. Those volumes are tree boles only, so tops and limbs add firewood. Harvest no more than growth, and leave snags and some dead wood for soil and wildlife.",
     "sources": [
       "oswalt2019rpa",
-      "foresteurope2020soef"
+      "foresteurope2020soef",
+      "usfs2016mofia"
     ],
     "date": "2026-11"
+  },
+  {
+    "id": "woodlot_cords_per_acre_year_us_mo_ozarks",
+    "value": 0.33,
+    "low": 0.3,
+    "high": 0.5,
+    "unit": "cords/acre/yr",
+    "kind": "measured",
+    "note": "Net growth of Missouri's forests, for a woodlot in the Missouri Ozarks. The state's forest land grew a net 402.5 million ft3 of live trees a year on 15,452.5 thousand acres in the 2013 inventory (2004 to 2008 plots remeasured 2009 to 2013), 26.0 ft3 an acre, about 0.33 cords at 80 ft3 of solid wood a cord. Low: its oak-hickory forests, the Ozarks' dominant type, 296.4 million ft3 on 12,448.4 thousand acres, 23.8 ft3 or about 0.30 cords. High: the 0.5 design value used elsewhere (woodlot_cords_per_acre_year), which a managed woodlot that also burns tops and limbs (left out of these bole volumes of trees 5 in and larger) can approach on oak-hickory sites rated to grow 20 to 84 ft3 an acre a year when fully stocked. Statewide figures; the Ozark counties' own growth was not separated.",
+    "sources": [
+      "usfs2016mofia"
+    ],
+    "date": "2016-10"
   },
   {
     "id": "woodlot_acres_per_person",
@@ -1678,17 +1707,18 @@
   },
   {
     "id": "pv_installed_usd_per_w_offgrid_contracted",
-    "value": 2.68,
-    "low": 2.34,
+    "value": 2.95,
+    "low": 2.78,
     "high": 3.18,
     "unit": "USD/Wdc",
     "kind": "estimate",
-    "note": "Contractor-installed PV, EXCLUDING batteries. No opened source gives an off-grid contracted price, so this uses the NREL (now NLR) bottom-up benchmark for an 8 kWdc US residential rooftop system in Q1 2023: modeled market price 2.68 USD/Wdc, minimum sustainable price 2.34, and the Q1 2022 market price 3.18 (2022 USD). Remote off-grid installs with ground mounts likely sit at or above the high end; the LBNL Tracking the Sun report could not be opened (its site blocks automated access).",
+    "note": "Contractor-installed PV, EXCLUDING batteries. No opened source gives an off-grid contracted price, so this uses the US Department of Energy's bottom-up benchmark for an 8 kWdc residential rooftop system, PV only, in 2025Q1 (2024 USD, page updated 2026-09-02): modeled market price 2.95 USD/Wdc (value), minimum sustainable price 2.78 (low). High is the Q1 2022 market price, 3.18, the highest in the series; the Q1 2023 benchmark was 2.68. The benchmark prices microinverters for a grid-tied roof, not an off-grid inverter-charger. Remote off-grid installs with ground mounts likely sit at or above the high end; the LBNL Tracking the Sun report could not be opened (its site blocks automated access).",
     "sources": [
+      "doe2026pvbenchmarks",
       "ramasamy2023benchmark",
       "nlr2024atbpv"
     ],
-    "date": "2023"
+    "date": "2025-03"
   },
   {
     "id": "pv_installed_usd_per_w_contracted_with_storage",
@@ -1705,16 +1735,17 @@
   },
   {
     "id": "pv_om_usd_per_kwdc_year",
-    "value": 30,
+    "value": 34,
     "low": 0,
     "high": 40,
     "unit": "USD/kWdc/year",
     "kind": "measured",
-    "note": "Fixed operations and maintenance for residential PV in the 2024 Annual Technology Baseline: 30 USD/kWdc-yr in 2023 (27 system plus 3 administrative), analyst range 0 to 40. A self-maintained village array pays mostly in labor and spares instead.",
+    "note": "Fixed operations and maintenance for residential PV: 34 USD/kWdc-yr in the Department of Energy's 2025Q1 benchmark for an 8 kWdc PV-only system (2024 USD), up from 30 in the 2024 Annual Technology Baseline (27 system plus 3 administrative), whose analyst range was 0 to 40. DOE's figure counts the owner's own time for cleaning and inspection. A self-maintained village array pays mostly in labor and spares instead.",
     "sources": [
+      "doe2026pvbenchmarks",
       "nlr2024atbpv"
     ],
-    "date": "2024"
+    "date": "2025-03"
   },
   {
     "id": "pv_degradation_fraction_per_year",
@@ -1957,13 +1988,30 @@
     "high": 420,
     "unit": "USD/kWh",
     "kind": "price",
-    "note": "Retail price of 48 V (51.2 V) LiFePO4 battery modules per nominal kWh. Signature Solar: Wiren 4.8 kWh server rack 156, EG4 WallMount All Weather 14.3 kWh 219 and 16 kWh 240. Ruixu: Lithi2-20 (20 kWh) 180, Lithi2-16 206. NAZ Solar Electric: Discover Helios 16.1 kWh 221, Pytes V10a 208 (sale), MidNite PowerFlo16 237, Pytes V16 243. Premium brands (SimpliPHI, Pytes HV, APsystems) run 381 to 421. Value is the middle of the mainstream wall and rack units. Excludes racks, cabling and freight.",
+    "note": "Retail price of 48 V (51.2 V) LiFePO4 battery modules per nominal kWh. Signature Solar: Wiren 4.8 kWh server rack 156, EG4 WallMount All Weather 14.3 kWh 219 and 16 kWh 240. Ruixu: Lithi2-20 (20 kWh) 180, Lithi2-16 206. NAZ Solar Electric: Discover Helios 16.1 kWh 221, Pytes V10a 208 (sale), MidNite PowerFlo16 237, Pytes V16 243. Premium brands (SimpliPHI, Pytes HV, APsystems) run 381 to 421. Value is the middle of the mainstream wall and rack units. Excludes racks, cabling and freight. The Department of Energy's 2025Q1 benchmark adds 1.64 USD/Wdc for a 13.5 kWh battery with its 5 kW inverter on an 8 kWdc home (4.59 against 2.95 USD/Wdc), about 970 USD per installed kWh, so a contractor-installed bank costs several times these module prices. Sodium-ion, the alternative, reached European homes in 2026 at about 520 EUR/kWh (Accupower, 7.68 kWh for 3,990 EUR, which pv magazine gives as 4,625 USD, about 600 USD/kWh); a 48 V unit made for Victron and other common inverters (AuroraCell) had no published price and charges only from 0 C, like LFP. The installed cost per kWh is battery_installed_usd_per_kwh.",
     "sources": [
       "signaturesolar2026batteries",
       "ruixu2026batteries",
-      "nazsolar2026batteries"
+      "nazsolar2026batteries",
+      "doe2026pvbenchmarks",
+      "pvmag2026accupower",
+      "pvmag2026auroracell"
     ],
     "date": "2026-11"
+  },
+  {
+    "id": "battery_installed_usd_per_kwh",
+    "value": 500,
+    "low": 400,
+    "high": 970,
+    "unit": "USD/kWh",
+    "kind": "estimate",
+    "note": "Contractor-installed lithium-ion (LFP) storage per kWh of nameplate energy, including the battery cabinets, a bidirectional inverter, structural and electrical balance of system, installation labor, permitting, sales tax, contingency, overhead and margin; it excludes the heated room that keeps the cells above 0 C for charging. Value: the Department of Energy's 2025Q1 benchmark for a commercial school-roof system, 250 kWdc of PV with 500 kWh of storage in two pad-mounted 250 kWh cabinets, each with a 62.5 kWac bidirectional inverter (a 4-hour discharge). Its modeled market price is 2.98 USD/Wdc against 1.98 for the same PV alone, so the storage adds 1.00 USD/Wdc: 250,000 USD, or 500 USD per kWh in 2024 dollars (the minimum sustainable price gives 505). Of that, the delivered cabinets with their inverters are 697 USD/kWdc, about 350 USD/kWh. The page's summary table lists this system's storage as 250 kWh, but its text and figure caption say 500 kWh, which the cabinet description and the equipment cost support. The benchmark carries Build America, Buy America domestic content and US tariffs, so it sits high for a private buyer. Low: the 2025 Annual Technology Baseline's bottom-up cost for a 1 MW, 4-hour commercial battery in 2024, 403 USD/kWh in 2023 dollars (cabinets 204, inverter 25, structural BOS 5, electrical BOS 59, installation labor 2, permitting and interconnection 4, sales tax 17, contingency 15, EPC overhead 49, profit 23), a larger system than a village needs. High: the same DOE benchmark for a home, 13.5 kWh with a 5 kW inverter, 1.64 USD/Wdc on 8 kWdc, about 970 USD/kWh. Both benchmarks are grid-tied and ac-coupled, with inverters sized for 4 hours (0.25 kW per kWh). An off-grid bank holding four days needs inverter-chargers sized to the village's peak load and its generator instead, a smaller share of so deep a bank, so per kWh this likely errs high. Pack prices kept falling into 2026, so the 2024 dollars are not escalated.",
+    "sources": [
+      "doe2026pvbenchmarks",
+      "nlr2025atbcombattery"
+    ],
+    "date": "2025-03"
   },
   {
     "id": "lfp_usd_per_kwh_bnef_pack_2025",

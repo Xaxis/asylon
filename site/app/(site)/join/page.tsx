@@ -24,7 +24,7 @@ const ASK = [
   "Your skills, taught to others. A village of 30 cannot afford a skill that only one person holds.",
 ];
 const NEVER = [
-  "Money before the founding. Contributions then go into an escrow that returns them, by itself, if the land purchase does not happen.",
+  "Money before the founding. Then it is asked only of members of the cooperative, on terms a securities lawyer has approved in writing, and capital waits in an escrow that you alone can take back after a set date if the land purchase does not close.",
   "Your keys. You hold your own; no arrangement here lets anyone move your funds alone.",
   "Anything binding before a lawyer has reviewed it. Everything you can sign now says plainly that it binds no one.",
   "To publish where you live. The directory shows only what you choose to share, and only to other members.",
@@ -38,7 +38,7 @@ export default function JoinPage() {
       <PageHead
         eyebrow="Join"
         title="A way in that never asks you to trust us with your money"
-        lede="Joining starts with reading and costs nothing. You move along at your own pace, and the founding circle forms by mutual consent. Money moves only at the founding, into an escrow that hands it back if the village does not happen."
+        lede="Joining starts with reading and costs nothing. You move along at your own pace, and the founding circle forms by mutual consent. Money moves only at the founding, into an escrow that you can take back yourself if the land purchase does not close."
       >
         <p className="head-actions">
           <PortalLink className="btn" href="/signin">
@@ -68,7 +68,9 @@ export default function JoinPage() {
           <p className="muted narrow">
             You move yourself from interested to correspondent. After that, the stewards and the
             people already further along invite you onward, by consent, with a note that you can
-            read.
+            read. Every such decision names the written criterion it rests on, and the criteria are
+            the same for everyone: the charter, taking part, skills, and the means to pay the share
+            or an agreed way to work it off.
           </p>
         </div>
       </section>

@@ -756,12 +756,89 @@
     "high": 880,
     "unit": "USD",
     "kind": "price",
-    "note": "Whole-house UV unit rated 14 gpm (53 L/min) at 40 mJ/cm2 (Viqua VH410), seen 2026-11: $725 at Quality Water Treatment, $880 at Affordable Water; value is the rounded mean. Caution: the VH series is certified to NSF/ANSI 55 Class B only, so it lacks the Class A sensor and alarm.",
+    "note": "Whole-house UV unit rated 14 gpm (53 L/min) at 40 mJ/cm2 (Viqua VH410), seen 2026-11: $725 at Quality Water Treatment, $880 at Affordable Water; value is the rounded mean. Caution: the VH series is certified to NSF/ANSI 55 Class B only, so it lacks the Class A sensor and alarm. Once the village's water serves 25 people or 15 connections it is a public water system, and in Missouri any such system the department requires to disinfect must send water into its pipes with at least 0.5 mg/L of free chlorine (or 1.0 of chloramines), since only those are accepted as the disinfectant entering distribution: UV then backs up chlorine rather than replacing it. The chlorinator is chlorinator_usd.",
     "sources": [
       "qwt2026uv",
       "affordablewater2026uv",
       "viqua2026vh410",
-      "viqua2026manual"
+      "viqua2026manual",
+      "epa2026publicwater",
+      "mo2019csr604"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "pws_people_threshold",
+    "value": 25,
+    "low": null,
+    "high": null,
+    "unit": "people",
+    "kind": "spec",
+    "note": "40 CFR 141.2: a public water system has at least fifteen service connections or regularly serves an average of at least twenty-five individuals daily at least 60 days out of the year; a community water system serves at least 15 connections used by year-round residents or regularly serves at least 25 year-round residents. A village of 25 or more members sharing piped water is therefore a regulated community water system whatever its connection count; 15 or more connections qualify a smaller one too (pws_connections_threshold).",
+    "sources": [
+      "ecfr2026pws",
+      "epa2026publicwater"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "pws_connections_threshold",
+    "value": 15,
+    "low": null,
+    "high": null,
+    "unit": "connections",
+    "kind": "spec",
+    "note": "40 CFR 141.2: a public water system has at least fifteen service connections or regularly serves an average of at least twenty-five individuals daily at least 60 days out of the year (pws_people_threshold); a community water system serves at least 15 connections used by year-round residents or at least 25 year-round residents. Missouri defines a service connection as any water line or pipe connected to a distribution main to carry water to a point of use (10 CSR 60-2.015), so each home and each shared building piped separately counts. Missouri also needs the state's written construction authorization, on plans by an engineer, before building a community water system or a water system serving a subdivision, land divided into fifteen or more lots or tracts (10 CSR 60-3.010 and 60-2.015); that engineering is not priced.",
+    "sources": [
+      "ecfr2026pws",
+      "epa2026publicwater",
+      "mocsr2026pwsdefs",
+      "mocsr2026pwspermit"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "pws_operator_usd_per_year",
+    "value": 3300,
+    "low": 3000,
+    "high": 6600,
+    "unit": "USD/yr",
+    "kind": "estimate",
+    "note": "A contract certified operator for a small groundwater system in Missouri, where 10 CSR 60-14 requires a certified chief operator, employed or under a written agreement that sets the visits and the emergency response time. The one opened price is from the Missouri Ozarks: in a 2019 Public Service Commission case for a Stone County subdivision's well and sewer, a contract operator proposed 4,980 USD a year for both systems, about half (2,490) attributable to the water, with two visits a month, a monthly water sample taken to the lab and reports to the Department of Natural Resources; the Commission staff's operations and maintenance figure was 2,277. Brought to 2026 with the consumer price index (CPI-U, 255.657 for 2019 to 337.511 in October 2026, a factor of 1.320): value 2,490 to 3,300, low 2,277 to 3,000, high 4,980 to 6,600, standing for weekly visits and the residual checks of a system that chlorinates. A member certified as chief operator replaces most of it: the state's exam costs 50 USD and a three-year renewal 60, though certification also takes training and experience.",
+    "sources": [
+      "mopsc2019carriageoaks",
+      "mdnr2020contractoperator",
+      "mo2019csr6014",
+      "mdnr2026pwsfees",
+      "bls2026cpiu"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "pws_sampling_usd_per_year",
+    "value": 370,
+    "low": 350,
+    "high": 530,
+    "unit": "USD/yr",
+    "kind": "price",
+    "note": "What Missouri charges a small groundwater community system for its required testing. The Department of Natural Resources and the State Public Health Laboratory do the compliance testing, paid for by fees set in 10 CSR 60-16 and in force since 2022-01-01: a laboratory services and program administration fee of 300 USD a year for a groundwater system of up to 7,599 connections, and a primacy fee of 5.28 USD a connection a year from 11 to 10,000 connections, with a 50 USD minimum for 10 or fewer. Value: 300 + 13 connections x 5.28 = 369, rounded 370. Low 350 at 10 or fewer connections; high 530 at 43. Best computed from connections: 300 + max(50, 5.28 x connections). Collecting and shipping the samples is the operator's work (pws_operator_usd_per_year).",
+    "sources": [
+      "mdnr2026pwsfees",
+      "mdnr2023primacyfee"
+    ],
+    "date": "2022-01"
+  },
+  {
+    "id": "chlorinator_usd",
+    "value": 780,
+    "low": 690,
+    "high": 975,
+    "unit": "USD",
+    "kind": "price",
+    "note": "A peristaltic chlorine feed pump for the well house, dosing sodium hypochlorite into the line: a Stenner 45MHP10 (adjustable, up to 10 gallons a day at 100 psi, 120 V) with its solution tank, at Poolweb, seen 2026-11-30: 779.36 USD with a 15 gallon tank (value), 692.14 with 7.5 gallons (low), 974.79 with 30 gallons (high); the pump alone 481.65 to 529.14. Excludes installation, a contact or retention tank if the state requires detention, a chlorine residual test kit and the hypochlorite. Where Missouri requires a system to disinfect, only free chlorine or chloramines are accepted as the disinfectant entering distribution, at least 0.5 mg/L free chlorine.",
+    "sources": [
+      "poolweb2026stenner",
+      "mo2019csr604"
     ],
     "date": "2026-11"
   },

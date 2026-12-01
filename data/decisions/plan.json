@@ -1,0 +1,159 @@
+[
+  {
+    "id": "plan-timing",
+    "area": "plan",
+    "question": "How long should the plan allow from a founding circle to the first homes?",
+    "recommendation": "Allow years, not months. The roadmap now gives about three to six years from the founding circle to the first ten living on the land, and shows the range for every phase.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "A firm that has guided many US cohousing projects says planning approval, financing and finding members usually add up to three to five years from first meeting to move-in.",
+        "sources": ["cohousingco2026"]
+      },
+      {
+        "text": "Heartwood Commons in Tulsa took seven years from the start of development to move-in in 2024, through the pandemic and rising material prices, and gained and lost future neighbours on the way.",
+        "sources": ["sharp2025heartwood"]
+      },
+      {
+        "text": "Dancing Rabbit bought its land in 1997, was down to four members by 1998, and had 20 members only in 2004.",
+        "sources": ["dancingrabbit2026history"]
+      },
+      {
+        "text": "The US cohousing directory grew by 18 established communities between mid-2015 and the end of 2018, while 111 groups were forming or holding land in 2015: the pipeline moves slowly.",
+        "sources": ["cohousingus2015metrics", "cohousingus2019endings"]
+      }
+    ],
+    "alternative": {
+      "text": "A faster schedule, such as the three years from the decision to build that one self-developing group set itself. It can be done with experienced help and members ready to pay, but planning on it invites the slips that cost groups their members.",
+      "sources": ["salmon2016quimper", "sharp2025heartwood"]
+    },
+    "would_change": "A survey of US cohousing or ecovillage projects showing that most reach move-in within about three years of forming.",
+    "changed": "The land and build phases were lengthened after comparing them with how long real US projects took. The earlier ranges sat at the optimistic end.",
+    "link": { "href": "/roadmap", "label": "The roadmap" }
+  },
+  {
+    "id": "plan-size",
+    "area": "plan",
+    "question": "How large should the village plan to be?",
+    "recommendation": "Plan for a village of about 30 in household clusters, knowing that below about 50 it will lean on its neighbours for hands and skills. Treat growth toward 100 as a possibility that may take decades, and plan a second village well before 150.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Dancing Rabbit reached 40 members ten years after buying its land, and Earthaven, founded in 1995, has about 75 adults and 25 children today.",
+        "sources": ["dancingrabbit2026history", "earthaven2026home"]
+      },
+      {
+        "text": "Nineteenth-century secular communes lasted longest at about 64 people, and Hutterite daughter colonies suggest a farming community needs about 45 to 50 people to work as an enterprise.",
+        "sources": ["dunbar2018communitysize"]
+      },
+      {
+        "text": "Communities larger than about 180 would have to divide so often that they would be unstable, so a second village belongs in the plan long before that.",
+        "sources": ["dunbar2018communitysize"]
+      }
+    ],
+    "alternative": {
+      "text": "Aim for 100 from the start, as Earthaven hopes to reach 150. More people bring more hands and skills sooner, but Dancing Rabbit took ten years to reach 40, and Earthaven about three decades to reach about 100.",
+      "sources": ["earthaven2026home", "dancingrabbit2026history"]
+    },
+    "would_change": "Evidence that secular villages commonly reach 100 within ten years, or that a village of about 30 cannot staff the systems the plan relies on.",
+    "changed": "The roadmap now says that 100 may take decades, so 30 is the plan and 100 a possibility rather than a target.",
+    "link": { "href": "/roadmap", "label": "The roadmap" }
+  },
+  {
+    "id": "plan-gates",
+    "area": "plan",
+    "question": "What must be true before members' money moves and building begins?",
+    "recommendation": "Members' capital stays in escrow until clean title, tested water, the rules for the planned homes confirmed in writing and a priced build budget are in hand. Building begins only when about three-quarters of the first homes are committed with funds or a lender's approval. The water is run as a permitted public water system before it reaches 15 sites or connections, or 25 people, and in Missouri the state approves its construction first.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Galt's Gulch Chile sold lots on land not zoned for them, and its investors fell out over unpaid land and water rights. Liberstad in Norway sold plots, never secured the permissions, and closed in 2025.",
+        "sources": ["cheadle2014galtsgulch", "nowiki2026liberstad"]
+      },
+      {
+        "text": "Cohousing construction lenders want most homes committed before they lend: one required 21 of 27, and two other projects looked for 75%.",
+        "sources": ["cohousingus2016members"]
+      },
+      {
+        "text": "Under federal and Missouri drinking water law, a system with at least 15 service connections, or regularly serving an average of at least 25 people daily for at least 60 days a year, is a public water system.",
+        "sources": ["ecfr2026pws", "morev2026publicwater"]
+      },
+      {
+        "text": "Missouri requires written state authorization before building a water system that serves a subdivision, which its rules define as land divided, or proposed to be divided, into 15 or more lots or tracts as part of a common plan.",
+        "sources": ["mocsr2026pwspermit", "mocsr2026pwsdefs"]
+      }
+    ],
+    "alternative": {
+      "text": "Start building with the households already committed and fill the remaining homes later. It saves time, but lenders will not close on that basis, and members who guarantee the construction loan would carry the gap.",
+      "sources": ["cohousingus2016members", "salmon2016quimper"]
+    },
+    "would_change": "A lender confirming in writing that it would finance a first rural cooperative with fewer homes committed.",
+    "changed": "The old gate asked for building permits before anyone's money was spent, which no real project can do: permits follow the land and the design, and the checks themselves cost money. Capital now waits in escrow until the checks pass, and two gates were added: about three-quarters of the first homes committed, and a permitted public water system before it reaches 15 sites or connections, or 25 people.",
+    "link": { "href": "/roadmap", "label": "The gates on the roadmap" }
+  },
+  {
+    "id": "plan-financing",
+    "area": "plan",
+    "question": "How should the village be paid for?",
+    "recommendation": "Mostly from members' own capital, held in escrow until the checks pass, with the cooperative borrowing as a whole from a cooperative or community lender and each cluster built complete. Before the checks pass, only a small, agreed founding fund is at risk; capital released from escrow is then at risk until the village is built, and members may have to guarantee the construction loan. A securities lawyer approves how the circle takes money before it takes any.",
+    "verdict": "changed",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "In 2025 the median US family's net worth was $215,900, homeowners' $458,900 and renters' $10,600, and a homeowner's median net housing value was $230,000. Most members would have to pay by selling a home.",
+        "sources": ["fed2026scf"]
+      },
+      {
+        "text": "A self-developing cohousing group borrowed about 80% of its build on a construction loan its members guaranteed, and each household's 20% equity was at risk until the project was finished.",
+        "sources": ["salmon2016quimper"]
+      },
+      {
+        "text": "That group was told that selling memberships in an organisation that will build homes is selling a security, and the route open to it limited its sales to residents of its own state.",
+        "sources": ["salmon2016quimper"]
+      },
+      {
+        "text": "At Earthaven, in the North Carolina mountains, bank loans are not usually available, so members use their savings or personal loans, build small, or build over years.",
+        "sources": ["earthaven2026costs"]
+      }
+    ],
+    "alternative": {
+      "text": "Count on ordinary loans for each member's share, as in an established city cooperative. Fannie Mae buys such loans only where co-op sales are common and the project is complete and not still being built in phases, and the National Cooperative Bank names no rural product.",
+      "sources": ["fanniemae2026coopproject", "ncb2026housing"]
+    },
+    "would_change": "A cooperative or community lender confirming in writing that it would finance a first, phased, rural cooperative on a land trust lease, on terms members can carry.",
+    "changed": "The plan used to promise land bought with money that was never at risk, and said nothing about paying for the build. It now names where the money comes from, says plainly that only the founding fund is at risk before the checks pass and that released capital is at risk until the village is built, builds each cluster complete so it can be financed on its own, and puts a securities lawyer before any money moves.",
+    "link": { "href": "/roadmap", "label": "The roadmap and its costs" }
+  },
+  {
+    "id": "plan-way-in",
+    "area": "plan",
+    "question": "How can a household without savings join?",
+    "recommendation": "Offer a way in that does not need capital: rent first and join later, with hours worked on the build credited toward the buy-in at a published rate, and cooperative loans where a lender will make them.",
+    "verdict": "changed",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "In 2025 renters had a median net worth of $10,600 and families under 35 one of $33,000, far short of the median owned home's value of $375,000.",
+        "sources": ["fed2026scf"]
+      },
+      {
+        "text": "Earthaven lets newcomers rent before they begin provisional membership, and members with limited cash build their own homes or take several years to finish them.",
+        "sources": ["earthaven2026costs"]
+      },
+      {
+        "text": "Under USDA's mutual self-help program, groups of families build each other's homes, each contributing labour to 65 percent of the tasks.",
+        "sources": ["ecfr2026selfhelp"]
+      }
+    ],
+    "alternative": {
+      "text": "Admit only households that can pay in full, as self-developing cohousing usually does by recruiting people with steady incomes and assets. It is simpler and safer for lenders, but it would leave out most renters and young families.",
+      "sources": ["salmon2016quimper", "fed2026scf"]
+    },
+    "would_change": "Legal advice that credited hours or renting to join would break the cooperative's tax or securities position, or a village's accounts showing these paths cost more than they bring.",
+    "changed": "New in this review. The plan had no path for households without capital, so it would have been open mostly to older homeowners.",
+    "link": { "href": "/roadmap/phase-0", "label": "Phase 0: know your means" }
+  }
+]

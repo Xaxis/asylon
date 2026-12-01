@@ -1,17 +1,18 @@
 [
   {
     "id": "legal_filing_fees_formation_usd",
-    "value": 750,
+    "value": 725,
     "low": null,
     "high": null,
     "unit": "USD",
     "kind": "price",
-    "note": "Government fees to form the two entities and seek exemption: the IRS user fee for Form 1023 (USD 600; the USD 275 Form 1023-EZ is not assumed because a land trust holding the village land will exceed the EZ asset limit), plus articles of incorporation for a nonprofit corporation (USD 50) and a processing cooperative (USD 100) at the Wyoming schedule effective 2026-07-01, used as the example state because the legal research already cites it. Other states' fees differ; a Washington limited cooperative association's fee was not opened.",
+    "note": "Government fees to form the two entities in Missouri, the chosen first site, and seek exemption: the IRS user fee for Form 1023 (USD 600; the USD 275 Form 1023-EZ is not assumed because a land trust holding the village land will exceed the EZ asset limit), articles for a Missouri nonprofit corporation (USD 25, Secretary of State schedule revised 01/2025) and articles for a cooperative under the Missouri Cooperative Associations Act (USD 100, set by RSMo 351.1015). Replaces the earlier Wyoming example (USD 750).",
     "sources": [
       "irs2026userfee",
-      "wysos2026fees"
+      "mosos2025fees",
+      "rsmo3511015"
     ],
-    "date": "2026-10"
+    "date": "2026-11"
   },
   {
     "id": "legal_attorney_usd_per_hour",
@@ -39,15 +40,16 @@
   },
   {
     "id": "legal_formation_usd",
-    "value": 21750,
-    "low": 9000,
-    "high": 56550,
+    "value": 21725,
+    "low": 8975,
+    "high": 56525,
     "unit": "USD",
     "kind": "estimate",
-    "note": "One-time cost to form a community land trust nonprofit and a housing cooperative or LCA: legal_filing_fees_formation_usd (USD 750) plus legal_formation_attorney_hours times legal_attorney_usd_per_hour. Value 60 h at USD 350; low 30 h at USD 275; high 120 h at USD 465. The hours are an assumption, so this total is only as good as that assumption. Excludes title work and the land purchase closing.",
+    "note": "One-time cost to form a community land trust nonprofit and a cooperative in Missouri: legal_filing_fees_formation_usd (USD 725) plus legal_formation_attorney_hours times legal_attorney_usd_per_hour. Value 60 h at USD 350; low 30 h at USD 275; high 120 h at USD 465. The hours are an assumption, so this total is only as good as that assumption; Missouri drafting must also keep any purchase option in the ground lease within the rule against perpetuities. Excludes title work and the land purchase closing.",
     "sources": [
       "irs2026userfee",
-      "wysos2026fees",
+      "mosos2025fees",
+      "rsmo3511015",
       "michbar2026eol"
     ],
     "date": "2026-11"
@@ -67,16 +69,17 @@
   },
   {
     "id": "legal_annual_report_usd_per_year",
-    "value": 85,
+    "value": 10,
     "low": null,
     "high": null,
     "unit": "USD/year",
     "kind": "price",
-    "note": "State annual reports for both entities at the Wyoming schedule: nonprofit corporation USD 25, plus the processing cooperative's annual report license tax of USD 60 or 0.0002 times its assets in Wyoming, whichever is greater (so USD 1,000 a year on USD 5 million of assets). Value assumes the minimum; other states differ.",
+    "note": "State annual reports for both entities in Missouri: the nonprofit corporation's annual registration report is USD 10 filed online (USD 15 on paper); the Missouri Cooperative Associations Act has no annual registration report among its sections (confirm with the Secretary of State). Replaces the earlier Wyoming example (USD 85).",
     "sources": [
-      "wysos2026fees"
+      "mosos2025fees",
+      "rsmo3511000"
     ],
-    "date": "2026-07"
+    "date": "2026-11"
   },
   {
     "id": "legal_tax_filing_usd_per_entity_year",
@@ -85,7 +88,7 @@
     "high": 10200,
     "unit": "USD/entity/year",
     "kind": "estimate",
-    "note": "Accounting and tax-return preparation per entity. IRS burden estimates for 2025 returns: average out-of-pocket cost USD 3,000 for Form 990 and USD 700 for Form 990-EZ; average total monetized burden (own time valued plus fees) USD 10,200 for Form 990. Value assumes a full Form 990, required once total assets reach USD 500,000 or gross receipts USD 200,000, which a land trust holding the village land will pass; low is a 990-EZ year; high is the full monetized burden, as if all preparation were paid. The cooperative files a taxable return (Form 1120-C under Subchapter T), for which no cost figure was opened; the same figure stands in for it.",
+    "note": "Accounting and tax-return preparation per entity. IRS burden estimates for 2025 returns: average out-of-pocket cost USD 3,000 for Form 990 and USD 700 for Form 990-EZ; average total monetized burden (own time valued plus fees) USD 10,200 for Form 990. Value assumes a full Form 990, required once total assets reach USD 500,000 or gross receipts USD 200,000, which a land trust holding the village land will pass; low is a 990-EZ year; high is the full monetized burden, as if all preparation were paid. The cooperative files a taxable return: a Missouri cooperative association is taxed as a partnership (Form 1065) unless it elects to be taxed as a corporation (then Form 1120-C under Subchapter T); no cost figure was opened for either, and the same figure stands in for it.",
     "sources": [
       "irs2025i990",
       "irs2026990forms"
@@ -120,15 +123,15 @@
   },
   {
     "id": "legal_annual_usd",
-    "value": 10135,
-    "low": 2800,
-    "high": 31033,
+    "value": 10060,
+    "low": 2725,
+    "high": 30958,
     "unit": "USD/year",
     "kind": "estimate",
-    "note": "Yearly cost of keeping both entities in good standing: two registered agents (2 x 159), annual reports (85), two tax returns with accounting (2 x 3000), two D&O policies (2 x 1596) and one general liability policy (540). Low uses a member as agent, 990-EZ-size returns and the lowest premiums; high uses the full monetized filing burden and the high premiums. Excludes property insurance and any audit a lender or grantor may require.",
+    "note": "Yearly cost of keeping both entities in good standing: two registered agents (2 x 159), the Missouri nonprofit annual report (10), two tax returns with accounting (2 x 3000), two D&O policies (2 x 1596) and one general liability policy (540). Low uses a member as agent, 990-EZ-size returns and the lowest premiums; high uses the full monetized filing burden and the high premiums. Excludes property insurance and any audit a lender or grantor may require.",
     "sources": [
       "harbor2026agent",
-      "wysos2026fees",
+      "mosos2025fees",
       "irs2025i990",
       "insureon2026do",
       "insureon2026gl"

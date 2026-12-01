@@ -117,7 +117,7 @@
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "Status Complete (2026-04-15, with breaking changes: human-readable prefix, proof of funds as PSBT); changelog version 2.1.0 dated 2026-10-23."
+    "note": "Status Complete. Changelog: 1.0.0 (2026-04-15) marked Complete with breaking changes (signatures carry a variant prefix: smp for simple, ful for full, pof for proof of funds; proof of funds as a finalized PSBT); 2.0.0 (2026-06-04) clarifies proof of funds; 2.1.0 (2026-10-23) adds Taproot upgrade mechanisms to the inconclusive rules. The legacy format may be used only for P2PKH addresses; a verifier may assume the simple variant when no prefix is present."
   },
   {
     "key": "bip327",
@@ -189,7 +189,7 @@
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "Status Draft; implemented in Bitcoin Core 29.0."
+    "note": "Status Deployed in the BIP index as of 2026-11-30 (it was Draft earlier in 2026); implemented in Bitcoin Core 29.0."
   },
   {
     "key": "bip93",
@@ -352,12 +352,12 @@
     "title": "Bitcoin Improvement Proposals: index",
     "authors": "BIP editors",
     "publisher": "bitcoin/bips repository",
-    "date": "2026",
+    "date": "2026-11-30",
     "url": "https://github.com/bitcoin/bips/blob/master/README.mediawiki",
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "Statuses of all BIPs as of 2026-11; no covenant opcode deployed; no FROST BIP numbered."
+    "note": "Statuses of all BIPs, re-read 2026-11-30 (index last changed that day): no covenant opcode deployed (119, 348, 349, 443, 446, 448 Draft; 347 Complete; 345 Closed); 360 and 361 Draft; 460 (CISA) Draft; 389 Deployed; no FROST BIP numbered."
   },
   {
     "key": "core321notes",
@@ -717,7 +717,7 @@
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "Version 4.0.1."
+    "note": "Version 4.0.1 (2026-11-01) fixed to_spend extraction on bitcoinjs-lib 7.0.4 and later. The published 4.0.1 package was inspected on 2026-11-30: it has no handling of the smp, ful or pof signature prefixes that BIP-322 1.0.0 added. Verifies simple BIP-322 and legacy BIP-137 signatures for P2PKH, P2SH-P2WPKH, P2WPKH and single-key P2TR."
   },
   {
     "key": "rustbitcoin2026bip322",
@@ -729,7 +729,7 @@
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "Version 0.0.12."
+    "note": "Version 0.0.12 (2026-08-31). The published crate source reads and strips the smp and ful signature prefixes of the Complete BIP (checked 2026-11-30). Pre-1.0."
   },
   {
     "key": "wizardsardine2026liana16",
@@ -741,7 +741,7 @@
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "Liana 16.0 and Business 2.0 released 2026-11-03; Taproot default."
+    "note": "Liana 16.0 and Business 2.0 released 2026-11-03. The installer now offers \"Taproot (recommended)\" and \"Segwit\" (formerly P2WSH, under advanced settings); the encrypted descriptor backup is written as a BIP-138 v1 file, and older backups still decrypt."
   },
   {
     "key": "wizardsardine2026signers",
@@ -777,7 +777,7 @@
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "2.5.7 latest; BIP 322 updated to the Complete version in 2.5.1 (2026-05-22); PSBTv2."
+    "note": "2.5.7 latest (2026-11-25), which accepts 64-byte SIGHASH_DEFAULT Taproot signatures when verifying BIP-322 messages; BIP-322 updated to the Complete version in 2.5.1 (2026-05-22); 2.5.5 (2026-09-17) rejects Taproot output descriptors containing a script tree; no Miniscript; PSBTv2."
   },
   {
     "key": "sparrow2026policy",
@@ -897,7 +897,7 @@
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "Miniscript since 6.1.0X; MuSig2 signing."
+    "note": "Miniscript since 6.1.0X; 6.5.0X (2026-03-24) adds MuSig2 signing and BIP-322 proof of reserves for Miniscript and MuSig2 outputs; 6.6.0X and 6.6.0QX (2026-07-31) are the urgent entropy hotfix; 6.6.1X (2026-08-31)."
   },
   {
     "key": "coinkite2026historyq",
@@ -921,7 +921,7 @@
     "doi": null,
     "type": "web",
     "accessed": "2026-11-30",
-    "note": "Affected firmware used a software PRNG; about 40 bits (Mk2, Mk3) or 72 bits (Mk4, Mk5, Q) of entropy; attackers stole funds; seeds with at least 50 private dice rolls not at risk; updated 2026-08-01."
+    "note": "Vendor advisory, first published 2026-07-30, guidance current as of 2026-08-14. Funds on seeds from affected firmware are at risk unless the seed was made with at least 50 private dice rolls or the wallet has a strong, unique BIP-39 passphrase; Mk4, Mk5 and Q seeds had about 72 bits of entropy; devices were not remotely accessed; attackers regenerated keys offline; fixed releases listed; updating does not repair an old seed. The 40-bit Mk2/Mk3 figure and the software-PRNG mechanism are in the postmortem (coinkite2026postmortem)."
   },
   {
     "key": "coinkite2026pins",
@@ -1173,7 +1173,7 @@
     "doi": null,
     "type": "report",
     "accessed": "2026-11-30",
-    "note": "11-of-15 federation paid about 4,000 BTC against unbacked L-BTC created through an apparent Elements range-proof cache flaw; no keys compromised; about 3,400 BTC returned, 598.5 BTC retained; network paused as of 2026-09-08."
+    "note": "Secondary account (2026-09-08): 11-of-15 federation paid about 4,000 BTC against unbacked L-BTC created through an apparent Elements range-proof cache flaw; no keys compromised; about 3,400 BTC returned, 598.5 BTC retained by TRM's count. Blockstream's own assessment (blockstream2026liquid) gives about 602 BTC outstanding and is the primary source."
   },
   {
     "key": "cashu2026nuts",
@@ -1281,7 +1281,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-11-30",
-    "note": "15,904 nodes, 28,940 channels, 319,465,612,941 sat capacity on 2026-11-03."
+    "note": "15,904 nodes, 28,940 channels, 319,465,612,941 sat capacity on 2026-11-03, the last day in mempool.space's series as read on 2026-11-30."
   },
   {
     "key": "lnd2026releases",
@@ -1509,7 +1509,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-11-30",
-    "note": "Queried 2026-11-30 11:25 UTC: BTC 59,628 USD; recommended fees 1 to 2 sat/vB; tip height 978,185."
+    "note": "Queried 2026-11-30 11:25 UTC: BTC 59,628 USD; recommended fees 1 to 2 sat/vB; tip height 978,185. Queried again 22:40 UTC: recommended fees 1 to 3 sat/vB, tip 978,248. Block versions for heights 978,039 to 978,248 (210 blocks) read from /api/v1/blocks: none set version bit 5, the CTV activation client's signaling bit."
   },
   {
     "key": "coingecko2026btc",
@@ -1570,5 +1570,305 @@
     "type": "dataset",
     "accessed": "2026-11-30",
     "note": "336.298 (2026-09) vs 324.245 (2025-09): +3.7% year over year; the 2025-10 observation is missing."
+  },
+  {
+    "key": "coinkite2026postmortem",
+    "title": "COLDCARD Seed-Generation Incident Postmortem",
+    "authors": "Coinkite",
+    "publisher": "Coinkite",
+    "date": "2026-11-23",
+    "url": "https://blog.coinkite.com/reports/coldcard-seed-generation-incident-postmortem-2026-11-23.pdf",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-11-30",
+    "note": "From 2021-03-29 to 2026-07-30 seed generation used MicroPython's Yasmarang software PRNG instead of the STM32 hardware RNG, a firmware configuration and linkage error; Coinkite estimates about 40 bits (Mk2/Mk3) or 72 bits (Mk4, Mk5, Q) of effective entropy (internal estimates; the 72-bit figure not independently established); thefts began 2026-07-29; fixed firmware 2026-07-31; about 300 loss-related tickets from 242 accounts as of 2026-11-18; cites Galaxy Research's 2026-08-14 estimate of 1,778.84 BTC stolen from more than 8,600 addresses; names AI-assisted discovery as a plausible, unresolved hypothesis; reports Ledger's 2026-10-13 hardware-implant incident as unrelated."
+  },
+  {
+    "key": "coinkite2026status",
+    "title": "Current COLDCARD Security Status",
+    "authors": "Coinkite",
+    "publisher": "coldcard.com",
+    "date": "2026-11-28",
+    "url": "https://coldcard.com/security/status",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Verified 2026-11-28: minimum fixed releases (Mk2/Mk3 4.2.0, Mk4/Mk5 5.6.0, Q 1.5.0Q, Edge 6.6.0X/6.6.0QX); current standard 5.6.3 and 1.5.3Q add codex32; an independent Keylabs review found the RNG defect closed in four named standard releases, Edge outside its scope; compensation undecided."
+  },
+  {
+    "key": "blockstream2026liquid",
+    "title": "Liquid Network security incident assessment",
+    "authors": "Blockstream Team",
+    "publisher": "Blockstream blog",
+    "date": "2026-09-23",
+    "url": "https://blog.blockstream.com/liquid-network-security-incident-assessment",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-11-30",
+    "note": "Primary account. A 2018 Elements range-proof cache-key bug (A) was reported 2026-08-02 and patched; the patch concatenated fields without length prefixes, a second bug (B) that no reviewer caught. On 2026-09-06 13:53 UTC a transaction created about 4,000 unbacked LBTC; nodes whose cache held a matching entry accepted it, nodes with a cold cache rejected it. A peg-out through SideSwap, a federation member, released 3,996.02 BTC at 14:28 UTC; SideSwap kept its peg-out key online contrary to the Federation Charter, forwarded payouts automatically in the same block, and applied no size limit or review. Reserve fell from about 4,205 to 197 BTC; 3,400 BTC returned 2026-09-07; about 602 BTC outstanding; no signing key compromised; Elements 23.3.4 fix 2026-09-09."
+  },
+  {
+    "key": "elements2026release",
+    "title": "Elements 23.3.4 release",
+    "authors": "ElementsProject",
+    "publisher": "GitHub ElementsProject/elements",
+    "date": "2026-09-09",
+    "url": "https://github.com/ElementsProject/elements/releases/tag/elements-23.3.4",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Includes PR #1600 (merged 2026-09-08): range-proof and surjection-proof cache keys length-prefixed with CHashWriter, and a -norangeproofcache option."
+  },
+  {
+    "key": "ledger2026implant",
+    "title": "Ledger's Response to the Hardware Implant Attack",
+    "authors": "Ledger",
+    "publisher": "Ledger blog",
+    "date": "2026-10-15",
+    "url": "https://www.ledger.com/blog-response-hardware-implant-attack",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "A criminal group bought genuine Ledger devices, fitted hidden components to capture the recovery phrase during setup, and returned them to sale through resellers in Southeast Asia; Ledger reports no flaw in its chip, OS or servers, calls it a localized distribution attack, asked resellers to suspend sales in Southeast Asia and Hong Kong, and now keeps stock off shelves."
+  },
+  {
+    "key": "orangecheck2026bip322",
+    "title": "@orangecheck/bip322",
+    "authors": "orangecheck",
+    "publisher": "npm",
+    "date": "2026-11-29",
+    "url": "https://www.npmjs.com/package/@orangecheck/bip322",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Version 1.3.0 (2026-11-29; first published 1.0.1 on 2026-10-17). Verifies BIP-322 simple signatures with or without the smp prefix, and legacy BIP-137 signatures, for P2WPKH, P2SH-P2WPKH and single-key P2TR; built on @noble/curves, @noble/hashes and @scure/base. Its README reports that bitcoinjs-lib 6.1.9 (2026-10-13) made bip322-js reject every signature. The portal's verifier."
+  },
+  {
+    "key": "wizardsardine2026repo",
+    "title": "Liana repository",
+    "authors": "Wizardsardine",
+    "publisher": "GitHub wizardsardine/liana",
+    "date": "2026-11-30",
+    "url": "https://github.com/wizardsardine/liana",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "BSD-3-Clause; last pushed 2026-11-30."
+  },
+  {
+    "key": "bip138",
+    "title": "BIP 138: Compact Encryption Scheme for Non-seed Wallet Data",
+    "authors": "Pyth",
+    "publisher": "bitcoin/bips repository",
+    "date": "2026-05-11",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0138.md",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Status Draft. Encrypts descriptors and wallet policies so backups can sit on untrusted media; the key derives from the descriptor's public keys, so any keyholder can decrypt. Motivation: losing the descriptor is almost as bad as losing a seed."
+  },
+  {
+    "key": "hwi2026releases",
+    "title": "HWI releases and merged pull requests",
+    "authors": "Bitcoin Core contributors",
+    "publisher": "GitHub bitcoin-core/HWI",
+    "date": "2026-08-25",
+    "url": "https://github.com/bitcoin-core/HWI/releases",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Latest release 3.2.0 (2026-02-10). Merged in August 2026 but not in a release as of 2026-11-30: BIP-388 policy for signtx (#792) and displayaddress (#841), and a registerdescriptors command (#842)."
+  },
+  {
+    "key": "nunchuk2025miniscript",
+    "title": "Miniscript: programmable Bitcoin in Nunchuk",
+    "authors": "Nunchuk",
+    "publisher": "Nunchuk blog",
+    "date": "2025-08-27",
+    "url": "https://nunchuk.io/blog/miniscript-programmable-bitcoin",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Templates: Decaying, Expanding and Flexible multisig, or a custom policy; Group Wallets work with Miniscript. Hardware listed: native SegWit Miniscript on Coldcard, Tapsigner, Jade, Ledger, Specter DIY; Taproot Miniscript on Coldcard, Ledger, Specter DIY; MuSig2 software keys only."
+  },
+  {
+    "key": "nunchuk2025group",
+    "title": "Group Wallet",
+    "authors": "Nunchuk",
+    "publisher": "Nunchuk blog",
+    "date": "2025-02-26",
+    "url": "https://nunchuk.io/blog/group-wallet",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "End-to-end encrypted coordination for shared wallets through Nunchuk's server; the encryption key and group ID derive from the wallet's output descriptors."
+  },
+  {
+    "key": "optech2026oct02",
+    "title": "Bitcoin Optech Newsletter (2026-10-02)",
+    "authors": "Bitcoin Optech",
+    "publisher": "bitcoinops.org",
+    "date": "2026-10-02",
+    "url": "https://bitcoinops.org/en/newsletters/2026/10/02/",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Continued debate over post-quantum output types (a P2TRv2 whose quantum-vulnerable paths can later be disabled, against P2MR); a comparison of covenant proposals for vaults (CTV, APO, TXHASH, CCV, CAT)."
+  },
+  {
+    "key": "optech2026nov13",
+    "title": "Bitcoin Optech Newsletter (2026-11-13)",
+    "authors": "Bitcoin Optech",
+    "publisher": "bitcoinops.org",
+    "date": "2026-11-13",
+    "url": "https://bitcoinops.org/en/newsletters/2026/11/13/",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Draft BIPs to standardize exfiltration-resistant (anti-exfil) signing for hardware devices."
+  },
+  {
+    "key": "optech2026nov20",
+    "title": "Bitcoin Optech Newsletter (2026-11-20)",
+    "authors": "Bitcoin Optech",
+    "publisher": "bitcoinops.org",
+    "date": "2026-11-20",
+    "url": "https://bitcoinops.org/en/newsletters/2026/11/20/",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Liana v16.0 writes encrypted descriptor backups in the BIP-138 format and makes Taproot the default; COLDCARD 5.6.3 and 1.5.3Q add codex32; Lightning Labs' Ark-like Wavelength on mainnet as an alpha with accounts limited to 300,000 sats."
+  },
+  {
+    "key": "optech2026nov27",
+    "title": "Bitcoin Optech Newsletter (2026-11-27)",
+    "authors": "Bitcoin Optech",
+    "publisher": "bitcoinops.org",
+    "date": "2026-11-27",
+    "url": "https://bitcoinops.org/en/newsletters/2026/11/27/",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Bitcoin Core advisory: a peer could temporarily stop a node processing blocks and transactions; affects all 29.x, 30.x before 30.5 and 31.x before 31.3; 32.1 includes the fix; 29.x end of life."
+  },
+  {
+    "key": "optech2026signmessage",
+    "title": "Generic signmessage (topic)",
+    "authors": "Bitcoin Optech",
+    "publisher": "bitcoinops.org",
+    "date": "2026",
+    "url": "https://bitcoinops.org/en/topics/generic-signmessage/",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "History of BIP-322, including Bitcoin Knots 28.1 adding support (2025) and the 2026 advance to Complete."
+  },
+  {
+    "key": "ots2026alice",
+    "title": "OpenTimestamps calendar server alice.btc.calendar.opentimestamps.org",
+    "authors": "OpenTimestamps (Todd, P.)",
+    "publisher": "opentimestamps.org",
+    "date": "2026-11-30",
+    "url": "https://alice.btc.calendar.opentimestamps.org/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Read 2026-11-30 about 22:30 UTC: server v0.7.1; best block 978,248; 1,824 pending commitments; average 1.34 h between transactions in the last week; 12,129 sats of fees in the last week; wallet balance 32,084 sats. Reached through the a.pool.opentimestamps.org aggregator."
+  },
+  {
+    "key": "ots2026bob",
+    "title": "OpenTimestamps calendar server bob.btc.calendar.opentimestamps.org",
+    "authors": "OpenTimestamps (Todd, P.)",
+    "publisher": "opentimestamps.org",
+    "date": "2026-11-30",
+    "url": "https://bob.btc.calendar.opentimestamps.org/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Read 2026-11-30 about 22:30 UTC: server v0.7.1; best block 978,248; average 1.71 h between transactions in the last week; 6,878 sats of fees in the last week; wallet balance 86,830 sats."
+  },
+  {
+    "key": "ots2026finney",
+    "title": "OpenTimestamps calendar server finney.calendar.eternitywall.com",
+    "authors": "Eternity Wall (Casatta, R.)",
+    "publisher": "eternitywall.com",
+    "date": "2026-11-30",
+    "url": "https://finney.calendar.eternitywall.com/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Read 2026-11-30 about 22:30 UTC (also served at a.pool.eternitywall.com): server v0.7.1; best block 978,248; status OK; average 6.22 h between transactions in the last week; 2,359 sats of fees in the last week; wallet balance 587,646 sats."
+  },
+  {
+    "key": "ots2026catallaxy",
+    "title": "OpenTimestamps calendar server btc.calendar.catallaxy.com",
+    "authors": "Bull Bitcoin",
+    "publisher": "catallaxy.com",
+    "date": "2026-11-30",
+    "url": "https://btc.calendar.catallaxy.com/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Read 2026-11-30 about 22:30 UTC (also served at ots.btc.catallaxy.com): server v0.6.0; best block 978,248; average 8.0 h between transactions in the last week; 0.0000663 BTC of fees in the last week; wallet balance 0.00040151 BTC."
+  },
+  {
+    "key": "ots2026python",
+    "title": "python-opentimestamps releases",
+    "authors": "OpenTimestamps",
+    "publisher": "GitHub opentimestamps/python-opentimestamps",
+    "date": "2026-10-27",
+    "url": "https://github.com/opentimestamps/python-opentimestamps/releases",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "v0.5.0 released 2026-10-27, the same day as client 0.8.0; previous release v0.4.3 in 2022."
+  },
+  {
+    "key": "otsjs2021npm",
+    "title": "opentimestamps (JavaScript library)",
+    "authors": "OpenTimestamps",
+    "publisher": "npm",
+    "date": "2021-01-29",
+    "url": "https://www.npmjs.com/package/opentimestamps",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "Latest version 0.4.9, published 2021-01-29; the GitHub repository javascript-opentimestamps was last pushed 2023-03-12 (read 2026-11-30)."
+  },
+  {
+    "key": "mempool2026lnseries",
+    "title": "Lightning network statistics (API, one-year series)",
+    "authors": "mempool.space",
+    "publisher": "mempool.space",
+    "date": "2026-11-03",
+    "url": "https://mempool.space/api/v1/lightning/statistics/1y",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-11-30",
+    "note": "Series from 2025-12-23 to 2026-11-03 (read 2026-11-30): public channels 42,125 and capacity 566,509,522,540 sat on 2025-12-23; 28,940 channels and 319,465,612,941 sat on 2026-11-03."
+  },
+  {
+    "key": "cln2026releases",
+    "title": "Core Lightning releases",
+    "authors": "Blockstream and contributors",
+    "publisher": "GitHub ElementsProject/lightning",
+    "date": "2026-11-27",
+    "url": "https://github.com/ElementsProject/lightning/releases",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "v26.12rc1 (2026-11-18): no v26.09 because an unusually high number of vulnerability reports came in during 2026 and were fixed in v26.06.x point releases; v26.06.10 (2026-11-04) is one of those security releases."
+  },
+  {
+    "key": "btcpay2026releases",
+    "title": "BTCPay Server releases",
+    "authors": "BTCPay Server contributors",
+    "publisher": "GitHub btcpayserver/btcpayserver",
+    "date": "2026-10-29",
+    "url": "https://github.com/btcpayserver/btcpayserver/releases",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-11-30",
+    "note": "2.4.7 (2026-10-29) fixes 85 security findings from a scan; 2.4.6 (2026-10-26) broad security hardening."
   }
 ]

@@ -276,3 +276,32 @@ It records the last run of every non-malleable spending path of every contract i
 `byContract` (paths per contract id), `failures` (empty when `ok`) and a `note` on what the test
 does not cover. Rerun it and commit the file whenever a policy changes. The contract lab page
 (`/treasury/lab`) prints its numbers.
+
+## Decisions: `data/decisions/<track>.json`
+
+The plan's main recommendations, each as last re-examined. One file per research track, each an
+array; a track writes only its own file and the site merges them (`/decisions`). An entry:
+
+```json
+{
+  "id": "site-primary",
+  "area": "place",
+  "question": "Where should the first village be built?",
+  "recommendation": "One or two plain sentences: what the plan does.",
+  "verdict": "refined",
+  "reviewed": "2026-11-30",
+  "why": [{ "text": "One reason, in a sentence or two.", "sources": ["key"] }],
+  "alternative": { "text": "The strongest alternative weighed, and why it lost.", "sources": ["key"] },
+  "would_change": "The evidence that would flip the recommendation.",
+  "changed": "What the last review changed. Omit when it changed nothing.",
+  "link": { "href": "/location", "label": "The location" }
+}
+```
+
+- `area` is one of `place`, `law`, `money`, `systems`, `plan`, shown in that order.
+- `verdict` is `stands` (held up unchanged), `refined` (still the recommendation, details corrected)
+  or `changed` (the plan moved to something else). `changed` text is required unless `stands`.
+- `why` has one to four reasons, each citing at least one source that was opened.
+- No model outputs typed into the text (costs, scores, sizes, ranks): link to the page that shows
+  them. Sourced facts, such as a statute's threshold or a quoted price, are fine with their source.
+- `link.href` is a page of the site.

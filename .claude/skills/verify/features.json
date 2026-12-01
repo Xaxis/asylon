@@ -314,6 +314,14 @@
       "tests": []
     },
     {
+      "id": "page:/decisions",
+      "kind": "page",
+      "entry": "site/app/(site)/decisions/page.tsx",
+      "reach": "http://localhost:4610/decisions",
+      "area": "decisions",
+      "tests": []
+    },
+    {
       "id": "page:/join",
       "kind": "page",
       "entry": "site/app/(site)/join/page.tsx",

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "site-backups",
+    "area": "place",
+    "question": "Where would the village go if the first site failed for national reasons?",
+    "recommendation": "Two backups abroad, each in a different country from the first choice: Uruguay's Lavalleja hills and New Zealand's West Coast, in the Grey valley. New South Wales' New England Tablelands is no longer a backup.",
+    "verdict": "changed",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Uruguay grants permanent residence on proof of sufficient income, with no fixed minimum, and Americans use it: in 2025, 205 United States citizens were granted it on that route, 48 of them over 65.",
+        "sources": ["gubuy2026residenciapermanenteuy", "dnm2026residenciasconcedidas2025uy"]
+      },
+      {
+        "text": "New Zealand keeps skilled residence routes open to age 55, and Americans file more Active Investor Plus applications than any other nationality: 293 of 904 from April 2025 to September 2026.",
+        "sources": ["inz2026skilledmigrant", "inz2026aipstats"]
+      },
+      {
+        "text": "Australia has had no investor or business visa since 31 July 2024, and its main skilled visa needs an invitation before age 45, so New South Wales offers members fewer ways in than New Zealand does.",
+        "sources": ["homeaffairs2026biip", "homeaffairs2026v189"]
+      }
+    ],
+    "alternative": {
+      "text": "Keep New South Wales, with the search moved from Walcha to Tenterfield Shire, where Schedule 5 of the Primary Production SEPP still lets a co-operative put several homes on one rural lot of 10 ha or more. It lost because Australia's residence routes are narrower than New Zealand's, which is what separates two otherwise close regions.",
+      "sources": ["nswlegis2025sepppp", "homeaffairs2026biip", "homeaffairs2026v189"]
+    },
+    "would_change": "An Australian investor, business or retiree visa would bring New South Wales back. A Uruguayan law limiting rural land to citizens or long-term residents, as proposed in 2020, would weaken Uruguay. A planning reading that lets a village stand on one title in Tasmania's Agriculture Zone would bring northwest Tasmania into the choice.",
+    "changed": "Until this review the backups were Uruguay's Lavalleja hills and New South Wales' New England Tablelands. Re-checking residence showed Australia offers less than New Zealand, and under the site rule that puts the West Coast ahead of New South Wales. The review also found that New South Wales' one lawful route to a village on a single lot applies in Tenterfield and Inverell shires, not in Walcha, where the old search area was.",
+    "link": { "href": "/location", "label": "The location and its backups" }
+  },
+  {
+    "id": "backup-residence",
+    "area": "place",
+    "question": "How would members win the right to live in a backup country?",
+    "recommendation": "In Uruguay, every member applies for permanent residence on proof of income, at any age. In New Zealand, only households that qualify on their own, as skilled workers aged 55 or under or as investors, can go; they settle first, and the village buys land once they are ordinarily resident.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Uruguay's route asks for proof of income sufficient for support, which may be a pension or rents from abroad shown by notarial certificate, a five-year criminal record check and a fee of 557.30 UI.",
+        "sources": ["gubuy2026residenciapermanenteuy"]
+      },
+      {
+        "text": "In 2025, 398 United States citizens began an application on that route and 205 were granted residence, so it works in practice, not only on paper.",
+        "sources": ["dnm2026residenciasiniciadas2025uy", "dnm2026residenciasconcedidas2025uy"]
+      },
+      {
+        "text": "New Zealand's Skilled Migrant Category runs to age 55 with an accredited employer's job offer, and Active Investor Plus is widely used by Americans.",
+        "sources": ["inz2026skilledmigrant", "inz2026aipstats"]
+      },
+      {
+        "text": "An overseas person needs consent to buy non-urban land of 5 ha or more in New Zealand, but a holder of a residence class visa who has lived there for 12 months and been present more than 183 days of them is ordinarily resident and no longer an overseas person.",
+        "sources": ["linz2026sensitivelandnz", "linz2026ordinarilyresident", "linz2026oiareform"]
+      }
+    ],
+    "alternative": {
+      "text": "Australia's skilled and employer-sponsored visas, the route for New South Wales. They lost because the investor programme closed on 31 July 2024 and the main skilled visa stops at 45, which leaves most older members and every retiree without a way in.",
+      "sources": ["homeaffairs2026biip", "homeaffairs2026v189"]
+    },
+    "would_change": "Uruguay setting an income floor or capping residence by means; New Zealand closing Active Investor Plus or lowering its age limits; Australia opening an investor or retiree visa again.",
+    "changed": "The second backup's route is now New Zealand's rather than Australia's, and the plan now settles members in New Zealand before buying land there. Uruguay's route was confirmed unchanged and in active use by Americans.",
+    "link": { "href": "/research/legal-backups", "label": "The legal path in the backup countries" }
+  },
+  {
+    "id": "backup-uruguay-holding",
+    "area": "place",
+    "question": "How would a village be held and housed in Uruguay?",
+    "recommendation": "An agrarian co-operative of members who live in Uruguay buys and farms the land early. Homes beyond the farm's own housing wait until part of the land is recategorised as suburban.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Rural land is by law excluded from urbanisation and residential subdivision; without further authorisation it carries the producer's house, staff housing and farm buildings, and buildings that bring urban needs are barred.",
+        "sources": ["impo2008ley18308uy"]
+      },
+      {
+        "text": "Once land is suburban, Lavalleja's 2023 decree allows at most 2 homes on a lot of up to 5,000 m2 and 4 on a lot of up to 10,000 m2, with at least 2,000 m2 for each home.",
+        "sources": ["lavalleja2023dec3854"]
+      },
+      {
+        "text": "Foreigners may buy rural land today, but in 2020 nine of the thirteen senators of the party now in government proposed limiting it to citizens and long-term residents, so buying early through resident members is the hedge.",
+        "sources": ["lamanana2020extranjerizacionuy"]
+      }
+    ],
+    "alternative": {
+      "text": "House the whole village as farm housing on rural land and never seek recategorisation. It lost because the law allows only the producer's and staff housing on rural land, which does not stretch to 10 to 100 people.",
+      "sources": ["impo2008ley18308uy"]
+    },
+    "would_change": "A departmental plan in Lavalleja that recategorises land for a rural cluster, or a refusal of one; a law limiting rural land to citizens or long-term residents.",
+    "changed": "The suburban density rule is now read from the decree itself, the 2020 proposal to limit foreign land ownership is now weighed, and the plan now buys early through members who live there.",
+    "link": { "href": "/location/uy-sierras", "label": "Uruguay's Lavalleja hills" }
+  }
+]

@@ -29,7 +29,7 @@ const SITE: SiteClimate = {
   solar_worst_month_kwh_m2_day: 1.5,
   temp_mean_c: 9,
   hdd18: 3500,
-  frost_free_months: 6,
+  temp_monthly_c: [-5, -3, 2, 8, 14, 19, 22, 21, 16, 9, 3, -2],
   land_cost_usd_acre: 5000,
 };
 const make = (o: Partial<PlanOptions> = {}) =>

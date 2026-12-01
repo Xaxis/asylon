@@ -11,14 +11,14 @@
     "transfer_restrictions": "Consent requirements and right of first refusal at a formula price can be written in.",
     "governance": "Highly flexible: consent, circles, supermajorities, membership stages.",
     "tax": "Partnership by default with two or more members: no entity income tax, K-1 to each member; contributions generally tax-free under section 721 except to an investment-company partnership. Entity taxes in some states (Tennessee franchise and excise; Washington B&O).",
-    "securities_risk": "Low when all members manage; higher with passive funders (Howey).",
+    "securities_risk": "Low when all members manage; higher with passive funders (Howey). Missouri's act says an LLC interest may be an investment contract.",
     "financing": "Commercial or farm credit; consumer mortgages unlikely. Lender question.",
     "bitcoin": "May hold; fair value under ASU 2023-08 if GAAP statements; gains flow to members' K-1s.",
     "onchain_recognition": "By agreement under E-SIGN and state UETA; operating agreement can adopt Ricardian records.",
-    "cost_to_form": "Wyoming: $100 filing. Other states vary (not reviewed). Drafting cost not estimated here.",
-    "annual_cost": "Wyoming: $60 or $0.0002 per dollar of in-state assets, whichever is greater. Tennessee adds franchise tax (minimum $100) and excise tax.",
+    "cost_to_form": "Missouri: USD 50 online (USD 105 paper). Wyoming: USD 100. Drafting cost not estimated here.",
+    "annual_cost": "Missouri lists no LLC annual report fee. Wyoming: USD 60 or USD 0.0002 per dollar of in-state assets, whichever is greater. Tennessee adds franchise tax (minimum USD 100) and excise tax.",
     "examples": "Common for small land partnerships; no sourced intentional-community example in this review.",
-    "verdict": "Right vehicle for the founding circle; too exit-prone to be the permanent landholder.",
+    "verdict": "Workable for a founding circle, but in Missouri the cooperative can form first instead and hold the founding money; too exit-prone to be the permanent landholder. Fallback for the whole village if the cooperative layer cannot be built.",
     "sources": [
       "cfr7701",
       "usc26s721",
@@ -28,7 +28,9 @@
       "wador2026bo",
       "howey1946",
       "rsm2023asu",
-      "esign7001"
+      "esign7001",
+      "mosos2025fees",
+      "rsmo4091102"
     ]
   },
   {
@@ -49,18 +51,21 @@
     "onchain_recognition": "Statutory: operating agreement may be a smart contract.",
     "cost_to_form": "$100 Wyoming filing plus registered agent; foreign registration needed in the land's state.",
     "annual_cost": "Wyoming license tax $60 minimum plus the land state's fees.",
-    "examples": "None found for a residential community.",
-    "verdict": "Statutory dissolution after a year with no approved proposal makes it a poor landholder.",
+    "examples": "CityDAO, a Wyoming DAO LLC, bought 40 acres near Cody, Wyoming in 2021; members kept it mainly for conservation and its governance had stalled by 2023. No residential community found.",
+    "verdict": "Statutory dissolution after a year with no approved proposal, unchanged through 2026, makes it a poor landholder.",
     "sources": [
       "wyoleg2026title17",
-      "wysos2026fees"
+      "wysos2026fees",
+      "citydao2022testimony",
+      "belfer2023citydao"
     ]
   },
   {
     "id": "wy-duna",
     "name": "Wyoming DUNA (W.S. 17-32, 2024; amended 2026)",
     "jurisdictions": [
-      "Wyoming"
+      "Wyoming",
+      "Alabama and West Virginia (2026 acts, also 100 members)"
     ],
     "holds_land": true,
     "liability": "Separate legal entity for contract and tort; members not liable merely as members.",
@@ -69,18 +74,23 @@
     "governance": "Governing principles may use consensus algorithms and distributed ledgers.",
     "tax": "Nonprofit purpose; no distributions of profit. Federal exemption is not automatic.",
     "securities_risk": "Low (no profit distributions).",
-    "financing": "Very unfamiliar to lenders.",
+    "financing": "Very unfamiliar to lenders: a bank refused Nouns DAO an account because it could not verify DUNA status.",
     "bitcoin": "Native fit.",
     "onchain_recognition": "Statutory recognition of distributed ledger governance.",
     "cost_to_form": "Not reviewed.",
     "annual_cost": "Not reviewed.",
-    "examples": "Nouns DAO adopted the DUNA in early 2024 (not a village).",
-    "verdict": "Requires at least 100 members; below that it converts to an ordinary nonprofit association (2026 amendment). Not for the landholder.",
+    "examples": "Nouns DAO (early 2024) and Uniswap governance (DUNI, executed 2025-09-12); neither is a village.",
+    "verdict": "Cannot form with fewer than 100 members and becomes an ordinary Wyoming unincorporated nonprofit association below 100 (a rule already in the 2024 act); Missouri has no unincorporated nonprofit association act. Not for the landholder.",
     "sources": [
       "wyoleg2024duna",
       "wyoleg2026duna",
+      "wyoleg2026digest",
       "wyoleg2026title17",
-      "nouns2025duna"
+      "nouns2025duna",
+      "uniswap2025duni",
+      "alleg2026duna",
+      "wvleg2026duna",
+      "revisor2026blockchain"
     ]
   },
   {
@@ -164,28 +174,33 @@
     "id": "housing-coop",
     "name": "Housing cooperative corporation",
     "jurisdictions": [
-      "All US states (statutes vary; Vermont has a dedicated act)"
+      "All US states (statutes vary; Vermont has a dedicated act; Missouri has a 1998 housing cooperative section in its 1939 cooperative chapter, RSMo 357.015)"
     ],
     "holds_land": true,
     "liability": "Corporate shield.",
     "entry_exit": "Cooperative admits members; buys shares back on exit at a set or formula price; expulsion upheld under business judgment rule when done in good faith under the documents (New York).",
-    "transfer_restrictions": "Shares tied to occupancy; no transfer to non-residents.",
+    "transfer_restrictions": "Shares tied to occupancy; no transfer to non-residents. In a Missouri chapter 357 cooperative, a bylaw requiring a departing holder to offer shares through the board lapses if the board does not buy within sixty days, and the board may not buy below book value without the holder's consent.",
     "governance": "One member, one vote; board plus member meetings; consent methods can be adopted in bylaws.",
-    "tax": "Corporation; section 216 passes property tax and mortgage interest deductions to tenant-stockholders if one of three 80/80/90 tests is met; Subchapter T may apply (tax adviser).",
-    "securities_risk": "Low: Forman held housing cooperative shares bought for use are not securities.",
+    "tax": "Corporation; section 216 passes property tax and mortgage interest deductions to tenant-stockholders if one of three 80/80/90 tests is met, which matters only to members who itemize; Subchapter T may apply (tax adviser).",
+    "securities_risk": "Low: Forman held housing cooperative shares bought for use are not securities; Landreth adds that an instrument called stock with stock's usual traits is one, so the share must lack them.",
     "financing": "Blanket loan to the cooperative; share loans possible; rural availability is a lender question.",
     "bitcoin": "May hold; fair value accounting; corporate tax on realized gains.",
     "onchain_recognition": "By bylaws and occupancy agreements (Ricardian records).",
-    "cost_to_form": "State filing plus specialized drafting (not estimated here).",
+    "cost_to_form": "Missouri chapter 357: USD 50 for the first USD 50,000 of capital stock; articles acknowledged before a notary and recorded with the county recorder. Drafting not estimated here.",
     "annual_cost": "State report fees plus audit or review (not reviewed).",
     "examples": "Co-op City, New York (Forman).",
     "verdict": "Best fit for the residential community.",
     "sources": [
       "forman1975",
+      "landreth1985",
       "usc26s216",
       "usc26s1381",
       "pullman2003",
-      "vt11coop"
+      "vt11coop",
+      "rsmo357015",
+      "rsmo357020",
+      "rsmo357060",
+      "rsmo357130"
     ]
   },
   {
@@ -217,6 +232,7 @@
     "name": "Limited cooperative association (ULC act)",
     "jurisdictions": [
       "Washington (2019)",
+      "Missouri has its own counterpart, the Missouri Cooperative Associations Act (see next row)",
       "Other enacting states not fully reviewed"
     ],
     "holds_land": true,
@@ -237,33 +253,80 @@
       "wa2019lca",
       "uwcc2008lca",
       "howey1946",
-      "forman1975"
+      "forman1975",
+      "revisor2026phrases"
+    ]
+  },
+  {
+    "id": "mo-coop-association",
+    "name": "Missouri cooperative association (RSMo 351.1000 to 351.1228)",
+    "jurisdictions": [
+      "Missouri (Missouri Cooperative Associations Act, 2011)"
+    ],
+    "holds_land": true,
+    "liability": "Members not personally liable for the cooperative's debts merely as members; a judgment creditor of a member may only charge that member's financial rights.",
+    "entry_exit": "Members admitted under the bylaws; a membership interest issues only once its price is paid; the cooperative may hold the first right to buy any interest offered and has the first right to repurchase a deceased member's interest.",
+    "transfer_restrictions": "May be imposed in the articles, bylaws or by agreement; a membership interest is personal property and gives no claim to specific property.",
+    "governance": "Board of at least three directors where there are fifty or fewer members; one vote per patron member; mail and electronic ballots if the board allows; investor (nonpatron) members only if the articles or bylaws create them.",
+    "tax": "The Act calls it chartered, not incorporated, so on this review's reading it is an eligible entity that is taxed as a partnership by default and may elect to be taxed as a corporation (then Subchapter T); whether section 216 can apply is a tax adviser's question.",
+    "securities_risk": "Low with patron members only; Missouri exempts interests in a cooperative operated as a nonprofit membership cooperative when sold only to bona fide members, and defines investment contracts by profits expected primarily from others' efforts. Form it before any founding money is offered: a subscription to a cooperative not yet formed is a preorganization subscription, which Missouri names as a security. Households in other states bring their own states' law; Rule 506(b) is the route that covers every state at once.",
+    "financing": "Commercial; unfamiliar to some rural lenders (lender question).",
+    "bitcoin": "May hold; reserves set by the board.",
+    "onchain_recognition": "Statutory within the Act: electronic records and signatures may not be denied effect for being electronic; electronic ballots allowed.",
+    "cost_to_form": "USD 100 to file articles (statute). Drafting not estimated here.",
+    "annual_cost": "No annual registration report appears among the Act's sections (confirm with the Secretary of State); tax returns and insurance as for any entity.",
+    "examples": "None sourced for a residential community.",
+    "verdict": "Best member body for a Missouri site: an LCA-style cooperative with patron members only, flexible transfer rules and statutory electronic voting, without the 1939 chapter's stock, profit-distribution and sixty-day resale rules. Form it first, at the start of the founding stage.",
+    "sources": [
+      "rsmo3511000",
+      "rsmo3511006",
+      "rsmo3511015",
+      "rsmo3511045",
+      "rsmo3511087",
+      "rsmo3511117",
+      "rsmo3511132",
+      "rsmo3511147",
+      "rsmo3511222",
+      "cfr77012",
+      "cfr7701",
+      "rsmo4091102",
+      "rsmo4092201",
+      "rsmo4092202",
+      "cfr230506"
     ]
   },
   {
     "id": "clt",
     "name": "Community land trust model with ground leases",
     "jurisdictions": [
-      "All US states (nonprofit corporation law)"
+      "All US states (nonprofit corporation law); in Missouri a chapter 355 nonprofit corporation, public or mutual benefit"
     ],
     "holds_land": true,
     "liability": "Nonprofit corporate shield.",
     "entry_exit": "Not a membership vehicle for residents' equity; residents hold ground leases or cooperative shares.",
-    "transfer_restrictions": "Land held permanently; ground lease and covenants bind improvements; preemptive purchase options.",
+    "transfer_restrictions": "Land held permanently; ground lease and covenants bind improvements. In Missouri a preemptive purchase right that binds heirs and assigns with no time limit is void under the rule against perpetuities, while a clearly expressed perpetual lease renewal is valid and outside both that rule and the rule against restraints on alienation: draft resale control as lease terms, and limit any option to a perpetuities period.",
     "governance": "Board design is a choice; Asylon proposes thirds of residents, non-resident supporters and independent members.",
-    "tax": "Nonprofit; 501(c)(3) only if it serves a public rather than private interest. Federal CLT label (42 U.S.C. 12704) requires low- and moderate-income affordability.",
+    "tax": "Nonprofit; 501(c)(3) only if it serves a public rather than private interest. Federal CLT label (42 U.S.C. 12704) requires low- and moderate-income affordability. Missouri exempts only property used exclusively for purely charitable purposes; self-supporting nonprofit housing has been held taxable, so expect the land to be assessed (19 percent residential, 12 percent agricultural).",
     "securities_risk": "None at the trust level.",
     "financing": "Homes on ground leases can be financed when lenders accept the lease; confirm locally.",
     "bitcoin": "May hold reserves; fair value accounting.",
     "onchain_recognition": "By contract.",
-    "cost_to_form": "Nonprofit filing (Wyoming example $50) plus lease and covenant drafting.",
-    "annual_cost": "Nonprofit annual report (Wyoming example $25) plus ground lease administration.",
-    "examples": "The Farm, Tennessee: 1,750 acres preserved in a trust.",
+    "cost_to_form": "Missouri nonprofit articles USD 25, plus lease and covenant drafting. (Wyoming example USD 50.)",
+    "annual_cost": "Missouri nonprofit annual registration report USD 10 online, plus ground lease administration.",
+    "examples": "The Farm, Tennessee: 1,750 acres preserved in a trust. Dancing Rabbit, Missouri: members lease plots from the Dancing Rabbit Land Trust, with a separate nonprofit for outreach.",
     "verdict": "Best landholder: permanent, capture-resistant, familiar to recorders and title insurers.",
     "sources": [
       "usc42s12704",
       "cfr501c3",
       "farm2026",
+      "dancingrabbit2026faq",
+      "mosos2025fees",
+      "rsmo355066",
+      "moapp2009hensley",
+      "moapp2024west39th",
+      "rsmo442555",
+      "rsmo137100",
+      "rsmo137115",
       "wysos2026fees"
     ]
   },
@@ -278,7 +341,7 @@
     "entry_exit": "No owners; members, if any, are governance members only.",
     "transfer_restrictions": "Assets dedicated to exempt purposes.",
     "governance": "Board; must avoid private benefit.",
-    "tax": "Exempt; donors deduct gifts; donated bitcoin held over one year deducted at fair market value with no gain; appraisal above $5,000; gains on non-inventory property generally excluded from UBTI.",
+    "tax": "Exempt; donors deduct gifts; donated bitcoin held over one year deducted at fair market value with no gain; appraisal above USD 5,000; gains on non-inventory property generally excluded from UBTI. From 2026 an itemizer deducts only gifts above 0.5 percent of the contribution base, the top bracket's itemized deductions are trimmed by 2/37, and the new non-itemizer deduction covers cash only, not bitcoin.",
     "securities_risk": "None.",
     "financing": "Conventional for conservation or program property.",
     "bitcoin": "Good fit for receiving gifts.",
@@ -292,7 +355,9 @@
       "cfr501c3",
       "irsvcfaq",
       "irs2023cca",
-      "usc26s512"
+      "usc26s512",
+      "congress2025obbba",
+      "usc26s170"
     ]
   },
   {
@@ -418,7 +483,7 @@
       "All"
     ],
     "holds_land": false,
-    "liability": "Members may be personally liable; an unwrapped DAO was held a liable person and its founders liable as members.",
+    "liability": "Members may be personally liable: an unwrapped DAO was held a liable person, and courts have let claims proceed that token holders and investors in unregistered DAOs are general partners (bZx 2023, Lido 2024, Compound 2026).",
     "entry_exit": "Undefined.",
     "transfer_restrictions": "None.",
     "governance": "Informal.",
@@ -429,11 +494,14 @@
     "onchain_recognition": "None.",
     "cost_to_form": "None.",
     "annual_cost": "None.",
-    "examples": "Ooki DAO (CFTC enforcement, 2023).",
+    "examples": "Ooki DAO (CFTC enforcement, 2023); bZx, Lido and Compound DAO partnership suits.",
     "verdict": "Do not hold money or sign contracts without an entity.",
     "sources": [
       "cftc2023ooki",
-      "cfr7701"
+      "cfr7701",
+      "casd2023bzx",
+      "cand2024lido",
+      "cand2026compound"
     ]
   }
 ]

@@ -1,16 +1,20 @@
-# Legal structure for the backup sites: Uruguay and New South Wales
+# Legal structure for the backup sites: Uruguay and New Zealand
 
 Research track: legal. Current as of 2026-11-30.
 
 This is research, not legal advice. It does for the two backup regions, Uruguay's Lavalleja sierras
-(`uy-sierras`: Minas, Solís de Mataojo, Villa Serrana) and the Northern Tablelands of New South Wales
-(`au-nsw-new-england`: Walcha, Armidale, Uralla, Glen Innes), what `research/legal-governance.md`
-does for a US site: it maps the vehicles that can hold land for 10 to 100 people and govern by
-consent, shows how planning law limits what can be built, and says where a local lawyer has to
-decide. Laws are as found in 2026-11; every source is dated in `research/sources/legal-backups.json`.
-Costs are in `data/inputs/legal-intl.json`, in local currency; the model converts the co-operative's
-formation and yearly upkeep to US dollars for each backup region, and lists lawyers' fees as unpriced
-until a quote is found.
+(`uy-sierras`: Minas, Solís de Mataojo, Villa Serrana) and New Zealand's West Coast (`nz-west-coast`:
+the Grey valley), what `research/legal-governance.md` does for a US site: it maps the vehicles that
+can hold land for 10 to 100 people and govern by consent, shows how planning law limits what can be
+built, and says where a local lawyer has to decide. Laws are as found in 2026-11; every source is
+dated in `research/sources/legal-backups.json`. Costs are in `data/inputs/legal-intl.json`, in local
+currency; the model converts the co-operative's formation and yearly upkeep to US dollars for each
+backup region, and lists lawyers' fees as unpriced until a quote is found.
+
+The Northern Tablelands of New South Wales (`au-nsw-new-england`) was the second backup until the
+re-check of 2026-11-30, when Australia's narrower residence routes put the West Coast ahead under
+the site rule. Its section (section 4) is kept, with the corrected reading of the rural land sharing
+schedule, as the fallback if New Zealand closes.
 
 ## At a glance
 
@@ -32,34 +36,46 @@ users for the cluster once the land is recategorised.**
    out [@impo2008ley18407uy]. That is the closest statutory match in either backup country to the
    right to live, not invest, that `legal-governance.md` builds on.
 
-**New South Wales: a non-distributing co-operative that owns one rural lot, in a shire where the
-rural land sharing rules still apply.**
+**New Zealand: a co-operative company that owns one rural holding, bought once most members live
+there.**
 
-1. **A non-distributing co-operative** under the Co-operatives National Law: one member one vote,
-   no surplus or capital paid out to members, at least 5 active members, formed for A$139 in
-   government fees [@nswft2026coopabout] [@nswft2026coopfees].
-2. **The planning route is narrower than the legal one.** Schedule 5 of the Primary Production SEPP
-   lets people who collectively own a single lot of at least 10 ha build 3 or more dwellings without
-   subdividing, but only inside the LEPs it lists [@nswlegis2025sepppp]. The neighbouring Tenterfield
-   and Inverell shires are listed; the four core shires are not, so there a holding gets a dwelling
-   house, a dual occupancy and tightly limited rural workers' dwellings
-   [@nswlegis2024armidalelep] [@nswlegis2025urallalep].
-3. **Foreign members** make the co-operative a foreign person for the NSW surcharges once one holds
-   20 percent or several hold 40 percent [@revenuensw2026spdcorp], and FIRB applies a similar
-   substantial interest test [@treasury2026firbkeyconcepts]. That is workable for agricultural land
-   under A$15 million [@treasury2026firbgn3], but residency is the hard part: the investor visas
-   closed in 2024 [@homeaffairs2026biip].
+1. **A co-operative company** under the Co-operative Companies Act: an ordinary company whose
+   constitution makes supplying its members its principal activity, with at least 60 percent of
+   the votes held by members who use it, incorporated for NZ$136.55 [@nzleg1996cca]
+   [@nzco2026fees]. One vote per household has to be written into its constitution.
+2. **Homes by licence, not title.** A unit plan, a cross lease, a company lease or a lease of part
+   of the land for more than 35 years is a subdivision [@nzleg1991rma], so households hold licences
+   that depend on their co-operative shares, which also keeps them outside the tenancy Act
+   [@nzleg1986rta].
+3. **Settle first, then buy.** Non-urban land of 5 ha or more is sensitive land, and a company more
+   than 25 percent owned or controlled by overseas persons needs consent to buy it
+   [@linz2026sensitivelandnz] [@linz2026whoneedsconsent]. Members who have held residence and lived
+   in New Zealand for a year are not overseas persons [@linz2026ordinarilyresident].
+4. **Planning allows a household cluster as of right and a village only by consent.** One home per
+   4 ha plus up to 3 minor units per 10 ha beside the main house are permitted; more is a
+   discretionary consent, and the plan already holds a precinct for the Gloriavale community
+   [@ttpp2025ruralzonesdecision].
+
+**New South Wales, the former backup,** would use a non-distributing co-operative on one lot of 10 ha
+or more under Schedule 5 of the Primary Production SEPP, which still applies in Tenterfield and
+Inverell shires but not in the four core shires [@nswlegis2025sepppp] [@nswlegis2026seppcurrent].
 
 **Biggest open risks.** Uruguay: planning. Rural land is barred from residential subdivision, and
 recategorising part of it needs a departmental plan the owner cannot demand [@impo2008ley18308uy].
-New South Wales: planning and residency together, and from 8 April 2027 the question of whether the
+Behind it, a political risk: the governing party proposed in 2020 to limit rural land to foreigners
+with citizenship or long residence [@lamanana2020extranjerizacionuy].
+New Zealand: residence, which is open only to households that qualify on their own
+[@inz2026skilledmigrant]; then a discretionary consent for more than a household cluster, under a
+rural zone still under appeal [@ttpp2025ruralzonesdecision] [@ttpp2026consentorders]; and the
+retirement village Act if retired members come to predominate [@nzleg2003rva]. New South Wales, if
+it returns: planning and residency together, and from 8 April 2027 the question of whether the
 2-of-3 escrow is a licensed digital asset platform [@cth2026dafaact].
 
-**The Bitcoin designs survive in both countries** as evidence and as custody inside ordinary
+**The Bitcoin designs survive in all three countries** as evidence and as custody inside ordinary
 entities. Signed agreements are valid electronic signatures between parties who accept them
-[@impo2009ley18600uy] [@nswlegis2021eta2000], but land and the founding acts still go through a
-notary (Uruguay) or electronic conveyancing by a professional (NSW) [@impo2008ley18407uy]
-[@nswlrs2026lodge].
+[@impo2009ley18600uy] [@nzleg2017ccla] [@nswlegis2021eta2000], but land and the founding acts still
+go through a notary (Uruguay), the land and company registers (New Zealand) or electronic
+conveyancing by a professional (NSW) [@impo2008ley18407uy] [@nswlrs2026lodge].
 
 ## 1. What the structure has to do
 
@@ -189,7 +205,17 @@ a non-profit research and education arm, like the optional institute in the US d
 - **Residency:** permanent legal residence is granted on proof of income sufficient for support,
   including pensions and rents from abroad by notarial certificate, with criminal records for the
   last five years and a fee of 557.30 UI (about USD 92) [@gubuy2026residenciapermanenteuy]. No fixed
-  minimum is stated. This is the easiest residency of the backup regions.
+  minimum is stated; the page, last updated 2026-02-19, still said so on 2026-11-30. This is the
+  easiest residency of the backup regions, and Americans use it: in 2025, 398 US citizens began an
+  application on this route and 205 were granted permanent residence, 48 of them over 65
+  [@dnm2026residenciasiniciadas2025uy] [@dnm2026residenciasconcedidas2025uy].
+- **Political risk to land access.** In 2020 nine of the thirteen Frente Amplio senators tabled a
+  bill under which a foreign individual could buy rural land only with legal citizenship, 10 years
+  of residence, or family ties plus 5 years of residence, and companies mostly owned by foreigners
+  could not buy it at all [@lamanana2020extranjerizacionuy]. The Frente Amplio has governed since
+  2025-03-01 [@wikipedia2026orsipresidencyuy]; no such bill was found in the current legislature.
+  If one passed, a co-operative of mostly new arrivals could not buy. Buying early, through a
+  co-operative whose members are natural persons who live there, is the defence.
 
 ### 2.7 Planning: how many homes on one holding
 
@@ -206,8 +232,17 @@ a non-profit research and education arm, like the optional institute in the US d
 - **Recategorisation.** Land can move to the suburban category through a Programa de Actuación
   Integrada (arts. 21, 34), and the Intendencia takes 5 percent of the buildability of transformed
   land (art. 46) [@impo2008ley18308uy]. Lavalleja's suburban category has residential, mixed and
-  tourist-residential subcategories (art. 25) [@lavalleja2019directricesdec3571]. Suburban density
-  and lot rules were not read for this review.
+  tourist-residential subcategories (art. 25) [@lavalleja2019directricesdec3571]. The 2023 amendment
+  to the directives sets the density on suburban land: a lot of 2,000 to 10,000 m2 may carry at
+  most 2 dwelling units up to 5,000 m2 and 4 up to 10,000 m2, with at least 2,000 m2 for each unit,
+  on the parameters of the Suburbano III subcategory (Decreto 3854, art. 22, amending art. 79 f)
+  [@lavalleja2023dec3854]. The Suburbano III parameters themselves were not read. The same decree opens an
+  exception route for new building that exceeds the building rules where the departure improves
+  the urban setting or the habitability and safety of the buildings: the Intendente must back it and
+  the Junta Departamental approve it by three-fifths, it may not contravene the guiding principles of
+  Ley 18.308, and it is granted as precarious and revocable, never as a right (arts. 36 to 38)
+  [@lavalleja2023dec3854]. It bends building rules, not land categories, so it is no substitute for
+  recategorisation.
 - **Derecho de superficie.** A registered, temporary right to build on another's land exists
   (art. 36), and the minimum lot rules apply to it (art. 36-BIS) [@impo2008ley18308uy]. It could let
   the agrarian co-operative keep the land while the housing co-operative owns the buildings, once
@@ -297,9 +332,202 @@ statutes and every documento de uso y goce.
    and start residence applications for members who will live there
    [@gubuy2026residenciapermanenteuy].
 
-## 3. New South Wales
+## 3. New Zealand (the West Coast)
 
-### 3.1 Non-distributing co-operative (Co-operatives National Law)
+The second backup since the re-check of 2026-11-30 is New Zealand's West Coast (`nz-west-coast`: the
+Grey valley terraces, the Inangahua valley and Reefton, the Arnold valley and Lake Brunner). Three
+New Zealand laws shape everything below: who counts as an overseas buyer of rural land, what the
+planning law treats as a subdivision, and which occupancy rights fall under the tenancy and
+retirement village Acts.
+
+### 3.1 Co-operative company (Co-operative Companies Act 1996)
+
+- **What it is.** An ordinary company under the Companies Act 1993, registered as a co-operative
+  company because its principal activity, stated in its constitution, is a co-operative activity
+  and its transacting shareholders hold at least 60 percent of the voting rights (s 2(1))
+  [@nzleg1996cca]. Supplying the shareholders with goods or services is a co-operative activity
+  (s 3(1)(a)), and a shareholder who acquires goods or services from the company is a transacting
+  shareholder (s 4) [@nzleg1996cca]. Providing members with house sites, shared land and village
+  services fits those words on their face; a lawyer should confirm it.
+- **Formation.** Each director makes a statutory declaration that the company is a co-operative
+  company, and the application can go in with the company's incorporation (ss 6, 7). Every year the
+  board must resolve, with reasons, whether it has remained one, and attach that to the annual
+  return (s 10) [@nzleg1996cca]. At least one director must live in New Zealand, or live in
+  Australia and direct an Australian company [@nzco2026directors].
+- **Votes.** Only transacting shareholders vote unless the constitution says otherwise (s 33)
+  [@nzleg1996cca]. The Act does not impose one member one vote: the constitution has to, for
+  example by giving each member household one voting share.
+- **Exit.** A member who stops transacting may surrender their shares, and the board may require it
+  after 12 months (ss 20, 21). The company pays no more than the shares' nominal value or the amount
+  paid up, and the debt is unsecured (s 22) [@nzleg1996cca]. That keeps membership from becoming an
+  investment, which suits the charter, but it means a household's money in its house cannot come
+  back through the shares. It has to come back under a separate contract, such as a buyback
+  formula in the occupancy agreement.
+
+### 3.2 Incorporated society (Incorporated Societies Act 2022)
+
+- **What it is.** Any 10 or more people may incorporate a society for a lawful purpose other than
+  their own financial gain, and it must keep at least 10 members (ss 8, 74) [@nzleg2022isa].
+- **The limit that matters.** A society is treated as run for its members' gain if it may
+  distribute surplus to them, has share capital held by them, or holds property in which they have
+  a disposable interest (s 23). It may still trade, provide benefits to members, and transact with
+  a member on arm's-length terms (s 24) [@nzleg2022isa].
+- **Fit.** That makes a society a good permanent steward of the land, close to the land trust in
+  `legal-governance.md`: it can own the holding for good while no member owns a share of it. It
+  cannot give households a saleable stake in their homes, and whether a buyback on exit counts as an
+  arm's-length transaction is for a lawyer.
+
+### 3.3 Trusts and charitable trust boards
+
+- **Ordinary trusts end.** A trust lasts at most 125 years; only a charitable trust (and a few
+  others) may continue indefinitely (s 16) [@nzleg2019trusts].
+- **Charitable status is unlikely.** A charitable purpose relates to the relief of poverty, the
+  advancement of education or religion, or another matter beneficial to the community (s 9)
+  [@nzleg2019trusts]. Housing a chosen group of members is not obviously one of those. If the
+  village did run a genuinely charitable activity, its trustees could incorporate as a board under
+  the Charitable Trusts Act (s 7) [@nzleg1957cta].
+- **Overseas trustees.** A trust is an overseas person if more than 25 percent of its governing
+  body, of the beneficial interest in its property, or of those who control its deed or its board
+  are overseas persons [@linz2026ownershipcontrol]. A trust is no easier than a company for a group
+  of new arrivals.
+
+### 3.4 How households hold their homes
+
+- **What counts as a subdivision.** The planning law treats as a subdivision of an allotment a lease
+  of part of it that, with renewals, is or could be for more than 35 years; a company lease or cross
+  lease of part of it; and a unit plan (Resource Management Act s 218(1)) [@nzleg1991rma]. Each needs
+  subdivision consent, which the rural density rules in section 3.6 govern. Unit titles, cross
+  leases, company leases and long leases of house sites are therefore not available on one rural
+  title without a consent the plan is unlikely to give.
+- **What is left.** A licence to occupy, or a lease of no more than 35 years including renewals. On
+  the words of s 218, a lease of the whole holding (for example from a steward society to the
+  co-operative) is not a lease of part [@nzleg1991rma].
+- **Tenancy law.** The Residential Tenancies Act does not apply where a tenancy "arises wholly from
+  or depends wholly upon" the tenant's ownership of shares in a company that owns the premises
+  (s 5(1)(r)), nor to bare land on which the occupant places a mobile home, caravan or other shelter
+  (s 5(1)(t)) [@nzleg1986rta]. A member's right to occupy that depends wholly on their co-operative
+  shares therefore falls outside that Act on its face, and the co-operative's own rules then govern
+  entry and exit.
+- **Retirement village law.** Premises with 2 or more homes that provide accommodation with services
+  or facilities predominantly for people in their retirement are a retirement village, whatever the
+  form of the right to occupy, licences included, judged by substance rather than labels (s 6)
+  [@nzleg2003rva]. A village of mostly retired members could fall under that Act and its
+  registration regime. Keeping the village mixed in age avoids it; a lawyer should check the final
+  membership.
+
+### 3.5 Who may own the rural land, and foreign members
+
+- **Overseas persons.** An individual who is neither a New Zealand citizen nor ordinarily resident
+  in New Zealand is an overseas person, and so is an entity more than 25 percent owned or controlled
+  by overseas persons, counting unrelated ones together [@linz2026whoneedsconsent]
+  [@linz2026ownershipcontrol].
+- **Sensitive land.** Non-urban land of 5 ha or more is sensitive land, and an overseas person needs
+  consent to acquire an interest in it [@linz2026sensitivelandnz] [@linz2026whoneedsconsent].
+  Consent is also needed when an entity that holds sensitive land becomes an overseas person
+  [@linz2026whoneedsconsent], so a co-operative that owns the farm must stay under the 25 percent
+  line as members join.
+- **Ordinarily resident.** A holder of a residence class visa who has lived in New Zealand for the
+  12 months before the purchase and been present for more than 183 days of them is ordinarily
+  resident, and so not an overseas person [@linz2026ordinarilyresident].
+- **If consent is needed.** From 2026-03-16 the fees are NZ$47,300 for sensitive land bought with an
+  intention to reside and NZ$74,000 for the standard farm land benefit test [@linz2026oiofees]. The
+  amendment in force from 2026-03-06 kept these consent pathways [@linz2026oiareform].
+- **The order this forces.** The reverse of Uruguay's: members win residence and live in New Zealand
+  for a year first, then the co-operative buys, once at least three quarters of its ownership and
+  control sit with citizens and ordinarily resident members.
+- **Residence itself** is for chosen households, not the whole group: the Skilled Migrant Category
+  runs to age 55 with an accredited employer's offer [@inz2026skilledmigrant], and Active Investor
+  Plus drew 293 United States applications of 904 from April 2025 to 2026-09-02
+  [@inz2026aipstats].
+
+### 3.6 Planning: the Te Tai o Poutini Plan
+
+- **The rule.** In the General Rural Zone, residential units are permitted at one per 4 ha of net
+  site area (one per 10 ha in the Highly Productive Land overlay), but a site that already existed
+  and met the old Grey, Buller or Westland density rules is held to one unit per site
+  (`research/sites/south.md` discusses how the council may read this). Up to 3 minor
+  residential units per 10 ha are also permitted if they sit within 20 m of, and share the driveway
+  with, the principal dwelling, or are worker accommodation for farm buildings. Firefighting water
+  must be provided. Anything beyond that is discretionary, not non-complying or prohibited (rule
+  GRUZ-R3, hearing panel's recommended text) [@ttpp2025ruralzonesdecision].
+- **A precedent for a whole community.** The plan's Community Living Precinct covers both Gloriavale
+  sites, the developed one home to some 600 people. The panel called a zone or precinct accepted
+  practice at plan review for sites of significant scale first established by resource consent
+  [@ttpp2025ruralzonesdecision]. The path for a village is the same: a discretionary consent first,
+  and a precinct, if ever, later.
+- **Still under appeal.** The Rural Zones topic has no consent order as of 2026-11-30, so the old
+  district plan rules must be considered alongside the new ones, and the district councils remain
+  the consent authorities [@ttpp2026consentorders] [@ttpp2026plan].
+
+### 3.7 Comparison
+
+| Vehicle | Holds rural land | Equality | Permanence | Housing rights | Money back on exit |
+|---|---|---|---|---|---|
+| Co-operative company | Yes; an overseas person if more than 25 percent is overseas owned or controlled | One vote per household only if the constitution says so | No fixed term | Licences tied to shares, outside the tenancy Act | Shares at no more than nominal value; the house by separate contract |
+| Incorporated society | Yes; the same 25 percent test | Set by its constitution | No fixed term; no member owns a share | Licence, or lease of up to 35 years | None as capital; arm's-length dealings only |
+| Trust | Yes; overseas if more than 25 percent of its board, property interest or control is overseas | Trustees decide | At most 125 years | By contract | By the deed |
+| Charitable trust board | Yes | Board decides | Indefinite | Only for a charitable purpose | None |
+
+Sources for the table: [@nzleg1996cca] [@nzleg2022isa] [@nzleg2019trusts] [@nzleg1957cta]
+[@nzleg1986rta] [@linz2026whoneedsconsent] [@linz2026ownershipcontrol].
+
+### 3.8 Bitcoin agreements under New Zealand law
+
+- **Signed agreements.** Information is not denied legal effect solely because it is electronic
+  (s 211). An electronic signature meets a legal requirement for a signature if it identifies the
+  signer and their approval and is as reliable as the purpose needs (s 226), and it is presumed
+  reliable if the means of signing is linked to and controlled by the signer alone and any later
+  change is detectable (s 228) [@nzleg2017ccla]. A BIP-322 signature from a member's own key fits
+  that description closely.
+- **Where it stops.** That part of the Act does not apply where another law requires a particular
+  technology, or to the laws listed in its Schedule 5 (s 218(2)) [@nzleg2017ccla], so land transfers
+  and company filings follow their own registers.
+- **Custody.** The Department of Internal Affairs treats virtual asset service providers, including
+  wallet providers that store virtual assets for others, as financial institutions under the
+  AML/CFT Act 2009, with duties to verify customers, report suspicious activity and assess risk
+  [@dia2026vasp]. A co-operative signing for its own treasury is not obviously providing that
+  service to others; an outside escrow agent holding a key for members may be. That is a question
+  for a lawyer before the escrow starts.
+
+### 3.9 Costs
+
+| Item | Cost | Source |
+|---|---|---|
+| Incorporate the company | NZ$136.55 including GST | [@nzco2026fees] |
+| Register it as a co-operative company | no fee listed | [@nzco2026fees] |
+| Company annual return, each year | NZ$57.20 including GST | [@nzco2026fees] |
+| Incorporate a steward society (optional) | NZ$102.22 including GST; no annual return fee listed | [@nzco2026isfees] |
+| Overseas Investment Office consent, only if members buy before they are resident | NZ$47,300 (intention to reside) or NZ$74,000 (farm land benefit test) | [@linz2026oiofees] |
+| Lawyers | no published schedule or survey found | |
+
+The inputs are in `data/inputs/legal-intl.json` under ids beginning `nz_`.
+
+### 3.10 Recommendation for New Zealand
+
+**Structure:** a co-operative company owns the holding. Its constitution states the co-operative
+activity (house sites, shared land and village services for members), gives each member household
+one voting share, and adopts the charter. Households hold licences to occupy that depend wholly on
+their shares, with a buyback formula for the house in the licence, not in the shares. No unit
+titles, cross leases, company leases or leases of house sites beyond 35 years. If the group wants a
+permanent steward like the US land trust, an incorporated society can own the land and lease the
+whole holding to the co-operative for 35 years or less, at the cost of a second body to run.
+
+**First three steps:**
+
+1. Settle members first: residence, then a year living in New Zealand, so the co-operative is not an
+   overseas person when it buys [@linz2026ordinarilyresident] [@linz2026whoneedsconsent].
+2. Meet the Grey District Council on rule GRUZ-R3 and a discretionary consent for the cluster, with
+   the Gloriavale precinct as the plan's own precedent [@ttpp2025ruralzonesdecision].
+3. Have a New Zealand lawyer draft the constitution, the licence and its buyback formula, and check
+   the tenancy and retirement village exclusions, then incorporate and register the co-operative
+   company [@nzleg1996cca] [@nzleg1986rta] [@nzleg2003rva] [@nzco2026fees].
+
+## 4. New South Wales (the former backup)
+
+The Northern Tablelands were the second backup until 2026-11-30. This section stays as the fallback
+if New Zealand's routes close, with the rural land sharing schedule read as it stood in 2026.
+
+### 4.1 Non-distributing co-operative (Co-operatives National Law)
 
 - **Law:** the Co-operatives National Law has applied in NSW since 3 March 2014
   [@nswft2026coopcnl].
@@ -330,7 +558,7 @@ statutes and every documento de uso y goce.
 - **Verdict:** the best NSW landholder: cheap, equal, asset-locked, and familiar to councils and
   banks.
 
-### 3.2 Other NSW vehicles
+### 4.2 Other NSW vehicles
 
 - **Co-operative housing societies** are not what the name suggests: they are lending societies, and
   none can be registered since 1 July 2019 [@nswft2026coophousing].
@@ -346,7 +574,7 @@ statutes and every documento de uso y goce.
   (Community Land Development Act s. 8) [@nswlegis2023cldact], and in RU1 the minimum lot size still
   limits the lots [@nswlegis2024armidalelep]. They do not create small house lots on farmland.
 
-### 3.3 Household occupancy: subdivision and tenancy law
+### 4.3 Household occupancy: subdivision and tenancy law
 
 - **Do not grant plots of land.** Under the planning Act, subdivision includes any agreement that
   makes different parts of land available for separate occupation, but not a lease of any duration
@@ -365,7 +593,7 @@ statutes and every documento de uso y goce.
   agreement is the cleaner route, is for a NSW lawyer. Either way, removing an expelled member is a
   legal process, as in Uruguay.
 
-### 3.4 Planning: Schedule 5 and the four core shires
+### 4.4 Planning: Schedule 5 and the four core shires
 
 - **History.** SEPP No 15, Rural Landsharing Communities, once covered Armidale, Dumaresq, Glen
   Innes, Guyra, Inverell, Severn, Tenterfield, Uralla, Walcha and dozens of other areas
@@ -378,11 +606,26 @@ statutes and every documento de uso y goce.
   dwelling on it, no building on slopes over 18 degrees, no wildlife refuge or corridor affected, and
   council must weigh management, water, fire and roads. Density is 4 dwellings plus 1 for every 4 ha
   above 10 ha, up to 210 ha; then 54 plus 1 for every 6 ha, at most 80. Subdivision is prohibited
-  afterwards [@nswlegis2025sepppp]. By that formula a 30 ha lot allows 9 dwellings and a 50 ha lot
-  14, enough for 10 to 30 people. The Schedule "has effect despite any other provision" of the
+  afterwards [@nswlegis2025sepppp]. Two further rules matter for planning the village: the people
+  reasonably housed may not exceed 4 times the permitted dwellings, and council may count several
+  dwellings that share a kitchen or other facilities as one household (cls. 7(2) and 9); the
+  Schedule does not reach environmentally sensitive areas, wilderness or forestry land (cl. 3)
+  [@nswlegis2025sepppp]. The Schedule "has effect despite any other provision" of the
   listed plans [@nswlegis2025sepppp], which on its face lets a lot smaller than the 100 or 200 ha
   minimum in Tenterfield or Inverell [@nswplanning2026lotsize] qualify; the council should confirm
   that reading.
+- **Is it still there?** The 2025-04-04 text was the version in force on 2026-02-03, the latest
+  capture that could be read; the live legislation site refused automated requests on 2026-11-30
+  [@nswlegis2026seppcurrent]. The Schedule has been amended only twice, both times to remove a
+  council's area at its request: Tweed in 2022 and Bellingen in 2023 [@nswlegis2025sepplh]
+  [@planningportal2022tweedrlsc]. So Tenterfield or Inverell could leave the same way; a purchase
+  should wait for a consent, not rely on the list.
+- **Local precedent.** In 2013 Tenterfield's council weighed a 21-home co-operative village on
+  328 ha at Koreelah, in which each household would buy a share, agree to the constitution and build
+  its own house. It drew 12 objections over traffic, waste, fire and amenity; the council's planner
+  recommended a deferred consent, and councillors chose to inspect the site first
+  [@tenterfieldstar2013koreelah]. The outcome was not found. It is the closest match to this plan in
+  either backup country, and it shows the objections to answer.
 - **The core shires are outside it.** Guyra's land now sits under the Armidale Regional LEP
   [@nswlegis2024armidalelep], and Armidale, Walcha, Uralla and Glen Innes Severn are not on the
   list [@nswlegis2025sepppp]. Whether the stale Guyra reference still reaches any land is a question
@@ -413,7 +656,7 @@ Inside the four core shires, the honest ceiling is a few households per entitled
 occupancy plus a genuine farm worker's dwelling), so a village there means buying several adjoining
 lots that each carry a dwelling entitlement.
 
-### 3.5 Foreign members
+### 4.5 Foreign members
 
 - **Who is foreign.** An individual not ordinarily resident in Australia (200 days in the last 12
   months, with no limit on their stay) is a foreign person, and so is a corporation in which such
@@ -423,17 +666,27 @@ lots that each carry a dwelling entitlement.
   How FIRB measures interests in a co-operative is for a lawyer.
 - **If the co-operative is foreign.** Agricultural land needs approval only above A$15 million
   cumulative for most private investors, but it must be registered on the Register of Foreign
-  Ownership [@treasury2026firbgn3]. Foreign persons pay 9 percent surcharge duty and 5 percent a year
+  Ownership [@treasury2026firbgn3]. The far higher threshold for United States private investors
+  (A$1,498 million from 2026-01-01) applies only where the immediate acquirer is an enterprise of
+  the treaty country [@treasury2026firbgn3] [@treasury2026firbthresholds]; an NSW co-operative is
+  not one, so A$15 million is the threshold to plan on. Foreign persons pay 9 percent surcharge duty and 5 percent a year
   surcharge land tax on residential land, but land used for primary production is not residential
   land for these surcharges [@revenuensw2026spdwhat] [@revenuensw2026sltwhat]. A village whose land
   is mostly housing could lose that shelter. Foreign persons are generally barred from buying
   established dwellings from 1 April 2025 to 30 June 2029 [@treasury2026firbresidential].
 - **Residency is the real limit.** The Business Innovation and Investment Program closed on 31 July
-  2024 [@homeaffairs2026biip]; the skilled independent visa needs applicants under 45 with at least
-  65 points [@homeaffairs2026v189]. No investor or retiree path was found among the pages read.
+  2024 [@homeaffairs2026biip] and the 405 and 410 retirement visas take no new applicants
+  [@homeaffairs2026v405] [@homeaffairs2026v410]; the skilled independent visa needs applicants under
+  45 with at least 65 points [@homeaffairs2026v189]. What remains as of 2026-11 is state nomination
+  (190, 491), employer sponsorship on the Skills in Demand visa, the National Innovation visa for an
+  internationally recognised record of exceptional achievement, and the capped, queued Contributory
+  Parent visa for parents of settled children [@homeaffairs2026v190] [@homeaffairs2026v491]
+  [@homeaffairs2026v482] [@homeaffairs2026v858] [@homeaffairs2026v143]. No investor, business or
+  retiree path exists. New Zealand, by contrast, keeps skilled routes to age 55 and investor and
+  business visas [@inz2026skilledmigrant] [@inz2026aipvisa] [@inz2026businessinvestor] (section 3.5).
   Members without a visa could belong to the co-operative but could not settle in the village.
 
-### 3.6 Bitcoin agreements under NSW and Commonwealth law
+### 4.6 Bitcoin agreements under NSW and Commonwealth law
 
 - **Electronic signatures.** An electronic signature meets a legal requirement if the method
   identifies the person and their intention, is reliable or proven, and the recipient consents
@@ -464,7 +717,7 @@ lots that each carry a dwelling entitlement.
   CGT event [@ato2026cryptocgt] [@ato2026cryptopersonaluse]. A member paying a buy-in in bitcoin
   realises a gain or loss.
 
-### 3.7 Costs
+### 4.7 Costs
 
 All in `data/inputs/legal-intl.json`, in AUD (convert with `fx_aud_per_usd`).
 
@@ -478,7 +731,7 @@ All in `data/inputs/legal-intl.json`, in AUD (convert with `fx_aud_per_usd`).
   to A$2 million [@treasury2026firbfees].
 - **Lawyers:** not priced; no published schedule or survey was found.
 
-### 3.8 Recommendation for New South Wales
+### 4.8 Recommendation for New South Wales
 
 **Structure:** a non-distributing co-operative owns one lot of at least 10 ha under a Schedule 5
 consent in Tenterfield or Inverell shire; households hold occupancy agreements for their homes, not
@@ -497,7 +750,7 @@ instead.
 3. Contract for the land on condition of development consent, and if the co-operative is a foreign
    person, register it on the Register of Foreign Ownership [@treasury2026firbgn3].
 
-## 4. Honest limits
+## 5. Honest limits
 
 What a lawyer must answer, and what could stop the plan.
 
@@ -506,10 +759,22 @@ What a lawyer must answer, and what could stop the plan.
 1. **Uruguay planning.** Without a recategorisation, the village is limited to farm housing on rural
    land [@impo2008ley18308uy] [@lavalleja2019directricesdec3571]. A Programa de Actuación Integrada is
    discretionary; no Lavalleja precedent for a rural cluster was found.
-2. **NSW residency.** With the investor visas closed [@homeaffairs2026biip], members over 45
-   without an employer or family route may never be able to live there.
-3. **NSW planning in the core shires.** Outside Schedule 5 the ceiling is a few homes per entitled
-   lot [@nswlegis2024armidalelep] [@nswlegis2025urallalep].
+2. **Uruguay land politics.** A law limiting rural land to citizens and long-term residents, as
+   proposed in 2020 [@lamanana2020extranjerizacionuy], would stop a co-operative of new arrivals
+   from buying.
+3. **New Zealand residence.** Only households that qualify on their own can settle
+   [@inz2026skilledmigrant], and until at least three quarters of the co-operative is held by
+   citizens or ordinarily resident members it cannot buy rural land without consent
+   [@linz2026whoneedsconsent] [@linz2026ordinarilyresident].
+4. **New Zealand planning.** Past a household cluster, the village needs a discretionary consent,
+   and the rural zone rules are still under appeal [@ttpp2025ruralzonesdecision]
+   [@ttpp2026consentorders].
+5. **NSW, if it returns.** With the investor visas closed [@homeaffairs2026biip] and the skilled
+   visas closed at 45 [@homeaffairs2026v189], members over 45 without an employer or family route
+   may never be able to live there. Outside Schedule 5 the ceiling is a few homes per entitled lot
+   [@nswlegis2024armidalelep] [@nswlegis2025urallalep]; inside it, consent is discretionary,
+   neighbours object [@tenterfieldstar2013koreelah], and a council can leave the Schedule as Tweed
+   and Bellingen did [@nswlegis2025sepplh].
 
 **Unclear, for a lawyer:**
 
@@ -520,28 +785,42 @@ What a lawyer must answer, and what could stop the plan.
    [@impo2008ley18407uy]?
 3. Could an agrarian co-operative run housing as a section (art. 91), or must it be a separate
    housing co-operative [@impo2008ley18407uy]?
-4. What density and lot rules apply in Lavalleja's suburban subcategories, and has any Programa de
-   Actuación Integrada been approved there for a rural cluster?
+4. How does the suburban rule (at most 4 homes on a lot of up to 10,000 m2, at least 2,000 m2 each)
+   apply to a larger recategorised lot held in common, and has any Programa de Actuación Integrada been approved
+   in Lavalleja for a rural cluster [@lavalleja2023dec3854]?
 5. Is an escrow agent under a 2-of-3 multisig a virtual asset service provider under the Central
    Bank's rules [@impo2024ley20345uy]?
-6. In NSW, is a member's occupancy agreement a residential tenancy, or can a 99-year term or the
+6. In New Zealand, does supplying members with house sites, shared land and village services count
+   as a co-operative activity, and does a licence that depends on co-operative shares stay outside
+   the tenancy Act when the member has also paid for the house [@nzleg1996cca] [@nzleg1986rta]?
+7. With share surrenders capped at nominal value, what contract best returns a household's money in
+   its house on exit, and would the village become a retirement village if retired members came to
+   predominate [@nzleg1996cca] [@nzleg2003rva]?
+8. Would an outside escrow agent holding one key of the 2-of-3 be a virtual asset service provider
+   with AML/CFT duties in New Zealand [@dia2026vasp]?
+9. In NSW, is a member's occupancy agreement a residential tenancy, or can a 99-year term or the
    company title exclusion take it outside that Act, and what process removes an expelled member
    [@nswlegis2025rta2010]?
-7. Is an occupancy right over a home on a Schedule 5 lot, with shared land around it, clear of the
-   planning Act's definition of subdivision [@nswlegis2026epa1979]?
-8. How does FIRB count interests in a one-member-one-vote co-operative, and would a village of homes
-   still be "used for primary production" for the NSW surcharges [@revenuensw2026spdwhat]?
-9. Would the 2-of-3 escrow be a digital asset platform from 8 April 2027, and would a licensed
-   custodian as agent solve it [@cth2026dafaact]?
-10. How should a member's equity in a home they paid for be returned on exit, given the National
+10. Is an occupancy right over a home on a Schedule 5 lot, with shared land around it, clear of the
+    planning Act's definition of subdivision [@nswlegis2026epa1979]?
+11. How does FIRB count interests in a one-member-one-vote co-operative, and would a village of homes
+    still be "used for primary production" for the NSW surcharges [@revenuensw2026spdwhat]?
+12. Would the 2-of-3 escrow be a digital asset platform from 8 April 2027, and would a licensed
+    custodian as agent solve it [@cth2026dafaact]?
+13. How should a member's equity in a home they paid for be returned on exit, given the National
     Law's limits on distributions [@nswft2026coopabout]?
 
 ---
 
 Gaps in this review, stated plainly: NSW legislation, AUSTRAC, ATO and Parliament pages refused
 automated requests, so they were read through Internet Archive captures, each named in the
-bibliography. Not opened: the Uruguayan Central Bank's virtual asset rules, Lavalleja's suburban
-density rules, Ley 13.728 on housing, the AML/CTF Rules, ASIC guidance on digital asset platforms,
+bibliography. Not opened: the Uruguayan Central Bank's virtual asset rules, Lavalleja's Suburbano III
+parameters, Ley 13.728 on housing, the AML/CTF Rules, ASIC guidance on digital asset platforms,
 ITAA 1997 Division 50, the regulations under the NSW Residential Tenancies Act, and any lawyers'
 fee schedule in either country. Housing co-operative tax in Uruguay and the NSW land tax exemption for primary production
-were not reviewed.
+were not reviewed. New Zealand's legislation site returned empty responses to automated requests,
+so its Acts were read through Internet Archive captures of their consolidated versions, each dated
+in the bibliography. Not opened for New Zealand: the Companies Act 1993 itself, the Unit Titles,
+Land Transfer and Income Tax Acts, the AML/CFT Act's own text, financial service provider
+registration, the planning legislation that replaces the Resource Management Act, and any lawyers'
+fee schedule.

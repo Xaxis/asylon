@@ -79,6 +79,15 @@ const num = (id: string, k: string, v: unknown): number => {
     throw new Error(`climate.json: ${id} has no ${k}; rerun node scripts/geo-climate.ts`);
   return v;
 };
+const months = (id: string, v: unknown): number[] => {
+  if (
+    !Array.isArray(v) ||
+    v.length !== 12 ||
+    !v.every((x) => typeof x === "number" && Number.isFinite(x))
+  )
+    throw new Error(`climate.json: ${id} has no temp_monthly_c; rerun node scripts/geo-climate.ts`);
+  return v;
+};
 const climates: SiteClimate[] = sites.map((s) => {
   const c = climate[s.id];
   if (!c) throw new Error(`climate.json has no ${s.id}`);
@@ -97,7 +106,7 @@ const climates: SiteClimate[] = sites.map((s) => {
     ),
     temp_mean_c: num(s.id, "temp_mean_c", c.temp_mean_c),
     hdd18: num(s.id, "hdd18", c.hdd18),
-    frost_free_months: num(s.id, "frost_free_months", c.frost_free_months),
+    temp_monthly_c: months(s.id, c.temp_monthly_c),
     land_cost_usd_acre: typeof land === "number" && Number.isFinite(land) ? land : null,
     ...regionalInputs(s.id),
   };

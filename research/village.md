@@ -22,7 +22,8 @@ lump sum typed in by hand.
   (above 5 C) when it has fewer than the places our cool-climate yields were measured: Maine and the
   Nordic countries [@fao2026qcl; @nass2026cropan]. A warmer site keeps those yields and gets no
   credit for more, so the plan never counts on a harvest nobody measured.
-- *Frost-free months* set how long animals live on stored hay.
+- *Monthly mean temperature* sets how long animals live on stored hay: the months too cold for
+  pasture to grow.
 - *The darkest month's sun* sets the solar array, and its swing up to the annual mean sets how much
   the generator runs in the months between.
 - *Heating degree days* set space heat, firewood and the woodlot.
@@ -44,20 +45,36 @@ area per person, above all, is something the members decide.
 
 **Land.** The village's land is four parts: cropland and pasture to feed it, a woodlot to heat it,
 and the footprint of its buildings. Paths, yards, wild margins and streamside buffers come on top,
-and a real parcel will be larger. Buying it means a boundary survey, priced for the 40 to 80 acres
-a village is likely to buy [@fixr2025survey]. Preparing it means clearing and grading the building
+and a real parcel will be larger. Buying it means a boundary survey, priced for the 40 to 80 acres a
+village is likely to buy [@fixr2025survey]. Preparing it means clearing and grading the building
 footprint [@fixr2025siteprep], a septic system for every household [@fixr2025septic] and a gravel
-road [@fixr2022gravel]. The road's length belongs to the parcel; until a planner gives it, the model
-prices a design length of 0.4 km, a quarter-mile lane from the county road to buildings set back
-from it, with 0.1 and 1 km as its range.
+road, priced from a 2022 guide [@fixr2022gravel] and brought to 2026 with the producer price index
+for crushed stone [@bls2026ppistone]. The road's length belongs to the parcel; until a planner gives
+it, the model prices a design length of 0.4 km, a quarter-mile lane from the county road to
+buildings set back from it, with 0.1 and 1 km as its range.
 
 **What the totals leave out.** Where no input prices a thing, the model lists it as unpriced and
 leaves it out of the totals rather than count it as zero. Today that includes title insurance and
 closing costs; buried power cable to the homes; the slow sand filter beds; dressings and clinic
-supplies beyond protective gear; and farm tools and the first year's seed, which the model cannot
-list until it plans crop by crop. Outside the United States it adds property tax, whose input is
-American law; legal costs everywhere but Uruguay and New South Wales, where only lawyers' fees are
-left out; and, where a region has no measured wells, drilling and casing the well. Each plan lists them all, so a reader knows exactly what a total does and does not include.
+supplies beyond protective gear; digging the root cellar below grade; and farm tools and the first
+year's seed, which the model cannot list until it plans crop by crop. Outside the United States it
+adds property tax, whose input is American law; legal costs, except where a country's own fees for
+the co-operative are priced and only lawyers' fees are left out; what the law asks of a shared
+drinking water supply once 15 connections or 25 people share it; and, where a region has no measured
+wells, drilling and casing the well. Each plan lists them all, so a reader knows exactly what a
+total does and does not include.
+
+**What a review added, and what is still unsized.** A careful reviewer would expect four things the
+first version of the model left out, and it now counts all four. A safe room against tornadoes that
+doubles as a fallout refuge, in the common house and partly below grade beside the root cellar, one
+for each roomful of people at the 5 square feet an occupant FEMA allows: all of Missouri lies in the
+highest wind zone, where gusts can pass 250 mph [@muext2017saferooms], and FEMA's designs for a room
+built with a new building meet the ICC 500 standard [@fema2014p320; @fema2026saferoomfaq]. A small
+heat pump in every home for summer cooling (see Energy). The battery as a contractor installs it,
+not as bare modules (see Energy). And, in the United States, running a public water system once 15
+homes or 25 people draw from it (see Water). Two things remain unsized: low-output wood stoves made
+for Passive House homes, which no opened source prices, and a grid-tied system that islands in an
+outage, a planner's choice described under Energy.
 
 ## Water
 
@@ -84,25 +101,46 @@ percent system efficiency [@twdb2005rainwater].
 coming when every other system has failed [@simplepump2026deep]. Roof rain adds to it everywhere,
 and on a wet coast it could carry the village alone; the calculator compares the roof needed with
 the roof the village will have. Slow sand is chosen because it needs no power and no chemicals and,
-once mature, removes most viruses [@ndwc2000slowsand].
+once mature, removes most viruses [@ndwc2000slowsand]. It matters most where the water comes from a
+spring, a creek or a roof. In karst a spring can be ruled groundwater under the direct influence of
+surface water, which Missouri holds to the surface water rules for disinfection contact time and
+removal credits [@mo2019csr604].
 
-**What fails first.** Power to the pump and the UV lamp. The common 14 gpm UV units also need water
-clearer than 1 NTU [@viqua2026manual], so the sand filter comes first and the hand pump and household
-filters are the fallback. In cold water a slow sand bed works more slowly. Pipes freeze where they
-are not buried below the frost line. Drilling costs 25 to 65 USD a foot [@oldani2025driller], and
-steel casing 33 to 130 [@maday2023bobvila]. A well's depth belongs to its parcel, but the state's
-records show what is typical: domestic wells drilled since 2010 in the Missouri Ozarks have a median
-depth of 370 ft, half of them between 306 and 446, with about 105 ft of steel casing
-[@mdnr2026waterwells]. The model prices that well for the region until the calculator is given the
-parcel's own depth; a region without such records leaves it unpriced. Water there stands a median
-160 ft below the ground, so the hand pump, priced for a 50 ft water level [@simplepump2026deep],
-will cost more in that region.
+**The law at 15 connections or 25 people.** A system that pipes water to 15 service connections, or
+to an average of 25 people for 60 days a year, is a public water system [@ecfr2026pws;
+@epa2026publicwater]. A village of 10 stays below both lines; a village of 30 or 100 sharing a well
+runs a regulated community water system, and a smaller one does too once its pipes serve 15
+connections. In Missouri the state's written authorization, on an engineer's plans, comes before
+building a community water system or one serving 15 or more lots [@mocsr2026pwspermit;
+@mocsr2026pwsdefs]. The system then answers to a certified chief operator, who may be a contract
+operator under a written agreement [@mo2019csr6014]. If the state requires it to disinfect, only
+chlorine or chloramines are accepted as the disinfectant entering the pipes, at least 0.5 mg/L of
+free chlorine, so UV can back chlorine up but not replace it [@mo2019csr604]. The design changes
+with the size: from 15 connections or 25 people, chlorination with UV behind it, a member trained
+toward the operator's certificate and sampling to the state's schedule. In the United States the
+model prices it from whichever line comes first: a chlorine feed pump [@poolweb2026stenner], a
+contract operator at the rate one asked of a small Ozarks system [@mopsc2019carriageoaks], and the
+state's testing fees [@mdnr2026pwsfees]. A member certified as operator would save most of the
+operator's fee. The engineer's plans for the state's approval are not priced. Elsewhere the law's
+demands on a shared supply are listed as unpriced.
+
+**What fails first.** Power to the pump, the chlorinator and the UV lamp. The common 14 gpm UV units
+also need water clearer than 1 NTU [@viqua2026manual], so the sand filter comes first and the hand
+pump and household filters are the fallback. In cold water a slow sand bed works more slowly. Pipes
+freeze where they are not buried below the frost line. Drilling costs 25 to 65 USD a foot
+[@oldani2025driller], and steel casing 33 to 130 [@maday2023bobvila]. A well's depth belongs to its
+parcel, but the state's records show what is typical: domestic wells drilled since 2010 in the
+Missouri Ozarks have a median depth of 370 ft, half of them between 306 and 446, with about 105 ft
+of steel casing [@mdnr2026waterwells]. The model prices that well for the region until the
+calculator is given the parcel's own depth; a region without such records leaves it unpriced. Water
+there stands a median 160 ft below the ground, so the hand pump, priced for a 50 ft water level
+[@simplepump2026deep], will cost more in that region.
 
 **At 10, 30 and 100.** Storage, filter area, garden water, solar pumps and the water line grow with
-the village. One well, one UV unit, one hand pump and one fire reserve serve any size here, so their
-cost per person falls. At 100 people
-the houses will sit in several clusters, and each cluster will need its own fire reserve; the local
-fire authority sets that number [@rcofm2023tp23001].
+the village. One well, one UV unit, one hand pump and one fire reserve serve any size here, and from
+15 connections or 25 people one chlorinator and one operator, so their cost per person falls. At 100
+people the houses will sit in several clusters, and each cluster will need its own fire reserve; the
+local fire authority sets that number [@rcofm2023tp23001].
 
 ## Food
 
@@ -118,9 +156,12 @@ The meat diet's extra land is counted as pasture, because in Peters' work most o
 Vegetables and potatoes grow in hand-dug beds near the houses at Biointensive yields
 [@conner2020vegetables]; that garden is part of the cropland. Eggs come from hens laying about 260 a
 year [@psu2023poultry] and milk from dairy goats [@psu2022dairygoat], each counted from the
-diet's share of calories. Goats eat 2.27 kg of hay a day through the months without grazing
-[@psu2025flock], within the feeding seasons the inputs carry: from a planning assumption of 60 days
-for New Zealand's South Island to the 240 of the subarctic [@lowder2024alaskapastures]. The pantry is the BYU one-year list for an adult [@byu2024storage] at
+diet's share of calories. Goats eat 2.27 kg of hay a day [@psu2025flock] through the months too
+cold for pasture to grow, those whose mean temperature is below about 5 C, where pasture growth
+models and grassland advice put the start of growth [@cullen2008pasture; @teagasc2021grassgrow;
+@mdc2026coolseason]. The count stays within the feeding seasons the inputs carry: from a planning
+assumption of 60 days for New Zealand's South Island to the 240 of the subarctic
+[@lowder2024alaskapastures]. The pantry is the BYU one-year list for an adult [@byu2024storage] at
 the Church's sealed-can prices [@church2026hscus], scaled up to the heavy-work need. The root cellar
 holds 0.85 m3 a person [@usda2016ah66; @usda1992ah697], and the seed bank keeps 20 kg of seed as a
 small genebank would [@fao2014genebank]. The founding flock is bought as day-old female chicks from
@@ -138,6 +179,20 @@ land, and that land is the cheapest thing a village can save. Animals still earn
 ground that grows grass but not crops, which is most of the meat diet's extra land
 [@peters2016carrying]. In a cool climate the plant diet's
 oils and nuts mean rapeseed or camelina and a press, hazelnuts, or more grain and potatoes instead.
+In the Missouri Ozarks the nuts can be the region's own: the University of Missouri's agroforestry
+centre grows and improves chestnuts, black walnuts, pecans and hazelnuts for a regional nut industry
+[@mu2025nuts]. The soil survey classes little of the Ozark counties as prime farmland
+[@nrcs2026sdafarmland], so the grain and pulses need the parcel's best bottom ground and the pantry
+carries more of the grain in a bad year. There the lone star tick can also cause alpha-gal syndrome,
+a delayed allergy to mammal meat and, in some people, to dairy [@kcur2025alphagal]: a reason to keep
+eggs, pulses and nuts able to stand in for the goats' milk.
+
+In the Ozarks, Springfield's normals put December, January and February below 5 C
+[@ncei2026springfieldmonthly]. That is close to a University of Missouri example that feeds hay from
+January 1 to April 10, 99 days, after grazing stockpiled fescue through December
+[@mu2024winterfeeding; @mu2024stockpile]. A first version of the model counted a month as grazing
+only if it never froze, which gave the Ozarks a subarctic feeding season; a frost alone does not
+stop animals grazing stockpiled grass.
 
 **What fails first.** A bad year. Cool-climate national yields swing about a tenth from year to year,
 and one crop-year in fourteen falls 15 percent below trend [@fao2026qcl]. The planting margin covers
@@ -164,30 +219,42 @@ terminal at 75 to 100 W [@starlink2026specstd], the Wi-Fi points, the always-on 
 
 The solar array is sized for the darkest month. One kilowatt of panels is credited, each day of that
 month, with the month's horizontal irradiance from NASA POWER, less snow [@ryberg2017snow]. A tilted
-array catches more low winter sun than a flat surface, as the town yields from PVWatts and PVGIS show
-[@nlr2026pvwatts; @jrc2026pvgis], so this errs toward a larger array. The battery carries four days
-of load without sun, the storage Sandia's worked example chose for a cold site with a generator and
-loads that must not fail [@sandia2007hybrid; @sandia2007worksheets], at 80 percent usable depth
+array catches more low winter sun than a flat surface, as the town yields from PVWatts and PVGIS
+show [@nlr2026pvwatts; @jrc2026pvgis], so this errs toward a larger array. The battery carries four
+days of load without sun, the storage Sandia's worked example chose for a cold site with a generator
+and loads that must not fail [@sandia2007hybrid; @sandia2007worksheets], at 80 percent usable depth
 [@eg42025lifepower4] and 85 percent round-trip efficiency [@nlr2024atbbattery]. A bank that empties
-overnight in a dark week fails exactly when it is needed. A dual-fuel generator carries longer dark
-spells, with a week of propane on site as CISA's first level of EMP preparedness asks
-[@cisa2019emp]; propane does not go stale [@afdc2026propane] and burns about 0.92 L a kWh
-[@briggs2024pp13]. The reserve is bought once at the November 2026 US price [@eia2026propane], and
-the generator's yearly fuel is whatever the array and the stream leave. A diesel prime-power set
-burns about half the volume [@kubota2026gl11000] but its fuel keeps only about a year
-[@nlr2016biodiesel], so its reserve is burned and bought again. Where the parcel has a stream,
-micro-hydro gives 9.81 times the flow in litres a second times the head in metres, times the
+overnight in a dark week fails exactly when it is needed. A contractor-built plan prices the bank as
+installed, with its cabinets, inverter-chargers, wiring and labor, from the Department of Energy's
+2025 benchmarks: about 500 USD per kWh for a 500 kWh commercial system, against about 970 for a 13.5
+kWh home battery [@doe2026pvbenchmarks; @nlr2025atbcombattery]. Members who build it themselves pay
+the retail price of the modules, since the self-installed array's price already carries the
+inverter-chargers. Either way the modules are what wear out, and they are replaced at retail. So the
+battery days, the generator and the grid are among the larger choices in the energy budget. A
+dual-fuel generator carries longer dark spells, with a week of propane on site as CISA's first level
+of EMP preparedness asks [@cisa2019emp]; propane does not go stale [@afdc2026propane] and burns
+about 0.92 L a kWh [@briggs2024pp13]. The reserve is bought once at the November 2026 US price
+[@eia2026propane], and the generator's yearly fuel is whatever the array and the stream leave. A
+diesel prime-power set burns about half the volume [@kubota2026gl11000] but its fuel keeps only
+about a year [@nlr2016biodiesel], so its reserve is burned and bought again. Where the parcel has a
+stream, micro-hydro gives 9.81 times the flow in litres a second times the head in metres, times the
 efficiency [@nrcan2004microhydro], and the array and battery shrink by what it supplies.
 
 Heat is floor area times heating degree days times what the envelope loses per square metre per
 degree day: 5.2 Wh for Passive House [@phi2023criteria] and 16 for recent cold-climate houses built
 to code [@eia2024recsmicro]. The root cellar and stores stay unheated. A cord of dry softwood holds
 about 18 million Btu and hardwood about 23 [@ross2021woodhandbook; @stelzer2017mu], of which a
-certified stove delivers about two thirds [@stelzer2017mu]. The woodlot is the firewood divided by a
-sustainable half cord an acre a year [@oswalt2019rpa]. Every home and the common house has an
-EPA-certified stove [@usstove2026woodstoves] on an installed chimney [@fixr2025chimney]. The propane
-reserve sits in a tank bought by its capacity and filled to 80 percent [@fixr2025propanetank]; a
-diesel reserve sits in one heating-oil tank [@fixr2026oilboiler; @fixr2026oilfurnace].
+certified stove delivers about two thirds [@stelzer2017mu]. The woodlot is the firewood divided by
+what a woodlot grows sustainably: a design half cord an acre a year [@oswalt2019rpa], or the
+region's own measure where one exists. Missouri's forests grew a net 26 ft3 of tree bole an acre a
+year in the state's 2013 inventory, about a third of a cord, and the model uses that for the Ozarks
+[@usfs2016mofia]; good management, and the tops and limbs the inventory leaves out, can do better.
+The fuel there is oak and hickory, a hardwood, which gives more heat per cord; the calculator keeps
+softwood as its cautious default and lets a planner choose hardwood. In the model every home and the
+common house has an EPA-certified stove [@usstove2026woodstoves] on an installed chimney
+[@fixr2025chimney]. The propane reserve sits in a tank bought by its capacity and filled to 80
+percent [@fixr2025propanetank]; a diesel reserve sits in one heating-oil tank [@fixr2026oilboiler;
+@fixr2026oilfurnace].
 
 **What we chose and why.** Solar, battery and generator everywhere; micro-hydro where the parcel has
 head and flow, because a stream runs all night and all winter. Passive House is the default
@@ -197,13 +264,50 @@ Wood is the heat because the village can grow it. The calculator lets a planner 
 houses, wood-fired hot water, hardwood, self-installed solar, a diesel generator, more or fewer
 battery days, or a smaller array with the generator carrying more of the dark month.
 
+**Heat in a Passive House.** A Passive House is designed for a peak heat load of about 10 W per
+square metre, about 1 kW for a 100 m2 home [@sintef2014stablewood], while the stove the model prices
+is rated up to 68,000 BTU an hour, about 20 kW [@usstove2026woodstoves]. Lit in a small Passive
+House home it would give many times the heat the rooms can use. That stove suits the common house
+and code-built homes; a Passive House home needs a stove made for low loads, down to 2 kW with
+sealed combustion air [@sintef2014stablewood], or its heat from elsewhere. The strongest alternative
+is a small ductless heat pump in each home, about 4,400 USD installed (2,000 to 8,000)
+[@fixr2026ductless]. It also cools and dries the air, which an Ozarks summer asks for: Springfield's
+normals give 1,540 cooling degree days (base 65 F) against 4,277 heating
+[@ncei2026springfieldnormals], and summer is when a December-sized array has power to spare. In the
+darkest, coldest weeks, though, a heat pump would add its load to the month that sizes the whole
+power system, and ice storm risk is rated relatively high in two of the three Ozark counties studied
+[@fema2025nri]. So the plan pairs the two: a heat pump in every home for cooling and the mild
+months, and wood, which needs no electricity, for the dark months and for outages, in the common
+house and in a low-output stove wherever members want one. The model prices a heat pump in every
+home and adds no panels for it, since it runs on the summer surplus. No opened source prices the
+smaller stoves, so the model still counts a full-size stove in every home.
+
+**Grid or no grid.** The strongest alternative to a village wholly off the grid is one connected to
+the local electric cooperative, with the same array and battery built to island when the grid fails.
+Missouri requires every retail electric supplier, rural cooperatives included, to offer net metering
+to systems of up to 100 kW, first come, first served until such systems reach 5 percent of its peak
+load [@morev2026netmetering]. A connected village could size its battery for the loads that must not
+fail rather than for four days of everything, and its December-sized array,
+which idles for much of the year, would earn credit for its surplus; credits lapse after twelve
+months, so summer cannot pay for the whole winter [@morev2026netmetering]. The village would give up
+independence in ordinary times, not in a grid failure. The cost of bringing the line in and the
+cooperative's own terms belong to the parcel, so the model does not size this option; it is a
+planner's choice.
+
 **What fails first.** The dark month. Above about 60 degrees north solar cannot carry December, and
 the calculator shows it as a very large array: plan hydro or the generator there instead. A lithium
 iron phosphate battery will not charge below 0 C [@eg42025lifepower4], so it lives in a heated room.
-Inverters fail before panels do, and cheap units carry five-year warranties [@eg42024xp6000], which
-is why the budget keeps 15 percent of the solar and battery cost for spares, the backup generator
-among them. A compact system with no grid tie faces little direct risk from geomagnetic storms
-[@nerc2020tpl007], and surge protectors on every line cover most of what a village can do about EMP
+Sodium-ion, its rival, was on sale for European homes in 2026. Some packs run far below freezing,
+but a 48 V pack made for Victron and other common inverters still charges only above 0 C and gave no
+price, and the one home unit with a published price cost about 600 USD per kWh, complete
+[@pvmag2026accupower; @pvmag2026auroracell; @pvmag2026unigrid]. LFP stays the choice until that
+changes. Inverters fail before panels do, and cheap units carry five-year warranties
+[@eg42024xp6000], which is why the budget keeps 15 percent of the cost of the array and the battery
+modules for spares, the backup generator among them. A compact system with no grid tie faces little
+direct risk from geomagnetic storms [@nerc2020tpl007]. In May 2024 the largest geomagnetic storm in
+more than two decades, reaching the top G5 level, left North America's grid stable, with transformer
+alarms and some equipment tripped off line by its protection [@nerc2026gannon]; a connected village
+would simply island. Surge protectors on every line cover most of what a village can do about EMP
 [@cisa2019emp].
 
 **At 10, 30 and 100.** The household load, the array, the battery and the woodlot grow with the
@@ -215,36 +319,48 @@ shared rooms at small sizes.
 
 **How it is sized.** Each person has 35 m2 of private floor, less than the 42 Swedes average
 [@scb2025housing] and well under the 80 a new US house gives each occupant
-[@census2026socsquarefeet; @census2026hh6]. Shared rooms have a size per person and a
-minimum: a common house of 6 m2 a person, as cohousing communities build [@cohen2003commonhouse],
-but never less than a kitchen and a table for everyone; a workshop; a clinic with an isolation room;
-a school at 5 m2 a pupil, roomier than classroom standards [@tac2021classroom]; and storage with the
-root cellar. Building cost starts from the Census contract price for new houses, excluding land:
-179 USD/ft2 in the Northeast and 177 in the West, used as 178, and moved to the region's own median
+[@census2026socsquarefeet; @census2026hh6]. Shared rooms have a size per person and a minimum: a
+common house of 6 m2 a person, as cohousing communities build [@cohen2003commonhouse], but never
+less than a kitchen and a table for everyone; a workshop; a clinic with an isolation room; a school
+at 5 m2 a pupil, roomier than classroom standards [@tac2021classroom]; and storage with the root
+cellar. Building cost starts from the Census contract price for new houses, excluding land: 179
+USD/ft2 in the Northeast and 177 in the West, used as 178, and moved to the region's own median
 where it differs, 194 in the Midwest, which holds the Missouri Ozarks, and 157 in the South
-[@census2026soccontract]. Owner-builders save the builder's
-overhead and part of the labor [@nahb2025costconstructing; @drace2013ownerbuilder]. Passive House
-adds its premium [@rdh2016passivehouse] and ignition-resistant construction about 2 percent
-[@headwaters2018wildfire]. Each home is insured at the median premium of the candidate states
-[@iii2026homeowners], and the shared buildings carry one commercial property policy at a small
-business's median premium [@insureon2026property]. Every building is kept up at 2 percent of what it
-cost to build each year, the low end of the 2 to 4 percent a National Research Council committee
-proposed for a stock of buildings, because these are new [@nrc1990ownership]. Site work and septic
-are counted with the land, the water line with water.
+[@census2026soccontract]. Stores and the root cellar are unheated, so they are priced as post-frame
+buildings [@fixr2022polebarn], moved by the same regional factor and never dearer than a home; the
+workshop is heated and built like the homes. Every village also has a safe room against storms and
+fallout for each roomful of people, in the common house beside the root cellar, priced from FEMA's
+estimates and community safe room costs [@fema2026saferoomfaq; @ashenhurst2017saferooms].
+Owner-builders save the builder's overhead and part of the labor [@nahb2025costconstructing;
+@drace2013ownerbuilder]. Passive House adds its premium [@rdh2016passivehouse] and
+ignition-resistant construction about 2 percent [@headwaters2018wildfire]. Each home is insured at
+the median premium of the candidate states [@iii2026homeowners], and the shared buildings carry one
+commercial property policy at a small business's median premium [@insureon2026property]. Every
+building is kept up at 2 percent of what it cost to build each year, the low end of the 2 to 4
+percent a National Research Council committee proposed for a stock of buildings, because these are
+new [@nrc1990ownership]. Site work and septic are counted with the land, the water line with water.
 
 **What we chose and why.** Modest private homes and generous shared rooms, because a shared kitchen,
 workshop and school are where a village lives, and because they cost less per person than every
 household having its own. Stick frame is the default because it has a measured price; timber frame,
 straw bale, earth-sheltered, cross-laminated timber and rammed earth are in the calculator as
 multipliers on it. Every building is ignition-resistant: a Class A roof, fine vent mesh and a
-noncombustible base [@ibhs2025wildfireprepared].
+noncombustible base [@ibhs2025wildfireprepared]. Dry stores, fuel and machinery need a roof but no
+heat, so they go in post-frame buildings, which cost 20 to 60 USD/ft2 with labor in 2022
+[@fixr2022polebarn]. Only the root cellar needs earth around it, and digging it below grade is
+listed as unpriced.
 
 **What fails first.** The budget. Buildings are by far the largest capital cost, and floor area per
 person is the strongest single lever in the whole plan. Fire comes next, mostly from embers
 [@ibhs2025wildfireprepared]. In seismic regions light timber frame does well, while earth walls need
 reinforcement [@fema2024sdcmaps; @pics2026rammedearth]. A root cellar or basement designed for it
-can serve as a fallout refuge, since packed earth halves the dose every few inches
-[@kearny1987nwss; @fema2022planning]. Rural homes far from a fire station, and owner-built or
+can serve as a fallout refuge, since packed earth halves the dose every few inches [@kearny1987nwss;
+@fema2022planning]. The plan makes the same room a tornado safe room everywhere, built in the common
+house, partly below grade beside the cellar, so one reinforced room answers the storm, the fallout
+and the cellar at once. In Missouri it is essential: the whole state lies in the highest wind zone,
+and its extension service calls a shelter the preferred protection [@muext2017saferooms]. FEMA's
+plans meet the ICC 500 standard and cost less built with a new building than added later
+[@fema2014p320; @fema2026saferoomfaq]. Rural homes far from a fire station, and owner-built or
 unconventional ones, can cost more to insure or be hard to insure at all [@iii2026homeowners].
 
 **At 10, 30 and 100.** At 10 people the shared rooms sit at their minimums, so each person carries
@@ -253,8 +369,12 @@ person falls; by 100 it settles near the private floor plus the shared allowance
 
 ## Health
 
-**How it is sized.** The village is designed to stay closed for six months, long enough to bridge
-from a new pandemic's arrival to a vaccine [@cdc2007mitigation; @dh2011pandemic]. It keeps a
+**How it is sized.** The village is designed to stay closed for twelve months. Influenza plans expect
+a pandemic vaccine within about six [@cdc2007mitigation; @dh2011pandemic], but a new virus can take
+longer: the first US COVID-19 vaccine was authorized on 2020-12-11, more than ten months after WHO
+declared the emergency [@who2020pheic; @fda2020eua]. Twelve months covers that timetable with room
+to spare, and it matches the pantry, which already holds a year; the respirator filters and gloves
+are stocked for the same twelve months. It keeps a
 quarantine cabin for every 30 members, with its own bathroom and exhausted air, at the finished cost
 of a small prefab [@jcs2026kit]. Newcomers and returning members stay 14 days, longer than almost
 every COVID-19 incubation [@lauer2020incubation]; even a professional national quarantine leaked a
@@ -282,7 +402,16 @@ with skills rather than on a building full of machines.
 stops and skills overlap. Medicines are next: the price basis is generic reference prices that a
 village buying through US pharmacies will not get [@wirtz2017medicines], and every stock has to be
 rotated before it lapses. Serious trauma, surgery and complicated births still need a hospital, and the
-plan keeps one within reach.
+plan keeps one within reach. Within reach is not close: a rural ambulance takes a median 13 minutes
+to arrive, and one call in ten waits 26 minutes or more [@mell2017ems], before the drive back. In the
+Missouri Ozarks the nearest hospital is about 40 km away in a straight line, and the nearest Level I
+trauma centre about 96 km [@hifld2018hospitals]. So the first half hour of any emergency belongs to
+the village: stopping bleeding, keeping an airway, treating anaphylaxis, and a practiced handoff to
+the ambulance. Ticks are the Ozarks' everyday hazard. Missouri reports Rocky Mountain spotted fever,
+ehrlichiosis, tularemia and the Heartland and Bourbon viruses, and tick bites can cause alpha-gal
+syndrome [@modhss2026ticks], whose reactions come hours after eating mammal meat or, for some, dairy
+[@kcur2025alphagal]. Repellent on skin, permethrin on clothing and a daily tick check belong to the
+working day [@modhss2026ticks].
 
 **At 10, 30 and 100.** The clinic's equipment, the first quarantine cabin and the midwife's training
 cost the same at any size, which makes health one of the steepest fixed costs for a small village.
@@ -302,7 +431,11 @@ quote. Service runs about 89 USD a month [@verge2026starlinkprices; @garmin2026p
 **What we chose and why.** No single provider. Starlink is the fast layer, but it is one company's
 service: free pausing ended [@verge2025standby] and a software fault took the network down for two
 and a half hours in July 2025 [@verge2025starlinkoutage]. Radio and mesh keep the village talking to
-itself and its neighbors whatever happens upstream.
+itself and its neighbors whatever happens upstream. Ordinary phones can now text by satellite too:
+T-Mobile's service costs 10 USD a month a line and carries text to 911 for any carrier's customers
+[@tmobile2026tsatellite]. It runs on the same Starlink satellites [@macrumors2025tsatellite] as the
+fast layer, so it adds reach, not independence; the Iridium phone and the messenger stay the
+independent fallback.
 
 **What fails first.** The satellite link, then grid-powered repeaters in the region. In Europe the
 mesh band allows only a tenth of airtime [@meshtastic2026lora], which limits traffic there.
@@ -363,7 +496,9 @@ electric fence built to the agencies' predator specifications [@usfs2023ncdeorde
 materials for members who build it [@powerflex2026catalog]. Guardian dogs protect the herd, one for
 up to a hundred head [@vanbommel2012lgd]; flocks without them lose far more lambs [@andelt2000lgd].
 Pups are priced at US listings, mostly pets rather than proven working lines, which cost more
-[@puppyfinder2026lgd].
+[@puppyfinder2026lgd]. In southern Missouri the fence's bear specification is not academic: the state
+estimated 540 to 840 black bears in 2019, up from 350, and no longer only in the remote Ozarks
+[@mdc2019bears].
 Each household has a shielded, warm-white motion light [@darksky2026principles; @bulbs2026fixtures].
 Members join the local volunteer fire brigade.
 
@@ -412,9 +547,9 @@ village, so each earner carries less of it as the village grows.
 ## Governance
 
 The village is owned and run through three layers: a land trust that holds the land for good, a
-cooperative that holds the homes and admits members, and a charter both are bound by. Membership is a
-right to live and use, not an investment [@forman1975; @howey1946], and agreements signed with keys
-and timestamped on Bitcoin bind through ordinary contract and electronic signature law
+cooperative that holds the homes and admits members, and a charter both are bound by. Membership is
+a right to live and use, not an investment [@forman1975; @howey1946], and agreements signed with
+keys and timestamped on Bitcoin bind through ordinary contract and electronic signature law
 [@esign7001]. The design draws on what makes commons last [@cox2010ostrom]. The full structure, its
 law and its risks are in [legal structure, governance and charter](/research/legal-governance).
 Forming the two entities is costed from US filing fees [@irs2026userfee; @wysos2026fees] and an
@@ -424,6 +559,7 @@ tax returns and liability cover each year [@harbor2026agent; @irs2025i990; @insu
 @insureon2026gl], and the escrow agent holding the founding capital charges a share of it
 [@escrowcom2026fees]. The share falls as the sum grows, from 2.6 percent of a few thousand dollars
 to 0.7 percent above 10 million, and each tier has a minimum fee; the model reads the whole schedule
-and takes the tier for the amount held. In Uruguay and New South Wales the co-operative's formation and yearly upkeep are priced from
-local fees [@aeu2025arancel; @cceau2026arancel; @nswft2026coopfees] and lawyers' fees are listed as
-unpriced; elsewhere outside the United States all legal costs are.
+and takes the tier for the amount held. Outside the United States, where a country's own fees could
+be opened, the co-operative's formation and yearly upkeep are priced from them, as Uruguay's are
+from its notaries' and accountants' official fee schedules [@aeu2025arancel; @cceau2026arancel], and
+lawyers' fees are listed as unpriced; elsewhere all legal costs are.

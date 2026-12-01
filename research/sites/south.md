@@ -33,8 +33,10 @@ split the group cleanly.
 - **Hard to enter, good once inside:** New Zealand and Australia. Strong institutions, the best
   standing in the refuge literature, and in New Zealand two district plans with a real path to a
   cluster: an as-of-right household of one house and several minor units on the West Coast, and
-  a purpose-written "Cooperative Living" consent in Tasman. But residence is open only to skilled
-  workers of working age or to investors with NZ$5m or more.
+  a purpose-written "Cooperative Living" consent in Tasman; in Australia, the rural landsharing
+  consent that still applies in Tenterfield Shire on the New England Tablelands. But residence is
+  open only to skilled workers of working age (to 55 in New Zealand, under 45 in Australia) or, in
+  New Zealand only, to investors with NZ$5m or more.
 - **Hard on several counts at once:** Argentina's Comarca Andina (border-zone land consent, a
   restored foreign land law and extreme wildfire), Japan (no residence route for ordinary people,
   and the worst national food position in nuclear winter outside the US), and Brazil's Serra Gaúcha
@@ -45,7 +47,7 @@ split the group cleanly.
 | Country | Residency for a US citizen | Rural land for foreigners | Clustering 10 to 100 people |
 |---|---|---|---|
 | New Zealand | 4: investors (NZ$5m+), skilled migrants, Green List | 3: consent for 5 ha+ unless resident 12 months | 3 to 5 by district; discretionary consent beyond a small baseline |
-| Australia | 4: skilled visas under 45, employer sponsorship | 6: US buyers of farmland need no FIRB approval | 2 to 3; Tasmania prohibits multiple dwellings |
+| Australia | 3: skilled visas under 45, employer sponsorship | 6: US buyers of farmland need no FIRB approval | 2 in Tasmania (multiple dwellings prohibited); 5 in Tenterfield Shire (landsharing consent) |
 | Chile | 8: retiree or rentista permit, no fixed minimum | 9: open to US citizens, even at the border | 3: residential use of rural land is penalised |
 | Argentina | 8: rentista at 5 minimum wages (about US$1,242 a month) | 3: border-zone consent; 2011 law restored | 4: municipal approval, rules unverified |
 | Uruguay | 9: permanent residence on sufficient means | 9: no restriction for individuals | 4: needs departmental recategorisation |
@@ -57,13 +59,18 @@ split the group cleanly.
 (Balanced), fee from NZ$27,470 [@inz2026aipvisa]; 491 applications and 129 approvals had been made
 under the new settings by mid December 2025 [@dlapiper2025aipnz]. The Business Investor visa needs
 NZ$1m to 2m in an established business plus NZ$500,000 in reserve, age 55 or under
-[@inz2026businessinvestor]. Skilled workers can use the six-point Skilled Migrant Category with an
-accredited employer's offer [@inz2026skilledmigrant] or Straight to Residence for Green List Tier 1
-roles [@inz2026straighttores]. The retirement visa (age 66 or over, NZ$750,000 invested, NZ$500,000
+[@inz2026businessinvestor]. Skilled workers aged 55 or under can use the Skilled Migrant Category
+with an accredited employer's offer, which since 2026 has three pathways (six points, five years'
+relevant experience, or a trade qualification with four years' experience, each with some of it in
+New Zealand) [@inz2026skilledmigrant], or Straight to Residence for Green List Tier 1 roles
+[@inz2026straighttores]. Americans are the largest group of investors: of 904 Active Investor Plus
+applications from April 2025 to 2026-09-02, 293 came from the United States, covering 891 people,
+and 467 applications had been approved [@inz2026aipstats]. The retirement visa (age 66 or over, NZ$750,000 invested, NZ$500,000
 in funds and NZ$60,000 a year income) is temporary only [@inz2026retirementvisa]. Non-urban land of
 5 ha or more is sensitive land under the Overseas Investment Act 2005 [@linz2026sensitivelandnz];
-the 2025 amendment kept the benefit test for farmland [@buddlefindlay2025oiareform] and the
-farmland consent fee is NZ$74,000 from 2026-03-16 [@linz2026oiofees]. The practical door is
+the 2025 amendment, in effect from 2026-03-06, kept the existing consent pathway for farmland
+[@buddlefindlay2025oiareform] [@linz2026oiareform] and the farmland consent fee is NZ$74,000 from
+2026-03-16 [@linz2026oiofees]. The practical door is
 residence: someone with a residence-class visa who has lived in New Zealand for 12 months and spent
 more than 183 days there is not an overseas person [@linz2026ordinarilyresident]. Planning law is in
 transition: the Planning Act 2026 and Natural Environment Act 2026 replaced the Resource Management
@@ -76,7 +83,9 @@ building or resource consent [@onenews2026grannyflats].
 [@homeaffairs2026v405]. Permanent routes are the points-tested 189 and state-nominated 190 and 491
 (invitation before age 45) [@homeaffairs2026v189] or employer sponsorship under the Skills in
 Demand visa, whose core income threshold rose to A$79,423 on 2026-07-01
-[@hallwilcox2026thresholds]. Land is the surprise. Private US investors have a A$1,498m threshold
+[@hallwilcox2026thresholds]. That is less than New Zealand offers (skilled routes to 55, investor and
+business visas), so Australia now scores 3 on residency to New Zealand's 4: a route for members
+under 45, never for the group. Land is the surprise. Private US investors have a A$1,498m threshold
 for agricultural land, so buying a working farm needs only registration, not approval
 [@treasury2026firbthresholds] [@treasury2026firbgn3]. Residential land is different: foreign
 persons need approval, and the ban on buying established dwellings now runs from 2025-04-01 to
@@ -113,10 +122,17 @@ to 31.5% in 2025 and was 33.1% in the year to October 2026 [@indec2026ipcar].
 
 **Uruguay.** Permanent residence under Ley 18.250 needs proof of an income "sufficient for
 maintenance", with no fixed minimum, and an application fee of 557.30 UI (about US$89)
-[@gubuy2026residenciapermanenteuy] [@pwc2026individualdevuruguay]. Legal citizenship follows three
-years of residence with a family or five without [@impo1967constitucionuy]. Individuals face no
-restriction on buying rural land [@impo2014ley19283uy], but a company holding rural land must have
-nominative shares owned by natural persons [@impo2007ley18092uy]. The 2020 tax holiday closed to new
+[@gubuy2026residenciapermanenteuy] [@pwc2026individualdevuruguay]. Americans use it: in 2025, 398
+US citizens started a permanent residence application on this route and 205 were granted one, 48 of
+them over 65 [@dnm2026residenciasiniciadas2025uy] [@dnm2026residenciasconcedidas2025uy]. Legal
+citizenship follows three years of residence with a family or five without
+[@impo1967constitucionuy]. Individuals face no restriction on buying rural land
+[@impo2014ley19283uy], but a company holding rural land must have nominative shares owned by
+natural persons [@impo2007ley18092uy]. That openness is a policy, not a guarantee: in 2020 nine of
+the thirteen Frente Amplio senators proposed letting foreigners buy rural land only after legal
+citizenship or long residence [@lamanana2020extranjerizacionuy], and the Frente Amplio has governed
+since 2025-03-01 [@wikipedia2026orsipresidencyuy]. No such bill was found in the current
+legislature. The 2020 tax holiday closed to new
 elections after 2025-12-31 and a new impatriate regime applies from 2026 [@impo2025ley20446uy].
 
 **Brazil.** The retiree visa needs a monthly transfer of US$2,000 [@mre2022retireevisabr]; US
@@ -283,7 +299,9 @@ The problem is planning. All 29 Tasmanian councils use the statewide Tasmanian P
 the Rural Zone, residential use is discretionary only for a single dwelling or a secondary residence
 of 90 m2 or less; "multiple dwellings" (two or more on a site) are prohibited, and the subdivision
 standard is 40 ha. In the Agriculture Zone a house must be required for the farming use
-[@tpc2026spp]. A village would have to be assembled from several titles of 40 ha or more, each with a
+[@tpc2026spp]. The provisions were re-read in their version of 2026-11-27: an amendment effective
+2026-11-25 raised a secondary residence from 60 to 90 m2 and makes one Permitted beside an existing
+house, but left the prohibition on multiple dwellings untouched [@tpc2026spp]. A village would have to be assembled from several titles of 40 ha or more, each with a
 house and a secondary residence, plus shared buildings approved as visitor accommodation or a
 community meeting use; that reading is untested. The January 2016 fires burned more than 95,000 ha
 statewide, including in the far northwest [@wikipedia2026tasfires2016]. Devonport has the ferry to
@@ -314,21 +332,39 @@ end it: a forest-edge parcel with one road out, or streams that fail in late sum
 ### New England Tablelands, New South Wales (`au-nsw-new-england`)
 
 The cheapest Australian land (median A$7,808 per hectare, about US$2,100 per acre, over 209 sales
-in a statistical region that also takes in the western plains) [@bendigo2026farmland], and
-Armidale's hospital with surgery 4.5 km from the point [@nswhealth2026armidale]. Water is the
+in a statistical region that also takes in the western plains) [@bendigo2026farmland], and the one
+Australian region with a written route to a village on one lot. Schedule 5 of the Primary
+Production SEPP, the successor of the old SEPP No 15 on rural landsharing communities, lets council consent to 3 or
+more dwellings on a single rural lot of at least 10 ha held in common: 4 dwellings plus 1 for every
+4 ha above 10 ha, up to 80, no more than 4 people per permitted dwelling, and no subdivision ever
+[@nswlegis2025sepppp]. It applies in Tenterfield and Inverell shires but not in Armidale Regional,
+Uralla, Walcha or Glen Innes Severn; it has been changed only to let Tweed and Bellingen leave it,
+and the version of 2025-04-04 was still in force in February 2026 [@nswlegis2025sepplh]
+[@planningportal2022tweedrlsc] [@nswlegis2026seppcurrent]. Tenterfield has met the idea before: a
+21-home co-operative village on 328 ha at Koreelah drew 12 objections in 2013 and a planner's
+recommendation of deferred consent [@tenterfieldstar2013koreelah]. The region's scores for density,
+healthcare, resupply and population density are therefore taken for Tenterfield Shire, where
+Tenterfield Hospital has a 24-hour emergency department but no listed surgery, and Glen Innes
+Hospital, with surgery, is 81 km from it in a straight line [@nswhealth2026tenterfield]
+[@nswhealth2026gleninnes]; Armidale's hospital with surgery is 4.5 km from the representative point
+[@nswhealth2026armidale]. Water is the
 binding constraint: Armidale averages about 811 mm a year, but the regional average fell to about
 250 mm in 2019, the driest year on record, and NARCliM 2.0 projects winter rainfall down as much as
 26% by 2090 under medium emissions [@nswdcceew2025narclimnenw]. Harvestable rights allow 10% of
 average runoff in dams on first and second order streams only [@nswdcceew2026harvestable], and no
-hydro exemption is listed [@nswdcceew2026exemptions]. Dwelling entitlements need lots of 100 to
-300 ha in rural zones [@nswplanning2026lotsize], unless an older lot or existing holding carries one
-[@walcha2021dcp]; Walcha's plan allows dual occupancies, secondary
-dwellings and rural workers' dwellings [@walcha2021dcp]. In Black Summer the Long Gully Road fire
+hydro exemption is listed [@nswdcceew2026exemptions]. Outside Tenterfield and Inverell, dwelling
+entitlements need lots of 100 to 300 ha in rural zones [@nswplanning2026lotsize], unless an older
+lot or existing holding carries one [@walcha2021dcp]; Walcha's plan allows dual occupancies,
+secondary dwellings and rural workers' dwellings [@walcha2021dcp], a few homes per lot rather than a
+village. In Black Summer the Long Gully Road fire
 near Drake killed two people and destroyed 43 homes [@wikipedia2026blacksummer]. NSW passed new gun
 laws on 2025-12-24, capping individuals at four firearms [@nswgov2025gunlaws].
 
-Search areas: Walcha Shire, Uralla, Glen Innes and Glencoe, the upper Macleay gorge rim. What would
-end it: another 2019 drought on a drying trend.
+Search areas: Tenterfield Shire's rural zones, the south of the shire for Glen Innes's surgery, sited
+first for fire after Drake; Walcha, Uralla, Glen Innes and Glencoe and the upper Macleay gorge rim
+only for a few households per entitled lot. What would end it: a refused landsharing consent or
+Tenterfield leaving the schedule, another 2019 drought on a drying trend, or a group that cannot
+win Australian residence.
 
 ## Chile
 
@@ -554,9 +590,9 @@ supported government planning for extreme risks [@kerr2025nzgcrattitudes].
 | NZ Canterbury | 5,800 to 14,900 | 4 | 3 | 3 | 5 | 4 | 5 | 6 | 6 |
 | NZ Otago-Southland | 4,100 to 13,900 | 4 | 3 | 3 | 4 | 5 | 5 | 4 | 6 |
 | NZ West Coast | 2,800 to 5,000 | 4 | 3 | 5 | 10 | 6 | 9 | 7 | 7 |
-| Tasmania northwest | 5,700 to 17,300 | 4 | 6 | 2 | 8 | 7 | 6 | 6 | 8 |
-| Tasmania south | 2,350 to 15,000 | 4 | 6 | 2 | 6 | 7 | 4 | 8 | 7 |
-| NSW New England | 2,100 to 8,700 | 4 | 6 | 3 | 5 | 4 | 4 | 8 | 5 |
+| Tasmania northwest | 5,700 to 17,300 | 3 | 6 | 2 | 8 | 7 | 6 | 6 | 8 |
+| Tasmania south | 2,350 to 15,000 | 3 | 6 | 2 | 6 | 7 | 4 | 8 | 7 |
+| NSW New England | 2,100 to 8,700 | 3 | 6 | 5 | 5 | 4 | 4 | 6 | 5 |
 | Chile Los Lagos | 4,360 to 14,490 | 8 | 9 | 3 | 9 | 5 | 7 | 8 | 7 |
 | Chile Aysén | 1,580 to 2,910 | 8 | 9 | 3 | 8 | 5 | 7 | 7 | 8 |
 | Argentina El Bolsón | not found | 8 | 3 | 4 | 7 | 5 | 2 | 6 | 5 |
@@ -589,12 +625,15 @@ the group except Argentina's.
 **Weakest.** The Comarca Andina has the culture Asylon would want, but wildfire has burned through
 it three times since 2021 and a foreigner must win a discretionary border-zone consent while the
 2011 land law is back in force. Hokkaido is safe, orderly and cheap, but closed to ordinary members
-and the most food-import-dependent country here. New England is drying and burned in Black Summer;
-Central Otago lacks water security and nearby surgery; southern Tasmania burned in 2019.
+and the most food-import-dependent country here. New England is drying and burned in Black Summer,
+and its one lawful village route, the landsharing consent in Tenterfield Shire, lies 81 km from the
+nearest surgery; Central Otago lacks water security and nearby surgery; southern Tasmania burned in 2019.
 
 **What decides it.** For a US-founded group the order of questions is: residence for every member
 before any emergency, a lawful way to house 10 to 100 people on one holding, then water, fire and
-ground. On the first two, Chile and Uruguay pass and New Zealand passes only for a selected few. A
+ground. On the first two, Chile and Uruguay pass and New Zealand passes only for a selected few.
+Australia does worse than New Zealand on the first (no investor or business route, skilled visas
+only under 45) and passes the second only in Tenterfield and Inverell shires. A
 reasonable path is to carry Los Lagos and Lavalleja forward as the realistic southern candidates,
 keep the West Coast and Nelson-Tasman as the high-quality option for a group that can meet New
 Zealand's skilled or investor routes, and test northwest Tasmania's planning rules with a
@@ -606,10 +645,13 @@ Not verified in this round: Argentine land prices (every portal refused automate
 rural lot sizes in the Comarca and whether it lies in the mapped border security zone; Central
 Otago and Southland density rules; the West Coast council's reading of GRUZ-R3 clause 3(i) and the
 operative Grey District Plan rural density rule that applies alongside it while appeals run; West Coast and Tasman water-permit rules; Tasmanian
-owner-builder thresholds and surgical services at the northwest hospitals; whether NSW's old rural
-landsharing route survives; Chile's residence processing times and current visa fee table; the
+owner-builder thresholds and surgical services at the northwest hospitals; whether Tenterfield's
+council would consent to a landsharing community today, whether the Koreelah scheme was approved, and
+whether the schedule changed after February 2026 (the live NSW legislation site refused automated
+requests); Chile's residence processing times and current visa fee table; the
 Serra municipal rural-zone rules and Rio Grande do Sul water thresholds; Uruguay's residence
-processing times; frost-free days everywhere (left to computed normals). Several land figures are
+processing times (the 2025 yearbook counts applications and grants but not durations), and whether
+the 2020 bill on foreign land ownership has been revived; frost-free days everywhere (left to computed normals). Several land figures are
 asking prices from small samples (Aysén 13 listings, Tasmania under 10 sales per region). Every
 planning conclusion above should be confirmed with a local land-use lawyer and the council before
 any purchase.

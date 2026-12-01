@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ledger",
     "/ledger/verify",
     "/research",
+    "/decisions",
     "/join",
     "/privacy",
     ...threats().map((t) => `/threats/${t.id}`),

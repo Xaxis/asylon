@@ -21,6 +21,16 @@ of these assumptions, with the site chosen by a rule fixed in advance. The curre
 from the same data by those rules, is on the [Location](/location) page and in
 `data/derived/sites.json`; it differs from the one reviewed here.
 
+**Later the same day, the backups.** When the two backup regions abroad were re-examined, the second
+backup proved a near tie between New South Wales' New England Tablelands and this review's
+preference, the West Coast. Australia's narrower residence routes decided it: no investor, business
+or retiree visa since 2024 and skilled visas only under 45 [@homeaffairs2026biip]
+[@homeaffairs2026v189], against New Zealand's skilled routes to 55 [@inz2026skilledmigrant]. The
+site rule now picks Uruguay's Lavalleja hills and the West Coast. Within the New England region the
+only lawful route to a village on one lot is the rural land sharing schedule of the Primary
+Production SEPP, which there applies in Tenterfield Shire alone [@nswlegis2025sepppp]
+[@nswlegis2026seppcurrent].
+
 ## Verdict
 
 - **The top four are a tie, ordered by assumptions rather than evidence.** Overall scores are 6.66,
@@ -37,8 +47,9 @@ from the same data by those rules, is on the [Location](/location) page and in
   more from the Alpine Fault, on an old terrace and off active fans, the case against it mostly
   fails. Of the four, it is the one I would choose for the project's purpose, under the conditions
   in its section.
-- **Northwest Tasmania: does not deserve second.** By the region file's reading of the Tasmanian
-  Planning Scheme, many dwellings on one rural holding are prohibited. The method averages that
+- **Northwest Tasmania: does not deserve second.** Under the Tasmanian Planning Scheme, many
+  dwellings on one rural holding are prohibited (a reading since confirmed against the provisions
+  themselves; see its section). The method averages that
   away; treated as a gate, the region falls to 23rd.
 - **Southern Tasmania: does not deserve third.** The same legal barrier, the worst fire history of
   the four and the weakest water. It is the least robust of the four.
@@ -213,8 +224,14 @@ or less (both discretionary) and prohibiting every other residential use includi
 dwellings, and in the Agriculture Zone allowing homes only where agriculture needs them
 (`data/sites/south.json`, density score 2). I could not open the provisions independently: the
 state's scheme viewer serves its text only through a script, and the planning sites refused
-automated access on 2026-11-30. If the reading is right, it is close to a veto for 10 to 100
-people. The method treats it as one of thirteen feasibility criteria, 3 of 23.5 weight points, so
+automated access on 2026-11-30. The reading has since been confirmed against the State Planning
+Provisions themselves (version 19.1, read through the scheme's own download service the same day):
+in the Rural Zone multiple dwellings are prohibited, and in the Agriculture Zone a home is
+discretionary only where it is required as part of an agricultural use [@tpc2026spp]. An amendment
+effective 2026-11-25 raised the limit for a secondary residence from 60 to 90 m2 and made one
+permitted beside an existing house, but did not open the door to many dwellings [@tpc2026spp]. It
+is close to a veto for 10 to 100 people. The method treats it as one of thirteen feasibility
+criteria, 3 of 23.5 weight points, so
 the region loses about 0.9 feasibility points and stays second. Under the density gate it is 23rd.
 
 **It is never first in any variant**, and falls to 5th without the mirror-bacteria weight and 13th

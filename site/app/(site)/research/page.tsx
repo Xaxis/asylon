@@ -28,7 +28,13 @@ export default function ResearchPage() {
         eyebrow="Research"
         title="The work behind the plan"
         lede={`${docs.length} write-ups, ${Math.round(words / 1000)} thousand words and ${all.size} sources. Every number on this site traces back to one of them, and every one of them is open to read, check and argue with.`}
-      />
+      >
+        <p className="head-actions">
+          <Link className="btn" href="/decisions">
+            Each choice set against its strongest alternative
+          </Link>
+        </p>
+      </PageHead>
       <section className="section">
         <div className="wrap stack" style={{ "--stack": "3rem" } as React.CSSProperties}>
           {groups.map((g) => (

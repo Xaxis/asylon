@@ -20,8 +20,8 @@ Three notes on the evidence:
   from primary sources opened directly: state statutes, federal datasets queried through their
   public APIs, Redfin's listing map, NOAA's state climate summaries and Wikipedia's dated pages.
   Several facts that matter could not be read. The biggest are Tennessee's list of counties that
-  have opted out of residential building standards, West Virginia county code adoption, and most
-  Canadian building and hydro rules. Those gaps are marked unverified, not filled from memory.
+  have opted out of residential building standards, West Virginia's state water and dam rules, and
+  most Canadian building and hydro rules. Those gaps are marked unverified, not filled from memory.
 - **Some scores are judgment.** Where a score rests on judgment and not on an opened source, its
   note in the data file says so.
 - **Background is unsourced.** Descriptions of landscape and soils are background for orientation
@@ -33,16 +33,19 @@ For a group of ordinary Americans who want 10 to 100 people on one holding, the 
 in this group are not climate or water. Every region here has water. What decides is how the law
 treats a village of shared buildings, and how often the valley floods.
 
-- **Strongest: the Missouri Ozarks.** It is the only region where both a new county building code
-  and county zoning need a public vote [@morev2026buildingcode] [@morev2026zoning]
-  [@morev2026countyzoning]; whether these counties have either is to be confirmed with the county
-  clerks. An
-  intentional community, East Wind, has lived there since 1974 [@eastwind2026history]. Land is about
-  4,600 USD an acre [@redfin2026ozarks].
+- **Strongest: the Missouri Ozarks.** Its counties are third class, which cannot adopt a building
+  code at all, and may zone or set subdivision rules only after a public vote
+  [@moauditor2023ozarkco] [@morev2026bldgcodeclasses] [@morev2026planningvote]
+  [@morev2026countyzoning]. What a village of many homes does need are state sewage and drinking
+  water permits [@mocsr2026housingdev] [@mocsr2026pwspermit]. An intentional community, East Wind,
+  has lived there since 1974 [@eastwind2026history]. Land-only listings of 20 to 160 acres in
+  Ozark and Douglas counties ask a median of about 4,500 USD an acre, and about 3,900 for the 40 to
+  120 acres a village needs [@redfin2026ozarks40].
 - **Close behind: the Allegheny Highlands of West Virginia and northern Maine.**
   - In West Virginia the state building code reaches only where a county adopts it
-    [@wvsfm2022buildingcode], and property tax is 0.35% [@taxfoundation2026property]. Landslides
-    and flash floods are the price [@fema2025nri].
+    [@wvsfm2022buildingcode]. Pocahontas County publishes no building code, zoning or subdivision
+    ordinance [@pocahontas2026ordinances], and property tax is 0.35% [@taxfoundation2026property].
+    Landslides and flash floods are the price [@fema2025nri].
   - In Maine towns of 4,000 or fewer need not enforce the code [@mrsa2026mubec], and land is the
     cheapest in the group, about 2,000 USD an acre [@redfin2026nmaine]. Hospitals are far.
 - **Good, with one hard constraint each: the Cumberland Plateau of Tennessee and western North
@@ -427,8 +430,35 @@ the Monongahela National Forest [@wiki2026pocahontas]. Its median age was 50.3 i
 **The decisive fact: building law.** West Virginia's State Building Code is enforced only by local
 jurisdictions that adopt it [@wvsfm2022buildingcode]. The State Fire Code "has no application to ...
 buildings used wholly as dwelling houses for no more than two families" or to agricultural buildings
-[@wvsfm2026faq]. Whether Pocahontas County has adopted the building code could not be verified (the
-state code site refused connections). It is the first thing to confirm.
+[@wvsfm2026faq].
+
+- **Pocahontas has none.** Its county commission publishes seven ordinances: two floodplain
+  ordinances (2010 and August 2026), two 911 addressing ordinances, two towing ordinances and a dog
+  ordinance. None is a building code, zoning or subdivision ordinance. Its departments include a
+  floodplain coordinator but no building or planning office [@pocahontas2026ordinances]. That is
+  strong evidence, read on 2026-11-30, though a clerk's written answer should confirm it.
+- **Greenbrier, next door, has all three.** It adopted the State Building Code by commission order in
+  July 2022 [@greenbrier2022buildingorder]. Permits "must be in place before any type of
+  construction can begin", and the same office enforces a subdivision ordinance
+  [@greenbrier2026building]. Its zoning covers only the unincorporated Lewisburg and Fort Spring
+  tax districts [@greenbrier2026zoning].
+- **No vote protects it.** Greenbrier's adoption shows that a West Virginia county commission can
+  adopt the code by order. Missouri's third class counties cannot adopt one at all.
+
+**What the state still asks of a village.**
+
+- **Health department approval.** West Virginia's sewage rule counts "the addition of a dwelling(s)
+  to a tract of land" as a subdivision. That needs written health department approval before
+  building, and each home on its own septic system needs a 10,000 square foot reserve area
+  [@wvdh2024subdivision].
+- **Shared sewage.** A shared system above 1,000 gallons a day with subsurface discharge is a "public
+  sewer system" needing state design approval [@wvdh2025sewage47]. At the rule's design flow of 70
+  gallons per resident, that is about 14 people.
+- **Against Missouri.** Missouri's rule for housing developments covers any three or more lots
+  sold or leased under one plan, but only a development of seven or more lots needs the state's
+  approval of its sewage method, and only then do individual systems need lots of at least 40,000
+  square feet; lots of five acres or more are exempt [@mocsr2026housingdev]. West Virginia's rule
+  starts sooner but asks less land per home. Neither is clearly lighter.
 
 **Strengths.**
 
@@ -468,7 +498,8 @@ state code site refused connections). It is the first thing to confirm.
 
 - **Marlinton and Buckeye.** The point.
 - **Hillsboro and the Little Levels.** Farmland toward Lewisburg.
-- **Frankford and Renick in northern Greenbrier.** More listings, outside the strict 10-mile zone.
+- **Frankford and Renick in northern Greenbrier.** More listings and farmland near Lewisburg, but
+  under Greenbrier's building code and subdivision ordinance.
 
 ### 2.7 Cumberland Plateau, Tennessee (`us-tn-cumberland`)
 
@@ -529,25 +560,83 @@ eighty (180) days following the date of the election for the local legislative b
 sandstone and chert", whose streams have "baseflows sustained by many seeps and springs"
 [@wiki2026ozarks].
 
-**The decisive facts: the law, twice over.**
+**The decisive facts: the county law, now checked.** The first pass left the county class and
+county rules to confirm. As of 2026-11-30:
 
-- **Building codes.** Only first and second class counties may adopt one. A county that had not
-  adopted one by August 28, 2001 needs voter approval first, and the vote is held only outside
-  incorporated towns [@morev2026buildingcode].
-- **Zoning.** Second and third class counties may adopt a county plan, and regulate density and
-  land use, only "after approval by vote of the people" [@morev2026zoning]
-  [@morev2026countyzoning].
-- **Caveat.** These small counties' classification was not separately verified, and whether they
-  have adopted a code or zoning is to be confirmed with each county clerk.
+- **County class.** Ozark and Douglas are county-organized third class counties
+  [@moauditor2023ozarkco] [@moauditor2020douglasco] [@mdnr2026countyclass]. Class
+  follows assessed valuation: third class means below the second class floor of 600 million dollars,
+  a floor that now rises with inflation [@morev2026countyclass].
+- **No county building code.** Missouri's county building code powers apply only to first and
+  second class counties [@morev2026bldgcodeclasses], and even those need voter approval if they had
+  no code by August 28, 2001 [@morev2026buildingcode]. A third class county cannot adopt one.
+- **Zoning, plans and subdivision rules only after a vote.** By either route the statutes offer, a
+  third class county may adopt a plan, zoning or subdivision rules (which may set minimum lot sizes)
+  only after a majority of its voters approve [@morev2026zoning] [@morev2026planningvote]
+  [@morev2026subdivisionregs] [@morev2026countyzoning] [@morev2026altplanning]. District zoning
+  near Bull Shoals and Norfork lakes needs a vote too [@morev2026lakeplanning].
+- **No sign of either here.** The State Auditor's accounts of both county governments cover roads,
+  law enforcement, taxes and records, and name no planning, zoning or building office
+  [@moauditor2023ozarkco] [@moauditor2020douglasco]. Outside their towns neither county takes part
+  in the federal flood insurance program [@fema2026nfipcsb], so there is no county floodplain permit
+  either. An audit's silence is not proof, so each clerk's written answer is still the first step.
+- **The vote cuts both ways.** Next door, Stone County's voters narrowly kept their county zoning in
+  April 2026 after residents petitioned to end it [@ksmu2026stonecountypz]. A county here could adopt
+  zoning the same way.
 - **Precedent.** East Wind was founded in Ozark County on May 1, 1974. It grew "from eleven to over
   thirty in a small amount of time" and has run a nut butter business since 1981
-  [@eastwind2026history]. A village of dozens on one holding has been lawful there for over 50
-  years.
+  [@eastwind2026history]. A village of dozens on one holding has lived there for over 50 years.
 
-**Water and hydro are just as light.**
+**What the state requires for 10 to 40 homes on one parcel.** County law is open; state health and
+environmental law is not. A co-op can lawfully do it, through state permits judged against written
+rules. In order:
 
-- **Water.** Only a "major water user", one able to withdraw 100,000 gallons a day or more, must
-  register [@morev2026majorwater] [@morev2026majorwaterreg].
+1. **Before an offer.**
+   - Ask each county clerk, in writing, whether any zoning, subdivision, building or floodplain rule
+     applies.
+   - Get the sewage authority's rules. Ozark County has its own onsite wastewater ordinance, and
+     Douglas County uses the state health department [@modhss2026owtspermits]. The Ozark County
+     ordinance itself could not be read.
+   - Commission a soil scientist's test pits, and request the Missouri Geological Survey's
+     geohydrologic evaluation. It answers within 45 days and sets minimum site sizes where the
+     ground lets sewage reach groundwater [@mocsr2026housingdev].
+2. **Sewage.** A co-op that gives members exclusive use of home sites creates "lots" in the
+   Department of Natural Resources' sense, even on one deed. With seven or more, DNR must approve the
+   sewage method before any site is leased or built on [@mocsr2026housingdev]. Two routes:
+   - **A septic system per home.** Sites of at least 0.92 acre on deep, gentle soil, rising to 2 to 5
+     acres or more on shallow or steep ground [@mocsr2026housingdev]. Each system needs a
+     construction permit and a registered installer, because the state's exemption covers only a
+     home on 3 acres, or homes at one per 10 acres with systems 360 feet apart
+     [@morev2026owtsexemption] [@modhss2026owtspermits].
+   - **One central system.** This lets homes cluster. Up to 3,000 gallons a day into the soil it
+     stays with the health department; above that (design flow is 120 gallons a day per bedroom) it
+     needs DNR construction and operating permits. Where no sewer district is within 2,000 feet, the
+     co-op can hold them itself as the "continuing authority" [@morev2026owtsdefs]
+     [@mocsr2026owtsstandards] [@mocsr2026wwpermits].
+3. **Drinking water.**
+   - One well may serve up to 8 homes and fewer than 25 people as a "multifamily well", built to
+     the state well code by a permitted driller, or by an owner on their own land for their own use
+     [@mocsr2026wellconstruction] [@morev2026welldrillerdefs].
+   - A system for 15 or more home sites, 15 connections or 25 year-round residents needs an
+     engineer's plans, DNR construction authorization, final approval and a permit to dispense
+     water, issued to a permanent operating authority [@morev2026publicwater] [@mocsr2026pwsdefs]
+     [@mocsr2026pwspermit] [@mocsr2026pwsauthority].
+4. **Build.** No county building permit applies.
+
+Because of step 2 and step 3, this track now scores "a village is legal here" 8 rather than 9.
+These are permits from state departments, which decide whether the soils, the design and an
+accountable operator meet each rule's written requirements [@mocsr2026housingdev]
+[@mocsr2026pwspermit]. Without county zoning, no local land-use vote applies to them
+[@morev2026planningvote].
+
+**Water and hydro are light.**
+
+- **Water law.** Missouri is a riparian state: every landowner touching or lying above a water
+  source has a right to its reasonable use, and no law sets a quantity [@mdnr2025majorwaterfaq].
+  Only a "major water user", one able to withdraw 100,000 gallons a day or more, must register
+  [@morev2026majorwater] [@morev2026majorwaterreg].
+- **Wells.** Domestic wells in Ozark and Douglas counties report a median of 30 gallons a minute at
+  completion, and only 17 of 4,794 report under 5 [@mdnr2026wellyield].
 - **Dams.** The state dam safety law "shall not apply to any dam which is not or will not be in
   excess of thirty-five feet in height" [@morev2026dams].
 - **Hydro resource.** Statewide small hydro density is middling [@doe2006lowpowerhydro]. The asset
@@ -558,22 +647,49 @@ sandstone and chert", whose streams have "baseflows sustained by many seeps and 
 
 - Taxes are low: a 4.70% top income tax, 0.38 to 0.44% property tax and 8.44% combined sales tax
   [@taxfoundation2026income] [@taxfoundation2026property] [@taxfoundation2026sales].
+- Farmland is valued at what it is worth in farming and assessed at 12% of that; homes are assessed
+  at 19% and commercial property at 32% [@morev2026aguse] [@morev2026assessment].
 - Permitless carry is law [@wiki2026moguns].
 
-**Land.** The middle half of 93 listings across Douglas, Ozark and Howell counties ran 3,638 to
-6,000 USD an acre, median 4,616. 66 of them mention a creek, spring, river or pond
-[@redfin2026ozarks].
+**Land.** The search area is Ozark and Douglas counties. The middle half of 71 land-only listings
+of 20 to 160 acres there, the size band every region here is compared on, ran 3,535 to 5,294 USD an
+acre, median 4,500, and 47 mention a creek, spring, river or pond. For the 40 to 120 acres a village
+needs, the middle half ran 3,498 to 5,000 USD an acre, median 3,915, and 29 of 44 mention water
+[@redfin2026ozarks40]. These are asking prices on 2026-11-30, not sales. Howell County asks more, a
+median of 6,478 on the first page of its listings [@redfin2026ozarks], and is left out of the search
+for now: its well records and county audit were not checked here. Its farmland is much better, 30%
+of its acres prime against 5 to 6% in Ozark and Douglas [@nrcs2026sdafarmland], and that is the
+reason to check it next.
+
+**Broadband.** White River Valley Electric Cooperative has been building fiber across its service
+areas in Ozark and Douglas counties with ARPA grants, planned in 2023 to reach its first customers in 2024
+[@ozarkcountytimes2023fiber], and won a provisional award in Missouri's federal broadband (BEAD)
+plan, which gives 14% of its locations to low-orbit satellite [@moded2026bead]. Whether fiber
+reaches a given parcel has to be checked on the provider's map.
 
 **Weaknesses.**
 
+- **Fallout.** Several likely targets lie west and northwest, upwind under the prevailing westerlies:
+  Whiteman, the Kansas City sites, McConnell, Tinker, Offutt, Pantex and the F. E. Warren missile
+  field, all in the OPEN-RISOP target database [@teter2022openrisop] from which `data/targets.csv`
+  takes them. The computed upwind fallout score is very low, and no parcel changes it.
 - **Floods.** Ozark County had 11 major disaster declarations since fiscal 2010 and Douglas 9,
   mostly severe storms with flooding. The March 2025 declaration included wildfires
   [@fema2026declarations].
   - Ridge and bench sites are safe; hollows and low-water crossings are not.
+  - Outside the towns, Ozark County is not in the National Flood Insurance Program: FEMA lists it
+    with no date of entry and under sanction since 2008, and unincorporated Douglas County has no
+    record in it [@fema2026nfipcsb]. The program sells flood insurance only where a community has
+    joined [@usc2026nfip4012], and no federal agency may approve financial help to buy or build in a
+    mapped flood hazard area there [@usc2026nfip4106].
 - **Karst.** Surface water drains into sinkholes and solution channels, so springs are
   "susceptible to contamination": in 1978 a sinkhole opened under the West Plains sewage lagoon and
   sewage reached a spring 36 miles away [@usgs1997ha730d]. Missouri has about 16,000 known
   sinkholes [@modnr2026sinkholes].
+- **Earthquakes.** The USGS 2023 hazard model gives the region point, on rock, a peak ground
+  acceleration of about 0.28 g with a 2% chance of being exceeded in 50 years, against about 0.80 g
+  at Memphis and 0.14 g in the West Virginia highlands [@usgs2026nshmozarks]. Moderate, not
+  negligible, though the computed earthquake score treats it as nil.
 - **Climate.** Summers already reach the low 90s °F in southern Missouri, and droughts are
   projected to intensify [@noaa2025mo].
 - **Healthcare.**
@@ -581,11 +697,36 @@ sandstone and chert", whose streams have "baseflows sustained by many seeps and 
   - Baxter Regional in Mountain Home, Arkansas (268 beds, Level III) is 52 km away, and Level I
     trauma in Springfield is 96 km away [@hifld2018hospitals].
 
+**Against the other US candidates.** The Ozarks lead the United States on feasibility. The West
+Virginia highlands and northern Maine score higher on resilience, with less upwind fallout, more
+water and better hydro. Rerun with this track's changes, the ranking still puts the Ozarks first
+and the highlands close behind. Two findings could have reversed that, and the evidence checked on
+2026-11-30 supports only half of one:
+
+- **County codes.** Pocahontas County's published ordinances include no building code, zoning or
+  subdivision ordinance [@pocahontas2026ordinances], so it can match these counties. Greenbrier
+  cannot: it adopted the State Building Code by commission order in 2022 and enforces a subdivision
+  ordinance [@greenbrier2022buildingorder] [@greenbrier2026building]. That order needed no public
+  vote, so a West Virginia county's code-free status is a commission's choice. In a third class
+  Missouri county it is the law.
+- **Sewage for clustered homes.** West Virginia's rules are not lighter, only different. Adding a
+  dwelling to a tract counts as a subdivision needing health department approval before
+  construction, and each home on septic needs a 10,000 square foot reserve area
+  [@wvdh2024subdivision]. A shared system over 1,000 gallons a day is a public sewer system under the
+  state's design standards [@wvdh2025sewage47]. Missouri's approval starts at seven home sites and
+  its shared-system line at 3,000 gallons a day, but asks more land per home on septic
+  [@mocsr2026housingdev] [@morev2026owtsdefs].
+
+So the highlands remain the strongest US alternative, chiefly Pocahontas County, but on this
+evidence they do not displace the Ozarks.
+
 **Search areas.**
 
 - **Bryant Creek and North Fork valleys around Tecumseh.**
 - **Ava and southern Douglas County.**
-- **The West Plains area.** For the hospital.
+
+West Plains, in Howell County, stays the nearest hospital and market town, about 40 km from the
+region point, but is not a land search area (see Land above).
 
 ### 2.9 Blue Ridge, western North Carolina (`us-nc-blue-ridge`)
 
@@ -737,7 +878,7 @@ scores from the data file (10 best).
 | Arrowhead MN | 1,686 to 8,691 | 5 | 4 | 7 | 3 | 4 | 5 |
 | Allegheny WV | 2,583 to 4,958 | 8 | 7 | 4 | 8 | 4 | 6 |
 | Cumberland TN | 5,250 to 11,521 | 6 | 6 | 7 | 8 | 9 | 4 |
-| Missouri Ozarks | 3,638 to 6,000 | 9 | 9 | 6 | 8 | 6 | 7 |
+| Missouri Ozarks | 3,535 to 5,294 | 9 | 8 | 6 | 8 | 6 | 7 |
 | Blue Ridge NC | 7,034 to 17,175 | 3 | 7 | 3 | 8 | 7 | 6 |
 | Annapolis NS | about 3,229 to 8,310 | 3 | 4 | 7 | 3 | 7 | 4 |
 | Temiskaming ON | unknown | 3 | 4 | 7 | 3 | 5 | 4 |
@@ -747,12 +888,15 @@ scores from the data file (10 best).
 This ranking uses only what this track researched. Fallout, distance to targets and the computed
 climate normals will move it.
 
-1. **Missouri Ozarks.** It is the only region where both a code and zoning need a public vote, with
-   a 50-year intentional community precedent, cheap watered land and permissive water and dam law.
-   Plan for storm floods, karst and hotter summers.
-2. **Allegheny Highlands, West Virginia.** It has code-optional counties, the lowest property tax,
-   cheap land, the best hydro streams after Vermont, and the Quiet Zone. Plan around landslides and
-   floods, and confirm the county's code status first.
+1. **Missouri Ozarks.** Its third class counties cannot adopt a building code and need a public
+   vote to zone, it has a 50-year intentional community precedent, cheap watered land and
+   permissive water and dam law. A clustered village needs state sewage and water permits. Plan for
+   storm floods without flood insurance, karst and hotter summers.
+2. **Allegheny Highlands, West Virginia.** Pocahontas County has no building code, zoning or
+   subdivision ordinance on its books. The region has the lowest property tax, cheap land, the best
+   hydro streams after Vermont, and the Quiet Zone. State health approval still covers every added
+   home. Unlike Missouri, no vote stops a future county code. Plan around landslides and floods,
+   and build in Pocahontas, not code-enforcing Greenbrier.
 3. **Northern Maine.** It has the cheapest land, the lowest hazards and no required code enforcement
    in small towns. The costs are distance from hospitals and a short season. Choose an organized
    town to avoid the unorganized territory's subdivision rules.
@@ -777,7 +921,14 @@ climate normals will move it.
 ### 3.3 Facts that surprised this track
 
 - **Missouri's codes and zoning need a public vote.** A Missouri county with no building code by
-  2001 cannot adopt one without a public vote [@morev2026buildingcode].
+  2001 cannot adopt one without a public vote [@morev2026buildingcode], and a third class county
+  cannot adopt one at all [@morev2026bldgcodeclasses].
+- **Missouri counts a co-op's home sites as lots.** Exclusive use of a site, even for a term,
+  makes it a lot under the state's sewage rule for housing developments [@mocsr2026housingdev].
+- **No federal flood insurance outside the Ozark towns.** Unincorporated Ozark County is not in
+  the National Flood Insurance Program: FEMA lists no date of entry, and it has been under the
+  program's sanction since 2008 [@fema2026nfipcsb]; the program sells insurance only where a
+  community has joined [@usc2026nfip4012].
 - **Tennessee's opt-out lapses.** Tennessee's opt-out lapses after each county election
   [@tncode2024buildingexempt].
 - **Vermont's flood record.** Vermont's two most rural counties had 16 federal major disasters each
@@ -792,12 +943,18 @@ climate normals will move it.
 
 ## 4. Gaps and what to verify next
 
+- **Missouri Ozarks.** The text of Ozark County's onsite wastewater ordinance (the website the state
+  lists for it has lapsed). Each clerk's written answer on zoning, subdivision and building rules.
+  Whether a Missouri lawyer reads a co-op's occupancy agreements as "lots" under the DNR housing
+  rule. What permits East Wind holds for its water and sewage. The drilling area map for a chosen
+  parcel.
 - **Tennessee.** The current list of counties exempt from one- and two-family building standards.
   Cumberland, Fentress and Bledsoe county zoning, the state water registration threshold, and state
   stream permits.
-- **West Virginia.** Whether Pocahontas and Greenbrier counties have adopted the State Building Code
-  or any zoning, the state water withdrawal threshold, and state dam and stream rules (the state
-  code site refused connections).
+- **West Virginia.** The Pocahontas County clerk's written confirmation that no building code,
+  zoning or subdivision ordinance applies. The state public water system rule for a shared well. The
+  state water withdrawal threshold, and state dam and stream rules (the state code site refused
+  connections).
 - **County and town zoning.** Unchecked in the Northeast Kingdom, Coos, Marquette and Alger, St.
   Louis and Lake, Yancey and Mitchell. North Carolina county building code enforcement was not
   opened.

@@ -24,20 +24,20 @@
     {
       "id": "land",
       "why": "Everything above, plus homes, barns and paths.",
-      "how": "Ask for a boundary survey before an offer, and count only usable ground: steep slopes, flood zones and setbacks take land that the deed still counts.",
-      "sources": []
+      "how": "Ask for a boundary survey before an offer, and count only usable ground: steep slopes, flood zones and setbacks take land that the deed still counts. Add room for sewage, which this total leaves out: in Missouri, once members hold seven or more home sites, each site with its own septic system must be at least 0.92 acre, and 2 to 5 acres or more on shallow or steep soil, unless the village builds one central system. Keep every building off mapped flood ground: outside the towns, Ozark County is not in the federal flood insurance program and Douglas County has no record in it, and the program sells insurance only where a community has joined.",
+      "sources": ["mocsr2026housingdev", "fema2026nfipcsb", "usc2026nfip4012", "usc2026nfip4106"]
     },
     {
       "id": "well",
       "why": "The busiest summer day's water for households, animals and the garden, spread over the whole day. The stored household water covers a short shortfall, not a dry season.",
-      "how": "For an existing well, ask for its driller's log and a pumping test long enough to show the yield holds, and have the water tested. For a new one, ask a local driller what nearby wells give.",
-      "sources": []
+      "how": "For an existing well, ask for its driller's log and certification record (Missouri keeps them on its public well map) and a pumping test long enough to show the yield holds, and have the water tested. For a new one, ask a local driller what nearby wells give: domestic wells in Ozark and Douglas counties report a median of 30 gallons (about 110 litres) a minute at completion, which is not a long test. In drilling Area 1, which covers parts of southern and central Missouri, a rock well needs at least 80 feet of casing set 30 feet into solid rock; ask the driller which area applies. One well may serve up to 8 homes and fewer than 25 people as a multifamily well; past 15 connections or 25 people it is a public water system, with an engineer's design, a state construction authorization and a permit to dispense water.",
+      "sources": ["mdnr2026wellyield", "mdnr2026waterwells", "mocsr2026drillingareas", "mocsr2026wellconstruction", "morev2026publicwater", "mocsr2026pwspermit"]
     },
     {
       "id": "stream",
-      "why": "The same busiest day, from a spring or creek alone. Once 25 or more people drink from it, the water system is a public water system under federal rules.",
-      "how": "Measure at the lowest water of the year, several times over more than a week. Catch the whole flow of a small spring in a container of known size and time how long it takes to fill: a 200 litre drum measures up to 20 litres a second. Time floats over a measured length for a larger stream.",
-      "sources": ["nrcan2004microhydro", "usgs2026nwis", "epa2026publicwater"]
+      "why": "The same busiest day, from a spring or creek alone. Once it serves 15 connections or 25 people, the water system is a public water system under federal and Missouri law, and in Missouri a system for 15 or more home sites needs state approval to build even sooner.",
+      "how": "Measure at the lowest water of the year, several times over more than a week. Catch the whole flow of a small spring in a container of known size and time how long it takes to fill: a 200 litre drum measures up to 20 litres a second. Time floats over a measured length for a larger stream. In karst, test a spring's water after heavy rain as well as in drought, because surface water can reach it through sinkholes soon after a storm. Missouri water law is riparian: an owner on a stream or above an aquifer has a right to reasonable use, and only a user able to draw 100,000 gallons a day registers.",
+      "sources": ["nrcan2004microhydro", "usgs2026nwis", "epa2026publicwater", "morev2026publicwater", "mocsr2026pwsdefs", "mocsr2026pwspermit", "usgs1997ha730d", "mdnr2025majorwaterfaq"]
     },
     {
       "id": "hydro",
@@ -54,8 +54,8 @@
     {
       "id": "septic",
       "why": "One onsite system per household.",
-      "how": "Each site needs soil that a registered soil evaluator finds fit; soil is usually the limit. Missouri sets no minimum lot size, and needs a construction permit for any non-residential system and for homes on less than three acres; some counties require more. A shared system over 3,000 gallons a day falls outside the onsite law, and the Department of Natural Resources may regulate it instead.",
-      "sources": ["modhss2026owtsfaq"]
+      "how": "Soil is usually the limit: each system needs ground a registered soil evaluator finds fit, and Missouri sizes it at 120 gallons a day per bedroom. The state exempts a single home on 3 acres, or homes at no more than one per 10 acres with systems 360 feet apart; a clustered village fits neither, so every system needs a construction permit, from the county health department in Ozark County (which has its own ordinance) or from the state in Douglas County, and a registered installer. Once members hold seven or more home sites, the Department of Natural Resources must approve the sewage method before any site is leased or built on: request its geohydrologic evaluation (it answers within 45 days) and a soil scientist's report with test pits before the offer. Sites under 0.92 acre, or soil too thin for trenches, mean one central system: over 3,000 gallons a day it needs state construction and operating permits, which the co-op can hold as its own continuing authority.",
+      "sources": ["modhss2026owtsfaq", "mocsr2026owtsstandards", "morev2026owtsexemption", "modhss2026owtspermits", "mocsr2026housingdev", "morev2026owtsdefs", "mocsr2026wwpermits"]
     }
   ]
 }

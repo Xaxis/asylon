@@ -334,5 +334,83 @@
     "note": "Open: NSW lawyers' fees to draft co-operative rules, member occupancy agreements and a development application. No published schedule or survey was found, so no figure is given.",
     "sources": [],
     "date": "2026-11"
+  },
+  {
+    "id": "nz_coop_formation_filing_nzd",
+    "value": 136.55,
+    "low": null,
+    "high": null,
+    "unit": "NZD",
+    "kind": "price",
+    "note": "Government fees to form a New Zealand co-operative company: company incorporation, NZ$136.55 including GST (NZ$90 fee plus FMA, XRB and IP levies, NZ$118.74 before GST), on the Companies Office schedule effective from 2022-07-01 and still shown on 2026-11-30. Registration under the Co-operative Companies Act 1996 can be made with the incorporation and the schedule lists no separate fee for it. About USD 75 at fx_nzd_per_usd. Excludes lawyers' fees, for which no published schedule or survey was found.",
+    "sources": [
+      "nzco2026fees",
+      "nzleg1996cca"
+    ],
+    "date": "2022-07"
+  },
+  {
+    "id": "nz_coop_annual_return_nzd",
+    "value": 57.2,
+    "low": null,
+    "high": null,
+    "unit": "NZD/year",
+    "kind": "price",
+    "note": "Companies Office fee for a company annual return, NZ$57.20 including GST (NZ$49.74 before GST), effective from 2022-07-01. A co-operative company attaches its board resolution on its co-operative status to the annual return (Co-operative Companies Act 1996 s 10). Accountants' fees for the accounts are not included.",
+    "sources": [
+      "nzco2026fees",
+      "nzleg1996cca"
+    ],
+    "date": "2022-07"
+  },
+  {
+    "id": "nz_society_incorporation_nzd",
+    "value": 102.22,
+    "low": null,
+    "high": null,
+    "unit": "NZD",
+    "kind": "price",
+    "note": "Companies Office fee to incorporate a society under the Incorporated Societies Act 2022, NZ$102.22 including GST (NZ$88.89 before GST): the optional steward body that would hold the land and lease the whole holding to the co-operative. No annual return fee is listed; late filing penalties are NZ$25 or NZ$100.",
+    "sources": [
+      "nzco2026isfees"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "nz_oio_intention_to_reside_nzd",
+    "value": 47300,
+    "low": null,
+    "high": null,
+    "unit": "NZD",
+    "kind": "price",
+    "note": "Overseas Investment Office fee for consent to acquire sensitive land with an intention to reside, NZ$47,300 including GST (lodgement 13,300, assessment 29,100, monitoring 4,900), effective from 2026-03-16. Needed only if overseas persons buy before members are ordinarily resident; the recommended order avoids it.",
+    "sources": [
+      "linz2026oiofees"
+    ],
+    "date": "2026-03"
+  },
+  {
+    "id": "nz_oio_farmland_benefit_nzd",
+    "value": 74000,
+    "low": 74000,
+    "high": 141900,
+    "unit": "NZD",
+    "kind": "price",
+    "note": "Overseas Investment Office fee for consent under the farm land benefit test, NZ$74,000 including GST for a standard application (lodgement 13,300, assessment 51,700, monitoring 9,000) and NZ$141,900 for a complex one, effective from 2026-03-16. Needed only if an overseas person buys farm land; the recommended order avoids it.",
+    "sources": [
+      "linz2026oiofees"
+    ],
+    "date": "2026-03"
+  },
+  {
+    "id": "nz_lawyer_fees_nzd",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "NZD",
+    "kind": "estimate",
+    "note": "Open: New Zealand lawyers' fees to draft the co-operative company constitution, the members' licences with their buyback formula, and a resource consent application. No published schedule or survey was found, so no figure is given.",
+    "sources": [],
+    "date": "2026-11"
   }
 ]

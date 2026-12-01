@@ -309,7 +309,8 @@
     ],
     "lessons": [
       "Hold land in a trust and lease plots",
-      "Change governance as numbers grow"
+      "Change governance as numbers grow",
+      "Expect the founding group to shrink before it grows: about ten years from land to 40 members"
     ],
     "sources": [
       "dancingrabbit2026history",
@@ -339,10 +340,12 @@
       "Clear published joining costs and refund rules"
     ],
     "failed": [
-      "Under unanimity, one member blocked 10 times in five years and young people dropped out"
+      "Under unanimity, one member blocked 10 times in five years and young people dropped out",
+      "Bank loans are not usually available, so members pay from savings or personal loans, build small, or build over years"
     ],
     "lessons": [
-      "Use supermajority with fallbacks, not unanimity"
+      "Use supermajority with fallbacks, not unanimity",
+      "Let newcomers rent before they join, and plan for members who must build slowly"
     ],
     "sources": [
       "earthaven2026home",
@@ -642,7 +645,7 @@
     "ended": null,
     "peak_size": null,
     "size_now": null,
-    "size_note": "Counts of Danish and US cohousing communities were not confirmed.",
+    "size_note": "168 established and 144 forming US communities at the end of 2018, averaging 24 homes; no current count was confirmed for the US or Denmark.",
     "type": "cohousing neighbourhoods",
     "legal_form": "Mostly owner-occupied homes with shared common house; also cooperative and social housing",
     "economy": "Private households; shared facilities and meals",
@@ -653,15 +656,21 @@
       "Grew from Denmark to the US from 1985"
     ],
     "failed": [
-      "First Danish group split in two; 3 to 5 years from first meeting to move-in"
+      "First Danish group split in two; 3 to 5 years from first meeting to move-in, and 7 for one Tulsa community that moved in in 2024",
+      "Construction lenders want about three-quarters of homes committed first, and finding buyers ready to commit money to a forming project is the harder part"
     ],
     "lessons": [
       "Combine private homes with shared facilities",
-      "Expect years of process"
+      "Expect years of process, and money at risk before the loan",
+      "Commit most of the homes before building"
     ],
     "sources": [
       "dawiki2026bofaellesskab",
-      "cohousingco2026"
+      "cohousingco2026",
+      "sharp2025heartwood",
+      "cohousingus2019endings",
+      "cohousingus2016members",
+      "salmon2016quimper"
     ]
   },
   {

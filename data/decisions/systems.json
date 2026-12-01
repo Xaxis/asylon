@@ -1,0 +1,267 @@
+[
+  {
+    "id": "systems-water",
+    "area": "systems",
+    "question": "How does the village get safe drinking water?",
+    "recommendation": "A drilled well with a hand pump for outages. Once 15 connections or 25 people share it, the water is chlorinated with UV as a backup, and the village runs it as a regulated public water system with a certified operator.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Federal rules make any system that pipes water to 15 connections, or regularly serves an average of 25 people for 60 days a year, a public water system. A village of 30 or 100 sharing a well is one.",
+        "sources": [
+          "ecfr2026pws",
+          "epa2026publicwater"
+        ]
+      },
+      {
+        "text": "Where Missouri requires a system to disinfect, it accepts only free chlorine or chloramines as the disinfectant entering the pipes, at least 0.5 mg/L of free chlorine, so UV can back chlorine up but not replace it.",
+        "sources": [
+          "mo2019csr604"
+        ]
+      },
+      {
+        "text": "Missouri requires a certified chief operator, who may be a contract operator under a written agreement, and the state does the required testing for fees set in regulation.",
+        "sources": [
+          "mo2019csr6014",
+          "mdnr2020contractoperator",
+          "mdnr2026pwsfees",
+          "mdnr2023primacyfee"
+        ]
+      }
+    ],
+    "alternative": {
+      "text": "UV alone, as the plan first had it. It needs no chemicals, but Missouri does not accept it as the disinfectant entering a regulated system, and a karst spring ruled under the direct influence of surface water would also need the surface water treatment credits.",
+      "sources": [
+        "mo2019csr604"
+      ]
+    },
+    "would_change": "A village kept below 25 people and 15 connections would stay outside these rules, and UV with a hand pump could stand alone.",
+    "changed": "Chlorination with UV behind it from 15 connections or 25 people, a certified or contract operator, and the state testing fees are now part of the plan and priced in the United States; elsewhere the rules for a shared supply are listed as unpriced.",
+    "link": {
+      "href": "/research/village",
+      "label": "Water in the village design"
+    }
+  },
+  {
+    "id": "systems-power",
+    "area": "systems",
+    "question": "How is the village powered?",
+    "recommendation": "Solar panels with a lithium iron phosphate (LFP) battery and a backup generator, sized for the darkest month, with the battery priced as contractor-installed rather than as bare modules. Where a cooperative line reaches the parcel, a grid-tied system that islands in an outage is the members' alternative.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Installed storage costs several times its modules: the Department of Energy's 2025 benchmark adds about 970 USD per kWh for a home battery with its inverter, and about 500 for a 500 kWh commercial system.",
+        "sources": [
+          "doe2026pvbenchmarks",
+          "nlr2025atbcombattery"
+        ]
+      },
+      {
+        "text": "Sodium-ion reached European homes in 2026, but the 48 V pack made for common off-grid inverters still charges only above 0 C, as LFP does, and has no published price; another maker only plans a US launch.",
+        "sources": [
+          "pvmag2026accupower",
+          "pvmag2026auroracell",
+          "pvmag2026unigrid"
+        ]
+      },
+      {
+        "text": "The largest geomagnetic storm in more than two decades, in May 2024, left North America's grid stable, so solar storms are a small direct risk to a compact system.",
+        "sources": [
+          "nerc2026gannon"
+        ]
+      }
+    ],
+    "alternative": {
+      "text": "A grid-tied system that islands in an outage. Missouri requires every retail electric supplier, rural cooperatives included, to offer net metering to systems up to 100 kW, with credits that lapse after twelve months, so a connected village could carry a smaller battery and earn credit for the summer surplus of an array sized for December. It gives up independence in ordinary times, not in an outage, and depends on a line reaching the parcel.",
+      "sources": [
+        "morev2026netmetering"
+      ]
+    },
+    "would_change": "A sodium-ion pack sold in the US that charges below freezing at a price near LFP's would replace LFP; a cooperative line at the parcel and the members' choice would make the grid-tied design the plan.",
+    "changed": "The battery is now priced installed, inverters included, instead of at retail module prices, and the grid-tied option is written up.",
+    "link": {
+      "href": "/research/infrastructure-inputs",
+      "label": "Energy and storage inputs"
+    }
+  },
+  {
+    "id": "systems-heat",
+    "area": "systems",
+    "question": "How are the homes heated and cooled?",
+    "recommendation": "A small ductless heat pump in each home for cooling and the mild months, and wood for the dark months and for outages: in the common house, and in low-output stoves where members want one.",
+    "verdict": "changed",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "A Passive House is designed for a peak heat load of about 10 W per square metre, about 1 kW for a 100 m2 home, and the stoves suited to it run down to 2 kW with sealed combustion air; a full-size stove gives far more heat than such a home can use.",
+        "sources": [
+          "sintef2014stablewood"
+        ]
+      },
+      {
+        "text": "An Ozarks summer asks for cooling: Springfield's normals give 1,540 cooling degree days a year against 4,277 heating (base 65 F).",
+        "sources": [
+          "ncei2026springfieldnormals"
+        ]
+      },
+      {
+        "text": "A ductless heat pump costs about 4,400 USD installed on average, most between 2,000 and 8,000, and its cooling falls in summer, when a solar array sized for December has power to spare.",
+        "sources": [
+          "fixr2026ductless"
+        ]
+      },
+      {
+        "text": "Wood needs no electricity and grows on the parcel: Missouri's forests add about a third of a cord an acre a year.",
+        "sources": [
+          "usfs2016mofia"
+        ]
+      }
+    ],
+    "alternative": {
+      "text": "A certified wood stove in every home, as the plan first had it. It needs no power, but it overheats a small Passive House home and does nothing for summer heat. Heat pumps alone would instead add their load to the darkest month, which sizes the whole power system.",
+      "sources": [
+        "sintef2014stablewood"
+      ]
+    },
+    "would_change": "A grid connection, or a cheap way to carry summer power into winter, would let heat pumps take more of the winter; a low-output Passive House stove at a modest price would put wood back in every home.",
+    "changed": "A heat pump per home is added and priced for cooling and shoulder heat, and the Ozarks woodlot now uses Missouri's measured forest growth. The write-up moves full-size stoves to the common house, but until a low-output stove for Passive House homes is priced the model still counts a full-size stove in every home.",
+    "link": {
+      "href": "/research/village",
+      "label": "Energy and heat in the village design"
+    }
+  },
+  {
+    "id": "systems-shelter",
+    "area": "systems",
+    "question": "What should the buildings be?",
+    "recommendation": "Superinsulated, ignition-resistant stick-frame homes to Passive House standard; reinforced safe rooms against tornadoes in the common house, partly below grade beside the root cellar, one for each roomful of people, that also serve as the fallout refuge; and unheated stores, fuel and machinery in post-frame outbuildings.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "All of Missouri is in Wind Zone IV, where gusts can exceed 250 mph, and its extension service calls a shelter the preferred protection.",
+        "sources": [
+          "muext2017saferooms"
+        ]
+      },
+      {
+        "text": "FEMA's safe room designs meet ICC 500 and cost less built with a new building than added later; a room for more than 16 people is a community safe room, allowing 5 square feet for each standing or seated occupant.",
+        "sources": [
+          "fema2014p320",
+          "fema2026saferoomfaq"
+        ]
+      },
+      {
+        "text": "Stores, fuel and machinery need a roof but no heat, and post-frame buildings cost 20 to 60 USD per square foot with labor (2022).",
+        "sources": [
+          "fixr2022polebarn"
+        ]
+      }
+    ],
+    "alternative": {
+      "text": "A safe room in every home. FEMA prices small prefabricated units at about 5,000 to 6,000 USD before site work, and no one walks to shelter in a storm, which suits homes spread far apart. Where homes cluster near the common house, one shared room that everyone can reach quickly is simpler to build and keep.",
+      "sources": [
+        "fema2026saferoomfaq",
+        "fema2014p320"
+      ]
+    },
+    "would_change": "A site with little tornado risk would let the room be built as a fallout refuge alone; a builder's quote showing straw bale or earth-sheltered homes reaching Passive House for less would change the frame.",
+    "changed": "Storm and fallout safe rooms and post-frame buildings for unheated stores are added and priced; stores were priced at the homes' rate before.",
+    "link": {
+      "href": "/village",
+      "label": "The village"
+    }
+  },
+  {
+    "id": "systems-health",
+    "area": "systems",
+    "question": "How long can the village stay closed, and who handles an emergency?",
+    "recommendation": "The village is designed to stay closed for twelve months. Members are trained to handle the first half hour of an emergency themselves, with a hospital within driving distance for surgery and serious trauma.",
+    "verdict": "changed",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "A new virus can run a long time without a vaccine: for coronavirus disease 2019, the first US vaccine was authorized on 2020-12-11.",
+        "sources": [
+          "fda2020eua"
+        ]
+      },
+      {
+        "text": "A rural ambulance takes a median 13 minutes to arrive, and one call in ten waits 26 minutes or more, before the drive to hospital.",
+        "sources": [
+          "mell2017ems"
+        ]
+      },
+      {
+        "text": "Ticks are the Ozarks' everyday hazard: Missouri reports Rocky Mountain spotted fever, ehrlichiosis, tularemia and the Heartland and Bourbon viruses, and tick bites can cause alpha-gal syndrome.",
+        "sources": [
+          "modhss2026ticks",
+          "kcur2025alphagal"
+        ]
+      }
+    ],
+    "alternative": {
+      "text": "Six months, the figure the plan first used. It needs fewer stores, but a new virus on the COVID-19 timetable would outlast it.",
+      "sources": [
+        "fda2020eua"
+      ]
+    },
+    "would_change": "Evidence that vaccines for a new pathogen reliably arrive within six months would bring the default back down.",
+    "changed": "The isolation default rises from six months to twelve, with the protective gear stocked to match, and the write-up now says the first half hour of any emergency belongs to the village.",
+    "link": {
+      "href": "/research/village",
+      "label": "Health in the village design"
+    }
+  },
+  {
+    "id": "systems-food",
+    "area": "systems",
+    "question": "What does the village grow and eat?",
+    "recommendation": "A mostly plant diet grown on the parcel, with a year's pantry behind it. In the Ozarks the nuts can be the region's own, grain and pulses take the best bottom ground, and the animals graze stockpiled fescue into the winter.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "The University of Missouri's agroforestry centre grows and improves chestnuts, black walnuts, pecans and hazelnuts for a regional nut industry.",
+        "sources": [
+          "mu2025nuts"
+        ]
+      },
+      {
+        "text": "In Missouri hay carries stock for about a hundred days, not most of the year: a University of Missouri example feeds it from January 1 to April 10, after grazing stockpiled tall fescue through December.",
+        "sources": [
+          "mu2024winterfeeding",
+          "mu2024stockpile"
+        ]
+      },
+      {
+        "text": "Cool-season pasture barely grows below about 5 C: a pasture growth model tested in Australia and New Zealand sets its minimum there, and Irish and Missouri guidance put the start of growth at a soil temperature of about 4 to 5 C.",
+        "sources": [
+          "cullen2008pasture",
+          "teagasc2021grassgrow",
+          "mdc2026coolseason"
+        ]
+      },
+      {
+        "text": "The lone star tick, Missouri's most common, can cause alpha-gal syndrome, a delayed allergy to mammal meat and, for some, dairy, so eggs, pulses and nuts should be able to stand in for milk and meat.",
+        "sources": [
+          "kcur2025alphagal"
+        ]
+      }
+    ],
+    "alternative": {
+      "text": "A diet with more meat, grazed on ground that grows grass but not crops. It uses rough ground well, but in the Ozarks alpha-gal syndrome makes mammal meat and dairy a risky staple.",
+      "sources": [
+        "kcur2025alphagal"
+      ]
+    },
+    "would_change": "A parcel with deep, prime soils would carry more of the grain itself and lean less on the pantry.",
+    "changed": "Winter feeding is now counted from the months too cold for pasture to grow, instead of from frost-free months, which had given the Ozarks a subarctic winter; Ozark nut trees and alpha-gal are in the write-up.",
+    "link": {
+      "href": "/research/village",
+      "label": "Food in the village design"
+    }
+  }
+]

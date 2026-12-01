@@ -2187,6 +2187,25 @@
     "date": "2026-11"
   },
   {
+    "id": "pasture_growth_min_mean_c",
+    "value": 5,
+    "low": 3.5,
+    "high": 6,
+    "unit": "C",
+    "kind": "estimate",
+    "note": "Monthly mean air temperature below which cool-season pasture (tall fescue, ryegrass, orchardgrass) grows too little to graze, so stock eat stored feed. Value 5: the minimum temperature for photosynthesis in the DairyMod and SGS pasture model for a winter-dormant perennial ryegrass, tested against measured growth at eight Australian and New Zealand sites; Teagasc finds grass growth picks up when soil at 10 cm passes 5 C; Missouri's Department of Conservation says cool-season grasses start growing in spring when soil reaches 40 F (4.4 C). Low 3.5: the same model's minimum for a winter-active ryegrass cultivar (annual ryegrass grows down to 1). High 6: Teagasc's base for growth, which adds about 15 kg DM/ha for each degree of soil temperature above 6 C. These thresholds are for daily air or soil temperature; a month whose mean is 5 C has days on both sides, so the monthly rule is an approximation. Against Missouri practice: Springfield's 1991 to 2020 normals give monthly means of 3.0 C in December, 1.3 in January, 3.7 in February, 8.7 in March and 8.2 in November, so at 5 or 6 C the rule counts December to February, 90 days, and at 3.5 December and January, 62. The University of Missouri example feeds hay from January 1 to April 10, 99 days, after grazing stockpiled tall fescue through December: about the same length, shifted later, since the stockpile carries early winter and spring regrowth needs some weeks before it can carry stock. The rule is far closer than the old count of frost-free months, which gave the Ozarks the subarctic bound.",
+    "sources": [
+      "cullen2008pasture",
+      "teagasc2021grassgrow",
+      "teagasc2018dairycows",
+      "mdc2026coolseason",
+      "ncei2026springfieldmonthly",
+      "mu2024winterfeeding",
+      "mu2024stockpile"
+    ],
+    "date": "2008"
+  },
+  {
     "id": "aqua_trout_density_tank_kg_per_m3",
     "value": 20,
     "low": 15,

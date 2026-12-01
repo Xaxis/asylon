@@ -1,0 +1,150 @@
+[
+  {
+    "id": "bitcoin-contract-designs",
+    "area": "money",
+    "question": "How should the village hold and release its shared bitcoin?",
+    "recommendation": "Multisig wallets written in Miniscript, with timelocks: a 3-of-5 treasury whose quorum relaxes, and then opens a recovery path, only after the coins sit unmoved for months; a 4-of-5 reserve with longer delays; a 2-of-3 operating account; an escrow with a timelocked refund; and timelocked exit payments. Liana is the main coordinator, and Nunchuk or Bitcoin Core checks every spend independently.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "The designs use only timelock rules that have been part of Bitcoin's consensus for years, so nothing waits on a soft fork.",
+        "sources": ["bip65", "bip68", "bip112"]
+      },
+      {
+        "text": "Every policy compiles and passes the sanity checks in two independent Miniscript implementations, one in Rust and one in JavaScript.",
+        "sources": ["rustminiscript2026crate", "bitcoinerlab2026miniscript"]
+      },
+      {
+        "text": "The coins do not depend on one wallet maker. Liana is open source, and the same descriptor imports into Nunchuk, which ships a decaying multisig template of its own.",
+        "sources": ["wizardsardine2026repo", "nunchuk2025miniscript", "nunchuk2026desktop"]
+      }
+    ],
+    "alternative": {
+      "text": "A plain 3-of-5 multisig with no timelocks. Far more devices and wallets support it, it needs no scheduled refresh, and its inputs are smaller. It lost because a village fund must survive the loss of its council, and only a timelocked path does that without handing outsiders a live key.",
+      "sources": ["honzik2025timelock", "trezor2026changelog", "seedsigner2026releases", "sparrow2026policy"]
+    },
+    "would_change": "The village deciding it never wants an outside recovery path, a covenant soft fork activating that allows true vaults, or the signing devices that support these policies dropping that support.",
+    "changed": "Coins are now refreshed by a quarterly self-transfer signed by a rotating three of the five, which also proves each key still signs; the reserve is refreshed every six months. Liana's installer now defaults to Taproot, so the plan chooses the older SegWit form on purpose for its wider device support. Every spending path was also spent on a private Bitcoin Core test node, with short test timelocks and software keys.",
+    "link": { "href": "/treasury", "label": "The treasury contracts" }
+  },
+  {
+    "id": "bitcoin-signing-devices",
+    "area": "money",
+    "question": "Which devices hold the keys, and what protects the village from a bad one?",
+    "recommendation": "No single vendor, firmware or wallet codebase controls a signing quorum. At most two of the five keys come from any one hardware vendor, devices are bought directly from the maker, seeds are made with dice where the device accepts them, and a person checks every output of every large spend.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Coldcard's own advisory and postmortem confirm that a firmware error weakened the seeds its devices generated from March 2021 to July 2026, and attackers took funds. Seeds mixed with at least 50 private dice rolls were not at risk.",
+        "sources": ["coinkite2026entropy", "coinkite2026postmortem"]
+      },
+      {
+        "text": "Ledger confirmed that genuine devices were fitted with hidden parts that captured the recovery phrase and were resold through resellers. Dice would not have helped; buying from the maker and multisig would have.",
+        "sources": ["ledger2026implant"]
+      },
+      {
+        "text": "Blockstream's account of the Liquid drain shows a threshold of independent signers releasing unbacked coins because they ran the same software, passed on in minutes by an automated service with no person reviewing it.",
+        "sources": ["blockstream2026liquid"]
+      },
+      {
+        "text": "Only three hardware vendors sign these timelocked policies in production firmware: Ledger, BitBox02 and Jade.",
+        "sources": ["ledger2026btcapp", "bitbox2026firmware", "blockstream2026jade", "wizardsardine2026signers"]
+      }
+    ],
+    "alternative": {
+      "text": "Buy every key from one trusted vendor, which makes ceremonies simpler and leaves one device to learn. It lost because the 2026 Coldcard error weakened the seeds that one vendor's devices generated from 2021 to 2026, so a quorum from that vendor would have been exposed all at once.",
+      "sources": ["coinkite2026postmortem"]
+    },
+    "would_change": "A fourth vendor shipping these policies in stable firmware would ease the rule; one of the three dropping support would break it until a tested fourth signer is ready.",
+    "changed": "After the 2026 incidents the plan adds buying directly from the maker, testing a fourth signer now (Specter DIY or Krux), and a person on every large spend. Both incidents the earlier draft named were confirmed from the vendors' own accounts, the Liquid account was corrected from Blockstream's assessment, and the Ledger tampering was added.",
+    "link": { "href": "/treasury/treasury", "label": "The treasury contract" }
+  },
+  {
+    "id": "bitcoin-dues",
+    "area": "money",
+    "question": "How should members pay their dues?",
+    "recommendation": "Each invoice gets its own on-chain address from the operating account, and dollars stay an option. Lightning comes later, only once the village runs its own node with a watchtower or a self-hosted BTCPay Server.",
+    "verdict": "changed",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Monthly dues do not need instant payment, and on-chain fees were 1 to 3 sat/vB on 2026-11-30.",
+        "sources": ["mempool2026api"]
+      },
+      {
+        "text": "The public Lightning network shrank in channels and capacity between December 2025 and November 2026.",
+        "sources": ["mempool2026lnseries"]
+      },
+      {
+        "text": "Lightning and payment-server software carried an unusually heavy load of security fixes in 2026, so a node is only safe if someone keeps it patched.",
+        "sources": ["cln2026releases", "btcpay2026releases"]
+      }
+    ],
+    "alternative": {
+      "text": "Lightning invoices from a village node from the start, which are instant and cheap for small payments. It lost for now because a node must stay online and patched, and monthly dues gain little from speed.",
+      "sources": ["cln2026releases", "mempool2026lnseries"]
+    },
+    "would_change": "Fees rising so far that small on-chain payments stop making sense, or the village running and maintaining its own Lightning node for other reasons.",
+    "changed": "Lightning was offered as an equal option. It now waits for the village's own node or a self-hosted payment server, and dues start on-chain.",
+    "link": { "href": "/treasury/dues", "label": "The dues contract" }
+  },
+  {
+    "id": "bitcoin-records",
+    "area": "money",
+    "question": "How are agreements, votes and spends recorded so that nobody can quietly rewrite them?",
+    "recommendation": "Agreements are plain text identified by their hash, signed with BIP-322 from each member's single-key identity address, and kept in an append-only Merkle register whose root is stamped daily with OpenTimestamps. Once a quarter the root also goes on chain in a small transaction from the operating account. Treasury spends carry no marker on chain.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "An upgraded OpenTimestamps proof depends on no calendar or server, only on Bitcoin, and the client's October 2026 release fixed several calendar and proof-handling issues.",
+        "sources": ["ots2026client"]
+      },
+      {
+        "text": "The four public calendars were all working on 2026-11-30, but the two that show their fee wallets held only weeks of fees, kept up by donations, which is why the register keeps an anchor of its own.",
+        "sources": ["ots2026alice", "ots2026bob", "ots2026finney", "ots2026catallaxy"]
+      },
+      {
+        "text": "BIP-322 reached Complete status in 2026 with a new signature prefix that the bip322-js verifier cannot read; the portal's verifier reads it, and the address type with the widest signer support is used for identity keys.",
+        "sources": ["bip322", "acken2026bip322js", "orangecheck2026bip322"]
+      }
+    ],
+    "alternative": {
+      "text": "A commercial e-signature service alone. US law already gives electronic signatures legal effect, but members could not check the record themselves, and the service could change it or disappear.",
+      "sources": ["esign7001"]
+    },
+    "would_change": "The public calendars closing with no replacement, which would mean anchoring on chain more often, or BIP-322 support fading from signers.",
+    "changed": "Identity addresses are now the single-key SegWit type (P2WPKH) only. The portal pins a verifier that reads the final BIP-322 format and should record which format and verifier version checked each signature. The register gains a quarterly on-chain anchor. An earlier option to put a decision's hash in treasury spends is dropped, because it would mark the treasury's coins for anyone to watch.",
+    "link": { "href": "/treasury/agreement-register", "label": "The agreement register" }
+  },
+  {
+    "id": "bitcoin-internal-currency",
+    "area": "money",
+    "question": "Should the village run its own e-cash or federation for members' bitcoin?",
+    "recommendation": "Not yet. Fedimint, Cashu and Ark stay experimental and hold no village money. A small, opt-in Fedimint pilot is possible later, after legal advice on custody.",
+    "verdict": "stands",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Fedimint ran on one dominant codebase until autumn 2026, and its 0.13.0 release fixed guardians silently dropping out of consensus, a fault seen on mainnet.",
+        "sources": ["tftc2026fedimint", "fedimint2026releases"]
+      },
+      {
+        "text": "The Liquid drain showed what one software bug can do to a federation whose members all run the same code.",
+        "sources": ["blockstream2026liquid"]
+      },
+      {
+        "text": "A Cashu mint is a single custodian, and Ark services reached mainnet only recently, one of them in November 2026 as an alpha with a small cap per account.",
+        "sources": ["cashu2026nuts", "second2026site", "optech2026nov20"]
+      }
+    ],
+    "alternative": {
+      "text": "Run a Fedimint federation now, with village members as guardians, for private and instant payments inside the village. It lost because holding members' bitcoin is custody, and both the software and the legal position are still young.",
+      "sources": ["fedimint2026setup", "tftc2026fedimint"]
+    },
+    "would_change": "Several independent Fedimint implementations in production use, and a clear legal answer on holding members' bitcoin.",
+    "link": { "href": "/treasury/fedimint-pilot", "label": "The federation pilot" }
+  }
+]

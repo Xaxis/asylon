@@ -1,7 +1,7 @@
 {
   "computed_by": null,
   "kind": "design",
-  "note": "The phases, their timing and their gates are design choices, not forecasts. Each gate is a condition the precedents show matters; the timing is the slowest pace that still keeps a founding circle together. Costs come from the capacity model at each phase's size.",
+  "note": "The phases, their timing and their gates are design choices, not forecasts. Each gate is a condition the precedents show matters, and the timing is set against how long comparable projects have taken, which is longer than founders expect: see the gates and the precedents research. Costs come from the capacity model at each phase's size.",
   "phases": [
     {
       "id": "0",
@@ -17,14 +17,18 @@
         "Work through the Phase 0 checklist and track it in the portal",
         "Learn one skill the village lacks, and teach it to someone",
         "Hold your own keys, tested, and register one in the portal",
+        "Work out what joining would cost your household and how you would pay: home equity, savings, a loan, or work",
         "Read the research, object where it is wrong, and join the calls"
       ],
       "gates": [
         {
-          "text": "Six to twelve households have signed the letter of intent, met in person, and want to found together.",
-          "basis": "Most forming communities fail, often in conflict; the founding circle is where that is decided, so it forms by consent before anything is bought.",
+          "text": "Six to twelve households have met in person more than once, worked side by side, signed the letter of intent, and each is ready to put a modest sum, which they accept they may lose, into a founding fund for the checks on land, on terms a securities lawyer has approved before anyone is asked to pay.",
+          "basis": "Most forming communities fail, often in conflict, and pledges are not arrivals: about a third of the Free State Project's target moved in two decades, and in 1998, the year after it bought its land, Dancing Rabbit was down to four members. Cohousing members who act as their own developer put real money at risk early; a small, agreed sum screens for commitment and pays for the checks that protect everyone's larger capital.",
           "sources": [
-            "christian2003creating"
+            "christian2003creating",
+            "wikipedia2026fsp",
+            "dancingrabbit2026history",
+            "salmon2016quimper"
           ]
         }
       ]
@@ -37,34 +41,48 @@
       "plan_size": null,
       "start_month": 0,
       "months": [
-        9,
-        18
+        12,
+        30
       ],
-      "timing": "About 9 to 18 months",
-      "goal": "Land with secure title, water and permits, held by a trust that can never sell it, bought with money that was never at risk.",
+      "timing": "About 1 to 2.5 years",
+      "goal": "Land with clean title, proven water and the approvals the plan needs, held by a land trust whose rules bar its sale without a supermajority of members and trustees. Members' capital stays in escrow until every check has passed, so until then only the small founding fund for the checks is at risk.",
       "checklist": [
-        "Form a founding LLC and retain a lawyer where the land lies",
-        "Shortlist two or three parcels that meet the parcel conditions",
-        "Test water, soil and title on each; confirm zoning, permits and water rights in writing",
-        "Pledge capital into per-member escrows that refund automatically if the purchase fails",
-        "Buy the land; form the land trust and the cooperative; sign the ground lease",
-        "Adopt the charter, reviewed by the lawyer, by consent of the founding circle"
+        "Form the cooperative, with the founding households as its first members; retain a lawyer where the land lies and a development partner who has taken a group like this to move-in",
+        "Have a securities lawyer approve in writing, for every household's state, the founding fund, the membership, the escrowed pledges and any member loans, before any is offered",
+        "Pay the founding fund into the cooperative, as a shared expense for the checks on land",
+        "Form the land trust, so that it can sign the purchase contract as the buyer",
+        "Shortlist two or three parcels that meet the parcel conditions, under contracts the circle can walk away from if a check fails",
+        "Test water, soil and title on each; confirm in writing which zoning, septic, water and building rules apply to the planned homes",
+        "Price the first homes and shared systems, and write the financing plan: what each household puts in, what the cooperative borrows and from whom, and what each household then pays a month",
+        "Adopt the charter, reviewed by the lawyer, by consent of the founding circle, with the buy-in, the trial period, the buyout formula and how buyouts are paid written into it, before anyone pledges capital",
+        "Pledge capital into per-member escrows that the member alone can take back after a set date if the purchase fails",
+        "At closing, the land trust takes title and signs the ground lease with the cooperative the same day"
       ],
       "gates": [
         {
-          "text": "Title, water rights, zoning and building permits are secured before anyone's money is spent.",
-          "basis": "Projects that sold places before securing land and permits collapsed; those that bought land first lasted.",
+          "text": "Before any member's escrowed capital is released to buy: clean title, water proven by test, the rules for the planned homes confirmed in writing, and a priced build budget.",
+          "basis": "Projects that sold places before securing title, zoning and water collapsed; those that bought land first lasted. Building permits and loans come later, but the facts that decide whether a village can be built at all can be checked before closing.",
           "sources": [
-            "dancingrabbit2026history",
-            "nowiki2026liberstad"
+            "cheadle2014galtsgulch",
+            "nowiki2026liberstad",
+            "dancingrabbit2026history"
           ]
         },
         {
-          "text": "The land is held by a trust that cannot sell it, and leased to the cooperative.",
-          "basis": "Lasting communities hold land in trusts, cooperatives or very long leases.",
+          "text": "The land trust takes title at closing and leases the land to the cooperative the same day; its rules bar a sale without a supermajority of members and trustees.",
+          "basis": "Lasting communities hold land in trusts, cooperatives or very long leases. Homes on community land trust ground leases, with the trust watching for trouble, went into foreclosure far less often than market mortgages in 2009.",
           "sources": [
             "dancingrabbit2026faq",
-            "dewiki2026siebenlinden"
+            "dewiki2026siebenlinden",
+            "thaden2010clt"
+          ]
+        },
+        {
+          "text": "Households are committed, each with funds or a lender's approval in hand, for about three-quarters of the first homes before building begins.",
+          "basis": "Cohousing construction lenders typically will not close until about three-quarters of the homes are committed: one required 21 of 27, and others looked for 75%. Practitioners find enough buyers ready to put money into a forming project harder to find than the loan.",
+          "sources": [
+            "cohousingus2016members",
+            "salmon2016quimper"
           ]
         }
       ]
@@ -77,15 +95,17 @@
       "plan_size": 10,
       "start_month": 12,
       "months": [
-        18,
-        36
+        24,
+        60
       ],
-      "timing": "About 1.5 to 3 years",
+      "timing": "About 2 to 5 years after the land",
       "goal": "Ten people live on the land year-round, with water, power, heat, shelter, a health post and the first fields, and the village already works before any crisis tests it.",
       "checklist": [
         "Water first: source, storage and treatment, tested",
         "Power and heat: solar and storage, wood heat, micro-hydro where the land allows",
         "Shelter for ten, built with permits, and a common house",
+        "Build in clusters, each finished before the next begins, so each can be financed and lived in on its own",
+        "Open a way in for households without capital: rent first, then buy in, with build hours credited at a published rate",
         "Gardens, orchards and stores begun; seed saved",
         "A health post and trained first responders; an isolation room",
         "Radio and satellite links; an offline library"
@@ -97,6 +117,24 @@
           "sources": [
             "morris2017kcur",
             "rubin2019success"
+          ]
+        },
+        {
+          "text": "The village carries its loans and a funded reserve from members' regular payments, and any member who has left was settled by the published formula.",
+          "basis": "Twin Oaks chose a reserve over insurance, and when fire took its hammock building in 2024 the reserve had not grown enough to rebuild that business. Hutterite expulsions decided after the fact ended in court. Land trusts that watched for missed payments and stepped in early kept foreclosures far below the market's.",
+          "sources": [
+            "wvtf2025twinoaks",
+            "esau2003hutterite",
+            "thaden2010clt"
+          ]
+        },
+        {
+          "text": "Before its water serves 15 homes or 25 people, the village runs it as a permitted public water system, with the state's approval to build it first.",
+          "basis": "Under the federal drinking water rules, a system with at least 15 service connections, or regularly serving an average of at least 25 people daily for at least 60 days a year, is a public water system. Missouri also requires its approval before a water system is built for 15 or more lots or sites.",
+          "sources": [
+            "ecfr2026pws",
+            "mocsr2026pwsdefs",
+            "mocsr2026pwspermit"
           ]
         }
       ]
@@ -113,7 +151,7 @@
         48,
         120
       ],
-      "timing": "About 4 to 10 years",
+      "timing": "About 4 to 10 years to 30; 100 may take decades",
       "goal": "A village large enough to have the hands and skills it needs, in household clusters of 10 to 25, with a written plan for a second village long before it reaches 150.",
       "checklist": [
         "Grow to 30 in clusters, with a trial period and published buy-in and refund rules",
@@ -125,9 +163,11 @@
       "gates": [
         {
           "text": "Grow past 30 only while the commons are well governed: clear boundaries, rules made by those affected, monitoring, graduated sanctions and fair conflict resolution.",
-          "basis": "Ostrom's design principles are well supported across 91 studies of community-managed commons.",
+          "basis": "Ostrom's design principles are well supported across 91 studies of community-managed commons. Dancing Rabbit took about ten years from buying its land to reach 40 members, and changed how it governed as it grew.",
           "sources": [
-            "cox2010design"
+            "cox2010design",
+            "dancingrabbit2026history",
+            "christian2014governance"
           ]
         },
         {

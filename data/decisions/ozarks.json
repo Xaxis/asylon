@@ -1,0 +1,151 @@
+[
+  {
+    "id": "ozarks-first-site",
+    "area": "place",
+    "question": "Should the first village be built in the Missouri Ozarks?",
+    "recommendation": "Yes. Build the first village on rural land in Ozark or Douglas County, Missouri, and keep the West Virginia highlands, chiefly Pocahontas County, as the strongest alternative in the United States.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Both are third class counties. Missouri gives building codes only to first and second class counties, and a third class county may adopt planning, zoning or subdivision rules only after a public vote. The state auditor's reports on both counties mention no planning, zoning or building office.",
+        "sources": [
+          "moauditor2023ozarkco",
+          "moauditor2020douglasco",
+          "morev2026bldgcodeclasses",
+          "morev2026planningvote"
+        ]
+      },
+      {
+        "text": "Water is plentiful and its law is simple. Drillers' records for domestic wells in the two counties show a median yield of 30 gallons a minute, and Missouri follows riparian reasonable use: no state rule sets how much a landowner may draw, so long as neighbors are not harmed.",
+        "sources": ["mdnr2026wellyield", "mdnr2025majorwaterfaq"]
+      },
+      {
+        "text": "Land is within reach. In November 2026, land-only listings of 40 to 120 acres in the two counties asked a median of about $3,900 an acre, and two in three mention a creek, spring, river or pond.",
+        "sources": ["redfin2026ozarks40"]
+      }
+    ],
+    "alternative": {
+      "text": "The West Virginia highlands, chiefly Pocahontas County, whose commission publishes no building code, zoning or subdivision ordinance, and whose ground faces about half the Ozarks' earthquake shaking. They did not displace the Ozarks: a West Virginia county commission can adopt the state building code by order with no vote, as Greenbrier County did in 2022, and the state's health rules treat adding homes to a tract as a subdivision that needs written approval before any building, so a cluster of homes meets state review there just as it does in Missouri.",
+      "sources": [
+        "pocahontas2026ordinances",
+        "usgs2026nshmozarks",
+        "greenbrier2022buildingorder",
+        "wvdh2024subdivision"
+      ]
+    },
+    "would_change": "Evidence that a code-free West Virginia highland county, such as Pocahontas, lets a cluster of homes share wells and septic systems under lighter state review than Missouri's would move the first village there. A vote in Ozark or Douglas County to adopt planning and zoning would reopen the question.",
+    "changed": "The review confirmed the county law and found that the state sets the limits on a cluster of homes: from seven home sites it must approve the sewage plan, and from fifteen connections or 25 residents the shared water is a public system. That lowered the Ozarks' rating for village law. The Ozarks still lead, by a narrower margin; the location pages show the ratings. Howell County was left out of the land search: its listings ask more, and its wells and county records were not checked, though its better farmland is the reason to check them next.",
+    "link": { "href": "/location/us-mo-ozarks", "label": "The Ozarks" }
+  },
+  {
+    "id": "ozarks-ground",
+    "area": "place",
+    "question": "What ground in the Ozarks should the village build on?",
+    "recommendation": "Put homes, wells and septic fields on upland ground outside any mapped flood zone and away from sinkholes, and build for moderate earthquake shaking.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Outside the towns, Ozark County is not in the national flood insurance program: FEMA lists no date of entry and a sanction since 2008. Douglas County is not listed at all. The program sells insurance only where a community has joined, and federal financial help to buy or build in a mapped flood zone is barred.",
+        "sources": ["fema2026nfipcsb", "usc2026nfip4012", "usc2026nfip4106"]
+      },
+      {
+        "text": "The state's septic standards flag a field within 100 feet of the drainage into a sinkhole, and a site evaluation must note sinkholes, rock outcrops and flooding.",
+        "sources": ["mocsr2026owtsstandards"]
+      },
+      {
+        "text": "The 2023 national seismic hazard model gives the area moderate shaking from distant New Madrid earthquakes: peak ground motion on rock with a 2% chance in 50 years of 0.28 g, about a third of Memphis's and twice the West Virginia highlands'.",
+        "sources": ["usgs2026nshmozarks"]
+      }
+    ],
+    "alternative": {
+      "text": "Accept a creek bottom parcel and rely on flood insurance, as a buyer in a participating community could. It lost because that insurance does not reach rural land in these counties, so the only protection is height above the water.",
+      "sources": ["fema2026nfipcsb", "usc2026nfip4012", "usc2026nfip4106"]
+    },
+    "would_change": "Either county joining the flood insurance program would add insurance as a second safeguard but would not change where to build. New flood or earthquake mapping that put the uplands themselves at risk would.",
+    "changed": "The review added two facts the plan lacked: the counties' absence from the flood insurance program, and the national earthquake model. The parcel checks now say to keep every building off mapped flood ground.",
+    "link": { "href": "/research/sites/nae", "label": "The Ozarks research" }
+  },
+  {
+    "id": "ozarks-county-law",
+    "area": "law",
+    "question": "Do Ozark and Douglas counties have building codes, zoning or subdivision rules that a village must meet?",
+    "recommendation": "No. Neither county has a building code, zoning or subdivision rules, and none can come without a public vote. Ozark County's health department does keep its own ordinance for septic systems. Before buying, ask each county clerk to confirm this in writing.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Missouri classes counties by assessed valuation, and the state auditor and the state's county map both list Ozark and Douglas as third class.",
+        "sources": [
+          "morev2026countyclass",
+          "moauditor2023ozarkco",
+          "moauditor2020douglasco",
+          "mdnr2026countyclass"
+        ]
+      },
+      {
+        "text": "State law gives the power to adopt a building code only to first and second class counties.",
+        "sources": ["morev2026bldgcodeclasses"]
+      },
+      {
+        "text": "Planning, zoning and subdivision rules in a third class county need a vote of the county's people, by either route the law allows, and zoning around Bull Shoals and Norfork lakes needs a vote of the area affected.",
+        "sources": [
+          "morev2026planningvote",
+          "morev2026subdivisionregs",
+          "morev2026altplanning",
+          "morev2026lakeplanning"
+        ]
+      },
+      {
+        "text": "The state auditor's reports on both counties list no planning, zoning or building office. The state's septic permit list names Ozark County's health department as working under its own ordinance, and Douglas County as served by the state directly.",
+        "sources": ["moauditor2023ozarkco", "moauditor2020douglasco", "modhss2026owtspermits"]
+      }
+    ],
+    "alternative": {
+      "text": "Plan as if a code or zoning could arrive before the village is built. It remains a check, not the plan, because either would first need a public vote that the village would see coming, as in neighboring Stone County, where a residents' petition put its planning and zoning department to a vote in April 2026 and voters narrowly kept it.",
+      "sources": ["morev2026planningvote", "ksmu2026stonecountypz"]
+    },
+    "would_change": "A written answer from either county clerk showing a building code, zoning or subdivision rules in force, or a petition and vote to adopt them before the village buys land. If Ozark County's septic ordinance asks more than the state minimum, it would shape the sewage design, not the choice of county.",
+    "changed": "The plan had left the county rules to be confirmed. The state's own records now settle them: both counties are third class, and neither shows a planning, zoning or building office. The review also found Ozark County's septic ordinance, which could not be read because the health department's website has lapsed.",
+    "link": { "href": "/research/sites/nae", "label": "The Ozarks research" }
+  },
+  {
+    "id": "ozarks-cluster-permits",
+    "area": "law",
+    "question": "What does Missouri require before a cluster of homes shares land, wells and septic systems?",
+    "recommendation": "Treat the village as a housing development under state rules from the start. With seven or more home sites, get the state's approval of the sewage plan before any site is leased or built on. Once shared water reaches fifteen connections or 25 residents, build it as a permitted public water system, with the co-op as the operating authority.",
+    "verdict": "refined",
+    "reviewed": "2026-11-30",
+    "why": [
+      {
+        "text": "Missouri's rule on sewage in housing developments, last amended in 2025, counts as a lot any exclusive right to use a specific piece of land, even for a set term, so a co-op's home sites are lots. Seven or more need state approval before any lease or construction, based on a geohydrologic evaluation, a soils report and a plat.",
+        "sources": ["mocsr2026housingdev"]
+      },
+      {
+        "text": "Under that rule a home with its own septic system needs a site of at least 0.92 acre, two to three acres on shallow soil and five or more on steep ground. Sites of five acres or more are exempt, and so is a central system with a continuing authority, a role the co-op can take on, for example where no public sewer runs within 2,000 feet.",
+        "sources": ["mocsr2026housingdev", "mocsr2026wwpermits"]
+      },
+      {
+        "text": "Shared water becomes a public water system at fifteen service connections, or 25 people served daily for at least sixty days a year. A community system needs an engineer's plans, written authorization before construction, final approval, a permit to dispense water and a permanent operating authority.",
+        "sources": [
+          "morev2026publicwater",
+          "mocsr2026pwsdefs",
+          "mocsr2026pwspermit",
+          "mocsr2026pwsauthority"
+        ]
+      },
+      {
+        "text": "Below those lines the rules are lighter. A multifamily well may serve up to eight connections and fewer than 25 people, a single home's septic system is permitted by the county or state health office, and a single home on three acres or more is outside the onsite law, provided its effluent stays on the property.",
+        "sources": ["mocsr2026wellconstruction", "modhss2026owtspermits", "morev2026owtsexemption"]
+      }
+    ],
+    "alternative": {
+      "text": "Stay under the thresholds: six or fewer home sites sharing a multifamily well, or home sites of five acres or more each. That avoids the state housing approval and a public water permit, but it holds the village to a handful of households or spreads homes over far more land, so it is a way to begin, not the plan.",
+      "sources": ["mocsr2026housingdev", "mocsr2026wellconstruction"]
+    },
+    "would_change": "A change to the state's definition of a lot or to its seven-lot threshold, or soil tests on the chosen land that rule out septic fields at the planned site sizes, which would bring a central system forward.",
+    "changed": "The review found that the state, not the county, sets the limits on a cluster of homes: approval of the sewage plan from seven home sites, and a public water permit from fifteen connections or 25 residents. The parcel checks now ask for the state's geohydrologic evaluation and a soil scientist's test pits before an offer.",
+    "link": { "href": "/research/sites/nae", "label": "The Ozarks research" }
+  }
+]

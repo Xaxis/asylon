@@ -1,7 +1,7 @@
 {
   "computed_by": "scripts/build-plan.ts",
   "model": "model/src/capacity.ts",
-  "built": "2026-11-30",
+  "built": "2026-12-01",
   "region": {
     "id": "us-mo-ozarks",
     "name": "Missouri Ozarks",
@@ -109,9 +109,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 1.295,
-                "value": 3.597,
-                "high": 7.535
+                "low": 2.85,
+                "value": 5.449,
+                "high": 7.941
               },
               "unit": "acres",
               "inputs": [
@@ -154,9 +154,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 6.445,
-                "value": 9.22,
-                "high": 14.14
+                "low": 8.043,
+                "value": 11.07,
+                "high": 14.93
               },
               "unit": "acres",
               "inputs": [
@@ -196,9 +196,9 @@
               "id": "price_usd_acre",
               "label": "Land price in this region",
               "value": {
-                "low": 4819,
-                "value": 4819,
-                "high": 4819
+                "low": 4415,
+                "value": 4415,
+                "high": 4415
               },
               "unit": "USD/acre",
               "inputs": []
@@ -218,14 +218,14 @@
             }
           ],
           "capex": {
-            "low": 80890,
-            "value": 130400,
-            "high": 243300
+            "low": 87430,
+            "value": 150100,
+            "high": 278400
           },
           "opex_year": {
-            "low": 5432,
-            "value": 9466,
-            "high": 19410
+            "low": 5419,
+            "value": 9381,
+            "high": 19150
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
         },
@@ -632,13 +632,13 @@
               "id": "winter_feeding_days",
               "label": "Days on stored hay",
               "value": {
-                "low": 200,
-                "value": 240,
-                "high": 243.3
+                "low": 91.25,
+                "value": 91.25,
+                "high": 100
               },
               "unit": "days",
               "inputs": [
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -646,8 +646,8 @@
               "label": "Hay for the dairy goats",
               "value": {
                 "low": 0,
-                "value": 0.7149,
-                "high": 1.383
+                "value": 0.2718,
+                "high": 0.527
               },
               "unit": "t/year",
               "inputs": [
@@ -655,7 +655,7 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -663,8 +663,8 @@
               "label": "Hay held for a bad year",
               "value": {
                 "low": 0,
-                "value": 0.7149,
-                "high": 1.383
+                "value": 0.2718,
+                "high": 0.527
               },
               "unit": "t",
               "inputs": [
@@ -672,7 +672,7 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -732,9 +732,9 @@
             }
           ],
           "capex": {
-            "low": 12840,
-            "value": 16770,
-            "high": 19190
+            "low": 12780,
+            "value": 16680,
+            "high": 19080
           },
           "opex_year": {
             "low": 11.58,
@@ -1056,6 +1056,17 @@
               "inputs": []
             },
             {
+              "id": "heat_pumps",
+              "label": "Small heat pumps for cooling, one per home",
+              "value": {
+                "low": 5,
+                "value": 5,
+                "high": 5
+              },
+              "unit": "units",
+              "inputs": []
+            },
+            {
               "id": "firewood_cords",
               "label": "Firewood",
               "value": {
@@ -1082,9 +1093,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 1.295,
-                "value": 3.597,
-                "high": 7.535
+                "low": 2.85,
+                "value": 5.449,
+                "high": 7.941
               },
               "unit": "acres",
               "inputs": [
@@ -1104,16 +1115,16 @@
             }
           ],
           "capex": {
-            "low": 115900,
-            "value": 139000,
-            "high": 252500
+            "low": 185500,
+            "value": 224200,
+            "high": 406200
           },
           "opex_year": {
-            "low": 2923,
-            "value": 4313,
-            "high": 9362
+            "low": 2965,
+            "value": 4405,
+            "high": 9507
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer."
         },
         {
           "system": "shelter",
@@ -1264,19 +1275,44 @@
                 "fire_resistant_house_cost_premium",
                 "insul_passivehouse_cost_premium"
               ]
+            },
+            {
+              "id": "storage_usd_ft2",
+              "label": "Build cost of the post-frame stores",
+              "value": {
+                "low": 22.9,
+                "value": 52.34,
+                "high": 69.79
+              },
+              "unit": "USD/ft2",
+              "inputs": [
+                "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding"
+              ]
+            },
+            {
+              "id": "safe_rooms",
+              "label": "Storm and fallout safe rooms",
+              "value": {
+                "low": 1,
+                "value": 1,
+                "high": 1
+              },
+              "unit": "rooms",
+              "inputs": []
             }
           ],
           "capex": {
-            "low": 893900,
-            "value": 1169000,
-            "high": 1744000
+            "low": 891000,
+            "value": 1154000,
+            "high": 1697000
           },
           "opex_year": {
-            "low": 25290,
-            "value": 31010,
-            "high": 57800
+            "low": 25220,
+            "value": 30700,
+            "high": 56960
           },
-          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Site work, septic and the road are under land, the water line under water."
+          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
         {
           "system": "health",
@@ -1375,8 +1411,8 @@
               "id": "isolation_months",
               "label": "Months the village can stay closed",
               "value": {
-                "low": 3,
-                "value": 6,
+                "low": 6,
+                "value": 12,
                 "high": 12
               },
               "unit": "months",
@@ -1386,9 +1422,9 @@
             }
           ],
           "capex": {
-            "low": 94480,
-            "value": 109600,
-            "high": 135700
+            "low": 94940,
+            "value": 110100,
+            "high": 136200
           },
           "opex_year": {
             "low": 2389,
@@ -1693,14 +1729,15 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 52620,
-                "value": 61750,
-                "high": 96410
+                "low": 52530,
+                "value": 61370,
+                "high": 95420
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -1760,6 +1797,7 @@
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
                 "quarantine_unit_area_sqft",
+                "safe_room_usd",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
                 "stove_efficiency_epa_certified",
@@ -1789,14 +1827,15 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 17520,
-                "value": 31660,
-                "high": 55690
+                "low": 17450,
+                "value": 31470,
+                "high": 55190
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -1858,6 +1897,7 @@
                 "pv_snow_loss_annual_fraction_general",
                 "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
+                "safe_room_usd",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
                 "stove_efficiency_epa_certified",
@@ -1939,9 +1979,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 31060,
-                "value": 44430,
-                "high": 68120
+                "low": 35510,
+                "value": 48880,
+                "high": 65930
               },
               "unit": "USD",
               "inputs": [
@@ -1968,14 +2008,14 @@
             }
           ],
           "capex": {
-            "low": 11390,
-            "value": 22820,
-            "high": 44920
+            "low": 11470,
+            "value": 22900,
+            "high": 45000
           },
           "opex_year": {
-            "low": 7952,
-            "value": 10140,
-            "high": 25290
+            "low": 7877,
+            "value": 10060,
+            "high": 25210
           },
           "note": "A land trust that holds the land and a cooperative that holds the homes, bound by the charter (research/legal-governance.md): formed by an attorney, kept in good standing each year with filings, tax returns and liability cover, and an escrow agent holding the founding capital until the land closes."
         }
@@ -1992,9 +2032,9 @@
           "high": 0
         },
         "woodlot_acres": {
-          "low": 1.295,
-          "value": 3.597,
-          "high": 7.535
+          "low": 2.85,
+          "value": 5.449,
+          "high": 7.941
         },
         "built_acres": {
           "low": 0.1092,
@@ -2002,57 +2042,57 @@
           "high": 0.1753
         },
         "total_acres": {
-          "low": 6.445,
-          "value": 9.22,
-          "high": 14.14
+          "low": 8.043,
+          "value": 11.07,
+          "high": 14.93
         }
       },
       "totals": {
         "capex": {
-          "low": 1421000,
-          "value": 1711000,
-          "high": 2315000
+          "low": 1517000,
+          "value": 1801000,
+          "high": 2396000
         },
         "opex_year": {
-          "low": 52620,
-          "value": 61750,
-          "high": 96410
+          "low": 52530,
+          "value": 61370,
+          "high": 95420
         },
         "capex_per_person": {
-          "low": 142100,
-          "value": 171100,
-          "high": 231500
+          "low": 151700,
+          "value": 180100,
+          "high": 239600
         },
         "opex_per_person_year": {
-          "low": 5262,
-          "value": 6175,
-          "high": 9641
+          "low": 5253,
+          "value": 6137,
+          "high": 9542
         }
       },
       "drivers": [
         {
-          "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 584600,
-          "direction": "high raises"
-        },
-        {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 575400,
+          "swing_usd": 579500,
           "direction": "high raises"
         },
         {
-          "id": "floor_m2_storage_per_person",
-          "swing_usd": 156100,
-          "direction": "high raises"
-        },
-        {
-          "id": "road_km_default",
-          "swing_usd": 108000,
+          "id": "build_usd_per_ft2_stick_contracted",
+          "swing_usd": 540000,
           "direction": "high raises"
         },
         {
           "id": "elec_kwh_per_person_day",
-          "swing_usd": 99070,
+          "swing_usd": 151300,
+          "direction": "high raises"
+        },
+        {
+          "id": "road_km_default",
+          "swing_usd": 142200,
+          "direction": "high raises"
+        },
+        {
+          "id": "battery_installed_usd_per_kwh",
+          "swing_usd": 112100,
           "direction": "high raises"
         },
         {
@@ -2062,29 +2102,31 @@
         },
         {
           "id": "floor_m2_workshop_min",
-          "swing_usd": 68250,
+          "swing_usd": 68680,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_common_house_min",
-          "swing_usd": 68250,
+          "swing_usd": 68670,
           "direction": "high raises"
         },
         {
-          "id": "lfp_usd_per_kwh_retail",
-          "swing_usd": 59720,
+          "id": "floor_m2_clinic_min",
+          "swing_usd": 57280,
           "direction": "high raises"
         },
         {
-          "id": "fire_resistant_house_cost_premium",
-          "swing_usd": 57310,
+          "id": "road_usd_per_km_gravel",
+          "swing_usd": 56400,
           "direction": "high raises"
         }
       ],
       "inputs_used": [
         "backup_copies_min",
         "battery_autonomy_days",
+        "battery_installed_usd_per_kwh",
         "build_cost_region_factor",
+        "build_usd_per_ft2_outbuilding",
         "build_usd_per_ft2_stick_contracted",
         "cellar_m3_per_person",
         "chimney_stove_installed_usd",
@@ -2244,6 +2286,7 @@
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
+        "minisplit_usd_per_home",
         "n95_per_person",
         "n95_price_usd",
         "need_age_share_19_64",
@@ -2260,6 +2303,7 @@
         "papr_kit_price_usd",
         "papr_people_per_unit",
         "papr_units_min",
+        "pasture_growth_min_mean_c",
         "propane_tank_fill_fraction",
         "propane_tank_usd_per_gal",
         "propane_usd_per_l",
@@ -2271,6 +2315,8 @@
         "pv_installed_usd_per_w_offgrid_contracted",
         "pv_om_usd_per_kwdc_year",
         "pv_snow_loss_annual_fraction_general",
+        "pws_connections_threshold",
+        "pws_people_threshold",
         "quarantine_people_per_unit",
         "quarantine_unit_area_sqft",
         "quarantine_unit_total_cost_usd",
@@ -2280,6 +2326,8 @@
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
+        "safe_room_occupants",
+        "safe_room_usd",
         "satmsg_device_usd",
         "school_students_per_teacher",
         "seed_steel_set_usd",
@@ -2328,6 +2376,11 @@
         "yield_reference_gdd5"
       ],
       "unpriced": [
+        {
+          "system": "shelter",
+          "what": "Digging the root cellar below grade",
+          "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
+        },
         {
           "system": "shelter",
           "what": "Buried power cable to each home",
@@ -2395,9 +2448,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 3.525,
-                "value": 9.974,
-                "high": 20.95
+                "low": 7.769,
+                "value": 15.11,
+                "high": 22.23
               },
               "unit": "acres",
               "inputs": [
@@ -2441,9 +2494,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 18.85,
-                "value": 26.81,
-                "high": 40.89
+                "low": 23.24,
+                "value": 31.95,
+                "high": 43.3
               },
               "unit": "acres",
               "inputs": [
@@ -2484,9 +2537,9 @@
               "id": "price_usd_acre",
               "label": "Land price in this region",
               "value": {
-                "low": 4819,
-                "value": 4819,
-                "high": 4819
+                "low": 4415,
+                "value": 4415,
+                "high": 4415
               },
               "unit": "USD/acre",
               "inputs": []
@@ -2506,14 +2559,14 @@
             }
           ],
           "capex": {
-            "low": 193200,
-            "value": 264900,
-            "high": 500500
+            "low": 210500,
+            "value": 291900,
+            "high": 531500
           },
           "opex_year": {
-            "low": 14970,
-            "value": 26450,
-            "high": 54360
+            "low": 14370,
+            "value": 25390,
+            "high": 52070
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
         },
@@ -2787,16 +2840,16 @@
             }
           ],
           "capex": {
-            "low": 116800,
-            "value": 176500,
-            "high": 239700
+            "low": 117600,
+            "value": 177300,
+            "high": 240500
           },
           "opex_year": {
-            "low": 155.7,
-            "value": 155.7,
-            "high": 198.6
+            "low": 3525,
+            "value": 3826,
+            "high": 7130
           },
-          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, piped to every home, with a ceramic filter in each as backup."
+          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then chlorine, with UV as backup, as a public water system with a certified operator, piped to every home, with a ceramic filter in each as backup."
         },
         {
           "system": "food",
@@ -2923,13 +2976,13 @@
               "id": "winter_feeding_days",
               "label": "Days on stored hay",
               "value": {
-                "low": 200,
-                "value": 240,
-                "high": 243.3
+                "low": 91.25,
+                "value": 91.25,
+                "high": 100
               },
               "unit": "days",
               "inputs": [
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -2937,8 +2990,8 @@
               "label": "Hay for the dairy goats",
               "value": {
                 "low": 0,
-                "value": 2.145,
-                "high": 4.148
+                "value": 0.8154,
+                "high": 1.581
               },
               "unit": "t/year",
               "inputs": [
@@ -2946,7 +2999,7 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -2954,8 +3007,8 @@
               "label": "Hay held for a bad year",
               "value": {
                 "low": 0,
-                "value": 2.145,
-                "high": 4.148
+                "value": 0.8154,
+                "high": 1.581
               },
               "unit": "t",
               "inputs": [
@@ -2963,7 +3016,7 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -3023,9 +3076,9 @@
             }
           ],
           "capex": {
-            "low": 38510,
-            "value": 50310,
-            "high": 57560
+            "low": 38330,
+            "value": 50030,
+            "high": 57250
           },
           "opex_year": {
             "low": 34.74,
@@ -3355,6 +3408,17 @@
               "inputs": []
             },
             {
+              "id": "heat_pumps",
+              "label": "Small heat pumps for cooling, one per home",
+              "value": {
+                "low": 13,
+                "value": 13,
+                "high": 13
+              },
+              "unit": "units",
+              "inputs": []
+            },
+            {
               "id": "firewood_cords",
               "label": "Firewood",
               "value": {
@@ -3381,9 +3445,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 3.525,
-                "value": 9.974,
-                "high": 20.95
+                "low": 7.769,
+                "value": 15.11,
+                "high": 22.23
               },
               "unit": "acres",
               "inputs": [
@@ -3403,16 +3467,16 @@
             }
           ],
           "capex": {
-            "low": 289400,
-            "value": 348900,
-            "high": 679000
+            "low": 466700,
+            "value": 566500,
+            "high": 1090000
           },
           "opex_year": {
-            "low": 7395,
-            "value": 10950,
-            "high": 25020
+            "low": 7501,
+            "value": 11180,
+            "high": 25420
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer."
         },
         {
           "system": "shelter",
@@ -3563,19 +3627,44 @@
                 "fire_resistant_house_cost_premium",
                 "insul_passivehouse_cost_premium"
               ]
+            },
+            {
+              "id": "storage_usd_ft2",
+              "label": "Build cost of the post-frame stores",
+              "value": {
+                "low": 22.9,
+                "value": 52.34,
+                "high": 69.79
+              },
+              "unit": "USD/ft2",
+              "inputs": [
+                "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding"
+              ]
+            },
+            {
+              "id": "safe_rooms",
+              "label": "Storm and fallout safe rooms",
+              "value": {
+                "low": 1,
+                "value": 1,
+                "high": 1
+              },
+              "unit": "rooms",
+              "inputs": []
             }
           ],
           "capex": {
-            "low": 2445000,
-            "value": 3262000,
-            "high": 4900000
+            "low": 2335000,
+            "value": 3114000,
+            "high": 4654000
           },
           "opex_year": {
-            "low": 66280,
-            "value": 83000,
-            "high": 157700
+            "low": 64060,
+            "value": 80030,
+            "high": 151300
           },
-          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Site work, septic and the road are under land, the water line under water."
+          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
         {
           "system": "health",
@@ -3678,8 +3767,8 @@
               "id": "isolation_months",
               "label": "Months the village can stay closed",
               "value": {
-                "low": 3,
-                "value": 6,
+                "low": 6,
+                "value": 12,
                 "high": 12
               },
               "unit": "months",
@@ -3689,9 +3778,9 @@
             }
           ],
           "capex": {
-            "low": 101100,
-            "value": 116400,
-            "high": 173000
+            "low": 102500,
+            "value": 117800,
+            "high": 174400
           },
           "opex_year": {
             "low": 4210,
@@ -4000,14 +4089,15 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 117400,
-                "value": 143000,
-                "high": 230700
+                "low": 118300,
+                "value": 142800,
+                "high": 226700
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -4066,8 +4156,11 @@
                 "property_tax_pct_of_value",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "pws_operator_usd_per_year",
+                "pws_sampling_usd_per_year",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "safe_room_usd",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -4098,14 +4191,15 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 13250,
-                "value": 24440,
-                "high": 43940
+                "low": 13300,
+                "value": 24410,
+                "high": 43400
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -4165,9 +4259,12 @@
                 "property_tax_pct_of_value",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "pws_operator_usd_per_year",
+                "pws_sampling_usd_per_year",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
+                "safe_room_usd",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -4250,9 +4347,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 90860,
-                "value": 129200,
-                "high": 197100
+                "low": 102600,
+                "value": 141000,
+                "high": 191100
               },
               "unit": "USD",
               "inputs": [
@@ -4280,14 +4377,14 @@
             }
           ],
           "capex": {
-            "low": 12760,
-            "value": 24200,
-            "high": 46350
+            "low": 12960,
+            "value": 24400,
+            "high": 46530
           },
           "opex_year": {
-            "low": 7952,
-            "value": 10140,
-            "high": 25290
+            "low": 7877,
+            "value": 10060,
+            "high": 25210
           },
           "note": "A land trust that holds the land and a cooperative that holds the homes, bound by the charter (research/legal-governance.md): formed by an attorney, kept in good standing each year with filings, tax returns and liability cover, and an escrow agent holding the founding capital until the land closes."
         }
@@ -4304,9 +4401,9 @@
           "high": 0
         },
         "woodlot_acres": {
-          "low": 3.525,
-          "value": 9.974,
-          "high": 20.95
+          "low": 7.769,
+          "value": 15.11,
+          "high": 22.23
         },
         "built_acres": {
           "low": 0.2885,
@@ -4314,57 +4411,57 @@
           "high": 0.485
         },
         "total_acres": {
-          "low": 18.85,
-          "value": 26.81,
-          "high": 40.89
+          "low": 23.24,
+          "value": 31.95,
+          "high": 43.3
         }
       },
       "totals": {
         "capex": {
-          "low": 3443000,
-          "value": 4288000,
-          "high": 5996000
+          "low": 3570000,
+          "value": 4386000,
+          "high": 6056000
         },
         "opex_year": {
-          "low": 117400,
-          "value": 143000,
-          "high": 230700
+          "low": 118300,
+          "value": 142800,
+          "high": 226700
         },
         "capex_per_person": {
-          "low": 114800,
-          "value": 142900,
-          "high": 199900
+          "low": 119000,
+          "value": 146200,
+          "high": 201900
         },
         "opex_per_person_year": {
-          "low": 3915,
-          "value": 4766,
-          "high": 7690
+          "low": 3943,
+          "value": 4759,
+          "high": 7557
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 1723000,
+          "swing_usd": 1735000,
           "direction": "high raises"
         },
         {
           "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 1631000,
-          "direction": "high raises"
-        },
-        {
-          "id": "floor_m2_storage_per_person",
-          "swing_usd": 469800,
+          "swing_usd": 1498000,
           "direction": "high raises"
         },
         {
           "id": "elec_kwh_per_person_day",
-          "swing_usd": 297200,
+          "swing_usd": 453800,
+          "direction": "high raises"
+        },
+        {
+          "id": "battery_installed_usd_per_kwh",
+          "swing_usd": 284600,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_common_house_per_person",
-          "swing_usd": 272700,
+          "swing_usd": 274400,
           "direction": "high raises"
         },
         {
@@ -4374,32 +4471,35 @@
         },
         {
           "id": "floor_m2_workshop_per_person",
-          "swing_usd": 181800,
+          "swing_usd": 182900,
           "direction": "high raises"
         },
         {
           "id": "fire_resistant_house_cost_premium",
-          "swing_usd": 159900,
+          "swing_usd": 146800,
           "direction": "high raises"
         },
         {
           "id": "insul_passivehouse_cost_premium",
-          "swing_usd": 156100,
+          "swing_usd": 143300,
           "direction": "high raises"
         },
         {
-          "id": "lfp_usd_per_kwh_retail",
-          "swing_usd": 151600,
+          "id": "road_km_default",
+          "swing_usd": 142200,
           "direction": "high raises"
         }
       ],
       "inputs_used": [
         "backup_copies_min",
         "battery_autonomy_days",
+        "battery_installed_usd_per_kwh",
         "build_cost_region_factor",
+        "build_usd_per_ft2_outbuilding",
         "build_usd_per_ft2_stick_contracted",
         "cellar_m3_per_person",
         "chimney_stove_installed_usd",
+        "chlorinator_usd",
         "clinic_aed_price_usd",
         "clinic_autoclave_price_usd",
         "clinic_dental_kit_cost_usd",
@@ -4556,6 +4656,7 @@
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
+        "minisplit_usd_per_home",
         "n95_per_person",
         "n95_price_usd",
         "need_age_share_19_64",
@@ -4572,6 +4673,7 @@
         "papr_kit_price_usd",
         "papr_people_per_unit",
         "papr_units_min",
+        "pasture_growth_min_mean_c",
         "propane_tank_fill_fraction",
         "propane_tank_usd_per_gal",
         "propane_usd_per_l",
@@ -4583,6 +4685,9 @@
         "pv_installed_usd_per_w_offgrid_contracted",
         "pv_om_usd_per_kwdc_year",
         "pv_snow_loss_annual_fraction_general",
+        "pws_operator_usd_per_year",
+        "pws_people_threshold",
+        "pws_sampling_usd_per_year",
         "quarantine_people_per_unit",
         "quarantine_unit_area_sqft",
         "quarantine_unit_total_cost_usd",
@@ -4592,6 +4697,8 @@
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
+        "safe_room_occupants",
+        "safe_room_usd",
         "satmsg_device_usd",
         "school_students_per_teacher",
         "seed_steel_set_usd",
@@ -4640,6 +4747,11 @@
         "yield_reference_gdd5"
       ],
       "unpriced": [
+        {
+          "system": "shelter",
+          "what": "Digging the root cellar below grade",
+          "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
+        },
         {
           "system": "shelter",
           "what": "Buried power cable to each home",
@@ -4707,9 +4819,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 11.73,
-                "value": 33.22,
-                "high": 69.79
+                "low": 25.86,
+                "value": 50.34,
+                "high": 74.03
               },
               "unit": "acres",
               "inputs": [
@@ -4751,9 +4863,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 62.83,
-                "value": 89.34,
-                "high": 136.3
+                "low": 77.43,
+                "value": 106.5,
+                "high": 144.3
               },
               "unit": "acres",
               "inputs": [
@@ -4793,9 +4905,9 @@
               "id": "price_usd_acre",
               "label": "Land price in this region",
               "value": {
-                "low": 4819,
-                "value": 4819,
-                "high": 4819
+                "low": 4415,
+                "value": 4415,
+                "high": 4415
               },
               "unit": "USD/acre",
               "inputs": []
@@ -4815,14 +4927,14 @@
             }
           ],
           "capex": {
-            "low": 566000,
-            "value": 758500,
-            "high": 1518000
+            "low": 616500,
+            "value": 813100,
+            "high": 1560000
           },
           "opex_year": {
-            "low": 49840,
-            "value": 88120,
-            "high": 181100
+            "low": 47750,
+            "value": 84440,
+            "high": 173200
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
         },
@@ -5102,16 +5214,16 @@
             }
           ],
           "capex": {
-            "low": 296100,
-            "value": 494300,
-            "high": 698700
+            "low": 296900,
+            "value": 495100,
+            "high": 699500
           },
           "opex_year": {
-            "low": 155.7,
-            "value": 155.7,
-            "high": 198.6
+            "low": 3525,
+            "value": 3826,
+            "high": 7130
           },
-          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, piped to every home, with a ceramic filter in each as backup."
+          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then chlorine, with UV as backup, as a public water system with a certified operator, piped to every home, with a ceramic filter in each as backup."
         },
         {
           "system": "food",
@@ -5238,13 +5350,13 @@
               "id": "winter_feeding_days",
               "label": "Days on stored hay",
               "value": {
-                "low": 200,
-                "value": 240,
-                "high": 243.3
+                "low": 91.25,
+                "value": 91.25,
+                "high": 100
               },
               "unit": "days",
               "inputs": [
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -5252,8 +5364,8 @@
               "label": "Hay for the dairy goats",
               "value": {
                 "low": 0,
-                "value": 7.149,
-                "high": 13.83
+                "value": 2.718,
+                "high": 5.27
               },
               "unit": "t/year",
               "inputs": [
@@ -5261,7 +5373,7 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -5269,8 +5381,8 @@
               "label": "Hay held for a bad year",
               "value": {
                 "low": 0,
-                "value": 7.149,
-                "high": 13.83
+                "value": 2.718,
+                "high": 5.27
               },
               "unit": "t",
               "inputs": [
@@ -5278,7 +5390,7 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -5338,9 +5450,9 @@
             }
           ],
           "capex": {
-            "low": 128400,
-            "value": 167700,
-            "high": 191900
+            "low": 127800,
+            "value": 166800,
+            "high": 190800
           },
           "opex_year": {
             "low": 115.8,
@@ -5669,6 +5781,17 @@
               "inputs": []
             },
             {
+              "id": "heat_pumps",
+              "label": "Small heat pumps for cooling, one per home",
+              "value": {
+                "low": 44,
+                "value": 44,
+                "high": 44
+              },
+              "unit": "units",
+              "inputs": []
+            },
+            {
               "id": "firewood_cords",
               "label": "Firewood",
               "value": {
@@ -5694,9 +5817,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 11.73,
-                "value": 33.22,
-                "high": 69.79
+                "low": 25.86,
+                "value": 50.34,
+                "high": 74.03
               },
               "unit": "acres",
               "inputs": [
@@ -5715,16 +5838,16 @@
             }
           ],
           "capex": {
-            "low": 904800,
-            "value": 1093000,
-            "high": 2183000
+            "low": 1470000,
+            "value": 1787000,
+            "high": 3510000
           },
           "opex_year": {
-            "low": 23030,
-            "value": 34170,
-            "high": 79890
+            "low": 23360,
+            "value": 34900,
+            "high": 81220
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer."
         },
         {
           "system": "shelter",
@@ -5872,19 +5995,44 @@
                 "fire_resistant_house_cost_premium",
                 "insul_passivehouse_cost_premium"
               ]
+            },
+            {
+              "id": "storage_usd_ft2",
+              "label": "Build cost of the post-frame stores",
+              "value": {
+                "low": 22.9,
+                "value": 52.34,
+                "high": 69.79
+              },
+              "unit": "USD/ft2",
+              "inputs": [
+                "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding"
+              ]
+            },
+            {
+              "id": "safe_rooms",
+              "label": "Storm and fallout safe rooms",
+              "value": {
+                "low": 3,
+                "value": 3,
+                "high": 3
+              },
+              "unit": "rooms",
+              "inputs": []
             }
           ],
           "capex": {
-            "low": 8138000,
-            "value": 10870000,
-            "high": 16320000
+            "low": 7754000,
+            "value": 10360000,
+            "high": 15490000
           },
           "opex_year": {
-            "low": 218500,
-            "value": 274300,
-            "high": 523500
+            "low": 210800,
+            "value": 264100,
+            "high": 501500
           },
-          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Site work, septic and the road are under land, the water line under water."
+          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
         {
           "system": "health",
@@ -5986,8 +6134,8 @@
               "id": "isolation_months",
               "label": "Months the village can stay closed",
               "value": {
-                "low": 3,
-                "value": 6,
+                "low": 6,
+                "value": 12,
                 "high": 12
               },
               "unit": "months",
@@ -5997,9 +6145,9 @@
             }
           ],
           "capex": {
-            "low": 186100,
-            "value": 303100,
-            "high": 418700
+            "low": 190600,
+            "value": 307800,
+            "high": 423400
           },
           "opex_year": {
             "low": 13890,
@@ -6308,14 +6456,15 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 358200,
-                "value": 442900,
-                "high": 730900
+                "low": 352100,
+                "value": 433300,
+                "high": 708000
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -6373,8 +6522,11 @@
                 "property_tax_pct_of_value",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "pws_operator_usd_per_year",
+                "pws_sampling_usd_per_year",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "safe_room_usd",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -6405,14 +6557,15 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 12200,
-                "value": 22710,
-                "high": 41490
+                "low": 11970,
+                "value": 22220,
+                "high": 40300
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -6471,9 +6624,12 @@
                 "property_tax_pct_of_value",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "pws_operator_usd_per_year",
+                "pws_sampling_usd_per_year",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
+                "safe_room_usd",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -6556,9 +6712,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 302800,
-                "value": 430500,
-                "high": 656700
+                "low": 341800,
+                "value": 469900,
+                "high": 636900
               },
               "unit": "USD",
               "inputs": [
@@ -6585,14 +6741,14 @@
             }
           ],
           "capex": {
-            "low": 16620,
-            "value": 28210,
-            "high": 50400
+            "low": 17190,
+            "value": 28770,
+            "high": 50910
           },
           "opex_year": {
-            "low": 7952,
-            "value": 10140,
-            "high": 25290
+            "low": 7877,
+            "value": 10060,
+            "high": 25210
           },
           "note": "A land trust that holds the land and a cooperative that holds the homes, bound by the charter (research/legal-governance.md): formed by an attorney, kept in good standing each year with filings, tax returns and liability cover, and an escrow agent holding the founding capital until the land closes."
         }
@@ -6609,9 +6765,9 @@
           "high": 0
         },
         "woodlot_acres": {
-          "low": 11.73,
-          "value": 33.22,
-          "high": 69.79
+          "low": 25.86,
+          "value": 50.34,
+          "high": 74.03
         },
         "built_acres": {
           "low": 0.9635,
@@ -6619,57 +6775,57 @@
           "high": 1.619
         },
         "total_acres": {
-          "low": 62.83,
-          "value": 89.34,
-          "high": 136.3
+          "low": 77.43,
+          "value": 106.5,
+          "high": 144.3
         }
       },
       "totals": {
         "capex": {
-          "low": 10980000,
-          "value": 13790000,
-          "high": 19470000
+          "low": 11320000,
+          "value": 14030000,
+          "high": 19580000
         },
         "opex_year": {
-          "low": 358200,
-          "value": 442900,
-          "high": 730900
+          "low": 352100,
+          "value": 433300,
+          "high": 708000
         },
         "capex_per_person": {
-          "low": 109800,
-          "value": 137900,
-          "high": 194700
+          "low": 113200,
+          "value": 140300,
+          "high": 195800
         },
         "opex_per_person_year": {
-          "low": 3582,
-          "value": 4429,
-          "high": 7309
+          "low": 3521,
+          "value": 4333,
+          "high": 7080
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 5739000,
+          "swing_usd": 5777000,
           "direction": "high raises"
         },
         {
           "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 5434000,
-          "direction": "high raises"
-        },
-        {
-          "id": "floor_m2_storage_per_person",
-          "swing_usd": 1564000,
+          "swing_usd": 4988000,
           "direction": "high raises"
         },
         {
           "id": "elec_kwh_per_person_day",
-          "swing_usd": 990700,
+          "swing_usd": 1513000,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_common_house_per_person",
-          "swing_usd": 909100,
+          "swing_usd": 914700,
+          "direction": "high raises"
+        },
+        {
+          "id": "battery_installed_usd_per_kwh",
+          "swing_usd": 888200,
           "direction": "high raises"
         },
         {
@@ -6679,32 +6835,35 @@
         },
         {
           "id": "floor_m2_workshop_per_person",
-          "swing_usd": 681800,
+          "swing_usd": 686000,
           "direction": "high raises"
         },
         {
           "id": "fire_resistant_house_cost_premium",
-          "swing_usd": 532700,
+          "swing_usd": 489000,
           "direction": "high raises"
         },
         {
           "id": "insul_passivehouse_cost_premium",
-          "swing_usd": 520000,
+          "swing_usd": 477300,
           "direction": "high raises"
         },
         {
-          "id": "lfp_usd_per_kwh_retail",
-          "swing_usd": 473100,
+          "id": "elec_dhw_heat_pump_kwh_per_person_day",
+          "swing_usd": 432900,
           "direction": "high raises"
         }
       ],
       "inputs_used": [
         "backup_copies_min",
         "battery_autonomy_days",
+        "battery_installed_usd_per_kwh",
         "build_cost_region_factor",
+        "build_usd_per_ft2_outbuilding",
         "build_usd_per_ft2_stick_contracted",
         "cellar_m3_per_person",
         "chimney_stove_installed_usd",
+        "chlorinator_usd",
         "clinic_aed_price_usd",
         "clinic_autoclave_price_usd",
         "clinic_dental_kit_cost_usd",
@@ -6861,6 +7020,7 @@
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
+        "minisplit_usd_per_home",
         "n95_per_person",
         "n95_price_usd",
         "need_age_share_19_64",
@@ -6877,6 +7037,7 @@
         "papr_kit_price_usd",
         "papr_people_per_unit",
         "papr_units_min",
+        "pasture_growth_min_mean_c",
         "propane_tank_fill_fraction",
         "propane_tank_usd_per_gal",
         "propane_usd_per_l",
@@ -6888,6 +7049,9 @@
         "pv_installed_usd_per_w_offgrid_contracted",
         "pv_om_usd_per_kwdc_year",
         "pv_snow_loss_annual_fraction_general",
+        "pws_operator_usd_per_year",
+        "pws_people_threshold",
+        "pws_sampling_usd_per_year",
         "quarantine_people_per_unit",
         "quarantine_unit_area_sqft",
         "quarantine_unit_total_cost_usd",
@@ -6897,6 +7061,8 @@
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
+        "safe_room_occupants",
+        "safe_room_usd",
         "satmsg_device_usd",
         "school_students_per_teacher",
         "seed_steel_set_usd",
@@ -6945,6 +7111,11 @@
         "yield_reference_gdd5"
       ],
       "unpriced": [
+        {
+          "system": "shelter",
+          "what": "Digging the root cellar below grade",
+          "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
+        },
         {
           "system": "shelter",
           "what": "Buried power cable to each home",
@@ -7019,9 +7190,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 1.295,
-                "value": 3.597,
-                "high": 7.535
+                "low": 2.85,
+                "value": 5.449,
+                "high": 7.941
               },
               "unit": "acres",
               "inputs": [
@@ -7064,9 +7235,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 29.39,
-                "value": 40.22,
-                "high": 48.05
+                "low": 31.17,
+                "value": 42.07,
+                "high": 49.28
               },
               "unit": "acres",
               "inputs": [
@@ -7107,9 +7278,9 @@
               "id": "price_usd_acre",
               "label": "Land price in this region",
               "value": {
-                "low": 4819,
-                "value": 4819,
-                "high": 4819
+                "low": 4415,
+                "value": 4415,
+                "high": 4415
               },
               "unit": "USD/acre",
               "inputs": []
@@ -7130,13 +7301,13 @@
           ],
           "capex": {
             "low": 209100,
-            "value": 279800,
-            "high": 396400
+            "value": 286900,
+            "high": 418000
           },
           "opex_year": {
-            "low": 6222,
-            "value": 10630,
-            "high": 21560
+            "low": 6141,
+            "value": 10450,
+            "high": 21120
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
         },
@@ -7551,22 +7722,22 @@
               "id": "winter_feeding_days",
               "label": "Days on stored hay",
               "value": {
-                "low": 200,
-                "value": 240,
-                "high": 243.3
+                "low": 91.25,
+                "value": 91.25,
+                "high": 100
               },
               "unit": "days",
               "inputs": [
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
               "id": "hay_t",
               "label": "Hay for the dairy goats",
               "value": {
-                "low": 0.3976,
-                "value": 1.191,
-                "high": 1.981
+                "low": 0.1608,
+                "value": 0.453,
+                "high": 0.7562
               },
               "unit": "t/year",
               "inputs": [
@@ -7574,16 +7745,16 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
               "id": "hay_reserve_t",
               "label": "Hay held for a bad year",
               "value": {
-                "low": 0.3976,
-                "value": 1.191,
-                "high": 1.981
+                "low": 0.1608,
+                "value": 0.453,
+                "high": 0.7562
               },
               "unit": "t",
               "inputs": [
@@ -7591,7 +7762,7 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -7651,9 +7822,9 @@
             }
           ],
           "capex": {
-            "low": 13040,
-            "value": 17040,
-            "high": 19470
+            "low": 12930,
+            "value": 16880,
+            "high": 19300
           },
           "opex_year": {
             "low": 11.58,
@@ -7975,6 +8146,17 @@
               "inputs": []
             },
             {
+              "id": "heat_pumps",
+              "label": "Small heat pumps for cooling, one per home",
+              "value": {
+                "low": 5,
+                "value": 5,
+                "high": 5
+              },
+              "unit": "units",
+              "inputs": []
+            },
+            {
               "id": "firewood_cords",
               "label": "Firewood",
               "value": {
@@ -8001,9 +8183,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 1.295,
-                "value": 3.597,
-                "high": 7.535
+                "low": 2.85,
+                "value": 5.449,
+                "high": 7.941
               },
               "unit": "acres",
               "inputs": [
@@ -8023,16 +8205,16 @@
             }
           ],
           "capex": {
-            "low": 115900,
-            "value": 139000,
-            "high": 252500
+            "low": 185500,
+            "value": 224200,
+            "high": 406200
           },
           "opex_year": {
-            "low": 2923,
-            "value": 4313,
-            "high": 9362
+            "low": 2965,
+            "value": 4405,
+            "high": 9507
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer."
         },
         {
           "system": "shelter",
@@ -8183,19 +8365,44 @@
                 "fire_resistant_house_cost_premium",
                 "insul_passivehouse_cost_premium"
               ]
+            },
+            {
+              "id": "storage_usd_ft2",
+              "label": "Build cost of the post-frame stores",
+              "value": {
+                "low": 22.9,
+                "value": 52.34,
+                "high": 69.79
+              },
+              "unit": "USD/ft2",
+              "inputs": [
+                "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding"
+              ]
+            },
+            {
+              "id": "safe_rooms",
+              "label": "Storm and fallout safe rooms",
+              "value": {
+                "low": 1,
+                "value": 1,
+                "high": 1
+              },
+              "unit": "rooms",
+              "inputs": []
             }
           ],
           "capex": {
-            "low": 893900,
-            "value": 1169000,
-            "high": 1744000
+            "low": 891000,
+            "value": 1154000,
+            "high": 1697000
           },
           "opex_year": {
-            "low": 25290,
-            "value": 31010,
-            "high": 57800
+            "low": 25220,
+            "value": 30700,
+            "high": 56960
           },
-          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Site work, septic and the road are under land, the water line under water."
+          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
         {
           "system": "health",
@@ -8294,8 +8501,8 @@
               "id": "isolation_months",
               "label": "Months the village can stay closed",
               "value": {
-                "low": 3,
-                "value": 6,
+                "low": 6,
+                "value": 12,
                 "high": 12
               },
               "unit": "months",
@@ -8305,9 +8512,9 @@
             }
           ],
           "capex": {
-            "low": 94480,
-            "value": 109600,
-            "high": 135700
+            "low": 94940,
+            "value": 110100,
+            "high": 136200
           },
           "opex_year": {
             "low": 2389,
@@ -8611,14 +8818,15 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 53720,
-                "value": 62910,
-                "high": 97870
+                "low": 53540,
+                "value": 62440,
+                "high": 96760
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -8677,6 +8885,7 @@
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
                 "quarantine_unit_area_sqft",
+                "safe_room_usd",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
                 "stove_efficiency_epa_certified",
@@ -8706,14 +8915,15 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 17870,
-                "value": 32260,
-                "high": 56600
+                "low": 17770,
+                "value": 32020,
+                "high": 56030
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -8774,6 +8984,7 @@
                 "pv_snow_loss_annual_fraction_general",
                 "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
+                "safe_room_usd",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
                 "stove_efficiency_epa_certified",
@@ -8855,9 +9066,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 141600,
-                "value": 193800,
-                "high": 231500
+                "low": 137600,
+                "value": 185700,
+                "high": 217600
               },
               "unit": "USD",
               "inputs": [
@@ -8885,14 +9096,14 @@
             }
           ],
           "capex": {
-            "low": 13970,
-            "value": 25430,
-            "high": 47540
+            "low": 13790,
+            "value": 25250,
+            "high": 47360
           },
           "opex_year": {
-            "low": 7952,
-            "value": 10140,
-            "high": 25290
+            "low": 7877,
+            "value": 10060,
+            "high": 25210
           },
           "note": "A land trust that holds the land and a cooperative that holds the homes, bound by the charter (research/legal-governance.md): formed by an attorney, kept in good standing each year with filings, tax returns and liability cover, and an escrow agent holding the founding capital until the land closes."
         }
@@ -8909,9 +9120,9 @@
           "high": 36.74
         },
         "woodlot_acres": {
-          "low": 1.295,
-          "value": 3.597,
-          "high": 7.535
+          "low": 2.85,
+          "value": 5.449,
+          "high": 7.941
         },
         "built_acres": {
           "low": 0.1092,
@@ -8919,57 +9130,57 @@
           "high": 0.1753
         },
         "total_acres": {
-          "low": 29.39,
-          "value": 40.22,
-          "high": 48.05
+          "low": 31.17,
+          "value": 42.07,
+          "high": 49.28
         }
       },
       "totals": {
         "capex": {
-          "low": 1579000,
-          "value": 1873000,
-          "high": 2479000
+          "low": 1662000,
+          "value": 1951000,
+          "high": 2547000
         },
         "opex_year": {
-          "low": 53720,
-          "value": 62910,
-          "high": 97870
+          "low": 53540,
+          "value": 62440,
+          "high": 96760
         },
         "capex_per_person": {
-          "low": 157900,
-          "value": 187300,
-          "high": 247900
+          "low": 166200,
+          "value": 195100,
+          "high": 254700
         },
         "opex_per_person_year": {
-          "low": 5372,
-          "value": 6291,
-          "high": 9787
+          "low": 5354,
+          "value": 6244,
+          "high": 9676
         }
       },
       "drivers": [
         {
-          "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 584600,
-          "direction": "high raises"
-        },
-        {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 575300,
+          "swing_usd": 579600,
           "direction": "high raises"
         },
         {
-          "id": "floor_m2_storage_per_person",
-          "swing_usd": 156100,
-          "direction": "high raises"
-        },
-        {
-          "id": "road_km_default",
-          "swing_usd": 108000,
+          "id": "build_usd_per_ft2_stick_contracted",
+          "swing_usd": 540000,
           "direction": "high raises"
         },
         {
           "id": "elec_kwh_per_person_day",
-          "swing_usd": 99070,
+          "swing_usd": 151300,
+          "direction": "high raises"
+        },
+        {
+          "id": "road_km_default",
+          "swing_usd": 142200,
+          "direction": "high raises"
+        },
+        {
+          "id": "battery_installed_usd_per_kwh",
+          "swing_usd": 112100,
           "direction": "high raises"
         },
         {
@@ -8979,29 +9190,31 @@
         },
         {
           "id": "floor_m2_workshop_min",
-          "swing_usd": 68250,
+          "swing_usd": 68670,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_common_house_min",
-          "swing_usd": 68250,
+          "swing_usd": 68670,
           "direction": "high raises"
         },
         {
           "id": "kcal_per_person_day",
-          "swing_usd": 66360,
+          "swing_usd": 61510,
           "direction": "high raises"
         },
         {
-          "id": "lfp_usd_per_kwh_retail",
-          "swing_usd": 59720,
+          "id": "floor_m2_clinic_min",
+          "swing_usd": 57270,
           "direction": "high raises"
         }
       ],
       "inputs_used": [
         "backup_copies_min",
         "battery_autonomy_days",
+        "battery_installed_usd_per_kwh",
         "build_cost_region_factor",
+        "build_usd_per_ft2_outbuilding",
         "build_usd_per_ft2_stick_contracted",
         "cellar_m3_per_person",
         "chimney_stove_installed_usd",
@@ -9162,6 +9375,7 @@
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
+        "minisplit_usd_per_home",
         "n95_per_person",
         "n95_price_usd",
         "need_age_share_19_64",
@@ -9178,6 +9392,7 @@
         "papr_kit_price_usd",
         "papr_people_per_unit",
         "papr_units_min",
+        "pasture_growth_min_mean_c",
         "propane_tank_fill_fraction",
         "propane_tank_usd_per_gal",
         "propane_usd_per_l",
@@ -9189,6 +9404,8 @@
         "pv_installed_usd_per_w_offgrid_contracted",
         "pv_om_usd_per_kwdc_year",
         "pv_snow_loss_annual_fraction_general",
+        "pws_connections_threshold",
+        "pws_people_threshold",
         "quarantine_people_per_unit",
         "quarantine_unit_area_sqft",
         "quarantine_unit_total_cost_usd",
@@ -9198,6 +9415,8 @@
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
+        "safe_room_occupants",
+        "safe_room_usd",
         "satmsg_device_usd",
         "school_students_per_teacher",
         "seed_steel_set_usd",
@@ -9246,6 +9465,11 @@
         "yield_reference_gdd5"
       ],
       "unpriced": [
+        {
+          "system": "shelter",
+          "what": "Digging the root cellar below grade",
+          "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
+        },
         {
           "system": "shelter",
           "what": "Buried power cable to each home",
@@ -9320,9 +9544,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 3.525,
-                "value": 9.974,
-                "high": 20.95
+                "low": 7.769,
+                "value": 15.11,
+                "high": 22.23
               },
               "unit": "acres",
               "inputs": [
@@ -9366,9 +9590,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 87.4,
-                "value": 119.8,
-                "high": 142.9
+                "low": 92.34,
+                "value": 124.9,
+                "high": 146.5
               },
               "unit": "acres",
               "inputs": [
@@ -9409,9 +9633,9 @@
               "id": "price_usd_acre",
               "label": "Land price in this region",
               "value": {
-                "low": 4819,
-                "value": 4819,
-                "high": 4819
+                "low": 4415,
+                "value": 4415,
+                "high": 4415
               },
               "unit": "USD/acre",
               "inputs": []
@@ -9431,14 +9655,14 @@
             }
           ],
           "capex": {
-            "low": 545500,
-            "value": 713000,
-            "high": 964500
+            "low": 541600,
+            "value": 702400,
+            "high": 955300
           },
           "opex_year": {
-            "low": 17350,
-            "value": 29950,
-            "high": 60800
+            "low": 16560,
+            "value": 28590,
+            "high": 57980
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
         },
@@ -9711,16 +9935,16 @@
             }
           ],
           "capex": {
-            "low": 116900,
-            "value": 176600,
-            "high": 239500
+            "low": 117700,
+            "value": 177400,
+            "high": 240200
           },
           "opex_year": {
-            "low": 155.7,
-            "value": 155.7,
-            "high": 198.6
+            "low": 3525,
+            "value": 3826,
+            "high": 7130
           },
-          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, piped to every home, with a ceramic filter in each as backup."
+          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then chlorine, with UV as backup, as a public water system with a certified operator, piped to every home, with a ceramic filter in each as backup."
         },
         {
           "system": "food",
@@ -9855,22 +10079,22 @@
               "id": "winter_feeding_days",
               "label": "Days on stored hay",
               "value": {
-                "low": 200,
-                "value": 240,
-                "high": 243.3
+                "low": 91.25,
+                "value": 91.25,
+                "high": 100
               },
               "unit": "days",
               "inputs": [
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
               "id": "hay_t",
               "label": "Hay for the dairy goats",
               "value": {
-                "low": 1.193,
-                "value": 3.574,
-                "high": 5.943
+                "low": 0.4823,
+                "value": 1.359,
+                "high": 2.269
               },
               "unit": "t/year",
               "inputs": [
@@ -9878,16 +10102,16 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
               "id": "hay_reserve_t",
               "label": "Hay held for a bad year",
               "value": {
-                "low": 1.193,
-                "value": 3.574,
-                "high": 5.943
+                "low": 0.4823,
+                "value": 1.359,
+                "high": 2.269
               },
               "unit": "t",
               "inputs": [
@@ -9895,7 +10119,7 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -9955,9 +10179,9 @@
             }
           ],
           "capex": {
-            "low": 39120,
-            "value": 51110,
-            "high": 58420
+            "low": 38800,
+            "value": 50650,
+            "high": 57900
           },
           "opex_year": {
             "low": 34.74,
@@ -10287,6 +10511,17 @@
               "inputs": []
             },
             {
+              "id": "heat_pumps",
+              "label": "Small heat pumps for cooling, one per home",
+              "value": {
+                "low": 13,
+                "value": 13,
+                "high": 13
+              },
+              "unit": "units",
+              "inputs": []
+            },
+            {
               "id": "firewood_cords",
               "label": "Firewood",
               "value": {
@@ -10313,9 +10548,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 3.525,
-                "value": 9.974,
-                "high": 20.95
+                "low": 7.769,
+                "value": 15.11,
+                "high": 22.23
               },
               "unit": "acres",
               "inputs": [
@@ -10335,16 +10570,16 @@
             }
           ],
           "capex": {
-            "low": 289400,
-            "value": 348900,
-            "high": 679000
+            "low": 466700,
+            "value": 566500,
+            "high": 1090000
           },
           "opex_year": {
-            "low": 7395,
-            "value": 10950,
-            "high": 25020
+            "low": 7501,
+            "value": 11180,
+            "high": 25420
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer."
         },
         {
           "system": "shelter",
@@ -10495,19 +10730,44 @@
                 "fire_resistant_house_cost_premium",
                 "insul_passivehouse_cost_premium"
               ]
+            },
+            {
+              "id": "storage_usd_ft2",
+              "label": "Build cost of the post-frame stores",
+              "value": {
+                "low": 22.9,
+                "value": 52.34,
+                "high": 69.79
+              },
+              "unit": "USD/ft2",
+              "inputs": [
+                "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding"
+              ]
+            },
+            {
+              "id": "safe_rooms",
+              "label": "Storm and fallout safe rooms",
+              "value": {
+                "low": 1,
+                "value": 1,
+                "high": 1
+              },
+              "unit": "rooms",
+              "inputs": []
             }
           ],
           "capex": {
-            "low": 2445000,
-            "value": 3262000,
-            "high": 4900000
+            "low": 2335000,
+            "value": 3114000,
+            "high": 4654000
           },
           "opex_year": {
-            "low": 66280,
-            "value": 83000,
-            "high": 157700
+            "low": 64060,
+            "value": 80030,
+            "high": 151300
           },
-          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Site work, septic and the road are under land, the water line under water."
+          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
         {
           "system": "health",
@@ -10610,8 +10870,8 @@
               "id": "isolation_months",
               "label": "Months the village can stay closed",
               "value": {
-                "low": 3,
-                "value": 6,
+                "low": 6,
+                "value": 12,
                 "high": 12
               },
               "unit": "months",
@@ -10621,9 +10881,9 @@
             }
           ],
           "capex": {
-            "low": 101100,
-            "value": 116400,
-            "high": 173000
+            "low": 102500,
+            "value": 117800,
+            "high": 174400
           },
           "opex_year": {
             "low": 4210,
@@ -10930,14 +11190,15 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 120500,
-                "value": 146500,
-                "high": 235200
+                "low": 121100,
+                "value": 146000,
+                "high": 230800
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -10995,8 +11256,11 @@
                 "property_tax_pct_of_value",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "pws_operator_usd_per_year",
+                "pws_sampling_usd_per_year",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "safe_room_usd",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -11027,14 +11291,15 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 13580,
-                "value": 25040,
-                "high": 44860
+                "low": 13600,
+                "value": 24950,
+                "high": 44250
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -11093,9 +11358,12 @@
                 "property_tax_pct_of_value",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "pws_operator_usd_per_year",
+                "pws_sampling_usd_per_year",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
+                "safe_room_usd",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -11178,9 +11446,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 421200,
-                "value": 577300,
-                "high": 688500
+                "low": 407700,
+                "value": 551500,
+                "high": 646500
               },
               "unit": "USD",
               "inputs": [
@@ -11208,14 +11476,14 @@
             }
           ],
           "capex": {
-            "low": 17790,
-            "value": 29250,
-            "high": 51360
+            "low": 17750,
+            "value": 29230,
+            "high": 51330
           },
           "opex_year": {
-            "low": 7952,
-            "value": 10140,
-            "high": 25290
+            "low": 7877,
+            "value": 10060,
+            "high": 25210
           },
           "note": "A land trust that holds the land and a cooperative that holds the homes, bound by the charter (research/legal-governance.md): formed by an attorney, kept in good standing each year with filings, tax returns and liability cover, and an escrow agent holding the founding capital until the land closes."
         }
@@ -11232,9 +11500,9 @@
           "high": 110.2
         },
         "woodlot_acres": {
-          "low": 3.525,
-          "value": 9.974,
-          "high": 20.95
+          "low": 7.769,
+          "value": 15.11,
+          "high": 22.23
         },
         "built_acres": {
           "low": 0.2885,
@@ -11242,57 +11510,57 @@
           "high": 0.485
         },
         "total_acres": {
-          "low": 87.4,
-          "value": 119.8,
-          "high": 142.9
+          "low": 92.34,
+          "value": 124.9,
+          "high": 146.5
         }
       },
       "totals": {
         "capex": {
-          "low": 3900000,
-          "value": 4760000,
-          "high": 6470000
+          "low": 3990000,
+          "value": 4820000,
+          "high": 6492000
         },
         "opex_year": {
-          "low": 120500,
-          "value": 146500,
-          "high": 235200
+          "low": 121100,
+          "value": 146000,
+          "high": 230800
         },
         "capex_per_person": {
-          "low": 130000,
-          "value": 158700,
-          "high": 215700
+          "low": 133000,
+          "value": 160700,
+          "high": 216400
         },
         "opex_per_person_year": {
-          "low": 4015,
-          "value": 4882,
-          "high": 7839
+          "low": 4035,
+          "value": 4866,
+          "high": 7694
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 1722000,
+          "swing_usd": 1734000,
           "direction": "high raises"
         },
         {
           "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 1631000,
-          "direction": "high raises"
-        },
-        {
-          "id": "floor_m2_storage_per_person",
-          "swing_usd": 469800,
+          "swing_usd": 1498000,
           "direction": "high raises"
         },
         {
           "id": "elec_kwh_per_person_day",
-          "swing_usd": 297200,
+          "swing_usd": 453800,
+          "direction": "high raises"
+        },
+        {
+          "id": "battery_installed_usd_per_kwh",
+          "swing_usd": 284600,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_common_house_per_person",
-          "swing_usd": 272600,
+          "swing_usd": 274300,
           "direction": "high raises"
         },
         {
@@ -11301,33 +11569,36 @@
           "direction": "high raises"
         },
         {
-          "id": "kcal_per_person_day",
-          "swing_usd": 193300,
+          "id": "floor_m2_workshop_per_person",
+          "swing_usd": 182800,
           "direction": "high raises"
         },
         {
-          "id": "floor_m2_workshop_per_person",
-          "swing_usd": 181700,
+          "id": "kcal_per_person_day",
+          "swing_usd": 178900,
           "direction": "high raises"
         },
         {
           "id": "fire_resistant_house_cost_premium",
-          "swing_usd": 159900,
+          "swing_usd": 146800,
           "direction": "high raises"
         },
         {
           "id": "insul_passivehouse_cost_premium",
-          "swing_usd": 156100,
+          "swing_usd": 143300,
           "direction": "high raises"
         }
       ],
       "inputs_used": [
         "backup_copies_min",
         "battery_autonomy_days",
+        "battery_installed_usd_per_kwh",
         "build_cost_region_factor",
+        "build_usd_per_ft2_outbuilding",
         "build_usd_per_ft2_stick_contracted",
         "cellar_m3_per_person",
         "chimney_stove_installed_usd",
+        "chlorinator_usd",
         "clinic_aed_price_usd",
         "clinic_autoclave_price_usd",
         "clinic_dental_kit_cost_usd",
@@ -11485,6 +11756,7 @@
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
+        "minisplit_usd_per_home",
         "n95_per_person",
         "n95_price_usd",
         "need_age_share_19_64",
@@ -11501,6 +11773,7 @@
         "papr_kit_price_usd",
         "papr_people_per_unit",
         "papr_units_min",
+        "pasture_growth_min_mean_c",
         "propane_tank_fill_fraction",
         "propane_tank_usd_per_gal",
         "propane_usd_per_l",
@@ -11512,6 +11785,9 @@
         "pv_installed_usd_per_w_offgrid_contracted",
         "pv_om_usd_per_kwdc_year",
         "pv_snow_loss_annual_fraction_general",
+        "pws_operator_usd_per_year",
+        "pws_people_threshold",
+        "pws_sampling_usd_per_year",
         "quarantine_people_per_unit",
         "quarantine_unit_area_sqft",
         "quarantine_unit_total_cost_usd",
@@ -11521,6 +11797,8 @@
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
+        "safe_room_occupants",
+        "safe_room_usd",
         "satmsg_device_usd",
         "school_students_per_teacher",
         "seed_steel_set_usd",
@@ -11569,6 +11847,11 @@
         "yield_reference_gdd5"
       ],
       "unpriced": [
+        {
+          "system": "shelter",
+          "what": "Digging the root cellar below grade",
+          "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
+        },
         {
           "system": "shelter",
           "what": "Buried power cable to each home",
@@ -11643,9 +11926,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 11.73,
-                "value": 33.22,
-                "high": 69.79
+                "low": 25.86,
+                "value": 50.34,
+                "high": 74.03
               },
               "unit": "acres",
               "inputs": [
@@ -11687,9 +11970,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 291.3,
-                "value": 399.3,
-                "high": 476.2
+                "low": 307.8,
+                "value": 416.4,
+                "high": 488.1
               },
               "unit": "acres",
               "inputs": [
@@ -11730,9 +12013,9 @@
               "id": "price_usd_acre",
               "label": "Land price in this region",
               "value": {
-                "low": 4819,
-                "value": 4819,
-                "high": 4819
+                "low": 4415,
+                "value": 4415,
+                "high": 4415
               },
               "unit": "USD/acre",
               "inputs": []
@@ -11752,14 +12035,14 @@
             }
           ],
           "capex": {
-            "low": 1712000,
-            "value": 2252000,
-            "high": 3067000
+            "low": 1679000,
+            "value": 2181000,
+            "high": 2976000
           },
           "opex_year": {
-            "low": 57790,
-            "value": 99770,
-            "high": 202500
+            "low": 55040,
+            "value": 95110,
+            "high": 192900
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top."
         },
@@ -12039,16 +12322,16 @@
             }
           ],
           "capex": {
-            "low": 291600,
-            "value": 489800,
-            "high": 693500
+            "low": 292300,
+            "value": 490500,
+            "high": 694300
           },
           "opex_year": {
-            "low": 155.7,
-            "value": 155.7,
-            "high": 198.6
+            "low": 3525,
+            "value": 3826,
+            "high": 7130
           },
-          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, piped to every home, with a ceramic filter in each as backup."
+          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then chlorine, with UV as backup, as a public water system with a certified operator, piped to every home, with a ceramic filter in each as backup."
         },
         {
           "system": "food",
@@ -12183,22 +12466,22 @@
               "id": "winter_feeding_days",
               "label": "Days on stored hay",
               "value": {
-                "low": 200,
-                "value": 240,
-                "high": 243.3
+                "low": 91.25,
+                "value": 91.25,
+                "high": 100
               },
               "unit": "days",
               "inputs": [
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
               "id": "hay_t",
               "label": "Hay for the dairy goats",
               "value": {
-                "low": 3.976,
-                "value": 11.91,
-                "high": 19.81
+                "low": 1.608,
+                "value": 4.53,
+                "high": 7.562
               },
               "unit": "t/year",
               "inputs": [
@@ -12206,16 +12489,16 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
               "id": "hay_reserve_t",
               "label": "Hay held for a bad year",
               "value": {
-                "low": 3.976,
-                "value": 11.91,
-                "high": 19.81
+                "low": 1.608,
+                "value": 4.53,
+                "high": 7.562
               },
               "unit": "t",
               "inputs": [
@@ -12223,7 +12506,7 @@
                 "kcal_per_person_day",
                 "live_goat_kcal_per_year",
                 "live_sheep_goat_hay_kg_per_day",
-                "live_winter_feeding_days_subarctic"
+                "live_winter_feeding_days_nz_south_island"
               ]
             },
             {
@@ -12283,9 +12566,9 @@
             }
           ],
           "capex": {
-            "low": 130400,
-            "value": 170400,
-            "high": 194700
+            "low": 129300,
+            "value": 168800,
+            "high": 193000
           },
           "opex_year": {
             "low": 115.8,
@@ -12614,6 +12897,17 @@
               "inputs": []
             },
             {
+              "id": "heat_pumps",
+              "label": "Small heat pumps for cooling, one per home",
+              "value": {
+                "low": 44,
+                "value": 44,
+                "high": 44
+              },
+              "unit": "units",
+              "inputs": []
+            },
+            {
               "id": "firewood_cords",
               "label": "Firewood",
               "value": {
@@ -12639,9 +12933,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 11.73,
-                "value": 33.22,
-                "high": 69.79
+                "low": 25.86,
+                "value": 50.34,
+                "high": 74.03
               },
               "unit": "acres",
               "inputs": [
@@ -12660,16 +12954,16 @@
             }
           ],
           "capex": {
-            "low": 904800,
-            "value": 1093000,
-            "high": 2183000
+            "low": 1470000,
+            "value": 1787000,
+            "high": 3510000
           },
           "opex_year": {
-            "low": 23030,
-            "value": 34170,
-            "high": 79890
+            "low": 23360,
+            "value": 34900,
+            "high": 81220
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer."
         },
         {
           "system": "shelter",
@@ -12817,19 +13111,44 @@
                 "fire_resistant_house_cost_premium",
                 "insul_passivehouse_cost_premium"
               ]
+            },
+            {
+              "id": "storage_usd_ft2",
+              "label": "Build cost of the post-frame stores",
+              "value": {
+                "low": 22.9,
+                "value": 52.34,
+                "high": 69.79
+              },
+              "unit": "USD/ft2",
+              "inputs": [
+                "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding"
+              ]
+            },
+            {
+              "id": "safe_rooms",
+              "label": "Storm and fallout safe rooms",
+              "value": {
+                "low": 3,
+                "value": 3,
+                "high": 3
+              },
+              "unit": "rooms",
+              "inputs": []
             }
           ],
           "capex": {
-            "low": 8138000,
-            "value": 10870000,
-            "high": 16320000
+            "low": 7754000,
+            "value": 10360000,
+            "high": 15490000
           },
           "opex_year": {
-            "low": 218500,
-            "value": 274300,
-            "high": 523500
+            "low": 210800,
+            "value": 264100,
+            "high": 501500
           },
-          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Site work, septic and the road are under land, the water line under water."
+          "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
         {
           "system": "health",
@@ -12931,8 +13250,8 @@
               "id": "isolation_months",
               "label": "Months the village can stay closed",
               "value": {
-                "low": 3,
-                "value": 6,
+                "low": 6,
+                "value": 12,
                 "high": 12
               },
               "unit": "months",
@@ -12942,9 +13261,9 @@
             }
           ],
           "capex": {
-            "low": 186100,
-            "value": 303100,
-            "high": 418700
+            "low": 190600,
+            "value": 307800,
+            "high": 423400
           },
           "opex_year": {
             "low": 13890,
@@ -13251,14 +13570,15 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 368100,
-                "value": 454500,
-                "high": 745900
+                "low": 361200,
+                "value": 443900,
+                "high": 721800
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -13315,8 +13635,11 @@
                 "property_tax_pct_of_value",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "pws_operator_usd_per_year",
+                "pws_sampling_usd_per_year",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "safe_room_usd",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -13347,14 +13670,15 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 12530,
-                "value": 23310,
-                "high": 42410
+                "low": 12270,
+                "value": 22770,
+                "high": 41150
               },
               "unit": "USD/year",
               "inputs": [
                 "battery_autonomy_days",
                 "build_cost_region_factor",
+                "build_usd_per_ft2_outbuilding",
                 "build_usd_per_ft2_stick_contracted",
                 "comms_village_opex_usd_per_month",
                 "compute_server_watts",
@@ -13412,9 +13736,12 @@
                 "property_tax_pct_of_value",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "pws_operator_usd_per_year",
+                "pws_sampling_usd_per_year",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
+                "safe_room_usd",
                 "staff_people_per_emt",
                 "staff_people_per_wfr",
                 "starlink_power_standard_w",
@@ -13497,9 +13824,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 1404000,
-                "value": 1924000,
-                "high": 2295000
+                "low": 1359000,
+                "value": 1838000,
+                "high": 2155000
               },
               "unit": "USD",
               "inputs": [
@@ -13527,14 +13854,14 @@
             }
           ],
           "capex": {
-            "low": 28440,
-            "value": 40990,
-            "high": 63410
+            "low": 27720,
+            "value": 40110,
+            "high": 62440
           },
           "opex_year": {
-            "low": 7952,
-            "value": 10140,
-            "high": 25290
+            "low": 7877,
+            "value": 10060,
+            "high": 25210
           },
           "note": "A land trust that holds the land and a cooperative that holds the homes, bound by the charter (research/legal-governance.md): formed by an attorney, kept in good standing each year with filings, tax returns and liability cover, and an escrow agent holding the founding capital until the land closes."
         }
@@ -13551,9 +13878,9 @@
           "high": 367.4
         },
         "woodlot_acres": {
-          "low": 11.73,
-          "value": 33.22,
-          "high": 69.79
+          "low": 25.86,
+          "value": 50.34,
+          "high": 74.03
         },
         "built_acres": {
           "low": 0.9635,
@@ -13561,57 +13888,57 @@
           "high": 1.619
         },
         "total_acres": {
-          "low": 291.3,
-          "value": 399.3,
-          "high": 476.2
+          "low": 307.8,
+          "value": 416.4,
+          "high": 488.1
         }
       },
       "totals": {
         "capex": {
-          "low": 12460000,
-          "value": 15330000,
-          "high": 21020000
+          "low": 12680000,
+          "value": 15440000,
+          "high": 21000000
         },
         "opex_year": {
-          "low": 368100,
-          "value": 454500,
-          "high": 745900
+          "low": 361200,
+          "value": 443900,
+          "high": 721800
         },
         "capex_per_person": {
-          "low": 124600,
-          "value": 153300,
-          "high": 210200
+          "low": 126800,
+          "value": 154400,
+          "high": 210000
         },
         "opex_per_person_year": {
-          "low": 3681,
-          "value": 4545,
-          "high": 7459
+          "low": 3612,
+          "value": 4439,
+          "high": 7218
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 5739000,
+          "swing_usd": 5777000,
           "direction": "high raises"
         },
         {
           "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 5434000,
-          "direction": "high raises"
-        },
-        {
-          "id": "floor_m2_storage_per_person",
-          "swing_usd": 1564000,
+          "swing_usd": 4988000,
           "direction": "high raises"
         },
         {
           "id": "elec_kwh_per_person_day",
-          "swing_usd": 990700,
+          "swing_usd": 1513000,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_common_house_per_person",
-          "swing_usd": 909100,
+          "swing_usd": 914600,
+          "direction": "high raises"
+        },
+        {
+          "id": "battery_installed_usd_per_kwh",
+          "swing_usd": 888200,
           "direction": "high raises"
         },
         {
@@ -13621,32 +13948,35 @@
         },
         {
           "id": "floor_m2_workshop_per_person",
-          "swing_usd": 681700,
+          "swing_usd": 685900,
           "direction": "high raises"
         },
         {
           "id": "kcal_per_person_day",
-          "swing_usd": 644000,
+          "swing_usd": 594800,
           "direction": "high raises"
         },
         {
           "id": "fire_resistant_house_cost_premium",
-          "swing_usd": 532700,
+          "swing_usd": 489000,
           "direction": "high raises"
         },
         {
           "id": "insul_passivehouse_cost_premium",
-          "swing_usd": 520000,
+          "swing_usd": 477300,
           "direction": "high raises"
         }
       ],
       "inputs_used": [
         "backup_copies_min",
         "battery_autonomy_days",
+        "battery_installed_usd_per_kwh",
         "build_cost_region_factor",
+        "build_usd_per_ft2_outbuilding",
         "build_usd_per_ft2_stick_contracted",
         "cellar_m3_per_person",
         "chimney_stove_installed_usd",
+        "chlorinator_usd",
         "clinic_aed_price_usd",
         "clinic_autoclave_price_usd",
         "clinic_dental_kit_cost_usd",
@@ -13804,6 +14134,7 @@
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
+        "minisplit_usd_per_home",
         "n95_per_person",
         "n95_price_usd",
         "need_age_share_19_64",
@@ -13820,6 +14151,7 @@
         "papr_kit_price_usd",
         "papr_people_per_unit",
         "papr_units_min",
+        "pasture_growth_min_mean_c",
         "propane_tank_fill_fraction",
         "propane_tank_usd_per_gal",
         "propane_usd_per_l",
@@ -13831,6 +14163,9 @@
         "pv_installed_usd_per_w_offgrid_contracted",
         "pv_om_usd_per_kwdc_year",
         "pv_snow_loss_annual_fraction_general",
+        "pws_operator_usd_per_year",
+        "pws_people_threshold",
+        "pws_sampling_usd_per_year",
         "quarantine_people_per_unit",
         "quarantine_unit_area_sqft",
         "quarantine_unit_total_cost_usd",
@@ -13840,6 +14175,8 @@
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
+        "safe_room_occupants",
+        "safe_room_usd",
         "satmsg_device_usd",
         "school_students_per_teacher",
         "seed_steel_set_usd",
@@ -13890,6 +14227,11 @@
       "unpriced": [
         {
           "system": "shelter",
+          "what": "Digging the root cellar below grade",
+          "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
+        },
+        {
+          "system": "shelter",
           "what": "Buried power cable to each home",
           "why": "No source we could open prices buried feeder cable. It runs in the water line's trench, which is priced."
         },
@@ -13926,8 +14268,21 @@
       "solar_worst_month_kwh_m2_day": 2.12,
       "temp_mean_c": 13.3,
       "hdd18": 2445,
-      "frost_free_months": 4,
-      "land_cost_usd_acre": 4819,
+      "temp_monthly_c": [
+        -0.1,
+        1.8,
+        7.5,
+        13.3,
+        18.3,
+        23.2,
+        25.6,
+        25.1,
+        20.9,
+        13.7,
+        7.3,
+        1.8
+      ],
+      "land_cost_usd_acre": 4414.5,
       "regional": {
         "well_depth_ft": {
           "value": 370,
@@ -13946,6 +14301,12 @@
           "low": null,
           "high": null,
           "unit": "ratio"
+        },
+        "woodlot_cords_per_acre_year": {
+          "value": 0.33,
+          "low": 0.3,
+          "high": 0.5,
+          "unit": "cords/acre/yr"
         }
       }
     },
@@ -13958,7 +14319,20 @@
       "solar_worst_month_kwh_m2_day": 2.26,
       "temp_mean_c": 15.7,
       "hdd18": 1247,
-      "frost_free_months": 8,
+      "temp_monthly_c": [
+        22.6,
+        22,
+        19.8,
+        16.4,
+        12.9,
+        10.1,
+        9.1,
+        10.6,
+        11.9,
+        14.8,
+        17.6,
+        20.6
+      ],
       "land_cost_usd_acre": 1658
     },
     {
@@ -13970,7 +14344,20 @@
       "solar_worst_month_kwh_m2_day": 1.59,
       "temp_mean_c": 10.3,
       "hdd18": 3062,
-      "frost_free_months": 4,
+      "temp_monthly_c": [
+        -2.1,
+        -0.7,
+        4,
+        10.2,
+        15.3,
+        19.4,
+        21.6,
+        21.3,
+        18,
+        11.2,
+        4.9,
+        0.2
+      ],
       "land_cost_usd_acre": 3770.5,
       "regional": {
         "build_cost_region_factor": {
@@ -13990,20 +14377,21 @@
       "solar_worst_month_kwh_m2_day": 1.34,
       "temp_mean_c": 11.1,
       "hdd18": 2529,
-      "frost_free_months": 9,
+      "temp_monthly_c": [
+        14.8,
+        15.1,
+        14,
+        11.9,
+        10.1,
+        8.1,
+        7.1,
+        7.9,
+        9,
+        10,
+        11.6,
+        13.6
+      ],
       "land_cost_usd_acre": 3900
-    },
-    {
-      "id": "au-nsw-new-england",
-      "country": "AU",
-      "gdd5": 3279,
-      "precip_mm": 882,
-      "solar_kwh_m2_day": 5.2,
-      "solar_worst_month_kwh_m2_day": 2.86,
-      "temp_mean_c": 14,
-      "hdd18": 1651,
-      "frost_free_months": 5,
-      "land_cost_usd_acre": 2099
     },
     {
       "id": "nz-nelson-tasman",
@@ -14014,7 +14402,20 @@
       "solar_worst_month_kwh_m2_day": 1.5,
       "temp_mean_c": 13.2,
       "hdd18": 1756,
-      "frost_free_months": 12,
+      "temp_monthly_c": [
+        17.5,
+        17.8,
+        16.4,
+        14.1,
+        12.1,
+        10,
+        8.9,
+        9.4,
+        10.6,
+        12,
+        13.8,
+        15.9
+      ],
       "land_cost_usd_acre": 5600
     },
     {
@@ -14026,20 +14427,21 @@
       "solar_worst_month_kwh_m2_day": 1.14,
       "temp_mean_c": 4.3,
       "hdd18": 5012,
-      "frost_free_months": 3,
+      "temp_monthly_c": [
+        -11.5,
+        -10.2,
+        -5.1,
+        3,
+        10.2,
+        15.4,
+        18.7,
+        17.8,
+        13.8,
+        6.8,
+        -0.2,
+        -7.3
+      ],
       "land_cost_usd_acre": 2364
-    },
-    {
-      "id": "us-ak-kenai",
-      "country": "US",
-      "gdd5": 970,
-      "precip_mm": 1075,
-      "solar_kwh_m2_day": 2.58,
-      "solar_worst_month_kwh_m2_day": 0.16,
-      "temp_mean_c": 3.6,
-      "hdd18": 5271,
-      "frost_free_months": 4,
-      "land_cost_usd_acre": 3778.5
     },
     {
       "id": "us-ak-lynn-canal",
@@ -14050,8 +14452,71 @@
       "solar_worst_month_kwh_m2_day": 0.2,
       "temp_mean_c": 0.1,
       "hdd18": 6538,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -7.5,
+        -7.4,
+        -6.3,
+        -1.3,
+        2.5,
+        6.8,
+        10.1,
+        9.7,
+        6,
+        1,
+        -5.5,
+        -7.1
+      ],
       "land_cost_usd_acre": null
+    },
+    {
+      "id": "us-ak-kenai",
+      "country": "US",
+      "gdd5": 970,
+      "precip_mm": 1075,
+      "solar_kwh_m2_day": 2.58,
+      "solar_worst_month_kwh_m2_day": 0.16,
+      "temp_mean_c": 3.6,
+      "hdd18": 5271,
+      "temp_monthly_c": [
+        -5.8,
+        -4.3,
+        -3.4,
+        1.9,
+        7.2,
+        11.7,
+        14.1,
+        13.7,
+        10,
+        4.2,
+        -2.3,
+        -4.6
+      ],
+      "land_cost_usd_acre": 3778.5
+    },
+    {
+      "id": "au-nsw-new-england",
+      "country": "AU",
+      "gdd5": 3279,
+      "precip_mm": 882,
+      "solar_kwh_m2_day": 5.2,
+      "solar_worst_month_kwh_m2_day": 2.86,
+      "temp_mean_c": 14,
+      "hdd18": 1651,
+      "temp_monthly_c": [
+        20.9,
+        19.7,
+        17.5,
+        14.1,
+        10.2,
+        7.7,
+        6.7,
+        7.8,
+        11.6,
+        14.9,
+        17.7,
+        19.4
+      ],
+      "land_cost_usd_acre": 2099
     },
     {
       "id": "us-ak-matsu",
@@ -14062,7 +14527,20 @@
       "solar_worst_month_kwh_m2_day": 0.14,
       "temp_mean_c": 0.8,
       "hdd18": 6273,
-      "frost_free_months": 3,
+      "temp_monthly_c": [
+        -9.7,
+        -7.9,
+        -6.5,
+        0.4,
+        5.9,
+        10.7,
+        13,
+        11.8,
+        7.1,
+        0.2,
+        -7.1,
+        -8.4
+      ],
       "land_cost_usd_acre": 4858
     },
     {
@@ -14074,7 +14552,20 @@
       "solar_worst_month_kwh_m2_day": 0.88,
       "temp_mean_c": 5.2,
       "hdd18": 4678,
-      "frost_free_months": 4,
+      "temp_monthly_c": [
+        -7.8,
+        -7.9,
+        -3,
+        3,
+        8.8,
+        13.9,
+        17.8,
+        18.1,
+        14.7,
+        7.6,
+        1.2,
+        -4.6
+      ],
       "land_cost_usd_acre": 2166,
       "regional": {
         "build_cost_region_factor": {
@@ -14094,7 +14585,20 @@
       "solar_worst_month_kwh_m2_day": 1.16,
       "temp_mean_c": 4.3,
       "hdd18": 5044,
-      "frost_free_months": 3,
+      "temp_monthly_c": [
+        -10.1,
+        -9.6,
+        -5.4,
+        1.7,
+        9.2,
+        14.4,
+        18.4,
+        19,
+        14.3,
+        7,
+        -0.5,
+        -7.5
+      ],
       "land_cost_usd_acre": 1593
     },
     {
@@ -14106,7 +14610,20 @@
       "solar_worst_month_kwh_m2_day": 0.5,
       "temp_mean_c": 9.7,
       "hdd18": 3019,
-      "frost_free_months": 5,
+      "temp_monthly_c": [
+        5.5,
+        5.3,
+        6.2,
+        8.4,
+        11.1,
+        13.6,
+        14.8,
+        14.6,
+        13.2,
+        10.4,
+        7.7,
+        5.9
+      ],
       "land_cost_usd_acre": 9039
     },
     {
@@ -14118,7 +14635,20 @@
       "solar_worst_month_kwh_m2_day": 1.16,
       "temp_mean_c": 10.5,
       "hdd18": 2741,
-      "frost_free_months": 6,
+      "temp_monthly_c": [
+        15.1,
+        15.6,
+        13.7,
+        10.9,
+        8.8,
+        6.7,
+        6,
+        6.7,
+        8.1,
+        9.6,
+        11.5,
+        13.5
+      ],
       "land_cost_usd_acre": 9425
     },
     {
@@ -14130,7 +14660,20 @@
       "solar_worst_month_kwh_m2_day": 0.78,
       "temp_mean_c": 4.1,
       "hdd18": 5066,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -7.6,
+        -7,
+        -2.6,
+        2.6,
+        9.2,
+        12.7,
+        17.6,
+        17.6,
+        12.3,
+        4.5,
+        -2.4,
+        -8
+      ],
       "land_cost_usd_acre": 12500
     },
     {
@@ -14142,7 +14685,20 @@
       "solar_worst_month_kwh_m2_day": 1.13,
       "temp_mean_c": 4.6,
       "hdd18": 4917,
-      "frost_free_months": 3,
+      "temp_monthly_c": [
+        -10.4,
+        -9.4,
+        -4.5,
+        3.3,
+        10.3,
+        15.4,
+        18.4,
+        17.4,
+        13.6,
+        6.6,
+        -0.1,
+        -6.5
+      ],
       "land_cost_usd_acre": 8640.5
     },
     {
@@ -14154,7 +14710,20 @@
       "solar_worst_month_kwh_m2_day": 2.28,
       "temp_mean_c": 12.2,
       "hdd18": 2496,
-      "frost_free_months": 4,
+      "temp_monthly_c": [
+        0.7,
+        2.4,
+        6.8,
+        12.1,
+        16.7,
+        20.9,
+        22.5,
+        22.3,
+        19,
+        13,
+        6.9,
+        2.8
+      ],
       "land_cost_usd_acre": 12104.5,
       "regional": {
         "build_cost_region_factor": {
@@ -14174,7 +14743,20 @@
       "solar_worst_month_kwh_m2_day": 0.82,
       "temp_mean_c": 3.9,
       "hdd18": 5147,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -7.9,
+        -7.4,
+        -2.9,
+        2.5,
+        8.8,
+        12.5,
+        17.5,
+        17.4,
+        12.1,
+        4.2,
+        -2.6,
+        -8.1
+      ],
       "land_cost_usd_acre": 11650
     },
     {
@@ -14186,7 +14768,20 @@
       "solar_worst_month_kwh_m2_day": 2.04,
       "temp_mean_c": 13.4,
       "hdd18": 2269,
-      "frost_free_months": 4,
+      "temp_monthly_c": [
+        1.3,
+        3.2,
+        8,
+        13.3,
+        18.1,
+        22.3,
+        24.1,
+        23.9,
+        20.5,
+        14.1,
+        7.7,
+        3.4
+      ],
       "land_cost_usd_acre": 8385.5,
       "regional": {
         "build_cost_region_factor": {
@@ -14206,7 +14801,20 @@
       "solar_worst_month_kwh_m2_day": 0.07,
       "temp_mean_c": 2.2,
       "hdd18": 5775,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -8.3,
+        -7.8,
+        -4.6,
+        1.5,
+        6.9,
+        11.4,
+        14.3,
+        12.8,
+        8.3,
+        1.9,
+        -3.6,
+        -6.9
+      ],
       "land_cost_usd_acre": 918
     },
     {
@@ -14218,7 +14826,20 @@
       "solar_worst_month_kwh_m2_day": 0.98,
       "temp_mean_c": 7.5,
       "hdd18": 3949,
-      "frost_free_months": 3,
+      "temp_monthly_c": [
+        -3,
+        -1.6,
+        2.2,
+        5.8,
+        11,
+        14.9,
+        20.4,
+        19.6,
+        14.8,
+        7.6,
+        1.3,
+        -3.2
+      ],
       "land_cost_usd_acre": 8150
     },
     {
@@ -14230,7 +14851,20 @@
       "solar_worst_month_kwh_m2_day": 0.09,
       "temp_mean_c": 2.9,
       "hdd18": 5513,
-      "frost_free_months": 3,
+      "temp_monthly_c": [
+        -11.4,
+        -10.2,
+        -5.4,
+        2,
+        9.5,
+        14.3,
+        17.7,
+        15.6,
+        10.3,
+        2.9,
+        -3.1,
+        -8
+      ],
       "land_cost_usd_acre": 2431
     },
     {
@@ -14242,7 +14876,20 @@
       "solar_worst_month_kwh_m2_day": 1.65,
       "temp_mean_c": 11.4,
       "hdd18": 2525,
-      "frost_free_months": 4,
+      "temp_monthly_c": [
+        5.4,
+        5.5,
+        6.7,
+        8.4,
+        11.8,
+        15.4,
+        19.7,
+        19.6,
+        17.7,
+        13.1,
+        7.9,
+        4.9
+      ],
       "land_cost_usd_acre": 6200
     },
     {
@@ -14254,7 +14901,20 @@
       "solar_worst_month_kwh_m2_day": 2.45,
       "temp_mean_c": 17.1,
       "hdd18": 724,
-      "frost_free_months": 7,
+      "temp_monthly_c": [
+        21.8,
+        21.7,
+        20.3,
+        17.7,
+        14.1,
+        12.5,
+        11.9,
+        13.5,
+        15.1,
+        17.5,
+        18.9,
+        20.9
+      ],
       "land_cost_usd_acre": 7292.5
     },
     {
@@ -14266,7 +14926,20 @@
       "solar_worst_month_kwh_m2_day": 1.43,
       "temp_mean_c": 10,
       "hdd18": 2936,
-      "frost_free_months": 4,
+      "temp_monthly_c": [
+        16,
+        15.8,
+        13.6,
+        10.3,
+        7.5,
+        4.8,
+        4.2,
+        5.4,
+        7.4,
+        9.1,
+        11.6,
+        14.2
+      ],
       "land_cost_usd_acre": 10350
     },
     {
@@ -14278,7 +14951,20 @@
       "solar_worst_month_kwh_m2_day": 1.51,
       "temp_mean_c": 9.4,
       "hdd18": 3137,
-      "frost_free_months": 3,
+      "temp_monthly_c": [
+        14.5,
+        14.4,
+        12.8,
+        9.8,
+        7.4,
+        5.8,
+        5.1,
+        5.3,
+        6.6,
+        8.4,
+        10.9,
+        12.3
+      ],
       "land_cost_usd_acre": 7175
     },
     {
@@ -14290,7 +14976,20 @@
       "solar_worst_month_kwh_m2_day": 0.06,
       "temp_mean_c": -1.3,
       "hdd18": 7033,
-      "frost_free_months": 1,
+      "temp_monthly_c": [
+        -16.8,
+        -13.4,
+        -11.6,
+        -0.7,
+        8.3,
+        13.9,
+        15.2,
+        12.6,
+        6.2,
+        -2.7,
+        -12.3,
+        -14.6
+      ],
       "land_cost_usd_acre": 1394.5
     },
     {
@@ -14302,7 +15001,20 @@
       "solar_worst_month_kwh_m2_day": 0.92,
       "temp_mean_c": 4.8,
       "hdd18": 4838,
-      "frost_free_months": 0,
+      "temp_monthly_c": [
+        9.9,
+        10.5,
+        8,
+        5.1,
+        2.5,
+        0,
+        -0.8,
+        0.4,
+        2.4,
+        4.4,
+        6.4,
+        8.6
+      ],
       "land_cost_usd_acre": 2245
     },
     {
@@ -14314,7 +15026,20 @@
       "solar_worst_month_kwh_m2_day": 1.19,
       "temp_mean_c": 10.1,
       "hdd18": 2970,
-      "frost_free_months": 4,
+      "temp_monthly_c": [
+        3.3,
+        3.8,
+        5.5,
+        7.5,
+        11.3,
+        14.5,
+        19.4,
+        19.8,
+        16.7,
+        11.1,
+        5.8,
+        2.7
+      ],
       "land_cost_usd_acre": 4660
     },
     {
@@ -14326,7 +15051,20 @@
       "solar_worst_month_kwh_m2_day": 0.67,
       "temp_mean_c": 8,
       "hdd18": 3640,
-      "frost_free_months": 4,
+      "temp_monthly_c": [
+        1.7,
+        1.8,
+        3.6,
+        6.4,
+        10.8,
+        13.4,
+        16.2,
+        16.3,
+        12.9,
+        8.1,
+        3.8,
+        1.1
+      ],
       "land_cost_usd_acre": 37000
     },
     {
@@ -14338,7 +15076,20 @@
       "solar_worst_month_kwh_m2_day": 0.48,
       "temp_mean_c": -0.1,
       "hdd18": 6625,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -11.1,
+        -10.6,
+        -6.8,
+        -1.7,
+        5.5,
+        9.9,
+        12.1,
+        11.6,
+        7,
+        0.6,
+        -6.9,
+        -11.9
+      ],
       "land_cost_usd_acre": 3450
     },
     {
@@ -14350,7 +15101,20 @@
       "solar_worst_month_kwh_m2_day": 1.13,
       "temp_mean_c": 4.8,
       "hdd18": 4847,
-      "frost_free_months": 3,
+      "temp_monthly_c": [
+        -10.2,
+        -9.2,
+        -4.2,
+        3.5,
+        10.7,
+        15.7,
+        18.6,
+        17.6,
+        13.8,
+        6.7,
+        0,
+        -6.3
+      ],
       "land_cost_usd_acre": 4439
     },
     {
@@ -14362,7 +15126,20 @@
       "solar_worst_month_kwh_m2_day": 0.77,
       "temp_mean_c": 8.6,
       "hdd18": 3449,
-      "frost_free_months": 5,
+      "temp_monthly_c": [
+        2.6,
+        2.6,
+        4.2,
+        6.7,
+        10.7,
+        13.2,
+        16.4,
+        16.6,
+        13.5,
+        8.8,
+        4.7,
+        2.1
+      ],
       "land_cost_usd_acre": 17450
     },
     {
@@ -14374,7 +15151,20 @@
       "solar_worst_month_kwh_m2_day": 1.13,
       "temp_mean_c": 6.6,
       "hdd18": 4239,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -3.8,
+        -2.5,
+        1.2,
+        4.5,
+        9.7,
+        13.6,
+        19.5,
+        18.9,
+        14,
+        6.9,
+        0.5,
+        -4
+      ],
       "land_cost_usd_acre": 4660
     },
     {
@@ -14386,7 +15176,20 @@
       "solar_worst_month_kwh_m2_day": 1.46,
       "temp_mean_c": 9.7,
       "hdd18": 3047,
-      "frost_free_months": 5,
+      "temp_monthly_c": [
+        14.2,
+        14,
+        12.7,
+        10.1,
+        7.9,
+        6.3,
+        5.6,
+        5.9,
+        7.2,
+        8.9,
+        11,
+        12.5
+      ],
       "land_cost_usd_acre": 3566
     },
     {
@@ -14398,20 +15201,21 @@
       "solar_worst_month_kwh_m2_day": 1.11,
       "temp_mean_c": 6.6,
       "hdd18": 4166,
-      "frost_free_months": 3,
+      "temp_monthly_c": [
+        -4.9,
+        -4.5,
+        -1.2,
+        3.9,
+        9.1,
+        13.8,
+        17.7,
+        17.6,
+        14.6,
+        9.6,
+        4,
+        -1.2
+      ],
       "land_cost_usd_acre": 5769.5
-    },
-    {
-      "id": "us-co-north-fork",
-      "country": "US",
-      "gdd5": 1493,
-      "precip_mm": 475,
-      "solar_kwh_m2_day": 5,
-      "solar_worst_month_kwh_m2_day": 2.33,
-      "temp_mean_c": 5.2,
-      "hdd18": 4719,
-      "frost_free_months": 2,
-      "land_cost_usd_acre": 4125
     },
     {
       "id": "pt-centro",
@@ -14422,8 +15226,46 @@
       "solar_worst_month_kwh_m2_day": 1.81,
       "temp_mean_c": 14.7,
       "hdd18": 1819,
-      "frost_free_months": 6,
+      "temp_monthly_c": [
+        6.3,
+        7.1,
+        9.7,
+        12.5,
+        16.2,
+        21.1,
+        24.6,
+        25,
+        21.6,
+        15.8,
+        9.7,
+        6.6
+      ],
       "land_cost_usd_acre": null
+    },
+    {
+      "id": "us-co-north-fork",
+      "country": "US",
+      "gdd5": 1493,
+      "precip_mm": 475,
+      "solar_kwh_m2_day": 5,
+      "solar_worst_month_kwh_m2_day": 2.33,
+      "temp_mean_c": 5.2,
+      "hdd18": 4719,
+      "temp_monthly_c": [
+        -7,
+        -5.8,
+        -0.7,
+        3.4,
+        8.6,
+        15.6,
+        19,
+        17.3,
+        12.8,
+        5.5,
+        -0.6,
+        -6.7
+      ],
+      "land_cost_usd_acre": 4125
     },
     {
       "id": "us-wa-northeast",
@@ -14434,7 +15276,20 @@
       "solar_worst_month_kwh_m2_day": 0.78,
       "temp_mean_c": 5.8,
       "hdd18": 4572,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -6.8,
+        -5.5,
+        -0.4,
+        4.7,
+        10.9,
+        14.9,
+        20.4,
+        19.8,
+        13.8,
+        5.6,
+        -1.3,
+        -6.8
+      ],
       "land_cost_usd_acre": 4300
     },
     {
@@ -14446,7 +15301,20 @@
       "solar_worst_month_kwh_m2_day": 0.95,
       "temp_mean_c": 3.7,
       "hdd18": 5321,
-      "frost_free_months": 3,
+      "temp_monthly_c": [
+        -14.7,
+        -13,
+        -4.4,
+        3.6,
+        10.6,
+        16.5,
+        19.9,
+        18.8,
+        13.9,
+        5.3,
+        -2.5,
+        -10.8
+      ],
       "land_cost_usd_acre": 5188.5,
       "regional": {
         "build_cost_region_factor": {
@@ -14466,7 +15334,20 @@
       "solar_worst_month_kwh_m2_day": 0.77,
       "temp_mean_c": 2.4,
       "hdd18": 5710,
-      "frost_free_months": 1,
+      "temp_monthly_c": [
+        -9.5,
+        -8.9,
+        -4.6,
+        0.6,
+        8.2,
+        11.9,
+        16.3,
+        15.6,
+        10.3,
+        2.8,
+        -4.7,
+        -10.4
+      ],
       "land_cost_usd_acre": 9250
     },
     {
@@ -14478,7 +15359,20 @@
       "solar_worst_month_kwh_m2_day": 1.23,
       "temp_mean_c": 6.7,
       "hdd18": 4131,
-      "frost_free_months": 0,
+      "temp_monthly_c": [
+        12.6,
+        12.5,
+        10.5,
+        7.1,
+        4,
+        1.2,
+        0.6,
+        2.1,
+        4.2,
+        6.1,
+        8.6,
+        11.2
+      ],
       "land_cost_usd_acre": 9000
     },
     {
@@ -14490,7 +15384,20 @@
       "solar_worst_month_kwh_m2_day": 0.19,
       "temp_mean_c": -3.9,
       "hdd18": 7992,
-      "frost_free_months": 0,
+      "temp_monthly_c": [
+        -16.6,
+        -15.1,
+        -12.7,
+        -4.9,
+        3.4,
+        8.7,
+        10.7,
+        9,
+        3.5,
+        -3.7,
+        -13.7,
+        -16
+      ],
       "land_cost_usd_acre": null
     },
     {
@@ -14502,7 +15409,20 @@
       "solar_worst_month_kwh_m2_day": 0.89,
       "temp_mean_c": 3.2,
       "hdd18": 5448,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -14.8,
+        -13.8,
+        -7.3,
+        2,
+        10.2,
+        16,
+        19.1,
+        18,
+        13.7,
+        5.6,
+        -1.6,
+        -9.8
+      ],
       "land_cost_usd_acre": null
     },
     {
@@ -14514,7 +15434,20 @@
       "solar_worst_month_kwh_m2_day": 1.37,
       "temp_mean_c": 6.5,
       "hdd18": 4207,
-      "frost_free_months": 0,
+      "temp_monthly_c": [
+        13.4,
+        13.6,
+        10.6,
+        6.6,
+        3.5,
+        0.6,
+        -0.3,
+        1.1,
+        3.3,
+        5.8,
+        8.6,
+        11.5
+      ],
       "land_cost_usd_acre": null
     },
     {
@@ -14526,7 +15459,20 @@
       "solar_worst_month_kwh_m2_day": 0.04,
       "temp_mean_c": 4.4,
       "hdd18": 4970,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -3.8,
+        -3.7,
+        -1.5,
+        3.3,
+        7.6,
+        11.4,
+        14.2,
+        13.4,
+        9.6,
+        4.3,
+        -0.1,
+        -2.5
+      ],
       "land_cost_usd_acre": null
     },
     {
@@ -14538,7 +15484,20 @@
       "solar_worst_month_kwh_m2_day": 0.13,
       "temp_mean_c": 1.6,
       "hdd18": 6004,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -6.5,
+        -6.4,
+        -4.4,
+        -1,
+        3.8,
+        9.3,
+        12.1,
+        11,
+        7.1,
+        1.9,
+        -3,
+        -5.6
+      ],
       "land_cost_usd_acre": null
     },
     {
@@ -14550,7 +15509,20 @@
       "solar_worst_month_kwh_m2_day": 0.21,
       "temp_mean_c": 7.3,
       "hdd18": 3914,
-      "frost_free_months": 4,
+      "temp_monthly_c": [
+        2.5,
+        2.5,
+        3.7,
+        6.1,
+        8.6,
+        11.3,
+        13.1,
+        12.6,
+        10.8,
+        7.9,
+        5,
+        3.1
+      ],
       "land_cost_usd_acre": null
     },
     {
@@ -14562,7 +15534,20 @@
       "solar_worst_month_kwh_m2_day": 1.01,
       "temp_mean_c": 5.1,
       "hdd18": 4711,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -5,
+        -4.3,
+        -0.3,
+        4.7,
+        9.1,
+        13.2,
+        14.8,
+        14.6,
+        10.2,
+        6.1,
+        1.1,
+        -3.5
+      ],
       "land_cost_usd_acre": 33255.5
     },
     {
@@ -14574,7 +15559,20 @@
       "solar_worst_month_kwh_m2_day": 0.02,
       "temp_mean_c": -1.3,
       "hdd18": 7069,
-      "frost_free_months": 0,
+      "temp_monthly_c": [
+        -6.7,
+        -6.4,
+        -5.7,
+        -3.4,
+        -0.6,
+        4.8,
+        6.8,
+        5.7,
+        2.5,
+        -1.8,
+        -5.2,
+        -6.5
+      ],
       "land_cost_usd_acre": null
     },
     {
@@ -14586,7 +15584,20 @@
       "solar_worst_month_kwh_m2_day": 0.08,
       "temp_mean_c": 7.6,
       "hdd18": 3796,
-      "frost_free_months": 6,
+      "temp_monthly_c": [
+        5.2,
+        4.9,
+        5.1,
+        6.1,
+        7.3,
+        9.3,
+        10.9,
+        11.2,
+        10.3,
+        8.5,
+        6.7,
+        5.7
+      ],
       "land_cost_usd_acre": null
     },
     {
@@ -14598,7 +15609,20 @@
       "solar_worst_month_kwh_m2_day": 1.23,
       "temp_mean_c": 4.5,
       "hdd18": 4945,
-      "frost_free_months": 2,
+      "temp_monthly_c": [
+        -5.8,
+        -5.3,
+        -1,
+        4.1,
+        8.4,
+        12.7,
+        14.3,
+        13.9,
+        9.8,
+        5.8,
+        0.4,
+        -4.3
+      ],
       "land_cost_usd_acre": null
     }
   ],
@@ -14632,6 +15656,18 @@
         ],
         "why": "14 days is Sandia's case with no generator; the village has one."
       }
+    },
+    {
+      "id": "battery_installed_usd_per_kwh",
+      "value": 500,
+      "low": 400,
+      "high": 970,
+      "unit": "USD/kWh",
+      "kind": "estimate",
+      "sources": [
+        "doe2026pvbenchmarks",
+        "nlr2025atbcombattery"
+      ]
     },
     {
       "id": "build_cost_region_factor",
@@ -14692,6 +15728,18 @@
       "sources": [
         "chiras2003earthsheltered",
         "drace2013ownerbuilder"
+      ]
+    },
+    {
+      "id": "build_usd_per_ft2_outbuilding",
+      "value": 48,
+      "low": 21,
+      "high": 64,
+      "unit": "USD/ft2",
+      "kind": "estimate",
+      "sources": [
+        "fixr2022polebarn",
+        "bls2026ppiwarehouse"
       ]
     },
     {
@@ -14813,6 +15861,18 @@
       "kind": "estimate",
       "sources": [
         "fixr2025chimney"
+      ]
+    },
+    {
+      "id": "chlorinator_usd",
+      "value": 780,
+      "low": 690,
+      "high": 975,
+      "unit": "USD",
+      "kind": "price",
+      "sources": [
+        "poolweb2026stenner",
+        "mo2019csr604"
       ]
     },
     {
@@ -15883,7 +16943,8 @@
       "kind": "design",
       "sources": [
         "usda1992ah697",
-        "byu2024storage"
+        "byu2024storage",
+        "fixr2022polebarn"
       ]
     },
     {
@@ -15966,6 +17027,17 @@
       "low": 0.7566,
       "high": 0.7631,
       "unit": "GBP/USD",
+      "kind": "measured",
+      "sources": [
+        "fed2026h10"
+      ]
+    },
+    {
+      "id": "fx_nzd_per_usd",
+      "value": 1.8228,
+      "low": 1.8159,
+      "high": 1.8228,
+      "unit": "NZD/USD",
       "kind": "measured",
       "sources": [
         "fed2026h10"
@@ -16431,15 +17503,17 @@
     },
     {
       "id": "isolation_capability_months",
-      "value": 6,
-      "low": 3,
+      "value": 12,
+      "low": 6,
       "high": 12,
       "unit": "months",
       "kind": "design",
       "sources": [
         "cdc2007mitigation",
         "dh2011pandemic",
-        "qualls2017mitigation"
+        "qualls2017mitigation",
+        "who2020pheic",
+        "fda2020eua"
       ]
     },
     {
@@ -16533,13 +17607,14 @@
     },
     {
       "id": "legal_annual_report_usd_per_year",
-      "value": 85,
+      "value": 10,
       "low": null,
       "high": null,
       "unit": "USD/year",
       "kind": "price",
       "sources": [
-        "wysos2026fees"
+        "mosos2025fees",
+        "rsmo3511000"
       ]
     },
     {
@@ -16555,14 +17630,15 @@
     },
     {
       "id": "legal_filing_fees_formation_usd",
-      "value": 750,
+      "value": 725,
       "low": null,
       "high": null,
       "unit": "USD",
       "kind": "price",
       "sources": [
         "irs2026userfee",
-        "wysos2026fees"
+        "mosos2025fees",
+        "rsmo3511015"
       ]
     },
     {
@@ -16683,7 +17759,10 @@
       "sources": [
         "signaturesolar2026batteries",
         "ruixu2026batteries",
-        "nazsolar2026batteries"
+        "nazsolar2026batteries",
+        "doe2026pvbenchmarks",
+        "pvmag2026accupower",
+        "pvmag2026auroracell"
       ]
     },
     {
@@ -17025,6 +18104,18 @@
       ]
     },
     {
+      "id": "minisplit_usd_per_home",
+      "value": 4400,
+      "low": 2000,
+      "high": 8000,
+      "unit": "USD/home",
+      "kind": "price",
+      "sources": [
+        "fixr2026ductless",
+        "sintef2014stablewood"
+      ]
+    },
+    {
       "id": "n95_per_person",
       "value": 20,
       "low": 10,
@@ -17189,6 +18280,39 @@
       ]
     },
     {
+      "id": "nz_coop_annual_return_nzd",
+      "value": 57.2,
+      "low": null,
+      "high": null,
+      "unit": "NZD/year",
+      "kind": "price",
+      "sources": [
+        "nzco2026fees",
+        "nzleg1996cca"
+      ]
+    },
+    {
+      "id": "nz_coop_formation_filing_nzd",
+      "value": 136.55,
+      "low": null,
+      "high": null,
+      "unit": "NZD",
+      "kind": "price",
+      "sources": [
+        "nzco2026fees",
+        "nzleg1996cca"
+      ]
+    },
+    {
+      "id": "nz_lawyer_fees_nzd",
+      "value": null,
+      "low": null,
+      "high": null,
+      "unit": "NZD",
+      "kind": "estimate",
+      "sources": []
+    },
+    {
       "id": "p100_filter_pair_price_usd",
       "value": 15,
       "low": 14,
@@ -17241,6 +18365,23 @@
       "sources": [
         "osha1910134",
         "niosh2024selection"
+      ]
+    },
+    {
+      "id": "pasture_growth_min_mean_c",
+      "value": 5,
+      "low": 3.5,
+      "high": 6,
+      "unit": "C",
+      "kind": "estimate",
+      "sources": [
+        "cullen2008pasture",
+        "teagasc2021grassgrow",
+        "teagasc2018dairycows",
+        "mdc2026coolseason",
+        "ncei2026springfieldmonthly",
+        "mu2024winterfeeding",
+        "mu2024stockpile"
       ]
     },
     {
@@ -17358,12 +18499,13 @@
     },
     {
       "id": "pv_installed_usd_per_w_offgrid_contracted",
-      "value": 2.68,
-      "low": 2.34,
+      "value": 2.95,
+      "low": 2.78,
       "high": 3.18,
       "unit": "USD/Wdc",
       "kind": "estimate",
       "sources": [
+        "doe2026pvbenchmarks",
         "ramasamy2023benchmark",
         "nlr2024atbpv"
       ]
@@ -17398,12 +18540,13 @@
     },
     {
       "id": "pv_om_usd_per_kwdc_year",
-      "value": 30,
+      "value": 34,
       "low": 0,
       "high": 40,
       "unit": "USD/kWdc/year",
       "kind": "measured",
       "sources": [
+        "doe2026pvbenchmarks",
         "nlr2024atbpv"
       ]
     },
@@ -17416,6 +18559,45 @@
       "kind": "measured",
       "sources": [
         "ryberg2017snow"
+      ]
+    },
+    {
+      "id": "pws_operator_usd_per_year",
+      "value": 3300,
+      "low": 3000,
+      "high": 6600,
+      "unit": "USD/yr",
+      "kind": "estimate",
+      "sources": [
+        "mopsc2019carriageoaks",
+        "mdnr2020contractoperator",
+        "mo2019csr6014",
+        "mdnr2026pwsfees",
+        "bls2026cpiu"
+      ]
+    },
+    {
+      "id": "pws_people_threshold",
+      "value": 25,
+      "low": null,
+      "high": null,
+      "unit": "people",
+      "kind": "spec",
+      "sources": [
+        "ecfr2026pws",
+        "epa2026publicwater"
+      ]
+    },
+    {
+      "id": "pws_sampling_usd_per_year",
+      "value": 370,
+      "low": 350,
+      "high": 530,
+      "unit": "USD/yr",
+      "kind": "price",
+      "sources": [
+        "mdnr2026pwsfees",
+        "mdnr2023primacyfee"
       ]
     },
     {
@@ -17516,13 +18698,40 @@
     },
     {
       "id": "road_usd_per_km_gravel",
-      "value": 120000,
-      "low": 53000,
-      "high": 160000,
+      "value": 158000,
+      "low": 70000,
+      "high": 211000,
       "unit": "USD/km",
       "kind": "estimate",
       "sources": [
-        "fixr2022gravel"
+        "fixr2022gravel",
+        "bls2026ppistone"
+      ]
+    },
+    {
+      "id": "safe_room_occupants",
+      "value": 39,
+      "low": null,
+      "high": null,
+      "unit": "people",
+      "kind": "design",
+      "sources": [
+        "fema2026saferoomfaq"
+      ]
+    },
+    {
+      "id": "safe_room_usd",
+      "value": 47000,
+      "low": 29000,
+      "high": 75000,
+      "unit": "USD",
+      "kind": "estimate",
+      "sources": [
+        "fema2026saferoomfaq",
+        "ashenhurst2017saferooms",
+        "fema2014p320",
+        "bls2026ppischool",
+        "muext2017saferooms"
       ]
     },
     {
@@ -17813,7 +19022,8 @@
       "unit": "USD per stove",
       "kind": "price",
       "sources": [
-        "usstove2026woodstoves"
+        "usstove2026woodstoves",
+        "sintef2014stablewood"
       ]
     },
     {
@@ -17906,7 +19116,9 @@
         "qwt2026uv",
         "affordablewater2026uv",
         "viqua2026vh410",
-        "viqua2026manual"
+        "viqua2026manual",
+        "epa2026publicwater",
+        "mo2019csr604"
       ]
     },
     {
@@ -18171,7 +19383,8 @@
       "kind": "estimate",
       "sources": [
         "oswalt2019rpa",
-        "foresteurope2020soef"
+        "foresteurope2020soef",
+        "usfs2016mofia"
       ]
     },
     {

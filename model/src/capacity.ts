@@ -94,7 +94,8 @@ export interface SiteClimate {
   solar_worst_month_kwh_m2_day: number;
   temp_mean_c: number;
   hdd18: number;
-  frost_free_months: number;
+  /** Mean air temperature of each month, January first (NASA POWER climatology). */
+  temp_monthly_c: number[];
   land_cost_usd_acre: number | null;
   /** Inputs measured for this region, used in place of the general input of the same id. */
   regional?: InputMap;
@@ -105,6 +106,7 @@ export const REGIONAL_INPUTS = [
   "well_depth_ft",
   "well_casing_ft",
   "build_cost_region_factor",
+  "woodlot_cords_per_acre_year",
 ] as const;
 
 /** Building envelope: Passive House, or recent code-era construction. */
@@ -250,13 +252,14 @@ const LAW_PRICED_IN = "US";
 
 /**
  * The law the legal inputs price for a region: the United States (research/legal-governance.md),
- * and Uruguay and New South Wales, the backup sites (research/legal-backups.md). New South Wales
- * fees are a state's, so an Australian region is told apart by the state in its id (`au-nsw-...`).
- * Anywhere else the legal costs are unpriced.
+ * Uruguay and New Zealand, the backup sites, and New South Wales, the backup before them
+ * (research/legal-backups.md). New Zealand's company law and fees are national, so every New
+ * Zealand region reads them; New South Wales fees are a state's, so an Australian region is told
+ * apart by the state in its id (`au-nsw-...`). Anywhere else the legal costs are unpriced.
  */
-type Law = "US" | "UY" | "AU-NSW";
+type Law = "US" | "UY" | "NZ" | "AU-NSW";
 function lawOf(c: SiteClimate): Law | null {
-  if (c.country === "US" || c.country === "UY") return c.country;
+  if (c.country === "US" || c.country === "UY" || c.country === "NZ") return c.country;
   if (c.country === "AU" && c.id.startsWith("au-nsw-")) return "AU-NSW";
   return null;
 }
@@ -477,10 +480,11 @@ function checkClimate(c: SiteClimate): void {
     "solar_kwh_m2_day",
     "solar_worst_month_kwh_m2_day",
     "hdd18",
-    "frost_free_months",
   ] as const)
     if (!Number.isFinite(c[k]) || c[k] < 0)
       throw new RangeError(`capacity: climate ${c.id} has no usable ${k} (${c[k]})`);
+  if (c.temp_monthly_c?.length !== MONTHS_PER_YEAR || !c.temp_monthly_c.every(Number.isFinite))
+    throw new RangeError(`capacity: climate ${c.id} needs twelve monthly mean temperatures`);
   if (c.gdd5 <= 0) throw new RangeError(`capacity: climate ${c.id} has no growing season`);
   if (c.solar_kwh_m2_day < c.solar_worst_month_kwh_m2_day)
     throw new RangeError(`capacity: climate ${c.id} has a worst month sunnier than its mean`);
@@ -529,7 +533,16 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     get("build_cost_region_factor") *
     (1 + envelopePremium) *
     (1 + get("fire_resistant_house_cost_premium"));
-  const buildUsd = floorM2 * FT2_PER_M2 * usdPerFt2;
+  // Storage is unheated, so it goes in post-frame buildings at their own price, never dearer than a
+  // home: dry stores, fuel, tools and machinery. One storm and fallout refuge per safe room's
+  // worth of people, partly below grade beside the cellar. The region's factor moves both too.
+  const region = get("build_cost_region_factor");
+  const storeUsdPerFt2 = Math.min(usdPerFt2, get("build_usd_per_ft2_outbuilding") * region);
+  const safeRooms = Math.ceil(N / get("safe_room_occupants"));
+  const buildUsd =
+    (floorM2 - storageM2) * FT2_PER_M2 * usdPerFt2 +
+    storageM2 * FT2_PER_M2 * storeUsdPerFt2 +
+    safeRooms * get("safe_room_usd") * region;
   const shelter: Part = {
     quantities: [
       q("households", "Households", "households", households),
@@ -542,6 +555,8 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       q("floor_m2", "All floor", "m2", floorM2),
       q("floor_m2_per_person", "Floor per person", "m2/person", floorM2 / N),
       q("build_usd_ft2", "Build cost, envelope and fire hardening included", "USD/ft2", usdPerFt2),
+      q("storage_usd_ft2", "Build cost of the post-frame stores", "USD/ft2", storeUsdPerFt2),
+      q("safe_rooms", "Storm and fallout safe rooms", "rooms", safeRooms),
     ],
     capex: buildUsd,
     // Each household's home is insured at a typical homeowner premium and the shared buildings on
@@ -552,8 +567,14 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       (buildUsd * get("upkeep_pct_of_building_value_year")) / 100,
     note:
       `Private floor per person plus shared rooms, each at least its minimum size. Built ${o.method.replaceAll("_", " ")} by ${o.builder === "owner" ? "the members" : "contractors"} to ${o.envelope === "passive" ? "Passive House" : "code"}, ignition-resistant, ` +
-      "insured, and kept up each year at a share of what the buildings cost. Site work, septic and the road are under land, the water line under water.",
+      "insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. " +
+      "Site work, septic and the road are under land, the water line under water.",
   };
+  unpriced.push({
+    system: "shelter",
+    what: "Digging the root cellar below grade",
+    why: "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room.",
+  });
   unpriced.push({
     system: "shelter",
     what: "Buried power cable to each home",
@@ -596,13 +617,15 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   const hens = (kcalYear * share("eggs")) / get("live_hen_kcal_per_year");
   const does = (kcalYear * share("dairy")) / get("live_goat_kcal_per_year");
   const meatKcalYear = kcalYear * share("meat");
-  // Animals eat stored hay through the months without frost-free grazing, kept within the range
-  // of feeding seasons the inputs carry (New Zealand's South Island to the subarctic).
+  // Animals eat stored hay through the months too cold for pasture to grow, kept within the range
+  // of feeding seasons the inputs carry (New Zealand's South Island to the subarctic). A frost alone
+  // does not stop grazing: stockpiled grass carries animals through a mild winter's frosty months.
+  const coldMonths = c.temp_monthly_c.filter((t) => t < get("pasture_growth_min_mean_c")).length;
   const feedDays = Math.min(
     get("live_winter_feeding_days_subarctic"),
     Math.max(
       get("live_winter_feeding_days_nz_south_island"),
-      ((MONTHS_PER_YEAR - c.frost_free_months) * DAYS_PER_YEAR) / MONTHS_PER_YEAR,
+      (coldMonths * DAYS_PER_YEAR) / MONTHS_PER_YEAR,
     ),
   );
   const hayT = (does * get("live_sheep_goat_hay_kg_per_day") * feedDays) / 1000;
@@ -715,6 +738,13 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     o.water_source === "well"
       ? Math.ceil((domesticLd + livestockLd + gardenPeakLd) / get("pump_solar_kit_l_per_day"))
       : 0;
+  // From 25 people or 15 homes on a shared supply, whichever comes first, United States law makes it
+  // a public water system: a certified operator, the state's monitoring, and chlorine disinfection
+  // where the state requires it (UV stays as the backup). Each home is one service connection.
+  // Other countries' rules for a shared supply are not priced.
+  const publicSystem =
+    N >= get("pws_people_threshold") || households >= get("pws_connections_threshold");
+  const usPublicSystem = publicSystem && lawOf(c) === LAW_PRICED_IN;
   const water: Part = {
     quantities: [
       q("domestic_l_day", "Household water", "L/day", domesticLd),
@@ -744,12 +774,22 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       tankL * get("tank_poly_usd_per_l") +
       get("uv_system_14gpm_usd") +
       get("pump_hand_simplepump_usd") +
-      households * get("filter_ceramic_gravity_system_usd"),
-    opex: (get("uv_lamp_price_usd") * HOURS_PER_YEAR) / get("uv_lamp_interval_h"),
+      households * get("filter_ceramic_gravity_system_usd") +
+      (usPublicSystem ? get("chlorinator_usd") : 0),
+    opex:
+      (get("uv_lamp_price_usd") * HOURS_PER_YEAR) / get("uv_lamp_interval_h") +
+      (usPublicSystem ? get("pws_operator_usd_per_year") + get("pws_sampling_usd_per_year") : 0),
     note:
       `${o.water_source === "well" ? "A well with a solar pump and a hand pump, a week of treated storage" : "Roof rain only, storing the dry season"} ` +
-      "and a separate fire reserve, treated by slow sand filtration then UV, piped to every home, with a ceramic filter in each as backup.",
+      `and a separate fire reserve, treated by slow sand filtration then ${usPublicSystem ? "chlorine, with UV as backup, as a public water system with a certified operator" : "UV"}, ` +
+      "piped to every home, with a ceramic filter in each as backup.",
   };
+  if (publicSystem && !usPublicSystem)
+    unpriced.push({
+      system: "water",
+      what: "What the law asks of a shared drinking water supply",
+      why: "A supply this size is regulated; only the United States rules (operator, testing, chlorine) are priced.",
+    });
   if (o.water_source === "well" && wellDepthM === null)
     unpriced.push({
       system: "water",
@@ -977,7 +1017,12 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
         ? "pv_installed_usd_per_w_offgrid_diy"
         : "pv_installed_usd_per_w_offgrid_contracted",
     );
-  const batteryUsd = batteryKwh * get("lfp_usd_per_kwh_retail");
+  // A contractor installs the bank at the benchmark's price per kWh, which includes the cabinets,
+  // inverter-chargers, wiring and labour; members buy modules (the DIY array price carries the
+  // inverter-chargers). Either way the modules are what wear out and are replaced.
+  const modulesUsd = batteryKwh * get("lfp_usd_per_kwh_retail");
+  const batteryUsd =
+    o.builder === "owner" ? modulesUsd : batteryKwh * get("battery_installed_usd_per_kwh");
   const hydroUsd = hydroKw * (hydro ? get("hydro_installed_usd_per_kw") : 0);
   // Generator and fuel. The dual-fuel generator is in the spares budget (its input says so); a
   // diesel prime-power set, sized to the average load, is priced only if its price input is filled.
@@ -1006,6 +1051,9 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   // A certified wood stove and its chimney in every home and in the common house.
   const stoves = households + SHARED_STOVES;
   const stovesUsd = stoves * (get("stove_wood_epa_usd") + get("chimney_stove_installed_usd"));
+  // A small heat pump in every home for summer cooling and the mild months. It runs on the summer
+  // surplus of an array sized for December, so it adds no panels; wood carries the dark months.
+  const heatPumpsUsd = households * get("minisplit_usd_per_home");
   // Heat: floor x envelope x heating degree days, burned in certified stoves.
   const heatKwhYear =
     (heatedM2 *
@@ -1050,6 +1098,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       : []),
     q("heat_kwh_year", "Space heat", "kWh/year", heatKwhYear),
     q("wood_stoves", "Wood stoves, one per home and one for the common house", "stoves", stoves),
+    q("heat_pumps", "Small heat pumps for cooling, one per home", "units", households),
     q("firewood_cords", "Firewood", "cords/year", cords),
     q("woodlot_acres", "Woodlot", "acres", woodlotAcres),
   ];
@@ -1068,23 +1117,24 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     capex:
       pvUsd +
       batteryUsd +
-      get("spares_fraction_of_system_cost") * (pvUsd + batteryUsd) +
+      get("spares_fraction_of_system_cost") * (pvUsd + modulesUsd) +
       hydroUsd +
       gensetUsd +
       reserveL * fuelUsdPerL +
       fuelTankUsd +
-      stovesUsd,
+      stovesUsd +
+      heatPumpsUsd,
     opex:
       fuelBoughtLYear * fuelUsdPerL +
       pvKwp * get("pv_om_usd_per_kwdc_year") +
-      batteryUsd / get("lfp_calendar_life_years") +
+      modulesUsd / get("lfp_calendar_life_years") +
       // About 1 kW of inverter-charger per kWp, replaced over its life.
       (pvKwp * get("inverter_usd_per_kw")) / get("inverter_expected_life_years") +
       (hydro ? hydroUsd * get("hydro_om_fraction_capex_per_year") : 0),
     note:
       `Solar sized for the darkest month, a battery for sunless days, and a generator with a week of ${fuel} for longer dark spells` +
       (hydro ? ", with micro-hydro carrying what it can." : ".") +
-      " Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot.",
+      " Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer.",
   };
   if (fuel === "diesel" && gensetUsdPerKw === null)
     unpriced.push({
@@ -1255,6 +1305,24 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       what: "The housing co-operative for the homes, once part of the land is rezoned",
       why: "It is formed only if part of the land is rezoned suburban, which may take years or never come; the research priced only the agrarian co-operative.",
     });
+  } else if (law === "NZ") {
+    // A co-operative company owns the holding: incorporated and registered with the Companies
+    // Office, then an annual return each year. Members settle and become ordinarily resident
+    // before it buys, so it is not an overseas person needing consent. Lawyers are priced once known.
+    const nzdPerUsd = get("fx_nzd_per_usd");
+    const lawyerNzd = maybe("nz_lawyer_fees_nzd");
+    formationUsd = (get("nz_coop_formation_filing_nzd") + (lawyerNzd ?? 0)) / nzdPerUsd;
+    legalYearUsd = get("nz_coop_annual_return_nzd") / nzdPerUsd;
+    entities = 1;
+    entitiesLabel = "Co-operative company";
+    legalNote =
+      "A co-operative company that owns the holding, bound by the charter (research/legal-backups.md): one voting share for each household, a licence to occupy for each home with the buyback in the licence, incorporated and registered with the Companies Office, an annual return each year, and an escrow agent holding the founding capital until the land closes.";
+    if (lawyerNzd === null)
+      unpriced.push({
+        system: "legal",
+        what: "Lawyers' fees for the constitution, the licences and a resource consent",
+        why: "No published schedule or survey of New Zealand lawyers' fees was found.",
+      });
   } else if (law === "AU-NSW") {
     // A non-distributing co-operative owns the land: its rules approved and registered with NSW
     // Fair Trading, then an annual return each year. Lawyers are priced once known.
@@ -1298,7 +1366,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     unpriced.push({
       system: "legal",
       what: "Forming the land trust and cooperative, and their yearly filings",
-      why: `The legal research prices the United States, Uruguay and New South Wales, not this region's law (${c.country}).`,
+      why: `The legal research prices the United States, Uruguay, New Zealand and New South Wales, not this region's law (${c.country}).`,
     });
   if (landPrice === null)
     unpriced.push({
@@ -1550,7 +1618,7 @@ export function usedInputIds(): string[] {
     solar_worst_month_kwh_m2_day: 1,
     temp_mean_c: 8,
     hdd18: 3000,
-    frost_free_months: 6,
+    temp_monthly_c: [-5, -3, 2, 8, 14, 19, 22, 21, 16, 9, 3, -2],
     land_cost_usd_acre: 1000,
   };
   // The parcel unknown (the defaults), or known: a stream, a road and a well depth.
@@ -1568,6 +1636,7 @@ export function usedInputIds(): string[] {
   const laws: SiteClimate[] = [
     climate,
     { ...climate, id: "uy-any", country: "UY" },
+    { ...climate, id: "nz-any", country: "NZ" },
     { ...climate, id: "au-nsw-any", country: "AU" },
   ];
   for (const where of laws)

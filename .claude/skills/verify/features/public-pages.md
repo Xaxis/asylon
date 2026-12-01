@@ -2,7 +2,7 @@
 
 What anyone can read without signing in: the threats, the village and its costs, the path, the charter and the research.
 
-<!-- covers: page:/, page:/join, page:/privacy, page:/research, page:/research/[...slug], page:/threats, page:/threats/[id], page:/village, page:/roadmap, page:/roadmap/phase-0, page:/charter, page:/charter/[doc], api:GET /data/[file], api:GET /terrain/contours.svg -->
+<!-- covers: page:/, page:/join, page:/privacy, page:/research, page:/research/[...slug], page:/threats, page:/threats/[id], page:/village, page:/roadmap, page:/roadmap/phase-0, page:/charter, page:/charter/[doc], page:/decisions, api:GET /data/[file], api:GET /terrain/contours.svg -->
 
 ## Sub-features
 
@@ -10,16 +10,17 @@ What anyone can read without signing in: the threats, the village and its costs,
 - page heads: every inner page's head carries faint contour lines of that same terrain, from `/terrain/contours.svg` (static, built with d3-contour) used as a CSS mask, so the colour follows the theme.
 - threats: 42 threats with odds, severity and what a village can do; one page each.
 - village: the capacity calculator (people 10 to 100, diet, region), an explorable 3D village that redraws for the chosen size (drag to turn), "What the parcel must give" from `parcelSpec()`, system diagram; numbers from `@asylon/model` `plan()`.
-- roadmap: four phases, timeline, gates with sources, and for Phases 2 and 3 the cost of the village at that size in the chosen region.
+- roadmap: four phases, timeline, gates with sources, and for Phases 2 and 3 the cost of the village at that size in the chosen region; then "What it asks of a household": the plan size's capital divided by its households (the model's `households`), set beside the Federal Reserve's 2025 SCF medians (`scf_*` in `data/inputs/economy.json`), with sentences that branch on the comparison.
 - roadmap/phase-0: the printable household checklist.
 - charter: the charter, and `/charter/code-of-conduct`, `/charter/letter-of-intent` (the charter itself is not under `/charter/<doc>`; that is a 404 by design).
 - research: the reader for every `research/**/*.md`, with citations resolved to `research/sources/*.json`.
+- decisions: every main recommendation as last re-examined, from `data/decisions/<track>.json` (one file per research track, merged by `site/lib/decisions.ts`, contract in `data/SCHEMA.md`): a tally by verdict (changed, refined, stands), jump links by area, a card per decision with what changed, and a `<details>` with the reasons, the strongest alternative and what would change it, cited; the sources listed at the foot. `check:data` validates every entry (area, verdict, one to four cited reasons, a cited alternative, `changed` unless it stands, a site path).
 - data: `/data/threats.json` and `/data/sources.json` downloads.
 
 ## How to reach it
 
-- Nav: Threats, Location, Village, Roadmap, Charter, Treasury, Research; footer for Join, Privacy, Phase 0 checklist.
-- URLs: `/`, `/threats`, `/threats/ai-labor-displacement`, `/village`, `/roadmap`, `/roadmap/phase-0`, `/charter`, `/charter/code-of-conduct`, `/research`, `/research/site-redteam`, `/research/village`, `/join`, `/privacy`, `/data/threats.json`.
+- Nav: Threats, Location, Village, Roadmap, Charter, Treasury, Research; footer for Join, Privacy, Phase 0 checklist, Decisions; the Research page's head links to Decisions.
+- URLs: `/`, `/threats`, `/threats/ai-labor-displacement`, `/village`, `/roadmap`, `/roadmap/phase-0`, `/charter`, `/charter/code-of-conduct`, `/research`, `/research/site-redteam`, `/research/village`, `/decisions`, `/join`, `/privacy`, `/data/threats.json`.
 
 ## How to check it
 
@@ -29,9 +30,12 @@ Runtime:
 
 ```sh
 B=http://localhost:4610
-for u in / /threats /threats/ai-labor-displacement /village /roadmap /roadmap/phase-0 /charter /charter/code-of-conduct /research /research/site-redteam /join /privacy; do curl -s -o /dev/null -w "%{http_code} $u\n" $B$u; done
+for u in / /threats /threats/ai-labor-displacement /village /roadmap /roadmap/phase-0 /charter /charter/code-of-conduct /research /research/site-redteam /decisions /join /privacy; do curl -s -o /dev/null -w "%{http_code} $u\n" $B$u; done
 curl -s $B/ | sed 's/<!-- -->//g' | grep -o 'Chosen · [^<]*' | sort -u   # the chosen region on Home
 curl -s $B/roadmap | grep -o 'Growing to 100 takes it to [^(]*' | sort -u   # phase costs from the model
+curl -s $B/roadmap | sed 's/<!-- -->//g' | grep -o 'is about [0-9]* households, so each one[^(]*' | head -1   # one household's share
+curl -s $B/decisions | grep -o 'class="card decision[ "]' | wc -l   # one card per entry in data/decisions/*.json
+for h in $(python3 -c "import json,glob;print(' '.join(sorted({d['link']['href'] for f in glob.glob('data/decisions/*.json') for d in json.load(open(f))})))"); do curl -s -o /dev/null -w "%{http_code} $h\n" $B$h; done   # every decision links to a real page
 curl -s $B/data/threats.json | python3 -c "import json,sys;print(len(json.load(sys.stdin)),'threats')"
 node tools/site/shots.ts --url $B --only /,/village,/roadmap
 node .claude/skills/verify/scripts/scene.mjs $B/ "canvas.hero-canvas.ready" /tmp/hero.png dark
@@ -39,7 +43,7 @@ node .claude/skills/verify/scripts/scene.mjs $B/village "canvas.calc-canvas.read
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B/terrain/contours.svg
 ```
 
-Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure; the download prints `42 threats`; shots prints `"ok":true`.
+Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure and a household share; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats`; shots prints `"ok":true`.
 
 ## Gotchas
 

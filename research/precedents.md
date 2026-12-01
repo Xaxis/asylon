@@ -17,6 +17,12 @@ stays on good terms with its neighbours and the law. The failures are just as co
 title, a founder or funder with unchecked power, a single source of income, rules that let one person
 block everyone, and a closed door that hides abuse.
 
+Two practical lessons were added on a second pass (2026-11-30), when the roadmap was checked against
+how comparable American projects are actually built and paid for. Getting from a founding group to
+the first homes takes years longer than founders expect, and it stalls on people and money more than
+on design. And joining costs about what a house costs, which most families can pay only by selling
+the one they have, so the plan has to say how members pay and keep a way in for those who cannot.
+
 ## How to read the cases
 
 Outcome labels in the data describe persistence, not virtue:
@@ -292,8 +298,12 @@ formed around the idea split in two and built Sættedammen (1968 to 1972) and Sk
 Danish cohousing is mostly owner-occupied, with cooperative and social-housing forms as well
 [@dawiki2026bofaellesskab]. McCamant and Durrett coined the English word "cohousing" in 1985 and
 brought the model to the US, where it typically takes three to five years from first meeting to
-move-in [@cohousingco2026]. This review could not confirm current counts of communities in either
-country.
+move-in [@cohousingco2026]. Heartwood Commons in Tulsa took seven, from the start of development to
+move-in in the late summer of 2024, through the pandemic and rising material prices, and its
+residents "gained and lost future neighbors" along the way [@sharp2025heartwood]. At the end of 2018
+the Cohousing Association of the United States counted 168 established and 144 forming communities,
+averaging 24 homes [@cohousingus2019endings]. This review could not confirm a current count for
+either country.
 
 *Lesson:* private homes around a shared common house give much daily community for a modest
 commitment.
@@ -544,6 +554,112 @@ land through a cooperative [@dewiki2026siebenlinden]. Lammas holds 1000-year lea
 Tristan keeps all land communal and closed to outside buyers [@wikipedia2026tristan]. Debt is the
 cost of buying well: Svanholm still describes its purchase as an "enormous cost" [@kamp2017svanholm].
 
+### From founding circle to first homes
+
+Every source that measures this step says it takes longer than founders expect. The firm that
+brought cohousing to the US puts the usual span at three to five years from first meeting to move-in
+[@cohousingco2026]. A Port Townsend group that acted as its own developer set itself three years from
+its decision to build [@salmon2016quimper]; Heartwood Commons in Tulsa took seven
+[@sharp2025heartwood]. Dancing Rabbit bought its land in 1997, was down to four members by 1998, and
+had 20 only in 2004 [@dancingrabbit2026history]. Lammas needed a three-year campaign to win planning
+permission [@wikipedia2026lammas].
+
+The directory counts point the same way, though they count listings, not outcomes. In June 2015 the
+Cohousing Association of the United States listed 150 established communities (126 complete and 24
+building), 23 groups that owned a site, and 88 forming groups [@cohousingus2015metrics]. At the end of
+2018 it listed 168 established and 144 forming [@cohousingus2019endings]. That is 18 more established
+communities in three and a half years, against 111 groups that were forming or holding land in 2015.
+Even if every new community came from that pipeline, at most about one in six of those groups
+reached the building stage in that time. This is an inference from self-reported listings, not a
+failure rate, but it fits the practitioners' accounts: many groups take far longer than planned, and
+many never build.
+
+What stalls the step is usually money and people, not design. Construction lenders want most of the
+homes committed before they lend: one required 21 of 27 homes committed before it would close, and
+two other projects looked for 75% [@cohousingus2016members]. A cohousing developer quoted there puts
+it plainly: "The bigger challenge tends to be finding enough qualified cohousing buyers ready to put
+their funds into a forming project" [@cohousingus2016members]. Where members act as their own
+developer, their money is at risk long before the loan. The Port Townsend group asked each household
+for 20% of its home's cost, spent it on the land deposit, architects, permits and lawyers, and told
+its members the money was "at risk if we are not able to complete the project"
+[@salmon2016quimper]. Members leave as costs rise and dates slip [@sharp2025heartwood], and each one
+who leaves must be replaced before the lender's threshold is met again. Pledges are not arrivals: the
+Free State Project's 20,000 pledges produced about 6,232 movers in two decades [@wikipedia2026fsp].
+
+For Asylon this means four changes to the roadmap, all now made. It allows three to six years from
+the founding circle to the first ten in residence. Each founding household puts a small, agreed sum
+it may lose into a fund for the checks on land, while its larger capital stays in escrow until the
+checks pass. The test of commitment before building is about three-quarters of the first homes
+committed, with funds or a lender's approval in hand. And the founding circle hires people who have
+done this before.
+
+### Paying for it
+
+Most of what the village costs is its buildings, and most of the buildings are homes. The roadmap
+page shows the capital each phase needs per person, from the capacity model; a household's share is
+of the order of the price of a house.
+
+Set that against what American families hold. In the Federal Reserve's 2025 Survey of Consumer
+Finances, the median family's net worth was $215,900. For homeowners it was $458,900, and for renters
+$10,600. The median homeowner's net housing value, the home minus its mortgage, was $230,000, and the
+median owned home was worth $375,000. Families under 35 had a median net worth of $33,000, and families
+outside metropolitan areas $150,100. Among families with transaction accounts the median balance was
+$8,200 [@fed2026scf]. Three things follow. A typical homeowning family could pay much of its share by
+selling its house, and from little else. A typical renting family, and most young families, could
+not join on their savings at all. And because money arrives as members sell their homes, the build is
+paced by the slowest sale.
+
+How comparable projects are paid for:
+
+- **Members' own money first.** Cohousing groups that develop for themselves pay for land, design
+  and approvals from members' equity, then borrow about 80% of the build on a construction loan the
+  members guarantee [@salmon2016quimper]. Dancing Rabbit bought its land with loans from members,
+  family and friends [@dancingrabbit2026history]. At Earthaven, in the North Carolina mountains,
+  "bank loans aren't usually available", so members use their savings or personal loans, build small,
+  or build over several years, and newcomers can rent before they join [@earthaven2026costs].
+- **Cooperative and community lenders.** The National Cooperative Bank makes mortgages and credit
+  lines to housing cooperatives and serves over 6,100 housing communities, but its page names no
+  rural product [@ncb2026housing]. The resident-owned community movement shows what mission lending
+  can do at village scale. ROC USA and nine partners support 361 resident-owned manufactured home
+  communities in 22 states, with more than 24,500 home sites between them [@rocusa2026fhfa], each run
+  by its own board of residents under a model that ties the loan to training and technical
+  assistance [@rocusa2026about]. No loss or failure figures were found, so this shows reach, not risk.
+- **Share loans are harder than they look.** Fannie Mae buys a loan on a cooperative share only where
+  the cooperative qualifies under section 216, where the area shows "demonstrated market acceptance
+  for the co-op form of ownership" through comparable co-op sales, and where "all units, common areas,
+  and facilities" are complete and the project is not subject to further phasing
+  [@fanniemae2026coopproject]. A first rural cooperative that grows in phases fails at least two of
+  those tests. Members should not count on ordinary share loans. The village should build each
+  cluster complete, and expect to borrow as a cooperative from a mission lender.
+- **Public programs fit only parts of the plan.** USDA's mutual self-help program shows that a group
+  of families can build each other's homes, each family working on 65 percent of the tasks under a
+  supervisor, but it serves very low- and low-income families buying their own homes with
+  income-limited loans [@ecfr2026selfhelp]. Farm Service Agency farm ownership loans reach $600,000
+  direct and $2,558,000 guaranteed as of 2026-11 [@fsa2026farmownership], but an entity qualifies only
+  when members holding at least half of it operate the farm [@ecfr2026fsa764]. A farm run by a few
+  members might use one; the village as a whole could not.
+- **Stewardship keeps people housed.** Among households with mortgages on community land trust
+  ground leases, whose trusts watched for missed payments and stepped in early, 0.56% were in
+  foreclosure at the end of 2009, against 3.31% of prime loans nationally [@thaden2010clt]. The
+  comparison is imperfect (the land trust owners all had low to moderate incomes, and the paper was
+  not peer reviewed), but the practice it describes is what the cooperative should do for its
+  members.
+
+What the plan must therefore say, and the roadmap now asks for: what joining costs a household and
+how it can be paid (equity, a cooperative loan, renting first, hours worked on the build), and what
+each household then pays a month; a way in for households without capital, or the village will be
+only for older homeowners; and a financing plan agreed with a lender before the land is bought.
+
+One warning from the same Port Townsend group deserves its own line. Its members thought they were
+selling houses. They were told instead that "we're not selling houses, because they haven't been
+built yet. We are selling memberships or an interest in an organization that plans to build houses
+... In the financial world, this is called selling a security." The route they used under Washington
+law let them sell memberships only to Washington residents, with an offering memorandum, and the six
+months before they found out "cost lots of time and dollars to straighten out"
+[@salmon2016quimper]. That is one group's account, not a ruling, but it bears directly on Asylon's
+founding fund and escrowed pledges, and on any members' loans that the legal research already flags.
+A securities lawyer has to approve how the founding circle takes money before it takes any.
+
 ### Founders, funders and concentrated power
 
 Where one person or a small circle held unchecked power, the outcome was often bad, and sometimes
@@ -585,6 +701,14 @@ A fair exit is not a weakness. It lets people join without fear, and a community
 free to leave knows that those who stay have chosen to. Asylon should publish its buy-in, its refund
 formula and its expulsion process before the first member joins.
 
+Joining can also be gentler than buying in on the first day. Earthaven lets newcomers rent and pay
+monthly fees before they begin provisional membership [@earthaven2026costs], and Twin Oaks runs
+three-week visitor periods so that the community and the visitor can judge the fit
+[@twinoaks2026faq]. Renting first also opens a way in for a household without capital. A formula is
+not enough on its own: when a member leaves and no one is waiting to buy in, someone has to find the
+money. The charter should say whether the cooperative pays from a reserve, pays over a set time, or
+pays when a new member arrives, so that one departure cannot become a crisis.
+
 ### Deciding together, and handling conflict
 
 Unanimity lets one person hold a village hostage. Earthaven saw it happen [@christian2014governance].
@@ -594,6 +718,20 @@ challenging delegated decisions [@dewiki2026siebenlinden], and a way to split. T
 Hutterites both treat a new settlement as a way to settle conflict [@youngcenter2026amish]
 [@huber2026hutterites]. The 2019 survey's strongest finding points the same way: fair structures,
 not intensity, predict whether members feel their community works [@rubin2019success].
+
+The evidence on which method is best is thin, and this review found no study that compares them on
+outcomes. The case for sociocracy, consent decision-making in linked circles, rests mostly on its
+practitioners. A 2024 peer-reviewed study of one US cohousing community that adopted it found real
+gains in members' voice and less risk of domination, but also new inequalities, and meetings
+residents at first found "so hard" and "a little bit tedious"; it notes that the limited research on
+sociocracy mostly emphasises its positives [@king2024sociocracy]. At the other end, hundreds of
+resident-owned communities run on ordinary cooperative democracy, with elected boards of residents
+and outside training [@rocusa2026fhfa] [@rocusa2026about]. What the evidence does support is the
+structure around any method: rules members can see are fair [@rubin2019success], Ostrom's principles
+[@cox2010design], and a way past one person's block [@christian2014governance]. Asylon's choice of
+consent with a supermajority fallback stands, as one sound option among several rather than a proven
+best. It needs training for every member, and it has to sit inside the cooperative's bylaws, with
+the members' votes those bylaws set as the final backstop.
 
 ### Children: raising them, schooling them, letting them choose
 
@@ -679,19 +817,23 @@ Each rule names the cases that teach it.
 2. **Nest households in clusters of about 10 to 25 within the village.** Each cluster shares
    kitchens and daily work, and the village handles the commons. *Bruderhof house communities,
    Damanhur houses, Amish districts, Dancing Rabbit's kitchens.*
-3. **Secure title to all land and water, and the zoning and permits needed, before taking anyone's
-   money.** Hold buyers' funds in escrow until they are. *Galt's Gulch Chile, Liberstad, Auroville.*
+3. **Check title, water and the rules for the planned homes before any member's capital is spent.**
+   Hold members' capital in escrow until the checks pass, and limit the money at risk to a small,
+   agreed fund that pays for the checks themselves. *Galt's Gulch Chile, Liberstad, Auroville,
+   Quimper Village.*
 4. **Hold the land in a trust that cannot sell it out from under the village, and lease to
    members.** *Dancing Rabbit, Lammas, Sieben Linden, Tristan da Cunha, Christiania.*
 5. **Use a recognised legal route, build only with permits, and keep the records public.**
    *One Planet Development, Lammas, Damanhur's temple, Rajneeshpuram, Liberstad.*
-6. **Publish the buy-in, the trial period and the refund formula before anyone joins.** Members keep
-   their own assets, or have them returned on leaving. *Twin Oaks, Earthaven, Hofer v. Hofer,
-   Bruderhof.*
+6. **Publish the buy-in, the trial period, the refund formula and how a refund is paid before anyone
+   joins.** Members keep their own assets, or have them returned on leaving, and one departure must
+   not become a crisis for the village's cash. *Twin Oaks, Earthaven, Hofer v. Hofer, Bruderhof.*
 7. **Expel only by fair process, with notice, a hearing and an appeal, and use lesser sanctions
    first.** *Lakeside Colony v. Hofer, Ostrom's graduated sanctions.*
-8. **Decide by consent with a supermajority fallback. No one person can block indefinitely.**
-   *Earthaven, Sieben Linden, Svanholm, Rubin and colleagues' survey.*
+8. **Decide by consent with a supermajority fallback. No one person can block indefinitely.** Train
+   every member in the method, and keep it inside the cooperative's bylaws. No method is proven
+   best; fair, written structures are what the evidence supports. *Earthaven, Sieben Linden,
+   Svanholm, Rubin and colleagues' survey, King and Griffin's sociocracy study, ROC USA.*
 9. **Delegate to small elected councils with staggered terms and a clear threshold for members to
    challenge them.** *Dancing Rabbit, Sieben Linden.*
 10. **No founder or funder holds unchecked power.** Use term limits, separate roles and outside
@@ -726,6 +868,18 @@ Each rule names the cases that teach it.
     and a real stake, without demanding total surrender. *Sosis, Kanter, Hutterites, Svanholm.*
 23. **Live there before any crisis.** A refuge is a community that already works, not capacity
     bought in advance. *Vivos, the Survival Condo, Fortitude Ranch, Tristan da Cunha.*
+24. **Expect three to six years from founding circle to first homes, and plan people and money for
+    that span.** *US cohousing, Heartwood Commons, Dancing Rabbit, Lammas, the cohousing directory.*
+25. **Before building, have about three-quarters of the first homes committed, with funds or a
+    lender's approval in hand.** *Cohousing construction lenders, PDX Commons, Takoma Village.*
+26. **Publish what joining costs a household and how it can be paid, and keep a way in for those
+    without capital:** renting first, build hours credited at a published rate, cooperative loans.
+    *The 2025 Survey of Consumer Finances, Earthaven, USDA mutual self-help.*
+27. **Build in clusters that are each complete, so each can be financed and lived in on its own.**
+    *Fannie Mae's co-op project rules, Earthaven's homes built over years.*
+28. **Work with people who have done it before:** a development partner, a lawyer where the land
+    lies, a securities lawyer before any member's money is pooled, and a lender that pairs money with
+    training. *Quimper Village, ROC USA, USDA self-help grantees.*
 
 ## Gaps and limits of this review
 
@@ -734,8 +888,21 @@ Each rule names the cases that teach it.
   given here. For Sosis's papers only the abstracts were read, so this review gives no effect sizes.
 - **No reliable failure rate.** The 90 percent figure is one practitioner's estimate. The FIC
   directory is self-reported and under-records failures. No dataset was found that follows forming
-  communities from start to end.
-- **Missing counts.** Current numbers could not be confirmed for US and Danish cohousing, Dancing
+  communities from start to end; the cohousing directory counts for 2015 and 2018 bound how fast the
+  pipeline moved, not how many groups failed.
+- **Financing not tested with a lender.** No lender was asked whether it would finance a first,
+  phased, rural cooperative on a land trust lease. NCB's and community lenders' terms for such a
+  project are unknown, Fannie Mae's list of states where it buys share loans was not checked, ROC USA
+  publishes no loss figures that were found, and the land trust foreclosure figures come from 2009
+  and an unreviewed working paper. The household wealth figures are national medians from the 2025
+  survey; members' own means will differ.
+- **Timelines are accounts, not data.** The three to seven years from first meeting to move-in comes
+  from a cohousing firm's guidance and individual communities' accounts. No survey of development
+  times was found.
+- **Decision methods.** No study was found that compares consensus, consent and majority voting on
+  outcomes in residential communities.
+- **Missing counts.** Current numbers could not be confirmed for US cohousing (the latest found is
+  for 2018) or Danish cohousing, Dancing
   Rabbit, Findhorn's residents, or Lammas's residents. The Bruderhof figure is an undated estimate,
   and Próspera's population figure has an unclear scope.
 - **Unresolved stories.** What happened to Galt's Gulch Chile's land and investors after 2014 was

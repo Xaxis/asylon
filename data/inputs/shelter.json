@@ -135,10 +135,11 @@
     "high": 8,
     "unit": "m2/person",
     "kind": "design",
-    "note": "Shared unheated storage: the root cellar, the dry-goods pantry, the seed bank, tools, spare parts, fuel, building stock and feed. A design choice: no cohousing or ecovillage survey of storage area could be opened. The food stores alone take about 0.9 m2 a person: the cellar's 0.85 m3 of room per person (cellar_m3_per_person) and a year's 233 kg of staples (store_kg_per_person_year) at a grain's 0.77 kg/L, tripled for shelving, gaps and an aisle as the cellar is, both stacked about 2 m high (0.43 + 0.45 m2). Low 1 is those food stores alone. Value 4 adds the tools, spare parts, fuel and bulk supplies a village far from town keeps; high 8 also roofs its machinery and a winter's hay. 4 m2 is 120 m2 at 30 people and 400 m2 at 100.",
+    "note": "Shared unheated storage: the root cellar, the dry-goods pantry, the seed bank, tools, spare parts, fuel, building stock and feed. A design choice: no cohousing or ecovillage survey of storage area could be opened. The food stores alone take about 0.9 m2 a person: the cellar's 0.85 m3 of room per person (cellar_m3_per_person) and a year's 233 kg of staples (store_kg_per_person_year) at a grain's 0.77 kg/L, tripled for shelving, gaps and an aisle as the cellar is, both stacked about 2 m high (0.43 + 0.45 m2). Low 1 is those food stores alone. Value 4 adds the tools, spare parts, fuel and bulk supplies a village far from town keeps; high 8 also roofs its machinery and a winter's hay. 4 m2 is 120 m2 at 30 people and 400 m2 at 100. The model prices this floor at the same contract rate as the homes, Passive House and fire premiums included, though it is unheated; dry storage, fuel and machinery could sit in post-frame outbuildings, which Fixr put at 20 to 60 USD/ft2 (2022), while the root cellar needs earth-sheltered or below-grade construction. The post-frame rate is build_usd_per_ft2_outbuilding.",
     "sources": [
       "usda1992ah697",
-      "byu2024storage"
+      "byu2024storage",
+      "fixr2022polebarn"
     ],
     "date": "2026-11"
   },
@@ -285,6 +286,50 @@
       "census2026soccontract"
     ],
     "date": "2025"
+  },
+  {
+    "id": "build_usd_per_ft2_outbuilding",
+    "value": 48,
+    "low": 21,
+    "high": 64,
+    "unit": "USD/ft2",
+    "kind": "estimate",
+    "note": "Unheated post-frame (pole barn) building for dry stores, fuel, tools and machinery, contractor-built, labor included. Fixr's pole barn guide (2022-10): post-frame 20 to 60 USD/ft2 with labor (modular 20 to 25), a national average of 72,000 USD for a 1,600 ft2 barn with wood walls (45 USD/ft2), insulated post-frame 25 to 70; foundations are not common with post-frame construction, so a concrete floor costs extra. Brought to 2026 with the BLS producer price index for new warehouse building construction (PCU236221236221), 235.889 in October 2022 and 250.628 in October 2026 (preliminary), a factor of 1.0625: value 45 to 48, low 20 to 21, high 60 to 64. Not for the root cellar, which needs below-grade construction, nor for anything heated.",
+    "sources": [
+      "fixr2022polebarn",
+      "bls2026ppiwarehouse"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "safe_room_usd",
+    "value": 47000,
+    "low": 29000,
+    "high": 75000,
+    "unit": "USD",
+    "kind": "estimate",
+    "note": "One tornado safe room, 14 by 14 ft (196 ft2), in the common house, partly below grade beside the root cellar; a larger village builds one for each safe_room_occupants. At the 5 ft2 per standing or seated occupant FEMA gives for tornado community safe rooms it holds 39 people. FEMA's residential designs (P-320) are for up to 16 occupants; a room for more is a community safe room, which has additional requirements (FEMA P-361 and ICC 500) and needs an engineered design. Low: FEMA's estimate for a 14 by 14 ft P-320 room built with a new home, 18,900 to 25,500 USD basic cost (materials, labor and contingency) plus a tested safe room door assembly at 2,500 to 3,200 (2021 prices), 21,400 at the low end. Value and high: single-use community safe rooms at 150 to 240 USD/ft2 (Construction Specifier, 2017; accepted safe room projects in 2008 averaged 188 USD/ft2). Brought to 2026 with the BLS producer price index for new school building construction (PCU236222236222): 180.413 (2021 average) and 153.850 (2017 average) to 246.556 (October 2026, preliminary), factors 1.367 and 1.603. Low 21,400 x 1.367 = 29,000; value 150 x 1.603 x 196 = 47,000; high 240 x 1.603 x 196 = 75,000. Per occupant at 5 ft2 that is about 750 to 1,900 USD. Partly below grade, the same room is the fallout refuge. Missouri lies wholly in Wind Zone IV.",
+    "sources": [
+      "fema2026saferoomfaq",
+      "ashenhurst2017saferooms",
+      "fema2014p320",
+      "bls2026ppischool",
+      "muext2017saferooms"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "safe_room_occupants",
+    "value": 39,
+    "low": null,
+    "high": null,
+    "unit": "people",
+    "kind": "design",
+    "note": "People one safe room (safe_room_usd, 14 by 14 ft, 196 ft2) holds at the 5 ft2 per standing or seated occupant FEMA gives for tornado community safe rooms: 196 / 5, rounded down. A village of more people builds another room for each 39. A room that must also hold wheelchair users (10 ft2 each) or beds (30 ft2) holds fewer.",
+    "sources": [
+      "fema2026saferoomfaq"
+    ],
+    "date": "2026-11"
   },
   {
     "id": "build_cost_region_factor",

@@ -164,54 +164,62 @@
       ]
     },
     {
-      "id": "au-nsw-new-england",
+      "id": "nz-west-coast",
       "role": "backup",
-      "headline": "The most protective of the three, and the hardest to reach.",
+      "headline": "The best ground for a village of its own, for households that can earn New Zealand residence and live with the fault.",
       "why": [
         {
-          "text": "In the largest nuclear-winter case the paper models, Australia's crop and fish calorie production rises rather than falls.",
-          "sources": ["xia2022si"]
+          "text": "The combined district plan permits one home per 4 ha and up to three minor units per 10 ha clustered by the main house, and a larger cluster is a discretionary consent, not a prohibited one.",
+          "sources": ["ttpp2025ruralzonesdecision"]
         },
         {
-          "text": "Armidale's hospital has a 24-hour emergency department with surgery and maternity.",
-          "sources": ["nswhealth2026armidale"]
+          "text": "About 3,800 mm of rain a year, rising slightly by 2100, and small hydro has run here for a century.",
+          "sources": ["mfe2025nzclimateprojections", "wikipedia2026nzpowerstations"]
+        },
+        {
+          "text": "Residence routes run to age 55 for skilled workers and business investors, and Americans file the most Active Investor Plus applications.",
+          "sources": ["inz2026skilledmigrant", "inz2026businessinvestor", "inz2026aipstats"]
         }
       ],
       "against": [
         {
-          "text": "No investor or retiree visa remains: the investor programme closed on 31 July 2024 and the 405 and 410 retirement visas take no new applicants; the main independent skilled visa needs an invitation before age 45.",
-          "sources": ["homeaffairs2026biip", "homeaffairs2026v405", "homeaffairs2026v410", "homeaffairs2026v189"]
+          "text": "The Alpine Fault has a 75% chance of rupturing in the next 50 years, most likely at magnitude 8 or more, and would cut the passes for a long time.",
+          "sources": ["af82026alpinefault"]
         },
         {
-          "text": "A dwelling needs a lot of 100 to 300 ha in most of the region, unless the lot carries an older dwelling entitlement, and more than one home needs consent.",
-          "sources": ["nswplanning2026lotsize", "walcha2021dcp"]
+          "text": "Severe floods: Westport in 2021, and an insurer stopped writing new Westport policies in December 2025.",
+          "sources": ["wikipedia2026nzfloods2021", "wikipedia2026westportnz"]
         },
         {
-          "text": "The Black Summer fires destroyed homes near Drake and Ebor, and winter rain is projected to fall.",
-          "sources": ["wikipedia2026blacksummer", "nswdcceew2025narclimnenw"]
+          "text": "Rural land of 5 ha or more needs Overseas Investment Office consent until a member is ordinarily resident, and the rural zone rules are still under appeal.",
+          "sources": [
+            "linz2026sensitivelandnz",
+            "linz2026ordinarilyresident",
+            "ttpp2026consentorders"
+          ]
         }
       ],
       "parcel": {
         "search": [
           {
-            "name": "Walcha Shire",
-            "why": "A 100 ha minimum lot, half of Armidale's, and a plan that allows dual occupancies and rural workers' dwellings with consent.",
-            "sources": ["nswplanning2026lotsize", "walcha2021dcp"]
+            "name": "Grey valley terraces (Ahaura, Ngahere, Totara Flat, Ikamatua)",
+            "why": "Farmland inside the plan's one-home-per-4-ha density, about 30 km from Grey Hospital in Greymouth; each parcel still needs a flood and fault check.",
+            "sources": ["ttpp2025ruralzonesdecision", "wikipedia2026wcdhbhospitals"]
           }
         ],
         "conditions": [
           {
-            "text": "A holding at or above the minimum lot, with written advice from the council on how many dwellings consent could allow.",
-            "sources": ["walcha2021dcp"]
+            "text": "Off the fault trace and off active flood fans, with written council advice on how GRUZ-R3 clause 3(i) applies to the title.",
+            "sources": ["ttpp2025ruralzonesdecision", "ttpp2026plan"]
           },
           {
-            "text": "Domestic and stock water by riparian or aquifer right, with the work approval a bore or dam needs.",
-            "sources": ["nswdcceew2026dsrights"]
+            "text": "Bought by members who are already ordinarily resident, or with consent under the Overseas Investment Act.",
+            "sources": ["linz2026ordinarilyresident", "linz2026oiofees"]
           }
         ]
       },
       "next": [
-        "Only for members who already hold, or can earn, Australian residence; it is not a path for the group as a whole."
+        "Only for members who hold or can earn New Zealand residence: a route for chosen households, not the group as a whole."
       ]
     }
   ]

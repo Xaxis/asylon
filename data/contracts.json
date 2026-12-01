@@ -5,11 +5,11 @@
     "purpose": "Admit a member, bind them to the charter by its version and hash, and register a key for later signatures.",
     "parties": [
       "member",
-      "cooperative (or founding LLC before land)"
+      "cooperative"
     ],
     "phase": 0,
     "onchain": {
-      "mechanism": "BIP-322 signature from a single-key identity address over a portal challenge and over a statement naming the charter version and SHA-256 hash; the record is anchored in the register (OpenTimestamps).",
+      "mechanism": "Signature from a single-key P2WPKH identity address over a portal challenge and over a statement naming the charter version and SHA-256 hash: BIP-322 simple (with or without the smp prefix of the Complete BIP), or the older message-signing format where a signer has nothing else; the record, with the signature format and verifier version, is anchored in the register (OpenTimestamps).",
       "policy": null,
       "miniscript": null,
       "enforces": "Nothing about membership. Proves the registered key signed the exact text, and that the record existed by a given block."
@@ -28,30 +28,33 @@
     "failure_modes": [
       "Identity key lost",
       "Identity key stolen",
-      "BIP-322 verifier version mismatch after the 2026 breaking change",
+      "A verifier that cannot read the 2026 BIP-322 format (bip322-js 4.0.1 rejects the smp prefix)",
       "Email account takeover used to sign"
     ],
     "mitigations": [
       "Re-registration through email sign-in plus a live identity check, with a revocation entry",
       "Signatures after a revocation entry are void under the charter",
-      "Pin one verifier version and record it with each signature",
+      "Pin a verifier that reads the Complete format, run the BIP's test vectors before upgrades, and record format and verifier version with each signature",
       "Key-based signatures required for anything involving money"
     ],
     "maturity": "production",
     "tools": [
-      "Sparrow, Coldcard or Ledger (2.6.0+) for BIP-322 signing",
-      "bip322-js (pinned) for verification",
+      "Sparrow 2.5.1+, Ledger app 2.6.0+ or Coldcard Edge for BIP-322; any signer's older message signing for the P2WPKH identity address",
+      "A pinned verifier that reads the smp prefix (@orangecheck/bip322 in the portal; the rust-bitcoin bip322 crate)",
       "OpenTimestamps client"
     ],
     "sources": [
       "bip322",
       "optech2026bip322",
-      "acken2026bip322js",
+      "orangecheck2026bip322",
       "sparrow2026releases",
       "ledger2026btcapp",
       "esign7001",
       "grigg_ricardian",
-      "ots2026client"
+      "ots2026client",
+      "rustbitcoin2026bip322",
+      "acken2026bip322js",
+      "coinkite2026edgehistory"
     ]
   },
   {
@@ -60,11 +63,11 @@
     "purpose": "Collect revocable, all-or-nothing pledges toward a dollar target in an early informal round: nothing moves unless the target is met.",
     "parties": [
       "pledging members",
-      "coordinator (founding LLC)"
+      "coordinator (the cooperative)"
     ],
     "phase": 1,
     "onchain": {
-      "mechanism": "Each pledger creates an output of exactly the pledge amount and signs it SIGHASH_ALL|SIGHASH_ANYONECANPAY against one fixed output (the target amount to the founding LLC's escrow or purchase account), with no change. Anyone can combine pledges; the transaction is valid only once inputs cover the output.",
+      "mechanism": "Each pledger creates an output of exactly the pledge amount and signs it SIGHASH_ALL|SIGHASH_ANYONECANPAY against one fixed output (the target amount to the cooperative's escrow account), with no change. Anyone can combine pledges; the transaction is valid only once inputs cover the output.",
       "policy": "pk(member)",
       "miniscript": "pk(member)",
       "enforces": "All-or-nothing: no pledge moves unless the whole target is funded in one transaction. Pledges remain revocable until then (the pledger can spend the input).",
@@ -90,7 +93,7 @@
     },
     "legal": {
       "document": "Pledge terms (Ricardian)",
-      "clause": "A pledge signed under these terms is a non-binding offer that becomes a contribution only if the combined transaction confirms. Any amount in excess of the target is returned under the escrow terms, not paid as a fee.",
+      "clause": "A pledge signed under these terms is a non-binding offer that becomes a contribution only if the combined transaction confirms. Any amount in excess of the target is returned under the escrow terms, not paid as a fee. Only a member of the Cooperative may pledge, on subscription terms a securities lawyer has approved; a pledge buys a membership on the charter's terms and earns no return.",
       "enforces": "What the contribution buys, the dollar target, and treatment of price moves and excess."
     },
     "records": [
@@ -128,7 +131,7 @@
     "purpose": "Hold each member's contribution toward the land purchase so that no party, the village included, controls it alone, and the member gets it back if the deal does not happen.",
     "parties": [
       "member",
-      "cooperative or founding LLC",
+      "cooperative",
       "independent escrow agent"
     ],
     "phase": 1,
@@ -212,7 +215,7 @@
     ],
     "phase": 1,
     "onchain": {
-      "mechanism": "P2WSH Miniscript: 3-of-5 council; 2-of-5 council after about 180 days unmoved; 2-of-3 recovery after about a year unmoved. Coins are refreshed by self-transfer before 180 days.",
+      "mechanism": "P2WSH Miniscript: 3-of-5 council; 2-of-5 council after about 180 days unmoved; 2-of-3 recovery after about a year unmoved. Coins are refreshed by a quarterly self-transfer signed by a rotating three of the five, which also proves each key still signs.",
       "policy": "or(90@thresh(3,pk(C1),pk(C2),pk(C3),pk(C4),pk(C5)),10@or(7@and(thresh(2,pk(C1d),pk(C2d),pk(C3d),pk(C4d),pk(C5d)),older(25920)),3@and(thresh(2,pk(R1),pk(R2),pk(R3)),older(52560))))",
       "miniscript": "or_d(multi(3,C1,C2,C3,C4,C5),or_i(and_v(v:thresh(2,pkh(R1),a:pkh(R2),a:pkh(R3)),older(52560)),and_v(v:thresh(2,pkh(C1d),a:pkh(C2d),a:pkh(C3d),a:pkh(C4d),a:pkh(C5d)),older(25920))))",
       "enforces": "The spending quorum; survival of the loss of two council keys at no cost and three after a wait; an outside recovery path that opens only if the council stops refreshing.",
@@ -256,27 +259,31 @@
     "failure_modes": [
       "Refresh missed, opening the decay or recovery path",
       "Fee spike at refresh time",
-      "Vendor firmware or RNG bug",
+      "Vendor firmware or RNG bug, or a device tampered with in distribution",
       "Shared coordinator software bug",
       "Signer coerced",
       "Recovery holders collude",
       "Descriptor lost",
-      "Quantum attack on exposed keys"
+      "Quantum attack on exposed keys",
+      "Only three hardware vendors sign these policies in production firmware",
+      "A large spend released in a hurry"
     ],
     "mitigations": [
-      "Portal alerts at 120, 150 and 165 days",
+      "Quarterly refresh by a rotating three signers; portal alerts at 120, 150 and 165 days catch a missed quarter",
       "Refresh early with fee margin",
-      "At most two keys per vendor; dice entropy at seed creation",
-      "Check every PSBT in two coordinators (Liana and Bitcoin Core)",
+      "At most two keys per vendor; devices bought directly from the maker; dice entropy at seed creation",
+      "Check every PSBT in two coordinators (Liana, and Bitcoin Core or Nunchuk) and the portal's browser-side spend checker",
       "Three-person quorum; publish that no one person can spend",
       "Recovery path needs a year of council inactivity",
-      "Descriptor stored with every seed backup",
-      "P2WSH outputs; xpubs kept off public servers"
+      "Descriptor stored with every seed backup; BIP-138 encrypted copy with members",
+      "P2WSH outputs; xpubs kept off public servers",
+      "Test a fourth signer (Specter DIY or Krux) before one is needed",
+      "Resolution in the register first; signing ceremony with a person checking every output"
     ],
     "maturity": "production",
     "tools": [
       "Liana",
-      "Bitcoin Core",
+      "Bitcoin Core or Nunchuk as second coordinator",
       "Ledger, BitBox02, Jade signers"
     ],
     "sources": [
@@ -285,9 +292,14 @@
       "honzik2025timelock",
       "wizardsardine2026signers",
       "coinkite2026entropy",
-      "trm2026liquid",
+      "blockstream2026liquid",
       "nunchuk2025recovery",
-      "bip360"
+      "bip360",
+      "coinkite2026postmortem",
+      "ledger2026implant",
+      "nunchuk2025miniscript",
+      "hwi2026releases",
+      "bip138"
     ]
   },
   {
@@ -338,7 +350,7 @@
     },
     "records": [
       "As treasury",
-      "Annual refresh transaction and drill results"
+      "Six-monthly refresh transaction and annual drill results"
     ],
     "failure_modes": [
       "As treasury",
@@ -512,7 +524,7 @@
     ],
     "phase": 1,
     "onchain": {
-      "mechanism": "Invoices: a unique on-chain address per invoice derived from the operating account descriptor, or a Lightning invoice from the village node; dollars remain an option. Receiving policy is the operating account's.",
+      "mechanism": "Invoices: a unique on-chain address per invoice derived from the operating account descriptor; dollars remain an option; Lightning only once the village runs its own node with a watchtower, or a self-hosted payment server. Receiving policy is the operating account's.",
       "policy": null,
       "miniscript": null,
       "enforces": "Only that a payment reached the village's address."
@@ -527,23 +539,26 @@
     ],
     "failure_modes": [
       "Watch-only xpub on the server leaks payment history",
-      "Lightning node offline or channel failure",
+      "Lightning node offline, channel failure or an unpatched node",
       "Fee spikes make small on-chain payments uneconomic"
     ],
     "mitigations": [
       "Use the operating account only, never treasury or reserve xpubs",
-      "Fall back to on-chain or dollars",
+      "Start on-chain; add Lightning only with a maintained node and watchtower, and fall back to on-chain or dollars",
       "Batch dues quarterly on-chain or use Lightning"
     ],
     "maturity": "production",
     "tools": [
       "Bitcoin Core or an Electrum server (watch-only)",
-      "LND or Core Lightning"
+      "Later: BTCPay Server, LND or Core Lightning, kept patched"
     ],
     "sources": [
       "mempool2026lnstats",
       "lnd2026releases",
-      "mempool2026api"
+      "mempool2026api",
+      "mempool2026lnseries",
+      "cln2026releases",
+      "btcpay2026releases"
     ]
   },
   {
@@ -634,7 +649,7 @@
     ],
     "failure_modes": [
       "Guardian collusion",
-      "Shared software bug (one dominant implementation)",
+      "Shared software bug (one dominant implementation; 0.13.0 fixed guardians silently dropping out of consensus on mainnet)",
       "Majority of guardians offline halts consensus",
       "Custody of members' bitcoin is likely money transmission"
     ],
@@ -656,7 +671,7 @@
       "fedimint2026wallet",
       "fedimint2026releases",
       "tftc2026fedimint",
-      "trm2026liquid",
+      "blockstream2026liquid",
       "cashu2026nuts"
     ]
   },
@@ -670,7 +685,7 @@
     ],
     "phase": 1,
     "onchain": {
-      "mechanism": "Proposal as a Ricardian document; ballots as salted canonical JSON signed with BIP-322 (or email sign-in); tally and resolution as register entries; treasury spends cite the resolution hash and may carry it in an OP_RETURN output.",
+      "mechanism": "Proposal as a Ricardian document; ballots as salted canonical JSON signed with BIP-322 (or email sign-in); tally and resolution as register entries; treasury spends cite the resolution hash, and the register's spend dossier links resolution to txid (no OP_RETURN marker, which would identify the treasury's coins).",
       "policy": null,
       "miniscript": null,
       "enforces": "Nothing about the outcome; timestamps the record."
@@ -715,7 +730,7 @@
     ],
     "phase": 0,
     "onchain": {
-      "mechanism": "Plain-text Ricardian documents identified by SHA-256 after normalization; salted canonical event records as leaves of an RFC 9162-style append-only Merkle log with signed tree heads; daily OpenTimestamps of the root via at least three calendars, proofs upgraded after confirmation.",
+      "mechanism": "Plain-text Ricardian documents identified by SHA-256 after normalization; salted canonical event records as leaves of an RFC 9162-style append-only Merkle log with signed tree heads; daily OpenTimestamps of the root via calendars run by three operators, proofs upgraded after confirmation; each quarter the chained root also goes in an OP_RETURN of a small operating-account transaction.",
       "policy": null,
       "miniscript": null,
       "enforces": "That each root, and every record under it, existed by a given block and has not been altered or removed without breaking later roots."
@@ -733,19 +748,19 @@
     ],
     "failure_modes": [
       "Server compromise",
-      "Calendar outage",
+      "Calendar outage, or calendars slowed by a fee spike (they run on small donated balances)",
       "Loss of the portal",
       "Guessable low-entropy records"
     ],
     "mitigations": [
       "Published roots and members' copies detect rewriting",
-      "Several calendars; upgraded proofs need none",
+      "Several calendars; upgraded proofs need none; quarterly self-anchor needs no calendar",
       "Any member's copy rebuilds it",
       "Random salt in every record"
     ],
     "maturity": "production",
     "tools": [
-      "OpenTimestamps client or JavaScript library",
+      "OpenTimestamps calendar protocol from the portal; Python client 0.8.0+ to upgrade and verify",
       "Merkle log library",
       "Git"
     ],
@@ -754,7 +769,13 @@
       "ietf2021rfc9162",
       "ots2026client",
       "ots2026calendars",
-      "esign7001"
+      "esign7001",
+      "ots2026python",
+      "otsjs2021npm",
+      "ots2026alice",
+      "ots2026bob",
+      "ots2026finney",
+      "ots2026catallaxy"
     ]
   },
   {

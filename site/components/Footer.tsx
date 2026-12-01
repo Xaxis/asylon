@@ -52,6 +52,9 @@ export function Footer() {
             <Link href="/research">Research and data</Link>
           </li>
           <li>
+            <Link href="/decisions">Decisions, argued again</Link>
+          </li>
+          <li>
             <Link href="/join">Join</Link>
           </li>
           <li>

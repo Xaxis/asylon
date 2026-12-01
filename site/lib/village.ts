@@ -53,6 +53,10 @@ export const INPUT_LABELS: Record<string, string> = {
   loss_planting_margin_fraction: "Extra planted for losses and bad years",
   spares_fraction_of_system_cost: "Spare parts for the power system",
   land_per_person_acres_plant_dairy_eggs: "Cropland per person",
+  battery_installed_usd_per_kwh: "Battery bank installed, per kWh",
+  build_usd_per_ft2_outbuilding: "Post-frame stores per square foot",
+  safe_room_usd: "Storm and fallout safe room",
+  minisplit_usd_per_home: "Heat pump per home",
 };
 
 /** "floor_m2_private_per_person" to "floor m2 private per person", for ids with no plain name. */

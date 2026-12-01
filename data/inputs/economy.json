@@ -1044,5 +1044,57 @@
       "insureon2026property"
     ],
     "date": "2026-03"
+  },
+  {
+    "id": "scf_median_net_worth_usd",
+    "value": 215900,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "measured",
+    "sources": [
+      "fed2026scf"
+    ],
+    "date": "2025",
+    "note": "Federal Reserve, 2025 Survey of Consumer Finances, in 2025 dollars (released 2026-10, Tables 2 and 3). Median net worth of all US families; the mean, 1,241,500, is pulled up by the richest."
+  },
+  {
+    "id": "scf_median_net_worth_owner_usd",
+    "value": 458900,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "measured",
+    "sources": [
+      "fed2026scf"
+    ],
+    "date": "2025",
+    "note": "Federal Reserve, 2025 Survey of Consumer Finances, in 2025 dollars (released 2026-10, Tables 2 and 3). Median net worth of families that own their home."
+  },
+  {
+    "id": "scf_median_net_worth_renter_usd",
+    "value": 10600,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "measured",
+    "sources": [
+      "fed2026scf"
+    ],
+    "date": "2025",
+    "note": "Federal Reserve, 2025 Survey of Consumer Finances, in 2025 dollars (released 2026-10, Tables 2 and 3). Median net worth of families that rent or otherwise do not own their home."
+  },
+  {
+    "id": "scf_median_owner_net_housing_usd",
+    "value": 230000,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "measured",
+    "sources": [
+      "fed2026scf"
+    ],
+    "date": "2025",
+    "note": "Federal Reserve, 2025 Survey of Consumer Finances, in 2025 dollars (released 2026-10, Tables 2 and 3). Median net housing value (home value less the debt secured on it) of families that own their home: what a typical owner would take from selling."
   }
 ]
