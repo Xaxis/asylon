@@ -2,8 +2,8 @@ import { TOP_PLACES } from "@asylon/model";
 import Link from "next/link";
 import { Cites } from "@/components/Cites";
 import { type Choice, choice } from "@/lib/choice";
-import { GROUPS } from "@/lib/location";
-import { inSentence, numberWord } from "@/lib/text";
+import { GROUPS, siteData } from "@/lib/location";
+import { inSentence, listText, numberWord } from "@/lib/text";
 
 type Chosen = Choice["regions"][number];
 
@@ -22,13 +22,33 @@ function LandLine({ c, people }: { c: Chosen; people: number }) {
   );
 }
 
-function Region({ c, people, variants }: { c: Chosen; people: number; variants: number }) {
+function RuleLine({ c, all }: { c: Chosen; all: Choice }) {
+  if (c.role === "primary")
+    return (
+      <li>
+        The safest of the {all.reachable} regions every founding household can reach, and in the top{" "}
+        {numberWord(TOP_PLACES)} on protection under {c.topFive} of the {all.variants} ways of
+        weighing it <a href="#robust">tested below</a>.
+      </li>
+    );
+  return (
+    <li>
+      A backup for a way the first choice could fail, not the next by rank. On protection it is{" "}
+      {c.protectionPlace} of {all.scored};{" "}
+      {c.reaches
+        ? "every founding household could live and own land there."
+        : "not every founding household could live or own land there."}
+    </li>
+  );
+}
+
+function Region({ c, people, all }: { c: Chosen; people: number; all: Choice }) {
   const primary = c.role === "primary";
   return (
     <article className={`card choice ${primary ? "primary" : "backup"}`}>
       <p className="eyebrow">
-        {primary ? "Chosen" : "Backup"} · {GROUPS[c.region.group]} · overall{" "}
-        {c.region.overall.toFixed(1)}
+        {primary ? "Chosen" : "Backup"} · {GROUPS[c.region.group]} · protection{" "}
+        {c.region.resilience.toFixed(1)}
       </p>
       <h3>
         <Link href={`/location/${c.id}`}>{c.region.name}</Link>
@@ -38,10 +58,7 @@ function Region({ c, people, variants }: { c: Chosen; people: number; variants: 
         <div>
           <h4>Why</h4>
           <ul>
-            <li>
-              In the top {numberWord(TOP_PLACES)} under {c.topFive} of the {variants} ways of
-              weighting <a href="#robust">tested below</a>.
-            </li>
+            <RuleLine c={c} all={all} />
             {c.why.map((w) => (
               <li key={w.text}>
                 {w.text}
@@ -133,24 +150,36 @@ export function ChoiceSection() {
   const ch = choice();
   const [primary, ...backups] = ch.regions;
   if (!primary) return null;
+  const data = siteData();
+  const name = (id: string) => data.regions.find((x) => x.id === id)?.name ?? id;
+  const runnersUp = ch.rulePick.backups.map(name);
+  const earlier = name(data.choices.balanced.primary);
   return (
     <section className="section" aria-labelledby="choice">
       <div className="wrap stack stack-5">
         <div className="prose">
           <h2 id="choice">The choice</h2>
           <p>
-            Decided {ch.decided}, by a rule written down before the last corrections came in: the
-            region that stays in the top {numberWord(TOP_PLACES)} under the most of the assumptions{" "}
-            <a href="#robust">tested below</a>, then backups from other countries, so that a backup
-            does not fail for the same national reasons as the first choice. The first choice is
-            where a village can be built now; the backups are where the plan goes if what threatens
-            the first one is national.
+            Decided {ch.decided}, after a{" "}
+            <Link href="/research/sites/primary-review">review of the rule itself</Link>. The
+            project aims to be as safe as practical, so practicality now decides whether a place is
+            open to the whole founding group, not how safe it counts as. The first choice is the
+            safest of the {ch.reachable} regions where members of any nationality can live and own
+            land and a village is lawful, and it has to stay in the top {numberWord(TOP_PLACES)} on
+            protection across the ways of weighing it <a href="#robust">tested below</a>. The
+            backups are named for the ways the first choice could fail, each in another country so
+            that it does not fail for the same national reasons.
+          </p>
+          <p>
+            By rank alone, the rule's next two would be {listText(runnersUp)}. The earlier rule,
+            which counted practicality equal to protection, picked {earlier}; the review sets out
+            the case for it.
           </p>
         </div>
-        <Region c={primary} people={ch.people} variants={ch.variants} />
+        <Region c={primary} people={ch.people} all={ch} />
         <div className="grid grid-2">
           {backups.map((c) => (
-            <Region key={c.id} c={c} people={ch.people} variants={ch.variants} />
+            <Region key={c.id} c={c} people={ch.people} all={ch} />
           ))}
         </div>
         <p>

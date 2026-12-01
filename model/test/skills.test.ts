@@ -149,10 +149,16 @@ test("a certified water operator appears only once the supply is a public water 
     },
   });
   assert.deepEqual(counts(row(high, "water-treatment")), [null, null, null]);
-  // The rule opened is Missouri's: elsewhere a public system is flagged but not counted.
-  const elsewhere = matrix({ ctx: { ...CTX, region: { id: "no-test", country: "NO" } } });
-  assert.deepEqual(counts(row(elsewhere, "water-treatment")), [null, null, null]);
-  assert.match(row(elsewhere, "water-treatment").cells[1]?.note ?? "", /Missouri's/);
+  // The rule opened is Missouri's: elsewhere the skill is not counted, and says why, rather than
+  // counted by another place's law.
+  const elsewhere = row(
+    matrix({ ctx: { ...CTX, region: { id: "no-test", country: "NO" } } }),
+    "water-treatment",
+  );
+  assert.deepEqual(counts(elsewhere), [null, null, null]);
+  assert.equal(elsewhere.basis, "not-counted");
+  assert.equal(elsewhere.level, null);
+  assert.match(elsewhere.text, /Missouri's rule.*has not been read yet/);
 });
 
 test("a skill is first needed in its group's phase, an earlier one it names, or where the plan first counts it", () => {

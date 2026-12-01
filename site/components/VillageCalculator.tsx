@@ -14,6 +14,7 @@ import { TableScroll } from "@/components/TableScroll";
 import { VillageCanvas } from "@/components/VillageCanvas";
 import { usd } from "@/lib/format";
 import { parcelValue } from "@/lib/parcel-format";
+import { pricesNote } from "@/lib/regional";
 import type { Ground } from "@/lib/terrain";
 
 const SYSTEM_LABEL: Record<string, string> = {
@@ -176,6 +177,7 @@ export function VillageCalculator({
               </option>
             ))}
           </select>
+          <p className="facts-note">{pricesNote(climate.regional)}</p>
         </div>
       </div>
 

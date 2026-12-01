@@ -8,7 +8,6 @@ import {
   type Range,
   type Unpriced,
 } from "@asylon/model";
-import { siteData } from "./location";
 import { readJson } from "./repo";
 import { roadmap } from "./roadmap";
 import { villageData } from "./village";
@@ -97,14 +96,14 @@ export function moneyPath(): MoneyPath {
       at_risk: m.at_risk && f.at_risk ? { most: m.at_risk, fewest: f.at_risk } : null,
     };
   }
-  const site = siteData();
   cached = {
     steps: file.steps,
     terms: file.terms,
     circle,
     first: most.first,
     village: most.village,
-    region: site.regions.find((g) => g.id === site.choice.primary)?.name ?? v.region.name,
+    // The region the plan's numbers were computed for, which is not always the chosen one.
+    region: v.region.name,
     phases: Object.fromEntries(r.phases.map((p) => [p.id, { label: p.label, title: p.title }])),
     figures,
     unpriced: most.unpriced,

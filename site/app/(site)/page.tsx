@@ -120,7 +120,8 @@ export default function Home() {
                   <span className="answer-q">Where</span>
                   <span className="answer-a">{primary.region.name}</span>
                   <span className="answer-note">
-                    Rank {primary.region.rank} of {data.regions.length} regions scored, with{" "}
+                    The safest of the {data.regions.filter((r) => r.reaches).length} regions, of{" "}
+                    {data.regions.length} scored, that every founding household can reach, with{" "}
                     {backups.length} backups in other countries.{" "}
                     <span className="answer-go">Why there</span>
                   </span>
@@ -226,8 +227,9 @@ export default function Home() {
               <h2 id="where">Where</h2>
               <p>
                 {data.regions.length} regions in {countries} countries, scored on protection and on
-                whether ordinary people can actually settle there. The first village goes where it
-                can be built now; two backups abroad are chosen to fail for different reasons.
+                whether ordinary people can actually settle there. The first village goes to the
+                safest place the whole founding group can lawfully reach; two backups in other
+                countries cover the ways it could fail.
               </p>
             </div>
             <ol className="leaders stacked">
@@ -243,7 +245,8 @@ export default function Home() {
                     <h3>{c.region.name}</h3>
                     <p>{c.headline}</p>
                     <p className="muted">
-                      Rank {c.region.rank} · overall {c.region.overall.toFixed(1)}
+                      Protection {c.region.resilience.toFixed(1)} · practicality{" "}
+                      {c.region.feasibility.toFixed(1)}
                     </p>
                   </Link>
                 </li>

@@ -51,8 +51,9 @@ export default function SummaryPage() {
               <strong>
                 {primary.region.name}, {primary.region.country}.
               </strong>{" "}
-              {primary.headline} It finished in the top five under {primary.topFive} of the{" "}
-              {c.variants} ways of weighting the criteria.
+              {primary.headline} It is the safest of the {c.reachable} regions where members of any
+              nationality can live and own land and a village is lawful, in the top five on
+              protection under {primary.topFive} of the {c.variants} ways of weighing it.
             </p>
             <ul>
               {primary.why.slice(0, 3).map((w) => (
@@ -63,7 +64,8 @@ export default function SummaryPage() {
               ))}
             </ul>
             <p>
-              Two backups, each in another country, so that they do not fail for the same reasons:
+              Two backups, each named for a way the first choice could fail and each in another
+              country, so that they do not fail for the same reasons:
             </p>
             <ul>
               {backups.map((b) => (

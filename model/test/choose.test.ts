@@ -2,13 +2,26 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { chooseUnder, type RegionToRank, weightsUnder } from "../src/choose.ts";
+import {
+  chooseUnder,
+  REACH_FLOORS,
+  type RegionToRank,
+  reaches,
+  weightsUnder,
+} from "../src/choose.ts";
 import { DEFAULT_ASSUMPTIONS, type ThreatForWeights } from "../src/scoring.ts";
 
 const DATA = join(import.meta.dirname, "..", "..", "data");
+type Choice = { primary: string; backups: string[] };
 const sites = JSON.parse(readFileSync(join(DATA, "derived", "sites.json"), "utf8")) as {
-  choice: { primary: string; backups: string[] };
-  regions: (RegionToRank & { rank: number; variant_ranks: (number | null)[] })[];
+  choice: Choice;
+  choices: { balanced: Choice; protection: Choice };
+  regions: (RegionToRank & {
+    rank: number;
+    variant_ranks: (number | null)[];
+    protection_rank: number | null;
+    protection_variant_ranks: (number | null)[];
+  })[];
 };
 const threats = readdirSync(join(DATA, "threats"))
   .filter((f) => f.endsWith(".json"))
@@ -19,15 +32,55 @@ const regions: RegionToRank[] = sites.regions.map(({ id, country, scores }) => (
   scores,
 }));
 
-test("with no settings it reproduces the published ranking, variants and choice", () => {
+test("with no settings it reproduces the published ranking, variants and both rules' picks", () => {
   const r = chooseUnder(regions, threats);
   const published = new Map(sites.regions.map((x) => [x.id, x]));
   for (const x of r.ranked) {
-    assert.equal(x.rank, published.get(x.id)?.rank, `${x.id} rank`);
-    assert.deepEqual(x.variant_ranks, published.get(x.id)?.variant_ranks, `${x.id} variants`);
+    const p = published.get(x.id);
+    assert.equal(x.rank, p?.rank, `${x.id} rank`);
+    assert.deepEqual(x.variant_ranks, p?.variant_ranks, `${x.id} variants`);
+    assert.equal(x.protection_rank, p?.protection_rank, `${x.id} protection rank`);
+    assert.deepEqual(
+      x.protection_variant_ranks,
+      p?.protection_variant_ranks,
+      `${x.id} protection variants`,
+    );
   }
-  assert.deepEqual(r.choice, sites.choice);
+  assert.equal(r.rule, "protection");
+  assert.deepEqual(r.choices, sites.choices);
+  // The published decision keeps the rule's primary; its backups are the write-up's.
+  assert.equal(r.choice.primary, sites.choice.primary);
   assert.deepEqual(r.assumptions, DEFAULT_ASSUMPTIONS);
+});
+
+test("the protection rule ranks only regions every household can reach, safest first", () => {
+  const r = chooseUnder(regions, threats);
+  const open = r.ranked.filter((x) => x.reaches);
+  assert.ok(open.length > 5 && open.length < r.ranked.length);
+  for (const x of r.ranked) {
+    const scores = regions.find((y) => y.id === x.id)?.scores ?? {};
+    assert.equal(x.reaches, reaches(scores, REACH_FLOORS), x.id);
+  }
+  const byRank = open.sort((a, b) => (a.protection_rank ?? 0) - (b.protection_rank ?? 0));
+  for (let i = 1; i < byRank.length; i++)
+    assert.ok((byRank[i - 1]?.resilience ?? 0) >= (byRank[i]?.resilience ?? 0), "protection order");
+  // The best protected region of all fails a floor, so the rule cannot pick it.
+  const safest = [...r.ranked].sort((a, b) => b.resilience - a.resilience)[0];
+  assert.equal(safest?.reaches, false);
+  assert.notEqual(r.choices.protection.primary, safest?.id);
+});
+
+test("choosing the balanced rule, or lowering a floor, changes the pick", () => {
+  const balanced = chooseUnder(regions, threats, { rule: "balanced" });
+  assert.equal(balanced.choice.primary, sites.choices.balanced.primary);
+  assert.notEqual(balanced.choice.primary, sites.choices.protection.primary);
+  const lower = chooseUnder(regions, threats, {
+    floors: { residency: 0, foreign_land: 0, density_legal: 0 },
+  });
+  assert.ok(
+    lower.ranked.filter((x) => x.reaches).length >
+      chooseUnder(regions, threats).ranked.filter((x) => x.reaches).length,
+  );
 });
 
 test("an excluded region is ranked but never chosen, and the rule picks again", () => {

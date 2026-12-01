@@ -1,6 +1,7 @@
 {
   "kind": "design",
   "decided": "2026-11-30",
+  "written_for": { "country": "US", "place": "the United States and Missouri" },
   "note": "How to check, on a site visit or before an offer, each threshold that model/src/parcel.ts computes from the village plan. The thresholds and the region's measured facts (data/derived/parcel-facts.json) are filled in by the site; this file holds only the methods and why each matters. Ids match ParcelNeedId.",
   "checks": [
     {

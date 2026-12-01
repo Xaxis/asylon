@@ -1,108 +1,14 @@
 {
   "kind": "design",
-  "decided": "2026-11-30",
+  "decided": "2026-12-01",
   "computed_by": null,
-  "note": "Which regions were chosen, why, what argues against each, and what a parcel there must have. The regions themselves are picked by the rule in model/src/sites.ts (chooseSites), fixed before the last data corrections came in: the primary is the region in the top five under the most of the ranking variants, and each backup is the next from a country not yet chosen, so that a backup does not fail for the same national reasons. The site refuses to build if this file names other regions than the rule picks. Parcel sizes are not typed here: the site reads them from the capacity model for the planned size.",
+  "note": "Which regions were chosen, why, what argues against each, and what a parcel there must have. The primary is picked by the published rule in model/src/choose.ts (since 2026-12-01, research/sites/primary-review.md): among the regions every founding household can reach (residency, land ownership and a lawful cluster each at or above its floor), the one in the top five on protection under the most of the protection weightings. The site refuses to build if this file names another primary. The backups are named here by research judgment, for the ways the primary could fail, each in another country so that it does not fail for the same national reasons; the rule's own runners-up are shown beside them. Parcel sizes are not typed here: the site reads them from the capacity model for the planned size.",
   "plan_people": 30,
   "regions": [
     {
-      "id": "us-mo-ozarks",
-      "role": "primary",
-      "headline": "Build first where a village can actually be built, and run, now.",
-      "why": [
-        {
-          "text": "Missouri law puts county codes and zoning behind a public vote: a second or third class county may adopt a plan, or zone for density and land use, only after a vote of its residents, and a county with no building code by August 2001 needs voter approval to adopt one. Ozark and Douglas are third class counties, which cannot adopt a building code, and the State Auditor's reports on both name no planning, zoning or building office; each clerk's written answer is still the first step.",
-          "sources": ["morev2026buildingcode", "morev2026zoning", "morev2026countyzoning", "moauditor2023ozarkco", "moauditor2020douglasco", "morev2026bldgcodeclasses"]
-        },
-        {
-          "text": "Water rules are light: only a user able to draw 100,000 gallons a day or more must register, and dams of 35 feet or less sit outside the state's dam safety rules.",
-          "sources": ["morev2026majorwater", "morev2026majorwaterreg", "morev2026dams"]
-        },
-        {
-          "text": "A living precedent: East Wind, founded in Ozark County in 1974, grew past 30 members and still operates.",
-          "sources": ["eastwind2026history"]
-        },
-        {
-          "text": "Founders who are United States citizens need no visa or investor programme, and Missouri's limits and state review on buying farmland apply only to aliens and foreign businesses.",
-          "sources": ["morev2026foreignag"]
-        }
-      ],
-      "against": [
-        {
-          "text": "Its deepest weaknesses are national, and no parcel fixes them: in the largest nuclear-winter case the United States loses almost all of its modelled crop and fish calories.",
-          "sources": ["xia2022si"]
-        },
-        {
-          "text": "The World Bank's estimate of political stability in the United States fell from 2024 to 2025.",
-          "sources": ["worldbank2026wgi"]
-        },
-        {
-          "text": "Much of its practical lead is citizenship, not place: a founding member who is not American would need an employer, family or an investment of US$800,000 or more to settle in the United States.",
-          "sources": ["lii2026usc1153"]
-        },
-        {
-          "text": "The New Madrid zone, about 250 km east, has produced several magnitude 7 to 8 earthquakes in 4,500 years; in 2009 the USGS put the chance of an earthquake like one of the 1811-12 shocks within 50 years at about 7 to 10%.",
-          "sources": ["frankel2009newmadrid"]
-        },
-        {
-          "text": "Ice storms rate Relatively High in Ozark County and Relatively Moderate in Douglas County, and severe storms account for nearly all disaster declarations: since fiscal 2010, COVID aside, 11 major declarations name Ozark County and 9 name Douglas, and 11 of the 12 that name either list flooding.",
-          "sources": ["fema2025nri", "fema2026declarations"]
-        },
-        {
-          "text": "This is karst: surface water drains into sinkholes and solution channels, so sewage that enters the aquifer can reach a spring miles away, and droughts are projected to grow more intense.",
-          "sources": ["usgs1997ha730d", "modnr2026sinkholes", "noaa2025mo"]
-        }
-      ],
-      "parcel": {
-        "search": [
-          {
-            "name": "the Bryant Creek and North Fork valleys, Ozark County",
-            "why": "Spring-fed creeks beside the East Wind precedent.",
-            "sources": ["eastwind2026history", "wiki2026sycamore"]
-          },
-          {
-            "name": "Ava and southern Douglas County",
-            "why": "Cheap land around a small town.",
-            "sources": ["redfin2026ozarks", "census2024citypop"]
-          }
-        ],
-        "conditions": [
-          {
-            "text": "A ridge or bench above the hollow floors, outside mapped flood zones, with access that does not depend on a single low-water crossing.",
-            "sources": ["fema2026declarations"]
-          },
-          {
-            "text": "A spring or creek with a measured dry-season flow, a cased well as a backup, and setbacks from sinkholes and losing streams.",
-            "sources": ["wiki2026ozarks", "usgs1997ha730d", "modnr2026sinkholes", "noaa2025mo"]
-          },
-          {
-            "text": "A water system designed from the start to meet the public water system rules that apply from 15 service connections or 25 people.",
-            "sources": ["epa2026publicwater", "morev2026publicwater"]
-          },
-          {
-            "text": "Where a spring gives steady flow, low-head hydro of the kind the old mills used, with any dam kept under 35 feet.",
-            "sources": ["doe2006lowpowerhydro", "wiki2026sycamore", "morev2026dams"]
-          },
-          {
-            "text": "Ground for gardens in the creek bottoms or built up on the benches: the upland soil is thin and poor over limestone, dolomite and chert.",
-            "sources": ["wiki2026ozarks"]
-          },
-          {
-            "text": "A tornado shelter, trees cleared back from buildings and lines, and heat that works for a week without the grid through an ice storm.",
-            "sources": ["fema2025nri"]
-          }
-        ]
-      },
-      "next": [
-        "Confirm with each county clerk, in writing, that no zoning or building code applies to the parcels on the shortlist.",
-        "Measure dry-season spring and creek flow on each shortlisted parcel in late summer before an offer.",
-        "Have a Missouri lawyer review the land trust and cooperative structure in the charter."
-      ]
-    },
-    {
       "id": "uy-sierras",
-      "role": "backup",
-      "headline": "The second village: chosen to fail for different reasons than the first.",
+      "role": "primary",
+      "headline": "The first village: the safest place every founding household can reach, if Lavalleja will let a co-operative cluster its homes.",
       "why": [
         {
           "text": "Permanent residence for a foreigner who means to settle and shows means of living: a job offer, registered self-employment, or for a retiree or rentier an income sufficient for upkeep, with no fixed minimum.",
@@ -240,6 +146,100 @@
       "next": [
         "Only for members who hold or can earn New Zealand residence: a route for chosen households, not the group as a whole.",
         "Count the committed founding households that could win New Zealand residence on their own. If nearly all can, the West Coast's stronger protection argues for it to lead."
+      ]
+    },
+    {
+      "id": "us-mo-ozarks",
+      "role": "backup",
+      "headline": "The fallback if Uruguay's law fails, and where American households can start now.",
+      "why": [
+        {
+          "text": "Missouri law puts county codes and zoning behind a public vote: a second or third class county may adopt a plan, or zone for density and land use, only after a vote of its residents, and a county with no building code by August 2001 needs voter approval to adopt one. Ozark and Douglas are third class counties, which cannot adopt a building code, and the State Auditor's reports on both name no planning, zoning or building office; each clerk's written answer is still the first step.",
+          "sources": ["morev2026buildingcode", "morev2026zoning", "morev2026countyzoning", "moauditor2023ozarkco", "moauditor2020douglasco", "morev2026bldgcodeclasses"]
+        },
+        {
+          "text": "Water rules are light: only a user able to draw 100,000 gallons a day or more must register, and dams of 35 feet or less sit outside the state's dam safety rules.",
+          "sources": ["morev2026majorwater", "morev2026majorwaterreg", "morev2026dams"]
+        },
+        {
+          "text": "A living precedent: East Wind, founded in Ozark County in 1974, grew past 30 members and still operates.",
+          "sources": ["eastwind2026history"]
+        },
+        {
+          "text": "Founders who are United States citizens need no visa or investor programme, and Missouri's limits and state review on buying farmland apply only to aliens and foreign businesses.",
+          "sources": ["morev2026foreignag"]
+        }
+      ],
+      "against": [
+        {
+          "text": "Its deepest weaknesses are national, and no parcel fixes them: in the largest nuclear-winter case the United States loses almost all of its modelled crop and fish calories.",
+          "sources": ["xia2022si"]
+        },
+        {
+          "text": "The World Bank's estimate of political stability in the United States fell from 2024 to 2025.",
+          "sources": ["worldbank2026wgi"]
+        },
+        {
+          "text": "Much of its practical lead is citizenship, not place: a founding member who is not American would need an employer, family or an investment of US$800,000 or more to settle in the United States.",
+          "sources": ["lii2026usc1153"]
+        },
+        {
+          "text": "The New Madrid zone, about 250 km east, has produced several magnitude 7 to 8 earthquakes in 4,500 years; in 2009 the USGS put the chance of an earthquake like one of the 1811-12 shocks within 50 years at about 7 to 10%.",
+          "sources": ["frankel2009newmadrid"]
+        },
+        {
+          "text": "Ice storms rate Relatively High in Ozark County and Relatively Moderate in Douglas County, and severe storms account for nearly all disaster declarations: since fiscal 2010, COVID aside, 11 major declarations name Ozark County and 9 name Douglas, and 11 of the 12 that name either list flooding.",
+          "sources": ["fema2025nri", "fema2026declarations"]
+        },
+        {
+          "text": "This is karst: surface water drains into sinkholes and solution channels, so sewage that enters the aquifer can reach a spring miles away, and droughts are projected to grow more intense.",
+          "sources": ["usgs1997ha730d", "modnr2026sinkholes", "noaa2025mo"]
+        }
+      ],
+      "parcel": {
+        "search": [
+          {
+            "name": "the Bryant Creek and North Fork valleys, Ozark County",
+            "why": "Spring-fed creeks beside the East Wind precedent.",
+            "sources": ["eastwind2026history", "wiki2026sycamore"]
+          },
+          {
+            "name": "Ava and southern Douglas County",
+            "why": "Cheap land around a small town.",
+            "sources": ["redfin2026ozarks", "census2024citypop"]
+          }
+        ],
+        "conditions": [
+          {
+            "text": "A ridge or bench above the hollow floors, outside mapped flood zones, with access that does not depend on a single low-water crossing.",
+            "sources": ["fema2026declarations"]
+          },
+          {
+            "text": "A spring or creek with a measured dry-season flow, a cased well as a backup, and setbacks from sinkholes and losing streams.",
+            "sources": ["wiki2026ozarks", "usgs1997ha730d", "modnr2026sinkholes", "noaa2025mo"]
+          },
+          {
+            "text": "A water system designed from the start to meet the public water system rules that apply from 15 service connections or 25 people.",
+            "sources": ["epa2026publicwater", "morev2026publicwater"]
+          },
+          {
+            "text": "Where a spring gives steady flow, low-head hydro of the kind the old mills used, with any dam kept under 35 feet.",
+            "sources": ["doe2006lowpowerhydro", "wiki2026sycamore", "morev2026dams"]
+          },
+          {
+            "text": "Ground for gardens in the creek bottoms or built up on the benches: the upland soil is thin and poor over limestone, dolomite and chert.",
+            "sources": ["wiki2026ozarks"]
+          },
+          {
+            "text": "A tornado shelter, trees cleared back from buildings and lines, and heat that works for a week without the grid through an ice storm.",
+            "sources": ["fema2025nri"]
+          }
+        ]
+      },
+      "next": [
+        "Confirm with each county clerk, in writing, that no zoning or building code applies to the parcels on the shortlist.",
+        "Measure dry-season spring and creek flow on each shortlisted parcel in late summer before an offer.",
+        "Have a Missouri lawyer review the land trust and cooperative structure in the charter."
       ]
     }
   ]

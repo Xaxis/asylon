@@ -931,6 +931,17 @@
         "State sewage and drinking water permits once home sites or residents pass set numbers",
         "Thin, poor upland soils",
         "Hot summers and intensifying drought"
+      ],
+      "reaches": true,
+      "protection_rank": 5,
+      "protection_variant_ranks": [
+        5,
+        6,
+        6,
+        7,
+        8,
+        8,
+        6
       ]
     },
     {
@@ -1187,6 +1198,17 @@
         "Rural land is barred from residential subdivision; a cluster needs recategorisation",
         "No small hydro scheme found in Uruguay to learn from",
         "National homicide rate about 10 per 100,000, higher than Argentina's"
+      ],
+      "reaches": true,
+      "protection_rank": 1,
+      "protection_variant_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
       ]
     },
     {
@@ -1449,6 +1471,17 @@
         "No town of 5,000 within about 50 km",
         "No vote protects against a future county code; Greenbrier next door enforces one",
         "State health approval for every added dwelling and for shared sewage over 1,000 gallons a day"
+      ],
+      "reaches": true,
+      "protection_rank": 2,
+      "protection_variant_ranks": [
+        2,
+        3,
+        3,
+        2,
+        4,
+        4,
+        3
       ]
     },
     {
@@ -1707,6 +1740,17 @@
         "Severe floods (2021, 2022) and insurer retreat in Westport",
         "Leached, wet soils; gardens need building",
         "Passes to Canterbury vulnerable to closure for weeks or months"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -1967,6 +2011,17 @@
         "Dry-summer wildfire risk in plantation country (Pigeon Valley 2019)",
         "Golden Bay hangs on one road over Takaka Hill",
         "National firearms and foreign-land rules apply"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -2227,6 +2282,17 @@
         "Subdivision rules for three or more dwellings in the unorganized territory",
         "Every hydropower project needs a state permit",
         "Few towns of 5,000 people within an hour"
+      ],
+      "reaches": true,
+      "protection_rank": 3,
+      "protection_variant_ranks": [
+        3,
+        2,
+        5,
+        4,
+        5,
+        1,
+        5
       ]
     },
     {
@@ -2493,6 +2559,17 @@
         "Salmon streams everywhere make hydro permitting layered [@kpb2025buildingpermits]",
         "One road in, via the Sterling and Seward highways [@wikipedia2026sterlinghwy]",
         "Cook Inlet volcanoes and subduction quakes [@wikipedia2026augustine]"
+      ],
+      "reaches": true,
+      "protection_rank": 15,
+      "protection_variant_ranks": [
+        15,
+        18,
+        13,
+        13,
+        10,
+        18,
+        20
       ]
     },
     {
@@ -2762,6 +2839,17 @@
         "No hospital in Haines or Gustavus [@searhc2026haines]",
         "Scarce private land inside the Tongass; no current listings found [@wikipedia2026tongass]",
         "Electricity costs at risk: a 2019 cable failure left a $100 million-plus bill and looming rate increases in 2026 [@cvn2026aptrates]"
+      ],
+      "reaches": true,
+      "protection_rank": 8,
+      "protection_variant_ranks": [
+        8,
+        10,
+        4,
+        5,
+        3,
+        14,
+        17
       ]
     },
     {
@@ -3019,6 +3107,17 @@
         "Black Summer fires destroyed homes near Drake and Ebor",
         "Irrigation needs a water access licence bought in the market; no simple route for hydro",
         "NSW's 2025 gun law reforms and owner-builder limits are strict"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -3285,6 +3384,17 @@
         "Spurr ashfall and major quakes affect the whole Anchorage bowl [@avo2026spurr] [@wikipedia2026anc2018]",
         "Salmon rivers and flat valley floors limit micro-hydro [@adfg2026habitatregs]",
         "Short season: by 1940 over half of the 1935 colonists had left [@wikipedia2026mvcolony]"
+      ],
+      "reaches": true,
+      "protection_rank": 16,
+      "protection_variant_ranks": [
+        16,
+        16,
+        16,
+        16,
+        12,
+        17,
+        19
       ]
     },
     {
@@ -3541,6 +3651,17 @@
         "Long, snowy winters",
         "Low hydro potential (flat streams)",
         "Township zoning not yet checked"
+      ],
+      "reaches": true,
+      "protection_rank": 9,
+      "protection_variant_ranks": [
+        9,
+        7,
+        7,
+        9,
+        9,
+        6,
+        4
       ]
     },
     {
@@ -3801,6 +3922,17 @@
         "Firearms are near-prohibited; one island grid failed completely in 2018",
         "An ageing, shrinking population and a Japanese-only working language",
         "Hokkaido faces Russia; JGSDF Kamifurano and Asahikawa camps are nearby"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -4054,6 +4186,17 @@
         "Stamp 0 needs EUR 50,000 income per person and bars work [@irishimmigration2025retire]",
         "Rural housing policy resists clusters",
         "High modelled famine exposure in the 150 Tg case [@xia2022si]"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -4314,6 +4457,17 @@
         "DL 3516 and LGUC art. 55 bar a residential cluster on rural land outside a farm-worker or IFC route",
         "Land near Puerto Varas is dear: campo median about US$8,200 per acre, parcelas over US$39,000",
         "Rainfall projected to fall 7 to 10% by 2035-2065"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -4580,6 +4734,17 @@
         "Kootenai adjudication under way until claims close 2027-06-04",
         "Extremist history (Ruby Ridge, Aryan Nations) still shapes how the area is seen",
         "Nearest Level II trauma center about 1.5 hours away"
+      ],
+      "reaches": true,
+      "protection_rank": 6,
+      "protection_variant_ranks": [
+        6,
+        5,
+        8,
+        6,
+        6,
+        5,
+        7
       ]
     },
     {
@@ -4840,6 +5005,17 @@
         "Thin, stony soils outside the river valleys",
         "Recent flood disasters",
         "Full trauma care about 130 km away"
+      ],
+      "reaches": true,
+      "protection_rank": 7,
+      "protection_variant_ranks": [
+        7,
+        4,
+        9,
+        8,
+        11,
+        3,
+        8
       ]
     },
     {
@@ -5096,6 +5272,17 @@
         "Owner-builder exemption only for a single family's own home",
         "Mountain roads that can be cut for weeks",
         "Rising hurricane rainfall rates"
+      ],
+      "reaches": true,
+      "protection_rank": 10,
+      "protection_variant_ranks": [
+        10,
+        9,
+        12,
+        11,
+        15,
+        7,
+        11
       ]
     },
     {
@@ -5362,6 +5549,17 @@
         "Libby's asbestos legacy and a shrunken timber economy",
         "Kalispell, the nearest city and regional hospital, about 1.5 to 2 hours away",
         "Property owned by an LLC or other entity loses the homestead tax rate"
+      ],
+      "reaches": true,
+      "protection_rank": 12,
+      "protection_variant_ranks": [
+        12,
+        11,
+        14,
+        12,
+        13,
+        11,
+        10
       ]
     },
     {
@@ -5615,6 +5813,17 @@
         "Residency only through self-employment or work [@migrationsverket2025selfemployed]",
         "Hard hydro permitting",
         "Long dark winters, short season"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -5871,6 +6080,17 @@
         "TVA approval for any dam on the plateau's streams",
         "Flashy streams and intensifying droughts",
         "Opt-out status of each county unverified"
+      ],
+      "reaches": true,
+      "protection_rank": 18,
+      "protection_variant_ranks": [
+        18,
+        15,
+        18,
+        18,
+        21,
+        9,
+        15
       ]
     },
     {
@@ -6137,6 +6357,17 @@
         "Only critical access hospitals within 40 km; a larger hospital about 1.5 hours away",
         "No town of 5,000 within an hour",
         "Salmon and steelhead waters make hydro permitting harder"
+      ],
+      "reaches": true,
+      "protection_rank": 11,
+      "protection_variant_ranks": [
+        11,
+        12,
+        10,
+        10,
+        7,
+        13,
+        12
       ]
     },
     {
@@ -6390,6 +6621,17 @@
         "Kuopio airport shares runways with the Karelia Air Command [@wikipedia2026kuopioairport], a likely military target",
         "Closer to Russia than any other candidate",
         "Low hydro head"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -6654,6 +6896,17 @@
         "California taxes and firearms law",
         "Thin granitic soils and little flat land",
         "One highway out; full hospitals one to two hours away"
+      ],
+      "reaches": true,
+      "protection_rank": 4,
+      "protection_variant_ranks": [
+        4,
+        8,
+        2,
+        3,
+        2,
+        15,
+        9
       ]
     },
     {
@@ -6912,6 +7165,17 @@
         "Heavy consumption taxes and a 27.5% top income tax",
         "Portuguese essential; firearm licensing discretionary",
         "Colonial valleys near Gramado and Bento are expensive"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -7170,6 +7434,17 @@
         "20 ha per dwelling in the foothills; clustering needs consent",
         "Several active faults (Alpine, Hope, Greendale) and nor'west fire weather",
         "Highest land prices of the four NZ regions (about US$5,800 to US$14,900 per acre asking)"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -7424,6 +7699,17 @@
         "Most expensive land of the three regions (median about USD 7,200/acre in 2026 H1)",
         "No retiree or investor visa; self-defence is not a lawful reason for a firearm",
         "Surgical capability of the two nearby hospitals not confirmed from an opened source"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -7690,6 +7976,17 @@
         "Deep cold: City Hall closes at -40 [@deltajunction2026home]",
         "Poor micro-hydro terrain [@wikipedia2026deltana]",
         "Fort Greely's missile-defense role makes the area a possible strategic target (see the computed nuclear-target distance) [@wikipedia2026fortgreely]"
+      ],
+      "reaches": true,
+      "protection_rank": 21,
+      "protection_variant_ranks": [
+        21,
+        21,
+        21,
+        21,
+        18,
+        20,
+        21
       ]
     },
     {
@@ -7950,6 +8247,17 @@
         "Cold: about 59 days below 0 C a year at Coyhaique",
         "Same national rural-zoning limits (DL 3516, LGUC art. 55)",
         "Thin land market and small labour pool"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -8214,6 +8522,17 @@
         "Oregon resource zoning limits density on farm and forest land",
         "Salmon streams make creek hydro hard to permit",
         "Summer drought increasing"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -8481,6 +8800,17 @@
         "CVRD zoning and the ALR limit clustering in the Comox Valley",
         "Summer stream flows widely notated as short or fully recorded",
         "Canadian firearms law and BC taxes"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -8745,6 +9075,17 @@
         "Unresolved Wet'suwet'en title and governance tensions",
         "BC taxes and Canadian firearms law",
         "Remote from large cities"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -9005,6 +9346,17 @@
         "Highest property and income taxes in the group",
         "Repeated flood and landslide disasters in 2023 and 2024",
         "Full trauma care about 100 km away"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -9269,6 +9621,17 @@
         "Statewide building code and DEQ rules apply everywhere",
         "Only critical access hospitals within an hour; full hospital in Lewiston",
         "Single road out (OR 82); small labor and supply base"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -9535,6 +9898,17 @@
         "Salmon streams almost everywhere make micro-hydro permitting hard; small applications have waited decades",
         "Cascadia and North Olympic fault earthquake hazard, tsunami on the coasts",
         "Access depends on US 101, cut by Lake Crescent slides, and on the Hood Canal floating bridge or ferries"
+      ],
+      "reaches": true,
+      "protection_rank": 14,
+      "protection_variant_ranks": [
+        14,
+        13,
+        15,
+        15,
+        16,
+        10,
+        18
       ]
     },
     {
@@ -9789,6 +10163,17 @@
         "Water availability and irrigation security concerns depress land values",
         "Rural Zone prohibits multiple dwellings; Agriculture Zone allows homes only where farming needs them",
         "No retiree or investor visa; self-defence is not a lawful reason for a firearm"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -10049,6 +10434,17 @@
         "Crown ownership of water; approval for withdrawals over 23,000 L/day and any dam",
         "Building code enforced in every municipality",
         "Record fires and floods in 2023"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -10308,6 +10704,17 @@
         "Drying climate [@ipcc2021spm]",
         "Naturalisation moving to 10 years [@chambers2026ptnationality]",
         "High modelled famine exposure at 150 Tg [@xia2022si]"
+      ],
+      "reaches": true,
+      "protection_rank": 13,
+      "protection_variant_ranks": [
+        13,
+        14,
+        11,
+        14,
+        19,
+        16,
+        2
       ]
     },
     {
@@ -10572,6 +10979,17 @@
         "Exempt wells serve at most three homes",
         "Record 2026 drought and Colorado River shortage risk",
         "Proposed mandatory site plan review may tighten the permissive code"
+      ],
+      "reaches": true,
+      "protection_rank": 20,
+      "protection_variant_ranks": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        21,
+        14
       ]
     },
     {
@@ -10838,6 +11256,17 @@
         "Short growing seasons (102 to 153 frost-free days) and little prime farmland",
         "Only critical access hospitals locally; Level II care is in Spokane",
         "State building and energy code applies everywhere; dry cabins are not allowed"
+      ],
+      "reaches": true,
+      "protection_rank": 19,
+      "protection_variant_ranks": [
+        19,
+        19,
+        19,
+        19,
+        17,
+        19,
+        16
       ]
     },
     {
@@ -11094,6 +11523,17 @@
         "Water permit expected for a village over 25 people",
         "Full hospital 124 km away",
         "Low hydro potential"
+      ],
+      "reaches": true,
+      "protection_rank": 17,
+      "protection_variant_ranks": [
+        17,
+        17,
+        17,
+        17,
+        14,
+        12,
+        13
       ]
     },
     {
@@ -11357,6 +11797,17 @@
         "Slow BC water licensing (about 344 days) and allocation notations on many streams",
         "Canadian firearms law and a 53.5% top income tax rate",
         "Trauma care is in Trail, over an hour away"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -11615,6 +12066,17 @@
         "No surgical hospital within 110 km",
         "Dry-country fire risk (Lake Ohau 2020)",
         "District plan density rules not verified"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -11878,6 +12340,17 @@
         "Weak micro-hydro resource and a YESAA assessment for any licence",
         "Long supply lines and deep winter cold",
         "Canadian firearms law"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -12140,6 +12613,17 @@
         "Long, cold winters",
         "Land prices, building, zoning and hydro rules not verified",
         "Federal firearms licensing"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -12402,6 +12886,17 @@
         "Projected 10 to 20% precipitation decline by late century and drier summers",
         "Ash fall from Chilean volcanoes upwind (Calbuco 2015, Cordón Caulle 2011, Chaitén 2008)",
         "Mapuche land conflicts and political volatility; land prices not verified"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -12660,6 +13155,17 @@
         "Same Norwegian residency and land-concession barriers [@udi2026work] [@lovdata2025konsesjonsloven]",
         "Quick-clay landslide hazard on clay lowlands",
         "Norway's principal air base, Orland, sits at the mouth of the Trondheimsfjord [@wikipedia2026orland] and US Marine Corps equipment is prepositioned around Vaernes [@wikipedia2026vaernes]; both are plausible wartime targets"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -12919,6 +13425,17 @@
         "Concession, co-ownership and farmland rules make a 30-household village very hard [@lovdata2025konsesjonsloven]",
         "Slides, rockfall and avalanche exposure along roads",
         "Far from a full hospital"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -13174,6 +13691,17 @@
         "Poor soils and short season",
         "UK is a nuclear-weapon state; Faslane and Coulport hold Trident [@wikipedia2026clyde]",
         "Far from a full hospital"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -13431,6 +13959,17 @@
         "Foreign and farmland purchase need consent rarely given to non-farmers [@ris2025sbggvg]",
         "Quota-limited residency with German required [@migrationgvat2026settlement]",
         "Torrent and avalanche hazard"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -13692,6 +14231,17 @@
         "Land ownership follows domicile; non-domiciled non-EEA buyers need ministerial permission [@govis2026realproperty]",
         "Short, cool growing season; AMOC collapse is a direct threat [@reuters2025icelandamoc]",
         "Small, import-dependent economy for machinery, fuel and grain (judgment)"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -13951,6 +14501,17 @@
         "Foreign buyers need five years' residence in the Kingdom or permission [@kvf2021propertyties]",
         "Almost no arable soil",
         "Sits in the Greenland, Iceland and UK gap that navies watch in wartime (judgment)"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -14211,14 +14772,96 @@
         "Building outside zones is close to impossible",
         "Rockfall and landslide exposure [@wikipedia2026brienz]",
         "Very expensive"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
+  "rule": "protection",
+  "reach_floors": {
+    "residency": 6,
+    "foreign_land": 6,
+    "density_legal": 4
+  },
+  "protection_variants": [
+    {
+      "id": "default",
+      "label": "As published",
+      "change": {}
+    },
+    {
+      "id": "step3",
+      "label": "Severity step 3",
+      "change": {
+        "severityStep": 3
+      }
+    },
+    {
+      "id": "step30",
+      "label": "Severity step 30",
+      "change": {
+        "severityStep": 30
+      }
+    },
+    {
+      "id": "unknown1",
+      "label": "Unknown odds at 1%",
+      "change": {
+        "unknownP": 0.01
+      }
+    },
+    {
+      "id": "unknown5",
+      "label": "Unknown odds at 5%",
+      "change": {
+        "unknownP": 0.05
+      }
+    },
+    {
+      "id": "local4",
+      "label": "Local hazards as severity 4",
+      "change": {
+        "localSeverity": 4
+      }
+    },
+    {
+      "id": "equal",
+      "label": "Equal protection weights",
+      "change": {
+        "equalResilience": true
+      }
+    }
+  ],
   "choice": {
-    "primary": "us-mo-ozarks",
+    "primary": "uy-sierras",
     "backups": [
-      "uy-sierras",
-      "nz-west-coast"
+      "nz-west-coast",
+      "us-mo-ozarks"
     ]
+  },
+  "choices": {
+    "balanced": {
+      "primary": "us-mo-ozarks",
+      "backups": [
+        "uy-sierras",
+        "nz-west-coast"
+      ]
+    },
+    "protection": {
+      "primary": "uy-sierras",
+      "backups": [
+        "us-wv-highlands",
+        "pt-centro"
+      ]
+    }
   }
 }

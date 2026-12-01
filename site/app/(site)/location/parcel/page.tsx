@@ -212,6 +212,13 @@ export default function ParcelPage() {
         title="What a parcel must have"
         lede={`For the first village of ${p.people} in the ${r.region.name}, with room to grow to ${p.grown}. Every number is computed from the village plan, on a mostly plant diet; take it on a site visit and write down what you find.`}
       >
+        {p.writtenFor ? (
+          <p className="note">
+            The ways to check below were written for {p.writtenFor}, where the research began, and
+            name its surveys and rules. The thresholds are this region's; the ways to check them
+            here, with its own soil, water and septic rules, are not written yet.
+          </p>
+        ) : null}
         <p className="head-actions no-print">
           <PrintButton />
           <Link className="btn quiet" href="/location#choice">

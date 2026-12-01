@@ -328,6 +328,32 @@ build if a threshold has no check.
 ```
 
 `id` is a `ParcelNeedId`: cropland, pasture, woodlot, land, well, stream, hydro, solar, septic.
+`written_for` (`{country, place}`) says whose surveys and rules the checks name; where the chosen
+region is in another country, the page says its own checks are not written yet.
+
+## The choice: `data/site-choice.json` and `data/derived/sites.json`
+
+`scripts/build-data.ts` ranks every region and writes `data/derived/sites.json`. Beside each
+region's scores and its rank on the overall score under every `variants` entry (`rank`,
+`variant_ranks`), it writes what the published rule reads: `reaches` (every founding household can
+reach it: `residency`, `foreign_land` and `density_legal` each at or above `reach_floors`),
+`protection_rank` (its place on protection among the regions that reach the floors, else null) and
+`protection_variant_ranks` (that place under each `protection_variants` entry, the variants that
+change only how protection is weighed). `rule` names the published rule (`model/src/choose.ts`:
+`"protection"` since 2026-12-01, research/sites/primary-review.md). `choices` holds each rule's own
+mechanical pick (`chooseSites`: the region in the top five under the most of its variants, then the
+next from countries not yet chosen). `choice` is the published decision: the rule's primary, and the
+backups `data/site-choice.json` names, in its order. The build stops when the write-up names another
+primary, or when a chosen region is unscored or shares a country with another.
+
+`data/site-choice.json` is the write-up: `regions`, in order, each with `role` (`primary` or
+`backup`), `headline`, `why` and `against` (each `{text, sources}`), `parcel` and `next`. Backups
+are judgment, named for the ways the primary could fail; the site shows the rule's own runners-up
+beside them.
+
+`data/derived/plan.json` is costed for `choice.primary`. Its `region` says which, and lists the
+regional inputs (`REGIONAL_INPUTS` in `model/src/capacity.ts`) the region has `measured` for itself
+and those where the general value is `standing_in`; pages that show a cost say which stand in.
 
 ## Parcel facts: `data/derived/parcel-facts.json`
 

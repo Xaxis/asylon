@@ -8,6 +8,12 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import {
+  chooseUnder,
+  PROTECTION_VARIANTS,
+  PUBLISHED_RULE,
+  REACH_FLOORS,
+} from "../model/src/choose.ts";
 import { parseCsv } from "../model/src/csv.ts";
 import {
   CRITERIA,
@@ -275,14 +281,68 @@ const out = {
     })
     .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999)),
 };
-const choice = chooseSites(out.regions);
-await writeJson(join(DERIVED, "sites.json"), { ...out, choice });
+// The published rule (research/sites/primary-review.md): protection first among the regions every
+// founding household can reach. The balanced rule's pick is kept beside it. Backups are named by
+// research judgment in data/site-choice.json, for the ways the primary could fail; `choices` keeps
+// each rule's own mechanical pick, which the site shows beside them.
+const both = chooseUnder(
+  built.map((b) => ({ id: b.region.id, country: b.region.country, scores: published(b.scores) })),
+  threats,
+);
+if (both.choices.balanced.primary !== chooseSites(out.regions).primary)
+  throw new Error(
+    "build-data: chooseUnder and the published ranking disagree on the balanced pick",
+  );
+const protection = new Map(both.ranked.map((r) => [r.id, r]));
+const regionsOut = out.regions.map((r) => {
+  const p = protection.get(r.id);
+  return {
+    ...r,
+    reaches: p?.reaches ?? false,
+    protection_rank: p?.protection_rank ?? null,
+    protection_variant_ranks: p?.protection_variant_ranks ?? [],
+  };
+});
+// The published decision: the rule's primary, and the backups the write-up names. The write-up must
+// name the rule's primary, and every chosen region must be scored and in its own country.
+const named = (
+  JSON.parse(readFileSync(join(DATA, "site-choice.json"), "utf8")) as {
+    regions: { id: string; role: "primary" | "backup" }[];
+  }
+).regions;
+const rulePrimary = both.choices[PUBLISHED_RULE].primary;
+const namedPrimary = named.find((r) => r.role === "primary")?.id;
+if (namedPrimary !== rulePrimary)
+  throw new Error(
+    `data/site-choice.json names ${namedPrimary} as primary but the ${PUBLISHED_RULE} rule picks ${rulePrimary}: update the write-up.`,
+  );
+const choice = {
+  primary: rulePrimary,
+  backups: named.filter((r) => r.role === "backup").map((r) => r.id),
+};
+const countryOf = new Map(out.regions.map((r) => [r.id, r.country]));
+const chosenCountries = [choice.primary, ...choice.backups].map((id) => countryOf.get(id));
+if (chosenCountries.some((c) => !c) || new Set(chosenCountries).size !== chosenCountries.length)
+  throw new Error(
+    "data/site-choice.json: every chosen region must be scored and in its own country.",
+  );
+await writeJson(join(DERIVED, "sites.json"), {
+  ...out,
+  rule: PUBLISHED_RULE,
+  reach_floors: REACH_FLOORS,
+  protection_variants: PROTECTION_VARIANTS.map(({ id, label, change }) => ({ id, label, change })),
+  regions: regionsOut,
+  choice,
+  choices: both.choices,
+});
 
 console.log(
   `build-data: ${out.regions.length} regions scored on ${CRITERIA.length} criteria from ${threats.length} threats and ${targets.length} targets` +
     (missing.length ? `; no research yet for ${missing.length}: ${missing.join(", ")}` : ""),
 );
-console.log(`  chosen: ${choice.primary}; backups ${choice.backups.join(", ")}`);
+console.log(
+  `  chosen (${PUBLISHED_RULE} rule): ${choice.primary}; named backups ${choice.backups.join(", ")}; the rule's own ${both.choices[PUBLISHED_RULE].backups.join(", ")}; the balanced rule: ${both.choices.balanced.primary}`,
+);
 for (const r of out.regions.slice(0, 12))
   console.log(
     `  ${String(r.rank).padStart(2)} ${r.id.padEnd(24)} overall ${r.overall.toFixed(2)}  resilience ${r.resilience.toFixed(2)}  feasibility ${r.feasibility.toFixed(2)}  filled ${r.filled.length}`,

@@ -6,10 +6,10 @@ Where the village goes, why, what argues against it, and every region's scores a
 
 ## Sub-features
 
-- choice: the primary region and two backups, each with reasons, the case against (with its weakest protection scores computed), parcel conditions and land from the capacity model; its sources close the `/location` page, not the section (`choiceSourceKeys()`). The top count reads `TOP_PLACES` from `model/src/sites.ts`. Text in `data/site-choice.json`; regions picked by `chooseSites` in `model/src/sites.ts`.
+- choice: the primary region and two backups, each with reasons, the case against (with its weakest protection scores computed), parcel conditions and land from the capacity model; its sources close the `/location` page, not the section (`choiceSourceKeys()`). The top count reads `TOP_PLACES` from `model/src/sites.ts`. Text in `data/site-choice.json`. The primary is the published rule's pick (`chooseUnder` in `model/src/choose.ts`, rule `"protection"`: the safest region every founding household can reach, by `chooseSites` over the protection variants); the backups are the ones the write-up names, for the ways the primary could fail. The section names the rule's own runners-up and the earlier balanced rule's pick (`sites.json` `choices`).
 - explorer: the first section under the head ("Every region, ranked"): map and ranking table; controls for protection vs practicality balance, severity step, and unknown odds (client side, `components/SiteExplorer.tsx`). The step and odds offered are `SEVERITY_STEP_CHOICES` and `UNKNOWN_P_CHOICES` in `model/src/scoring.ts`; a region's subtitle is the rest of its name, brackets kept whole.
 - page prose: every number in the sentences is read, not typed: the floor's share (`RESILIENCE_FLOOR_POINTS`), the gate factor (`GATE_FACTOR`), the gates and floor criteria by label, the top-places count (`TOP_PLACES` in `model/src/sites.ts`), and the West Coast's rank as published and under the local-hazards variant from `data/derived/sites.json`. Number words come from `site/lib/text.ts`.
-- robust: the table of top-five finishes under the ten ranking variants.
+- robust: the table of top-five finishes on protection under the seven protection variants, for the regions that reach the floors (`reaches`); a backup outside them is named under the table.
 - region page: the four headline facts two by two beside a close locator map (`locatorView()` in `site/lib/location.ts`, a conic centred on the region), then every criterion's score with its evidence, and the sources at the foot.
 - globe: the page head's 3D globe (`components/GlobeCanvas.tsx`, `lib/three/globe-scene.ts`), every region a spike as tall as its overall score, the primary and backups labelled; hover names a region, a click opens it. Land dots come from `/globe/land` (static, Natural Earth 110m via world-atlas, about 7,500 points). The same globe sits in Home's Where section.
 - parcel checklist: `/location/parcel`, printable. Every threshold a parcel must meet (cropland, pasture, woodlot, land, well, stream, hydro, solar, septic) at the planned size and at 100 people, from `parcelSpec()` in `model/src/parcel.ts`; how to check each from `data/parcel.json`; the region's creek gauges and soils from `data/derived/parcel-facts.json`.
@@ -28,7 +28,7 @@ Runtime:
 
 ```sh
 B=http://localhost:4610
-curl -s $B/location | sed 's/<!-- -->//g' | grep -o 'Every region, ranked\|The choice\|In the top five under [0-9]* of the [0-9]*\|Sources for the choice\|the West Coast falls from [0-9a-z]* to [0-9a-z]*' | sort -u
+curl -s $B/location | sed 's/<!-- -->//g' | grep -o 'Every region, ranked\|The choice\|in the top five on protection under [0-9]* of the [0-9]*\|By rank alone\|Sources for the choice\|the West Coast falls from [0-9a-z]* to [0-9a-z]*' | sort -u
 curl -s -o /dev/null -w "%{http_code}\n" $B/location/us-mo-ozarks
 node scripts/build-data.ts --offline | grep chosen
 node tools/site/shots.ts --url $B --only /location,/location/us-mo-ozarks,/location/parcel
@@ -37,11 +37,13 @@ curl -s $B/globe/land | python3 -c "import json,sys; d=json.load(sys.stdin); pri
 node .claude/skills/verify/scripts/scene.mjs $B/location ".globe.ready" /tmp/globe.png dark
 ```
 
-Proves it when: the page has the five strings (the West Coast line reads `from 4th to 20th` while sites.json says so); the region page is `200`; build-data prints `chosen: us-mo-ozarks; backups uy-sierras, nz-west-coast` (or the rule's current pick); shots prints `"ok":true`; the parcel page shows its title, a well-yield row and the Bryant Creek gauge; `/globe/land` gives about 7,500 points; scene.mjs exits 0 and the screenshot shows the globe with the "Chosen · Missouri Ozarks" label.
+Proves it when: the page has the six strings (the West Coast line reads `from 4th to 20th` while sites.json says so); the region page is `200`; build-data prints `chosen (protection rule): uy-sierras; named backups nz-west-coast, us-mo-ozarks` with the rule's own runners-up and the balanced rule's pick (`us-mo-ozarks`); shots prints `"ok":true`; the parcel page shows its title, a well-yield row and the Bryant Creek gauge; `/globe/land` gives about 7,500 points; scene.mjs exits 0 and the screenshot shows the globe with the chosen region's label (Lavalleja).
 
 ## Gotchas
 
-- If the rule's pick changes (new data, a new variant), `site/lib/choice.ts` throws at build with "update the write-up". That is deliberate: rewrite `data/site-choice.json` for the new regions rather than silencing the check.
+- If the rule's primary changes (new data, a new variant), `scripts/build-data.ts` stops with "update the write-up", and `site/lib/choice.ts` throws if `sites.json` and the write-up part. That is deliberate: rewrite `data/site-choice.json` for the new regions rather than silencing the check.
+- A dev server that read `sites.json` before `pnpm data` rebuilt it keeps the old copy in its module caches (data files are not in the module graph): restart it, or a page may 500 on a field the old file lacks.
+- `check:text` refuses prose calling the Ozarks the chosen or primary site: since 2026-12-01 it is a backup.
 - Every claim in `site-choice.json` must match the cited note in `data/sites/*.json`; numbers that change with data (ranks, scores, acres) are computed on the page, never typed in the file.
 - The explorer's controls run the model in the browser; curl only sees the default ranking.
 - `/location/parcel` throws at build if `data/parcel.json` lacks a check for a threshold `parcelSpec()` returns: add the check, do not filter the threshold.

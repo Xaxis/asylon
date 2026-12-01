@@ -63,9 +63,20 @@ export default function LocationPage() {
   const axis = (a: "resilience" | "feasibility") =>
     data.criteria.filter((c) => c.axis === a).sort((x, y) => y.weight - x.weight);
   const maxW = (a: "resilience" | "feasibility") => Math.max(...axis(a).map((c) => c.weight));
-  const steady = [...data.regions]
-    .sort((a, b) => topCount(b.variant_ranks) - topCount(a.variant_ranks) || a.rank - b.rank)
+  // The rule's own robustness: the regions every household can reach, on protection, under each
+  // way of weighing it.
+  const steady = data.regions
+    .filter((r) => r.reaches)
+    .sort(
+      (a, b) =>
+        topCount(b.protection_variant_ranks) - topCount(a.protection_variant_ranks) ||
+        (a.protection_rank ?? 999) - (b.protection_rank ?? 999),
+    )
     .slice(0, 12);
+  const pv = data.protection_variants;
+  const outside = [...data.choice.backups]
+    .map((id) => data.regions.find((r) => r.id === id))
+    .filter((r): r is NonNullable<typeof r> => !!r && !r.reaches);
   const chosen = new Set([data.choice.primary, ...data.choice.backups]);
   const top = numberWord(TOP_PLACES);
   // The red team's variant that counts local hazards as global ones, and where it puts the West Coast.
@@ -114,18 +125,23 @@ export default function LocationPage() {
           <div className="prose">
             <h2 id="robust">How robust is the order?</h2>
             <p>
-              No single set of weights is right, and the leaders are close. So each region is ranked
-              again with one assumption changed at a time: the ones an independent{" "}
-              <Link href="/research/site-redteam">red team</Link> found move the order most. The
-              choice takes the region that stays in the top {top} most often, not the one that
-              happens to come first.
+              No single set of weights is right. So the{" "}
+              {numberWord(data.regions.filter((r) => r.reaches).length)} regions every founding
+              household can reach are ranked on protection again with one assumption changed at a
+              time: the ones an independent <Link href="/research/site-redteam">red team</Link>{" "}
+              found move the order most. The choice takes the region that stays in the top {top}{" "}
+              most often, not the one that happens to come first.
+              {outside.length
+                ? ` ${listText(outside.map((r) => r.name))} ${outside.length === 1 ? "is a backup that is" : "are backups that are"} not in this table: not every household could live or own land there.`
+                : ""}
             </p>
           </div>
           <TableScroll label="Robustness table">
             <table className="data robust-table">
               <caption className="sr-only">
-                Rank of the {numberWord(steady.length)} steadiest regions under each assumption,
-                with how many of the {data.variants.length} rankings put each in the top {top}.
+                Protection rank of the {numberWord(steady.length)} steadiest regions every household
+                can reach, under each assumption, with how many of the {numberWord(pv.length)}{" "}
+                rankings put each in the top {top}.
               </caption>
               <thead>
                 <tr>
@@ -133,7 +149,7 @@ export default function LocationPage() {
                   <th scope="col" className="num">
                     Top {top} in
                   </th>
-                  {data.variants.map((v) => (
+                  {pv.map((v) => (
                     <th key={v.id} scope="col" className="num variant">
                       {v.label}
                     </th>
@@ -152,11 +168,11 @@ export default function LocationPage() {
                       ) : null}
                     </th>
                     <td className="num">
-                      <strong>{topCount(r.variant_ranks)}</strong> of {data.variants.length}
+                      <strong>{topCount(r.protection_variant_ranks)}</strong> of {pv.length}
                     </td>
-                    {r.variant_ranks.map((n, i) => (
+                    {r.protection_variant_ranks.map((n, i) => (
                       <td
-                        key={data.variants[i]?.id ?? i}
+                        key={pv[i]?.id ?? i}
                         className={`num vr${n !== null && n <= TOP_PLACES ? (n === 1 ? " v1" : " v5") : ""}`}
                       >
                         {n ?? "-"}
