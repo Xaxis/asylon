@@ -1,0 +1,20 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "note": "Regions with terrain: every region in the top five under any ranking variant. Each has <id>.json and <id>.bin.",
+  "regions": [
+    "us-mo-ozarks",
+    "uy-sierras",
+    "us-wv-highlands",
+    "nz-west-coast",
+    "nz-nelson-tasman",
+    "us-me-north",
+    "us-ak-kenai",
+    "au-nsw-new-england",
+    "us-ak-matsu",
+    "us-mi-up",
+    "jp-hokkaido",
+    "us-nh-coos",
+    "au-tas-northwest",
+    "au-tas-south"
+  ]
+}

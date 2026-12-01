@@ -1,6 +1,7 @@
-// The village in 3D on real ground: USGS 3DEP terrain of the Bryant Creek valley (scripts/
-// geo-terrain.ts), with homes, shared buildings, solar rows and fields drawn to the sizes the
-// capacity model computes. Browser only; loaded after the page renders.
+// The village in 3D on real ground: a 2.4 km square of a candidate region's terrain (scripts/
+// geo-terrain.ts: USGS 3DEP in the United States, Copernicus GLO-30 elsewhere), with homes, shared
+// buildings, solar rows and fields drawn to the sizes the capacity model computes. Browser only;
+// loaded after the page renders.
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -14,6 +15,8 @@ export interface VillageSizes {
 }
 export interface SceneOptions {
   mode: "hero" | "explore";
+  /** The region whose ground to draw: site/public/terrain/<id>.json and .bin. */
+  terrain: string;
   sizes: VillageSizes;
   dark: boolean;
   reducedMotion: boolean;
@@ -33,18 +36,23 @@ interface Terrain {
   bench: { x: number; y: number; cells: number };
 }
 
-const EX = 1.6; // vertical exaggeration: Ozark relief reads flat from the air at true scale
 const M2_PER_ACRE = 4046.8564224;
 const PANEL_M2 = 1.998; // the 450 W module of data/inputs/parcel.json, 1762 x 1134 mm
 const CREEK = 214;
 const MEADOW = 170;
 
-let terrainLoad: Promise<Terrain> | null = null;
-function loadTerrain(): Promise<Terrain> {
-  terrainLoad ??= (async () => {
+const terrainLoads = new Map<string, Promise<Terrain>>();
+function loadTerrain(id: string): Promise<Terrain> {
+  const known = terrainLoads.get(id);
+  if (known) return known;
+  const load = (async () => {
+    const ok = (r: Response) => {
+      if (!r.ok) throw new Error(`terrain ${id}: ${r.status}`);
+      return r;
+    };
     const [meta, bin] = await Promise.all([
-      fetch("/terrain/ozarks.json").then((r) => r.json()),
-      fetch("/terrain/ozarks.bin").then((r) => r.arrayBuffer()),
+      fetch(`/terrain/${id}.json`).then((r) => ok(r).json()),
+      fetch(`/terrain/${id}.bin`).then((r) => ok(r).arrayBuffer()),
     ]);
     const n = meta.n as number;
     const dv = new DataView(bin);
@@ -58,7 +66,10 @@ function loadTerrain(): Promise<Terrain> {
       bench: meta.bench,
     };
   })();
-  return terrainLoad;
+  // A failed load is not kept, so the next scene can try again.
+  load.catch(() => terrainLoads.delete(id));
+  terrainLoads.set(id, load);
+  return load;
 }
 
 const at = (a: ArrayLike<number>, i: number) => a[i] ?? 0;
@@ -133,8 +144,12 @@ export async function createVillageScene(
   canvas: HTMLCanvasElement,
   opts: SceneOptions,
 ): Promise<VillageScene> {
-  const t = await loadTerrain();
+  const t = await loadTerrain(opts.terrain);
   const { n, cell } = t;
+  // Vertical exaggeration: hill country of about 100 m reads flat from the air at true scale, so it
+  // is raised 1.6 times; steeper ground less, down to none for 160 m of relief or more.
+  const relief = Math.max(...t.h);
+  const EX = Math.min(1.6, Math.max(1, 160 / Math.max(relief, 1)));
   const side = (n - 1) * cell;
   const small = Math.min(canvas.clientWidth, canvas.clientHeight) < 520;
 

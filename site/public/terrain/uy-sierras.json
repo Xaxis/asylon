@@ -1,0 +1,28 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "uy-sierras",
+  "source": "copernicus2026glo30",
+  "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "point": "the region's scored point, -34.37, -55.24",
+  "place": "Uruguay interior hills (Lavalleja), around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative. Copernicus GLO-30 is a surface model: heights include trees and buildings.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 113,
+  "max_m": 205.5,
+  "creek_m": 113,
+  "bbox": [
+    -55.253059866650794,
+    -34.38077973409989,
+    -55.22694013334921,
+    -34.359220265900106
+  ],
+  "bench": {
+    "x": 100,
+    "y": 40,
+    "cells": 35,
+    "mean_m": 149,
+    "mean_slope": 0.109,
+    "above_creek": true
+  }
+}

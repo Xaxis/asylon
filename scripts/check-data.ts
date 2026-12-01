@@ -244,6 +244,47 @@ for (const file of walk(join(ROOT, "data/inputs"), ".json")) {
   }
 }
 
+// An input that restates others (`restates`: the value of one, the range across several) must
+// agree with them, so a price corrected in one place cannot go stale in the other.
+{
+  const all = new Map<string, Record<string, unknown>>();
+  for (const file of walk(join(ROOT, "data/inputs"), ".json"))
+    for (const i of (readJson(file) ?? []) as Record<string, unknown>[]) all.set(String(i.id), i);
+  const num = (v: unknown) => (typeof v === "number" ? v : null);
+  for (const [id, i] of all) {
+    const r = i.restates as { value?: string; range?: string[] } | undefined;
+    if (!r) continue;
+    const where = `data/inputs ${id} restates`;
+    const named = [r.value, ...(r.range ?? [])].filter((x): x is string => !!x);
+    const missing = named.filter((x) => !all.has(x));
+    if (missing.length) {
+      fail(where, `no input ${missing.join(", ")}`);
+      continue;
+    }
+    if (r.value && num(all.get(r.value)?.value) !== num(i.value))
+      fail(
+        where,
+        `value ${String(i.value)} is not ${r.value}'s ${String(all.get(r.value)?.value)}`,
+      );
+    if (r.range?.length) {
+      const lows = r.range.map((x) => num(all.get(x)?.low) ?? num(all.get(x)?.value) ?? Number.NaN);
+      const highs = r.range.map(
+        (x) => num(all.get(x)?.high) ?? num(all.get(x)?.value) ?? Number.NaN,
+      );
+      if (num(i.low) !== Math.min(...lows))
+        fail(
+          where,
+          `low ${String(i.low)} is not the least of ${r.range.join(", ")} (${Math.min(...lows)})`,
+        );
+      if (num(i.high) !== Math.max(...highs))
+        fail(
+          where,
+          `high ${String(i.high)} is not the most of ${r.range.join(", ")} (${Math.max(...highs)})`,
+        );
+    }
+  }
+}
+
 // Phase 0 -----------------------------------------------------------------------------------------
 
 {
@@ -519,6 +560,45 @@ if (order.some((i) => i < 0) || order.some((i, k) => k > 0 && i < (order[k - 1] 
   fail("data/money.json", `steps must include, in this order: ${ORDER.join(", ")}`);
 for (const t of money?.terms ?? [])
   if (!text(t.term) || !text(t.means)) fail("data/money.json terms", "a term needs its meaning");
+
+// Terrain -----------------------------------------------------------------------------------------
+// Every region that could be chosen (top five under any ranking variant) has its ground for the 3D
+// village and the page heads, each file names its dataset, and a Copernicus square carries the
+// licence notice (data/SCHEMA.md).
+{
+  const sites = readJson(join(ROOT, "data", "derived", "sites.json")) as
+    | { regions: { id: string; variant_ranks: (number | null)[] }[] }
+    | undefined;
+  const dir = join(ROOT, "site", "public", "terrain");
+  const index = readJson(join(dir, "index.json")) as { regions: string[] } | undefined;
+  const listed = new Set(index?.regions ?? []);
+  for (const r of sites?.regions ?? []) {
+    if (!r.variant_ranks.some((v) => v !== null && v <= 5)) continue;
+    const where = `site/public/terrain/${r.id}`;
+    if (!listed.has(r.id))
+      fail(
+        "site/public/terrain/index.json",
+        `${r.id} is a candidate but has no terrain; run node scripts/geo-terrain.ts`,
+      );
+    if (!existsSync(`${join(dir, r.id)}.bin`)) {
+      fail(where, "no .bin");
+      continue;
+    }
+    const meta = readJson(`${join(dir, r.id)}.json`) as
+      | { n: number; source: string; attribution: string | null; place: string }
+      | undefined;
+    if (!meta) continue;
+    if (statSync(`${join(dir, r.id)}.bin`).size !== meta.n * meta.n * 3)
+      fail(where, `.bin is not ${meta.n} by ${meta.n} cells of 3 bytes`);
+    if (!sources.has(meta.source)) fail(where, `source ${meta.source} is not in research/sources`);
+    if (
+      meta.source === "copernicus2026glo30" &&
+      !meta.attribution?.startsWith("produced using Copernicus")
+    )
+      fail(where, "a Copernicus square needs the licence notice in attribution");
+    if (!text(meta.place)) fail(where, "needs a place in words");
+  }
+}
 
 // Skills matrix -----------------------------------------------------------------------------------
 // data/skills.json is the catalog; data/derived/skills.json is what scripts/build-skills.ts made of

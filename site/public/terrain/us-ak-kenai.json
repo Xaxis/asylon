@@ -1,0 +1,28 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "us-ak-kenai",
+  "source": "usgs2026_3dep",
+  "attribution": null,
+  "point": "the region's scored point, 60.25, -151.25",
+  "place": "Kenai Peninsula, Alaska (Soldotna to Homer), around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 44.4,
+  "max_m": 113.9,
+  "creek_m": 44.4,
+  "bbox": [
+    -151.27172385243145,
+    60.23922026590011,
+    -151.22827614756855,
+    60.26077973409989
+  ],
+  "bench": {
+    "x": 18,
+    "y": 128,
+    "cells": 35,
+    "mean_m": 79.3,
+    "mean_slope": 0.12,
+    "above_creek": true
+  }
+}

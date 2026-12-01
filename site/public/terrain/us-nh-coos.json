@@ -1,0 +1,28 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "us-nh-coos",
+  "source": "usgs2026_3dep",
+  "attribution": null,
+  "point": "the region's scored point, 44.6, -71.3",
+  "place": "Coos County, New Hampshire, around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 296.6,
+  "max_m": 632.7,
+  "creek_m": 296.6,
+  "bbox": [
+    -71.31513952215735,
+    44.58922026590011,
+    -71.28486047784264,
+    44.61077973409989
+  ],
+  "bench": {
+    "x": 98,
+    "y": 52,
+    "cells": 35,
+    "mean_m": 375.4,
+    "mean_slope": 0.124,
+    "above_creek": true
+  }
+}

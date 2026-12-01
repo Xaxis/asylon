@@ -1,0 +1,28 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "us-me-north",
+  "source": "usgs2026_3dep",
+  "attribution": null,
+  "point": "the region's scored point, 45.9, -68.6",
+  "place": "Northern Maine (Piscataquis to Aroostook), around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 106.1,
+  "max_m": 268.7,
+  "creek_m": 106.1,
+  "bbox": [
+    -68.61549006449181,
+    45.88922026590011,
+    -68.58450993550818,
+    45.91077973409989
+  ],
+  "bench": {
+    "x": 100,
+    "y": 88,
+    "cells": 35,
+    "mean_m": 259.4,
+    "mean_slope": 0.071,
+    "above_creek": true
+  }
+}

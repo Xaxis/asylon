@@ -235,7 +235,11 @@
     "high": 197,
     "unit": "USD",
     "kind": "price",
-    "note": "One hardware signer of a kind that signs the village's timelocked policies, so the same device can later hold a member's key in the escrow: Ledger, BitBox02 or Jade, the only three that do in production firmware (research/bitcoin-contracts.md, section 1.2). Value: Blockstream Jade Plus, 149 in black plastic, no sale. Low: Ledger Nano S Plus, 69 in Ledger's shop. High: BitBox02 Nova, 197 shown in dollars (175 EUR) in BitBox's shop. The same listings as signer_jade_plus_usd, signer_ledger_nano_s_plus_usd and signer_bitbox02_usd in economy.json.",
+    "note": "One hardware signer of a kind that signs the village's timelocked policies, so the same device can later hold a member's key in the escrow: Ledger, BitBox02 or Jade, the only three that do in production firmware (research/bitcoin-contracts.md, section 1.2). Value: Blockstream Jade Plus, 149 in black plastic, no sale. Low: Ledger Nano S Plus, 69 in Ledger's shop. High: BitBox02 Nova, 197 shown in dollars (175 EUR) in BitBox's shop. The same listings as three economy inputs, named in `restates`; check:data fails if they part.",
+    "restates": {
+      "value": "signer_jade_plus_usd",
+      "range": ["signer_ledger_nano_s_plus_usd", "signer_jade_plus_usd", "signer_bitbox02_usd"]
+    },
     "sources": ["blockstream2026storejadeplus", "ledger2026nanosplus", "bitbox2026shop"],
     "date": "2026-12"
   },

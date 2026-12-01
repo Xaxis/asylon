@@ -14,6 +14,7 @@ import { TableScroll } from "@/components/TableScroll";
 import { VillageCanvas } from "@/components/VillageCanvas";
 import { usd } from "@/lib/format";
 import { parcelValue } from "@/lib/parcel-format";
+import type { Ground } from "@/lib/terrain";
 
 const SYSTEM_LABEL: Record<string, string> = {
   land: "Land",
@@ -67,7 +68,7 @@ export function VillageCalculator({
   regions,
   defaultRegion,
   labels,
-  terrainUrl,
+  grounds,
 }: {
   inputs: InputMap;
   climates: Record<string, SiteClimate>;
@@ -75,13 +76,15 @@ export function VillageCalculator({
   defaultRegion: string;
   /** Plain names for input ids, for the drivers chart. */
   labels: Record<string, string>;
-  /** The elevation dataset the 3D ground comes from. */
-  terrainUrl?: string;
+  /** The regions with real ground for the 3D village, by id (site/lib/terrain.ts). */
+  grounds: Record<string, Ground>;
 }) {
   const [people, setPeople] = useState(30);
   const [diet, setDiet] = useState<Diet>("plant");
   const [region, setRegion] = useState(defaultRegion);
   const climate = climates[region] ?? climates[defaultRegion];
+  // The ground follows the region where one was built for it, else the default region's.
+  const land = grounds[region] ?? grounds[defaultRegion];
 
   const p: Plan | null = useMemo(
     () => (climate ? plan(inputs, climate, { people, diet }) : null),
@@ -170,23 +173,32 @@ export function VillageCalculator({
         </div>
       </div>
 
-      <figure className="calc-scene">
-        <VillageCanvas
-          mode="explore"
-          households={households}
-          panelM2={panelM2}
-          cropAcres={p.land.cropland_acres.value}
-          className="calc-canvas"
-          label={`The village for ${people}: ${households} homes around a common house, ${Math.round(panelM2)} square metres of solar panels and ${Math.round(p.land.cropland_acres.value)} acres of fields, on real Ozark terrain`}
-        />
-        <figcaption>
-          {households} homes, {Math.round(panelM2).toLocaleString("en-US")} m² of panels and{" "}
-          {num(p.land.cropland_acres.value, "acres")} of fields, drawn to scale on a ridge above
-          Bryant Creek, Missouri (
-          {terrainUrl ? <a href={terrainUrl}>USGS elevation</a> : "USGS elevation"}). Drag to turn
-          it. The ground stays the Ozarks whichever region sets the climate.
-        </figcaption>
-      </figure>
+      {land ? (
+        <figure className="calc-scene">
+          <VillageCanvas
+            mode="explore"
+            terrain={land.id}
+            households={households}
+            panelM2={panelM2}
+            cropAcres={p.land.cropland_acres.value}
+            className="calc-canvas"
+            label={`The village for ${people}: ${households} homes around a common house, ${Math.round(panelM2)} square metres of solar panels and ${Math.round(p.land.cropland_acres.value)} acres of fields, on real terrain: ${land.place}`}
+          />
+          <figcaption>
+            {households} homes, {Math.round(panelM2).toLocaleString("en-US")} m² of panels and{" "}
+            {num(p.land.cropland_acres.value, "acres")} of fields, drawn to scale on {land.place} (
+            {land.source.url ? (
+              <a href={land.source.url}>{land.source.label}</a>
+            ) : (
+              land.source.label
+            )}
+            {land.attribution ? `, ${land.attribution}` : ""}). Drag to turn it.
+            {land.id === region
+              ? null
+              : " No ground has been built for this region yet, so the village stands on the default region's."}
+          </figcaption>
+        </figure>
+      ) : null}
 
       <dl className="hero-stats calc-totals" aria-live="polite">
         <div>

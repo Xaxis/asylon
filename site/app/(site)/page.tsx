@@ -8,6 +8,7 @@ import { villageSizes } from "@/lib/parcel";
 import { researchDocs } from "@/lib/research";
 import { SITE } from "@/lib/site";
 import { sources } from "@/lib/sources";
+import { ground } from "@/lib/terrain";
 import { DEFENSIBILITY, threats } from "@/lib/threats";
 
 const QUESTIONS = [
@@ -53,16 +54,18 @@ export default function Home() {
   const chosen = choice().regions;
   const countries = new Set(data.regions.map((r) => r.country)).size;
   const village = villageSizes(30);
+  const land = chosen[0] ? ground(chosen[0].id) : null;
 
   return (
     <>
       <section className="hero hero-3d">
-        {village ? (
+        {village && land ? (
           <VillageCanvas
             mode="hero"
+            terrain={land.id}
             {...village}
             className="hero-canvas"
-            label={`A village of ${village.households} homes, a common house, solar rows and fields on a ridge above Bryant Creek, Missouri, drawn on real terrain`}
+            label={`A village of ${village.households} homes, a common house, solar rows and fields on ${land.place}, drawn on real terrain`}
           />
         ) : null}
         <div className="hero-scrim" aria-hidden="true" />
@@ -84,11 +87,11 @@ export default function Home() {
             </Link>
           </p>
         </div>
-        {village ? (
+        {village && land ? (
           <p className="hero-credit">
-            Real ground: a ridge above Bryant Creek, Ozark County, from{" "}
-            <a href={sources().get("usgs2026_3dep")?.url}>USGS elevation data</a>. The village is
-            drawn to the plan for 30: {village.households} homes, the solar rows and the fields.{" "}
+            Real ground: {land.place}, from <a href={land.source.url}>{land.source.label}</a>
+            {land.attribution ? ` (${land.attribution})` : ""}. The village is drawn to the plan for
+            30: {village.households} homes, the solar rows and the fields.{" "}
             <Link href="/location/parcel">What a parcel needs</Link>
           </p>
         ) : null}

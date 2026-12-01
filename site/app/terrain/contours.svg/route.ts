@@ -2,10 +2,11 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { contours } from "d3-contour";
 import { geoPath } from "d3-geo";
+import { choice } from "@/lib/choice";
 import { ROOT } from "@/lib/repo";
 
 // Built once and served as a file: contour lines of the real ground the home page's village stands
-// on (USGS 3DEP, scripts/geo-terrain.ts), drawn faintly behind each page's heading.
+// on, the primary region's square (scripts/geo-terrain.ts), drawn faintly behind each page's heading.
 export const dynamic = "force-static";
 
 const STEP_DM = 60; // a line every 6 m of height
@@ -13,8 +14,10 @@ const INDEX_EVERY = 5; // every fifth line drawn heavier, as on a topographic ma
 
 export function GET() {
   const dir = path.join(ROOT, "site", "public", "terrain");
-  const meta = JSON.parse(readFileSync(path.join(dir, "ozarks.json"), "utf8")) as { n: number };
-  const bin = readFileSync(path.join(dir, "ozarks.bin"));
+  const id = choice().regions[0]?.id;
+  if (!id) throw new Error("no primary region");
+  const meta = JSON.parse(readFileSync(path.join(dir, `${id}.json`), "utf8")) as { n: number };
+  const bin = readFileSync(path.join(dir, `${id}.bin`));
   const n = meta.n;
   // Average 2 by 2 cells: smoother lines and a smaller file.
   const m = n / 2;

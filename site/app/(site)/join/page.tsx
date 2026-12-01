@@ -1,8 +1,12 @@
+import { daysInWords } from "@asylon/model";
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { Cites } from "@/components/Cites";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { PortalLink } from "@/components/PortalLink";
+import { SourceList } from "@/components/SourceList";
 import { readJson } from "@/lib/repo";
 import { STAGES } from "@/lib/stages";
 
@@ -18,15 +22,6 @@ interface SkillGroup {
   skills: { id: string; label: string }[];
 }
 
-const WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split(" ");
-/** A span of days as a person says it: 14 is "two weeks", 90 is "three months". */
-function span(days: number): string {
-  const unit = (n: number, one: string) => `${WORDS[n] ?? n} ${one}${n === 1 ? "" : "s"}`;
-  if (days % 7 === 0 && days < 28) return unit(days / 7, "week");
-  if (days % 30 === 0) return unit(days / 30, "month");
-  return unit(days, "day");
-}
-
 const NOT = [
   "Money in Phase 0. Nothing on this site asks for money, and a pledge in the portal moves none.",
   "Your seed words or private keys. You hold your own; the portal only checks a signature you make.",
@@ -36,14 +31,28 @@ const NOT = [
 
 export default function JoinPage() {
   const groups = readJson<{ groups: SkillGroup[] }>("data/skills.json").groups;
-  const target = readJson<{ target: { start_days: number; goal_days: number } }>(
-    "data/phase0.json",
-  ).target;
-  const ask = [
-    "Honesty about who you are, what you can do and what you can commit.",
-    `Your own Phase 0: a household that could manage ${span(target.start_days)} on its own to start, and ${span(target.goal_days)} as the goal. It is worth doing whatever comes of the village.`,
-    "Time on calls and, later, on the land, getting to know the people you might live beside.",
-    "Your skills, taught to others. A village of 30 cannot afford a skill that only one person holds.",
+  const target = readJson<{
+    target: { start_days: number; goal_days: number; sources: string[] };
+  }>("data/phase0.json").target;
+  const ask: [string, ReactNode][] = [
+    ["honesty", "Honesty about who you are, what you can do and what you can commit."],
+    [
+      "phase0",
+      <>
+        Your own Phase 0: a household that could manage {daysInWords(target.start_days)} on its own
+        to start, and {daysInWords(target.goal_days)} as the goal.
+        <Cites keys={target.sources} /> It is worth doing whatever comes of the village.{" "}
+        <Link href="/roadmap/phase-0">The checklist</Link>
+      </>,
+    ],
+    [
+      "time",
+      "Time on calls and, later, on the land, getting to know the people you might live beside.",
+    ],
+    [
+      "skills",
+      "Your skills, taught to others. A village of 30 cannot afford a skill that only one person holds.",
+    ],
   ];
   const path = STAGES.filter((s) => s.id !== "alumni");
   return (
@@ -109,8 +118,8 @@ export default function JoinPage() {
           <div className="limit defend">
             <h2>What we ask</h2>
             <ul>
-              {ask.map((a) => (
-                <li key={a}>{a}</li>
+              {ask.map(([k, a]) => (
+                <li key={k}>{a}</li>
               ))}
             </ul>
           </div>
@@ -168,6 +177,12 @@ export default function JoinPage() {
               </PortalLink>
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="section" aria-label="Sources">
+        <div className="wrap">
+          <SourceList keys={target.sources} />
         </div>
       </section>
     </>

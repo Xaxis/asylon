@@ -12,7 +12,7 @@ The scripts that fetch public datasets (cached) and compute everything in `data/
 - nuclear-targets: `data/targets.csv` from FAS, Wikipedia coordinates and OPEN-RISOP.
 
 - geo-parcel: `scripts/geo-parcel.ts` writes `data/derived/parcel-facts.json`: monthly creek flow at the region's USGS gauges (NWIS statistics service) and the share of prime farmland in its counties (NRCS Soil Data Access).
-- geo-terrain: `scripts/geo-terrain.ts` (after geo-parcel) fetches a 2.4 km square of USGS 3DEP elevation round the Bryant Creek gauge (cached in `data/raw/cache/3dep-bryant-256.tif`), traces the creek by flow accumulation, finds the flattest bench above it, and writes `site/public/terrain/ozarks.{bin,json}` for the 3D scenes. `pnpm data` runs both when their output is missing (`--refresh` reruns them).
+- geo-terrain: `scripts/geo-terrain.ts` (after geo-parcel) builds the ground for every region in the top five under any ranking variant: a 2.4 km square from USGS 3DEP in the US (the Ozarks round the Bryant Creek gauge, cached as `data/raw/cache/3dep-bryant-256.tif`; others as `3dep-<id>-256.tif`) and from Copernicus GLO-30 tiles elsewhere (read by window, cached as `data/raw/cache/cop30-<id>-256.f32`), traces the creek by flow accumulation, finds the flattest bench above it, and writes `site/public/terrain/<id>.{bin,json}` and `index.json` for the 3D scenes and page heads. `--only id,id` builds some. `pnpm data` runs both when their output is missing (`--refresh` reruns them). `check:data` fails when a candidate lacks terrain or a Copernicus square lacks its licence notice.
 
 ## How to reach it
 

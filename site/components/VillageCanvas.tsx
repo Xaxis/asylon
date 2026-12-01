@@ -10,14 +10,16 @@ function isDark() {
 }
 
 /**
- * The 3D village on real Ozark ground. three.js loads only here, after the page has rendered;
- * without WebGL the canvas stays empty and the page's own backdrop shows.
+ * The 3D village on the real ground of a region (`terrain`, a region id with files in
+ * site/public/terrain/). three.js loads only here, after the page has rendered; without WebGL the
+ * canvas stays empty and the page's own backdrop shows. A new region draws a new scene.
  */
 export function VillageCanvas({
   households,
   panelM2,
   cropAcres,
   mode,
+  terrain,
   label,
   className,
 }: {
@@ -25,6 +27,7 @@ export function VillageCanvas({
   panelM2: number;
   cropAcres: number;
   mode: "hero" | "explore";
+  terrain: string;
   label: string;
   className?: string;
 }) {
@@ -45,6 +48,7 @@ export function VillageCanvas({
       .then(({ createVillageScene }) =>
         createVillageScene(canvas, {
           mode,
+          terrain,
           sizes: sizes.current,
           dark: isDark(),
           reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -69,8 +73,9 @@ export function VillageCanvas({
       dark.removeEventListener("change", onTheme);
       scene.current?.dispose();
       scene.current = null;
+      setReady(false);
     };
-  }, [mode]);
+  }, [mode, terrain]);
 
   useEffect(() => {
     scene.current?.update({ households, panelM2, cropAcres });

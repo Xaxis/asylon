@@ -1,0 +1,28 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "jp-hokkaido",
+  "source": "copernicus2026glo30",
+  "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "point": "the region's scored point, 43.35, 142.4",
+  "place": "Central Hokkaido, Japan (Furano), around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square in the square (none stands well above a creek here); the village drawn there is illustrative. Copernicus GLO-30 is a surface model: heights include trees and buildings.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 161.6,
+  "max_m": 182.1,
+  "creek_m": 161.6,
+  "bbox": [
+    142.38517585305536,
+    43.33922026590011,
+    142.41482414694465,
+    43.36077973409989
+  ],
+  "bench": {
+    "x": 132,
+    "y": 58,
+    "cells": 35,
+    "mean_m": 167.8,
+    "mean_slope": 0.007,
+    "above_creek": false
+  }
+}

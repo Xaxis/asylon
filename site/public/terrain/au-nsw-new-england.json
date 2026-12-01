@@ -1,0 +1,28 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "au-nsw-new-england",
+  "source": "copernicus2026glo30",
+  "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "point": "the region's scored point, -30.5, 151.7",
+  "place": "New England Tablelands, New South Wales, around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative. Copernicus GLO-30 is a surface model: heights include trees and buildings.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 956.2,
+  "max_m": 1067.5,
+  "creek_m": 956.5,
+  "bbox": [
+    151.68748912572275,
+    -30.51077973409989,
+    151.71251087427723,
+    -30.48922026590011
+  ],
+  "bench": {
+    "x": 56,
+    "y": 110,
+    "cells": 35,
+    "mean_m": 1056.7,
+    "mean_slope": 0.056,
+    "above_creek": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "us-mi-up",
+  "source": "usgs2026_3dep",
+  "attribution": null,
+  "point": "the region's scored point, 46.4, -87.4",
+  "place": "Upper Peninsula, Michigan, around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 335.6,
+  "max_m": 386,
+  "creek_m": 335.6,
+  "bbox": [
+    -87.41563142198886,
+    46.38922026590011,
+    -87.38436857801115,
+    46.41077973409989
+  ],
+  "bench": {
+    "x": 206,
+    "y": 132,
+    "cells": 35,
+    "mean_m": 368.3,
+    "mean_slope": 0.223,
+    "above_creek": true
+  }
+}

@@ -1,13 +1,16 @@
 // Prove a 3D scene renders: open a page in headless Chromium on SwiftShader, wait for the scene's
-// ready class, screenshot it, and report page errors. Optionally click a button by its text first.
+// ready class, screenshot it, and report page errors. Optionally click a button by its text first,
+// or choose an option in a <select> (`--select '#region=nz-west-coast'`) and wait for the scene to
+// be ready again.
 //
-//   node .claude/skills/verify/scripts/scene.mjs URL SELECTOR OUT.png [light|dark] [WIDTHxHEIGHT] [--click TEXT]
+//   node .claude/skills/verify/scripts/scene.mjs URL SELECTOR OUT.png [light|dark] [WIDTHxHEIGHT] [--click TEXT] [--select CSS=VALUE]
 //
 // Exit 0 and "ready" when the selector appeared and no page error was thrown.
 import { chromium } from "playwright-core";
 
 const args = process.argv.slice(2);
 const click = args.includes("--click") ? args.splice(args.indexOf("--click"), 2)[1] : null;
+const choose = args.includes("--select") ? args.splice(args.indexOf("--select"), 2)[1] : null;
 const [url, selector, out, scheme = "light", size = "1440x900"] = args;
 if (!url || !selector || !out) {
   console.error("usage: scene.mjs URL SELECTOR OUT.png [light|dark] [WxH] [--click TEXT]");
@@ -35,9 +38,21 @@ if (click) {
   await page.waitForTimeout(2500);
   log(`clicked ${click}`);
 }
+let again = true;
+if (choose) {
+  const at = choose.lastIndexOf("=");
+  await page.selectOption(choose.slice(0, at), choose.slice(at + 1));
+  // The scene drops its ready class while the new ground loads, then sets it again.
+  await page.waitForTimeout(500);
+  again = await page
+    .waitForSelector(selector, { timeout: 90_000 })
+    .then(() => true)
+    .catch(() => false);
+  log(again ? `selected ${choose}, ready again` : `selected ${choose}, never ready again`);
+}
 await page.waitForTimeout(1500);
 await page.screenshot({ path: out });
 log(`shot ${out}`);
 if (errors.length) log(`page errors: ${errors.join(" | ")}`);
 await browser.close();
-process.exit(ready && !errors.length ? 0 : 1);
+process.exit(ready && again && !errors.length ? 0 : 1);

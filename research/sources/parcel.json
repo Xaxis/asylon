@@ -45,7 +45,19 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-11-30",
-    "note": "Queried 2026-11-30 by scripts/geo-terrain.ts: a 256 by 256 float32 GeoTIFF (about 9.4 m cells) of bare-earth elevation centred on USGS gauge 07058000. The service describes itself as based on multi-resolution USGS DEM sources; its copyright text reads 'USGS National Map 3D Elevation Program (3DEP). November 24, 2026.' Used for the site's 3D terrain and the contour lines behind page headings; the village drawn on it is an illustration of the plan's size, not a parcel."
+    "note": "Queried 2026-11-30 by scripts/geo-terrain.ts: a 256 by 256 float32 GeoTIFF (about 9.4 m cells) of bare-earth elevation centred on USGS gauge 07058000. The service describes itself as based on multi-resolution USGS DEM sources; its copyright text reads 'USGS National Map 3D Elevation Program (3DEP). November 24, 2026.' Used for the site's 3D terrain and the contour lines behind page headings; the village drawn on it is an illustration of the plan's size, not a parcel. Queried again 2026-12-01 for the same 2.4 km square around the scored point of each other US region in the top five under any ranking variant (data/derived/sites.json); the scene and page heads draw the chosen region's square."
+  },
+  {
+    "key": "copernicus2026glo30",
+    "title": "Copernicus DEM GLO-30 Public, cloud-optimized GeoTIFF tiles (Copernicus_DSM_COG_10_*), with the collection description and licence notice",
+    "authors": "European Space Agency; Airbus Defence and Space GmbH; DLR",
+    "publisher": "Copernicus Data Space Ecosystem; tiles served by the Registry of Open Data on AWS",
+    "date": "2021",
+    "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-01",
+    "note": "Opened 2026-12-01: the AWS registry page (registry.opendata.aws/copernicus-dem) and its bucket readme describe GLO-30 Public as 30 m tiles from the Copernicus DEM 2021 release, one 1 degree tile a file, ocean without tiles; the Copernicus page describes it as a Digital Surface Model 'including buildings, infrastructure and vegetation', free to registered users at 30 m and 90 m, and asks that adapted data carry the notice 'produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved'. scripts/geo-terrain.ts reads only the window of each tile it needs (copernicus-dem-30m.s3.amazonaws.com) for the 2.4 km square around the scored point of each non-US region in the top five under any ranking variant, resampled bilinearly to about 9.4 m cells; a spot check of five pixels against the raw tile agreed within 5 m."
   },
   {
     "key": "modhss2026owtspermits",
