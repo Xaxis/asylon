@@ -1948,16 +1948,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -2060,9 +2060,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1515000,
-          "value": 1799000,
-          "high": 2395000
+          "low": 1517000,
+          "value": 1800000,
+          "high": 2396000
         },
         "opex_year": {
           "low": 52530,
@@ -2070,9 +2070,9 @@
           "high": 95420
         },
         "capex_per_person": {
-          "low": 151500,
-          "value": 179900,
-          "high": 239500
+          "low": 151700,
+          "value": 180000,
+          "high": 239600
         },
         "opex_per_person_year": {
           "low": 5253,
@@ -4336,16 +4336,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -4450,9 +4450,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3621000,
-          "value": 4437000,
-          "high": 6111000
+          "low": 3622000,
+          "value": 4438000,
+          "high": 6112000
         },
         "opex_year": {
           "low": 118600,
@@ -6727,16 +6727,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -9101,16 +9101,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -9214,9 +9214,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1660000,
-          "value": 1949000,
-          "high": 2545000
+          "low": 1662000,
+          "value": 1950000,
+          "high": 2547000
         },
         "opex_year": {
           "low": 53540,
@@ -9224,9 +9224,9 @@
           "high": 96760
         },
         "capex_per_person": {
-          "low": 166000,
-          "value": 194900,
-          "high": 254500
+          "low": 166200,
+          "value": 195000,
+          "high": 254700
         },
         "opex_per_person_year": {
           "low": 5354,
@@ -11501,16 +11501,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -11615,9 +11615,9 @@
       },
       "totals": {
         "capex": {
-          "low": 4041000,
-          "value": 4870000,
-          "high": 6546000
+          "low": 4042000,
+          "value": 4872000,
+          "high": 6547000
         },
         "opex_year": {
           "low": 121400,
@@ -11626,7 +11626,7 @@
         },
         "capex_per_person": {
           "low": 134700,
-          "value": 162300,
+          "value": 162400,
           "high": 218200
         },
         "opex_per_person_year": {
@@ -13905,16 +13905,16 @@
             }
           ],
           "capex": {
-            "low": 952.6,
-            "value": 1027,
-            "high": 2028
+            "low": 2346,
+            "value": 2493,
+            "high": 3528
           },
           "opex_year": {
             "low": 0,
             "value": 0,
             "high": 0
           },
-          "note": "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
+          "note": "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them."
         },
         {
           "system": "legal",
@@ -18921,9 +18921,9 @@
     },
     {
       "id": "seed_steel_set_usd",
-      "value": 180,
-      "low": 144,
-      "high": 235,
+      "value": 660,
+      "low": 528,
+      "high": 862,
       "unit": "USD",
       "kind": "estimate",
       "sources": [
@@ -18980,25 +18980,21 @@
     },
     {
       "id": "signer_multisig_set_usd",
-      "value": 447,
-      "low": 150,
-      "high": 866,
+      "value": 1433,
+      "low": 1428,
+      "high": 1613,
       "unit": "USD",
       "kind": "estimate",
       "sources": [
-        "coinkite2026coldcard",
+        "ledger2026nanosplus",
+        "ledger2026nanox",
+        "ledger2026btcappdevices",
+        "bitbox2026shop",
         "blockstream2026jadestore",
-        "trezor2026safe5",
-        "seedsigner2026",
-        "foundation2026passport"
-      ],
-      "not_a_swing": {
-        "sides": [
-          "low",
-          "high"
-        ],
-        "why": "The design is three signers from three vendors; the low and high sets break that rule."
-      }
+        "blockstream2026storejadeplus",
+        "hiwonder2026wondermv",
+        "krux2026parts"
+      ]
     },
     {
       "id": "site_prep_usd_per_acre",

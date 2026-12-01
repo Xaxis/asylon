@@ -401,10 +401,6 @@ export const NOT_A_SWING: Record<string, { sides: Side[]; why: string }> = {
     sides: ["low"],
     why: "The low is the Mini kit; the power input is the Standard kit's.",
   },
-  signer_multisig_set_usd: {
-    sides: ["low", "high"],
-    why: "The design is three signers from three vendors; the low and high sets break that rule.",
-  },
   legal_tax_filing_usd_per_entity_year: {
     sides: ["low"],
     why: "The low is a Form 990-EZ year; a land trust holding the land files the full 990.",
@@ -1445,7 +1441,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     quantities: economyQs,
     capex: economyCapex,
     opex: 0,
-    note: "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them.",
+    note: "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them.",
   };
 
   const parts: Record<System, Part> = {

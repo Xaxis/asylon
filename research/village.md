@@ -521,9 +521,16 @@ per person as the village grows. Lights grow with households.
 
 ## Economy
 
-**How it is sized.** The village holds its treasury in a 2-of-3 multisig across three vendors, so no
-single firmware flaw can sign alone [@coinkite2026coldcard; @blockstream2026jadestore], with steel
-seed backups [@coinkite2026seedtools] and its own node [@blockchaincom2026size]. The model adds up
+**How it is sized.** The village holds its treasury in a 3-of-5 multisig whose quorum relaxes, and
+then opens to outside recovery keys, only after the coins sit unmoved for months, beside a 4-of-5
+reserve and a 2-of-3 operating account, as the
+[Bitcoin contracts research](/research/bitcoin-contracts) sets out. Only Ledger, BitBox02 and Jade
+sign such timelocked policies in production firmware [@ledger2026btcapp; @bitbox2026firmware;
+@blockstream2026jade], so the model buys the signers from those three makers, no maker holding a
+quorum, plus a fourth kind of signer to test now [@krux2026releases], at the makers' own prices
+[@ledger2026nanosplus; @bitbox2026shop; @blockstream2026jadestore; @hiwonder2026wondermv]. Each key
+has a steel backup [@coinkite2026seedtools], and the village runs its own node
+[@blockchaincom2026size]. The model adds up
 every yearly cost it can price, the cash the village must earn, and divides it among the members who
 earn remotely: the plan assumes 30 percent of adults, against 22.1 percent of US workers teleworking
 in October 2026 [@bls2026telework] and 37 percent of jobs that could be done at home
