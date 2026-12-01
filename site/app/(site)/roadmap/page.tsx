@@ -10,6 +10,7 @@ import { siteData } from "@/lib/location";
 import { readJson } from "@/lib/repo";
 import { roadmap } from "@/lib/roadmap";
 import { villageData } from "@/lib/village";
+import styles from "./roadmap.module.css";
 
 export const metadata: Metadata = {
   title: "Roadmap",
@@ -17,7 +18,6 @@ export const metadata: Metadata = {
     "From one household today to a village of up to 100: four phases, each with its goal, its checklist and the gate it must pass before the next begins.",
 };
 
-const YEARS = 10;
 const W = 960;
 const LEFT = 150;
 const ROW = 46;
@@ -126,8 +126,13 @@ function Afford({ p, people, where }: { p: Plan; people: number; where: string }
 export default function RoadmapPage() {
   const r = roadmap();
   const money = contracts();
-  const x = (month: number) =>
-    LEFT + (Math.min(month, YEARS * 12) / (YEARS * 12)) * (W - LEFT - 16);
+  // The chart runs to the end of the longest case, with a tick every year, or every other year
+  // once there are too many to label.
+  const YEARS = Math.ceil(r.span / 12);
+  const every = YEARS > 12 ? 2 : 1;
+  const ticks = [...Array(Math.ceil(YEARS / every) + 1).keys()].map((i) => i * every);
+  const last = ticks.at(-1) ?? 0;
+  const x = (month: number) => LEFT + (Math.min(month, last * 12) / (last * 12)) * (W - LEFT - 16);
   const H = 34 + r.phases.length * ROW;
   const keys = r.phases.flatMap((p) => p.gates.flatMap((g) => g.sources));
   // What each phase's village costs in the chosen region, from the capacity model.
@@ -158,23 +163,58 @@ export default function RoadmapPage() {
           <h2 id="timeline">The timeline</h2>
           <figure className="plate">
             <div className="plate-frame">
-              {/* Scrolls sideways on a phone, so it must be reachable by keyboard. */}
+              {/* On a phone, each phase as a line of its own, on the same scale. */}
+              <ol className={styles.list}>
+                {r.phases.map((p) => {
+                  const at = (m: number) => `${(Math.min(m, last * 12) / (last * 12)) * 100}%`;
+                  return (
+                    <li key={p.id}>
+                      <h3>
+                        {p.label}: {p.title}
+                      </h3>
+                      <p>
+                        {p.people ?? "One household"} · {p.timing}
+                      </p>
+                      <div className={styles.track} aria-hidden="true">
+                        {p.start && p.end ? (
+                          <>
+                            <span
+                              className={styles.range}
+                              style={{ left: at(p.end[0]), right: `calc(100% - ${at(p.end[1])})` }}
+                            />
+                            <span
+                              className={styles.solid}
+                              style={{
+                                left: at(p.start[0]),
+                                right: `calc(100% - ${at(p.end[0])})`,
+                              }}
+                            />
+                          </>
+                        ) : (
+                          <span className={styles.ongoing} style={{ left: 0, right: 0 }} />
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+              {/* On a wide screen, a chart; it can still scroll sideways, so it takes focus. */}
               {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs focus to scroll */}
-              <section className="tm-scroll" tabIndex={0} aria-label="Timeline">
+              <section className={`tm-scroll ${styles.chart}`} tabIndex={0} aria-label="Timeline">
                 <svg
                   viewBox={`0 0 ${W} ${H}`}
                   className="roadmap-svg"
                   role="img"
                   aria-label={r.phases.map((p) => `${p.label}, ${p.title}: ${p.timing}`).join(". ")}
                 >
-                  {[...Array(YEARS + 1).keys()].map((y) => (
+                  {ticks.map((y) => (
                     <g key={y}>
                       <line x1={x(y * 12)} x2={x(y * 12)} y1={22} y2={H - 6} className="rm-grid" />
                       <text
                         x={x(y * 12)}
                         y={14}
                         // The last label sits on the right edge; centred, it would be clipped.
-                        textAnchor={y === YEARS ? "end" : "middle"}
+                        textAnchor={y === last ? "end" : "middle"}
                         className="rm-tick"
                       >
                         {y === 0 ? "Start" : `Year ${y}`}
@@ -183,10 +223,6 @@ export default function RoadmapPage() {
                   ))}
                   {r.phases.map((p, i) => {
                     const y = 30 + i * ROW;
-                    const [lo, hi] = p.months ?? [
-                      YEARS * 12 - p.start_month,
-                      YEARS * 12 - p.start_month,
-                    ];
                     return (
                       <g key={p.id}>
                         <text x={0} y={y + 14} className="rm-label">
@@ -195,20 +231,22 @@ export default function RoadmapPage() {
                         <text x={0} y={y + 30} className="rm-sub">
                           {p.people ?? "One household"}
                         </text>
-                        {p.months ? (
+                        {p.start && p.end ? (
                           <>
+                            {/* From the shortest end to the longest. */}
                             <rect
-                              x={x(p.start_month + lo)}
+                              x={x(p.end[0])}
                               y={y + 6}
-                              width={Math.max(0, x(p.start_month + hi) - x(p.start_month + lo))}
+                              width={Math.max(0, x(p.end[1]) - x(p.end[0]))}
                               height={18}
                               rx={4}
                               className="rm-range"
                             />
+                            {/* The shortest likely path: begun as early, done as fast. */}
                             <rect
-                              x={x(p.start_month)}
+                              x={x(p.start[0])}
                               y={y + 6}
-                              width={x(p.start_month + lo) - x(p.start_month)}
+                              width={x(p.end[0]) - x(p.start[0])}
                               height={18}
                               rx={4}
                               className={`rm-bar p${p.id}`}
@@ -218,7 +256,7 @@ export default function RoadmapPage() {
                           <rect
                             x={x(0)}
                             y={y + 12}
-                            width={x(YEARS * 12) - x(0)}
+                            width={x(last * 12) - x(0)}
                             height={6}
                             rx={3}
                             className="rm-bar p0"
@@ -239,7 +277,9 @@ export default function RoadmapPage() {
                 <span className="swatch rm-swatch-range" aria-hidden="true" />
                 Could take until
               </span>
-              <span className="muted">{r.note}</span>
+              <span className="muted">
+                Years are counted from the day the founding circle forms. {r.note}
+              </span>
             </figcaption>
           </figure>
         </div>
@@ -274,12 +314,12 @@ export default function RoadmapPage() {
                     ))}
                   </ul>
                   {p.id === "0" ? (
-                    <p>
+                    <p className={styles.after}>
                       <Link href="/roadmap/phase-0">The full, printable checklist</Link>
                     </p>
                   ) : null}
                   {p.id === "1" ? (
-                    <p>
+                    <p className={styles.after}>
                       <Link href="/location/parcel">
                         The parcel checklist: what to measure on each parcel, and the numbers to
                         look for

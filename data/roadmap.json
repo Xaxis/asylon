@@ -1,7 +1,7 @@
 {
   "computed_by": null,
   "kind": "design",
-  "note": "The phases, their timing and their gates are design choices, not forecasts. Each gate is a condition the precedents show matters, and the timing is set against how long comparable projects have taken, which is longer than founders expect: see the gates and the precedents research. Costs come from the capacity model at each phase's size.",
+  "note": "The phases, their lengths and their gates are design choices, not forecasts. Each phase begins when the one before it ends, so the timeline adds the phases' ranges up, counted from the day the founding circle forms. Each gate is a condition the precedents show matters, and the lengths are set against how long comparable projects have taken, which is longer than founders expect: see the gates and the precedents research. Costs come from the capacity model at each phase's size.",
   "phases": [
     {
       "id": "0",
@@ -9,9 +9,7 @@
       "title": "One household, today",
       "people": null,
       "plan_size": null,
-      "start_month": 0,
       "months": null,
-      "timing": "Now, and ongoing",
       "goal": "Every household that may join is safer on its own and practised in the skills the village needs. Nothing here depends on the village ever happening.",
       "checklist": [
         "Work through the Phase 0 checklist and track it in the portal",
@@ -38,13 +36,15 @@
       "label": "Phase 1",
       "title": "The founding circle and the land",
       "people": "6 to 12 households",
+      "households": [
+        6,
+        12
+      ],
       "plan_size": null,
-      "start_month": 0,
       "months": [
         12,
         30
       ],
-      "timing": "About 1 to 2.5 years",
       "goal": "Land with clean title, proven water and the approvals the plan needs, held by a land trust whose rules bar its sale without a supermajority of members and trustees. Members' capital stays in escrow until every check has passed, so until then only the small founding fund for the checks is at risk.",
       "checklist": [
         "Form the cooperative, with the founding households as its first members; retain a lawyer where the land lies and a development partner who has taken a group like this to move-in",
@@ -55,7 +55,7 @@
         "Test water, soil and title on each; confirm in writing which zoning, septic, water and building rules apply to the planned homes",
         "Price the first homes and shared systems, and write the financing plan: what each household puts in, what the cooperative borrows and from whom, and what each household then pays a month",
         "Adopt the charter, reviewed by the lawyer, by consent of the founding circle, with the buy-in, the trial period, the buyout formula and how buyouts are paid written into it, before anyone pledges capital",
-        "Pledge capital into per-member escrows that the member alone can take back after a set date if the purchase fails",
+        "Pledge capital into per-member escrows: any two of the member, the cooperative and an independent escrow agent can release it under the escrow agreement, and the member alone can take it back after a set date if the purchase has not closed",
         "At closing, the land trust takes title and signs the ground lease with the cooperative the same day"
       ],
       "gates": [
@@ -84,6 +84,13 @@
             "cohousingus2016members",
             "salmon2016quimper"
           ]
+        },
+        {
+          "text": "Before any home site is leased or built on, the state has approved how the village's sewage will be treated. Missouri requires this for a housing development of seven or more home sites, and the plan's village passes that line.",
+          "basis": "Missouri's rule on sewage in residential housing developments, last amended in 2025, counts any exclusive right to use a piece of land, even for a set term, as a lot, so a cooperative's home sites are lots. Seven or more need the state's approval before any is leased or built on, based on a geohydrologic evaluation, a soils report and a plat.",
+          "sources": [
+            "mocsr2026housingdev"
+          ]
         }
       ]
     },
@@ -91,20 +98,19 @@
       "id": "2",
       "label": "Phase 2",
       "title": "Build for the first ten",
-      "people": "10",
+      "people": "10 people",
       "plan_size": 10,
-      "start_month": 12,
       "months": [
         24,
         60
       ],
-      "timing": "About 2 to 5 years after the land",
       "goal": "Ten people live on the land year-round, with water, power, heat, shelter, a health post and the first fields, and the village already works before any crisis tests it.",
       "checklist": [
         "Water first: source, storage and treatment, tested",
         "Power and heat: solar and storage, wood heat, micro-hydro where the land allows",
         "Shelter for ten, built with permits, and a common house",
         "Build in clusters, each finished before the next begins, so each can be financed and lived in on its own",
+        "Founding households whose homes come in a later cluster stay where they live, keep up their own Phase 0, and pay only their part of holding the land until their cluster is built",
         "Open a way in for households without capital: rent first, then buy in, with build hours credited at a published rate",
         "Gardens, orchards and stores begun; seed saved",
         "A health post and trained first responders; an isolation room",
@@ -129,8 +135,8 @@
           ]
         },
         {
-          "text": "Before its water serves 15 homes or 25 people, the village runs it as a permitted public water system, with the state's approval to build it first.",
-          "basis": "Under the federal drinking water rules, a system with at least 15 service connections, or regularly serving an average of at least 25 people daily for at least 60 days a year, is a public water system. Missouri also requires its approval before a water system is built for 15 or more lots or sites.",
+          "text": "Before its water serves {pws_connections_threshold} service connections or {pws_people_threshold} people, the village runs it as a permitted public water system, with the state's approval to build it first.",
+          "basis": "Under the federal drinking water rules, a system with at least {pws_connections_threshold} service connections, or regularly serving an average of at least {pws_people_threshold} people daily for at least 60 days a year, is a public water system. Missouri also requires its approval before a water system is built for 15 or more lots or sites.",
           "sources": [
             "ecfr2026pws",
             "mocsr2026pwsdefs",
@@ -143,15 +149,13 @@
       "id": "3",
       "label": "Phase 3",
       "title": "A village of 30, then up to 100",
-      "people": "30, then up to 100",
+      "people": "30, then up to 100 people",
       "plan_size": 30,
       "plan_size_full": 100,
-      "start_month": 36,
       "months": [
         48,
         120
       ],
-      "timing": "About 4 to 10 years to 30; 100 may take decades",
       "goal": "A village large enough to have the hands and skills it needs, in household clusters of 10 to 25, with a written plan for a second village long before it reaches 150.",
       "checklist": [
         "Grow to 30 in clusters, with a trial period and published buy-in and refund rules",
@@ -177,7 +181,8 @@
             "dunbar2018communitysize"
           ]
         }
-      ]
+      ],
+      "timing_note": "100 may take decades"
     }
   ]
 }

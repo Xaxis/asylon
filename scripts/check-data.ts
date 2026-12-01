@@ -281,6 +281,91 @@ for (const file of walk(join(ROOT, "data/decisions"), ".json")) {
   }
 }
 
+// Roadmap, money path and contracts ---------------------------------------------------------------
+
+// Text in the roadmap may name a model input as {input_id}; the site fills in its value.
+const inputValue = new Map<string, unknown>();
+for (const file of walk(join(ROOT, "data/inputs"), ".json"))
+  for (const i of (readJson(file) ?? []) as { id: string; value: unknown }[])
+    inputValue.set(i.id, i.value);
+const NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split(
+  " ",
+);
+
+const roadmapFile = join(ROOT, "data/roadmap.json");
+const roadmap = readJson(roadmapFile) as { phases?: Record<string, unknown>[] } | undefined;
+const phaseIds: string[] = [];
+for (const p of roadmap?.phases ?? []) {
+  const where = `data/roadmap.json phase ${String(p.id)}`;
+  phaseIds.push(String(p.id));
+  for (const k of ["start_month", "timing"])
+    if (k in p) fail(where, `${k} is computed from the phases' months; remove it`);
+  const m = p.months;
+  if (m !== null && !(Array.isArray(m) && m.length === 2 && m[0] > 0 && m[0] <= m[1]))
+    fail(where, "months must be null or [shortest, longest], in months");
+  for (const t of JSON.stringify(p).matchAll(/\{([a-z0-9_]+)\}/g))
+    if (typeof inputValue.get(t[1] as string) !== "number")
+      fail(where, `{${t[1]}} names no input with a number`);
+  if (p.households !== undefined) {
+    const [lo, hi] = Array.isArray(p.households) ? (p.households as number[]) : [];
+    if (!(lo !== undefined && hi !== undefined && lo > 0 && lo <= hi))
+      fail(where, "households must be [fewest, most]");
+    else if (p.people !== `${lo} to ${hi} households`)
+      fail(where, `people must read "${lo} to ${hi} households"`);
+    // The founding circle's size, in words in the gate that opens it, must match the numbers.
+    const opening = JSON.stringify(roadmap?.phases?.[0]?.gates ?? []).toLowerCase();
+    if (
+      lo !== undefined &&
+      hi !== undefined &&
+      !opening.includes(`${NUMBER_WORDS[lo]} to ${NUMBER_WORDS[hi]}`)
+    )
+      fail("data/roadmap.json phase 0", "its gate must name the founding circle's size in words");
+  }
+}
+
+const contractList = (readJson(join(ROOT, "data/contracts.json")) ?? []) as Record<
+  string,
+  unknown
+>[];
+const contractIds = new Set(contractList.map((c) => String(c.id)));
+
+// The money path: data/money.json. Each step's phase is a roadmap phase, in order; nothing is paid
+// in Phase 0; the cooperative forms before any money moves, and capital waits in escrow before the
+// land trust buys.
+const money = readJson(join(ROOT, "data/money.json")) as
+  | { steps?: Record<string, unknown>[]; terms?: Record<string, unknown>[] }
+  | undefined;
+const PAYS = new Set(["none", "once", "month"]);
+const stepIds: string[] = [];
+let lastPhase = -1;
+for (const s of money?.steps ?? []) {
+  const where = `data/money.json ${String(s.id)}`;
+  if (!text(s.id) || stepIds.includes(String(s.id))) fail(where, "missing or duplicate id");
+  stepIds.push(String(s.id));
+  const at = phaseIds.indexOf(String(s.phase));
+  if (at < 0) fail(where, `phase ${String(s.phase)} is not a roadmap phase`);
+  if (at < lastPhase) fail(where, "steps must follow the roadmap's phase order");
+  lastPhase = Math.max(lastPhase, at);
+  for (const k of ["title", "what", "holds", "refund", "risk"] as const)
+    if (!text(s[k])) fail(where, `no ${k}`);
+  if (!PAYS.has(String(s.pays))) fail(where, `pays ${String(s.pays)}`);
+  if (!Array.isArray(s.size)) fail(where, "size must be a list of household figures");
+  else if ((s.pays === "none") !== (s.size.length === 0))
+    fail(where, "a step that pays nothing shows no amount, and one that pays shows one");
+  if (s.phase === "0" && s.pays !== "none") fail(where, "nothing is paid in Phase 0");
+  if (s.contract !== null && !contractIds.has(String(s.contract)))
+    fail(where, `contract ${String(s.contract)} is not in data/contracts.json`);
+  const ds = s.decisions as unknown[];
+  if (!Array.isArray(ds) || !ds.length) fail(where, "names no decision it follows");
+  else for (const d of ds) if (!decisionIds.has(String(d))) fail(where, `no decision ${String(d)}`);
+}
+const ORDER = ["join", "founding-fund", "escrow", "closing", "build"];
+const order = ORDER.map((id) => stepIds.indexOf(id));
+if (order.some((i) => i < 0) || order.some((i, k) => k > 0 && i < (order[k - 1] as number)))
+  fail("data/money.json", `steps must include, in this order: ${ORDER.join(", ")}`);
+for (const t of money?.terms ?? [])
+  if (!text(t.term) || !text(t.means)) fail("data/money.json terms", "a term needs its meaning");
+
 // -------------------------------------------------------------------------------------------------
 
 const unused = [...sources.keys()].filter((k) => !cited.has(k));
