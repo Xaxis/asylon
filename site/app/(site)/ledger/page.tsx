@@ -7,10 +7,10 @@ import { listBatches } from "@/server/ledger";
 export const metadata: Metadata = {
   title: "Public ledger",
   description:
-    "Every agreement, key and pledge made through Asylon, sealed daily into a Merkle tree and timestamped on Bitcoin.",
+    "Every agreement, key and pledge made through Asylon, sealed into a Merkle tree at least once a day and timestamped on Bitcoin.",
 };
 
-// Batches are sealed once a day; a few minutes' staleness costs nothing.
+// Batches are sealed by a nightly job, or when it is run by hand; a few minutes' staleness costs nothing.
 export const revalidate = 300;
 
 const date = (d: Date) =>
@@ -30,7 +30,7 @@ export default async function LedgerPage() {
       <PageHead
         eyebrow="Public ledger"
         title="A record no one can quietly rewrite"
-        lede="Every signature, key, pledge and change of standing in the members' portal is written here as a salted fingerprint, sealed once a day, and timestamped on Bitcoin. Members hold receipts that prove their own records without trusting us."
+        lede="Every signature, key, pledge and change of standing in the members' portal is written here as a salted fingerprint, sealed into a batch every night, and timestamped on Bitcoin. Members hold receipts that prove their own records without trusting us."
       />
       <section className="section">
         <div className="wrap stack" style={{ "--stack": "3rem" } as React.CSSProperties}>
@@ -38,15 +38,16 @@ export default async function LedgerPage() {
             <li>
               <h2>Fingerprint</h2>
               <p>
-                Each record is hashed with a random salt that only its member holds, so the
-                fingerprint shows nothing about what it says.
+                Each record is hashed with a random salt, kept with the record and given to the
+                member in their receipt, so the public fingerprint shows nothing about what it says.
               </p>
             </li>
             <li>
               <h2>Seal</h2>
               <p>
-                Once a day the new fingerprints are built into a Merkle tree, the same shape
-                Certificate Transparency uses, and its root is chained to the day before.
+                Every night, and sometimes more often when the job is run by hand, the new
+                fingerprints are built into a Merkle tree, the same shape Certificate Transparency
+                uses, and its root is chained to the batch before.
               </p>
             </li>
             <li>

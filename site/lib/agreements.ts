@@ -35,6 +35,8 @@ export const docBody = (d: PublicDoc) => d.body.replace(/^# .*\n+/, "");
 export interface Contract {
   id: string;
   name: string;
+  /** One sentence in plain words, shown before anything technical. */
+  plain: string;
   purpose: string;
   parties: string[];
   phase: number;

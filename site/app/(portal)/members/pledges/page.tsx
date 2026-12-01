@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MoneyPath } from "@/components/MoneyPath";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
 import { requireViewer } from "@/server/auth/viewer";
@@ -38,43 +39,25 @@ export default async function Pledges() {
         <h1>What you might commit</h1>
         <p className="lede">
           A pledge is an honest indication, recorded and anchored so it can&apos;t be quietly
-          inflated later. It binds no one and moves no money. Real commitments come later, into
-          escrow you hold a key to, under a written agreement with a legal entity.
+          inflated later. It binds no one and moves no money, and you can withdraw it at any time.
         </p>
         <p>
-          A pledge here is not an offer to buy a membership, and no one will ask you for money until
-          a securities lawyer has approved how it is taken.
+          A pledge here is not an offer to buy a membership. No one will ask you for money until the
+          founding circle has formed the cooperative and a securities lawyer has approved, in
+          writing, how money is taken; any offer is then made only to members, in private.
         </p>
       </header>
 
       <section className="panel" aria-labelledby="how">
-        <h2 id="how">How commitment will work</h2>
-        <ol className="steps" style={{ marginTop: "1rem" }}>
-          <li>
-            <span className="mark">1</span>
-            <p>
-              <strong>Now: pledges.</strong> Indications like these show whether there is enough
-              will, skill and capital to found a village.
-            </p>
-          </li>
-          <li>
-            <span className="mark">2</span>
-            <p>
-              <strong>Founding: an assurance contract.</strong> Founders commit together or not at
-              all. Each places funds in a 2-of-3 multisig escrow (the member, the cooperative, an
-              independent agent) with a timelocked refund to the member if the land purchase
-              doesn&apos;t close by a fixed date.
-            </p>
-          </li>
-          <li>
-            <span className="mark">3</span>
-            <p>
-              <strong>Village: shares and dues.</strong> A membership share in the cooperative,
-              valued in dollars on the day it is paid, and a formula buyout if you leave. The
-              reserve sits in a multisig held by elected stewards.
-            </p>
-          </li>
-        </ol>
+        <h2 id="how">Where a pledge could lead</h2>
+        <p>
+          If the village goes ahead, money moves only in this order. You join the cooperative; you
+          pay your part of a small founding fund, which can be lost; you pledge your share of the
+          land into an escrow of your own; at closing the land trust buys the land and leases it to
+          the cooperative; then the first homes are built. The figures are one household&apos;s,
+          from the capacity model.
+        </p>
+        <MoneyPath variant="summary" href="/join#money" />
       </section>
 
       <ActionForm

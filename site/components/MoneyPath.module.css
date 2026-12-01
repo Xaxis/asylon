@@ -1,0 +1,187 @@
+/* The money path: a household's payments in order, and a short summary of them. */
+
+.path {
+  max-width: 56rem;
+}
+
+.circle {
+  max-width: var(--measure);
+  font-size: 0.98rem;
+}
+
+.steps {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  counter-reset: money;
+}
+.step {
+  counter-increment: money;
+  position: relative;
+  padding: 0 0 2.25rem 2.75rem;
+  border-left: 1px solid var(--rule-strong);
+  margin-left: 0.85rem;
+}
+.step:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+.step::before {
+  content: counter(money);
+  position: absolute;
+  left: -0.9rem;
+  top: -0.1rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font: 600 0.8rem / 1.75rem var(--sans);
+  text-align: center;
+}
+.phase {
+  margin: 0 0 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.step h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+.what {
+  margin: 0 0 1rem;
+  max-width: var(--measure);
+}
+
+.facts {
+  display: grid;
+  gap: 0.9rem 1.75rem;
+  margin: 0;
+}
+@media (min-width: 720px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.facts dt {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.facts dd {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.amount {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+.amount + .amount {
+  margin-top: 0.4rem;
+}
+.who {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+.lose {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+.more {
+  margin: 0.9rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-3);
+}
+
+.notes {
+  margin-top: 2.5rem;
+  max-width: var(--measure);
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+.notes p {
+  margin: 0 0 0.75rem;
+}
+
+.terms {
+  margin-top: 1.5rem;
+  max-width: var(--measure);
+}
+.terms summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.terms dl {
+  margin: 1rem 0 0;
+}
+.terms dt {
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+.terms dd {
+  margin: 0.15rem 0 0;
+  color: var(--ink-2);
+}
+
+/* The summary near the top of /join and on the pledges page: six figures, in rows of three, two
+   or one, so none is left alone on a row. */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  margin: 1.25rem 0 0;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.summary > div {
+  background: var(--bg-raised);
+  padding: 1rem 1.15rem;
+}
+@media (min-width: 34rem) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 56rem) {
+  .summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.summary dt {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.summary dd {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.summary dd.figure {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.summaryNote {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+  max-width: var(--measure);
+}

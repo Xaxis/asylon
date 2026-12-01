@@ -25,8 +25,9 @@ export const STAGES = [
   {
     id: "founding",
     label: "Founding member",
-    short: "In the founding circle: signs the founding agreement and commits through escrow.",
-    next: "Buy the land, form the land trust and the cooperative, build the first homes.",
+    short:
+      "In the founding circle: joins the cooperative, pays a part of the founding fund, then pledges a share of the land into an escrow of their own.",
+    next: "At closing the land trust, formed to be the buyer, buys the land and leases it to the cooperative; then the first homes are built.",
   },
   {
     id: "resident",

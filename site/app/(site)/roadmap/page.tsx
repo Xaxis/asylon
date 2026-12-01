@@ -2,14 +2,17 @@ import { plan } from "@asylon/model";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cites } from "@/components/Cites";
+import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { SourceList } from "@/components/SourceList";
 import { contracts } from "@/lib/agreements";
 import { usd } from "@/lib/format";
 import { siteData } from "@/lib/location";
+import { moneyPath } from "@/lib/money";
 import { readJson } from "@/lib/repo";
 import { roadmap } from "@/lib/roadmap";
 import { villageData } from "@/lib/village";
+import styles from "./roadmap.module.css";
 
 export const metadata: Metadata = {
   title: "Roadmap",
@@ -17,7 +20,6 @@ export const metadata: Metadata = {
     "From one household today to a village of up to 100: four phases, each with its goal, its checklist and the gate it must pass before the next begins.",
 };
 
-const YEARS = 10;
 const W = 960;
 const LEFT = 150;
 const ROW = 46;
@@ -70,7 +72,6 @@ function PhaseCost({
   );
 }
 
-type Plan = ReturnType<typeof plan>;
 /** The Federal Reserve's medians for US families (data/inputs/economy.json, `scf_*`). */
 const scf = (id: string): number => {
   const e = readJson<{ id: string; value: number }[]>("data/inputs/economy.json").find(
@@ -82,14 +83,17 @@ const scf = (id: string): number => {
 const times = (a: number, b: number) =>
   `${(a / b).toLocaleString("en-US", { maximumFractionDigits: 1 })} times`;
 
-/** One household's share of building the village, set beside what US families actually hold. */
-function Afford({ p, people, where }: { p: Plan; people: number; where: string }) {
-  const households = p.systems
-    .find((s) => s.system === "shelter")
-    ?.quantities.find((q) => q.id === "households")?.value.value;
-  if (!households) return null;
-  const share = p.totals.capex.value / households;
-  const [lo, hi] = [p.totals.capex.low / households, p.totals.capex.high / households];
+/**
+ * What a founding household in the first homes pays in all, from the money path (its part of the
+ * founding fund and the land, and its share of the build), set beside what US families hold. The
+ * circle's size moves the first two, so the total is a range: most founders give the lower end.
+ */
+function Afford() {
+  const m = moneyPath();
+  const parts = (["founding_fund", "land", "build_first"] as const).map((id) => m.figures[id]);
+  if (parts.some((f) => !f)) return null;
+  const lo = parts.reduce((a, f) => a + (f?.most.value ?? 0), 0);
+  const hi = parts.reduce((a, f) => a + (f?.fewest.value ?? 0), 0);
   const all = scf("scf_median_net_worth_usd");
   const owner = scf("scf_median_net_worth_owner_usd");
   const equity = scf("scf_median_owner_net_housing_usd");
@@ -98,16 +102,17 @@ function Afford({ p, people, where }: { p: Plan; people: number; where: string }
     <div className="prose">
       <h2 id="afford">What it asks of a household</h2>
       <p>
-        A village of {people} in the {where} is about {households} households, so each one&apos;s
-        share of building it is about {usd(share)} ({usd(lo)} to {usd(hi)}). That is{" "}
-        {times(share, all)} the whole net worth of the median US family, {usd(all)}.
+        A founding household that lives in the first homes pays in all about {usd(lo)} to {usd(hi)}:
+        its part of the founding fund and the land, and its share of building homes and shared
+        systems for the first {m.first.people} people in the {m.region}. Even the lower figure is{" "}
+        {times(lo, all)} the whole net worth of the median US family, {usd(all)}.
         <Cites keys={["fed2026scf"]} />
       </p>
       <p>
         The median family that owns its home is worth {usd(owner)}, and {usd(equity)} of that is the
         home itself.{" "}
-        {share > equity
-          ? `Selling it would cover about ${Math.round((equity / share) * 100)} percent of the share, so a typical owner would also need savings or a loan.`
+        {lo > equity
+          ? `Selling it would cover at most about ${Math.round((equity / lo) * 100)} percent of that, so a typical owner would also need savings or a loan.`
           : "Selling it would cover the share."}{" "}
         The median renting family is worth {usd(renter)}, so most renters could not buy in from
         savings at all. That is why Phase 2 opens a way in without capital: rent first, then buy in,
@@ -115,9 +120,9 @@ function Afford({ p, people, where }: { p: Plan; people: number; where: string }
         <Cites keys={["fed2026scf"]} />
       </p>
       <p className="muted">
-        The share counts the whole build, shared rooms and systems included; what each household
-        pays and borrows is set by the financing plan in Phase 1.{" "}
-        <Link href="/village">See where the money goes</Link>.
+        How much of the share a household pays at once and how much the cooperative borrows is set
+        by the financing plan in Phase 1. <Link href="#money">Each payment, step by step</Link> ·{" "}
+        <Link href="/village">Where the money goes</Link>.
       </p>
     </div>
   );
@@ -126,8 +131,13 @@ function Afford({ p, people, where }: { p: Plan; people: number; where: string }
 export default function RoadmapPage() {
   const r = roadmap();
   const money = contracts();
-  const x = (month: number) =>
-    LEFT + (Math.min(month, YEARS * 12) / (YEARS * 12)) * (W - LEFT - 16);
+  // The chart runs to the end of the longest case, with a tick every year, or every other year
+  // once there are too many to label.
+  const YEARS = Math.ceil(r.span / 12);
+  const every = YEARS > 12 ? 2 : 1;
+  const ticks = [...Array(Math.ceil(YEARS / every) + 1).keys()].map((i) => i * every);
+  const last = ticks.at(-1) ?? 0;
+  const x = (month: number) => LEFT + (Math.min(month, last * 12) / (last * 12)) * (W - LEFT - 16);
   const H = 34 + r.phases.length * ROW;
   const keys = r.phases.flatMap((p) => p.gates.flatMap((g) => g.sources));
   // What each phase's village costs in the chosen region, from the capacity model.
@@ -135,8 +145,6 @@ export default function RoadmapPage() {
   const site = siteData();
   const where = site.regions.find((g) => g.id === site.choice.primary);
   const climate = v.climates[site.choice.primary];
-  // The size the plan builds to (Phase 3's first size), for one household's share.
-  const size = Math.max(0, ...r.phases.map((p) => p.plan_size ?? 0)) || null;
   const totals = (people: number) =>
     climate ? plan(v.inputs, climate, { people, diet: "plant" }).totals : null;
   return (
@@ -158,23 +166,58 @@ export default function RoadmapPage() {
           <h2 id="timeline">The timeline</h2>
           <figure className="plate">
             <div className="plate-frame">
-              {/* Scrolls sideways on a phone, so it must be reachable by keyboard. */}
+              {/* On a phone, each phase as a line of its own, on the same scale. */}
+              <ol className={styles.list}>
+                {r.phases.map((p) => {
+                  const at = (m: number) => `${(Math.min(m, last * 12) / (last * 12)) * 100}%`;
+                  return (
+                    <li key={p.id}>
+                      <h3>
+                        {p.label}: {p.title}
+                      </h3>
+                      <p>
+                        {p.people ?? "One household"} · {p.timing}
+                      </p>
+                      <div className={styles.track} aria-hidden="true">
+                        {p.start && p.end ? (
+                          <>
+                            <span
+                              className={styles.range}
+                              style={{ left: at(p.end[0]), right: `calc(100% - ${at(p.end[1])})` }}
+                            />
+                            <span
+                              className={styles.solid}
+                              style={{
+                                left: at(p.start[0]),
+                                right: `calc(100% - ${at(p.end[0])})`,
+                              }}
+                            />
+                          </>
+                        ) : (
+                          <span className={styles.ongoing} style={{ left: 0, right: 0 }} />
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+              {/* On a wide screen, a chart; it can still scroll sideways, so it takes focus. */}
               {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs focus to scroll */}
-              <section className="tm-scroll" tabIndex={0} aria-label="Timeline">
+              <section className={`tm-scroll ${styles.chart}`} tabIndex={0} aria-label="Timeline">
                 <svg
                   viewBox={`0 0 ${W} ${H}`}
                   className="roadmap-svg"
                   role="img"
                   aria-label={r.phases.map((p) => `${p.label}, ${p.title}: ${p.timing}`).join(". ")}
                 >
-                  {[...Array(YEARS + 1).keys()].map((y) => (
+                  {ticks.map((y) => (
                     <g key={y}>
                       <line x1={x(y * 12)} x2={x(y * 12)} y1={22} y2={H - 6} className="rm-grid" />
                       <text
                         x={x(y * 12)}
                         y={14}
                         // The last label sits on the right edge; centred, it would be clipped.
-                        textAnchor={y === YEARS ? "end" : "middle"}
+                        textAnchor={y === last ? "end" : "middle"}
                         className="rm-tick"
                       >
                         {y === 0 ? "Start" : `Year ${y}`}
@@ -183,10 +226,6 @@ export default function RoadmapPage() {
                   ))}
                   {r.phases.map((p, i) => {
                     const y = 30 + i * ROW;
-                    const [lo, hi] = p.months ?? [
-                      YEARS * 12 - p.start_month,
-                      YEARS * 12 - p.start_month,
-                    ];
                     return (
                       <g key={p.id}>
                         <text x={0} y={y + 14} className="rm-label">
@@ -195,20 +234,22 @@ export default function RoadmapPage() {
                         <text x={0} y={y + 30} className="rm-sub">
                           {p.people ?? "One household"}
                         </text>
-                        {p.months ? (
+                        {p.start && p.end ? (
                           <>
+                            {/* From the shortest end to the longest. */}
                             <rect
-                              x={x(p.start_month + lo)}
+                              x={x(p.end[0])}
                               y={y + 6}
-                              width={Math.max(0, x(p.start_month + hi) - x(p.start_month + lo))}
+                              width={Math.max(0, x(p.end[1]) - x(p.end[0]))}
                               height={18}
                               rx={4}
                               className="rm-range"
                             />
+                            {/* The shortest likely path: begun as early, done as fast. */}
                             <rect
-                              x={x(p.start_month)}
+                              x={x(p.start[0])}
                               y={y + 6}
-                              width={x(p.start_month + lo) - x(p.start_month)}
+                              width={x(p.end[0]) - x(p.start[0])}
                               height={18}
                               rx={4}
                               className={`rm-bar p${p.id}`}
@@ -218,7 +259,7 @@ export default function RoadmapPage() {
                           <rect
                             x={x(0)}
                             y={y + 12}
-                            width={x(YEARS * 12) - x(0)}
+                            width={x(last * 12) - x(0)}
                             height={6}
                             rx={3}
                             className="rm-bar p0"
@@ -239,7 +280,9 @@ export default function RoadmapPage() {
                 <span className="swatch rm-swatch-range" aria-hidden="true" />
                 Could take until
               </span>
-              <span className="muted">{r.note}</span>
+              <span className="muted">
+                Years are counted from the day the founding circle forms. {r.note}
+              </span>
             </figcaption>
           </figure>
         </div>
@@ -274,12 +317,12 @@ export default function RoadmapPage() {
                     ))}
                   </ul>
                   {p.id === "0" ? (
-                    <p>
+                    <p className={styles.after}>
                       <Link href="/roadmap/phase-0">The full, printable checklist</Link>
                     </p>
                   ) : null}
                   {p.id === "1" ? (
-                    <p>
+                    <p className={styles.after}>
                       <Link href="/location/parcel">
                         The parcel checklist: what to measure on each parcel, and the numbers to
                         look for
@@ -316,15 +359,14 @@ export default function RoadmapPage() {
           </section>
         );
       })}
+      <section className="section" aria-labelledby="money">
+        <div className="wrap">
+          <MoneyPath />
+        </div>
+      </section>
       <section className="section" aria-labelledby="afford">
         <div className="wrap stack" style={{ "--stack": "2.5rem" } as React.CSSProperties}>
-          {climate && where && size ? (
-            <Afford
-              p={plan(v.inputs, climate, { people: size, diet: "plant" })}
-              people={size}
-              where={where.name}
-            />
-          ) : null}
+          <Afford />
           <SourceList keys={[...keys, "fed2026scf"]} />
         </div>
       </section>
