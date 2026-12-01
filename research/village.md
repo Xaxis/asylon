@@ -394,9 +394,9 @@ lots tested in the US stockpile program stayed usable at least a year past their
 [@lyon2006slep], which argues for careful storage and rotation, not for keeping expired drugs
 [@fda2024expired].
 
-**What we chose and why.** Disease is the threat where a small village that can close its doors has
-the most real leverage, so health spends on keeping infection out and clean air in, and on people
-with skills rather than on a building full of machines.
+**What we chose and why.** Disease is a large threat against which a small village that can close
+its doors has real leverage, so health spends on keeping infection out and clean air in, and on
+people with skills rather than on a building full of machines.
 
 **What fails first.** People. One midwife or one EMT is a single point of failure, so training never
 stops and skills overlap. Medicines are next: the price basis is generic reference prices that a

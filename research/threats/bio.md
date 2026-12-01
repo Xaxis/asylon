@@ -4,8 +4,8 @@
 `data/threats/bio.json`, the health module's numbers are in `data/inputs/health.json`, and every source is
 in `research/sources/threats-bio.json`.*
 
-Of all the threats in the Asylon model, disease is the one where a small, well-run village has the most
-real leverage. Viruses travel with people. A community that controls who arrives, and that can feed, heat
+Disease is a large threat against which a small, well-run village has real leverage. Viruses travel
+with people. A community that controls who arrives, and that can feed, heat
 and doctor itself for months without anyone needing to leave, can step out of the path of most epidemics.
 History has run this experiment many times, on Pacific islands, in a Colorado mountain town and on
 Antarctic bases, and the results are clear enough to design around. The same history also shows the
