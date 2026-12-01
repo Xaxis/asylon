@@ -63,7 +63,8 @@ export default async function Stewards() {
         <h2 id="members">Members</h2>
         <p className="muted">
           Every move names the written criterion it rests on, the same for everyone. Fit or
-          compatibility is never a reason: fair housing law covers who may live here.
+          compatibility is never a reason: the law on who may join covers it, in Uruguay and New
+          Zealand as in the United States.
         </p>
         <TableScroll label="Stewards table">
           <table className="data">
