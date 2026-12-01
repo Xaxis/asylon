@@ -1,0 +1,43 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { type ActionState, done, failed } from "@/lib/action";
+import { audit } from "@/server/audit";
+import { parseEmail } from "@/server/auth/people";
+import { appointSteward, removeSteward } from "@/server/auth/stewards";
+import { requireAdmin } from "@/server/auth/viewer";
+
+const noteOf = (form: FormData) =>
+  String(form.get("note") ?? "")
+    .trim()
+    .slice(0, 500);
+
+export async function appoint(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const email = parseEmail(form.get("email"));
+  if (!email) return failed("That doesn't look like an email address.");
+  const note = noteOf(form);
+  if (note.length < 3) return failed("Say briefly why, for the record.");
+  const r = await appointSteward(email, note, admin.email);
+  if (!r.ok) return failed(r.reason);
+  await audit({
+    actor: admin.email,
+    action: "admin.steward_appointed",
+    detail: { memberId: r.memberId, note },
+  });
+  revalidatePath("/members", "layout");
+  return done(`Appointed ${email} a steward.`);
+}
+
+export async function remove(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const memberId = String(form.get("member_id") ?? "");
+  const note = noteOf(form);
+  if (form.get("confirm") !== "on") return failed("Confirm that you are ending their role.");
+  if (note.length < 3) return failed("Say briefly why, for the record.");
+  const r = await removeSteward(memberId, note, admin.email);
+  if (!r.ok) return failed(r.reason);
+  await audit({ actor: admin.email, action: "admin.steward_removed", detail: { memberId, note } });
+  revalidatePath("/members", "layout");
+  return done("Removed. They are a member as before, without the steward's role.");
+}

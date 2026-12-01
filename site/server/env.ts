@@ -18,6 +18,16 @@ const schema = z.object({
     .string()
     .transform((s) => split(s).map((e) => e.toLowerCase()))
     .pipe(z.array(z.email()).min(1)),
+  /**
+   * The founder's address, and the only one that may open the admin panel (/members/admin). Above
+   * the stewards and separate from them: stewards are elected and change (charter, section 5).
+   * Exactly one address; unset means no one is admin.
+   */
+  ADMIN_EMAIL: z
+    .string()
+    .optional()
+    .transform((s) => (s?.trim() ? s.trim().toLowerCase() : undefined))
+    .pipe(z.email().optional()),
   CODE_SECRET: z.string().min(32),
   CRON_SECRET: z.string().min(16),
   DATABASE_URL: z.string().startsWith("postgres"),

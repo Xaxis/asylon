@@ -14,7 +14,8 @@ a recipe covers an id that no longer exists.
 - Sign-in mail goes to files in `MAIL_DIR` only when `NODE_ENV` is not production, so
   drive sign-in against `pnpm dev`, never `next start`.
 - Test accounts use `@example.com` addresses; the steward is `test-steward@example.com`
-  (`OWNER_EMAILS`). Never sign in with a real address, never set `OWNER_EMAILS` to one.
+  (`OWNER_EMAILS`) and the admin is `test-admin@example.com` (`ADMIN_EMAIL`). Never sign in with a
+  real address, never set `OWNER_EMAILS` or `ADMIN_EMAIL` to one.
 - The database is shared with production until launch. `tools/site/portal.ts` deletes the
   accounts it creates; anything else you create, delete.
 
@@ -34,7 +35,7 @@ a recipe covers an id that no longer exists.
 - [public-pages](public-pages.md): home, threats, village calculator, roadmap and costs by phase, charter documents, research reader, join, privacy, dataset downloads.
 - [location](location.md): the site choice, the ranking explorer and robustness table, each region's evidence page.
 - [ledger-treasury](ledger-treasury.md): the public ledger, receipt checking in the browser and from the command line, the treasury arrangements.
-- [members](members.md): OTP sign-in, the members portal, agreements and pledges, the daily cron, the end-to-end portal drive.
+- [members](members.md): OTP sign-in, the members portal, agreements and pledges, the founder's admin panel, the daily cron, the end-to-end portal and admin drives.
 - [platform](platform.md): health, icons, share card, manifest, robots and sitemap.
 - [model](model.md): the `@asylon/model` package: scoring, capacity, Merkle receipts, OpenTimestamps.
 - [data-pipeline](data-pipeline.md): the scripts that fetch and compute `data/derived/`.

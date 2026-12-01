@@ -21,6 +21,7 @@ const WHAT: Record<string, (r: Record<string, unknown>) => string> = {
   pledge: (r) => `Pledged (${String(r.kind)})`,
   pledge_withdrawn: () => "Withdrew a pledge",
   stage: (r) => `Became ${String(r.to)}`,
+  steward: (r) => (r.change === "removed" ? "No longer a steward" : "Appointed a steward"),
 };
 
 export default async function Receipts() {

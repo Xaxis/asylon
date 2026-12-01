@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import { register } from "@/server/admin";
+import { requireAdmin } from "@/server/auth/viewer";
+import { AdminForm } from "../AdminForm";
+import styles from "../admin.module.css";
+import { publishDocument } from "./actions";
+
+export const metadata: Metadata = { title: "Admin: documents" };
+export const dynamic = "force-dynamic";
+
+const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+
+export default async function Documents() {
+  await requireAdmin();
+  const docs = await register();
+  return (
+    <>
+      <header>
+        <p className="label">Admin</p>
+        <h1>Documents</h1>
+        <p className="lede">
+          Every version in the repository&apos;s agreements/ folder, and whether members can read
+          and sign it yet. A published version never changes: its hash is recorded on the ledger,
+          and a change is a new version.
+        </p>
+      </header>
+
+      <section className="panel" aria-labelledby="register">
+        <h2 id="register">The Register</h2>
+        <ul className={styles.rows}>
+          {docs.map((d) => (
+            <li key={d.file} data-doc={`${d.id}@${d.version}`}>
+              <div className={styles.rowMain}>
+                <p className={styles.rowTitle}>
+                  {d.title}{" "}
+                  <span className="muted">
+                    ({d.id} v{d.version})
+                  </span>
+                </p>
+                <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
+                  <code className={styles.wrapAny}>{d.file}</code> · SHA-256{" "}
+                  <code>{d.sha256.slice(0, 12)}…</code>
+                </p>
+                {d.state === "changed" ? (
+                  <p className="form-error">
+                    Published {day.format(d.at)} with hash {d.published.slice(0, 12)}…, but the file
+                    has changed since. Restore the file and publish the change as a new version.
+                  </p>
+                ) : null}
+              </div>
+              <div className={styles.rowAction}>
+                {d.state === "published" ? (
+                  <span className="tag defend">Published {day.format(d.at)}</span>
+                ) : d.state === "changed" ? (
+                  <span className="tag cannot">Changed after publishing</span>
+                ) : (
+                  <span className="tag soften">Not published</span>
+                )}
+                <AdminForm
+                  action={publishDocument}
+                  submit={`Publish v${d.version}`}
+                  busy="Publishing…"
+                  open={d.state === "unpublished"}
+                >
+                  <input type="hidden" name="id" value={d.id} />
+                  <input type="hidden" name="version" value={d.version} />
+                  <label className="check">
+                    <input type="checkbox" name="final" required />
+                    <span>This text is final</span>
+                  </label>
+                </AdminForm>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}

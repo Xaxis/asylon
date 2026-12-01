@@ -1,0 +1,104 @@
+/* The admin panel's own layout. Everything else reuses the portal's classes in globals.css. */
+
+.subnav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+.subnav a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.subnav a:hover {
+  background: var(--bg-sunk);
+  color: var(--ink);
+}
+.subnav a[aria-current="page"] {
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+  font-weight: 560;
+}
+
+/* Panels side by side where there is room, one column on a phone. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.grid > * {
+  min-width: 0;
+}
+
+/* Label and value, one pair a line. */
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem 1rem;
+  margin: 0;
+}
+.facts dt {
+  color: var(--ink-2);
+}
+.facts dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+
+/* A list of things, each with what it is on the left and what can be done on the right. */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.75rem 1.5rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--rule);
+}
+.rows > li:first-child {
+  border-top: 0;
+  padding-top: 0.25rem;
+}
+.rowMain {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.rowMain > p {
+  margin: 0;
+}
+.rowTitle {
+  font-weight: 560;
+}
+.rowAction {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+/* An address or id that may be long on a phone. */
+.wrapAny {
+  overflow-wrap: anywhere;
+}

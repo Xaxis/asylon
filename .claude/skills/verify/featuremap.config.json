@@ -10,7 +10,8 @@
     { "kind": "cli", "label": "shots", "entry": "tools/site/shots.ts", "reach": "node tools/site/shots.ts --url URL [--out DIR] [--only /a,/b]", "area": "tools" },
     { "kind": "cli", "label": "contracts-regtest", "entry": "tools/contracts/regtest.ts", "reach": "node tools/contracts/regtest.ts --bitcoind PATH [--only id,id] [--write]", "area": "ledger" },
     { "kind": "cli", "label": "lab-e2e", "entry": "tools/contracts/lab-e2e.ts", "reach": "heavy node tools/contracts/lab-e2e.ts --bitcoind PATH [--url URL] [--out DIR]", "area": "ledger" },
-    { "kind": "cli", "label": "portal-e2e", "entry": "tools/site/portal.ts", "reach": "node --env-file=.env tools/site/portal.ts", "area": "members" }
+    { "kind": "cli", "label": "portal-e2e", "entry": "tools/site/portal.ts", "reach": "node --env-file=.env tools/site/portal.ts", "area": "members" },
+    { "kind": "cli", "label": "admin-e2e", "entry": "tools/site/admin.ts", "reach": "node --env-file=.env tools/site/admin.ts", "area": "members" }
   ],
   "ignore": ["data/raw/**"],
   "url": "http://localhost:4610"

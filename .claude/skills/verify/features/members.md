@@ -2,7 +2,7 @@
 
 People interested sign in with a one-time code by email, then record their profile, skills, agreements, pledges and keys, and stewards move them along the path.
 
-<!-- covers: page:/signin, page:/members*, api:POST /api/auth/*, api:GET /members/*, api:GET /api/cron/daily, cli:portal-e2e -->
+<!-- covers: page:/signin, page:/members*, api:POST /api/auth/*, api:GET /members/*, api:GET /api/cron/daily, cli:portal-e2e, cli:admin-e2e -->
 
 ## Sub-features
 
@@ -14,6 +14,7 @@ People interested sign in with a one-time code by email, then record their profi
 - receipts: every ledger entry for the member, each as a JSON receipt at `/members/receipts/<seq>`.
 - phase-0: the household checklist with progress, read from `data/phase0.json` through `site/server/phase0.ts` (the same file the public page reads). Ticks are stored by item id in `asylon.checklist`; ids are never renamed, only added. Each item's "More" goes to its section of the public page's guidance (`/roadmap/phase-0#<guide>`) or a public page, never back into the portal.
 - account: export all data (`/members/account/export`) and delete the account.
+- admin: the founder's panel at `/members/admin`, open only to `ADMIN_EMAIL` (`requireAdmin` in `site/server/auth/viewer.ts`). Signed out, it redirects to sign-in; any other member, steward or not, gets the same 404 as an address that matches no page (`components/NothingHere.tsx`). The admin is always a steward too, and only the admin sees the Admin link. The overview counts members, signatures, keys, pledges, notices and the ledger's health; Documents lists every `agreements/<id>/v<n>.md` with its published state and publishes one version (`site/server/documents.ts`, which `site/scripts/publish-documents.ts` also uses). The overview's "Seal a batch now" and "Stamp and upgrade proofs now" call the cron's own `sealBatch`, `stampBatch` and `upgradeBatches`. Stewards (`/members/admin/stewards`) appoints a member a steward by email with a note and removes them again (`asylon.steward_appointments`, migration 0005; a removal closes the row), each change on the ledger as a `steward` entry; `isSteward` reads `OWNER_EMAILS`, the admin and the open appointments. Members (`/members/admin/members`, each at `/members/admin/members/<id>`) shows a member's whole record and lets the admin end all their sessions, clear the sign-in limits on an address (`clearLimitsOf` in `site/server/auth/limits.ts`: buckets `code-...:` and `guess-...:` followed by the address), and erase the member behind their address typed in full. Erasing is `eraseMember` in `site/server/members.ts`, the same function the Account page's own deletion calls, so it does exactly what the privacy notice promises. Audit (`/members/admin/audit`) lists the last 100 admin and steward actions from `asylon.audit_log`, newest first.
 - stewards: steward-only view to move members between stages. Every move names the written criterion it rests on (`CRITERIA` in `site/lib/stages.ts`, the `criterion` column of `asylon.stage_history`, migration 0004); the server refuses a move without one.
 - Forms: every portal form posts through `useKeptForm` (`site/components/portal/useKeptForm.ts`), so a refused submission keeps what was typed and an accepted one clears to the new defaults.
 - cron: `/api/cron/daily` with `Authorization: Bearer $CRON_SECRET` upgrades proofs, seals and stamps a batch, sweeps expired codes.
@@ -22,6 +23,7 @@ People interested sign in with a one-time code by email, then record their profi
 
 - `/signin`, then everything under `/members` (redirects to `/signin` when signed out).
 - The whole path in one run: `tools/site/portal.ts` (below).
+- The admin panel: sign in as `ADMIN_EMAIL`, then the Admin link, or `/members/admin` and its five sections. The whole panel in one run: `tools/site/admin.ts` (below).
 
 ## How to check it
 
@@ -38,9 +40,20 @@ node --env-file=.env tools/site/portal.ts; echo "exit $?"
 
 Proves it when: `/members` redirects to `/signin`; the cron without a secret is `401`; portal.ts exits `0` after signing in a fresh member, completing every step, being refused a Taproot key, signing one agreement by name and one with a generated Bitcoin key, pledging and withdrawing, being refused a move that names no criterion and then moved by the steward with one (the form keeping its stage and note across the refusal, and the member's export recording the criterion), sealing and stamping a batch, checking a receipt independently (its key signature naming its form and verifier) and deleting both test accounts. It ends `all 41 checks passed; shots in <dir>` (41 on 2026-11-30).
 
+Admin (dev server with `OWNER_EMAILS=test-steward@example.com ADMIN_EMAIL=test-admin@example.com`):
+
+```sh
+heavy bash -c "timeout 2400 node --env-file=.env tools/site/admin.ts"; echo "exit $?"
+```
+
+Proves it when admin.ts exits `0`. It signs in the admin, a plain member, a member to act on and the steward; the admin sees every overview section, seals and stamps the ledger, publishes a test document from a test-only folder (`agreements/test-admin-doc-<time>/`, kind privacy, so no member is ever offered it; charter v2 is only checked to show a Publish button, never pressed), appoints and removes a steward (both on the ledger), clears the member's sign-in limits (a code request refused before and answered after), ends their session and erases them (each ledger entry keeps its leaf, loses record and salt). Each action is refused first where it needs confirming, read back from the database, and found in the audit log under the admin alone. The plain member, the appointed steward and the steward by the settings each get the ordinary 404 on the panel and on a member's page, never see the Admin link, and a direct POST of a captured admin action from their sessions answers 404 and changes nothing. Every admin page passes axe with no sideways scroll at 390 and 1440, light and dark. It deletes its accounts, the test document's rows and its folder, and ends `all N checks passed; shots in <dir>`.
+
 ## Gotchas
 
 - Run the dev server with `OWNER_EMAILS=test-steward@example.com` (see `../SKILL.md`). Never a real address.
 - `MAIL_DIR` is ignored when `NODE_ENV` is production: against `next start`, sign-in either fails ("mail is not set up") or, once a Resend key exists, sends real mail.
 - Codes are rate limited per address and per IP (`site/server/auth/flow.ts`). The steward is one fixed address, allowed 10 codes a day, so a day of repeated drives fails at the steward's sign-in (`waiting for getByLabel('Code')`, a `429` from `/api/auth/code` in the server log). Its windows can be ended early, which touches no one else's: `update asylon.rate_limits set reset_at = now() where bucket like 'code-%:test-steward@example.com%' and reset_at > now()`.
 - The database is the production one until launch; the drive cleans up its own accounts but its ledger entries remain until the pre-launch wipe.
+- admin.ts asks for about 7 codes a run, one of them the shared steward's. While working on a change, start the dev server with a second test address in `OWNER_EMAILS` and run admin.ts with `STEWARD=<that address>`, so `test-steward@example.com` keeps its codes for the final runs.
+- `ADMIN_EMAIL` must be exactly one address; unset, no one is admin and every admin page is a 404. Set it in Vercel to the founder's address only; never put that address in the repository.
+- In dev, a new export added to an existing server module can stay "not a function" until the dev server restarts (Turbopack keeps the old module); restart before reading it as a bug.

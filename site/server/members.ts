@@ -2,6 +2,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { type Criterion, STAGE_IDS, type Stage } from "@/lib/stages";
 import { audit } from "./audit";
+import { endAllSessions } from "./auth/sessions";
 import { pg } from "./db";
 import { appendEntry } from "./ledger";
 
@@ -103,4 +104,19 @@ export async function maybePromote(memberId: string): Promise<boolean> {
     "Profile complete and letter of intent signed.",
   );
   return true;
+}
+
+/**
+ * Deletes a member, as the privacy notice promises: profile, skills, pledges, keys, signatures and
+ * sessions go now. Ledger entries keep their leaf hash, so receipts of others in the same batch
+ * still verify, but lose their record and salt: nothing about the member can be recovered from
+ * them. A member deletes their own account from the Account page; the admin can do it for them.
+ */
+export async function eraseMember(memberId: string): Promise<void> {
+  await pg().begin(async (tx) => {
+    await tx`update asylon.ledger_entries set record = ${tx.json({ erased: true })}, salt = ''
+              where member_id = ${memberId}`;
+    await tx`delete from asylon.members where id = ${memberId}`;
+  });
+  await endAllSessions(memberId);
 }

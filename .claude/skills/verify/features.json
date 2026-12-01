@@ -87,6 +87,7 @@
       "tests": [
         "site/test/lab.test.ts",
         "model/test/capacity.test.ts",
+        "model/test/choose.test.ts",
         "model/test/household.test.ts",
         "model/test/parcel.test.ts",
         "model/test/phase0.test.ts",
@@ -179,6 +180,14 @@
       "entry": "site/app/api/auth/verify/route.ts",
       "reach": "POST http://localhost:4610/api/auth/verify",
       "area": "auth",
+      "tests": []
+    },
+    {
+      "id": "cli:admin-e2e",
+      "kind": "cli",
+      "entry": "tools/site/admin.ts",
+      "reach": "node --env-file=.env tools/site/admin.ts",
+      "area": "members",
       "tests": []
     },
     {
@@ -398,6 +407,54 @@
       "tests": []
     },
     {
+      "id": "page:/members/admin",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/page.tsx",
+      "reach": "http://localhost:4610/members/admin",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/admin/audit",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/audit/page.tsx",
+      "reach": "http://localhost:4610/members/admin/audit",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/admin/documents",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/documents/page.tsx",
+      "reach": "http://localhost:4610/members/admin/documents",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/admin/members",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/members/page.tsx",
+      "reach": "http://localhost:4610/members/admin/members",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/admin/members/[id]",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/members/[id]/page.tsx",
+      "reach": "http://localhost:4610/members/admin/members/[id]",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/admin/stewards",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/stewards/page.tsx",
+      "reach": "http://localhost:4610/members/admin/stewards",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "page:/members/agreements",
       "kind": "page",
       "entry": "site/app/(portal)/members/agreements/page.tsx",
@@ -555,7 +612,9 @@
       "entry": "site/app/(site)/threats/page.tsx",
       "reach": "http://localhost:4610/threats",
       "area": "threats",
-      "tests": []
+      "tests": [
+        "model/test/choose.test.ts"
+      ]
     },
     {
       "id": "page:/threats/[id]",
@@ -563,7 +622,9 @@
       "entry": "site/app/(site)/threats/[id]/page.tsx",
       "reach": "http://localhost:4610/threats/[id]",
       "area": "threats",
-      "tests": []
+      "tests": [
+        "model/test/choose.test.ts"
+      ]
     },
     {
       "id": "page:/treasury",
