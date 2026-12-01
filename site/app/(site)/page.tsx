@@ -149,6 +149,14 @@ export default function Home() {
               </Link>
             </li>
           </ul>
+          <p className="answers-more">
+            <Link className="btn" href="/summary">
+              The plan on one page
+            </Link>
+            <span>
+              Where and why, what it asks of a household, the three risks, what to decide next.
+            </span>
+          </p>
         </div>
       </section>
 

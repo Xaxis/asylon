@@ -28,6 +28,9 @@ export function Footer() {
           </h2>
           <ul>
             <li>
+              <Link href="/summary">The plan on one page</Link>
+            </li>
+            <li>
               <Link href="/threats">Threats</Link>
             </li>
             <li>
