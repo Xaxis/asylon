@@ -69,14 +69,15 @@ function Row({
         href={`/threats/${t.id}`}
         className="tc-row"
         data-on={on ? "" : undefined}
-        aria-label={`${t.name}: ${t.range} over 25 years, severity ${t.severity} of 5, ${t.levelLabel.toLowerCase()}`}
         onMouseEnter={() => setOn(t.id)}
         onMouseLeave={leave}
         onFocus={() => setOn(t.id)}
         onBlur={leave}
       >
-        <span className="tc-name" aria-hidden="true">
-          {t.name}
+        <span className="tc-name">{t.name}</span>
+        {/* What the line and dot show, said in words: the link's name is the name plus this. */}
+        <span className="sr-only">
+          : {t.range} over 25 years, severity {t.severity} of 5, {t.levelLabel.toLowerCase()}
         </span>
         <span className="tc-sev" aria-hidden="true">
           <span className="tc-sev-word">Severity </span>

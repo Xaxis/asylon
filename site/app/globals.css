@@ -2039,7 +2039,7 @@ tr.is-withdrawn td:last-child {
   }
   .threat-table tr {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1fr);
     gap: var(--space-2) var(--space-3);
     padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--rule);
@@ -2056,8 +2056,13 @@ tr.is-withdrawn td:last-child {
   .threat-table td.tt-village {
     grid-column: 1 / -1;
   }
+  /* The name, then what a village can do straight under it, then the figures. */
   .threat-table th[scope="row"] {
+    order: -2;
     font-size: var(--step-0);
+  }
+  .threat-table td.tt-village {
+    order: -1;
   }
   .threat-table td[data-label]::before {
     content: attr(data-label);
