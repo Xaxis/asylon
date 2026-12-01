@@ -14535,7 +14535,15 @@
         11.6,
         13.6
       ],
-      "land_cost_usd_acre": 3900
+      "land_cost_usd_acre": 3900,
+      "regional": {
+        "build_cost_region_factor": {
+          "value": 0.8937,
+          "low": null,
+          "high": null,
+          "unit": "ratio"
+        }
+      }
     },
     {
       "id": "nz-nelson-tasman",
@@ -14560,7 +14568,15 @@
         13.8,
         15.9
       ],
-      "land_cost_usd_acre": 5600
+      "land_cost_usd_acre": 5600,
+      "regional": {
+        "build_cost_region_factor": {
+          "value": 0.9593,
+          "low": null,
+          "high": null,
+          "unit": "ratio"
+        }
+      }
     },
     {
       "id": "us-me-north",
