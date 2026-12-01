@@ -218,5 +218,82 @@
     "type": "dataset",
     "accessed": "2026-12-01",
     "note": "The index with public funding (ICCVPu), which INE's methodology names as the continuation of the old general index and publishes spliced from 1976: September 2022 100.2396, October 2024 108.5995, October 2026 119.6396. The general ICCV for October 2026 is 119.3129."
+  },
+  {
+    "key": "impo2025dec226uy",
+    "title": "Decreto 226/025: reglamentación de los artículos 144 a 148 del Código de Aguas, prevención de la contaminación, conservación y mejora de la calidad de las aguas",
+    "authors": "Poder Ejecutivo",
+    "publisher": "IMPO",
+    "date": "2025-11-12",
+    "url": "https://www.impo.com.uy/bases/decretos/226-2025",
+    "type": "law",
+    "accessed": "2026-12-01",
+    "note": "Promulgated 20/10/2025, published 12/11/2025, in force the next day; art. 83 repeals Decreto 253/979 except within its adjustment periods. Art. 49: disposal on land needs an application plan and may not be made in floodable zones or zones highly vulnerable for groundwater, on saturated soils, in populated zones where odours or health risks could affect people, or 'a una distancia a cursos o cuerpos de agua menor a 50 (cincuenta) metros respecto de la planicie de inundación'. Art. 51 n): a discharge authorisation is required for 'Complejos de viviendas o complejos turísticos, cuando no se encuentren conectados a red pública de saneamiento'; the ministry was to list within 4 months the activities subject to it, by magnitude and load (the list was not found). Art. 54: authorisations last at most 3 years. Arts. 57 and 58: septic trucks may unload only at authorised plants or into the sewer system, never on land."
+  },
+  {
+    "key": "impo2005dec349uy",
+    "title": "Decreto 349/005: Reglamento de evaluación de impacto ambiental y autorizaciones ambientales",
+    "authors": "Poder Ejecutivo",
+    "publisher": "IMPO",
+    "date": "2005-09-21",
+    "url": "https://www.impo.com.uy/bases/decretos-reglamento/349-2005",
+    "type": "law",
+    "accessed": "2026-12-01",
+    "note": "Art. 2, activities needing prior environmental authorisation, item 24: 'Implantación de complejos y desarrollos urbanísticos de más de 10 (diez) hectáreas y aquellos de menor superficie cuando se encuentren a una distancia de hasta 2000 (dos mil) metros del borde de la suburbana de un centro poblado existente', including subdivisions that form or enlarge a town."
+  },
+  {
+    "key": "impo1952ley11907uy",
+    "title": "Ley 11.907: creación de la Administración de las Obras Sanitarias del Estado (OSE)",
+    "authors": "Poder Legislativo",
+    "publisher": "IMPO",
+    "date": "1952-12-19",
+    "url": "https://www.impo.com.uy/bases/leyes/11907-1952",
+    "type": "law",
+    "accessed": "2026-12-01",
+    "note": "Art. 2 A): OSE is charged with 'La prestación del servicio de agua potable en todo el territorio de la República'."
+  },
+  {
+    "key": "impo2002ley17598uy",
+    "title": "Ley 17.598: competencias de la Unidad Reguladora de Servicios de Energía y Agua (URSEA)",
+    "authors": "Poder Legislativo",
+    "publisher": "IMPO",
+    "date": "2002-12-13",
+    "url": "https://www.impo.com.uy/bases/leyes/17598-2002",
+    "type": "law",
+    "accessed": "2026-12-01",
+    "note": "Art. 1 C), as worded by Ley 19.889: URSEA's remit covers 'la aducción y distribución de agua potable a través de redes, en forma regular o permanente, en cuanto se destine total o parcialmente a terceros', and D) the collection, removal and treatment of sewage through networks when provided to third parties. No size threshold."
+  },
+  {
+    "key": "impo2011dec375uy",
+    "title": "Decreto 375/011: modificación al Reglamento Bromatológico Nacional, agua potable",
+    "authors": "Poder Ejecutivo",
+    "publisher": "IMPO",
+    "date": "2011-11-03",
+    "url": "https://www.impo.com.uy/bases/decretos-reglamento/375-2011/1",
+    "type": "law",
+    "accessed": "2026-12-01",
+    "note": "Rewrites 25.1.1 to 25.1.6 of the national food regulation (Decreto 315/994) on drinking water, adopting UNIT 833:2008. 25.1.5 sets turbidity for 'agua potable distribuida por redes destinada total o parcialmente a terceros' at 3.0 NTU; 25.1.6: 'Queda prohibido el suministro de aguas no potables para consumo humano directo o indirecto', with temporary exceptions only by the Ministry of Public Health."
+  },
+  {
+    "key": "impo2018dec368uy",
+    "title": "Decreto 368/018: caudal ambiental y criterios de manejo de las obras hidráulicas",
+    "authors": "Poder Ejecutivo",
+    "publisher": "IMPO",
+    "date": "2018-11-05",
+    "url": "https://www.impo.com.uy/bases/decretos/368-2018",
+    "type": "law",
+    "accessed": "2026-12-01",
+    "note": "Art. 1: users of public surface water who take or impound it must not affect the environmental flow of the stream. Art. 2: meeting the environmental flow is a requirement for granting and renewing permits and concessions of private use. The ministry sets the flows by basin."
+  },
+  {
+    "key": "dinagua2025instructivo",
+    "title": "Instructivo para las solicitudes de derechos de uso de aguas públicas mediante obras de aprovechamiento",
+    "authors": "Dirección Nacional de Aguas",
+    "publisher": "Ministerio de Ambiente",
+    "date": "2025-03",
+    "url": "https://www.gub.uy/tramites/sites/catalogo-tramites/files/2025-03/Instructivo%20General%20-%20Solicitudes%20de%20derechos%20de%20uso%20de%20aguas%20p%C3%BAblicas%20mediante%20obras%20de%20aprovechamiento.pdf",
+    "type": "government",
+    "accessed": "2026-12-01",
+    "note": "'Están sujetas a autorización administrativa todas las obras hidráulicas de aprovechamiento de aguas con fines de uso privativo, cualquiera sea el uso del agua' (Decreto 123/999, regulating art. 4 of the Código de Aguas). Approval of the works and the right of use are DINAGUA's; wells must follow Decreto 86/004 and be drilled by firms registered with DINAGUA (art. 45 of the code). Irrigation also needs a soil and water use plan approved by MGAP."
   }
 ]
