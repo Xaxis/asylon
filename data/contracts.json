@@ -2,6 +2,7 @@
   {
     "id": "membership-charter",
     "name": "Membership, key registration and charter acceptance",
+    "plain": "When you join, you sign the charter with a key of your own, and the record proves you signed that exact text by a certain date; the signature grants no rights by itself, the membership agreement does.",
     "purpose": "Admit a member, bind them to the charter by its version and hash, and register a key for later signatures.",
     "parties": [
       "member",
@@ -60,7 +61,8 @@
   {
     "id": "founding-pledge-assurance",
     "name": "Founding pledge as a Lighthouse-style assurance contract",
-    "purpose": "Collect revocable, all-or-nothing pledges toward a dollar target in an early informal round: nothing moves unless the target is met.",
+    "plain": "A member of the cooperative can pledge bitcoin toward a goal so that nothing moves unless the pledges together meet the whole goal in one payment, and until then each member can take their pledge back at any time; capital a member commits to the land goes into the founding escrow instead.",
+    "purpose": "Collect revocable, all-or-nothing pledges from members of the cooperative toward a dollar target, on terms a securities lawyer has approved: nothing moves unless the target is met.",
     "parties": [
       "pledging members",
       "coordinator (the cooperative)"
@@ -75,7 +77,7 @@
       "taproot": "tr(member)",
       "paths": [
         {
-          "signers": "member alone (signature made with ALL|ANYONECANPAY against the target output)",
+          "signers": "member alone, signed so the pledge counts only in the one transaction that meets the goal",
           "timelock": null
         }
       ],
@@ -107,7 +109,7 @@
       "Bitcoin price falls before completion"
     ],
     "mitigations": [
-      "Treat revocation as a feature of an informal round; use the escrow design for commitments",
+      "Treat revocation as a feature of pledging toward a goal; capital a member commits goes into the founding escrow",
       "Coordinator combines only enough inputs; excess pledges simply stay unspent",
       "Test every signer on signet; Bitcoin Core walletprocesspsbt accepts ALL|ANYONECANPAY; Ledger needs a setting",
       "Dollar target with top-up rule"
@@ -128,7 +130,8 @@
   {
     "id": "founding-escrow",
     "name": "Founding capital escrow with refund timelock",
-    "purpose": "Hold each member's contribution toward the land purchase so that no party, the village included, controls it alone, and the member gets it back if the deal does not happen.",
+    "plain": "Your share of the land waits in an escrow of your own that needs two of three keys to move (yours, the cooperative's and an independent agent's), so no one of you can take it alone; after the refund date you alone can take it back, but before then the cooperative and the agent together can release it under the escrow agreement.",
+    "purpose": "Hold each member's contribution toward the land purchase so that no party, the village included, controls it alone, and the member alone can take it back after the refund date if the purchase has not closed.",
     "parties": [
       "member",
       "cooperative",
@@ -208,6 +211,7 @@
   {
     "id": "treasury",
     "name": "Village treasury: decaying multisig with recovery",
+    "plain": "The cooperative's working money needs three of five council members to spend; if the council stops moving it for about six months two of them can, and after about a year two of three recovery holders outside the village can, so lost keys do not lose the money and no one can rush it out.",
     "purpose": "Hold the cooperative's working funds so no person, vendor or single disaster can lose or steal them.",
     "parties": [
       "five council signers",
@@ -305,6 +309,7 @@
   {
     "id": "reserve",
     "name": "Long-term reserve: higher threshold, longer delay",
+    "plain": "Money the village does not expect to touch for years needs four of five council members to spend, with slower backup paths after about a year, and the agreement adds a 30-day notice before any deliberate spend.",
     "purpose": "Hold bitcoin the village does not expect to touch for four years or more.",
     "parties": [
       "five council signers (separate keys)",
@@ -380,6 +385,7 @@
   {
     "id": "operating-account",
     "name": "Operating account",
+    "plain": "A small account for paying bills and taking dues, holding one to two months of spending, where any two of three operators can pay and the council can step in after about 30 days if the operators vanish.",
     "purpose": "Pay bills and receive dues without convening the council; holds one to two months of spending.",
     "parties": [
       "three operators",
@@ -446,6 +452,7 @@
   {
     "id": "exit-buyback",
     "name": "Exit buyback in timelocked tranches",
+    "plain": "When you leave, your buyout is set aside in installments that, once funded, the village cannot take back, and you can claim each one alone on its date.",
     "purpose": "Pay a leaving member the formula buyout in installments the village can afford, in a form the member can rely on.",
     "parties": [
       "leaving member",
@@ -517,6 +524,7 @@
   {
     "id": "dues",
     "name": "Dues and fees",
+    "plain": "Each dues invoice gets its own address in the village's operating account, or is paid in dollars; Bitcoin shows only that a payment arrived, and the agreement sets the amounts and what happens when one is late.",
     "purpose": "Collect members' recurring dues and service fees.",
     "parties": [
       "member",
@@ -564,6 +572,7 @@
   {
     "id": "mutual-credit",
     "name": "Internal exchange: mutual credit (labor-hours) ledger",
+    "plain": "Members trade work, food and goods in hours on a shared ledger whose balances start at zero and always add up to zero; it holds no bitcoin, and no one can cash it out.",
     "purpose": "Let members trade labor, food and goods day to day without dollars, including during outages.",
     "parties": [
       "all members"
@@ -607,6 +616,7 @@
   {
     "id": "fedimint-pilot",
     "name": "Internal e-cash (Fedimint) pilot",
+    "plain": "A later experiment with bitcoin-backed digital cash for daily payments that keeps working on the village's own network if the internet fails, held by four or more member guardians, most of whom must agree to move it.",
     "purpose": "Bitcoin-backed e-cash for daily payments that keeps working on the village network if the internet fails.",
     "parties": [
       "four or more member guardians",
@@ -678,6 +688,7 @@
   {
     "id": "votes",
     "name": "Votes and decisions",
+    "plain": "Every proposal, ballot, tally and resolution is signed and recorded, and every treasury payment points to the resolution that allowed it, so anyone can trace a decision; Bitcoin dates the record but decides nothing.",
     "purpose": "Make every decision traceable: proposal, ballots, tally and adopted resolution.",
     "parties": [
       "members",
@@ -722,6 +733,7 @@
   {
     "id": "agreement-register",
     "name": "Agreement register: Ricardian contracts, Merkle log, OpenTimestamps",
+    "plain": "Every agreement, signature, vote and key is recorded as a fingerprint in a public log dated on Bitcoin, so no one can quietly change or remove a record later.",
     "purpose": "One tamper-evident record of every agreement, signature, vote, key registration, revocation and resolution.",
     "parties": [
       "all members",
@@ -781,6 +793,7 @@
   {
     "id": "inheritance",
     "name": "Inheritance (members) and succession (village signers)",
+    "plain": "Your own bitcoin stays yours alone while you live and keep using it; if it sits unmoved for about a year your heirs and executor can claim it without you, and the village's signing keys pass on in the same way when signers die or leave.",
     "purpose": "Let a member's own bitcoin pass to heirs without giving anyone access while the member lives; keep village funds controllable when signers die or leave.",
     "parties": [
       "owner",
@@ -859,6 +872,7 @@
   {
     "id": "mutual-aid-pool",
     "name": "Mutual aid pool",
+    "plain": "Members pay into a pool that three of five elected stewards can pay out to a member through illness, injury or loss; it is mutual help at the stewards' discretion, not insurance.",
     "purpose": "Help a member through illness, injury or loss from member contributions.",
     "parties": [
       "contributing members",
@@ -925,6 +939,7 @@
   {
     "id": "internal-loans",
     "name": "Internal loans with collateral escrow",
+    "plain": "The village can lend to a member, who may lock bitcoin as collateral that no one can take alone, and that the member gets back alone if the lender and the arbiter both vanish.",
     "purpose": "Let the village lend to a member, optionally secured by the member's bitcoin.",
     "parties": [
       "borrower",

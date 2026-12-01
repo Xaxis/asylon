@@ -362,3 +362,16 @@ it names and never types an amount.
 - The steps `join`, `founding-fund`, `escrow`, `closing` and `build` must appear in that order: the
   cooperative forms before any money moves, and capital waits in escrow before the land is bought.
 - `terms` defines, in a sentence each, every word a household might not know (`term`, `means`).
+
+## Contracts: `data/contracts.json`
+
+Every money arrangement, one object each, read by /treasury, /treasury/<id>, the contract lab and
+`tools/contracts/regtest.ts`. The on-chain fields (`policy`, `miniscript`, `descriptor_wsh`,
+`taproot`, `compile`) are proven by the regtest run and change only with it. Each contract also has:
+
+- `plain`: one sentence a household can read before anything technical, shown first on
+  /treasury/<id>. It says who can move the money and when, in words. `check:data` refuses a
+  contract without one, or one that uses `P2WSH`, `SIGHASH`, `miniscript`, `descriptor`, `wsh(` or
+  `tr(`.
+- `onchain.paths[].signers`: who signs on a path, in words; key names in it (`member_r`, `C1..C5`)
+  are put in plain words by `site/lib/keys.ts`.

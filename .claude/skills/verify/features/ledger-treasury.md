@@ -6,11 +6,11 @@ The public record of every agreement and pledge, proven by Merkle receipts ancho
 
 ## Sub-features
 
-- ledger: batches with their tree root, anchored root and proof status; each links its `.ots` proof.
+- ledger: batches with their tree root, anchored root and proof status; each links its `.ots` proof. The page says what is true of the salt (kept with the record and given to the member in the receipt) and of sealing (every night, sometimes more often when the job is run by hand).
 - ledger/verify: a member drops a receipt file and the browser checks every step (leaf, Merkle path, chained root, OpenTimestamps), without sending the receipt anywhere.
 - api/ledger: `/api/ledger/<YYYY-MM-DD-HHMM>.ots`, the batch's proof for `ots verify -d <root>`.
 - verify-receipt CLI: the same check from a terminal, plus Bitcoin block roots from two explorers once the proof is confirmed.
-- treasury: each arrangement (escrow, assurance pledge, multisig treasury, exit buyback, dues, Fedimint pilot) with its phase, keys, timelocks and limits.
+- treasury: the money path (see public-pages), then each arrangement (escrow, assurance pledge, multisig treasury, exit buyback, dues, Fedimint pilot) by phase. `/treasury/<id>` opens with the contract's `plain` sentence from `data/contracts.json` (check:data refuses a missing one or one with a technical term), then its purpose, keys and timelocks in words (`site/lib/keys.ts`) and limits.
 - treasury/lab: the contract lab. Builds any contract with a miniscript policy (`labContracts()` in `site/lib/agreements.ts`) with throwaway keys made in the browser (`site/lib/lab/contract.ts`), swaps each timelock for a few blocks, shows the tb1 address, polls the chosen test network's explorer (Mutinynet by default, or Signet) for coins, and spends by whichever path the chosen keys satisfy, back into the contract. Keys and built contracts live only in the browser's localStorage (`asylon-lab-v1`). `?c=<id>` picks the contract; each `/treasury/<id>` with a policy links there.
 - contracts-regtest: every spending path of every contract on a private Bitcoin Core regtest node, timelocked paths tried early and late; `--write` records `data/derived/contract-tests.json`, which the lab page prints.
 - lab-e2e: drives `/treasury/lab` in Chromium with the page's `https://mutinynet.com/api` requests answered from a regtest node (Playwright routes, so the page has no test-only code).
@@ -31,6 +31,8 @@ Runtime:
 ```sh
 B=http://localhost:4610
 for u in /ledger /ledger/verify /treasury /treasury/founding-escrow; do curl -s -o /dev/null -w "%{http_code} $u\n" $B$u; done
+curl -s $B/treasury/founding-escrow | sed 's/<!-- -->//g' | grep -o 'refund key alone</td><td>after 2027-10-01'   # keys and locks in words: prints that line
+curl -s $B/treasury/founding-escrow | grep -o 'Your share of the land waits in an escrow of your own' | head -1   # the plain lead first: prints that sentence
 ID=$(curl -s $B/ledger | grep -o '/api/ledger/[0-9-]*\.ots' | head -1)
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B$ID
 curl -s -o /dev/null -w "%{http_code}\n" $B/api/ledger/nope.ots

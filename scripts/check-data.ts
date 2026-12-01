@@ -343,6 +343,13 @@ const contractList = (readJson(join(ROOT, "data/contracts.json")) ?? []) as Reco
   unknown
 >[];
 const contractIds = new Set(contractList.map((c) => String(c.id)));
+// Each contract opens with one plain sentence a household can read before the mechanism.
+for (const c of contractList) {
+  const where = `data/contracts.json ${String(c.id)}`;
+  if (!text(c.plain)) fail(where, "no plain-language lead");
+  else if (/P2WSH|SIGHASH|miniscript|descriptor|\bwsh\(|\btr\(/i.test(String(c.plain)))
+    fail(where, "the plain lead uses a technical term");
+}
 
 // The money path: data/money.json. Each step's phase is a roadmap phase, in order; nothing is paid
 // in Phase 0; the cooperative forms before any money moves, and capital waits in escrow before the
