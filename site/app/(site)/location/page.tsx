@@ -16,10 +16,13 @@ import Link from "next/link";
 import { ChoiceSection, choiceSourceKeys } from "@/components/ChoiceSection";
 import { GlobeCanvas } from "@/components/GlobeCanvas";
 import { PageHead } from "@/components/PageHead";
+import { SettingsNotice } from "@/components/SettingsNotice";
 import { type ExplorerRegion, SiteExplorer } from "@/components/SiteExplorer";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
+import { type Choice, choice } from "@/lib/choice";
 import { GROUPS, globeRegions, mapViews, siteData, weightThreats } from "@/lib/location";
+import { SETTING_KEYS, SETTING_LABELS, valueWords } from "@/lib/settings";
 import {
   capitalise,
   inSentence,
@@ -30,6 +33,7 @@ import {
   timesWord,
 } from "@/lib/text";
 import { threats } from "@/lib/threats";
+import { readSettings } from "@/server/settings";
 
 export const metadata: Metadata = {
   title: "Location",
@@ -47,8 +51,11 @@ function CriteriaList({ ids }: { ids: readonly string[] }) {
   ));
 }
 
-export default function LocationPage() {
+export default async function LocationPage() {
   const data = siteData();
+  const ch = choice(await readSettings());
+  const [first, ...rest] = ch.regions;
+  const shown = { primary: first?.id ?? ch.published.primary, backups: rest.map((r) => r.id) };
   const countries = new Set(data.regions.map((r) => r.country)).size;
   const names = new Map(threats().map((t) => [t.id, t.name]));
   const regions: ExplorerRegion[] = data.regions.map((r) => ({
@@ -66,7 +73,7 @@ export default function LocationPage() {
   const steady = [...data.regions]
     .sort((a, b) => topCount(b.variant_ranks) - topCount(a.variant_ranks) || a.rank - b.rank)
     .slice(0, 12);
-  const chosen = new Set([data.choice.primary, ...data.choice.backups]);
+  const chosen = new Set([shown.primary, ...shown.backups]);
   const top = numberWord(TOP_PLACES);
   // The red team's variant that counts local hazards as global ones, and where it puts the West Coast.
   const localAt = data.variants.findIndex(
@@ -84,11 +91,16 @@ export default function LocationPage() {
         lede={`${data.regions.length} regions in ${countries} countries, each scored on ${data.criteria.length} criteria by rules written down in advance. Protection comes from the threat model; practicality asks whether ordinary people can actually get there, settle and thrive. Change the weights and watch the ranking move.`}
         aside={
           <GlobeCanvas
-            regions={globeRegions()}
-            label={`A globe of the ${data.regions.length} scored regions, each a spike as tall as its overall score; the chosen region and its ${numberWord(data.choice.backups.length)} backups are highlighted.`}
+            regions={globeRegions(shown)}
+            label={`A globe of the ${data.regions.length} scored regions, each a spike as tall as its overall score; the chosen region and its ${numberWord(shown.backups.length)} backups are highlighted.`}
           />
         }
       />
+      {ch.notices.choice ? (
+        <div className="wrap">
+          <SettingsNotice c={ch} />
+        </div>
+      ) : null}
       <section className="section" aria-labelledby="explore">
         <div className="wrap stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
           <div className="prose">
@@ -107,7 +119,8 @@ export default function LocationPage() {
           />
         </div>
       </section>
-      <ChoiceSection />
+      <ChoiceSection ch={ch} />
+      <SettingsSection ch={ch} />
 
       <section className="section" aria-labelledby="robust">
         <div className="wrap stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
@@ -145,10 +158,13 @@ export default function LocationPage() {
                   <tr key={r.id} className={chosen.has(r.id) ? "chosen" : undefined}>
                     <th scope="row">
                       <Link href={`/location/${r.id}`}>{r.name}</Link>
-                      {r.id === data.choice.primary ? (
+                      {r.id === shown.primary ? (
                         <span className="tag">Chosen</span>
-                      ) : data.choice.backups.includes(r.id) ? (
+                      ) : shown.backups.includes(r.id) ? (
                         <span className="tag quiet">Backup</span>
+                      ) : null}
+                      {ch.how !== "published" && r.id === ch.published.primary ? (
+                        <span className="tag quiet">The rule&apos;s pick</span>
                       ) : null}
                     </th>
                     <td className="num">
@@ -357,9 +373,58 @@ export default function LocationPage() {
       </section>
       <section className="section section-sources" aria-label="Sources for the choice">
         <div className="wrap">
-          <SourceList keys={choiceSourceKeys()} title="Sources for the choice" />
+          <SourceList keys={choiceSourceKeys(ch)} title="Sources for the choice" />
         </div>
       </section>
     </>
+  );
+}
+
+const day = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
+
+/**
+ * Every setting of the founder's in force, with its date and reason: the place every notice beside
+ * the choice links to. Says plainly when none is, and when the settings could not be read.
+ */
+function SettingsSection({ ch }: { ch: Choice }) {
+  const s = ch.settings;
+  const inForce = SETTING_KEYS.filter((k) => s.values[k] !== undefined);
+  const research = `the research's own choice, the ${ch.names[ch.published.primary] ?? ch.published.primary}, and the planned village of ${ch.publishedPeople}`;
+  return (
+    <section className="section" aria-labelledby="settings">
+      <div className="wrap">
+        <div className="prose">
+          <h2 id="settings">The founder&apos;s settings</h2>
+          <p>
+            The founder may change how the regions are ranked, choose the regions outright, or set
+            the size the village is planned for. A setting is the founder&apos;s choice, not
+            research: wherever one changes what a page shows, the page says so beside it, with what
+            the research&apos;s own rule picks.
+          </p>
+          {!s.held ? (
+            <p>The settings could not be read when this page was made, so it shows {research}.</p>
+          ) : inForce.length ? (
+            <ul>
+              {inForce.map((k) => {
+                const v = s.versions[k];
+                return (
+                  <li key={k} data-setting={k}>
+                    <strong>{SETTING_LABELS[k]}:</strong> {valueWords(k, s.values[k], ch.names)}
+                    {v ? (
+                      <>
+                        {" "}
+                        Set {day.format(new Date(v.setAt))} by {v.setBy}. Why: {v.reason}
+                      </>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p>None is in force: every page shows {research}.</p>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }

@@ -4,11 +4,14 @@ import { notFound } from "next/navigation";
 import { Cites } from "@/components/Cites";
 import { PageHead } from "@/components/PageHead";
 import { PrintButton } from "@/components/PrintButton";
+import { SettingsNotice } from "@/components/SettingsNotice";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
+import { choice } from "@/lib/choice";
 import { type ParcelChecklist, type ParcelRow, parcelChecklist } from "@/lib/parcel";
 import { hydroExamples, parcelNumber, parcelRange, parcelValue } from "@/lib/parcel-format";
 import { SITE } from "@/lib/site";
+import { readSettings } from "@/server/settings";
 
 export const metadata: Metadata = {
   title: "Parcel checklist",
@@ -195,15 +198,17 @@ function Need({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
   );
 }
 
-export default function ParcelPage() {
-  const p = parcelChecklist();
+export default async function ParcelPage() {
+  const ch = choice(await readSettings());
+  const p = parcelChecklist(ch);
   if (!p) notFound();
   const r = p.region;
+  const w = r.writeUp;
   const keys = [
-    ...r.parcel.search.flatMap((s) => s.sources),
+    ...(w?.parcel.search.flatMap((s) => s.sources) ?? []),
     ...p.rows.flatMap((x) => x.sources),
     ...(p.facts?.sources ?? []),
-    ...r.parcel.conditions.flatMap((w) => w.sources),
+    ...(w?.parcel.conditions.flatMap((x) => x.sources) ?? []),
   ];
   return (
     <>
@@ -212,6 +217,7 @@ export default function ParcelPage() {
         title="What a parcel must have"
         lede={`For the first village of ${p.people} in the ${r.region.name}, with room to grow to ${p.grown}. Every number is computed from the village plan, on a mostly plant diet; take it on a site visit and write down what you find.`}
       >
+        <SettingsNotice c={ch} people />
         <p className="head-actions no-print">
           <PrintButton />
           <Link className="btn quiet" href="/location#choice">
@@ -225,8 +231,14 @@ export default function ParcelPage() {
             <h2 id="p-where">
               <span className="checklist-num">1</span> Where to look
             </h2>
+            {w ? null : (
+              <p className="muted">
+                Where to look within the {r.region.name} comes with its full write-up, which is not
+                done yet.
+              </p>
+            )}
             <ul>
-              {r.parcel.search.map((s) => (
+              {(w?.parcel.search ?? []).map((s) => (
                 <li key={s.name}>
                   <span className="box" aria-hidden="true" />
                   <span>
@@ -257,29 +269,31 @@ export default function ParcelPage() {
               ))}
             </ul>
           </section>
-          <section className="checklist-group" aria-labelledby="p-site">
-            <h2 id="p-site">
-              <span className="checklist-num">3</span> The site itself
-            </h2>
-            <ul>
-              {r.parcel.conditions.map((w) => (
-                <li key={w.text}>
-                  <span className="box" aria-hidden="true" />
-                  <span>
-                    {w.text}
-                    <Cites keys={w.sources} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-          {r.next.length ? (
+          {w ? (
+            <section className="checklist-group" aria-labelledby="p-site">
+              <h2 id="p-site">
+                <span className="checklist-num">3</span> The site itself
+              </h2>
+              <ul>
+                {w.parcel.conditions.map((x) => (
+                  <li key={x.text}>
+                    <span className="box" aria-hidden="true" />
+                    <span>
+                      {x.text}
+                      <Cites keys={x.sources} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          {w?.next.length ? (
             <section className="checklist-group" aria-labelledby="p-offer">
               <h2 id="p-offer">
                 <span className="checklist-num">4</span> Before an offer
               </h2>
               <ul>
-                {r.next.map((n) => (
+                {w.next.map((n) => (
                   <li key={n}>
                     <span className="box" aria-hidden="true" />
                     <span>{n}</span>

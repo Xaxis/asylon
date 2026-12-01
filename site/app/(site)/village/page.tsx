@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
+import { SettingsNotice } from "@/components/SettingsNotice";
 import { SystemDiagram } from "@/components/SystemDiagram";
 import { VillageCalculator } from "@/components/VillageCalculator";
-import { siteData } from "@/lib/location";
-import { grounds } from "@/lib/terrain";
+import { choice } from "@/lib/choice";
+import { ground, grounds } from "@/lib/terrain";
 import { INPUT_LABELS, villageData } from "@/lib/village";
+import { readSettings } from "@/server/settings";
 
 export const metadata: Metadata = {
   title: "Village",
@@ -13,17 +15,30 @@ export const metadata: Metadata = {
     "What 10 to 100 people need to live well on their own land: water, food, power, heat, homes and care, sized from sourced inputs and costed with their uncertainty.",
 };
 
-export default function VillagePage() {
+export default async function VillagePage() {
   const v = villageData();
-  const choice = siteData().choice;
-  const defaultRegion = v.climates[choice.primary] ? choice.primary : v.region.id;
+  const ch = choice(await readSettings());
+  const primary = ch.regions[0];
+  // The calculator opens on the chosen region where it has ground for the 3D village, else on the
+  // research's choice, and says so.
+  const chosen = primary && v.climates[primary.id] && ground(primary.id) ? primary.id : null;
+  const fallback = v.climates[ch.published.primary] ? ch.published.primary : v.region.id;
+  const defaultRegion = chosen ?? fallback;
   return (
     <>
       <PageHead
         eyebrow="Village"
         title="What a village needs, and what it costs"
         lede="Water, food, power, heat, homes and care for 10 to 100 people, sized from sourced inputs rather than guesses. Every figure carries its range, and what nobody could price is listed instead of being counted as free."
-      />
+      >
+        {primary && !chosen ? (
+          <p className="note" data-default-region={defaultRegion}>
+            The calculator opens on the {ch.names[defaultRegion] ?? defaultRegion}: the chosen
+            region, the {primary.region.name}, has no ground built for the 3D village yet.
+          </p>
+        ) : null}
+        <SettingsNotice c={ch} />
+      </PageHead>
       <section className="section">
         <div className="wrap">
           <VillageCalculator

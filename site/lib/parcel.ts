@@ -1,6 +1,6 @@
 import "server-only";
 import { type ParcelNeed, type ParcelNeedId, parcelSpec, plan } from "@asylon/model";
-import { type Choice, choice } from "./choice";
+import type { Choice } from "./choice";
 import { exists, readJson } from "./repo";
 import { villageData } from "./village";
 
@@ -57,8 +57,7 @@ const GROWN = 100;
  * size and at full size, with how to check it (data/parcel.json) and what the region's creeks and
  * soils give (data/derived/parcel-facts.json). Throws at build if the methods and the model drift.
  */
-export function parcelChecklist(): ParcelChecklist | null {
-  const c = choice();
+export function parcelChecklist(c: Choice): ParcelChecklist | null {
   const region = c.regions.find((r) => r.role === "primary");
   const v = villageData();
   const climate = region ? v.climates[region.id] : undefined;
@@ -89,16 +88,17 @@ export function parcelChecklist(): ParcelChecklist | null {
   };
 }
 
-/** What the 3D village draws for a size: homes, panel area and cropland, from the plan. */
-export function villageSizes(people: number): {
+/** What the 3D village draws for a size in a region: homes, panel area and cropland. */
+export function villageSizes(
+  people: number,
+  regionId: string,
+): {
   households: number;
   panelM2: number;
   cropAcres: number;
 } | null {
-  const c = choice();
-  const region = c.regions.find((r) => r.role === "primary");
   const v = villageData();
-  const climate = region ? v.climates[region.id] : undefined;
+  const climate = v.climates[regionId];
   if (!climate) return null;
   const p = plan(v.inputs, climate, { people, diet: "plant" });
   const spec = parcelSpec(p, v.inputs);

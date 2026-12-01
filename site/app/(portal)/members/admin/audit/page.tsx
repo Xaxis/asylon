@@ -51,6 +51,10 @@ function what(r: Row): string {
       return `Cleared ${count(d.count, "sign-in limit")} on ${s(d.email)}`;
     case "admin.member_erased":
       return "Erased a member";
+    case "admin.setting_saved":
+      return d.value === null
+        ? `Put ${s(d.key)} back to its published default (version ${s(d.version)})`
+        : `Saved ${s(d.key)} (version ${s(d.version)})`;
     case "member.stage":
       return `Moved a member to ${stageOf(s(d.to)).label}`;
     case "notice.posted":

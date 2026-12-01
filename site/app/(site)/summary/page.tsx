@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cites } from "@/components/Cites";
+import { CitedText, Cites } from "@/components/Cites";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
+import { SettingsNotice } from "@/components/SettingsNotice";
 import { choice } from "@/lib/choice";
 import { usd } from "@/lib/format";
 import { householdTotal, moneyPath, scf } from "@/lib/money";
 import { roadmap } from "@/lib/roadmap";
 import { inSentence, listText, numberWord } from "@/lib/text";
 import { threats } from "@/lib/threats";
+import { readSettings } from "@/server/settings";
 
 export const metadata: Metadata = {
   title: "The plan on one page",
@@ -23,10 +25,13 @@ const times = (a: number, b: number) =>
  * The owner's summary the brief asks for, kept current: every place, figure and step is read from
  * the same data and model as the pages it links to, so it cannot drift from them.
  */
-export default function SummaryPage() {
-  const c = choice();
+export default async function SummaryPage() {
+  const c = choice(await readSettings());
   const [primary, ...backups] = c.regions;
   if (!primary) throw new Error("data/site-choice.json names no primary region");
+  const w = primary.writeUp;
+  const firstAgainst = w?.against[0];
+  const acres = primary.land ? Math.round(primary.land.plant.value).toLocaleString("en-US") : null;
   const m = moneyPath();
   const total = householdTotal(m);
   const median = scf("scf_median_net_worth_usd");
@@ -51,19 +56,38 @@ export default function SummaryPage() {
               <strong>
                 {primary.region.name}, {primary.region.country}.
               </strong>{" "}
-              {primary.headline} It finished in the top five under {primary.topFive} of the{" "}
-              {c.variants} ways of weighting the criteria.
+              {w ? w.headline : "Its full write-up is not done yet."} It finished in the top five
+              under {primary.topFive} of the {c.variants} ways of weighting the criteria
+              {c.weighted ? ", varied from the founder's weighting" : ""}.
             </p>
+            <SettingsNotice c={c} />
             <ul>
-              {primary.why.slice(0, 3).map((w) => (
-                <li key={w.text}>
-                  {w.text}
-                  <Cites keys={w.sources} />
-                </li>
-              ))}
+              {w
+                ? w.why.slice(0, 3).map((x) => (
+                    <li key={x.text}>
+                      {x.text}
+                      <Cites keys={x.sources} />
+                    </li>
+                  ))
+                : primary.region.strengths.slice(0, 3).map((x) => (
+                    <li key={x}>
+                      <CitedText text={x} />
+                    </li>
+                  ))}
             </ul>
+            {acres ? (
+              <p data-plan-people={c.people}>
+                For the planned village of {c.people}, the capacity model puts the land at about{" "}
+                {acres} acres on a mostly plant diet.
+              </p>
+            ) : null}
+            <SettingsNotice c={c} choice={false} people />
             <p>
-              Two backups, each in another country, so that they do not fail for the same reasons:
+              Two backups
+              {backups.every((b) => b.region.country !== primary.region.country)
+                ? ", each in another country, so that they do not fail for the same reasons"
+                : ""}
+              :
             </p>
             <ul>
               {backups.map((b) => (
@@ -71,7 +95,7 @@ export default function SummaryPage() {
                   <strong>
                     {b.region.name}, {b.region.country}.
                   </strong>{" "}
-                  {b.headline}
+                  {b.writeUp ? b.writeUp.headline : "Its full write-up is not done yet."}
                 </li>
               ))}
             </ul>
@@ -144,10 +168,17 @@ export default function SummaryPage() {
             </p>
             <h3>3. What no parcel fixes</h3>
             <p>
-              <strong>{primary.region.name}.</strong> {primary.against[0]?.text}
-              <Cites keys={primary.against[0]?.sources ?? []} /> Of the {all.length} threats
-              studied, {numberWord(beyond.length)} would be a global catastrophe or worse that a
-              village cannot change for its members:{" "}
+              <strong>{primary.region.name}.</strong>{" "}
+              {firstAgainst ? (
+                <>
+                  {firstAgainst.text}
+                  <Cites keys={firstAgainst.sources} />
+                </>
+              ) : primary.region.weaknesses[0] ? (
+                <CitedText text={primary.region.weaknesses[0]} />
+              ) : null}{" "}
+              Of the {all.length} threats studied, {numberWord(beyond.length)} would be a global
+              catastrophe or worse that a village cannot change for its members:{" "}
               {listText(beyond.map((t) => inSentence(t.name)))}. The plan answers with backups
               abroad, chosen to fail for different reasons, and by saying plainly, threat by threat,
               what a village can defend, can only soften, and cannot touch.{" "}
@@ -171,12 +202,21 @@ export default function SummaryPage() {
                 <li key={step}>{step}.</li>
               ))}
             </ol>
-            <p>Then, before an offer on land in {primary.region.name}:</p>
-            <ol>
-              {primary.next.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
+            {w?.next.length ? (
+              <>
+                <p>Then, before an offer on land in {primary.region.name}:</p>
+                <ol>
+                  {w.next.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </>
+            ) : (
+              <p>
+                What to check before an offer on land in {primary.region.name} comes with its full
+                write-up, which is not done yet.
+              </p>
+            )}
             <p>
               <Link href="/roadmap">The whole roadmap</Link> ·{" "}
               <Link href="/decisions">Every decision, with its strongest alternative</Link>

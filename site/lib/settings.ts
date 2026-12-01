@@ -313,3 +313,26 @@ export function pinWarnings(p: Pin, ctx: Context): string[] {
         `${name.get(b)} is in the same country as ${name.get(p.primary)}, so it can fail for the same national reasons; the rule picks backups from other countries.`,
     );
 }
+
+/** Each setting's name, as the admin page and /location#settings list it. */
+export const SETTING_LABELS: Record<SettingKey, string> = {
+  "location.ranking": "How the regions are ranked",
+  "location.pin": "The regions, chosen by the founder",
+  "plan.people": "The planned village size",
+};
+
+/** A stored value in words. Null is the published default. */
+export function valueWords(key: SettingKey, value: unknown, names: Record<string, string>): string {
+  if (value === null || value === undefined) return "Back to the published default.";
+  const name = (id: string) => names[id] ?? id;
+  switch (key) {
+    case "location.ranking":
+      return `${capitalise(rankingWords(value as LocationSettings, names).join("; "))}.`;
+    case "location.pin": {
+      const p = value as Pin;
+      return `${name(p.primary)}, with backups ${listText(p.backups.map(name))}.`;
+    }
+    case "plan.people":
+      return `${String(value)} people.`;
+  }
+}
