@@ -9,7 +9,31 @@
     "doi": null,
     "type": "law",
     "accessed": "2026-11-30",
-    "note": "Consolidated text with later amendments (Ley 19.181 and others). Arts. 8, 12, 13, 18, 19, 24, 72 to 74, 91, 97 (general); 108 to 116 (agrarian); 117 to 140 (housing); 204 and 205 (INACOOP levy); 211 to 218 (control and tax); 224 (repeal of Decreto-Ley 15.645)."
+    "note": "Consolidated text with later amendments (Ley 19.181 and others). Arts. 8, 12, 13, 18, 19, 24, 72 to 74, 91, 97 (general); 108 to 116 (agrarian); 117 to 140 (housing); 204 and 205 (INACOOP levy); 211 to 218 (control and tax); 224 (repeal of Decreto-Ley 15.645). Re-opened 2026-12-01 for admission: art. 7, the principles include \"libre adhesión y retiro voluntario\", with the meaning universal co-operativism gives them; art. 8(4), \"neutralidad en materia política, religiosa, filosófica y no discriminación por nacionalidad, clase social, raza y equidad de género\"; art. 15(6), the statutes set the conditions of entry; art. 18, \"el ingreso es libre pero podrá ser supeditado a las condiciones derivadas del objeto social\"; art. 19, membership by signing the founding act or later by decision of the Consejo Directivo, appealable to the Asamblea General; art. 21(D), members must take part in the activities the co-operative carries on for its object; art. 22(C), members take part in all activities without discrimination; art. 36, the board is elected from the members; art. 42, a Comité de Recursos elected by secret ballot may decide appeals, including an applicant's (\"aspirante a socio\"); art. 110, each agrarian member must do the agrarian activity the statutes require; art. 119(3), two people of a household who are married or in a concubinary union, \"con independencia de su género y estado civil\", hold one membership jointly; art. 120, housing statutes set the criteria for allocating homes, and board elections are by secret, compulsory ballot; art. 124, self-build and mutual aid work is valued into the member's share; art. 136, the member must live in the home with their family; art. 140, before a home is allocated the board excludes, with appeal and confirmation by two thirds of the assembly, and after it only a court can. Art. 11: a co-operative cannot transform into another legal form, save on the AIN's and INACOOP's authorisation as the only way to keep it going."
+  },
+  {
+    "key": "impo2004ley17817uy",
+    "title": "Ley 17.817 Declaración de interés nacional. Lucha contra el racismo, la xenofobia y toda otra forma de discriminación",
+    "authors": "Poder Legislativo",
+    "publisher": "IMPO",
+    "date": "2004-09-06",
+    "url": "https://www.impo.com.uy/bases/leyes/17817-2004",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-01",
+    "note": "Consolidated text, with amendments by Ley 20.212 (2023). Art. 1 declares the fight against racism, xenophobia and all other discrimination of national interest. Art. 2: discrimination is \"toda distinción, exclusión, restricción, preferencia o ejercicio de violencia física y moral, basada en motivos de raza, color de piel, religión, origen nacional o étnico, discapacidad, aspecto estético, género, orientación e identidad sexual\" that has the object or result of impairing equal enjoyment of human rights in any sphere of public life. Arts. 3 to 10 create the honorary commission against racism, xenophobia and discrimination, which receives complaints, advises people who consider themselves discriminated against, and may file a judicial complaint (art. 5). The Act itself sets no civil remedy."
+  },
+  {
+    "key": "ica1995identity",
+    "title": "Cooperative identity, values and principles",
+    "authors": "International Cooperative Alliance",
+    "publisher": "International Cooperative Alliance",
+    "date": "1995",
+    "url": "https://ica.coop/en/cooperatives/cooperative-identity",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-01",
+    "note": "The Statement on the Cooperative Identity adopted by the ICA in 1995, as the ICA publishes it. Principle 1, Voluntary and Open Membership: \"Cooperatives are voluntary organisations, open to all persons able to use their services and willing to accept the responsibilities of membership, without gender, social, racial, political or religious discrimination.\" Principle 2: one member, one vote in primary cooperatives. Uruguay's Ley 18.407 art. 7 gives its principles the meaning universal co-operativism recognises."
   },
   {
     "key": "impo2004ley17777uy",
@@ -117,7 +141,7 @@
     "doi": null,
     "type": "law",
     "accessed": "2026-11-30",
-    "note": "Original text as published in the Diario Oficial on 2024-09-27. Brings virtual asset service providers, as defined by the Central Bank, under its supervision."
+    "note": "Original text as published in the Diario Oficial on 2024-09-27. Brings virtual asset service providers, as defined by the Central Bank, under its supervision. Re-opened 2026-12-01: art. 1 rewrites Ley 16.696 art. 37, adding to the financial system (lit. H) \"los proveedores de servicios sobre activos virtuales entre los que se encuentren aquellos que se definan como financieros por la regulación bancocentralista\", and putting those who buy and sell virtual assets as a service (numeral III) under the Central Bank for money laundering prevention only; art. 2 gives the Superintendency power to authorise them; art. 3 rewrites Ley 18.627 art. 14 so that book-entry securities may be issued, stored, transferred and traded on distributed ledgers under the Central Bank's rules. Nothing in it creates a legal form for an organisation run on a blockchain."
   },
   {
     "key": "impo2025ley16696art37uy",
@@ -934,6 +958,18 @@
     "type": "law",
     "accessed": "2026-11-30",
     "note": "Version as at 2025-03-20, read through an Internet Archive capture of 2025-11-19. s 5(1): the Act does not apply where (b) a substantial part of the tenant's income comes from farming the premises, (l) occupation is under a retirement village occupation right agreement, (r) the tenancy arises wholly from or depends wholly upon the tenant's ownership of shares in a company that owns the premises, or (t) the premises are bare land on which the tenant may place a mobile home, caravan or other shelter."
+  },
+  {
+    "key": "nzleg1993hra",
+    "title": "Human Rights Act 1993",
+    "authors": "New Zealand Parliament",
+    "publisher": "New Zealand Legislation (Parliamentary Counsel Office)",
+    "date": "2024-07-01",
+    "url": "https://web.archive.org/web/20251121095858/https://www.legislation.govt.nz/act/public/1993/0082/latest/whole.html",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-01",
+    "note": "Version as at 2024-07-01, read through an Internet Archive capture of 2025-11-21 (the live site answered 202 with a bot challenge); amendments after that capture were not checked. s 21: the prohibited grounds are sex, marital status, religious belief, ethical belief (the lack of a religious belief), colour, race, ethnic or national origins \"which includes nationality or citizenship\", disability (including the presence in the body of organisms capable of causing illness), age from 16, political opinion (including the lack of one), employment status (being unemployed or receiving a benefit or ACC entitlement), family status (caring or not caring for children or dependants, or being married to or related to a particular person) and sexual orientation. s 21B(1): an act is not unlawful under Part 2 if it is authorised or required by an enactment or otherwise by law. s 44(4): the goods and services rule does not apply to access to membership of a club. s 53: it is unlawful to refuse to dispose of an estate or interest in land or residential accommodation, to deny anyone the right to occupy land or residential accommodation, or to terminate an interest or right to occupy, by reason of any prohibited ground. s 54: s 53 does not apply to residential accommodation to be shared with the person disposing of it. s 55: nor to accommodation in a hostel or establishment (such as a hospital, club, school, university, religious institution or retirement village) provided only for people of the same sex, marital status, religious or ethical belief, disability or age group. s 56: nor where a person's disability, including the risk of infecting others, would create a risk of harm that it is not reasonable to take, unless reasonable measures could reduce the risk to a normal level. s 65: a requirement or condition that has the effect of treating people differently on a prohibited ground is unlawful unless good reason is shown. s 67: an advertisement indicating an intention to breach Part 2 is unlawful. s 68: what an agent does is treated as done by the principal too."
   },
   {
     "key": "nzleg2003rva",
