@@ -1,48 +1,534 @@
 {
-  "note": "Phase 0 is what one household does now, where it lives, whatever comes of the village. Every item makes that household safer on its own, and every item is also practice for the village. Quantities and product choices are in the linked research, with sources.",
-  "target": { "start_days": 14, "goal_days": 90 },
+  "note": "Phase 0 is what one household does now, where it lives, whatever comes of the village. Every item makes that household safer on its own, and every item is also practice for the village. Below, each is sized and priced for your household, in the order to do it: {start} of stores to start, {goal} as the goal.",
+  "target": {
+    "start_days": 14,
+    "goal_days": 90,
+    "why": "Ready.gov asks every household to keep at least several days of water and food [@readygov2026water; @readygov2026kit]. CDC's 2007 pandemic planning, since replaced, asked more. Where food and water might run short, it asked Americans abroad to keep enough for at least {pandemic_supply_weeks_min} and as long as {pandemic_supply_weeks_max} weeks. It asked communities to be ready to keep schools closed and people apart for up to {pandemic_measures_weeks} weeks in a severe pandemic, though a wave may pass a community in about {pandemic_wave_weeks} weeks [@cdc2007mitigation]. So the plan starts at {start}, CDC's least, a stock a household can gather this month. The goal of {goal} is this project's own: CDC's longest, rounded up to a season.",
+    "sources": ["readygov2026water", "readygov2026kit", "cdc2007mitigation"]
+  },
   "groups": [
     {
       "id": "home",
-      "label": "Your household can ride out two weeks alone",
+      "label": "Your household can ride out {start} alone, and works toward {goal}",
       "items": [
-        { "id": "water-store", "label": "Store drinking water, and have a way to treat more", "why": "Water fails first and matters most.", "link": "/research/village#water" },
-        { "id": "food-store", "label": "Keep a pantry you actually eat from and rotate", "why": "A rotating pantry is never stale and never wasted.", "link": "/research/village#food" },
-        { "id": "power-backup", "label": "Have power for light, phones and a radio without the grid", "why": "A small solar panel and battery covers the essentials.", "link": "/research/village#energy" },
-        { "id": "heat-cook", "label": "Be able to heat one room and cook without the grid, safely", "why": "Cold and hunger in a winter outage are the real dangers. Never run fuel-burning heaters or generators indoors.", "link": "/research/village#energy" },
-        { "id": "medicine", "label": "Hold a spare month of any medicine you depend on, where your prescriber allows", "why": "Supply chains for medicines are long and thin.", "link": "/research/threats/bio" },
-        { "id": "masks", "label": "Keep well-fitting respirators for everyone in the house", "why": "The cheapest protection against an airborne pandemic or smoke.", "link": "/research/threats/bio" },
-        { "id": "documents", "label": "Gather documents, contacts and cash in one grab-and-go place", "why": "Leaving in a hurry should take minutes, not hours.", "link": "/roadmap/phase-0" }
+        {
+          "id": "water-store",
+          "label": "Store {start} of drinking water, and have a way to treat more",
+          "why": "Water matters first. Stored water covers the start; a filter, then boiling or bleach, makes more from any fresh source.",
+          "when": "month",
+          "guide": "water",
+          "lines": [
+            {
+              "what": "Bottled drinking water",
+              "per": "person",
+              "amount": "household_water_gal_per_person_day",
+              "unit": "gallon",
+              "days": "start",
+              "price": "bottled_water_gallon_usd"
+            },
+            {
+              "what": "A hollow-fibre water filter",
+              "per": "household",
+              "amount": 1,
+              "unit": "filter",
+              "price": "filter_hollowfiber_usd"
+            }
+          ]
+        },
+        {
+          "id": "food-store",
+          "label": "Keep {start} of food you already eat, and eat from it in turn",
+          "why": "A rotating pantry is never stale and never wasted. You eat it, so this is food bought early, not money lost.",
+          "when": "month",
+          "guide": "food",
+          "lines": [
+            {
+              "what": "Staple food, priced as BYU's storage list",
+              "per": "person",
+              "amount": "store_kg_per_person_year",
+              "unit": "kg",
+              "units": "kg",
+              "days": "start",
+              "yearly": true,
+              "rate": "store_cost_usd_per_person_year"
+            }
+          ]
+        },
+        {
+          "id": "food-goal",
+          "label": "Build the pantry up to {goal}",
+          "why": "A little more each shopping trip, of what you already eat, until it holds {goal}.",
+          "when": "quarter",
+          "guide": "food",
+          "lines": [
+            {
+              "what": "More staple food",
+              "per": "person",
+              "amount": "store_kg_per_person_year",
+              "unit": "kg",
+              "units": "kg",
+              "days": "rest",
+              "yearly": true,
+              "rate": "store_cost_usd_per_person_year"
+            }
+          ]
+        },
+        {
+          "id": "medicine",
+          "label": "Ask your prescriber how to hold {goal} of any medicine you depend on",
+          "why": "A spare supply rides out a gap in deliveries or a closed pharmacy.",
+          "when": "month",
+          "guide": "medicine",
+          "lines": [
+            {
+              "what": "Each medicine taken every day",
+              "per": "household",
+              "amount": 1,
+              "unit": "day's supply",
+              "units": "days' supply",
+              "days": "goal",
+              "unpriced": "It depends on the medicine and your coverage, and most of it you would buy anyway."
+            }
+          ]
+        },
+        {
+          "id": "masks",
+          "label": "Keep N95 respirators for everyone in the house",
+          "why": "The cheapest protection against an airborne illness or wildfire smoke, if it fits well.",
+          "when": "month",
+          "guide": "air",
+          "lines": [
+            {
+              "what": "N95 respirators",
+              "per": "person",
+              "amount": "n95_per_person",
+              "unit": "respirator",
+              "price": "n95_price_usd"
+            }
+          ]
+        },
+        {
+          "id": "respirators",
+          "label": "Fit a reusable respirator for each person, with spare filters",
+          "why": "An elastomeric half mask is cleaned and worn again, so it lasts through a long outbreak.",
+          "when": "quarter",
+          "guide": "air",
+          "lines": [
+            {
+              "what": "Elastomeric half masks",
+              "per": "person",
+              "amount": 1,
+              "unit": "mask",
+              "price": "ehmr_price_usd"
+            },
+            {
+              "what": "P100 filters",
+              "per": "person",
+              "amount": "p100_filter_pairs_per_person",
+              "unit": "pair",
+              "price": "p100_filter_pair_price_usd"
+            }
+          ]
+        },
+        {
+          "id": "clean-air",
+          "label": "Have a HEPA air purifier for the room a sick person would rest in",
+          "why": "Clean air in that room protects the rest of the house.",
+          "when": "quarter",
+          "guide": "air",
+          "lines": [
+            {
+              "what": "A HEPA purifier",
+              "per": "household",
+              "amount": 1,
+              "unit": "purifier",
+              "price": "hepa_purifier_price_usd"
+            }
+          ]
+        },
+        {
+          "id": "power-backup",
+          "label": "Have power for light, phones and a radio without the grid",
+          "why": "A small battery and a folding solar panel keep the essentials going through a long outage.",
+          "when": "quarter",
+          "guide": "power",
+          "lines": [
+            {
+              "what": "A portable power station",
+              "per": "household",
+              "amount": 1,
+              "unit": "station",
+              "price": "power_station_usd"
+            },
+            {
+              "what": "A folding solar panel",
+              "per": "household",
+              "amount": 1,
+              "unit": "panel",
+              "price": "solar_panel_folding_usd"
+            },
+            {
+              "what": "A battery or hand-crank weather radio",
+              "per": "household",
+              "amount": 1,
+              "unit": "radio",
+              "price": "noaa_radio_usd"
+            }
+          ]
+        },
+        {
+          "id": "heat-cook",
+          "label": "Be able to cook without the grid, and keep one room warm, safely",
+          "why": "Cook outdoors, never inside, and keep a carbon monoxide alarm near where you sleep.",
+          "when": "quarter",
+          "guide": "warmth",
+          "lines": [
+            {
+              "what": "A battery carbon monoxide alarm, for the main sleeping area",
+              "per": "household",
+              "amount": 1,
+              "unit": "alarm",
+              "price": "co_alarm_battery_usd"
+            },
+            {
+              "what": "A butane camp stove",
+              "per": "household",
+              "amount": 1,
+              "unit": "stove",
+              "price": "stove_butane_usd"
+            },
+            {
+              "what": "Butane canisters, a case",
+              "per": "household",
+              "amount": 12,
+              "unit": "canister",
+              "price": "butane_canister_usd"
+            },
+            {
+              "what": "Keeping one room warm",
+              "per": "household",
+              "amount": 1,
+              "unit": "room",
+              "unpriced": "It depends on your climate, your home and your fuel, so no single price fits. Warm bedding and one closed-off room come first."
+            }
+          ]
+        },
+        {
+          "id": "documents",
+          "label": "Gather documents, contacts and some cash in one grab-and-go place",
+          "why": "Leaving in a hurry should take minutes, not hours.",
+          "when": "month",
+          "guide": "documents",
+          "no_cost": true
+        }
       ]
     },
     {
       "id": "skills",
       "label": "You are learning something the village will need",
       "items": [
-        { "id": "first-aid", "label": "Take a first aid course, wilderness first aid if you can", "why": "Help is far away in an emergency, everywhere.", "link": "/members/skills" },
-        { "id": "learn-one", "label": "Start learning one skill from the village's list", "why": "Gardening, carpentry, radio, nursing: pick the gap you can fill.", "link": "/members/skills" },
-        { "id": "radio-license", "label": "Get an amateur radio licence", "why": "Lawful, long-range communication with no network.", "link": "/research/village#communications" },
-        { "id": "grow-something", "label": "Grow some of your own food this season", "why": "Even a few beds teach more than any book.", "link": "/research/village#food" }
+        {
+          "id": "first-aid",
+          "label": "Take Stop the Bleed and a first aid and CPR course; wilderness first aid if you can",
+          "why": "Help can be far away in an emergency, and the first minutes count. Start with one adult; in time, every adult.",
+          "when": "quarter",
+          "guide": "first-aid",
+          "lines": [
+            {
+              "what": "Stop the Bleed, for everyone old enough",
+              "per": "person",
+              "amount": 1,
+              "unit": "course",
+              "price": "course_stop_the_bleed_usd"
+            },
+            {
+              "what": "First aid and CPR, for one adult",
+              "per": "household",
+              "amount": 1,
+              "unit": "course",
+              "price": "course_first_aid_cpr_usd"
+            }
+          ]
+        },
+        {
+          "id": "learn-one",
+          "label": "Start learning one skill from the village's list",
+          "why": "Gardening, carpentry, radio, nursing: pick the gap you can fill.",
+          "when": "year",
+          "guide": "skills",
+          "lines": [
+            {
+              "what": "One skill",
+              "per": "household",
+              "amount": 1,
+              "unit": "skill",
+              "unpriced": "It depends on the skill: some are learned free from a neighbour, some need a course."
+            }
+          ]
+        },
+        {
+          "id": "radio-license",
+          "label": "Get an amateur radio licence, and a handheld radio to practise with",
+          "why": "Lawful, long-range communication with no network.",
+          "when": "year",
+          "guide": "radio",
+          "lines": [
+            {
+              "what": "FCC licence fee",
+              "per": "household",
+              "amount": 1,
+              "unit": "licence",
+              "price": "ham_license_fee_fcc_usd"
+            },
+            {
+              "what": "Exam session fee",
+              "per": "household",
+              "amount": 1,
+              "unit": "exam",
+              "price": "ham_exam_session_fee_usd"
+            },
+            {
+              "what": "A dual-band handheld radio",
+              "per": "household",
+              "amount": 1,
+              "unit": "radio",
+              "price": "ham_handheld_usd"
+            }
+          ]
+        },
+        {
+          "id": "grow-something",
+          "label": "Grow some of your own food this season",
+          "why": "Even a few beds or pots teach more than any book.",
+          "when": "year",
+          "guide": "growing",
+          "lines": [
+            {
+              "what": "Seeds, soil and a bed or pots",
+              "per": "household",
+              "amount": 1,
+              "unit": "garden",
+              "unpriced": "It depends on your space, your soil and what you grow."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "money",
       "label": "Your money and keys are under your control",
       "items": [
-        { "id": "self-custody", "label": "Hold your own Bitcoin keys, with a tested backup", "why": "If you hold bitcoin, hold the keys yourself; test a restore before you rely on it.", "link": "/treasury" },
-        { "id": "prove-key", "label": "Prove a key here, so you can sign with it", "why": "The same keys will later hold a share of the village's escrow.", "link": "/members/keys" },
-        { "id": "debt-cash", "label": "Pay down debt and keep a cash cushion", "why": "Freedom to move needs room to move.", "link": "/roadmap/phase-0" },
-        { "id": "know-your-means", "label": "Work out what your household could put in if the village goes ahead, and how", "why": "Most of what the village costs is its buildings, and most of the buildings are homes. Know your home equity, your savings and what a lender would lend you, or what work you could give instead.", "link": "/roadmap" }
+        {
+          "id": "self-custody",
+          "label": "Hold your own Bitcoin keys, with a tested backup",
+          "why": "If you hold bitcoin, hold the keys yourself, and test a restore before you rely on it.",
+          "when": "year",
+          "optional": "If you hold bitcoin",
+          "guide": "keys",
+          "lines": [
+            {
+              "what": "A hardware signer",
+              "per": "household",
+              "amount": 1,
+              "unit": "signer",
+              "price": "household_signer_usd"
+            },
+            {
+              "what": "A steel backup for the seed words",
+              "per": "household",
+              "amount": 1,
+              "unit": "plate",
+              "price": "seed_steel_usd"
+            }
+          ]
+        },
+        {
+          "id": "prove-key",
+          "label": "Once you are a member, prove a key in the portal, so you can sign with it",
+          "why": "The same keys will later hold a share of the village's escrow.",
+          "when": "year",
+          "guide": "keys",
+          "no_cost": true
+        },
+        {
+          "id": "debt-cash",
+          "label": "Pay down debt and keep a cash cushion",
+          "why": "Freedom to move needs room to move. This is money kept, not spent.",
+          "when": "year",
+          "guide": "money",
+          "no_cost": true
+        },
+        {
+          "id": "know-your-means",
+          "label": "Work out what your household could put in if the village goes ahead, and how",
+          "why": "Most of what the village costs is its buildings, and most of the buildings are homes. Know your home equity, your savings and what a lender would lend you, or what work you could give instead.",
+          "when": "year",
+          "guide": "money",
+          "no_cost": true
+        }
       ]
     },
     {
       "id": "people",
       "label": "You are connected",
       "items": [
-        { "id": "neighbours", "label": "Know your neighbours and what each can do", "why": "In every disaster, the first help is next door.", "link": "/roadmap/phase-0" },
-        { "id": "family-plan", "label": "Agree a family plan: where to meet, who to call, who checks on whom", "why": "Most fear in a crisis is not knowing where people are.", "link": "/roadmap/phase-0" },
-        { "id": "join-call", "label": "Join a members' call and read the research", "why": "The plan gets better with every honest objection.", "link": "/research" }
+        {
+          "id": "neighbours",
+          "label": "Know your neighbours and what each can do",
+          "why": "In an outage or a storm, the nearest help is next door.",
+          "when": "month",
+          "guide": "neighbours",
+          "no_cost": true
+        },
+        {
+          "id": "family-plan",
+          "label": "Agree a family plan: where to meet, who to call, who checks on whom",
+          "why": "Much of the fear in a crisis is not knowing where people are.",
+          "when": "month",
+          "guide": "plan",
+          "no_cost": true
+        },
+        {
+          "id": "join-call",
+          "label": "Read the research, and join a members' call once you have joined",
+          "why": "The plan gets better with every honest objection.",
+          "when": "month",
+          "link": "/research",
+          "no_cost": true
+        }
       ]
+    }
+  ],
+  "household": [
+    {
+      "id": "water",
+      "title": "Water",
+      "text": [
+        "Ready.gov's rule is at least {household_water_gal_per_person_day} gallon a person a day, for drinking and washing. Children, nursing mothers and sick people may need more, and in very hot weather the need can double [@readygov2026water].",
+        "The simplest store is commercially bottled water, kept sealed in a cool, dark place, and it is what the cost here prices. If you fill your own, use food-grade containers, clean them first, and replace the water every {stored_water_replace_months} months [@readygov2026water]; a {water_container_gal} gallon container costs about ${water_container_usd} [@sportsmans2026aquatainer].",
+        "To make more from a stream, a rain barrel or a tap you no longer trust, let it settle, filter it, then bring it to a rolling boil for {water_boil_minutes} full minute, or add plain unscented bleach as Ready.gov directs [@readygov2026water]. Boil or bleach after the filter: a hollow-fibre filter removes bacteria and protozoa, but its maker claims nothing against viruses [@sawyer2026gravity]."
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food",
+      "text": [
+        "Buy a little more of what you already eat each time you shop, put the new behind the old, and eat from the front. That is the whole method, and it is why the food here is money spent early rather than money lost.",
+        "Dry staples keep longest. Sealed white rice, wheat and sugar keep for decades, and beans and oats for {store_shelf_life_rolled_oats_years} years or more, in a dry place below {store_max_temp_c} C [@church2026hscus; @byu2024storage]. Cooking oil, butter and peanut butter keep about {store_shelf_life_cooking_oil_years} year and need turning over [@byu2024storage].",
+        "The cost here prices BYU's staple list at the Church's home storage prices, as a fair guide to what shelf-stable food costs; your own pantry will look different [@byu2024storage; @church2026hscus]. Keep a hand can opener, and a way to cook without the grid (below)."
+      ]
+    },
+    {
+      "id": "medicine",
+      "title": "Medicines",
+      "text": [
+        "Ask your prescriber and your pharmacist how to build a spare supply of each medicine you take every day, toward {goal}, and what your coverage allows. Keep it in its packaging, as the label says, and use the oldest first.",
+        "FDA advises against using expired medicines [@fda2024expired]. Keep a written list of each medicine, its dose and who prescribed it with your documents."
+      ]
+    },
+    {
+      "id": "air",
+      "title": "Masks and clean air",
+      "text": [
+        "A respirator protects only when it seals to the face, so choose a size that fits each person and check the seal each time it goes on [@niosh2024selection].",
+        "An elastomeric half mask with P100 filters is the reusable choice. NIOSH and CDC describe it as a good alternative when N95s are short [@niosh2024selection; @cdc2026ehmr], it can be wiped clean and worn again [@casanova2024ehmr], and its filters last until they are damaged, soiled or hard to breathe through [@niosh1997pseries]. Children who cannot be fitted rely on clean air and on the household keeping its distance.",
+        "CDC's aim is {clean_air_ach_target} or more air changes an hour of clean air in a room people use [@cdc2025cleanair]. Put the purifier in the room a sick person would rest in, sized for that room [@housefresh2026mighty2; @housefresh2026core300]. A box fan with four MERV 13 filters taped to it also cleans air well, while the filters are fresh [@epa2026diy]."
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power",
+      "text": [
+        "A portable power station is a battery with sockets, charged from the wall while there is power and from a folding solar panel when there is not. The ones priced here hold about {power_station_wh} watt-hours in a lithium iron phosphate battery [@ecoflow2026river3plus; @ecoflow2026river2; @sportsmans2026yeti300]: sized for small things, such as lights, phones and a radio.",
+        "Ready.gov's basic kit lists a battery-powered or hand-crank radio with the NOAA weather band, and a backup battery for each phone [@readygov2026kit]. Charge everything when you buy it, top it up now and then, and use it once so everyone in the house knows how.",
+        "A fuel generator is a different thing: never run one indoors (below)."
+      ]
+    },
+    {
+      "id": "warmth",
+      "title": "Warmth and cooking",
+      "text": [
+        "Cook outdoors. Camp stoves are for outdoor use only, and CDC warns never to use a portable gas camp stove indoors [@readygov2026food; @cdc2026cobasics]. An 8 oz canister runs a small stove for about {butane_canister_burn_hours} hours, less at full heat [@sportsmans2026stansport; @iwatani2026manual]. Commercially canned food can be eaten cold, straight from the can [@readygov2026food].",
+        "In an outage, never use generators, grills or other gasoline, propane or charcoal burning devices inside your home, garage or carport, or near doors, windows or vents; a generator belongs outside, more than {generator_min_distance_ft} feet from them. Never heat the house with a gas oven [@cdc2026copsa; @cdc2026cobasics]. Put battery carbon monoxide alarms near every sleeping area, and replace them every {co_alarm_replace_years} years [@cdc2026cobasics].",
+        "To keep warm without power, choose one small room, close it off, and gather there with warm bedding and layers. What heats it safely, if anything, depends on your home, your climate and your fuel, so no heater is priced here."
+      ]
+    },
+    {
+      "id": "documents",
+      "title": "Documents and cash",
+      "text": [
+        "Keep copies of insurance policies, identification and bank records in a waterproof, portable container, or saved electronically, with some cash [@readygov2026kit]. Add a paper list of phone numbers, and of each medicine and its dose.",
+        "Keep it with a small kit, a flashlight, a battery or hand-crank radio, a whistle, a phone charger and a spare battery, in one place everyone in the house knows, ready to take if you must leave quickly [@readygov2026kit]."
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "A family plan",
+      "text": [
+        "Agree three things and write them down, since phones die: where you meet if you cannot get home, one person outside your area whom everyone calls, and who checks on whom, including anyone nearby who lives alone.",
+        "Walk through the plan once with everyone in the house, children included, so it feels familiar rather than frightening."
+      ]
+    },
+    {
+      "id": "neighbours",
+      "title": "Neighbours",
+      "text": [
+        "Learn who lives around you, what each can do, and who would need help in a long outage. Share a phone number and your plan with one or two of them. It costs nothing, and it is the same work a village does every day."
+      ]
+    },
+    {
+      "id": "first-aid",
+      "title": "First aid",
+      "text": [
+        "Stop the Bleed teaches how to stop serious bleeding. Most courses take no longer than {course_stop_the_bleed_hours} hours and are typically free [@acs2026stopthebleed]. A first aid and CPR course adds what to do for someone whose heart has stopped, until help comes. The Red Cross course priced here is part online and part a hands-on session, and its certificate lasts two years [@redcross2026course].",
+        "Wilderness first aid, {course_wfa_hours} hours of training for when help is hours away, is the next step if you can [@nols2026wfa]. The village plans for every adult to hold Stop the Bleed and CPR."
+      ],
+      "links": [{ "href": "/research/threats/bio", "label": "Pandemics and biosecurity, the research" }]
+    },
+    {
+      "id": "radio",
+      "title": "Radio",
+      "text": [
+        "An amateur radio licence lets you talk lawfully over long distances with no network. The first licence, Technician, is a {ham_exam_questions_technician}-question exam [@arrl2026licensing], taken at a volunteer session whose fee is usually small or nothing [@arrl2026examsession; @hamstudy2026sessions], and it lasts {ham_license_term_years} years [@arrl2026licensing]. Each person who transmits needs their own licence.",
+        "For talking within the family, a GMRS licence costs the same FCC fee, needs no exam, and covers your immediate family [@ecfr2026fee11102; @ecfr2026gmrs1705]."
+      ]
+    },
+    {
+      "id": "growing",
+      "title": "Growing",
+      "text": [
+        "Start small, with something you like to eat, in a bed or a few pots. One season of watching what thrives and what fails teaches more than any book, and growing food is the skill a village leans on most."
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "text": [
+        "Pick one skill from the village's list that you could grow into, and start this year: a course, a neighbour who does it, a library book, a season of practice. Teaching it to someone else later counts double."
+      ],
+      "links": [{ "href": "/join#skills", "label": "The skills the village will need" }]
+    },
+    {
+      "id": "keys",
+      "title": "Keys",
+      "text": [
+        "If you hold bitcoin, hold the keys yourself, on a hardware signer, with the seed words stamped on steel and kept apart from the device. If the key may one day sign for a share of the village's escrow, choose a Ledger, a BitBox02 or a Jade: the village's research found only these three sign its timelocked contracts today. Before you rely on it, restore the backup once onto a second device, or a reset one, and check that it shows the same wallet.",
+        "Once you are a member, you can prove a key in the portal, so you can sign the village's agreements with it. The same keys will later hold a share of the village's escrow."
+      ],
+      "links": [
+        { "href": "/research/bitcoin-contracts", "label": "The Bitcoin contracts research" },
+        { "href": "/treasury", "label": "How the village will hold money" },
+        { "href": "/join", "label": "How to join" }
+      ]
+    },
+    {
+      "id": "money",
+      "title": "Money",
+      "text": [
+        "Pay down the costliest debt first, and keep a cushion of cash and savings you can reach. Neither is spent, so neither is in the totals.",
+        "If the village goes ahead, most of what a household puts in pays for its home. Know your home equity, your savings and what a lender would lend you, or what work you could give instead."
+      ],
+      "links": [{ "href": "/roadmap", "label": "What the village asks of a household" }]
     }
   ]
 }

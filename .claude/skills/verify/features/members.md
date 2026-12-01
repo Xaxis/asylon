@@ -12,7 +12,7 @@ People interested sign in with a one-time code by email, then record their profi
 - agreements: read and sign each document by typed name or with a Bitcoin key (BIP-322); keys page manages the member's keys. A key must be a single-key native segwit (P2WPKH) address, and the ledger record of each key and key signature names its form (`signature_format`) and the verifier that read it (`verifier`), from `site/lib/signature.ts`.
 - pledges: pledge and withdraw; nothing moves money. The page says where a pledge could lead, in the money path's order, with its summary strip (`components/MoneyPath.tsx`) linking to `/join#money`.
 - receipts: every ledger entry for the member, each as a JSON receipt at `/members/receipts/<seq>`.
-- phase-0: the household checklist with progress.
+- phase-0: the household checklist with progress, read from `data/phase0.json` through `site/server/phase0.ts` (the same file the public page reads). Ticks are stored by item id in `asylon.checklist`; ids are never renamed, only added. Each item's "More" goes to its section of the public page's guidance (`/roadmap/phase-0#<guide>`) or a public page, never back into the portal.
 - account: export all data (`/members/account/export`) and delete the account.
 - stewards: steward-only view to move members between stages. Every move names the written criterion it rests on (`CRITERIA` in `site/lib/stages.ts`, the `criterion` column of `asylon.stage_history`, migration 0004); the server refuses a move without one.
 - Forms: every portal form posts through `useKeptForm` (`site/components/portal/useKeptForm.ts`), so a refused submission keeps what was typed and an accepted one clears to the new defaults.

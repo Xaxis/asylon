@@ -89,6 +89,7 @@
         "model/test/capacity.test.ts",
         "model/test/household.test.ts",
         "model/test/parcel.test.ts",
+        "model/test/phase0.test.ts",
         "model/test/skills.test.ts"
       ]
     },

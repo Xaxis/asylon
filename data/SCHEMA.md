@@ -230,6 +230,76 @@ Every number the capacity and cost model uses. An array:
 quoted price, with its date), estimate (reasoned, with the reasoning in `note`), assumption (a
 choice the plan makes about the world), design (a choice the plan makes about itself).
 
+## Phase 0: `data/phase0.json`
+
+What one household does now, wherever it lives. `phase0Plan()` in `model/src/phase0.ts` sizes and
+prices it for a household of any size; `/roadmap/phase-0` shows it, and the portal's tracker stores
+which item ids a member has done, so an id is never renamed or reused.
+
+```json
+{
+  "note": "The page's lede. {start} and {goal} are filled in with the target in words.",
+  "target": { "start_days": 14, "goal_days": 90, "why": "Why these, citing as it goes [@key].", "sources": ["key"] },
+  "groups": [
+    {
+      "id": "home",
+      "label": "Your household can ride out {start} alone",
+      "items": [
+        {
+          "id": "water-store",
+          "label": "Store {start} of drinking water, and have a way to treat more",
+          "why": "One line a reader acts on, citing as it goes [@key].",
+          "when": "month",
+          "guide": "water",
+          "lines": [
+            {
+              "what": "Stored water",
+              "per": "person",
+              "amount": "household_water_gal_per_person_day",
+              "unit": "gallon",
+              "days": "start",
+              "pack": "water_container_gal",
+              "pack_unit": "container",
+              "price": "water_container_usd"
+            },
+            { "what": "A water filter", "per": "household", "amount": 1, "unit": "filter", "price": "filter_hollowfiber_usd" }
+          ]
+        }
+      ]
+    }
+  ],
+  "household": [
+    { "id": "water", "title": "Water", "text": ["Paragraphs, citing as they go [@key]."], "links": [{ "href": "/research", "label": "..." }] }
+  ]
+}
+```
+
+- **target**: `start_days`, the stock a household has this month; `goal_days`, the stock it works up
+  to. Whole days, the goal longer than the start. Every page that states the target reads it from here.
+  `why` says where the days come from and which part is the project's own choice; `sources` names
+  the sources that ground them, each cited in `why`, so a page that states the target can cite them.
+- **when**: `month` (this month), `quarter` (within three months) or `year` (this year). The page
+  lists items in that order and totals each.
+- **lines**: what to have. `amount` is per person or per household (`per`); a number is a whole
+  count the plan chooses (one filter a household), anything measured or priced is an input id.
+  With `days` (`start`, `goal`, or `rest`, the goal less the start) the amount is per day, or per
+  year with `"yearly": true`, and is multiplied by that many days. A line without `days` is a count
+  and rounds up to whole things. `pack` (an input id) buys whole packs of that size. The cost is
+  exactly one of `price` (an input id: per pack, or per unit), `rate` (an input id priced per person
+  or household per day, or per year when yearly, scaled as the amount is), or `unpriced` (why no
+  honest price fits). A null price input also leaves the line unpriced. Unpriced lines are listed
+  on the page and never counted as zero.
+- **no_cost**: `true` for an item with nothing to buy (time, not money); it has no lines.
+- **optional**: who needs it ("If you hold bitcoin"). Priced, but kept out of the totals.
+- **guide**: the `household` section that says how. **link**: a public page instead. Neither may
+  lead to `/members` or `/signin`: a public reader must never land on sign-in.
+- **household**: the page's guidance, one section per topic, anchored by `id`. Every section is
+  pointed at by an item. A sourced number in it is written `{<input id>}` and printed from
+  `data/inputs/`, never typed, so the text cannot drift from the input.
+
+`check:data` validates all of it: the target, ids, `when`, every input a line names, exactly one way
+to cost each line, the guides and links, the placeholders and every `[@key]`.
+
 ## Parcel checks: `data/parcel.json`
 
 How to check, on a real parcel, each threshold `parcelSpec()` in `model/src/parcel.ts` computes.
@@ -347,7 +417,8 @@ The phases, in order, each with its goal, checklist and gates (`text`, `basis`, 
 
 `{ "start_days": 14, "goal_days": 90 }`: how long a household should manage on its own, first
 and in time. /join says it in words (14 days is two weeks, 90 is three months); the checklist
-itself belongs to the Phase 0 track.
+itself belongs to the Phase 0 track. The target's `why` and `sources`, which ground the days, are in
+the Phase 0 section above; a page that states the target can cite `sources`.
 
 ## Money path: `data/money.json`
 
