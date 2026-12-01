@@ -1,28 +1,28 @@
 {
   "computed_by": "scripts/geo-terrain.ts",
   "region": "uy-sierras",
-  "source": "copernicus2026glo30",
-  "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
-  "point": "the region's scored point, -34.37, -55.24",
-  "place": "Uruguay interior hills (Lavalleja), around the point the region is scored at",
-  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative. Copernicus GLO-30 is a surface model: heights include trees and buildings.",
+  "source": "ideuy2026mdt",
+  "attribution": "Modelo Digital de Terreno, cobertura nacional, sheets H28B3 and H28B6, from Infraestructura de Datos Espaciales de Uruguay under the Licencia de Datos Abiertos Uruguay, averaged from 2.5 m to 9.4 m cells",
+  "point": "Solís de Mataojo, -34.6, -55.466667",
+  "place": "the hills around Solís de Mataojo, Lavalleja, where the parcel search begins",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square in the square (none stands well above a creek here); the village drawn there is illustrative.",
   "n": 256,
   "cell_m": 9.375,
-  "min_m": 113,
-  "max_m": 205.5,
-  "creek_m": 113,
+  "min_m": 9.9,
+  "max_m": 53.4,
+  "creek_m": 10.5,
   "bbox": [
-    -55.253059866650794,
-    -34.38077973409989,
-    -55.22694013334921,
-    -34.359220265900106
+    -55.479762927372384,
+    -34.61077973409989,
+    -55.45357107262762,
+    -34.58922026590011
   ],
   "bench": {
-    "x": 100,
-    "y": 40,
+    "x": 72,
+    "y": 70,
     "cells": 35,
-    "mean_m": 149,
-    "mean_slope": 0.109,
-    "above_creek": true
+    "mean_m": 39,
+    "mean_slope": 0.02,
+    "above_creek": false
   }
 }

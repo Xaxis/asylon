@@ -1,0 +1,28 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "us-ca-klamath",
+  "source": "usgs2026_3dep",
+  "attribution": null,
+  "point": "the region's scored point, 40.8, -123.5",
+  "place": "Northwest California (Humboldt, Trinity), around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 475.5,
+  "max_m": 1080.8,
+  "creek_m": 475.5,
+  "bbox": [
+    -123.51424016447586,
+    40.789220265900106,
+    -123.48575983552414,
+    40.81077973409989
+  ],
+  "bench": {
+    "x": 128,
+    "y": 172,
+    "cells": 35,
+    "mean_m": 817.2,
+    "mean_slope": 0.147,
+    "above_creek": true
+  }
+}

@@ -611,18 +611,27 @@ for (const t of money?.terms ?? [])
   if (!text(t.term) || !text(t.means)) fail("data/money.json terms", "a term needs its meaning");
 
 // Terrain -----------------------------------------------------------------------------------------
-// Every region that could be chosen (top five under any ranking variant) has its ground for the 3D
-// village and the page heads, each file names its dataset, and a Copernicus square carries the
-// licence notice (data/SCHEMA.md).
+// Every region that is chosen or could be (top five under any variant of either ranking rule) has
+// its ground for the 3D village and the page heads, each file names its dataset, and a Copernicus or
+// IDE Uruguay square carries the notice its licence asks for (data/SCHEMA.md).
 {
   const sites = readJson(join(ROOT, "data", "derived", "sites.json")) as
-    | { regions: { id: string; variant_ranks: (number | null)[] }[] }
+    | {
+        choice?: { primary: string; backups: string[] };
+        regions: {
+          id: string;
+          variant_ranks: (number | null)[];
+          protection_variant_ranks?: (number | null)[];
+        }[];
+      }
     | undefined;
+  const top5 = (ranks: (number | null)[] = []) => ranks.some((v) => v !== null && v <= 5);
+  const chosen = new Set([sites?.choice?.primary, ...(sites?.choice?.backups ?? [])]);
   const dir = join(ROOT, "site", "public", "terrain");
   const index = readJson(join(dir, "index.json")) as { regions: string[] } | undefined;
   const listed = new Set(index?.regions ?? []);
   for (const r of sites?.regions ?? []) {
-    if (!r.variant_ranks.some((v) => v !== null && v <= 5)) continue;
+    if (!chosen.has(r.id) && !top5(r.variant_ranks) && !top5(r.protection_variant_ranks)) continue;
     const where = `site/public/terrain/${r.id}`;
     if (!listed.has(r.id))
       fail(
@@ -645,6 +654,13 @@ for (const t of money?.terms ?? [])
       !meta.attribution?.startsWith("produced using Copernicus")
     )
       fail(where, "a Copernicus square needs the licence notice in attribution");
+    if (
+      meta.source === "ideuy2026mdt" &&
+      !/Infraestructura de Datos Espaciales de Uruguay.*Licencia de Datos Abiertos/.test(
+        meta.attribution ?? "",
+      )
+    )
+      fail(where, "an IDE Uruguay square must name the provider, the licence and the sheets");
     if (!text(meta.place)) fail(where, "needs a place in words");
   }
 }

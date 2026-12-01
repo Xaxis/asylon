@@ -57,7 +57,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-12-01",
-    "note": "Opened 2026-12-01: the AWS registry page (registry.opendata.aws/copernicus-dem) and its bucket readme describe GLO-30 Public as 30 m tiles from the Copernicus DEM 2021 release, one 1 degree tile a file, ocean without tiles; the Copernicus page describes it as a Digital Surface Model 'including buildings, infrastructure and vegetation', free to registered users at 30 m and 90 m, and asks that adapted data carry the notice 'produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved'. scripts/geo-terrain.ts reads only the window of each tile it needs (copernicus-dem-30m.s3.amazonaws.com) for the 2.4 km square around the scored point of each non-US region in the top five under any ranking variant, resampled bilinearly to about 9.4 m cells; a spot check of five pixels against the raw tile agreed within 5 m."
+    "note": "Opened 2026-12-01: the AWS registry page (registry.opendata.aws/copernicus-dem) and its bucket readme describe GLO-30 Public as 30 m tiles from the Copernicus DEM 2021 release, one 1 degree tile a file, ocean without tiles; the Copernicus page describes it as a Digital Surface Model 'including buildings, infrastructure and vegetation', free to registered users at 30 m and 90 m, and asks that adapted data carry the notice 'produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved'. scripts/geo-terrain.ts reads only the window of each tile it needs (copernicus-dem-30m.s3.amazonaws.com) for the 2.4 km square around the scored point of each region outside the United States and Uruguay that is chosen or in the top five under any variant of either ranking rule, resampled bilinearly to about 9.4 m cells; a spot check of five pixels against the raw tile agreed within 5 m."
   },
   {
     "key": "modhss2026owtspermits",
@@ -238,5 +238,41 @@
     "type": "law",
     "accessed": "2026-11-30",
     "note": "(c): 'The Administrator shall make flood insurance available in only those States or areas (or subdivisions thereof) which he has determined have (1) evidenced a positive interest in securing flood insurance coverage under the flood insurance program, and (2) given satisfactory assurance that ... adequate land use and control measures will have been adopted'. So the federal program sells flood insurance only in communities that have joined it."
+  },
+  {
+    "key": "ideuy2026mdt",
+    "title": "Modelo Digital de Terreno (MDT), cobertura nacional, GeoTIFF at 250 cm, by sheet (Remesas 01 to 12)",
+    "authors": "Infraestructura de Datos Espaciales de Uruguay; AGESIC",
+    "publisher": "Infraestructura de Datos Espaciales de Uruguay",
+    "date": "2019",
+    "url": "https://visualizador.ide.uy/descargas/datos/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-01",
+    "note": "Opened 2026-12-01: the download directories list the national terrain model as GeoTIFF sheets in twelve deliveries (6,597 sheets), each a 2.5 m grid of bare-earth heights in SIRGAS-ROU98 / UTM zone 21 south with no-data -32767; the sheet record for G26D4 (ideuy2019mdtminas) gives the 1.5 m vertical accuracy and the open licence. Sheets are 0.36 by 0.18 degree squares in quadrants of six, as read from the bounds of 37 sheets around Minas and Solís de Mataojo. scripts/geo-terrain.ts reads only the window it needs of sheets H28B3 and H28B6 (delivery 06) for the 2.4 km square around Solís de Mataojo, each 9.4 m cell the mean of the 2.5 m pixels inside it."
+  },
+  {
+    "key": "ideuy2026licencia",
+    "title": "Licencia de Datos Abiertos, Uruguay, version 0.1",
+    "authors": "AGESIC",
+    "publisher": "Infraestructura de Datos Espaciales de Uruguay",
+    "date": null,
+    "url": "https://visualizador.ide.uy/descargas/datos/00_Licencia_de_datos_abiertos.pdf",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-01",
+    "note": "Opened 2026-12-01: the data may be reproduced, adapted, published and combined, for commercial and non-commercial use; every use must cite the provider's name, the licence and the dataset used, and changes or new designs must be mentioned in that note of origin."
+  },
+  {
+    "key": "wikipedia2026solismataojo",
+    "title": "Solís de Mataojo",
+    "authors": null,
+    "publisher": "Wikipedia",
+    "date": null,
+    "url": "https://es.wikipedia.org/wiki/Sol%C3%ADs_de_Mataojo",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-01",
+    "note": "Opened 2026-12-01 through the Wikipedia API's coordinates: the town lies at 34.6 S, 55.466667 W (one arc minute precision)."
   }
 ]

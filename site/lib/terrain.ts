@@ -24,6 +24,7 @@ interface TerrainFile {
 const LABELS: Record<string, string> = {
   usgs2026_3dep: "USGS elevation data",
   copernicus2026glo30: "Copernicus elevation data",
+  ideuy2026mdt: "Uruguay's national terrain model",
 };
 
 /** The ground built for a region, or null when scripts/geo-terrain.ts made none. */

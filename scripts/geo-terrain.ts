@@ -4,14 +4,17 @@
  * flattest bench above the floodplain, where the scene places the village. The village drawn there
  * illustrates the plan's size; it is not a parcel anyone owns or is buying.
  *
- * Which regions: each one in the top five under any ranking variant in data/derived/sites.json, so
- * that whichever the owner or the rule chooses has its ground (check-data fails if one is missing).
+ * Which regions: each one chosen, or in the top five under any variant of either ranking rule in
+ * data/derived/sites.json, so that whichever the owner or a rule chooses has its ground (check-data
+ * fails if one is missing).
  * Where: the Missouri Ozarks is centred on the USGS gauge on Bryant Creek near Tecumseh
- * (data/derived/parcel-facts.json), as before; every other region on its scored point.
+ * (data/derived/parcel-facts.json), as before; Uruguay's Lavalleja hills on Solís de Mataojo, the
+ * parcel search area its write-up names; every other region on its scored point.
  * Heights: in the United States, the USGS 3D Elevation Program (3DEP, bare earth, about 9 m cells)
- * through The National Map's image service; elsewhere, the Copernicus DEM GLO-30 (a surface model
- * at 30 m that includes trees and buildings, read as cloud-optimized GeoTIFF tiles from its public
- * bucket and resampled to the same grid).
+ * through The National Map's image service; in Uruguay, the national terrain model (IDE Uruguay,
+ * bare earth, 2.5 m cells, by sheet, averaged onto the grid); elsewhere, the Copernicus DEM GLO-30 (a
+ * surface model at 30 m that includes trees and buildings, read as cloud-optimized GeoTIFF tiles
+ * from its public bucket and resampled to the same grid).
  *
  * Writes site/public/terrain/<region id>.bin (heights, then flow) and .json, and index.json.
  *
@@ -19,6 +22,7 @@
  */
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { join } from "node:path";
 import { fromArrayBuffer, fromUrl } from "geotiff";
 import { CACHE, DERIVED, download, ROOT, regions, writeJson } from "./lib/repo.ts";
@@ -40,6 +44,17 @@ const OUT = join(ROOT, "site", "public", "terrain");
 // (research/sources/parcel.json, copernicus2026glo30).
 const COP_NOTICE =
   "produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved";
+
+// Servers in Uruguay answer slower than the default 250 ms a connection attempt is given.
+setDefaultAutoSelectFamilyAttemptTimeout(5000);
+
+// Uruguay's national terrain model (research/sources/parcel.json, ideuy2026mdt). The licence asks
+// that every use name the provider, the licence and the dataset, and say what was changed
+// (ideuy2026licencia).
+const IDE = "https://visualizador.ide.uy/descargas/datos";
+const IDE_DELIVERIES = 12;
+const ideNotice = (sheets: string[]) =>
+  `Modelo Digital de Terreno, cobertura nacional, sheets ${sheets.join(" and ")}, from Infraestructura de Datos Espaciales de Uruguay under the Licencia de Datos Abiertos Uruguay, averaged from 2.5 m to ${CELL_M.toFixed(1)} m cells`;
 
 type Bbox = [number, number, number, number]; // west, south, east, north
 type Dem = { heights: Float32Array; source: string };
@@ -69,6 +84,179 @@ function copTile(lat: number, lon: number): string {
   const ns = `${la < 0 ? "S" : "N"}${String(Math.abs(la)).padStart(2, "0")}_00`;
   const ew = `${lo < 0 ? "W" : "E"}${String(Math.abs(lo)).padStart(3, "0")}_00`;
   return `Copernicus_DSM_COG_10_${ns}_${ew}_DEM`;
+}
+
+/** Latitude and longitude to UTM zone 21 south (Uruguay's grid; the ellipsoid is WGS84's). */
+function utm21s(lat: number, lon: number): [number, number] {
+  const a = 6378137;
+  const f = 1 / 298.257223563;
+  const k0 = 0.9996;
+  const n = f / (2 - f);
+  const A = (a / (1 + n)) * (1 + (n * n) / 4 + n ** 4 / 64);
+  const alpha = [
+    n / 2 - (2 * n * n) / 3 + (5 * n ** 3) / 16,
+    (13 * n * n) / 48 - (3 * n ** 3) / 5,
+    (61 * n ** 3) / 240,
+  ];
+  const e = Math.sqrt(f * (2 - f));
+  const phi = (lat * Math.PI) / 180;
+  const lam = ((lon + 57) * Math.PI) / 180; // zone 21's central meridian is 57 W
+  const t = Math.sinh(Math.atanh(Math.sin(phi)) - e * Math.atanh(e * Math.sin(phi)));
+  const xi = Math.atan(t / Math.cos(lam));
+  const eta = Math.atanh(Math.sin(lam) / Math.sqrt(1 + t * t));
+  let E = eta;
+  let N = xi;
+  alpha.forEach((al, j) => {
+    E += al * Math.cos(2 * (j + 1) * xi) * Math.sinh(2 * (j + 1) * eta);
+    N += al * Math.sin(2 * (j + 1) * xi) * Math.cosh(2 * (j + 1) * eta);
+  });
+  return [500000 + k0 * A * E, 10000000 + k0 * A * N];
+}
+
+/**
+ * The national terrain model's sheet holding a point. Sheets are 0.36 degrees of longitude by 0.18
+ * of latitude, lettered from F (55.08 to 54.72 W) one letter a sheet westward and numbered from 28
+ * (34.56 to 34.74 S) one a sheet southward; each has quadrants A to D (north-west, north-east,
+ * south-west, south-east), each of six sheets, 1 to 3 across the north half and 4 to 6 below.
+ * Worked out from the bounds of the sheets around Minas and Solís de Mataojo, 2026-12-01.
+ */
+function ideSheet(lat: number, lon: number): string {
+  const k = Math.floor((-54.72 - lon) / 0.36);
+  const row = 28 + Math.floor((-34.56 - lat) / 0.18);
+  const fx = (lon - (-54.72 - (k + 1) * 0.36)) / 0.36;
+  const fy = (-34.56 - (row - 28) * 0.18 - lat) / 0.18;
+  const quadrant = "ABCD"[(fy < 0.5 ? 0 : 2) + (fx < 0.5 ? 0 : 1)];
+  const qx = ((fx % 0.5) / 0.5) * 3;
+  const qy = ((fy % 0.5) / 0.5) * 2;
+  return `${String.fromCharCode(70 + k)}${row}${quadrant}${Math.floor(qy) * 3 + Math.floor(qx) + 1}`;
+}
+
+/** Which delivery (remesa) holds each sheet, from the download directories. Cached. */
+async function ideDeliveries(): Promise<Map<string, string>> {
+  const file = join(CACHE, "ideuy-mdt-sheets.json");
+  if (existsSync(file)) return new Map(JSON.parse(await readFile(file, "utf8")));
+  const out = new Map<string, string>();
+  for (let d = 1; d <= IDE_DELIVERIES; d++) {
+    const r = String(d).padStart(2, "0");
+    const html = await download(
+      `${IDE}/CN_Remesa_${r}/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/`,
+      (res) => res.text(),
+    );
+    for (const m of html.matchAll(/href="([A-Z]\d+[A-D][1-6])_MDT_Remesa_\d+\.tif"/g))
+      out.set(m[1] as string, r);
+  }
+  await mkdir(CACHE, { recursive: true });
+  await writeFile(file, JSON.stringify([...out]));
+  return out;
+}
+
+/**
+ * Uruguay's national terrain model over `bbox`: each cell the mean of the 2.5 m pixels inside it,
+ * row 0 north. Reads only the window it needs from each sheet; the result is cached.
+ */
+async function ideuy(bbox: Bbox, name: string): Promise<Dem & { sheets: string[] }> {
+  const file = join(CACHE, `ideuy-${name}-${N}.f32`);
+  const [west, south, east, north] = bbox;
+  const corners: [number, number][] = [
+    [north, west],
+    [north, east],
+    [south, west],
+    [south, east],
+  ];
+  const sheets = [...new Set(corners.map(([la, lo]) => ideSheet(la, lo)))].sort();
+  if (existsSync(file)) {
+    const b = await readFile(file);
+    return {
+      heights: new Float32Array(b.buffer, b.byteOffset, N * N).slice(),
+      source: "ideuy2026mdt",
+      sheets,
+    };
+  }
+  const where = await ideDeliveries();
+  const utm = corners.map(([la, lo]) => utm21s(la, lo));
+  const [e0, e1] = [Math.min(...utm.map((u) => u[0])), Math.max(...utm.map((u) => u[0]))];
+  const [n0, n1] = [Math.min(...utm.map((u) => u[1])), Math.max(...utm.map((u) => u[1]))];
+  type Window = {
+    data: Float32Array;
+    e0: number;
+    n1: number;
+    w: number;
+    h: number;
+    res: number;
+    nodata: number | null;
+  };
+  const windows = new Map<string, Window>();
+  for (const sheet of sheets) {
+    const r = where.get(sheet);
+    if (!r) throw new Error(`IDE Uruguay has no terrain sheet ${sheet}`);
+    // Whole sheets (about 20 MB), cached: the server resets the many range reads a window needs.
+    const sheetFile = join(CACHE, `ideuy-${sheet}.tif`);
+    if (!existsSync(sheetFile)) {
+      const buf = await download(
+        `${IDE}/CN_Remesa_${r}/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/${sheet}_MDT_Remesa_${r}.tif`,
+        (res) => res.arrayBuffer(),
+      );
+      await mkdir(CACHE, { recursive: true });
+      await writeFile(sheetFile, Buffer.from(buf));
+    }
+    const raw = await readFile(sheetFile);
+    const tiff = await fromArrayBuffer(
+      raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer,
+    );
+    const image = await tiff.getImage();
+    const [bx0, , , by1] = image.getBoundingBox();
+    const [res] = image.getResolution();
+    if (bx0 === undefined || by1 === undefined || !res)
+      throw new Error(`${sheet}: no georeferencing`);
+    const [W, H] = [image.getWidth(), image.getHeight()];
+    const x0 = Math.max(0, Math.floor((e0 - bx0) / res) - 4);
+    const x1 = Math.min(W, Math.ceil((e1 - bx0) / res) + 4);
+    const y0 = Math.max(0, Math.floor((by1 - n1) / res) - 4);
+    const y1 = Math.min(H, Math.ceil((by1 - n0) / res) + 4);
+    if (x1 <= x0 || y1 <= y0) continue;
+    const [data] = (await image.readRasters({
+      window: [x0, y0, x1, y1],
+    })) as unknown as Float32Array[];
+    if (!data) throw new Error(`${sheet}: no raster`);
+    windows.set(sheet, {
+      data,
+      e0: bx0 + x0 * res,
+      n1: by1 - y0 * res,
+      w: x1 - x0,
+      h: y1 - y0,
+      res,
+      nodata: image.getGDALNoData(),
+    });
+  }
+  const heights = new Float32Array(N * N);
+  for (let r = 0; r < N; r++)
+    for (let c = 0; c < N; c++) {
+      const lat = north - ((r + 0.5) / N) * (north - south);
+      const lon = west + ((c + 0.5) / N) * (east - west);
+      const w = windows.get(ideSheet(lat, lon));
+      if (!w) throw new Error(`${name}: no sheet read for ${lat}, ${lon}`);
+      const [E, Nn] = utm21s(lat, lon);
+      // Every pixel whose centre lies within the cell.
+      const half = CELL_M / 2;
+      const xa = Math.max(0, Math.ceil((E - half - w.e0) / w.res - 0.5));
+      const xb = Math.min(w.w - 1, Math.floor((E + half - w.e0) / w.res - 0.5));
+      const ya = Math.max(0, Math.ceil((w.n1 - (Nn + half)) / w.res - 0.5));
+      const yb = Math.min(w.h - 1, Math.floor((w.n1 - (Nn - half)) / w.res - 0.5));
+      let sum = 0;
+      let count = 0;
+      for (let y = ya; y <= yb; y++)
+        for (let x = xa; x <= xb; x++) {
+          const v = w.data[y * w.w + x] as number;
+          if (w.nodata !== null && v === w.nodata) continue;
+          if (!(v > -1000)) continue;
+          sum += v;
+          count++;
+        }
+      heights[r * N + c] = count ? sum / count : Number.NaN;
+    }
+  await mkdir(CACHE, { recursive: true });
+  await writeFile(file, Buffer.from(heights.buffer));
+  return { heights, source: "ideuy2026mdt", sheets };
 }
 
 /**
@@ -167,7 +355,7 @@ async function build(
   id: string,
   lat: number,
   lon: number,
-  us: boolean,
+  country: string,
   point: string,
   place: string,
 ) {
@@ -176,7 +364,15 @@ async function build(
   const bbox: Bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat];
   // The Ozarks keeps its cache name from before regions were generalised.
   const name = id === "us-mo-ozarks" ? "bryant" : id;
-  const { heights: z, source } = us ? await usgs(bbox, name) : await copernicus(bbox, name);
+  const dem =
+    country === "US"
+      ? await usgs(bbox, name)
+      : country === "UY"
+        ? await ideuy(bbox, name)
+        : await copernicus(bbox, name);
+  const { heights: z, source } = dem;
+  const attribution =
+    source === "copernicus2026glo30" ? COP_NOTICE : "sheets" in dem ? ideNotice(dem.sheets) : null;
   for (const v of z) if (!(v > -1000)) throw new Error(`${id}: the elevation raster has gaps`);
 
   // Flow accumulation (D8): every cell passes its water, and what it received, to its lowest
@@ -278,7 +474,7 @@ async function build(
     computed_by: "scripts/geo-terrain.ts",
     region: id,
     source,
-    attribution: source === "copernicus2026glo30" ? COP_NOTICE : null,
+    attribution,
     point,
     place,
     note: `Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square ${aboveCreek ? `at least ${ABOVE_CREEK_M} m above the creek` : "in the square (none stands well above a creek here)"}; the village drawn there is illustrative.${source === "copernicus2026glo30" ? " Copernicus GLO-30 is a surface model: heights include trees and buildings." : ""}`,
@@ -304,15 +500,25 @@ async function build(
 
 // The candidates: every region in the top five under any variant of the last ranking.
 const sites = JSON.parse(await readFile(join(DERIVED, "sites.json"), "utf8")) as {
-  regions: { id: string; variant_ranks: (number | null)[] }[];
+  choice: { primary: string; backups: string[] };
+  regions: {
+    id: string;
+    variant_ranks: (number | null)[];
+    protection_variant_ranks?: (number | null)[];
+  }[];
 };
 const only = process.argv.includes("--only")
   ? process.argv[process.argv.indexOf("--only") + 1]?.split(",")
   : undefined;
 const all = await regions();
+const top5 = (ranks: (number | null)[] = []) => ranks.some((v) => v !== null && v <= 5);
+const chosen = new Set([sites.choice.primary, ...sites.choice.backups]);
 const candidates = sites.regions
-  .filter((r) => r.variant_ranks.some((v) => v !== null && v <= 5))
+  .filter((r) => chosen.has(r.id) || top5(r.variant_ranks) || top5(r.protection_variant_ranks))
   .map((r) => r.id);
+// Solís de Mataojo, the parcel search area named in data/site-choice.json, at Wikipedia's
+// coordinates (wikipedia2026solismataojo).
+const SOLIS = { lat: -34.6, lon: -55.466667 };
 await mkdir(OUT, { recursive: true });
 const facts = JSON.parse(await readFile(join(DERIVED, "parcel-facts.json"), "utf8")) as {
   regions: Record<string, { gauges: { site: string; lat: number; lon: number }[] }>;
@@ -327,21 +533,26 @@ for (const id of candidates) {
       : undefined;
   if (id === "us-mo-ozarks" && !gauge)
     throw new Error("parcel-facts.json has no Bryant Creek gauge; run scripts/geo-parcel.ts");
+  const solis = id === "uy-sierras";
   await build(
     id,
-    gauge?.lat ?? r.lat,
-    gauge?.lon ?? r.lon,
-    r.country === "US",
+    gauge?.lat ?? (solis ? SOLIS.lat : r.lat),
+    gauge?.lon ?? (solis ? SOLIS.lon : r.lon),
+    r.country,
     gauge
       ? "USGS gauge 07058000, Bryant Creek near Tecumseh"
-      : `the region's scored point, ${r.lat}, ${r.lon}`,
+      : solis
+        ? `Solís de Mataojo, ${SOLIS.lat}, ${SOLIS.lon}`
+        : `the region's scored point, ${r.lat}, ${r.lon}`,
     gauge
       ? "a ridge above Bryant Creek, Ozark County, Missouri"
-      : `${r.name}, around the point the region is scored at`,
+      : solis
+        ? "the hills around Solís de Mataojo, Lavalleja, where the parcel search begins"
+        : `${r.name}, around the point the region is scored at`,
   );
 }
 await writeJson(join(OUT, "index.json"), {
   computed_by: "scripts/geo-terrain.ts",
-  note: "Regions with terrain: every region in the top five under any ranking variant. Each has <id>.json and <id>.bin.",
+  note: "Regions with terrain: every chosen region, and every region in the top five under any variant of either ranking rule. Each has <id>.json and <id>.bin.",
   regions: candidates.filter((id) => existsSync(join(OUT, `${id}.json`))),
 });

@@ -364,17 +364,21 @@ importance, not prime). The parcel checklist compares the model's thresholds wit
 
 ## Terrain: `site/public/terrain/<region id>.{bin,json}` and `index.json`
 
-Written by `scripts/geo-terrain.ts` for every region in the top five under any ranking variant in
-`data/derived/sites.json`, so whichever region is chosen has its ground: a 2.4 km square around the
-region's scored point (the Missouri Ozarks: around the USGS gauge on Bryant Creek). Heights come from
-USGS 3DEP in the United States and the Copernicus DEM GLO-30 elsewhere (a surface model that includes
-trees and buildings). The `.bin` is heights in decimetres above `min_m` (Uint16, little-endian, row 0
-north), then one flow byte a cell; the `.json` gives `region`, `source` (a source key), `attribution`
-(the notice the Copernicus licence asks for, or null), `point` and `place` (where, in words), the grid
-size, cell size, bounding box and the `bench` the 3D village stands on (`above_creek` false where no
-village-sized square stands 12 m above a creek). `index.json` lists the regions built. The village
-drawn there illustrates the plan's size; it is not a parcel. `check:data` fails if a candidate has
-no terrain, a file is the wrong size, or a Copernicus square lacks its notice.
+Written by `scripts/geo-terrain.ts` for every chosen region and every region in the top five under
+any variant of either ranking rule in `data/derived/sites.json`, so whichever region is chosen has its
+ground: a 2.4 km square around the region's scored point (the Missouri Ozarks: around the USGS gauge
+on Bryant Creek; Uruguay's Lavalleja hills: around Solís de Mataojo, its parcel search area). Heights
+come from USGS 3DEP in the United States, Uruguay's national terrain model (IDE Uruguay, bare earth,
+2.5 m, each cell the mean of the pixels inside it) in Uruguay, and the Copernicus DEM GLO-30
+elsewhere (a surface model that includes trees and buildings). The `.bin` is heights in decimetres
+above `min_m` (Uint16, little-endian, row 0 north), then one flow byte a cell; the `.json` gives
+`region`, `source` (a source key), `attribution` (the notice the data's licence asks for, or null),
+`point` and `place` (where, in words), the grid size, cell size, bounding box and the `bench` the 3D
+village stands on (`above_creek` false where no village-sized square stands 12 m above a creek).
+`index.json` lists the regions built. The village drawn there illustrates the plan's size; it is not
+a parcel. `check:data` fails if a candidate has no terrain, a file is the wrong size, a Copernicus
+square lacks its notice, or an IDE Uruguay square does not name the provider, the licence and the
+sheets.
 
 ## Contract tests: `data/derived/contract-tests.json`
 
