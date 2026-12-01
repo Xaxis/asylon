@@ -1,0 +1,30 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import styles from "./admin.module.css";
+
+const ITEMS = [{ href: "/members/admin", label: "Overview" }];
+
+export function AdminNav() {
+  const path = usePathname();
+  return (
+    <nav className={styles.subnav} aria-label="Admin">
+      <ul>
+        {ITEMS.map((i) => {
+          const current =
+            i.href === "/members/admin"
+              ? path === i.href
+              : path === i.href || path.startsWith(`${i.href}/`);
+          return (
+            <li key={i.href}>
+              <Link href={i.href} aria-current={current ? "page" : undefined}>
+                {i.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
