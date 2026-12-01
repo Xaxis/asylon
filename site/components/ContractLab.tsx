@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { keyLabel, pathLock, pathSigners } from "@/lib/keys";
 import type { LabContract, LabPath } from "@/lib/lab/contract";
 
 type Lib = typeof import("@/lib/lab/contract");
@@ -49,38 +50,6 @@ const save = (v: { chain: Chain; built: Record<string, Built> }) => {
     localStorage.setItem(STORE, JSON.stringify(v));
   } catch {}
 };
-
-const FIXED: Record<string, string> = {
-  member: "Member",
-  member_r: "Member's refund key",
-  coop: "Cooperative",
-  agent: "Escrow agent",
-  leaver: "Leaving member",
-  leaver_e: "Leaving member's early key",
-  owner: "Owner",
-  X: "Executor",
-  X2: "Executor's second key",
-  V: "Village backup key",
-  borrower: "Borrower",
-  borrower_r: "Borrower's refund key",
-  lender: "Lender",
-  arbiter: "Arbiter",
-};
-const ROLE: Record<string, string> = {
-  C: "Council",
-  R: "Recovery holder",
-  O: "Operator",
-  S: "Steward",
-  G: "Guardian",
-  H: "Heir",
-};
-const SUFFIX: Record<string, string> = { d: "decay key", r: "estate key" };
-export function keyLabel(name: string): string {
-  if (FIXED[name]) return FIXED[name];
-  const m = name.match(/^([A-Z])(\d+)([a-z]?)$/);
-  if (!m?.[1] || !ROLE[m[1]]) return name;
-  return `${ROLE[m[1]]} ${m[2]}${m[3] ? `, ${SUFFIX[m[3]] ?? m[3]}` : ""}`;
-}
 
 const num = (n: number) => n.toLocaleString("en-US");
 const days = (blocks: number) => Math.round((blocks * 10) / 60 / 24);
@@ -320,8 +289,8 @@ export function ContractLab({ contracts }: { contracts: LabSpec[] }) {
         <ul>
           {spec.paths.map((p) => (
             <li key={`${p.signers}-${p.timelock}`}>
-              <strong>{p.signers}</strong>
-              <span className="muted">{p.timelock ?? "at any time"}</span>
+              <strong>{pathSigners(p.signers)}</strong>
+              <span className="muted">{p.timelock ? pathLock(p.timelock) : "at any time"}</span>
             </li>
           ))}
         </ul>
