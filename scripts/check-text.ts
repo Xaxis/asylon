@@ -64,6 +64,10 @@ export const SUPERSEDED: { re: RegExp; why: string }[] = [
     re: /\b(?:Missouri )?Ozarks?\b[^.;]{0,40}\b(?:is|as|remains?) (?:the |our )?(?:chosen|primary|first choice|first site)\b|\b(?:the )?(?:chosen|primary) (?:region|site),? (?:the )?(?:Missouri )?Ozarks\b|\bMissouri, the chosen\b/i,
     why: "Since 2026-12-01 the primary is Uruguay's Lavalleja hills and the Ozarks a backup (data/decisions/primary-review.json).",
   },
+  {
+    re: /\bbackups?,? (?:are|is|abroad)[^.;]{0,60}\bUruguay\b|\bUruguay(?:'s Lavalleja (?:hills|sierras))?,? (?:is |as )(?:a |the |one )?(?:first |second |other )?backup\b|\bbackup (?:region|site|country),? Uruguay\b/i,
+    why: "Since 2026-12-01 Uruguay's Lavalleja hills are the first choice, not a backup (data/decisions/primary-review.json, data/decisions/backups.json).",
+  },
 ];
 
 /** Files that are dated records of what was once true, kept as written. */

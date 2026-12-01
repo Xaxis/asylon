@@ -1,10 +1,13 @@
-# Legal structure for the backup sites: Uruguay and New Zealand
+# Legal structure in Uruguay and New Zealand
 
-Research track: legal. Current as of 2026-11-30.
+Research track: legal. Current as of 2026-11-30. Written when both were backups; since 2026-12-01
+Uruguay's Lavalleja hills are the first choice, New Zealand's West Coast a backup and the Missouri
+Ozarks the fallback ([primary review](sites/primary-review.md)). Where the body below says "either
+backup country", read Uruguay and New Zealand.
 
-This is research, not legal advice. It does for the two backup regions, Uruguay's Lavalleja sierras
-(`uy-sierras`: Minas, Solís de Mataojo, Villa Serrana) and New Zealand's West Coast (`nz-west-coast`:
-the Grey valley), what `research/legal-governance.md` does for a US site: it maps the vehicles that
+This is research, not legal advice. It does for two regions outside the United States, Uruguay's
+Lavalleja sierras (`uy-sierras`: Minas, Solís de Mataojo, Villa Serrana) and New Zealand's West Coast
+(`nz-west-coast`: the Grey valley), what `research/legal-governance.md` does for a US site: it maps the vehicles that
 can hold land for 10 to 100 people and govern by consent, shows how planning law limits what can be
 built, and says where a local lawyer has to decide. Laws are as found in 2026-11; every source is
 dated in `research/sources/legal-backups.json`. Costs are in `data/inputs/legal-intl.json`, in local

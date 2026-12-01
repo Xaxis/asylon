@@ -4,7 +4,7 @@ Research track: legal. Current as of 2026-11-30. Re-examined on 2026-11-30 for M
 Douglas counties), then the first site, against Missouri statutes and cases and the federal changes
 of 2025 and 2026 (section 2.15). Since 2026-12-01 the first choice is Uruguay's Lavalleja hills and
 the Ozarks a backup ([primary review](sites/primary-review.md)); how a village would be held in
-Uruguay and the other backup countries is in [legal backups](legal-backups.md).
+Uruguay and New Zealand is in [legal backups](legal-backups.md).
 
 This is research, not legal advice. It maps the options, cites the law it relies on, and says plainly
 where a lawyer admitted in the chosen state has to confirm or decide. Statutes change; every
