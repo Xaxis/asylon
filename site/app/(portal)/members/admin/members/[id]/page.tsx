@@ -9,6 +9,7 @@ import { isSettingsSteward } from "@/server/auth/stewards";
 import { requireAdmin } from "@/server/auth/viewer";
 import { formatAmount } from "@/server/pledges";
 import styles from "../../admin.module.css";
+import { Fact, Facts } from "../../Facts";
 import { clearLimits, endSessions, erase } from "../actions";
 
 export const metadata: Metadata = { title: "Admin: member" };
@@ -51,33 +52,25 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
       <div className={styles.grid}>
         <section className="panel stack" aria-labelledby="record">
           <h2 id="record">Record</h2>
-          <dl className={styles.facts}>
-            <dt>Region, country</dt>
-            <dd>{[m.home_region, m.country].filter(Boolean).join(", ") || "Not given"}</dd>
-            <dt>Household</dt>
-            <dd>
+          <Facts>
+            <Fact label="Region, country">
+              {[m.home_region, m.country].filter(Boolean).join(", ") || "Not given"}
+            </Fact>
+            <Fact label="Household">
               {m.household_adults} adult{m.household_adults === 1 ? "" : "s"},{" "}
               {m.household_children} child{m.household_children === 1 ? "" : "ren"}
-            </dd>
-            <dt>Could move</dt>
-            <dd>{label(RELOCATE, m.relocate_window)}</dd>
-            <dt>Capital, as a band</dt>
-            <dd>{label(CAPITAL, m.capital_band)}</dd>
-            <dt>Hours a month</dt>
-            <dd>{m.hours_per_month}</dd>
-            <dt>Skills, Phase 0 items</dt>
-            <dd>
+            </Fact>
+            <Fact label="Could move">{label(RELOCATE, m.relocate_window)}</Fact>
+            <Fact label="Capital, as a band">{label(CAPITAL, m.capital_band)}</Fact>
+            <Fact label="Hours a month">{m.hours_per_month}</Fact>
+            <Fact label="Skills, Phase 0 items">
               {r.counts.skills}, {r.counts.checklist}
-            </dd>
-            <dt>In the directory</dt>
-            <dd>{m.directory_opt_in ? "Yes" : "No"}</dd>
-            <dt>Notices by email</dt>
-            <dd>{m.email_updates ? "Yes" : "No"}</dd>
-            <dt>Steward</dt>
-            <dd>{steward}</dd>
-            <dt>Ledger entries</dt>
-            <dd>{r.counts.entries}</dd>
-          </dl>
+            </Fact>
+            <Fact label="In the directory">{m.directory_opt_in ? "Yes" : "No"}</Fact>
+            <Fact label="Notices by email">{m.email_updates ? "Yes" : "No"}</Fact>
+            <Fact label="Steward">{steward}</Fact>
+            <Fact label="Ledger entries">{r.counts.entries}</Fact>
+          </Facts>
           {m.about ? <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{m.about}</p> : null}
         </section>
 

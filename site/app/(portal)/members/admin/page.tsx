@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment } from "react";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
 import { SITE } from "@/lib/site";
@@ -10,6 +9,7 @@ import { requireAdmin } from "@/server/auth/viewer";
 import { formatAmount } from "@/server/pledges";
 import { sealNow, stampNow } from "./actions";
 import styles from "./admin.module.css";
+import { Fact, Facts } from "./Facts";
 
 export const metadata: Metadata = { title: "Admin" };
 export const dynamic = "force-dynamic";
@@ -114,43 +114,37 @@ export default async function Admin() {
             Totals as members stated them: indications of intent, not money.
           </p>
           {o.pledges.totals.length ? (
-            <dl className={styles.facts}>
+            <Facts>
               {o.pledges.totals.map((t) => (
-                <Fragment key={`${t.kind}-${t.unit}`}>
-                  <dt>
-                    {KIND[t.kind] ?? t.kind} ({plural(t.count, "pledge")})
-                  </dt>
-                  <dd>{formatAmount(t.amount, t.unit)}</dd>
-                </Fragment>
+                <Fact
+                  key={`${t.kind}-${t.unit}`}
+                  label={`${KIND[t.kind] ?? t.kind} (${plural(t.count, "pledge")})`}
+                >
+                  {formatAmount(t.amount, t.unit)}
+                </Fact>
               ))}
-            </dl>
+            </Facts>
           ) : null}
         </section>
 
         <section className="panel stack" aria-labelledby="ledger">
           <h2 id="ledger">Ledger</h2>
-          <dl className={styles.facts}>
-            <dt>Entries waiting for a batch</dt>
-            <dd>{n(l.open)}</dd>
-            <dt>Last batch</dt>
-            <dd className={styles.wrapAny}>
-              {l.lastBatch && l.lastBatchAt
-                ? `${l.lastBatch}, ${when.format(l.lastBatchAt)} UTC`
-                : "None yet"}
-            </dd>
-            <dt>Last anchored block</dt>
-            <dd>
+          <Facts>
+            <Fact label="Entries waiting for a batch">{n(l.open)}</Fact>
+            <Fact label="Last batch">{l.lastBatch ? <code>{l.lastBatch}</code> : "None yet"}</Fact>
+            {l.lastBatch && l.lastBatchAt ? (
+              <Fact label="Sealed">{when.format(l.lastBatchAt)} UTC</Fact>
+            ) : null}
+            <Fact label="Last anchored block">
               {l.lastAnchored !== null ? (
                 <a href={`https://mempool.space/block/${l.lastAnchored}`}>{n(l.lastAnchored)}</a>
               ) : (
                 "None yet"
               )}
-            </dd>
-            <dt>Proofs still pending</dt>
-            <dd>{n(l.pending)}</dd>
-            <dt>Batches with no proof yet</dt>
-            <dd>{n(l.unstamped)}</dd>
-          </dl>
+            </Fact>
+            <Fact label="Proofs still pending">{n(l.pending)}</Fact>
+            <Fact label="Batches with no proof yet">{n(l.unstamped)}</Fact>
+          </Facts>
           <p className="muted" style={{ margin: 0 }}>
             The daily run does both of these on its own. Each is recorded in the audit log.
           </p>
@@ -167,15 +161,13 @@ export default async function Admin() {
 
         <section className="panel stack" aria-labelledby="running">
           <h2 id="running">Running</h2>
-          <dl className={styles.facts}>
-            <dt>Sign-in mail</dt>
-            <dd>{o.mail ? "Configured" : "Not configured"}</dd>
-            <dt>Notices posted</dt>
-            <dd>{n(o.notices.count)}</dd>
-            <dt>Last notice</dt>
-            <dd>{o.notices.last ? day.format(o.notices.last) : "None yet"}</dd>
-            <dt>This build</dt>
-            <dd>
+          <Facts>
+            <Fact label="Sign-in mail">{o.mail ? "Configured" : "Not configured"}</Fact>
+            <Fact label="Notices posted">{n(o.notices.count)}</Fact>
+            <Fact label="Last notice">
+              {o.notices.last ? day.format(o.notices.last) : "None yet"}
+            </Fact>
+            <Fact label="This build">
               {/^[0-9a-f]{7,40}$/.test(o.build) ? (
                 <a href={`${SITE.repo}/commit/${o.build}`}>
                   <code>{o.build}</code>
@@ -183,8 +175,8 @@ export default async function Admin() {
               ) : (
                 <code>{o.build}</code>
               )}
-            </dd>
-          </dl>
+            </Fact>
+          </Facts>
           {o.mail ? null : (
             <p className="muted" style={{ margin: 0 }}>
               Without a Resend key, sign-in on the live site answers that mail is not set up.

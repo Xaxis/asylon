@@ -38,20 +38,39 @@
   min-width: 0;
 }
 
-/* Label and value, one pair a line. */
+/*
+ * Label and value, one pair a row with a hairline between rows (Facts.tsx). The label keeps its
+ * words whole; a value too long to sit beside it wraps onto its own line, still to the right.
+ */
 .facts {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.45rem 1rem;
   margin: 0;
+}
+.facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+}
+.facts > div:first-child {
+  border-top: 0;
+  padding-top: 0.1rem;
+}
+.facts > div:last-child {
+  padding-bottom: 0;
 }
 .facts dt {
   color: var(--ink-2);
 }
 .facts dd {
-  margin: 0;
+  margin: 0 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
   text-align: right;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .actions {
