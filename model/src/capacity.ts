@@ -13,7 +13,8 @@
  *  - field and garden yields fall in proportion to growing degree days below those of the places the
  *    cool-climate yields were measured (`yield_reference_gdd5`); a warmer site keeps the measured
  *    yields and is not credited with more;
- *  - frost-free months set how many days stored hay must feed the animals;
+ *  - months too cold for pasture to grow (`pasture_growth_min_mean_c`) set how many days stored
+ *    hay must feed the animals, within the feeding seasons the inputs carry;
  *  - the worst month's irradiance sets the solar array;
  *  - heating degree days set space heat, firewood and the woodlot;
  *  - annual precipitation sets the roof a rain-only supply would need;
@@ -139,7 +140,7 @@ export interface PlanOptions {
   water_source?: WaterSource;
   /** Default "heat_pump": `elec_dhw_heat_pump_kwh_per_person_day`; "wood" burns `dhw_kwh_per_person_day`. */
   hot_water?: HotWater;
-  /** Default "softwood", the conifer fuel of the `firewood_cords_per_person_year` design case. */
+  /** Default "softwood": conifers give the least heat per cord, so the woodlot errs large. */
   firewood?: Firewood;
   /** Share of the darkest month's load the solar array must carry; the generator carries the rest. Default 1: size for the dark month. */
   pv_dark_month_share?: number;
