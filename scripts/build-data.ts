@@ -32,8 +32,9 @@ import {
   criterionScores,
   falloutExposure,
   fillGaps,
-  type IslandKind,
+  islandOf,
   nearestTarget,
+  RESEARCHED_SCORES,
   type RegionFacts,
 } from "../model/src/sites.ts";
 import { DATA, DERIVED, ROOT, regions, round, writeJson } from "./lib/repo.ts";
@@ -109,37 +110,8 @@ const FALLOUT = {
   half_angle_deg: param("fallout_plume_half_angle_deg"),
 };
 
-// Whether the sea can close the border (the island criterion's rule, model/src/scoring.ts).
-const ISLAND_COUNTRIES = new Set(["NZ", "AU", "IS", "FO", "JP"]);
-const LINKED_ISLANDS = new Set(["GB", "IE"]);
-const islandOf = (id: string, country: string): IslandKind =>
-  ISLAND_COUNTRIES.has(country)
-    ? "island_country"
-    : id === "ca-bc-vancouver-island"
-      ? "island_in_country"
-      : LINKED_ISLANDS.has(country)
-        ? "linked_island"
-        : "mainland";
-
 const num = (x: unknown): number | null => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const score = (x: unknown): number | null => num((x as Any | null)?.score);
-const RESEARCHED = [
-  "soil",
-  "wildfire",
-  "flood_landslide",
-  "tsunami",
-  "water",
-  "water_rights",
-  "hydro_permit",
-  "building",
-  "density_legal",
-  "tax",
-  "firearms",
-  "community",
-  "resupply",
-  "healthcare",
-  "climate_2075",
-];
 
 const all = await regions();
 const missing: string[] = [];
@@ -176,7 +148,7 @@ const built = all.map((r) => {
     wind_from_deg: num(fallout.get(`fallout_wind_${r.id}`)?.value),
     pop_density: num(site?.pop_density?.value),
     land_cost_usd_acre: landMid,
-    researched: Object.fromEntries(RESEARCHED.map((k) => [k, score(site?.[k])])),
+    researched: Object.fromEntries(RESEARCHED_SCORES.map((k) => [k, score(site?.[k])])),
     wjp_rule_of_law: num(country?.wjp_rule_of_law?.value),
     wgi_political_stability: num(country?.wgi_political_stability?.value),
     ipri_property_rights: num(country?.property_rights?.value),
