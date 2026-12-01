@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const LAYERS = [
   {
     name: "The land trust",
-    does: "Holds the land for the village. A nonprofit whose board is split three ways, and whose rules bar a sale without a supermajority of members and trustees, so no faction, creditor or outside buyer can take it.",
+    does: "Holds the land for the village. A nonprofit whose board is split three ways, so no one faction controls it, and whose rules bar a sale without a supermajority of members and trustees. That makes the land hard to take, not impossible: a debt secured on it, unpaid property tax or a court's order can still force a sale.",
     link: "One ground lease, 99 years, renewing",
   },
   {

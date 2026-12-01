@@ -14,7 +14,7 @@ What anyone can read without signing in: the threats, the village and its costs,
 - roadmap/phase-0: the printable household checklist.
 - money path (`components/MoneyPath.tsx`, data from `site/lib/money.ts`): the one order a household's money takes, from `data/money.json` (contract in `data/SCHEMA.md`), each amount from `householdMoney()` for the founding circle at both ends of its size (`households` in `data/roadmap.json`) and the plant-diet plans for the first homes and the village in `data/derived/plan.json`. Full form on `/join`, `/roadmap` and `/treasury` (each step's payment, who holds it, whether it can come back, what is at risk, its contract and decisions; no loan payment; the words defined); summary strip of six figures at the top of `/join` and on `/members/pledges`.
 - join: what joining costs (the summary strip) near the top, the stage path from `site/lib/stages.ts` (founding members join the cooperative, pay the founding fund, then pledge into escrow; the land trust buys at closing), the money path, what we ask (the Phase 0 target in words from `target` in `data/phase0.json`) and what we will not.
-- charter: the charter, and `/charter/code-of-conduct`, `/charter/letter-of-intent` (the charter itself is not under `/charter/<doc>`; that is a 404 by design).
+- charter: the three layers (the land trust's sale bar described as hard to beat, not impossible), the latest `agreements/charter/v<n>.md` (draft 2: written admission criteria every blocking objection must name, ancestry, the founding money order), and `/charter/code-of-conduct`, `/charter/letter-of-intent` (the charter itself is not under `/charter/<doc>`; that is a 404 by design).
 - research: the reader for every `research/**/*.md`, with citations resolved to `research/sources/*.json`.
 - decisions: every main recommendation as last re-examined, from `data/decisions/<track>.json` (one file per research track, merged by `site/lib/decisions.ts`, contract in `data/SCHEMA.md`): a tally by verdict (changed, refined, stands), jump links by area, a card per decision with what changed, and a `<details>` with the reasons, the strongest alternative and what would change it, cited; the sources listed at the foot. `check:data` validates every entry (area, verdict, one to four cited reasons, a cited alternative, `changed` unless it stands, a site path).
 - data: `/data/threats.json` and `/data/sources.json` downloads.
@@ -41,6 +41,7 @@ curl -s $B/roadmap | sed 's/<!-- -->//g' | grep -o 'pays in all about [^:]*' | h
 curl -s $B/join | sed 's/<!-- -->//g' | grep -o 'Founding fund</dt><dd[^>]*>[^<]*'   # the summary strip, from the model
 curl -s $B/join | grep -c 'Your money, step by step'   # the full path
 curl -s $B/join | grep -o 'manage two weeks on its own to start, and three months as the goal'   # Phase 0 target from data/phase0.json
+curl -s $B/charter | grep -o 'Draft [0-9]*, for discussion' | head -1; curl -s $B/charter | grep -c 'ancestry'   # the latest charter version
 curl -s $B/decisions | grep -o 'class="card decision[ "]' | wc -l   # one card per entry in data/decisions/*.json
 for h in $(python3 -c "import json,glob;print(' '.join(sorted({d['link']['href'] for f in glob.glob('data/decisions/*.json') for d in json.load(open(f))})))"); do curl -s -o /dev/null -w "%{http_code} $h\n" $B$h; done   # every decision links to a real page
 curl -s $B/data/threats.json | python3 -c "import json,sys;print(len(json.load(sys.stdin)),'threats')"
@@ -50,7 +51,7 @@ node .claude/skills/verify/scripts/scene.mjs $B/village "canvas.calc-canvas.read
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B/terrain/contours.svg
 ```
 
-Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure and `pays in all about $359k to $373k` (or whatever the model now gives), `/join` shows a founding fund range, one full path and the Phase 0 target sentence, Phase 3's eyebrow ends `ending 7 to 17.5 years from the start. 100 may take decades` (or whatever the months now add to) and the water gate reads `15 service connections or 25 people`; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats`; shots prints `"ok":true`.
+Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure and `pays in all about $359k to $373k` (or whatever the model now gives), `/join` shows a founding fund range, one full path and the Phase 0 target sentence, the charter reads `Draft 2, for discussion` with `ancestry` at least once, Phase 3's eyebrow ends `ending 7 to 17.5 years from the start. 100 may take decades` (or whatever the months now add to) and the water gate reads `15 service connections or 25 people`; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats`; shots prints `"ok":true`.
 
 ## Gotchas
 
