@@ -9,7 +9,7 @@ People interested sign in with a one-time code by email, then record their profi
 - signin: email, then a 6-digit code (`/api/auth/code`, `/api/auth/verify`); rate limited; `/api/auth/signout`.
 - members home and welcome: the member's stage and next steps.
 - profile, skills, directory: who the member is and what they bring; the directory shows only members who opted in.
-- agreements: read and sign each document by typed name or with a Bitcoin key (BIP-322); keys page manages the member's keys.
+- agreements: read and sign each document by typed name or with a Bitcoin key (BIP-322); keys page manages the member's keys. A key must be a single-key native segwit (P2WPKH) address, and the ledger record of each key and key signature names its form (`signature_format`) and the verifier that read it (`verifier`), from `site/lib/signature.ts`.
 - pledges: pledge and withdraw; nothing moves money.
 - receipts: every ledger entry for the member, each as a JSON receipt at `/members/receipts/<seq>`.
 - phase-0: the household checklist with progress.
@@ -25,7 +25,7 @@ People interested sign in with a one-time code by email, then record their profi
 
 ## How to check it
 
-Static: `pnpm check`. There are no site unit tests; the portal is proven by the drive below.
+Static: `pnpm check`. It runs `site/test/*.test.ts`: the stage criteria against their migration, and BIP-322's own test vectors (`site/test/bip322/`, copied from bitcoin/bips) against the pinned verifier. The rest of the portal is proven by the drive below.
 
 Runtime (dev server only, so codes go to `MAIL_DIR`):
 
@@ -36,11 +36,11 @@ curl -s -o /dev/null -w "%{http_code}\n" $B/api/cron/daily                     #
 node --env-file=.env tools/site/portal.ts; echo "exit $?"
 ```
 
-Proves it when: `/members` redirects to `/signin`; the cron without a secret is `401`; portal.ts exits `0` after signing in a fresh member, completing every step, signing one agreement by name and one with a generated Bitcoin key, pledging and withdrawing, being refused a move that names no criterion and then moved by the steward with one (the form keeping its stage and note across the refusal, and the member's export recording the criterion), sealing and stamping a batch, checking a receipt independently and deleting both test accounts. It ends `all 39 checks passed; shots in <dir>` (39 on 2026-11-30).
+Proves it when: `/members` redirects to `/signin`; the cron without a secret is `401`; portal.ts exits `0` after signing in a fresh member, completing every step, being refused a Taproot key, signing one agreement by name and one with a generated Bitcoin key, pledging and withdrawing, being refused a move that names no criterion and then moved by the steward with one (the form keeping its stage and note across the refusal, and the member's export recording the criterion), sealing and stamping a batch, checking a receipt independently (its key signature naming its form and verifier) and deleting both test accounts. It ends `all 41 checks passed; shots in <dir>` (41 on 2026-11-30).
 
 ## Gotchas
 
 - Run the dev server with `OWNER_EMAILS=test-steward@example.com` (see `../SKILL.md`). Never a real address.
 - `MAIL_DIR` is ignored when `NODE_ENV` is production: against `next start`, sign-in either fails ("mail is not set up") or, once a Resend key exists, sends real mail.
-- Codes are rate limited per address and per IP; a burst of failed drives can lock the test addresses for a while.
+- Codes are rate limited per address and per IP (`site/server/auth/flow.ts`). The steward is one fixed address, allowed 10 codes a day, so a day of repeated drives fails at the steward's sign-in (`waiting for getByLabel('Code')`, a `429` from `/api/auth/code` in the server log). Its windows can be ended early, which touches no one else's: `update asylon.rate_limits set reset_at = now() where bucket like 'code-%:test-steward@example.com%' and reset_at > now()`.
 - The database is the production one until launch; the drive cleans up its own accounts but its ledger entries remain until the pre-launch wipe.

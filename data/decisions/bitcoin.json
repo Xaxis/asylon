@@ -116,7 +116,7 @@
       "sources": ["esign7001"]
     },
     "would_change": "The public calendars closing with no replacement, which would mean anchoring on chain more often, or BIP-322 support fading from signers.",
-    "changed": "Identity addresses are now the single-key SegWit type (P2WPKH) only. The portal pins a verifier that reads the final BIP-322 format and should record which format and verifier version checked each signature. The register gains a quarterly on-chain anchor. An earlier option to put a decision's hash in treasury spends is dropped, because it would mark the treasury's coins for anyone to watch.",
+    "changed": "Identity addresses are now the single-key SegWit type (P2WPKH) only. The portal pins a verifier that reads the final BIP-322 format, records which format and verifier version checked each signature, and runs the BIP's own test vectors against that verifier. The register gains a quarterly on-chain anchor. An earlier option to put a decision's hash in treasury spends is dropped, because it would mark the treasury's coins for anyone to watch.",
     "link": { "href": "/treasury/agreement-register", "label": "The agreement register" }
   },
   {

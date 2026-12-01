@@ -38,8 +38,8 @@ export function KeyProof({
               required
             />
             <span className="hint">
-              Native segwit (bc1q), taproot (bc1p), nested segwit (3…) or legacy (1…). A fresh
-              receive address is best.
+              Native segwit (bc1q), one key. Keep it for signing: a fresh address you never use for
+              funds.
             </span>
           </label>
         </li>

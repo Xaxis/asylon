@@ -5,6 +5,7 @@ import { decodeAddress, normalizeAddress, verifySignature } from "@orangecheck/b
 import { revalidatePath } from "next/cache";
 import { type ActionState, done, failed } from "@/lib/action";
 import { keyChallenge } from "@/lib/register";
+import { isIdentityAddress, signatureFormat, VERIFIER } from "@/lib/signature";
 import { audit } from "@/server/audit";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
@@ -20,6 +21,10 @@ export async function proveKey(_prev: ActionState, form: FormData): Promise<Acti
   if (!address) return failed("That isn't a Bitcoin address this page can read.");
   const decoded = decodeAddress(address);
   if (!decoded) return failed("That isn't a Bitcoin address this page can read.");
+  if (!isIdentityAddress(address))
+    return failed(
+      "Use a native segwit address, one that starts bc1q (tb1q on a test network). Every common signer can sign for that type.",
+    );
   const signature = String(form.get("signature") ?? "").trim();
   if (!signature) return failed("Paste the signature your wallet made.");
   const label = String(form.get("label") ?? "")
@@ -60,6 +65,8 @@ export async function proveKey(_prev: ActionState, form: FormData): Promise<Acti
         address_type: decoded.type,
         challenge_sha256: createHash("sha256").update(challenge, "utf8").digest("hex"),
         signature,
+        signature_format: signatureFormat(signature),
+        verifier: VERIFIER,
         at: new Date().toISOString(),
       },
     });

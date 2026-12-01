@@ -142,6 +142,14 @@ try {
   const key = randomBytes(32);
   const address = addressFromPrivateKey(key, "p2wpkh");
   await page.goto("/members/keys");
+  // Only a single-key native segwit address can be an identity key, however well it is signed.
+  const taproot = addressFromPrivateKey(key, "p2tr");
+  await page.getByLabel("A Bitcoin address you control").fill(taproot);
+  const taprootChallenge = (await page.locator("pre.statement").textContent()) ?? "";
+  await page
+    .getByLabel("The signature it gives you")
+    .fill(signMessage(taproot, taprootChallenge, key));
+  await submit(page, "Prove this key", /native segwit/);
   await page.getByLabel("A Bitcoin address you control").fill(address);
   const challenge = (await page.locator("pre.statement").textContent()) ?? "";
   check(challenge.includes(address), "the key challenge names the address");
@@ -275,6 +283,11 @@ try {
   check(
     parseDetachedFile(Buffer.from(receipt.ots, "base64")).digest.toString("hex") === receipt.root,
     "the receipt's OpenTimestamps proof commits to that root",
+  );
+  check(
+    receipt.record.signature_format === "simple" &&
+      /^@orangecheck\/bip322 \d+\.\d+\.\d+$/.test(receipt.record.verifier),
+    "the key signature's record names its form and the verifier that read it",
   );
   const forged = { ...receipt, record: { ...receipt.record, name: "Someone Else" } };
   check(!verifyReceipt(forged).ok, "a receipt with an altered record fails");

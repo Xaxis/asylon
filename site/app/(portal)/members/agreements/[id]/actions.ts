@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { type ActionState, failed } from "@/lib/action";
 import { signatureStatement } from "@/lib/register";
+import { signatureFormat, VERIFIER } from "@/lib/signature";
 import { audit } from "@/server/audit";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
@@ -90,6 +91,8 @@ export async function signDocument(_prev: ActionState, form: FormData): Promise<
           statement_sha256: createHash("sha256").update(statement, "utf8").digest("hex"),
           key_address: address || null,
           key_signature: keySig || null,
+          signature_format: keySig ? signatureFormat(keySig) : null,
+          verifier: keySig ? VERIFIER : null,
           at,
         },
       });
