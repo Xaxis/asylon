@@ -180,6 +180,14 @@
       "tests": []
     },
     {
+      "id": "cli:admin-e2e",
+      "kind": "cli",
+      "entry": "tools/site/admin.ts",
+      "reach": "node --env-file=.env tools/site/admin.ts",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "cli:build-plan",
       "kind": "cli",
       "entry": "scripts/build-plan.ts",

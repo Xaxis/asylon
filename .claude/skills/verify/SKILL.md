@@ -35,14 +35,14 @@ Known pre-existing failures: none.
 Dev (hot reload; sign-in mail goes to files in `MAIL_DIR`):
 
 ```sh
-cd site && set -a && . ../.env && set +a && export OWNER_EMAILS=test-steward@example.com
+cd site && set -a && . ../.env && set +a && export OWNER_EMAILS=test-steward@example.com ADMIN_EMAIL=test-admin@example.com
 pnpm exec next dev --port 4610 > /tmp/asylon-4610.log 2>&1 & echo $! > /tmp/asylon-4610.pid
 ```
 
 Production build (what Vercel serves; use for shots and the final check):
 
 ```sh
-cd site && set -a && . ../.env && set +a && export OWNER_EMAILS=test-steward@example.com PUBLIC_ORIGIN=http://localhost:4611
+cd site && set -a && . ../.env && set +a && export OWNER_EMAILS=test-steward@example.com ADMIN_EMAIL=test-admin@example.com PUBLIC_ORIGIN=http://localhost:4611
 heavy pnpm exec next build && (pnpm exec next start -p 4611 > /tmp/asylon-4611.log 2>&1 & echo $! > /tmp/asylon-4611.pid)
 ```
 
