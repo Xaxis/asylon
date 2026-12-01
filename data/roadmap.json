@@ -61,9 +61,9 @@
       ],
       "gates": [
         {
-          "text": "Before any member's escrowed capital is released to buy: clean title, water proven by test, the rules for the planned homes confirmed in writing (in Lavalleja, the Intendencia's written reading of the land's category and of recategorising the home sites as suburban, and a lawyer's written reading of how the village may supply its own drinking water), and a priced build budget.",
+          "text": "Before any member's escrowed capital is released to buy: clean title, water proven by test, the rules for the planned homes confirmed in writing (in Lavalleja, the Intendencia's written reading of the land's category and of recategorising the home sites as suburban, and a lawyer's written reading of how the village may supply its own drinking water, and of whether treating it needs a discharge authorisation), and a priced build budget.",
           "releases": "founding-escrow",
-          "basis": "Projects that sold places before securing title, zoning and water collapsed; those that bought land first lasted. Building permits and loans come later, but the facts that decide whether a village can be built at all can be checked before closing. In Lavalleja rural land is barred from residential subdivision until part of it is recategorised as suburban, drinking water piped to others is regulated whatever the size, and OSE is charged with the drinking water service throughout the country, so both readings come before the purchase.",
+          "basis": "Projects that sold places before securing title, zoning and water collapsed; those that bought land first lasted. Building permits and loans come later, but the facts that decide whether a village can be built at all can be checked before closing. In Lavalleja rural land is barred from residential subdivision until part of it is recategorised as suburban, drinking water piped to others is regulated whatever the size, and OSE is charged with the drinking water service throughout the country, so both readings come before the purchase. The effluent decree of 2025 also lists treating drinking water for a population among the activities that need a discharge authorisation, and whether a village's own treatment falls under it was not settled.",
           "sources": [
             "cheadle2014galtsgulch",
             "nowiki2026liberstad",
@@ -71,7 +71,8 @@
             "impo2008ley18308uy",
             "lavalleja2019directricesdec3571",
             "impo2002ley17598uy",
-            "impo1952ley11907uy"
+            "impo1952ley11907uy",
+            "impo2025dec226uy"
           ]
         },
         {
@@ -98,14 +99,15 @@
           ]
         },
         {
-          "text": "Before any home site is leased or built on, the village's sewage has every approval the law where the land lies requires. In Uruguay a group of homes without a public sewer needs the environment ministry's discharge authorisation, the national technical approval and the Intendencia's approval of the system, and prior environmental authorisation if the land is over 10 hectares or within 2 km of a town's suburban edge; no number of homes below which this does not apply has been found. Where the village is in Missouri, it needs the state's approval, which Missouri requires for a housing development of seven or more home sites, and the plan's village passes that line.",
-          "basis": "Uruguay's effluent decree of 2025 requires a discharge authorisation for groups of homes not connected to a public sewer, and the ministry's promised list of which ones, by size and load, was not found. The planning law sends the sewage of any new urbanisation to a system technically approved by the national ministry and approved by the Intendencia for each case, which Lavalleja's directives repeat, and a development over 10 hectares or within 2 km of a town's suburban edge needs prior environmental authorisation. Missouri's rule on sewage in residential housing developments, last amended in 2025, counts any exclusive right to use a piece of land, even for a set term, as a lot, so a cooperative's home sites are lots. Seven or more need the state's approval before any is leased or built on, based on a geohydrologic evaluation, a soils report and a plat.",
+          "text": "Before any home site is leased or built on, the village's sewage has every approval the law where the land lies requires. In Uruguay a group of homes without a public sewer needs the environment ministry's discharge authorisation, the national technical approval and the Intendencia's approval of the system, and prior environmental authorisation if the land is over 10 hectares or within 2 km of a town's suburban edge; no number of homes below which this does not apply has been found. The application names a professional on the ministry's register, who stays responsible for the system for as long as it runs, and carries its operating, monitoring and contingency plans. Where the village is in Missouri, it needs the state's approval, which Missouri requires for a housing development of seven or more home sites, and the plan's village passes that line.",
+          "basis": "Uruguay's effluent decree of 2025 requires a discharge authorisation for groups of homes not connected to a public sewer, and the ministry's promised list of which ones, by size and load, was not found. Whoever holds one must have, at all times, a registered professional answering for the system, and effluent let into the ground must meet the decree's limits; a septic tank alone gives only primary treatment, so whether a tank and drain field meet them is still open. The planning law sends the sewage of any new urbanisation to a system technically approved by the national ministry and approved by the Intendencia for each case, which Lavalleja's directives repeat, and a development over 10 hectares or within 2 km of a town's suburban edge needs prior environmental authorisation. Missouri's rule on sewage in residential housing developments, last amended in 2025, counts any exclusive right to use a piece of land, even for a set term, as a lot, so a cooperative's home sites are lots. Seven or more need the state's approval before any is leased or built on, based on a geohydrologic evaluation, a soils report and a plat.",
           "sources": [
             "impo2025dec226uy",
             "impo2008ley18308uy",
             "lavalleja2019directricesdec3571",
             "impo2005dec349uy",
-            "mocsr2026housingdev"
+            "mocsr2026housingdev",
+            "who2018sanitation"
           ]
         },
         {
