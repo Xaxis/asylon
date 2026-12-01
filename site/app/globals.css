@@ -418,8 +418,12 @@ p {
   padding: 0.35rem 0;
   border-bottom: 1px solid transparent;
 }
-.nav a:hover,
-.nav a[aria-current="page"] {
+.nav a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--rule-strong);
+}
+/* The page being read, or the section it belongs to (components/Nav.tsx). */
+.nav a[aria-current] {
   color: var(--ink);
   border-bottom-color: var(--accent);
 }
@@ -428,6 +432,31 @@ p {
   align-items: center;
   gap: 0.6rem;
   margin-left: auto;
+}
+/* The header's controls draw small but answer a 44 px touch (WCAG 2.5.5). */
+.header-tools > .btn,
+.header-tools .icon-btn {
+  position: relative;
+}
+.header-tools > .btn::after,
+.header-tools .icon-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px -3px;
+}
+.header-tools .icon-btn::after {
+  inset: -4px;
+}
+.header-tools .header-join {
+  display: none;
+}
+.header-tools .header-join[aria-current] {
+  background: var(--accent-ink);
+}
+@media (min-width: 720px) {
+  .header-tools .header-join {
+    display: inline-flex;
+  }
 }
 @media (min-width: 1080px) {
   .nav {
@@ -466,6 +495,19 @@ p {
   text-decoration: none;
   padding: 0.45rem 0;
   border-bottom: 1px solid var(--rule);
+}
+.menu-panel a[aria-current] {
+  color: var(--accent-ink);
+  border-bottom-color: var(--accent);
+}
+.menu-panel a[aria-current]::before {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: 0 0.6rem 0.2rem 0;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .icon-btn {

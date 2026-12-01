@@ -19,7 +19,7 @@ What anyone can read without signing in: the threats, the village and its costs,
 
 ## How to reach it
 
-- Nav: Threats, Location, Village, Roadmap, Charter, Treasury, Research; footer for Join, Privacy, Phase 0 checklist, Decisions; the Research page's head links to Decisions.
+- Nav (`components/Nav.tsx`, a client component): Threats, Location, Village, Roadmap, Charter, Treasury, Research, with the current section marked (`aria-current`: `page` on the page itself, `true` on a page inside it, so `/threats/x` marks Threats); a Join button beside Members from 720 px; below 1080 px the same links and Join in the phone menu, which closes on any navigation, on choosing the open page and on Escape. Footer for Join, Privacy, Phase 0 checklist, Decisions; the Research page's head links to Decisions.
 - URLs: `/`, `/threats`, `/threats/ai-labor-displacement`, `/village`, `/roadmap`, `/roadmap/phase-0`, `/charter`, `/charter/code-of-conduct`, `/research`, `/research/site-redteam`, `/research/village`, `/decisions`, `/join`, `/privacy`, `/data/threats.json`.
 
 ## How to check it
@@ -38,12 +38,13 @@ curl -s $B/decisions | grep -o 'class="card decision[ "]' | wc -l   # one card p
 for h in $(python3 -c "import json,glob;print(' '.join(sorted({d['link']['href'] for f in glob.glob('data/decisions/*.json') for d in json.load(open(f))})))"); do curl -s -o /dev/null -w "%{http_code} $h\n" $B$h; done   # every decision links to a real page
 curl -s $B/data/threats.json | python3 -c "import json,sys;print(len(json.load(sys.stdin)),'threats')"
 node tools/site/shots.ts --url $B --only /,/village,/roadmap
+node .claude/skills/verify/scripts/menu.mjs $B /tmp/menu   # phone menu closes on navigation; current section marked; Join button; 44 px header targets
 node .claude/skills/verify/scripts/scene.mjs $B/ "canvas.hero-canvas.ready" /tmp/hero.png dark
 node .claude/skills/verify/scripts/scene.mjs $B/village "canvas.calc-canvas.ready" /tmp/village-100.png light 1440x900 --click 100
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B/terrain/contours.svg
 ```
 
-Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure and a household share; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats`; shots prints `"ok":true`.
+Proves it when: every line is `200`; Home shows `Chosen · Eastern North America` (or whichever group the rule picks); the roadmap shows a dollar figure and a household share; the decisions count equals the entries in `data/decisions/*.json` and every decision link is `200`; the download prints `42 threats`; shots prints `"ok":true`; menu.mjs prints only `ok` lines.
 
 ## Gotchas
 
