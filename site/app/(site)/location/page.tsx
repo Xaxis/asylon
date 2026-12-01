@@ -16,6 +16,7 @@ import Link from "next/link";
 import { ChoiceSection, choiceSourceKeys } from "@/components/ChoiceSection";
 import { GlobeCanvas } from "@/components/GlobeCanvas";
 import { PageHead } from "@/components/PageHead";
+import { ProposedPlaces } from "@/components/ProposedPlaces";
 import { type ExplorerRegion, SiteExplorer } from "@/components/SiteExplorer";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
@@ -119,6 +120,7 @@ export default function LocationPage() {
         </div>
       </section>
       <ChoiceSection />
+      <ProposedPlaces />
 
       <section className="section" aria-labelledby="robust">
         <div className="wrap stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
