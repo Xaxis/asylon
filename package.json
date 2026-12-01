@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "pnpm --filter @asylon/site dev",
     "build": "pnpm --filter @asylon/site build",
-    "data": "node scripts/build-data.ts && node scripts/build-plan.ts",
+    "data": "node scripts/build-data.ts && node scripts/build-plan.ts && node scripts/build-skills.ts",
     "typecheck": "pnpm -r typecheck",
     "lint": "biome check .",
     "format": "biome check --write .",

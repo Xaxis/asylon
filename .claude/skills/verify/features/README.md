@@ -38,6 +38,7 @@ a recipe covers an id that no longer exists.
 - [platform](platform.md): health, icons, share card, manifest, robots and sitemap.
 - [model](model.md): the `@asylon/model` package: scoring, capacity, Merkle receipts, OpenTimestamps.
 - [data-pipeline](data-pipeline.md): the scripts that fetch and compute `data/derived/`.
+- [skills-matrix](skills-matrix.md): how many members each skill needs at 10, 30 and 100, the model behind it, its build script and the `/roadmap/skills` page.
 - [tools](tools.md): deploy to Vercel and the screenshot and accessibility checker.
 
 ## Entry contract

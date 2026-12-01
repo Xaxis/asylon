@@ -1,0 +1,187 @@
+/* The skills matrix: a table on a wide screen, one card per skill under 40rem. Colours and type
+   come from the site's tokens in globals.css. */
+
+.intro {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  margin: 0.75rem 0 0;
+}
+
+.legend {
+  display: grid;
+  gap: 1.25rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 2rem 0 0;
+}
+.legend dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+.legend dd {
+  margin: 0.5rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.tagPlan {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  color: var(--accent-ink);
+}
+.tagLabour {
+  border-color: color-mix(in srgb, var(--earth) 60%, transparent);
+  color: var(--earth);
+}
+.tagLaw {
+  border-color: color-mix(in srgb, var(--water) 60%, transparent);
+  color: var(--water);
+}
+
+.group {
+  margin-top: 2.5rem;
+}
+.group h3 {
+  margin: 0 0 0.85rem;
+}
+
+.matrix {
+  table-layout: fixed;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.cSkill {
+  width: 30%;
+}
+.cPhase {
+  width: 15%;
+}
+.cCount {
+  width: 4.5rem;
+}
+.matrix th[scope="row"] {
+  font-weight: 400;
+}
+.name {
+  display: block;
+  font-weight: 560;
+  color: var(--ink);
+}
+.why,
+.phaseTitle,
+.range {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  margin-top: 0.15rem;
+}
+.phase {
+  display: block;
+}
+.count {
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.range {
+  white-space: nowrap;
+}
+.needed {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.basis summary {
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  min-height: 2rem;
+}
+.basisBody {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+.basisBody p,
+.basisBody ul {
+  margin: 0;
+}
+.basisBody ul {
+  padding-left: 1.1rem;
+}
+
+/* A phone: each skill is a card, its three counts side by side under its name. */
+@media (max-width: 40rem) {
+  .matrix,
+  .matrix tbody,
+  .matrix th,
+  .matrix td {
+    display: block;
+    width: auto;
+  }
+  .matrix {
+    border: 0;
+  }
+  .matrix colgroup {
+    display: none;
+  }
+  .matrix thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .matrix tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: 0.5rem 0;
+  }
+  .matrix tr + tr {
+    margin-top: 0.75rem;
+  }
+  .matrix th,
+  .matrix td {
+    padding: 0.35rem 0.9rem;
+  }
+  .matrix tr > th,
+  .matrix .phaseCell,
+  .matrix .basisCell {
+    grid-column: 1 / -1;
+  }
+  /* Outranks globals.css's table.data td.r and its rule under every cell. */
+  .matrix tbody tr > td.countCell {
+    text-align: left;
+  }
+  .matrix tbody tr > td.basisCell {
+    border-bottom: 0;
+  }
+  .matrix td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.15rem;
+  }
+  .phase,
+  .phaseTitle {
+    display: inline;
+  }
+  .phaseTitle::before {
+    content: " · ";
+  }
+}

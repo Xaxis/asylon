@@ -85,8 +85,10 @@
       "reach": "GET http://localhost:4610/data/[file]",
       "area": "data",
       "tests": [
+        "site/test/lab.test.ts",
         "model/test/capacity.test.ts",
-        "model/test/parcel.test.ts"
+        "model/test/parcel.test.ts",
+        "model/test/skills.test.ts"
       ]
     },
     {
@@ -183,6 +185,14 @@
       "entry": "scripts/build-plan.ts",
       "reach": "node scripts/build-plan.ts",
       "area": "data-pipeline",
+      "tests": []
+    },
+    {
+      "id": "cli:build-skills",
+      "kind": "cli",
+      "entry": "scripts/build-skills.ts",
+      "reach": "node scripts/build-skills.ts",
+      "area": "skills-matrix",
       "tests": []
     },
     {
@@ -510,6 +520,14 @@
       "kind": "page",
       "entry": "site/app/(site)/roadmap/phase-0/page.tsx",
       "reach": "http://localhost:4610/roadmap/phase-0",
+      "area": "roadmap",
+      "tests": []
+    },
+    {
+      "id": "page:/roadmap/skills",
+      "kind": "page",
+      "entry": "site/app/(site)/roadmap/skills/page.tsx",
+      "reach": "http://localhost:4610/roadmap/skills",
       "area": "roadmap",
       "tests": []
     },

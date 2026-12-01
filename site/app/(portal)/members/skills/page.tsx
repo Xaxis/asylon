@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
@@ -22,6 +23,10 @@ export default async function Skills() {
         <p className="lede">
           Be honest rather than modest or generous. The village plans around real gaps, and learning
           a skill now is one of the best things anyone can do in Phase 0.
+        </p>
+        <p className="muted">
+          How many members the village needs in each, and which to learn first:{" "}
+          <Link href="/roadmap/skills">the skills matrix</Link>.
         </p>
       </header>
       <ActionForm action={saveSkills} submit="Save skills">
