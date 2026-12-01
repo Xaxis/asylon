@@ -3,9 +3,10 @@
 // sitemap, so a new page is checked once it is listed there; --only narrows to a few paths and works
 // with no sitemap. Each page must answer 200 (and a missing page 404), and is shot whole at 1440 and
 // at 390 px wide, light and dark. At neither width may anything scroll sideways, and at 390 px every
-// block keeps a side gutter. axe checks WCAG 2.2 A and AA; a serious or critical finding fails, as
-// does anything the Content-Security-Policy refuses, and any overflowing scroller with an opaque
-// background, which stalls the capture (tools/lib/scrollers.ts).
+// block keeps a side gutter. No heading may sit on the box it introduces, nor a section heading be
+// crammed under the box before it (tools/lib/spacing.ts). axe checks WCAG 2.2 A and AA; a serious
+// or critical finding fails, as does anything the Content-Security-Policy refuses, and any
+// overflowing scroller with an opaque background, which stalls the capture (tools/lib/scrollers.ts).
 //
 // A page is captured in segments of SEGMENT px, written <page>-<width>-<scheme>-<n>.png from the
 // top (one segment: no -<n>). A single full-page capture wraps under SwiftShader past 8,192 px.
@@ -22,6 +23,7 @@ import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS } from "../lib/chromium.ts";
 import { touchingEdges } from "../lib/gutter.ts";
 import { opaqueScrollers } from "../lib/scrollers.ts";
+import { crampedBlocks } from "../lib/spacing.ts";
 
 /** Tall enough to read a section, well under the 8,192 px at which a capture wraps. */
 const SEGMENT = 4000;
@@ -92,6 +94,9 @@ try {
         ]);
         if (width !== 390 && (wide ?? 0) > (window_ ?? width))
           problem(`${path} ${label} ${scheme} scrolls sideways (${wide} px in ${window_})`);
+        // Layout is the same in either scheme, so the rhythm is checked once per width.
+        if (scheme === "light")
+          for (const c of await page.evaluate(crampedBlocks)) problem(`${path} ${label}: ${c}`);
         if (width === 390) {
           widthAt390 = Math.max(
             widthAt390,

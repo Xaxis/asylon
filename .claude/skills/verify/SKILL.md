@@ -67,7 +67,8 @@ shows the build marker in the footer.
 
 - **Pages:** curl the route and grep the rendered text the recipe names, then
   `heavy node tools/site/shots.ts --url http://localhost:$P --only /route` for axe, sideways scroll at
-  390 px, and both themes. Look at the PNGs.
+  390 px, side gutters, cramped headings (`tools/lib/spacing.ts`), and both themes. Look at the PNGs:
+  the checks catch a heading sitting on its table, not a layout that is merely unbalanced.
 - **Client components** (Village calculator, Location explorer, receipt check): drive them in
   Playwright (`playwright-core` with `tools/lib/chromium.ts`); curl only sees the default render.
 - **API:** curl with the real method and headers (cron needs `Authorization: Bearer $CRON_SECRET`), then

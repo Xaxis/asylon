@@ -361,6 +361,9 @@ export function ThreatMatrix({
           </div>
         </div>
       </div>
+      <p className="tm-swipe" aria-hidden="true">
+        Swipe sideways along the scale, or read every threat in the table below.
+      </p>
       <figcaption className="tm-legend">
         <span className="label">What a village can do</span>
         {[3, 2, 1, 0].map((d) => (

@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 const LAYERS = [
   {
     name: "The land trust",
-    does: "Owns the land for good. A nonprofit whose board is split three ways, so no faction, creditor or buyer can take the land.",
-    link: "A 99-year ground lease",
+    does: "Holds the land for the village. A nonprofit whose board is split three ways, and whose rules bar a sale without a supermajority of members and trustees, so no faction, creditor or outside buyer can take it.",
+    link: "One ground lease, 99 years, renewing",
   },
   {
     name: "The village cooperative",
@@ -41,8 +41,21 @@ export default function CharterPage() {
         lede="Three layers, each with one job, and a charter all of them answer to. It is a first draft for discussion: it binds no one until a cooperative adopts it, after a lawyer in the place where the land lies has reviewed it."
       />
       <section className="section" aria-labelledby="structure">
-        <div className="wrap stack" style={{ "--stack": "1.5rem" } as React.CSSProperties}>
-          <h2 id="structure">The structure</h2>
+        <div className="wrap structure-grid">
+          <div className="prose">
+            <h2 id="structure">The structure</h2>
+            <p>
+              The land, the running of the village and the people each sit in a layer of their own,
+              with a written agreement between each layer and the next.
+            </p>
+            <p className="muted">
+              Beside all three sits the Register: every agreement as a plain text whose fingerprint
+              is sealed into a public, Bitcoin-anchored ledger, so anyone can prove what was agreed
+              and when. Money moves through Bitcoin contracts that each agreement names. See the{" "}
+              <Link href="/treasury">treasury</Link> and the{" "}
+              <Link href="/ledger">public ledger</Link>.
+            </p>
+          </div>
           <ol className="layers">
             {LAYERS.map((l) => (
               <li key={l.name}>
@@ -58,19 +71,12 @@ export default function CharterPage() {
               </li>
             ))}
           </ol>
-          <p className="muted narrow">
-            Beside all three sits the Register: every agreement as a plain text whose fingerprint is
-            sealed into a public, Bitcoin-anchored ledger, so anyone can prove what was agreed and
-            when. Money moves through Bitcoin contracts that each agreement names. See the{" "}
-            <Link href="/treasury">treasury</Link> and the <Link href="/ledger">public ledger</Link>
-            .
-          </p>
         </div>
       </section>
 
       {charter ? (
         <section className="section" aria-labelledby="text">
-          <div className="wrap">
+          <div className="wrap doc-title">
             <h2 id="text">The charter, draft {charter.version}</h2>
           </div>
           <DocReader doc={charter} />

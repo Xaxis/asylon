@@ -85,14 +85,14 @@ export default function ThreatsPage() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="all-threats">
+      <section className="section" aria-labelledby="all-threats">
         <div className="wrap">
           <h2 id="all-threats">Every threat</h2>
           <p className="muted">
             The same data as the chart, as a table. Select a threat for its evidence and sources.
           </p>
           {cats.map((c) => (
-            <div key={c} style={{ marginTop: "2rem" }}>
+            <div key={c} className="table-group">
               <h3 className="label" style={{ fontSize: "0.75rem" }}>
                 {categoryLabel(c)}
               </h3>

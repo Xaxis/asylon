@@ -27,7 +27,7 @@ a recipe covers an id that no longer exists.
 - An unreachable entry point is reported with its missing precondition. It is not
   counted as verified.
 - A page is proven by its rendered text and by `tools/site/shots.ts` (axe, no sideways
-  scroll at 390 px, both themes), not by a 200 alone.
+  scroll at 390 px, side gutters, no heading crammed against a box, both themes), not by a 200 alone.
 
 ## Areas
 

@@ -56,9 +56,13 @@ export default function ResearchPage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+      <section className="section" aria-labelledby="how-made">
+        <div className="wrap">
           <div className="grid split" style={{ gap: "2.5rem" }}>
             <div className="prose">
-              <h2>How it is made</h2>
+              <h2 id="how-made">How it is made</h2>
               <p>
                 Each field was researched on its own track, with its own sources, then checked
                 against the others. A source counts only if someone opened it; a number we could not
