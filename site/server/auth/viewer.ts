@@ -5,16 +5,18 @@
  */
 import "server-only";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { readCookie } from "./browser";
 import { COOKIE, findSession, type Session } from "./sessions";
-import { isSteward } from "./stewards";
+import { isAdmin, isSteward } from "./stewards";
 
 export interface Viewer {
   memberId: string;
   email: string;
   steward: boolean;
+  /** The founder (ADMIN_EMAIL), the only one who may open the admin panel. Always a steward too. */
+  admin: boolean;
   session: Session;
 }
 
@@ -22,7 +24,13 @@ async function fromToken(token: string | undefined): Promise<Viewer | undefined>
   const found = await findSession(token);
   if (!found) return undefined;
   const s = found.session;
-  return { memberId: s.memberId, email: s.email, steward: isSteward(s.email), session: s };
+  return {
+    memberId: s.memberId,
+    email: s.email,
+    steward: isSteward(s.email),
+    admin: isAdmin(s.email),
+    session: s,
+  };
 }
 
 export const getViewer = cache(async (): Promise<Viewer | undefined> => {
@@ -39,6 +47,17 @@ export async function requireViewer(): Promise<Viewer> {
 export async function requireSteward(): Promise<Viewer> {
   const v = await requireViewer();
   if (!v.steward) redirect("/members");
+  return v;
+}
+
+/**
+ * For every admin page and every admin action, checked on the server each time. Signed out, it
+ * sends the visitor to sign in like any members page; anyone but the admin gets "not found", so
+ * the panel's existence is not revealed.
+ */
+export async function requireAdmin(): Promise<Viewer> {
+  const v = await requireViewer();
+  if (!v.admin) notFound();
   return v;
 }
 

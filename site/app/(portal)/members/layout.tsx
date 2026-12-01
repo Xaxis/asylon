@@ -14,7 +14,7 @@ export default async function MembersLayout({ children }: { children: React.Reac
           <p className="portal-name">{member.display_name || member.email}</p>
           <p className="tag">{stageOf(member.stage).label}</p>
         </div>
-        <PortalNav steward={viewer.steward} />
+        <PortalNav steward={viewer.steward} admin={viewer.admin} />
         <form method="post" action="/api/auth/signout">
           <button type="submit" className="linkish">
             Sign out

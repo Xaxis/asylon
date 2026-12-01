@@ -85,7 +85,9 @@
       "reach": "GET http://localhost:4610/data/[file]",
       "area": "data",
       "tests": [
+        "site/test/lab.test.ts",
         "model/test/capacity.test.ts",
+        "model/test/household.test.ts",
         "model/test/parcel.test.ts"
       ]
     },
@@ -382,6 +384,14 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/account/page.tsx",
       "reach": "http://localhost:4610/members/account",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/admin",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/page.tsx",
+      "reach": "http://localhost:4610/members/admin",
       "area": "members",
       "tests": []
     },

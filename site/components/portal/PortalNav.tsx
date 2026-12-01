@@ -16,9 +16,13 @@ const ITEMS = [
   { href: "/members/account", label: "Account" },
 ];
 
-export function PortalNav({ steward }: { steward: boolean }) {
+export function PortalNav({ steward, admin }: { steward: boolean; admin: boolean }) {
   const path = usePathname();
-  const items = steward ? [...ITEMS, { href: "/members/stewards", label: "Stewards" }] : ITEMS;
+  const items = [
+    ...ITEMS,
+    ...(steward ? [{ href: "/members/stewards", label: "Stewards" }] : []),
+    ...(admin ? [{ href: "/members/admin", label: "Admin" }] : []),
+  ];
   return (
     <nav className="portal-nav" aria-label="Members">
       <ul>
