@@ -21,7 +21,7 @@ What anyone can read without signing in: the threats, the village and its costs,
 
 ## How to reach it
 
-- Nav (`components/Nav.tsx`, a client component): Threats, Location, Village, Roadmap, Charter, Treasury, Research, with the current section marked (`aria-current`: `page` on the page itself, `true` on a page inside it, so `/threats/x` marks Threats); a Join button beside Members from 720 px; below 1080 px the same links and Join in the phone menu, which closes on any navigation, on choosing the open page and on Escape. Footer for Join, Privacy, Phase 0 checklist, Decisions; the Research page's head links to Decisions.
+- Nav (`components/Nav.tsx`, a client component): Threats, Location, Village, Roadmap, Charter, Treasury, Research, with the current section marked (`aria-current`: `page` on the page itself, `true` on a page inside it, so `/threats/x` marks Threats); a Join button beside Members from 720 px; below 1080 px the same links and Join in the phone menu, which closes on any navigation, on choosing the open page and on Escape. Footer, under the headings "The plan" and "Taking part", for Join, Privacy, Phase 0 checklist, Decisions; the Research page's head links to Decisions.
 - URLs: `/`, `/threats`, `/threats/ai-labor-displacement`, `/village`, `/roadmap`, `/roadmap/phase-0`, `/charter`, `/charter/code-of-conduct`, `/research`, `/research/site-redteam`, `/research/village`, `/decisions`, `/join`, `/privacy`, `/data/threats.json`.
 
 ## How to check it
