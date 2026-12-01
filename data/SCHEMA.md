@@ -360,6 +360,29 @@ beside them.
 regional inputs (`REGIONAL_INPUTS` in `model/src/capacity.ts`) the region has `measured` for itself
 and those where the general value is `standing_in`; pages that show a cost say which stand in.
 
+## The founder's settings: `asylon.settings_versions`
+
+Not a file: rows in the database (migration `site/db/migrations/0006_settings.sql`), set from
+`/members/admin/settings`. Append-only: each save is a new row (`key`, `value` jsonb, `reason`,
+`set_at`, `set_by` member id, `set_by_role`), the latest row per key is in force, and a null
+`value` puts the key back to its published default. Each save also writes an audit row and a
+`setting` ledger entry (key, version, sha256 of the canonical value and of the reason; no address).
+`site/lib/settings.ts` parses every value at the edge and when read back; a row it refuses is not in
+force. The keys:
+
+- `location.ranking`: the `LocationSettings` of `model/src/choose.ts`, holding only what differs
+  from the published ranking: `rule` (`"protection"` or `"balanced"`), `floors` (any of
+  `residency`, `foreign_land`, `density_legal`, whole numbers 0 to 10), `balance` (0.2 to 0.8 in
+  steps of 0.05), `gate` (false), `severityStep` (`SEVERITY_STEP_CHOICES`), `unknownP`
+  (`UNKNOWN_P_CHOICES`), `equalResilience` (true), `scale` (criterion id to a multiplier, 0 to 3 in
+  steps of 0.25) and `exclude` (region ids). Regions in at least three countries must stay open.
+- `location.pin`: `{primary, backups: [id, id], reason}`, three different scored regions; the
+  reason is shown on the public pages.
+- `plan.people`: a whole number from 10 to 100, in place of `plan_people` above.
+
+No page types a setting: each reads it through `readSettings()` (`site/server/settings.ts`) and says
+whose choice it is beside the research's.
+
 ## Parcel facts: `data/derived/parcel-facts.json`
 
 Written by `scripts/geo-parcel.ts`, per region, with the region's own `sources`. In the United

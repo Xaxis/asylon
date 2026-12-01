@@ -255,7 +255,7 @@ try {
   const sub = admin.page.getByRole("navigation", { name: "Admin" });
   check(
     (await sub.getByRole("link").allTextContents()).join(",") ===
-      "Overview,Documents,Stewards,Members,Audit",
+      "Overview,Documents,Stewards,Members,Settings,Audit",
     "the admin's own navigation lists every section",
   );
 
@@ -281,6 +281,7 @@ try {
     "/members/admin",
     "/members/admin/documents",
     "/members/admin/audit",
+    "/members/admin/settings",
     `/members/admin/members/${member.id}`,
   ])
     check(await looksMissing(plain, path), `a plain member gets the ordinary 404 at ${path}`);
@@ -552,6 +553,7 @@ try {
     ["/members/admin/documents", "admin-documents"],
     ["/members/admin/stewards", "admin-stewards"],
     ["/members/admin/members", "admin-members"],
+    ["/members/admin/settings", "admin-settings"],
     [`/members/admin/members/${plain.id}`, "admin-member"],
     ["/members/admin/audit", "admin-audit"],
   ] as const)

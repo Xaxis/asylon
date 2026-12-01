@@ -101,7 +101,10 @@
       "reach": "GET http://localhost:4610/data/[file]",
       "area": "data",
       "tests": [
+        "site/test/heartbeat.test.ts",
         "site/test/lab.test.ts",
+        "site/test/pick.test.ts",
+        "site/test/settings.test.ts",
         "model/test/capacity.test.ts",
         "model/test/choose.test.ts",
         "model/test/household.test.ts",
@@ -307,6 +310,14 @@
       "tests": []
     },
     {
+      "id": "cli:settings-e2e",
+      "kind": "cli",
+      "entry": "tools/site/settings.ts",
+      "reach": "node --env-file=.env tools/site/settings.ts",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "cli:shots",
       "kind": "cli",
       "entry": "tools/site/shots.ts",
@@ -507,6 +518,14 @@
       "tests": []
     },
     {
+      "id": "page:/members/admin/settings",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/settings/page.tsx",
+      "reach": "http://localhost:4610/members/admin/settings",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "page:/members/admin/stewards",
       "kind": "page",
       "entry": "site/app/(portal)/members/admin/stewards/page.tsx",
@@ -635,6 +654,7 @@
       "reach": "http://localhost:4610/research",
       "area": "research",
       "tests": [
+        "site/test/pick.test.ts",
         "site/test/proposals.test.ts"
       ]
     },
@@ -645,6 +665,7 @@
       "reach": "http://localhost:4610/research/[...slug]",
       "area": "research",
       "tests": [
+        "site/test/pick.test.ts",
         "site/test/proposals.test.ts"
       ]
     },
@@ -695,6 +716,7 @@
       "reach": "http://localhost:4610/threats",
       "area": "threats",
       "tests": [
+        "site/test/pick.test.ts",
         "model/test/choose.test.ts"
       ]
     },
@@ -705,6 +727,7 @@
       "reach": "http://localhost:4610/threats/[id]",
       "area": "threats",
       "tests": [
+        "site/test/pick.test.ts",
         "model/test/choose.test.ts"
       ]
     },

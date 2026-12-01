@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CitedText } from "@/components/Cites";
 import { PageHead } from "@/components/PageHead";
+import { SettingsNotice } from "@/components/SettingsNotice";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
+import { choice } from "@/lib/choice";
 import { citedKeys } from "@/lib/cite";
 import { evidence, regionResearch } from "@/lib/evidence";
 import { GROUPS, locatorView, siteData } from "@/lib/location";
+import { readSettings } from "@/server/settings";
 
 export const dynamicParams = false;
 
@@ -39,6 +42,17 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
   const r = await find(params);
   if (!r) notFound();
   const data = siteData();
+  const ch = choice(await readSettings());
+  const role = ch.regions.find((c) => c.id === r.id)?.role;
+  // The research's own role for the region, said apart only when the founder's settings differ.
+  const research =
+    ch.how === "published"
+      ? undefined
+      : r.id === ch.published.primary
+        ? "The research's choice"
+        : ch.published.backups.includes(r.id)
+          ? "A backup in the research's choice"
+          : undefined;
   const ev = evidence(r);
   const site = regionResearch(r.id);
   const view = locatorView(r);
@@ -56,7 +70,26 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
         eyebrow={`Location · ${GROUPS[r.group] ?? r.group}`}
         title={r.name}
         lede={r.why_considered}
-      />
+      >
+        {role || research ? (
+          <>
+            <p className="head-tags">
+              {role ? (
+                <Link className="tag" href="/location#choice">
+                  {role === "primary" ? "Chosen" : "Backup"}
+                  {ch.how === "pin" ? " by the founder" : ""}
+                </Link>
+              ) : null}
+              {research ? (
+                <Link className="tag quiet" href="/location#choice">
+                  {research}
+                </Link>
+              ) : null}
+            </p>
+            <SettingsNotice c={ch} />
+          </>
+        ) : null}
+      </PageHead>
       <section className="section">
         <div className="wrap stack" style={{ "--stack": "3rem" } as React.CSSProperties}>
           <div className="region-top">

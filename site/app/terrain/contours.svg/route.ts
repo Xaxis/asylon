@@ -4,18 +4,22 @@ import { contours } from "d3-contour";
 import { geoPath } from "d3-geo";
 import { choice } from "@/lib/choice";
 import { ROOT } from "@/lib/repo";
+import { ground } from "@/lib/terrain";
+import { readSettings } from "@/server/settings";
 
 // Built once and served as a file: contour lines of the real ground the home page's village stands
-// on, the primary region's square (scripts/geo-terrain.ts), drawn faintly behind each page's heading.
+// on, the chosen primary region's square (scripts/geo-terrain.ts), or the research's choice's where
+// the chosen region has none, drawn faintly behind each page's heading. A saved setting regenerates it.
 export const dynamic = "force-static";
 
 const STEP_DM = 60; // a line every 6 m of height
 const INDEX_EVERY = 5; // every fifth line drawn heavier, as on a topographic map
 
-export function GET() {
+export async function GET() {
   const dir = path.join(ROOT, "site", "public", "terrain");
-  const id = choice().regions[0]?.id;
-  if (!id) throw new Error("no primary region");
+  const c = choice(await readSettings());
+  const chosen = c.regions[0]?.id;
+  const id = chosen && ground(chosen) ? chosen : c.published.primary;
   const meta = JSON.parse(readFileSync(path.join(dir, `${id}.json`), "utf8")) as { n: number };
   const bin = readFileSync(path.join(dir, `${id}.bin`));
   const n = meta.n;
@@ -49,6 +53,6 @@ export function GET() {
     .join("");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${m} ${m}" preserveAspectRatio="xMidYMid slice"><style>path{fill:none;stroke:#000;stroke-width:1;vector-effect:non-scaling-stroke}.i{stroke-width:2}</style>${paths}</svg>`;
   return new Response(svg, {
-    headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" },
+    headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=3600" },
   });
 }

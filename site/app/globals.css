@@ -3085,6 +3085,20 @@ tr.is-withdrawn td:last-child {
   font-size: var(--step--1);
   color: var(--ink-3);
 }
+/* The founder's settings, when any are in force, said under the credit. */
+.hero-credit p + p {
+  margin-top: 0.5rem;
+}
+/* A region's role in the choice, at the head of its page. */
+.head-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+.head-tags a.tag {
+  text-decoration: none;
+}
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));

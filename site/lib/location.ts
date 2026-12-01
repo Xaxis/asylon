@@ -65,8 +65,8 @@ export interface SiteData {
 
 let cache: SiteData | undefined;
 /** Every region for the 3D globe, with the chosen one and its backups marked. */
-export function globeRegions(): GlobeRegion[] {
-  const { regions, choice } = siteData();
+export function globeRegions(choice: { primary: string; backups: string[] }): GlobeRegion[] {
+  const { regions } = siteData();
   return regions.map((r) => ({
     id: r.id,
     name: r.name,

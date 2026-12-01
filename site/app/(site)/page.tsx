@@ -2,15 +2,17 @@ import Link from "next/link";
 import { GlobeCanvas } from "@/components/GlobeCanvas";
 import { HomeCost } from "@/components/HomeCost";
 import { SealDiagram } from "@/components/SealDiagram";
+import { SettingsNotice } from "@/components/SettingsNotice";
 import { VillageCanvas } from "@/components/VillageCanvas";
 import { LevelBar, LevelLegend } from "@/components/VillageLevels";
-import { choice } from "@/lib/choice";
+import { choice, headline } from "@/lib/choice";
 import { GROUPS, globeRegions, siteData } from "@/lib/location";
 import { villageSizes } from "@/lib/parcel";
 import { roadmap } from "@/lib/roadmap";
 import { SITE } from "@/lib/site";
 import { ground } from "@/lib/terrain";
 import { DEFENSIBILITY, threats } from "@/lib/threats";
+import { readSettings } from "@/server/settings";
 
 const QUESTIONS = [
   {
@@ -43,7 +45,7 @@ const QUESTIONS = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
   const all = threats();
   const data = siteData();
   const levels = [3, 2, 1, 0].map((level) => ({
@@ -52,13 +54,16 @@ export default function Home() {
     tag: DEFENSIBILITY[level]?.tag ?? "",
     n: all.filter((t) => t.defensibility.level === level).length,
   }));
-  const plan = choice();
+  const plan = choice(await readSettings());
   const chosen = plan.regions;
   const primary = chosen.find((c) => c.role === "primary");
   const backups = chosen.filter((c) => c.role === "backup");
+  const abroad = backups.every((b) => b.region.country !== primary?.region.country);
   const countries = new Set(data.regions.map((r) => r.country)).size;
-  const village = villageSizes(plan.people);
-  const land = chosen[0] ? ground(chosen[0].id) : null;
+  const village = primary ? villageSizes(plan.people, primary.id) : null;
+  // The village stands on the chosen region's ground where one was built, else the research's.
+  const own = primary ? ground(primary.id) : null;
+  const land = own ?? ground(plan.published.primary);
   // The sizes the roadmap builds to, in order: 10, then 30, then 100.
   const sizes = [
     ...new Set(
@@ -105,8 +110,15 @@ export default function Home() {
               Real ground: {land.place}, from <a href={land.source.url}>{land.source.label}</a>
               {land.attribution ? ` (${land.attribution})` : ""}. The village is drawn to the plan
               for {plan.people}: {village.households} homes, the solar rows and the fields.{" "}
+              {!own && primary ? (
+                <>
+                  No ground has been built for the {primary.region.name} yet, so the village stands
+                  on the {plan.names[plan.published.primary]}&apos;s.{" "}
+                </>
+              ) : null}
               <Link href="/location/parcel">What a parcel needs</Link>
             </p>
+            <SettingsNotice c={plan} people className="" />
           </div>
         ) : null}
       </section>
@@ -120,9 +132,12 @@ export default function Home() {
                   <span className="answer-q">Where</span>
                   <span className="answer-a">{primary.region.name}</span>
                   <span className="answer-note">
-                    The safest of the {data.regions.filter((r) => r.reaches).length} regions, of{" "}
-                    {data.regions.length} scored, that every founding household can reach, with{" "}
-                    {backups.length} backups in other countries.{" "}
+                    {plan.how === "published"
+                      ? `The safest of the ${plan.reachable} regions, of ${plan.scored} scored, that every founding household can reach`
+                      : plan.how === "pin"
+                        ? `Chosen by the founder, from the ${plan.scored} regions scored`
+                        : `The rule's pick under the founder's weighting, from the ${plan.scored} regions scored`}
+                    , with {backups.length} backups{abroad ? " in other countries" : ""}.{" "}
                     <span className="answer-go">Why there</span>
                   </span>
                 </Link>
@@ -140,7 +155,7 @@ export default function Home() {
                 </Link>
               </li>
             ) : null}
-            <HomeCost />
+            <HomeCost c={plan} />
             <li>
               <Link className="answer" href="/roadmap/phase-0">
                 <span className="answer-q">When to start</span>
@@ -219,7 +234,10 @@ export default function Home() {
       <section className="section where-band" aria-labelledby="where">
         <div className="wrap where-grid">
           <GlobeCanvas
-            regions={globeRegions()}
+            regions={globeRegions({
+              primary: primary?.id ?? plan.published.primary,
+              backups: backups.map((b) => b.id),
+            })}
             label={`A globe of the ${data.regions.length} scored regions; the chosen region and its two backups are highlighted.`}
           />
           <div className="stack stack-5">
@@ -243,15 +261,15 @@ export default function Home() {
                       {c.role === "primary" ? "Chosen" : "Backup"} · {GROUPS[c.region.group]}
                     </p>
                     <h3>{c.region.name}</h3>
-                    <p>{c.headline}</p>
+                    <p>{headline(c)}</p>
                     <p className="muted">
-                      Protection {c.region.resilience.toFixed(1)} · practicality{" "}
-                      {c.region.feasibility.toFixed(1)}
+                      Protection {c.resilience.toFixed(1)} · practicality {c.feasibility.toFixed(1)}
                     </p>
                   </Link>
                 </li>
               ))}
             </ol>
+            <SettingsNotice c={plan} />
             <p>
               <Link href="/location#choice">
                 Why these, what argues against them, and what a parcel needs

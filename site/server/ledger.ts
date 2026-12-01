@@ -15,10 +15,10 @@ import type { Sql } from "./sql";
 
 /**
  * The public ledger. Every event that matters (a signed agreement, a proven key, a pledge made or
- * withdrawn, a stage change, a steward appointed or removed, a published document) becomes an entry: its record, a private salt,
- * and the leaf hash of the two. Once a day the open entries are sealed into a batch, the batch's
- * Merkle root is sent to the OpenTimestamps calendars, and a few hours later the calendars' proofs
- * reach a Bitcoin block. A member's receipt (record, salt, Merkle path, root, proof) lets anyone
+ * withdrawn, a stage change, a steward appointed or removed, a published document, a setting the
+ * founder saved) becomes an entry: its record, a private salt, and the leaf hash of the two. Once a
+ * day the open entries are sealed into a batch, the batch's Merkle root is sent to the
+ * OpenTimestamps calendars, and a few hours later the calendars' proofs reach a Bitcoin block. A member's receipt (record, salt, Merkle path, root, proof) lets anyone
  * check, without trusting Asylon, that the record existed in that form by that block.
  *
  * ledger_batches.ots holds { proof: base64 of the merged timestamp of the root, calendars: [...] }.
@@ -43,7 +43,8 @@ export type EntryKind =
   | "pledge_withdrawn"
   | "stage"
   | "steward"
-  | "document";
+  | "document"
+  | "setting";
 
 /**
  * Records hold only strings, integers, booleans and nulls, so they survive jsonb unchanged and

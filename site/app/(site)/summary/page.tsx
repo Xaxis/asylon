@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cites } from "@/components/Cites";
+import { CitedText, Cites } from "@/components/Cites";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
-import { choice } from "@/lib/choice";
+import { SettingsNotice } from "@/components/SettingsNotice";
+import { choice, headline } from "@/lib/choice";
 import { usd } from "@/lib/format";
 import { householdTotal, moneyPath, scf } from "@/lib/money";
 import { roadmap } from "@/lib/roadmap";
 import { inSentence, listText, numberWord } from "@/lib/text";
 import { threats } from "@/lib/threats";
+import { readSettings } from "@/server/settings";
 
 export const metadata: Metadata = {
   title: "The plan on one page",
@@ -23,10 +25,13 @@ const times = (a: number, b: number) =>
  * The owner's summary the brief asks for, kept current: every place, figure and step is read from
  * the same data and model as the pages it links to, so it cannot drift from them.
  */
-export default function SummaryPage() {
-  const c = choice();
+export default async function SummaryPage() {
+  const c = choice(await readSettings());
   const [primary, ...backups] = c.regions;
   if (!primary) throw new Error("data/site-choice.json names no primary region");
+  const w = primary.writeUp;
+  const firstAgainst = w?.against[0];
+  const acres = primary.land ? Math.round(primary.land.plant.value).toLocaleString("en-US") : null;
   const m = moneyPath();
   const total = householdTotal(m);
   const median = scf("scf_median_net_worth_usd");
@@ -51,21 +56,51 @@ export default function SummaryPage() {
               <strong>
                 {primary.region.name}, {primary.region.country}.
               </strong>{" "}
-              {primary.headline} It is the safest of the {c.reachable} regions where members of any
-              nationality can live and own land and a village is lawful, in the top five on
-              protection under {primary.topFive} of the {c.variants} ways of weighing it.
+              {headline(primary)}{" "}
+              {c.how === "published" ? (
+                <>
+                  It is the safest of the {c.reachable} regions where members of any nationality can
+                  live and own land and a village is lawful, in the top five on protection under{" "}
+                  {primary.topFive} of the {c.variants} ways of weighing it.
+                </>
+              ) : c.how === "ranking" ? (
+                <>
+                  The rule picks it under the founder&apos;s weighting: in the top five under{" "}
+                  {primary.topFive} of the {c.variants} ways of weighing, varied from that
+                  weighting.
+                </>
+              ) : (
+                <>It is the founder&apos;s own choice, not the rule&apos;s.</>
+              )}
             </p>
+            <SettingsNotice c={c} />
             <ul>
-              {primary.why.slice(0, 3).map((w) => (
-                <li key={w.text}>
-                  {w.text}
-                  <Cites keys={w.sources} />
-                </li>
-              ))}
+              {w
+                ? w.why.slice(0, 3).map((x) => (
+                    <li key={x.text}>
+                      {x.text}
+                      <Cites keys={x.sources} />
+                    </li>
+                  ))
+                : primary.region.strengths.slice(0, 3).map((x) => (
+                    <li key={x}>
+                      <CitedText text={x} />
+                    </li>
+                  ))}
             </ul>
+            {acres ? (
+              <p data-plan-people={c.people}>
+                For the planned village of {c.people}, the capacity model puts the land at about{" "}
+                {acres} acres on a mostly plant diet.
+              </p>
+            ) : null}
+            <SettingsNotice c={c} choice={false} people />
             <p>
-              Two backups, each named for a way the first choice could fail and each in another
-              country, so that they do not fail for the same reasons:
+              {c.how === "published"
+                ? "Two backups, each named for a way the first choice could fail and each in another country, so that they do not fail for the same reasons:"
+                : backups.every((b) => b.region.country !== primary.region.country)
+                  ? "Two backups, each in another country, so that they do not fail for the same national reasons:"
+                  : "Two backups:"}
             </p>
             <ul>
               {backups.map((b) => (
@@ -73,7 +108,7 @@ export default function SummaryPage() {
                   <strong>
                     {b.region.name}, {b.region.country}.
                   </strong>{" "}
-                  {b.headline}
+                  {headline(b)}
                 </li>
               ))}
             </ul>
@@ -148,10 +183,17 @@ export default function SummaryPage() {
             </p>
             <h3>3. What no parcel fixes</h3>
             <p>
-              <strong>{primary.region.name}.</strong> {primary.against[0]?.text}
-              <Cites keys={primary.against[0]?.sources ?? []} /> Of the {all.length} threats
-              studied, {numberWord(beyond.length)} would be a global catastrophe or worse that a
-              village cannot change for its members:{" "}
+              <strong>{primary.region.name}.</strong>{" "}
+              {firstAgainst ? (
+                <>
+                  {firstAgainst.text}
+                  <Cites keys={firstAgainst.sources} />
+                </>
+              ) : primary.region.weaknesses[0] ? (
+                <CitedText text={primary.region.weaknesses[0]} />
+              ) : null}{" "}
+              Of the {all.length} threats studied, {numberWord(beyond.length)} would be a global
+              catastrophe or worse that a village cannot change for its members:{" "}
               {listText(beyond.map((t) => inSentence(t.name)))}. The plan answers with backups
               abroad, chosen to fail for different reasons, and by saying plainly, threat by threat,
               what a village can defend, can only soften, and cannot touch.{" "}
@@ -175,12 +217,21 @@ export default function SummaryPage() {
                 <li key={step}>{step}.</li>
               ))}
             </ol>
-            <p>Then, before an offer on land in {primary.region.name}:</p>
-            <ol>
-              {primary.next.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
+            {w?.next.length ? (
+              <>
+                <p>Then, before an offer on land in {primary.region.name}:</p>
+                <ol>
+                  {w.next.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </>
+            ) : (
+              <p>
+                What to check before an offer on land in {primary.region.name} comes with its full
+                write-up, which is not done yet.
+              </p>
+            )}
             <p>
               <Link href="/roadmap">The whole roadmap</Link> ·{" "}
               <Link href="/decisions">Every decision, with its strongest alternative</Link>
