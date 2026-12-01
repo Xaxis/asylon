@@ -278,15 +278,9 @@ async function contextOf(who: Who): Promise<BrowserContext> {
       if (!reloads(m)) ws.send(m);
     });
   });
-  await ctx.addCookies(
-    [...who.jar].map(([name, value]) => ({
-      name,
-      value,
-      url: ORIGIN,
-      secure: true,
-      sameSite: "Lax" as const,
-    })),
-  );
+  // The session's cookies go as a header: Chrome will not take a __Host- cookie for plain http
+  // through the protocol, though it keeps the one the server sets.
+  await ctx.setExtraHTTPHeaders({ cookie: cookieHeader(who.jar) });
   return ctx;
 }
 
@@ -613,6 +607,10 @@ try {
 } finally {
   await browser?.close();
   if (made.length) await db.query("delete from asylon.proposals where id = any($1)", [made]);
+  // This run's tokens, if it stopped before the accounts were deleted.
+  await db.query("delete from asylon.access_tokens where name = any($1)", [
+    [`proof ${stamp}`, `proof admin ${stamp}`],
+  ]);
   await db.query("delete from asylon.members where email = $1", [MEMBER]);
   await db.end();
 }
