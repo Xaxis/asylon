@@ -244,6 +244,136 @@ for (const file of walk(join(ROOT, "data/inputs"), ".json")) {
   }
 }
 
+// Phase 0 -----------------------------------------------------------------------------------------
+
+{
+  const where = "data/phase0.json";
+  // biome-ignore lint/suspicious/noExplicitAny: this is the code that checks the shape
+  const p = (readJson(join(ROOT, where)) ?? {}) as Record<string, any>;
+  // The target's days are checked with /join's rule, below; here, what grounds them.
+  const t = p.target ?? {};
+  if (!text(t.why)) fail(where, "target has no why");
+  if (!text(p.note)) fail(where, "no note");
+  // The target, {start} and {goal}, may be filled into any text; the guidance may also name an
+  // input by id, {id}, whose value the page prints, so a sourced number is read from data/inputs
+  // rather than typed.
+  if (inputIds.has("start") || inputIds.has("goal"))
+    fail(where, "an input named start or goal would be read as the target");
+  const tokens = (w: string, s: unknown, inputsToo = false) => {
+    for (const m of String(s).matchAll(/\{([^}]*)\}/g)) {
+      const id = m[1] as string;
+      if (id === "start" || id === "goal") continue;
+      if (inputsToo && inputIds.has(id)) continue;
+      fail(w, `unknown placeholder {${id}}`);
+    }
+  };
+  // [@key] citations in the page's text.
+  const cites = (w: string, s: unknown) => {
+    for (const m of String(s).matchAll(/\[(@[^\]]+)\]/g))
+      for (const part of (m[1] as string).split(";")) {
+        const key = /@([a-z0-9][a-z0-9_-]*)/.exec(part.trim())?.[1];
+        if (!key) continue;
+        cited.add(key);
+        if (!sources.has(key)) fail(w, `unknown source @${key}`);
+      }
+  };
+  tokens(where, p.note);
+  tokens(where, t.why, true);
+  cites(where, t.why);
+  // The target's days are a choice other pages state, so it names the sources that ground it,
+  // and its why cites each of them.
+  const grounds = Array.isArray(t.sources) ? (t.sources as unknown[]) : [];
+  if (!grounds.length) fail(where, "target names no sources");
+  for (const k of grounds)
+    if (!sources.has(String(k))) fail(where, `target source ${String(k)} is unknown`);
+    else if (!String(t.why).includes(`@${String(k)}`))
+      fail(where, `target source ${String(k)} is not cited in its why`);
+  const guides = new Set<string>();
+  for (const g of p.household ?? []) {
+    const w = `${where} household ${g.id}`;
+    if (!/^[a-z][a-z0-9-]*$/.test(String(g.id)) || guides.has(g.id))
+      fail(w, "missing or duplicate id");
+    guides.add(g.id);
+    if (!text(g.title)) fail(w, "no title");
+    if (!Array.isArray(g.text) || !g.text.length || !g.text.every(text))
+      fail(w, "text must be paragraphs");
+    for (const s of g.text ?? []) {
+      tokens(w, s, true);
+      cites(w, s);
+    }
+    for (const l of g.links ?? [])
+      if (
+        !text(l.label) ||
+        !/^\/[a-z0-9/#-]*$/.test(String(l.href)) ||
+        /^\/(members|signin)/.test(l.href)
+      )
+        fail(w, `link ${String(l.href)} must be a public page of the site`);
+  }
+  const WHEN = new Set(["month", "quarter", "year"]);
+  const DAYS = new Set(["start", "goal", "rest"]);
+  const itemIds = new Set<string>();
+  for (const g of p.groups ?? []) {
+    if (!text(g.id) || !text(g.label))
+      fail(`${where} ${String(g.id)}`, "a group needs an id and a label");
+    tokens(`${where} ${g.id}`, g.label);
+    for (const it of g.items ?? []) {
+      const w = `${where} ${it.id}`;
+      if (!/^[a-z][a-z0-9-]*$/.test(String(it.id)) || itemIds.has(it.id))
+        fail(w, "missing or duplicate id");
+      itemIds.add(it.id);
+      for (const f of ["label", "why"]) {
+        if (!text(it[f])) fail(w, `no ${f}`);
+        tokens(w, it[f]);
+      }
+      cites(w, it.why);
+      if (!WHEN.has(it.when)) fail(w, `when ${String(it.when)} is not month, quarter or year`);
+      if (it.guide !== undefined && !guides.has(it.guide))
+        fail(w, `no household section ${it.guide}`);
+      if (
+        it.link !== undefined &&
+        (!/^\/[a-z0-9/-]*$/.test(String(it.link)) || /^\/(members|signin)/.test(it.link))
+      )
+        fail(w, `link ${String(it.link)} must be a public page of the site`);
+      if (it.optional !== undefined && !text(it.optional))
+        fail(w, "optional must say who needs it");
+      const lines = it.lines ?? [];
+      if (it.no_cost === true) {
+        if (lines.length) fail(w, "no_cost, yet it lists things to buy");
+      } else if (!Array.isArray(lines) || !lines.length) fail(w, "needs lines, or no_cost");
+      const input = (id: unknown, what: string) => {
+        if (typeof id !== "string" || !inputIds.has(id))
+          fail(w, `${what} ${String(id)} is not an input`);
+      };
+      for (const l of lines) {
+        const lw = `${w} "${String(l.what)}"`;
+        if (!text(l.what) || !text(l.unit)) fail(lw, "needs what and unit");
+        if (l.per !== "person" && l.per !== "household")
+          fail(lw, "per must be person or household");
+        // A literal amount is a count the plan chooses (one filter a household); a measured or
+        // priced amount is an input.
+        if (typeof l.amount === "number") {
+          if (!(Number.isInteger(l.amount) && l.amount > 0))
+            fail(lw, "a literal amount must be a whole count");
+        } else input(l.amount, "amount");
+        if (l.days !== undefined && !DAYS.has(l.days)) fail(lw, `days ${String(l.days)}`);
+        if (l.yearly !== undefined && (l.yearly !== true || l.days === undefined))
+          fail(lw, "yearly needs days");
+        if (l.pack !== undefined) input(l.pack, "pack");
+        const how = ["price", "rate", "unpriced"].filter((k) => l[k] !== undefined);
+        if (how.length !== 1) fail(lw, "needs exactly one of price, rate or unpriced");
+        if (l.price !== undefined) input(l.price, "price");
+        if (l.rate !== undefined) input(l.rate, "rate");
+        if (l.unpriced !== undefined && !text(l.unpriced)) fail(lw, "unpriced must say why");
+      }
+    }
+  }
+  for (const g of guides)
+    if (
+      ![...(p.groups ?? [])].some((gr) => gr.items?.some((i: { guide?: string }) => i.guide === g))
+    )
+      fail(`${where} household ${g}`, "no item points at it");
+}
+
 // Decisions ---------------------------------------------------------------------------------------
 
 const AREAS = new Set(["place", "law", "money", "systems", "plan"]);
@@ -389,6 +519,90 @@ if (order.some((i) => i < 0) || order.some((i, k) => k > 0 && i < (order[k - 1] 
   fail("data/money.json", `steps must include, in this order: ${ORDER.join(", ")}`);
 for (const t of money?.terms ?? [])
   if (!text(t.term) || !text(t.means)) fail("data/money.json terms", "a term needs its meaning");
+
+// Skills matrix -----------------------------------------------------------------------------------
+// data/skills.json is the catalog; data/derived/skills.json is what scripts/build-skills.ts made of
+// it (model/src/skills.ts). Every skill has one row with a cell for each plan size, a count that is a
+// whole number or null, a basis the page can explain and a phase on the roadmap; every source a row
+// names exists.
+
+{
+  type Skill = {
+    id?: unknown;
+    label?: unknown;
+    why?: unknown;
+    phase?: unknown;
+    phase_why?: unknown;
+  };
+  type Group = Skill & { skills?: (Skill & { not_counted?: unknown })[] };
+  const roadmapPhases = new Set(
+    ((readJson(join(ROOT, "data/roadmap.json")) as { phases?: { id: string }[] }).phases ?? []).map(
+      (p) => p.id,
+    ),
+  );
+  const catalog = readJson(join(ROOT, "data/skills.json")) as {
+    not_counted?: unknown;
+    groups?: Group[];
+  };
+  const order: string[] = [];
+  if (!text(catalog.not_counted)) fail("data/skills.json", "no general not_counted reason");
+  for (const g of catalog.groups ?? []) {
+    const where = `data/skills.json ${String(g.id)}`;
+    if (!text(g.id) || !text(g.label)) fail(where, "a group needs an id and a label");
+    if (!roadmapPhases.has(String(g.phase)) || !text(g.phase_why))
+      fail(where, "a group needs a roadmap phase and why");
+    for (const s of g.skills ?? []) {
+      const at = `data/skills.json ${String(s.id)}`;
+      if (!text(s.id) || !text(s.label) || !text(s.why)) fail(at, "a skill needs id, label, why");
+      if (order.includes(String(s.id))) fail(at, "duplicate skill id");
+      order.push(String(s.id));
+      if (s.phase !== undefined && (!roadmapPhases.has(String(s.phase)) || !text(s.phase_why)))
+        fail(at, "a skill's own phase must be on the roadmap and say why");
+      if (s.not_counted !== undefined && !text(s.not_counted)) fail(at, "empty not_counted");
+    }
+  }
+  const derived = join(ROOT, "data/derived/skills.json");
+  const where = "data/derived/skills.json";
+  if (!existsSync(derived)) fail(where, "missing; run node scripts/build-skills.ts");
+  else {
+    const d = readJson(derived) as {
+      sizes?: number[];
+      rows?: {
+        id: string;
+        basis: string;
+        level: unknown;
+        text: unknown;
+        phase: unknown;
+        phase_why: unknown;
+        sources?: string[];
+        cells?: { people: number; count: unknown; low: unknown; high: unknown }[];
+      }[];
+    };
+    const rows = d.rows ?? [];
+    if (rows.map((r) => r.id).join() !== order.join())
+      fail(where, "rows do not match data/skills.json; rerun node scripts/build-skills.ts");
+    const BASES = new Set(["plan", "labour", "law", "not-counted"]);
+    const whole = (v: unknown) => v === null || (Number.isInteger(v) && (v as number) >= 0);
+    for (const r of rows) {
+      const at = `${where} ${r.id}`;
+      if (!BASES.has(r.basis)) fail(at, `basis ${r.basis}`);
+      if (!text(r.text)) fail(at, "no text saying where the number comes from");
+      if (!roadmapPhases.has(String(r.phase)) || !text(r.phase_why)) fail(at, "phase");
+      const cells = r.cells ?? [];
+      if (cells.map((c) => c.people).join() !== (d.sizes ?? []).join())
+        fail(at, "needs one cell for each plan size");
+      for (const c of cells)
+        if (!whole(c.count) || !whole(c.low) || !whole(c.high))
+          fail(at, `the count at ${c.people} is not a whole number or null`);
+      if (r.basis === "not-counted") {
+        if (r.level !== null || cells.some((c) => c.count !== null))
+          fail(at, "not counted, yet has a level or a count");
+      } else if (!(r.level === 2 || r.level === 3) || cells.every((c) => c.count === null))
+        fail(at, "counted, yet has no level or no count at any size");
+      for (const k of r.sources ?? []) if (!sources.has(k)) fail(at, `unknown source ${k}`);
+    }
+  }
+}
 
 // -------------------------------------------------------------------------------------------------
 

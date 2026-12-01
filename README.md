@@ -4,7 +4,9 @@ An open research program, and the site that presents it, for a self-sustaining v
 people built to be as safe as practical from the realistic end games of advanced AI, from
 pandemics and from large-scale destruction. A village, not a bunker.
 
-Site: [asylon.space](https://asylon.space)
+Site: [asylon.space](https://asylon.space). The plan on one page, the summary the brief asks for
+(where, why, the top three risks and what to decide next, kept current from the data):
+[asylon.space/summary](https://asylon.space/summary).
 
 ## What is here
 

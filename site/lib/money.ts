@@ -111,3 +111,26 @@ export function moneyPath(): MoneyPath {
   };
   return cached;
 }
+
+/**
+ * What a founding household in the first homes pays in all: its part of the founding fund and the
+ * land, and its share of the build, for the largest circle and then the smallest (so most founders
+ * give the lower figure). Null if the model left any of the three unpriced.
+ */
+export function householdTotal(m: MoneyPath = moneyPath()): [number, number] | null {
+  const parts = (["founding_fund", "land", "build_first"] as const).map((id) => m.figures[id]);
+  if (parts.some((f) => !f)) return null;
+  return [
+    parts.reduce((a, f) => a + (f?.most.value ?? 0), 0),
+    parts.reduce((a, f) => a + (f?.fewest.value ?? 0), 0),
+  ];
+}
+
+/** The Federal Reserve's medians for US families (data/inputs/economy.json, `scf_*`). */
+export function scf(id: string): number {
+  const e = readJson<{ id: string; value: number }[]>("data/inputs/economy.json").find(
+    (x) => x.id === id,
+  );
+  if (typeof e?.value !== "number") throw new Error(`economy.json has no ${id}`);
+  return e.value;
+}
