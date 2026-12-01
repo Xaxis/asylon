@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { appointments } from "@/server/auth/stewards";
 import { requireAdmin } from "@/server/auth/viewer";
@@ -52,7 +53,11 @@ export default async function Stewards() {
             {list.map((a) => (
               <li key={a.id} data-steward={a.email}>
                 <div className={styles.rowMain}>
-                  <p className={styles.rowTitle}>{a.display_name || "No name yet"}</p>
+                  <p className={styles.rowTitle}>
+                    <Link href={`/members/admin/members/${a.member_id}`}>
+                      {a.display_name || "No name yet"}
+                    </Link>
+                  </p>
                   <p className={`muted ${styles.wrapAny}`}>{a.email}</p>
                   <p className="muted" style={{ fontSize: "0.9rem" }}>
                     Appointed {day.format(a.appointed_at)}: {a.note}

@@ -44,7 +44,8 @@ export default async function Admin() {
         <h2 id="members">Members</h2>
         <p className="muted">
           {plural(o.members.total, "member")}: {n(o.members.week)} new in the last 7 days,{" "}
-          {n(o.members.month)} in the last 30.
+          {n(o.members.month)} in the last 30.{" "}
+          <Link href="/members/admin/members">Every member</Link>
         </p>
         <dl className="totals">
           {STAGES.map((s) => (
