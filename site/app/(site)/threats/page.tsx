@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
 import { TableScroll } from "@/components/TableScroll";
-import { type MatrixPoint, ThreatMatrix } from "@/components/ThreatMatrix";
+import { type ChartGroup, ThreatChart } from "@/components/ThreatChart";
+import { LevelLegend } from "@/components/VillageLevels";
 import {
   CATEGORY,
   categoryLabel,
@@ -19,24 +20,49 @@ export const metadata: Metadata = {
     "What could go wrong in the next 25 years, how likely each is, how bad, and what a village can and cannot do about it.",
 };
 
+const LOCATION = ["No", "A little", "Somewhat", "Greatly"];
+
 export default function ThreatsPage() {
   const all = threats();
-  const points: MatrixPoint[] = all.map((t) => ({
-    id: t.id,
-    name: t.name,
-    category: t.category,
-    categoryLabel: categoryLabel(t.category),
-    lo: over25(t.likelihood.p_low, t.likelihood.horizon_years),
-    hi: over25(t.likelihood.p_high, t.likelihood.horizon_years),
-    range: rangeText(t),
-    severity: t.severity,
-    severityLabel: SEVERITY[t.severity] ?? "",
-    def: t.defensibility.level,
-    defLabel: DEFENSIBILITY[t.defensibility.level]?.short ?? "",
-  }));
   const cats = [...new Set(all.map((t) => t.category))].sort(
     (a, b) => (CATEGORY[a]?.order ?? 99) - (CATEGORY[b]?.order ?? 99),
   );
+  // Most likely first within each field, by the middle of the range on the chart's log axis;
+  // threats with no estimate follow, listed but not placed.
+  const middle = (lo: number | null, hi: number | null) =>
+    lo === null && hi === null
+      ? Number.NEGATIVE_INFINITY
+      : lo !== null && hi !== null
+        ? Math.log10(Math.max(lo, 1e-6)) + Math.log10(Math.max(hi, 1e-6))
+        : 2 * Math.log10(Math.max(lo ?? hi ?? 1e-6, 1e-6));
+  const groups: ChartGroup[] = cats.map((c) => ({
+    id: c,
+    label: categoryLabel(c),
+    threats: all
+      .filter((t) => t.category === c)
+      .map((t) => {
+        const d = DEFENSIBILITY[t.defensibility.level];
+        return {
+          id: t.id,
+          name: t.name,
+          lo: over25(t.likelihood.p_low, t.likelihood.horizon_years),
+          hi: over25(t.likelihood.p_high, t.likelihood.horizon_years),
+          range: rangeText(t),
+          severity: t.severity,
+          severityLabel: SEVERITY[t.severity] ?? "",
+          level: t.defensibility.level,
+          levelLabel: d?.short ?? "",
+          tag: d?.tag ?? "",
+        };
+      })
+      .sort((a, b) => middle(b.lo, b.hi) - middle(a.lo, a.hi) || b.severity - a.severity),
+  }));
+  const levels = [3, 2, 1, 0].map((level) => ({
+    level,
+    label: DEFENSIBILITY[level]?.short ?? "",
+    tag: DEFENSIBILITY[level]?.tag ?? "",
+    n: all.filter((t) => t.defensibility.level === level).length,
+  }));
   const noEstimate = all.filter(
     (t) => t.likelihood.p_low === null && t.likelihood.p_high === null,
   ).length;
@@ -49,38 +75,33 @@ export default function ThreatsPage() {
         title="What we are preparing for"
         lede={`${all.length} threats across ${cats.length} fields, each with the best estimate we could source of how likely it is in the next 25 years, how bad it would be, and, honestly, what a village can and cannot do about it.`}
       />
-      <section className="section">
-        <div className="wrap stack" style={{ "--stack": "1.5rem" } as React.CSSProperties}>
-          <ThreatMatrix
-            points={points}
-            categories={cats.map((c) => ({ id: c, label: categoryLabel(c) }))}
-          />
-          <div className="grid split" style={{ gap: "2rem" }}>
-            <div className="prose">
-              <h2>How to read it</h2>
+      <section className="section" aria-labelledby="chart-h">
+        <div className="wrap">
+          <figure className="tc-figure">
+            <figcaption className="tc-caption">
+              <h2 id="chart-h">How likely, and what a village can do</h2>
               <p>
-                Further right is more likely. The scale is stretched at both ends so that rare
-                dangers and likely ones each have room: at the low end each gridline is a hundred
-                times the last, and at the high end 90% and 99% sit as far apart as 1% and 10%. A
-                line spans the range of credible estimates; the mark sits at its middle. Threats
-                whose lowest estimate is 90% or more share a column on the right: for them the
-                question is not whether but when. Higher is worse: 3 is a national disaster with
-                many deaths, 4 a global catastrophe, 5 existential.
+                Each line spans the credible estimates of a threat&apos;s chance in the next 25
+                years, with a dot at its middle; each gridline is ten times the last. The colour is
+                what a village can do about it. {noEstimate} threats have no estimate anyone can
+                defend: they are listed and marked, not placed, because unknown is not the same as
+                unlikely.
               </p>
-              <p>
-                {noEstimate} threats have no estimate anyone can defend, so they sit in their own
-                column rather than at a guessed position. Unknown is not the same as unlikely.
-              </p>
-            </div>
-            <div className="prose">
-              <h2>What a village cannot do</h2>
-              <p>
-                Some dangers are beyond any place&apos;s reach:{" "}
-                {cannot.map((t) => t.name.toLowerCase()).join(" and ")}. If they come, where you
-                live will not decide how they end. Asylon prepares for the many dangers a village
-                can soften, and says so plainly about the rest.
-              </p>
-            </div>
+              <div className="tc-key">
+                <span className="label">What a village can do</span>
+                <LevelLegend levels={levels} />
+              </div>
+            </figcaption>
+            <ThreatChart groups={groups} />
+          </figure>
+          <div className="prose tc-after">
+            <h2>What a village cannot do</h2>
+            <p>
+              Some dangers are beyond any place&apos;s reach:{" "}
+              {cannot.map((t) => t.name.toLowerCase()).join(" and ")}. If they come, where you live
+              will not decide how they end. Asylon prepares for the many dangers a village can
+              soften, and says so plainly about the rest.
+            </p>
           </div>
         </div>
       </section>
@@ -93,10 +114,8 @@ export default function ThreatsPage() {
           </p>
           {cats.map((c) => (
             <div key={c} className="table-group">
-              <h3 className="label" style={{ fontSize: "0.75rem" }}>
-                {categoryLabel(c)}
-              </h3>
-              <TableScroll label="Threats table">
+              <h3 className="label">{categoryLabel(c)}</h3>
+              <TableScroll label={`${categoryLabel(c)} threats`}>
                 <table className="data threat-table">
                   <colgroup>
                     <col className="c-name" />
@@ -122,19 +141,19 @@ export default function ThreatsPage() {
                           <th scope="row">
                             <Link href={`/threats/${t.id}`}>{t.name}</Link>
                           </th>
-                          <td className="num">{rangeText(t)}</td>
-                          <td className="num">{t.severity}</td>
-                          <td>
+                          <td className="num" data-label="Chance in 25 years">
+                            {rangeText(t)}
+                          </td>
+                          <td className="num" data-label="Severity">
+                            {t.severity}
+                          </td>
+                          <td className="tt-village">
                             <span className={`tag ${DEFENSIBILITY[t.defensibility.level]?.tag}`}>
                               {DEFENSIBILITY[t.defensibility.level]?.short}
                             </span>
                           </td>
-                          <td>
-                            {
-                              ["No", "A little", "Somewhat", "Greatly"][
-                                t.location_sensitivity.level
-                              ]
-                            }
+                          <td data-label="Location matters">
+                            {LOCATION[t.location_sensitivity.level]}
                           </td>
                         </tr>
                       ))}
@@ -143,7 +162,7 @@ export default function ThreatsPage() {
               </TableScroll>
             </div>
           ))}
-          <p className="muted" style={{ marginTop: "2rem", fontSize: "0.9rem" }}>
+          <p className="muted small-print">
             Probabilities given over other periods are restated over 25 years assuming a constant
             yearly rate. The research behind each field: <Link href="/research/threats/ai">AI</Link>
             , <Link href="/research/threats/bio">biology</Link>,{" "}

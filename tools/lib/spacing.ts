@@ -1,7 +1,8 @@
 // What a shot checks of the page's vertical rhythm: no heading sits on the box it introduces (a
 // table, a card, a panel) without a gap, and no section heading is crammed under the box before
 // it. Both slipped through review once (the threat tables' group labels, the charter's contents,
-// the research page's last card). Run in the page; returns each cramped pair, named.
+// the research page's last card), and the first again where the box was a card inside a grid.
+// Run in the page; returns each cramped pair, named.
 export function crampedBlocks(): string[] {
   const out: string[] = [];
   const width = document.documentElement.clientWidth;
@@ -42,11 +43,20 @@ export function crampedBlocks(): string[] {
   );
   for (const h of headings) {
     const hr = h.getBoundingClientRect();
-    // The box it introduces: its next sibling, when that is a box.
+    // The box it introduces: its next sibling when that is a box, or, when the sibling is a bare
+    // grid or row of boxes (cards side by side), that grid's first child.
     const next = h.nextElementSibling;
-    if (next && visible(next) && boxed(next)) {
-      const gap = next.getBoundingClientRect().top - hr.bottom;
-      if (gap < 6) out.push(`${name(h)} sits ${Math.round(gap)} px above ${name(next)}`);
+    const first = next?.firstElementChild;
+    const lays = next ? /grid|flex/.test(getComputedStyle(next).display) : false;
+    const box =
+      next && visible(next) && boxed(next)
+        ? next
+        : next && lays && visible(next) && first && visible(first) && boxed(first)
+          ? first
+          : null;
+    if (box) {
+      const gap = box.getBoundingClientRect().top - hr.bottom;
+      if (gap < 6) out.push(`${name(h)} sits ${Math.round(gap)} px above ${name(box)}`);
     }
     // The box before a section heading, in the same column.
     if (h.tagName !== "H2" || h.classList.contains("label")) continue;

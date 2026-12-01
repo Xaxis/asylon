@@ -126,16 +126,22 @@ export function VillageCalculator({
             onChange={(e) => setPeople(Number(e.target.value))}
             aria-valuetext={`${people} people`}
           />
-          <p className="control-value">
+          <div className="control-value calc-size">
             <span className="calc-people">{people}</span>
-            <span>
+            <fieldset className="segmented calc-presets">
+              <legend className="sr-only">The sizes in the plan</legend>
               {[10, 30, 100].map((n) => (
-                <button key={n} type="button" className="linkish" onClick={() => setPeople(n)}>
+                <button
+                  key={n}
+                  type="button"
+                  aria-pressed={people === n}
+                  onClick={() => setPeople(n)}
+                >
                   {n}
                 </button>
               ))}
-            </span>
-          </p>
+            </fieldset>
+          </div>
         </div>
         <fieldset className="control">
           <legend className="control-label">Diet</legend>
@@ -173,6 +179,31 @@ export function VillageCalculator({
         </div>
       </div>
 
+      <dl className="hero-stats calc-totals" aria-live="polite">
+        <div>
+          <dt>To build</dt>
+          <dd>{usd(p.totals.capex.value)}</dd>
+          <dd className="facts-note">{range(p.totals.capex, usd)}</dd>
+        </div>
+        <div>
+          <dt>Per person</dt>
+          <dd>{usd(p.totals.capex_per_person.value)}</dd>
+          <dd className="facts-note">{range(p.totals.capex_per_person, usd)}</dd>
+        </div>
+        <div>
+          <dt>To run, a year</dt>
+          <dd>{usd(p.totals.opex_year.value)}</dd>
+          <dd className="facts-note">{usd(p.totals.opex_per_person_year.value)} a person</dd>
+        </div>
+        <div>
+          <dt>Land</dt>
+          <dd>{num(p.land.total_acres.value, "acres")}</dd>
+          <dd className="facts-note">
+            {range(p.land.total_acres, (n) => Math.round(n).toLocaleString("en-US"))}
+          </dd>
+        </div>
+      </dl>
+
       {land ? (
         <figure className="calc-scene">
           <VillageCanvas
@@ -199,31 +230,6 @@ export function VillageCalculator({
           </figcaption>
         </figure>
       ) : null}
-
-      <dl className="hero-stats calc-totals" aria-live="polite">
-        <div>
-          <dt>To build</dt>
-          <dd>{usd(p.totals.capex.value)}</dd>
-          <dd className="facts-note">{range(p.totals.capex, usd)}</dd>
-        </div>
-        <div>
-          <dt>Per person</dt>
-          <dd>{usd(p.totals.capex_per_person.value)}</dd>
-          <dd className="facts-note">{range(p.totals.capex_per_person, usd)}</dd>
-        </div>
-        <div>
-          <dt>To run, a year</dt>
-          <dd>{usd(p.totals.opex_year.value)}</dd>
-          <dd className="facts-note">{usd(p.totals.opex_per_person_year.value)} a person</dd>
-        </div>
-        <div>
-          <dt>Land</dt>
-          <dd>{num(p.land.total_acres.value, "acres")}</dd>
-          <dd className="facts-note">
-            {range(p.land.total_acres, (n) => Math.round(n).toLocaleString("en-US"))}
-          </dd>
-        </div>
-      </dl>
 
       <div className="calc-grid">
         <section aria-labelledby="calc-systems">

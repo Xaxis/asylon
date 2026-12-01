@@ -6,7 +6,7 @@ Where the village goes, why, what argues against it, and every region's scores a
 
 ## Sub-features
 
-- choice: the primary region and two backups, each with reasons, the case against (with its weakest protection scores computed), parcel conditions and land from the capacity model. Text in `data/site-choice.json`; regions picked by `chooseSites` in `model/src/sites.ts`.
+- choice: the primary region and two backups, each with reasons, the case against (with its weakest protection scores computed), parcel conditions and land from the capacity model; its sources close the `/location` page, not the section (`choiceSourceKeys()`). The top count reads `TOP_PLACES` from `model/src/sites.ts`. Text in `data/site-choice.json`; regions picked by `chooseSites` in `model/src/sites.ts`.
 - explorer: the first section under the head ("Every region, ranked"): map and ranking table; controls for protection vs practicality balance, severity step, and unknown odds (client side, `components/SiteExplorer.tsx`). The step and odds offered are `SEVERITY_STEP_CHOICES` and `UNKNOWN_P_CHOICES` in `model/src/scoring.ts`; a region's subtitle is the rest of its name, brackets kept whole.
 - page prose: every number in the sentences is read, not typed: the floor's share (`RESILIENCE_FLOOR_POINTS`), the gate factor (`GATE_FACTOR`), the gates and floor criteria by label, the top-places count (`TOP_PLACES` in `model/src/sites.ts`), and the West Coast's rank as published and under the local-hazards variant from `data/derived/sites.json`. Number words come from `site/lib/text.ts`.
 - robust: the table of top-five finishes under the ten ranking variants.

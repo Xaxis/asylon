@@ -111,30 +111,35 @@ const PALETTE = {
     frame: 0xb9bcbf,
     trees: [0x3d5a2a, 0x4a6a2e, 0x587534, 0x4f6630, 0x5d7a34, 0x44602c, 0x6f7a34, 0x8a6f2e],
     stars: 0,
+    exposure: 1,
   },
+  // A clear moonlit night: a deep blue sky that lightens to the horizon, cool light from a high
+  // moon that still models the ridges, a meadow and fields lighter than the woods so the clearing
+  // reads, and warm windows. Dark, but never mud.
   night: {
-    skyTop: 0x081020,
-    skyHorizon: 0x2a3a52,
-    fog: 0x162132,
-    hemiSky: 0x9fb4d8,
-    hemiGround: 0x22301f,
+    skyTop: 0x0a1330,
+    skyHorizon: 0x41587f,
+    fog: 0x2a3a58,
+    hemiSky: 0x9db4e2,
+    hemiGround: 0x1b2620,
     hemi: 1.5,
-    sun: 0xd0dcff,
-    sunI: 1.9,
-    forestFloor: 0x223024,
-    meadow: 0x3b4a33,
-    slope: 0x2a3626,
-    water: 0x3b6282,
-    fieldA: 0x55533a,
-    fieldB: 0x3d4c33,
-    fieldC: 0x48553a,
-    village: 0x3f4d35,
-    walls: 0xa49f90,
-    roof: 0x30363a,
+    sun: 0xc9d8ff,
+    sunI: 2.8,
+    exposure: 1.3,
+    forestFloor: 0x27372d,
+    meadow: 0x5b6b50,
+    slope: 0x2f3f33,
+    water: 0x5d86ad,
+    fieldA: 0x6d6a4c,
+    fieldB: 0x4f6046,
+    fieldC: 0x5e6c4b,
+    village: 0x5a684e,
+    walls: 0xd6cdb6,
+    roof: 0x3b434b,
     window: 0xffc777,
-    panel: 0x16203a,
-    frame: 0x5d6064,
-    trees: [0x2a3d2a, 0x314830, 0x385236, 0x2f4430, 0x3e4a32],
+    panel: 0x1d2a4a,
+    frame: 0x6d7076,
+    trees: [0x2b4334, 0x314b39, 0x38553f, 0x2e4636, 0x3d5642],
     stars: 1,
   },
 } as const;
@@ -512,8 +517,10 @@ export async function createVillageScene(
     hemi.intensity = p.hemi;
     sun.color.setHex(p.sun);
     sun.intensity = p.sunI;
+    renderer.toneMappingExposure = p.exposure;
+    // The moon sits lower than noon so the ridges keep their shading at night.
     const dir = opts.dark
-      ? new THREE.Vector3(0.4, 0.8, -0.3)
+      ? new THREE.Vector3(0.45, 0.55, -0.4)
       : new THREE.Vector3(-0.55, 0.42, 0.72);
     sun.position.copy(center).addScaledVector(dir.normalize(), 1500);
     stars.visible = p.stars > 0;
@@ -565,9 +572,11 @@ export async function createVillageScene(
   const place = () => {
     const portrait = camera.aspect < 1;
     const radius = orbit.radius * (portrait ? 1.3 : 1);
+    // A tall phone frame looks down more steeply, so its lower edge falls on ground well away
+    // from the camera and no near tree fills it.
     camera.position.set(
       center.x + Math.cos(angle) * radius,
-      center.y + orbit.height,
+      center.y + orbit.height * (portrait && opts.mode === "hero" ? 1.45 : 1),
       center.z + Math.sin(angle) * radius,
     );
     const aim = new THREE.Vector3(center.x, center.y + 10, center.z);
