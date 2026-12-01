@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
+import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
 import { SITE } from "@/lib/site";
 import { STAGES } from "@/lib/stages";
 import { overview, register } from "@/server/admin";
 import { requireAdmin } from "@/server/auth/viewer";
 import { formatAmount } from "@/server/pledges";
+import { sealNow, stampNow } from "./actions";
 import styles from "./admin.module.css";
 
 export const metadata: Metadata = { title: "Admin" };
@@ -148,6 +150,18 @@ export default async function Admin() {
             <dt>Batches with no proof yet</dt>
             <dd>{n(l.unstamped)}</dd>
           </dl>
+          <p className="muted" style={{ margin: 0 }}>
+            The daily run does both of these on its own. Each is recorded in the audit log.
+          </p>
+          <div className={styles.actions}>
+            <ActionForm action={sealNow} submit="Seal a batch now" busy="Sealing…" quiet />
+            <ActionForm
+              action={stampNow}
+              submit="Stamp and upgrade proofs now"
+              busy="Asking the calendars…"
+              quiet
+            />
+          </div>
         </section>
 
         <section className="panel stack" aria-labelledby="running">
