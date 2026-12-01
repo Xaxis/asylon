@@ -1,0 +1,189 @@
+{
+  "kind": "design",
+  "note": "Everyone takes the same steps, published here, and is judged on the same written criteria. Most steps you complete in the portal, and it notices on its own; a few, like joining a call or visiting, a steward records. When the steps for your stage are done, you can apply for the next one. The stewards answer each application by approving it, asking you for more, or declining it, and every decision names the criterion it rests on.",
+  "fairness": {
+    "text": "The criteria are the charter's, applied the same way to everyone, because fair housing law covers who may live in the village [@usc42s3604]. Fit or compatibility is never a reason [@robinson1979coop], and no one needs a sponsor or a reference from a member [@fhjc2012edgewater].",
+    "sources": ["usc42s3604", "robinson1979coop", "fhjc2012edgewater"]
+  },
+  "accommodation": {
+    "text": "Any step can be adjusted for a disability that rules out the usual one, as the law requires [@usc42s3604] [@giebeler2003accommodation]. Say so in your application, or to the stewards, and the step is changed for you, not waived for everyone.",
+    "sources": ["usc42s3604", "giebeler2003accommodation"]
+  },
+  "cooling_days": 90,
+  "cooling_why": "Long enough to work on what the decision named, short enough that no one is shut out for long. A choice the project makes, not a rule from elsewhere.",
+  "stages": [
+    {
+      "stage": "interested",
+      "next": "correspondent",
+      "advance": "automatic",
+      "summary": "Reading and getting to know the project. Two steps, and the portal makes you a correspondent on its own.",
+      "quests": [
+        {
+          "id": "profile",
+          "title": "Introduce yourself",
+          "why": "The stewards see who they are talking to, and no one else does unless you join the directory.",
+          "how": "Give a name, roughly where you live, and a few lines about why you are here, on your profile.",
+          "evidence": { "kind": "profile" },
+          "criteria": ["participation"]
+        },
+        {
+          "id": "letter-of-intent",
+          "title": "Sign the letter of intent",
+          "why": "It says you mean it, and binds you to nothing.",
+          "how": "Read it under Agreements and sign it with your name.",
+          "evidence": { "kind": "signed", "doc": "letter-of-intent" },
+          "criteria": ["charter"]
+        }
+      ]
+    },
+    {
+      "stage": "correspondent",
+      "next": "candidate",
+      "advance": "application",
+      "summary": "Part of the conversation. When these steps are done, you can apply to become a candidate.",
+      "quests": [
+        {
+          "id": "code-of-conduct",
+          "title": "Sign the code of conduct",
+          "why": "It says how we treat each other on calls and visits, so everyone meets on the same terms.",
+          "how": "Read it under Agreements and sign it.",
+          "evidence": { "kind": "signed", "doc": "code-of-conduct" },
+          "criteria": ["charter", "safety"]
+        },
+        {
+          "id": "skills",
+          "title": "Rate yourself on at least {n} skills",
+          "why": "The founding circle plans around real gaps, and learning a skill counts as much as having it.",
+          "how": "Choose a level for each skill you have or are learning, on the Skills page.",
+          "evidence": { "kind": "skills", "at_least": 3 },
+          "criteria": ["skills"]
+        },
+        {
+          "id": "phase0-start",
+          "title": "Tick off {n} items of your own Phase 0",
+          "why": "Preparing your own household is worth doing whatever comes of the village, and it is the first way of taking part.",
+          "how": "Mark what your household has done on the Phase 0 checklist.",
+          "evidence": { "kind": "phase0", "at_least": 3 },
+          "criteria": ["participation"]
+        },
+        {
+          "id": "intro-call",
+          "title": "Join an introductory call",
+          "why": "A call is where questions get answered, both ways, before anyone visits.",
+          "how": "The stewards post call times in their notices on your home page. A steward ticks this off after you have joined one.",
+          "evidence": { "kind": "steward", "mark": "intro-call" },
+          "criteria": ["participation"]
+        }
+      ]
+    },
+    {
+      "stage": "candidate",
+      "next": "founding",
+      "advance": "application",
+      "summary": "Invited to visit and to help plan the founding circle. When these steps are done, you can apply to be a founding member.",
+      "quests": [
+        {
+          "id": "charter",
+          "title": "Sign the charter draft",
+          "why": "The charter is what a founding household agrees to build under; signing the draft says you endorse it as the basis for founding.",
+          "how": "Read the latest draft under Agreements and sign it.",
+          "evidence": { "kind": "signed", "doc": "charter" },
+          "criteria": ["charter"]
+        },
+        {
+          "id": "visit",
+          "title": "Visit",
+          "why": "Founding households should know each other, and the land, before any money moves.",
+          "how": "Arrange a visit with the stewards. One of them records it afterwards.",
+          "evidence": { "kind": "steward", "mark": "visit" },
+          "criteria": ["participation"]
+        },
+        {
+          "id": "phase0-deeper",
+          "title": "Tick off {n} items of your own Phase 0",
+          "why": "A household that can look after itself is the first building block of a village that can.",
+          "how": "Keep working down the Phase 0 checklist and mark what is done.",
+          "evidence": { "kind": "phase0", "at_least": 10 },
+          "criteria": ["participation"]
+        },
+        {
+          "id": "bitcoin-key",
+          "title": "Prove a Bitcoin key",
+          "why": "A founding household's share of the land waits in an escrow of its own, which needs your key to move and lets you alone take it back after the refund date.",
+          "how": "Sign a short message with a wallet you control, on the Bitcoin keys page. It costs nothing and moves no money.",
+          "evidence": { "kind": "key" },
+          "criteria": ["means"]
+        }
+      ]
+    },
+    {
+      "stage": "founding",
+      "next": "resident",
+      "advance": "stewards",
+      "summary": "In the founding circle. Residence begins when there are homes: the stewards record it when your household moves in, and the provisional year starts.",
+      "quests": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "charter_accept",
+      "criterion": "charter",
+      "label": "I have read the charter and accept it as the basis for founding",
+      "hint": "The charter binds no one until a cooperative adopts it."
+    },
+    {
+      "id": "charter_questions",
+      "criterion": "charter",
+      "label": "Anything in the charter you would question or change",
+      "hint": "Optional. Disagreement is welcome: it is how a draft gets better."
+    },
+    {
+      "id": "hours_per_month",
+      "criterion": "participation",
+      "label": "Hours a month you could give to calls, planning and work",
+      "hint": "Filled in from your profile. Change it here if it has changed."
+    },
+    {
+      "id": "availability",
+      "criterion": "participation",
+      "label": "Could you join calls and visits in the coming year?",
+      "hint": "Visits are arranged with you, never sprung on you."
+    },
+    {
+      "id": "taking_part",
+      "criterion": "participation",
+      "label": "What you have done so far, and what you could take on next",
+      "hint": "Calls, your Phase 0, anything you have read, built or learned. A few sentences."
+    },
+    {
+      "id": "skills_note",
+      "criterion": "skills",
+      "label": "What you bring, or would learn, that the village needs",
+      "hint": "Your rated skills are shown above and go with your application."
+    },
+    {
+      "id": "means",
+      "criterion": "means",
+      "label": "How your household would meet the share and dues",
+      "hint": "Working them off instead is a real path, agreed in writing."
+    },
+    {
+      "id": "capital_band",
+      "criterion": "means",
+      "label": "Capital you could put toward the share, as a band",
+      "hint": "Filled in from your profile. Rather not say is a fine answer."
+    },
+    {
+      "id": "relocate_window",
+      "criterion": "provisional",
+      "label": "When your household could move",
+      "hint": "The provisional year begins when a household moves in. Filled in from your profile."
+    },
+    {
+      "id": "anything_else",
+      "criterion": null,
+      "label": "Anything else the stewards should know",
+      "hint": "Optional. Including any step you need adjusted."
+    }
+  ]
+}
