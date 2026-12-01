@@ -572,7 +572,8 @@ the cooperative's purchase account for conversion to dollars. Two ways to make i
   Lighthouse, where pledges stayed in the pledger's wallet and could be revoked at any time, here a
   pledge cannot be pulled back by the member alone before the refund date.
 
-For pledges that should stay fully revocable (an early, informal round), the plain Lighthouse
+For pledges that should stay fully revocable until the goal is met (pledges from members of the
+cooperative only, on terms a securities lawyer has approved), the plain Lighthouse
 version is a member's ordinary output `pk(member)` signed `ALL|ANYONECANPAY` against the target
 output, with no change output; the pledger first creates an output of exactly the pledge amount
 [@bitcoinwiki2026contract]. Lighthouse's repository is archived and was last updated in 2016

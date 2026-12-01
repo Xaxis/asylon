@@ -66,6 +66,7 @@ const nextConfig: NextConfig = {
       "../data/*.json",
       "../data/*.csv",
       "../data/derived/**",
+      "../data/decisions/**",
       "../data/inputs/**",
       "../data/sites/**",
       "../data/threats/**",

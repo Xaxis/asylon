@@ -167,8 +167,7 @@ export function MoneyPath({
   const m = moneyPath();
   if (variant === "summary") return <Summary m={m} href={href} />;
   const unpriced = m.unpriced.map((u) => u.what.toLowerCase());
-  // Read here, not in moneyPath(): the summary also runs in the portal, which ships without
-  // data/decisions/, and only the full path links to them.
+  // Read here, not in moneyPath(): only the full path links to the decisions.
   const asks = Object.fromEntries(decisions().map((d) => [d.id, d.question]));
   return (
     <div className={styles.path}>

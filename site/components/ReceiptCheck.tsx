@@ -58,7 +58,7 @@ async function check(text: string): Promise<{ steps: Step[]; summary: string; ok
     steps.push({
       label: "Sealed into a batch",
       ok: null,
-      detail: "Not yet. Batches are sealed once a day; download the receipt again tomorrow.",
+      detail: "Not yet. Batches are sealed every night; download the receipt again tomorrow.",
     });
     return {
       steps,
