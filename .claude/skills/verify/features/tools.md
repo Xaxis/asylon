@@ -12,7 +12,7 @@ Deploy to Vercel with live proof, and check every page in a real browser.
 
 ## How to reach it
 
-- `~/.claude/claude-core/bin/heavy tools/site/deploy.sh`
+- `tools/site/deploy.sh` (its browser step takes a heavy slot itself)
 - `tools/site/deploy.sh --check`
 - `~/.claude/claude-core/bin/heavy node tools/site/shots.ts --url http://localhost:4611 [--out DIR] [--only /a,/b]`
 

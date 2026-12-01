@@ -43,7 +43,7 @@ pnpm data          # fetch (cached) and compute everything in data/derived/
 pnpm check         # text rules, data validation, types, lint, tests
 pnpm dev           # the site on http://localhost:4610
 heavy pnpm build   # production build
-heavy tools/site/deploy.sh   # deploy HEAD to Vercel and prove it live
+tools/site/deploy.sh         # deploy HEAD to Vercel and prove it live (its browser step runs under heavy)
 ```
 
 ## Working here

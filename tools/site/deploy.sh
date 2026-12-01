@@ -13,7 +13,7 @@
 # directory, which reads research/, data/ and agreements/ from the repository root.
 #
 # Production settings are created once and never printed or passed on a command line.
-# DATABASE_URL, OWNER_EMAILS, MAIL_FROM and RESEND_API_KEY come from .env; CODE_SECRET and
+# DATABASE_URL, OWNER_EMAILS, ADMIN_EMAIL, MAIL_FROM and RESEND_API_KEY come from .env; CODE_SECRET and
 # CRON_SECRET are generated for production alone; PUBLIC_ORIGIN is https://asylon.space. A
 # setting that already exists in Vercel is left as it is: to change one, delete it there first.
 # RESEND_API_KEY is added as soon as .env has one; until then sign-in says mail is not set up.
@@ -30,9 +30,11 @@
 # project's vercel.app domain is always checked.
 #
 # Needs VERCEL_TOKEN, from the environment or from .env in this checkout or the main checkout
-# (worktrees have no .env). Run it through ~/.claude/claude-core/bin/heavy: the checks drive a
-# browser.
+# (worktrees have no .env). Run it directly: only the browser checks take a slot from
+# ~/.claude/claude-core/bin/heavy, so a deploy waiting on Vercel's build holds none.
 set -euo pipefail
+heavy=()
+[[ -x "$HOME/.claude/claude-core/bin/heavy" ]] && heavy=("$HOME/.claude/claude-core/bin/heavy")
 
 team="xaxis-projects"
 project="asylon"
@@ -131,7 +133,7 @@ if [[ $check_only == 0 ]]; then
       fail "could not set $1: $(body "$r" | jq -r '.error.message // empty' | head -c 200)"
     echo "set $1 for production"
   }
-  for key in DATABASE_URL OWNER_EMAILS MAIL_FROM RESEND_API_KEY; do
+  for key in DATABASE_URL OWNER_EMAILS ADMIN_EMAIL MAIL_FROM RESEND_API_KEY; do
     VALUE="$(from_env "$key")" set_env "$key"
   done
   VALUE="https://$apex" set_env PUBLIC_ORIGIN
@@ -250,7 +252,7 @@ for domain in "${live[@]}"; do
 
   name="${domain//./-}"
   # Its problems go straight to stderr as each is found, so a run cut short still shows them.
-  if ! node "$tools/shots.ts" --url "$url" --out "$shots/$name" >"$work/shots.log"; then
+  if ! "${heavy[@]}" node "$tools/shots.ts" --url "$url" --out "$shots/$name" >"$work/shots.log"; then
     fail "the pages' shots on $url (tools/site/shots.ts; shots in $shots/$name)"
   fi
   echo "  ok  every page answers as it should, no sideways scroll at 390 px, axe clean; shots in $shots/$name"
