@@ -15,6 +15,7 @@ import {
   RELOCATE,
   STAGE_IDS,
   type Stage,
+  stageOf,
 } from "./stages.ts";
 
 const CriterionId = z.enum(CRITERION_IDS as [Criterion, ...Criterion[]]);
@@ -238,6 +239,24 @@ export function questTitle(q: Quest): string {
     : q.title;
 }
 
+/** Where in the portal a step is done, or null for a step a steward records. */
+export function questHref(e: QuestEvidence): string | null {
+  switch (e.kind) {
+    case "profile":
+      return "/members/profile";
+    case "signed":
+      return `/members/agreements/${e.doc}`;
+    case "skills":
+      return "/members/skills";
+    case "phase0":
+      return "/members/phase-0";
+    case "key":
+      return "/members/keys";
+    case "steward":
+      return null;
+  }
+}
+
 /** Every steward-recorded step, for the stewards' page. */
 export const stewardMarks = (p: Pathway) =>
   p.stages.flatMap((s) =>
@@ -299,6 +318,12 @@ export const stageQuests = (p: Pathway, stage: string, e: Evidence): QuestState[
 export const STATUSES = ["pending", "more_info", "approved", "declined", "withdrawn"] as const;
 export type Status = (typeof STATUSES)[number];
 export const isOpen = (s: Status) => s === "pending" || s === "more_info";
+
+/** "a candidate", "a founding member": a person at a stage. */
+export const asStage = (stage: string) => `a ${stageOf(stage).label.toLowerCase()}`;
+/** "become a candidate", "be a founding member": what an application to a stage asks for. */
+export const applyFor = (to: string) =>
+  to === "founding" ? `be ${asStage(to)}` : `become ${asStage(to)}`;
 
 /** What each status reads as, to the applicant and to the stewards. */
 export const STATUS_LABEL: Record<Status, string> = {
