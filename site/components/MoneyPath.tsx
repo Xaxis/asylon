@@ -145,9 +145,9 @@ function Summary({ m, href }: { m: Path; href: string }) {
         ))}
       </dl>
       <p className={styles.summaryNote}>
-        For a village of {m.village.people} in the {m.region}, from the capacity model. A founding
-        household pays the founding fund and the land share, each split among {say(m.circle[0])} to{" "}
-        {say(m.circle[1])} households. No loan payment is included.{" "}
+        For a village of {m.village.people} in the {m.region}, from the capacity model. {m.prices} A
+        founding household pays the founding fund and the land share, each split among{" "}
+        {say(m.circle[0])} to {say(m.circle[1])} households. No loan payment is included.{" "}
         <a href={href}>The whole path</a> says who holds each payment, whether it can come back, and
         what is at risk.
       </p>
@@ -182,7 +182,7 @@ export function MoneyPath({
           Every payment a household would make, in the order it would make it: who holds it, whether
           it can come back, and what is at risk at each step. The amounts are for a village of{" "}
           {m.village.people} in the {m.region}, from the capacity model, and will be replaced by
-          real prices as the plan meets the land.
+          real prices as the plan meets the land. {m.prices}
         </p>
       </div>
       <p className={`limit ${styles.circle}`}>

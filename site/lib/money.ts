@@ -8,6 +8,7 @@ import {
   type Range,
   type Unpriced,
 } from "@asylon/model";
+import { pricesNote } from "./regional";
 import { readJson } from "./repo";
 import { roadmap } from "./roadmap";
 import { villageData } from "./village";
@@ -54,6 +55,8 @@ export interface MoneyPath {
   first: HouseholdMoney["first"];
   village: HouseholdMoney["village"];
   region: string;
+  /** The sentence on what prices the amounts rest on (site/lib/regional.ts). */
+  prices: string;
   phases: Record<string, { label: string; title: string }>;
   figures: Partial<Record<HouseholdFigureId, Figure>>;
   unpriced: Unpriced[];
@@ -106,6 +109,7 @@ export function moneyPath(): MoneyPath {
     village: most.village,
     // The region the plan's numbers were computed for, which is not always the chosen one.
     region: v.region.name,
+    prices: pricesNote(v.climates[v.region.id]?.regional),
     phases: Object.fromEntries(r.phases.map((p) => [p.id, { label: p.label, title: p.title }])),
     figures,
     unpriced: most.unpriced,
