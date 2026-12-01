@@ -270,12 +270,38 @@ async function signIn(email: string): Promise<Person> {
 // Looking, in a real browser, when LOOK is on ---------------------------------------------------------
 
 let browser: Browser | null = null;
+const RELOADS = new Set([
+  "reloadPage",
+  "serverComponentChanges",
+  "staticParamsChanged",
+  "addedPage",
+  "removedPage",
+  "middlewareChanges",
+  "clientChanges",
+  "serverOnlyChanges",
+  "turbopack-message",
+]);
+/** Whether a hot-reload message would reload or rebuild the page. */
+function reloads(m: string | Buffer): boolean {
+  if (typeof m !== "string") return false;
+  try {
+    return RELOADS.has((JSON.parse(m) as { type?: string }).type ?? "");
+  } catch {
+    return false;
+  }
+}
 async function context(who: Person, reducedMotion: "reduce" | "no-preference" = "no-preference") {
   browser ??= await chromium.launch({ args: CHROMIUM_ARGS });
   const ctx = await browser.newContext({ baseURL: ORIGIN, reducedMotion });
-  // next dev watches every worktree and reloads open pages when any of them changes: the page's
-  // hot-reload socket never reaches the server, so a look is not torn down halfway.
-  await ctx.routeWebSocket(/\/_next\/(webpack-)?hmr/, () => {});
+  // next dev watches every worktree and reloads open pages when any of them changes. The page keeps
+  // its hot-reload socket (without it a Turbopack page never hydrates) but never hears a reload, so
+  // a look is not torn down halfway. Main's tools/lib/chromium.ts has this as withoutHotReload.
+  await ctx.routeWebSocket(/\/_next\/(webpack-)?hmr/, (ws) => {
+    const server = ws.connectToServer();
+    server.onMessage((m) => {
+      if (!reloads(m)) ws.send(m);
+    });
+  });
   await ctx.addCookies(
     [...who.jar].map(([name, value]) => ({
       name,
@@ -289,11 +315,22 @@ async function context(who: Person, reducedMotion: "reduce" | "no-preference" = 
   );
   return ctx;
 }
-/** Each width and scheme: no sideways scroll, axe clean, a shot. Fresh forgets the milestone. */
-async function look(who: Person, path: string, name: string, fresh = false) {
+/**
+ * Each width and scheme: no sideways scroll, axe clean, a shot. The milestone option forgets the
+ * milestone was seen, then waits for it and for its drawing to end before axe and the shot: it is
+ * shown only once the page hydrates, which on a busy box comes late. A page that lists every member
+ * of the shared database is checked but not photographed, so no real member's details land in a
+ * shot.
+ */
+async function look(
+  who: Person,
+  path: string,
+  name: string,
+  { milestone = false, shot = true }: { milestone?: boolean; shot?: boolean } = {},
+) {
   if (!LOOK) return;
   const ctx = await context(who);
-  if (fresh)
+  if (milestone)
     await ctx.addInitScript(() => {
       try {
         window.localStorage.removeItem("asylon.milestone");
@@ -305,6 +342,12 @@ async function look(who: Person, path: string, name: string, fresh = false) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
+      if (milestone) {
+        await page.locator("section[data-milestone]").waitFor({ timeout: 120_000 });
+        await page.waitForFunction(() =>
+          document.getAnimations().every((a) => a.playState !== "running"),
+        );
+      }
       if (new URL(page.url()).pathname !== new URL(path, ORIGIN).pathname)
         problems.push(`${name}: opened ${page.url()}, not ${path}`);
       const sideways = await page.evaluate(
@@ -314,15 +357,16 @@ async function look(who: Person, path: string, name: string, fresh = false) {
         problems.push(`${name} at ${width} ${scheme}: scrolls sideways by ${sideways}px`);
       for (const v of (await axeViolations(page)).filter(fails))
         problems.push(`${name} ${width} ${scheme}: ${v.id} (${v.impact}) ${v.targets.join(", ")}`);
-      await page.screenshot({
-        path: join(SHOTS, `${name}-${width}-${scheme}.png`),
-        fullPage: true,
-      });
+      if (shot)
+        await page.screenshot({
+          path: join(SHOTS, `${name}-${width}-${scheme}.png`),
+          fullPage: true,
+        });
       await page.close();
     }
   }
   await ctx.close();
-  ok(`${path} as ${name}: looked at 390 and 1440, light and dark`);
+  ok(`${path} as ${name}: checked at 390 and 1440, light and dark${shot ? ", with shots" : ""}`);
 }
 
 // The walk ------------------------------------------------------------------------------------------
@@ -463,6 +507,18 @@ async function deleteAccount(who: Person): Promise<true | string> {
 
 await db.connect();
 const since = new Date();
+// The admin and the steward are fixed test addresses, allowed 10 codes a day. Their code and guess
+// windows end now, as the admin panel's clear does, so a day of runs does not run them out. Only
+// test addresses: anything else is left alone.
+for (const email of [ADMIN, STEWARD])
+  if (/^test-[\w.-]+@example\.com$/.test(email))
+    await db.query(
+      `delete from asylon.rate_limits
+        where (bucket like 'code-%' or bucket like 'guess-%')
+          and (substr(bucket, strpos(bucket, ':') + 1) = $1
+               or starts_with(substr(bucket, strpos(bucket, ':') + 1), $1 || ' '))`,
+      [email],
+    );
 try {
   // Who may open the queue at all.
   for (const path of [
@@ -789,7 +845,7 @@ try {
       await ctx.close();
     }
   }
-  await look(a, "/members", "apply-milestone", true);
+  await look(a, "/members", "apply-milestone", { milestone: true });
 
   // The second applicant: withdraws, applies again, is declined, and waits.
   await correspondentSteps(b, "Test Applicant B");
@@ -866,7 +922,7 @@ try {
       page.html.includes('href="/members/stewards/applications"'),
     "the stewards' page shows recorded steps and links the queue",
   );
-  await look(steward, "/members/stewards", "apply-stewards");
+  await look(steward, "/members/stewards", "apply-stewards", { shot: false });
   const rowB = [...page.html.matchAll(/<form\b[^>]*>([\s\S]*?)<\/form>/g)]
     .map((m) => m[0])
     .find((f) => f.includes(`value="${b.id}"`) && />Clear</.test(f));
