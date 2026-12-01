@@ -98,10 +98,11 @@ export default function CharterPage() {
             <p>
               Every legal form that could hold the land or run the village was weighed against what
               the village needs: permanence, one member one vote, a fair way out, and no way for a
-              buyer to take it over. The full reasoning is in the{" "}
-              <Link href="/research/legal-governance">legal and governance research</Link>. The
-              table weighs the forms in the United States; Uruguay's and New Zealand's are weighed
-              in the <Link href="/research/legal-backups">legal research for those countries</Link>.
+              buyer to take it over. The table weighs them country by country, Uruguay's first, then
+              New Zealand's, then those of the United States. The full reasoning is in the{" "}
+              <Link href="/research/legal-backups">legal research for Uruguay and New Zealand</Link>{" "}
+              and the <Link href="/research/legal-governance">legal and governance research</Link>{" "}
+              for the United States.
             </p>
           </div>
           <TableScroll>
