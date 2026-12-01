@@ -2,11 +2,13 @@ import { plan } from "@asylon/model";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cites } from "@/components/Cites";
+import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { SourceList } from "@/components/SourceList";
 import { contracts } from "@/lib/agreements";
 import { usd } from "@/lib/format";
 import { siteData } from "@/lib/location";
+import { moneyPath } from "@/lib/money";
 import { readJson } from "@/lib/repo";
 import { roadmap } from "@/lib/roadmap";
 import { villageData } from "@/lib/village";
@@ -70,7 +72,6 @@ function PhaseCost({
   );
 }
 
-type Plan = ReturnType<typeof plan>;
 /** The Federal Reserve's medians for US families (data/inputs/economy.json, `scf_*`). */
 const scf = (id: string): number => {
   const e = readJson<{ id: string; value: number }[]>("data/inputs/economy.json").find(
@@ -82,14 +83,17 @@ const scf = (id: string): number => {
 const times = (a: number, b: number) =>
   `${(a / b).toLocaleString("en-US", { maximumFractionDigits: 1 })} times`;
 
-/** One household's share of building the village, set beside what US families actually hold. */
-function Afford({ p, people, where }: { p: Plan; people: number; where: string }) {
-  const households = p.systems
-    .find((s) => s.system === "shelter")
-    ?.quantities.find((q) => q.id === "households")?.value.value;
-  if (!households) return null;
-  const share = p.totals.capex.value / households;
-  const [lo, hi] = [p.totals.capex.low / households, p.totals.capex.high / households];
+/**
+ * What a founding household in the first homes pays in all, from the money path (its part of the
+ * founding fund and the land, and its share of the build), set beside what US families hold. The
+ * circle's size moves the first two, so the total is a range: most founders give the lower end.
+ */
+function Afford() {
+  const m = moneyPath();
+  const parts = (["founding_fund", "land", "build_first"] as const).map((id) => m.figures[id]);
+  if (parts.some((f) => !f)) return null;
+  const lo = parts.reduce((a, f) => a + (f?.most.value ?? 0), 0);
+  const hi = parts.reduce((a, f) => a + (f?.fewest.value ?? 0), 0);
   const all = scf("scf_median_net_worth_usd");
   const owner = scf("scf_median_net_worth_owner_usd");
   const equity = scf("scf_median_owner_net_housing_usd");
@@ -98,16 +102,17 @@ function Afford({ p, people, where }: { p: Plan; people: number; where: string }
     <div className="prose">
       <h2 id="afford">What it asks of a household</h2>
       <p>
-        A village of {people} in the {where} is about {households} households, so each one&apos;s
-        share of building it is about {usd(share)} ({usd(lo)} to {usd(hi)}). That is{" "}
-        {times(share, all)} the whole net worth of the median US family, {usd(all)}.
+        A founding household that lives in the first homes pays in all about {usd(lo)} to {usd(hi)}:
+        its part of the founding fund and the land, and its share of building homes and shared
+        systems for the first {m.first.people} people in the {m.region}. Even the lower figure is{" "}
+        {times(lo, all)} the whole net worth of the median US family, {usd(all)}.
         <Cites keys={["fed2026scf"]} />
       </p>
       <p>
         The median family that owns its home is worth {usd(owner)}, and {usd(equity)} of that is the
         home itself.{" "}
-        {share > equity
-          ? `Selling it would cover about ${Math.round((equity / share) * 100)} percent of the share, so a typical owner would also need savings or a loan.`
+        {lo > equity
+          ? `Selling it would cover at most about ${Math.round((equity / lo) * 100)} percent of that, so a typical owner would also need savings or a loan.`
           : "Selling it would cover the share."}{" "}
         The median renting family is worth {usd(renter)}, so most renters could not buy in from
         savings at all. That is why Phase 2 opens a way in without capital: rent first, then buy in,
@@ -115,9 +120,9 @@ function Afford({ p, people, where }: { p: Plan; people: number; where: string }
         <Cites keys={["fed2026scf"]} />
       </p>
       <p className="muted">
-        The share counts the whole build, shared rooms and systems included; what each household
-        pays and borrows is set by the financing plan in Phase 1.{" "}
-        <Link href="/village">See where the money goes</Link>.
+        How much of the share a household pays at once and how much the cooperative borrows is set
+        by the financing plan in Phase 1. <Link href="#money">Each payment, step by step</Link> ·{" "}
+        <Link href="/village">Where the money goes</Link>.
       </p>
     </div>
   );
@@ -140,8 +145,6 @@ export default function RoadmapPage() {
   const site = siteData();
   const where = site.regions.find((g) => g.id === site.choice.primary);
   const climate = v.climates[site.choice.primary];
-  // The size the plan builds to (Phase 3's first size), for one household's share.
-  const size = Math.max(0, ...r.phases.map((p) => p.plan_size ?? 0)) || null;
   const totals = (people: number) =>
     climate ? plan(v.inputs, climate, { people, diet: "plant" }).totals : null;
   return (
@@ -356,15 +359,14 @@ export default function RoadmapPage() {
           </section>
         );
       })}
+      <section className="section" aria-labelledby="money">
+        <div className="wrap">
+          <MoneyPath />
+        </div>
+      </section>
       <section className="section" aria-labelledby="afford">
         <div className="wrap stack" style={{ "--stack": "2.5rem" } as React.CSSProperties}>
-          {climate && where && size ? (
-            <Afford
-              p={plan(v.inputs, climate, { people: size, diet: "plant" })}
-              people={size}
-              where={where.name}
-            />
-          ) : null}
+          <Afford />
           <SourceList keys={[...keys, "fed2026scf"]} />
         </div>
       </section>

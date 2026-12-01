@@ -322,6 +322,12 @@ The phases, in order, each with its goal, checklist and gates (`text`, `basis`, 
   writes in the input's value, so a threshold the model uses is typed once. `check:data` fails on a
   name with no numeric input.
 
+## Phase 0 target: `target` in `data/phase0.json`
+
+`{ "start_days": 14, "goal_days": 90 }`: how long a household should manage on its own, first
+and in time. /join says it in words (14 days is two weeks, 90 is three months); the checklist
+itself belongs to the Phase 0 track.
+
 ## Money path: `data/money.json`
 
 The one path a household's money takes, in the order it moves, shown by the site's money path on

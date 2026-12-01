@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { contracts, PHASES } from "@/lib/agreements";
 
@@ -16,8 +17,8 @@ export default function TreasuryPage() {
     <>
       <PageHead
         eyebrow="Treasury"
-        title="Money nobody can take, and promises anyone can check"
-        lede="Every arrangement the village makes about money comes in two halves. A Bitcoin contract enforces what keys and time can enforce, with no one's permission. A plain-language agreement, bound to it by its fingerprint, covers what only people and courts can: intentions, duties and fairness."
+        title="Money no single person can take, and promises anyone can check"
+        lede="Every arrangement the village makes about money comes in two halves. A Bitcoin contract enforces what keys and time can enforce, built so that no single person, device maker or disaster can take the money. A plain-language agreement, bound to it by its fingerprint, covers what only people and courts can: intentions, duties and fairness. Neither makes money safe from every loss, and the path below says when a household's money is at risk."
       >
         <p className="head-actions">
           <Link className="btn" href="/treasury/lab">
@@ -38,8 +39,8 @@ export default function TreasuryPage() {
             <li>
               <h2>Time as a backstop</h2>
               <p>
-                If signers vanish, a timelock opens a slower recovery path, so funds are never
-                stranded and never seized in a hurry.
+                If signers vanish, a timelock opens a slower recovery path after a set delay, so
+                losing the signers need not lose the funds, and no one can take that path quickly.
               </p>
             </li>
             <li>
@@ -58,9 +59,23 @@ export default function TreasuryPage() {
             </li>
           </ol>
 
+          <MoneyPath />
+
+          <div className="prose">
+            <h2 id="contracts">Every arrangement, by phase</h2>
+            <p>
+              Each card is one contract: what Bitcoin enforces, what the signed agreement adds, and
+              what can go wrong.
+            </p>
+          </div>
           {phases.map((p) => (
-            <div key={p}>
-              <h2 style={{ fontSize: "1.5rem" }}>{PHASES[p]?.label ?? `Phase ${p}`}</h2>
+            <section
+              key={p}
+              className="stack"
+              style={{ "--stack": "1.25rem" } as React.CSSProperties}
+              aria-labelledby={`phase-${p}`}
+            >
+              <h3 id={`phase-${p}`}>{PHASES[p]?.label ?? `Phase ${p}`}</h3>
               <div className="grid grid-3 contract-grid">
                 {all
                   .filter((c) => c.phase === p)
@@ -76,7 +91,7 @@ export default function TreasuryPage() {
                     </Link>
                   ))}
               </div>
-            </div>
+            </section>
           ))}
 
           <div className="prose">

@@ -326,6 +326,18 @@ for (const p of roadmap?.phases ?? []) {
   }
 }
 
+// The Phase 0 target /join puts in words: whole days, the goal longer than the start.
+const target = (readJson(join(ROOT, "data/phase0.json")) as { target?: Record<string, unknown> })
+  ?.target;
+const [startDays, goalDays] = [target?.start_days, target?.goal_days];
+if (
+  !Number.isInteger(startDays) ||
+  !Number.isInteger(goalDays) ||
+  Number(startDays) <= 0 ||
+  Number(goalDays) <= Number(startDays)
+)
+  fail("data/phase0.json", "target needs whole start_days and goal_days, the goal the longer");
+
 const contractList = (readJson(join(ROOT, "data/contracts.json")) ?? []) as Record<
   string,
   unknown
