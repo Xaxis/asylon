@@ -8,12 +8,12 @@
     "rank": 2,
     "chosen_by": "choice.primary",
     "measured": [
-      "well_depth_ft"
+      "well_depth_ft",
+      "build_cost_region_factor",
+      "woodlot_cords_per_acre_year"
     ],
     "standing_in": [
       "well_casing_ft",
-      "build_cost_region_factor",
-      "woodlot_cords_per_acre_year",
       "septic_site_acres_min",
       "septic_site_rule_min_sites"
     ]

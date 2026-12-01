@@ -8,12 +8,12 @@
     "rank": 2,
     "chosen_by": "choice.primary",
     "measured": [
-      "well_depth_ft"
+      "well_depth_ft",
+      "build_cost_region_factor",
+      "woodlot_cords_per_acre_year"
     ],
     "standing_in": [
       "well_casing_ft",
-      "build_cost_region_factor",
-      "woodlot_cords_per_acre_year",
       "septic_site_acres_min",
       "septic_site_rule_min_sites"
     ]
@@ -119,9 +119,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 0.6606,
-                "value": 1.834,
-                "high": 3.843
+                "low": 0.2253,
+                "value": 0.4246,
+                "high": 0.6879
               },
               "unit": "acres",
               "inputs": [
@@ -164,9 +164,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 5.517,
-                "value": 7.458,
-                "high": 11.01
+                "low": 4.495,
+                "value": 6.048,
+                "high": 8.989
               },
               "unit": "acres",
               "inputs": [
@@ -228,9 +228,9 @@
             }
           ],
           "capex": {
-            "low": 52280,
-            "value": 113600,
-            "high": 240900
+            "low": 49970,
+            "value": 111200,
+            "high": 238500
           },
           "opex_year": {
             "low": 0,
@@ -1090,9 +1090,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 0.6606,
-                "value": 1.834,
-                "high": 3.843
+                "low": 0.2253,
+                "value": 0.4246,
+                "high": 0.6879
               },
               "unit": "acres",
               "inputs": [
@@ -1261,9 +1261,9 @@
               "id": "build_usd_ft2",
               "label": "Build cost, envelope and fire hardening included",
               "value": {
-                "low": 166.4,
-                "value": 189.7,
-                "high": 262.5
+                "low": 171.2,
+                "value": 195.2,
+                "high": 270.1
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -1277,9 +1277,9 @@
               "id": "storage_usd_ft2",
               "label": "Build cost of the post-frame stores",
               "value": {
-                "low": 21,
-                "value": 48,
-                "high": 64
+                "low": 21.61,
+                "value": 49.39,
+                "high": 65.85
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -1300,14 +1300,14 @@
             }
           ],
           "capex": {
-            "low": 817100,
-            "value": 1058000,
-            "high": 1556000
+            "low": 840700,
+            "value": 1089000,
+            "high": 1601000
           },
           "opex_year": {
-            "low": 23720,
-            "value": 28790,
-            "high": 53000
+            "low": 24200,
+            "value": 29400,
+            "high": 54260
           },
           "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
@@ -1726,9 +1726,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 36250,
-                "value": 41910,
-                "high": 67350
+                "low": 36740,
+                "value": 42520,
+                "high": 68590
               },
               "unit": "USD/year",
               "inputs": [
@@ -1809,9 +1809,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 11980,
-                "value": 21490,
-                "high": 38540
+                "low": 12150,
+                "value": 21800,
+                "high": 39200
               },
               "unit": "USD/year",
               "inputs": [
@@ -1933,9 +1933,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 9148,
-                "value": 12370,
-                "high": 18260
+                "low": 7452,
+                "value": 10030,
+                "high": 14900
               },
               "unit": "USD",
               "inputs": [
@@ -1962,9 +1962,9 @@
             }
           ],
           "capex": {
-            "low": 2261,
-            "value": 3654,
-            "high": 5053
+            "low": 2206,
+            "value": 3598,
+            "high": 4994
           },
           "opex_year": {
             "low": 1060,
@@ -1986,9 +1986,9 @@
           "high": 0
         },
         "woodlot_acres": {
-          "low": 0.6606,
-          "value": 1.834,
-          "high": 3.843
+          "low": 0.2253,
+          "value": 0.4246,
+          "high": 0.6879
         },
         "built_acres": {
           "low": 0.1092,
@@ -1996,42 +1996,42 @@
           "high": 0.1753
         },
         "total_acres": {
-          "low": 5.517,
-          "value": 7.458,
-          "high": 11.01
+          "low": 4.495,
+          "value": 6.048,
+          "high": 8.989
         }
       },
       "totals": {
         "capex": {
-          "low": 1369000,
-          "value": 1627000,
-          "high": 2176000
+          "low": 1391000,
+          "value": 1656000,
+          "high": 2216000
         },
         "opex_year": {
-          "low": 36250,
-          "value": 41910,
-          "high": 67350
+          "low": 36740,
+          "value": 42520,
+          "high": 68590
         },
         "capex_per_person": {
-          "low": 136900,
-          "value": 162700,
-          "high": 217600
+          "low": 139100,
+          "value": 165600,
+          "high": 221600
         },
         "opex_per_person_year": {
-          "low": 3625,
-          "value": 4191,
-          "high": 6735
+          "low": 3674,
+          "value": 4252,
+          "high": 6859
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 522100,
+          "swing_usd": 535700,
           "direction": "high raises"
         },
         {
           "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 495200,
+          "swing_usd": 509600,
           "direction": "high raises"
         },
         {
@@ -2056,12 +2056,12 @@
         },
         {
           "id": "floor_m2_workshop_min",
-          "swing_usd": 61790,
+          "swing_usd": 63410,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_common_house_min",
-          "swing_usd": 61790,
+          "swing_usd": 63410,
           "direction": "high raises"
         },
         {
@@ -2071,7 +2071,7 @@
         },
         {
           "id": "floor_m2_clinic_min",
-          "swing_usd": 51530,
+          "swing_usd": 52890,
           "direction": "high raises"
         }
       ],
@@ -2423,9 +2423,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 1.798,
-                "value": 5.087,
-                "high": 10.69
+                "low": 0.6142,
+                "value": 1.178,
+                "high": 1.919
               },
               "unit": "acres",
               "inputs": [
@@ -2469,9 +2469,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 16.24,
-                "value": 21.92,
-                "high": 32.35
+                "low": 13.35,
+                "value": 18.01,
+                "high": 26.83
               },
               "unit": "acres",
               "inputs": [
@@ -2534,9 +2534,9 @@
             }
           ],
           "capex": {
-            "low": 115000,
-            "value": 187200,
-            "high": 422200
+            "low": 108700,
+            "value": 180700,
+            "high": 415500
           },
           "opex_year": {
             "low": 0,
@@ -3407,9 +3407,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 1.798,
-                "value": 5.087,
-                "high": 10.69
+                "low": 0.6142,
+                "value": 1.178,
+                "high": 1.919
               },
               "unit": "acres",
               "inputs": [
@@ -3578,9 +3578,9 @@
               "id": "build_usd_ft2",
               "label": "Build cost, envelope and fire hardening included",
               "value": {
-                "low": 166.4,
-                "value": 189.7,
-                "high": 262.5
+                "low": 171.2,
+                "value": 195.2,
+                "high": 270.1
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -3594,9 +3594,9 @@
               "id": "storage_usd_ft2",
               "label": "Build cost of the post-frame stores",
               "value": {
-                "low": 21,
-                "value": 48,
-                "high": 64
+                "low": 21.61,
+                "value": 49.39,
+                "high": 65.85
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -3617,14 +3617,14 @@
             }
           ],
           "capex": {
-            "low": 2142000,
-            "value": 2856000,
-            "high": 4268000
+            "low": 2203000,
+            "value": 2938000,
+            "high": 4391000
           },
           "opex_year": {
-            "low": 60160,
-            "value": 74870,
-            "high": 140600
+            "low": 61410,
+            "value": 76520,
+            "high": 144000
           },
           "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
@@ -4051,9 +4051,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 84710,
-                "value": 100200,
-                "high": 167900
+                "low": 85970,
+                "value": 101900,
+                "high": 171300
               },
               "unit": "USD/year",
               "inputs": [
@@ -4135,9 +4135,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 9437,
-                "value": 17130,
-                "high": 31630
+                "low": 9585,
+                "value": 17420,
+                "high": 32240
               },
               "unit": "USD/year",
               "inputs": [
@@ -4260,9 +4260,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 26920,
-                "value": 36340,
-                "high": 53640
+                "low": 22140,
+                "value": 29860,
+                "high": 44480
               },
               "unit": "USD",
               "inputs": [
@@ -4290,9 +4290,9 @@
             }
           ],
           "capex": {
-            "low": 2821,
-            "value": 4230,
-            "high": 5682
+            "low": 2671,
+            "value": 4074,
+            "high": 5509
           },
           "opex_year": {
             "low": 1060,
@@ -4314,9 +4314,9 @@
           "high": 0
         },
         "woodlot_acres": {
-          "low": 1.798,
-          "value": 5.087,
-          "high": 10.69
+          "low": 0.6142,
+          "value": 1.178,
+          "high": 1.919
         },
         "built_acres": {
           "low": 0.2885,
@@ -4324,42 +4324,42 @@
           "high": 0.485
         },
         "total_acres": {
-          "low": 16.24,
-          "value": 21.92,
-          "high": 32.35
+          "low": 13.35,
+          "value": 18.01,
+          "high": 26.83
         }
       },
       "totals": {
         "capex": {
-          "low": 3233000,
-          "value": 3973000,
-          "high": 5506000
+          "low": 3290000,
+          "value": 4049000,
+          "high": 5619000
         },
         "opex_year": {
-          "low": 84710,
-          "value": 100200,
-          "high": 167900
+          "low": 85970,
+          "value": 101900,
+          "high": 171300
         },
         "capex_per_person": {
-          "low": 107800,
-          "value": 132400,
-          "high": 183500
+          "low": 109700,
+          "value": 135000,
+          "high": 187300
         },
         "opex_per_person_year": {
-          "low": 2824,
-          "value": 3341,
-          "high": 5596
+          "low": 2866,
+          "value": 3396,
+          "high": 5709
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 1562000,
+          "swing_usd": 1603000,
           "direction": "high raises"
         },
         {
           "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 1373000,
+          "swing_usd": 1413000,
           "direction": "high raises"
         },
         {
@@ -4379,12 +4379,12 @@
         },
         {
           "id": "floor_m2_common_house_per_person",
-          "swing_usd": 246800,
+          "swing_usd": 253300,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_workshop_per_person",
-          "swing_usd": 164600,
+          "swing_usd": 168900,
           "direction": "high raises"
         },
         {
@@ -4394,12 +4394,12 @@
         },
         {
           "id": "fire_resistant_house_cost_premium",
-          "swing_usd": 134600,
+          "swing_usd": 138500,
           "direction": "high raises"
         },
         {
           "id": "insul_passivehouse_cost_premium",
-          "swing_usd": 131400,
+          "swing_usd": 135200,
           "direction": "high raises"
         }
       ],
@@ -4756,9 +4756,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 5.984,
-                "value": 16.94,
-                "high": 35.6
+                "low": 2.044,
+                "value": 3.922,
+                "high": 6.393
               },
               "unit": "acres",
               "inputs": [
@@ -4800,9 +4800,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 54.11,
-                "value": 73.06,
-                "high": 107.8
+                "low": 44.51,
+                "value": 60.04,
+                "high": 89.43
               },
               "unit": "acres",
               "inputs": [
@@ -4864,9 +4864,9 @@
             }
           ],
           "capex": {
-            "low": 312200,
-            "value": 464300,
-            "high": 1195000
+            "low": 291700,
+            "value": 442700,
+            "high": 1172000
           },
           "opex_year": {
             "low": 0,
@@ -5741,9 +5741,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 5.984,
-                "value": 16.94,
-                "high": 35.6
+                "low": 2.044,
+                "value": 3.922,
+                "high": 6.393
               },
               "unit": "acres",
               "inputs": [
@@ -5908,9 +5908,9 @@
               "id": "build_usd_ft2",
               "label": "Build cost, envelope and fire hardening included",
               "value": {
-                "low": 166.4,
-                "value": 189.7,
-                "high": 262.5
+                "low": 171.2,
+                "value": 195.2,
+                "high": 270.1
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -5924,9 +5924,9 @@
               "id": "storage_usd_ft2",
               "label": "Build cost of the post-frame stores",
               "value": {
-                "low": 21,
-                "value": 48,
-                "high": 64
+                "low": 21.61,
+                "value": 49.39,
+                "high": 65.85
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -5947,14 +5947,14 @@
             }
           ],
           "capex": {
-            "low": 7111000,
-            "value": 9497000,
-            "high": 14200000
+            "low": 7316000,
+            "value": 9771000,
+            "high": 14610000
           },
           "opex_year": {
-            "low": 197800,
-            "value": 246900,
-            "high": 465700
+            "low": 202000,
+            "value": 252400,
+            "high": 477100
           },
           "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
@@ -6380,9 +6380,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 267800,
-                "value": 319100,
-                "high": 543800
+                "low": 272000,
+                "value": 324600,
+                "high": 555100
               },
               "unit": "USD/year",
               "inputs": [
@@ -6463,9 +6463,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 8981,
-                "value": 16370,
-                "high": 30600
+                "low": 9128,
+                "value": 16650,
+                "high": 31200
               },
               "unit": "USD/year",
               "inputs": [
@@ -6587,9 +6587,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 89710,
-                "value": 121100,
-                "high": 178800
+                "low": 73800,
+                "value": 99540,
+                "high": 148300
               },
               "unit": "USD",
               "inputs": [
@@ -6616,9 +6616,9 @@
             }
           ],
           "capex": {
-            "low": 4145,
-            "value": 5659,
-            "high": 7430
+            "low": 3774,
+            "value": 5249,
+            "high": 6920
           },
           "opex_year": {
             "low": 1060,
@@ -6640,9 +6640,9 @@
           "high": 0
         },
         "woodlot_acres": {
-          "low": 5.984,
-          "value": 16.94,
-          "high": 35.6
+          "low": 2.044,
+          "value": 3.922,
+          "high": 6.393
         },
         "built_acres": {
           "low": 0.9635,
@@ -6650,42 +6650,42 @@
           "high": 1.619
         },
         "total_acres": {
-          "low": 54.11,
-          "value": 73.06,
-          "high": 107.8
+          "low": 44.51,
+          "value": 60.04,
+          "high": 89.43
         }
       },
       "totals": {
         "capex": {
-          "low": 10290000,
-          "value": 12750000,
-          "high": 17840000
+          "low": 10480000,
+          "value": 13000000,
+          "high": 18210000
         },
         "opex_year": {
-          "low": 267800,
-          "value": 319100,
-          "high": 543800
+          "low": 272000,
+          "value": 324600,
+          "high": 555100
         },
         "capex_per_person": {
-          "low": 102900,
-          "value": 127500,
-          "high": 178400
+          "low": 104800,
+          "value": 130000,
+          "high": 182100
         },
         "opex_per_person_year": {
-          "low": 2678,
-          "value": 3191,
-          "high": 5438
+          "low": 2720,
+          "value": 3246,
+          "high": 5551
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 5204000,
+          "swing_usd": 5340000,
           "direction": "high raises"
         },
         {
           "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 4575000,
+          "swing_usd": 4707000,
           "direction": "high raises"
         },
         {
@@ -6705,22 +6705,22 @@
         },
         {
           "id": "floor_m2_common_house_per_person",
-          "swing_usd": 823000,
+          "swing_usd": 844700,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_workshop_per_person",
-          "swing_usd": 617200,
+          "swing_usd": 633400,
           "direction": "high raises"
         },
         {
           "id": "fire_resistant_house_cost_premium",
-          "swing_usd": 448500,
+          "swing_usd": 461500,
           "direction": "high raises"
         },
         {
           "id": "insul_passivehouse_cost_premium",
-          "swing_usd": 437800,
+          "swing_usd": 450400,
           "direction": "high raises"
         },
         {
@@ -7089,9 +7089,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 0.6606,
-                "value": 1.834,
-                "high": 3.843
+                "low": 0.2253,
+                "value": 0.4246,
+                "high": 0.6879
               },
               "unit": "acres",
               "inputs": [
@@ -7134,9 +7134,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 27.81,
-                "value": 38.45,
-                "high": 45.51
+                "low": 26.46,
+                "value": 37.04,
+                "high": 43.81
               },
               "unit": "acres",
               "inputs": [
@@ -7199,9 +7199,9 @@
             }
           ],
           "capex": {
-            "low": 101300,
-            "value": 165000,
-            "high": 292600
+            "low": 98950,
+            "value": 162600,
+            "high": 290300
           },
           "opex_year": {
             "low": 0,
@@ -8069,9 +8069,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 0.6606,
-                "value": 1.834,
-                "high": 3.843
+                "low": 0.2253,
+                "value": 0.4246,
+                "high": 0.6879
               },
               "unit": "acres",
               "inputs": [
@@ -8240,9 +8240,9 @@
               "id": "build_usd_ft2",
               "label": "Build cost, envelope and fire hardening included",
               "value": {
-                "low": 166.4,
-                "value": 189.7,
-                "high": 262.5
+                "low": 171.2,
+                "value": 195.2,
+                "high": 270.1
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -8256,9 +8256,9 @@
               "id": "storage_usd_ft2",
               "label": "Build cost of the post-frame stores",
               "value": {
-                "low": 21,
-                "value": 48,
-                "high": 64
+                "low": 21.61,
+                "value": 49.39,
+                "high": 65.85
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -8279,14 +8279,14 @@
             }
           ],
           "capex": {
-            "low": 817100,
-            "value": 1058000,
-            "high": 1556000
+            "low": 840700,
+            "value": 1089000,
+            "high": 1601000
           },
           "opex_year": {
-            "low": 23720,
-            "value": 28790,
-            "high": 53000
+            "low": 24200,
+            "value": 29400,
+            "high": 54260
           },
           "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
@@ -8704,9 +8704,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 36430,
-                "value": 41910,
-                "high": 67350
+                "low": 36910,
+                "value": 42520,
+                "high": 68590
               },
               "unit": "USD/year",
               "inputs": [
@@ -8786,9 +8786,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 12000,
-                "value": 21490,
-                "high": 38540
+                "low": 12170,
+                "value": 21800,
+                "high": 39200
               },
               "unit": "USD/year",
               "inputs": [
@@ -8909,9 +8909,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 46110,
-                "value": 63760,
-                "high": 75450
+                "low": 43870,
+                "value": 61420,
+                "high": 72640
               },
               "unit": "USD",
               "inputs": [
@@ -8939,9 +8939,9 @@
             }
           ],
           "capex": {
-            "low": 3176,
-            "value": 4569,
-            "high": 5978
+            "low": 3163,
+            "value": 4558,
+            "high": 5958
           },
           "opex_year": {
             "low": 1060,
@@ -8963,9 +8963,9 @@
           "high": 36.74
         },
         "woodlot_acres": {
-          "low": 0.6606,
-          "value": 1.834,
-          "high": 3.843
+          "low": 0.2253,
+          "value": 0.4246,
+          "high": 0.6879
         },
         "built_acres": {
           "low": 0.1092,
@@ -8973,42 +8973,42 @@
           "high": 0.1753
         },
         "total_acres": {
-          "low": 27.81,
-          "value": 38.45,
-          "high": 45.51
+          "low": 26.46,
+          "value": 37.04,
+          "high": 43.81
         }
       },
       "totals": {
         "capex": {
-          "low": 1431000,
-          "value": 1690000,
-          "high": 2239000
+          "low": 1453000,
+          "value": 1719000,
+          "high": 2280000
         },
         "opex_year": {
-          "low": 36430,
-          "value": 41910,
-          "high": 67350
+          "low": 36910,
+          "value": 42520,
+          "high": 68590
         },
         "capex_per_person": {
-          "low": 143100,
-          "value": 169000,
-          "high": 223900
+          "low": 145300,
+          "value": 171900,
+          "high": 228000
         },
         "opex_per_person_year": {
-          "low": 3643,
-          "value": 4191,
-          "high": 6735
+          "low": 3691,
+          "value": 4252,
+          "high": 6859
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 522100,
+          "swing_usd": 535700,
           "direction": "high raises"
         },
         {
           "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 495200,
+          "swing_usd": 509600,
           "direction": "high raises"
         },
         {
@@ -9033,12 +9033,12 @@
         },
         {
           "id": "floor_m2_workshop_min",
-          "swing_usd": 61790,
+          "swing_usd": 63410,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_common_house_min",
-          "swing_usd": 61790,
+          "swing_usd": 63410,
           "direction": "high raises"
         },
         {
@@ -9048,7 +9048,7 @@
         },
         {
           "id": "floor_m2_clinic_min",
-          "swing_usd": 51530,
+          "swing_usd": 52880,
           "direction": "high raises"
         }
       ],
@@ -9408,9 +9408,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 1.798,
-                "value": 5.087,
-                "high": 10.69
+                "low": 0.6142,
+                "value": 1.178,
+                "high": 1.919
               },
               "unit": "acres",
               "inputs": [
@@ -9454,9 +9454,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 82.99,
-                "value": 114.9,
-                "high": 136
+                "low": 79.25,
+                "value": 111,
+                "high": 131.3
               },
               "unit": "acres",
               "inputs": [
@@ -9519,9 +9519,9 @@
             }
           ],
           "capex": {
-            "low": 252300,
-            "value": 341400,
-            "high": 578300
+            "low": 246000,
+            "value": 334900,
+            "high": 571600
           },
           "opex_year": {
             "low": 0,
@@ -10399,9 +10399,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 1.798,
-                "value": 5.087,
-                "high": 10.69
+                "low": 0.6142,
+                "value": 1.178,
+                "high": 1.919
               },
               "unit": "acres",
               "inputs": [
@@ -10570,9 +10570,9 @@
               "id": "build_usd_ft2",
               "label": "Build cost, envelope and fire hardening included",
               "value": {
-                "low": 166.4,
-                "value": 189.7,
-                "high": 262.5
+                "low": 171.2,
+                "value": 195.2,
+                "high": 270.1
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -10586,9 +10586,9 @@
               "id": "storage_usd_ft2",
               "label": "Build cost of the post-frame stores",
               "value": {
-                "low": 21,
-                "value": 48,
-                "high": 64
+                "low": 21.61,
+                "value": 49.39,
+                "high": 65.85
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -10609,14 +10609,14 @@
             }
           ],
           "capex": {
-            "low": 2142000,
-            "value": 2856000,
-            "high": 4268000
+            "low": 2203000,
+            "value": 2938000,
+            "high": 4391000
           },
           "opex_year": {
-            "low": 60160,
-            "value": 74870,
-            "high": 140600
+            "low": 61410,
+            "value": 76520,
+            "high": 144000
           },
           "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
@@ -11041,9 +11041,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 84770,
-                "value": 100200,
-                "high": 167900
+                "low": 86030,
+                "value": 101900,
+                "high": 171300
               },
               "unit": "USD/year",
               "inputs": [
@@ -11124,9 +11124,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 9441,
-                "value": 17130,
-                "high": 31630
+                "low": 9589,
+                "value": 17420,
+                "high": 32240
               },
               "unit": "USD/year",
               "inputs": [
@@ -11248,9 +11248,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 137600,
-                "value": 190500,
-                "high": 225400
+                "low": 131400,
+                "value": 184000,
+                "high": 217700
               },
               "unit": "USD",
               "inputs": [
@@ -11278,9 +11278,9 @@
             }
           ],
           "capex": {
-            "low": 5261,
-            "value": 6977,
-            "high": 8414
+            "low": 5141,
+            "value": 6854,
+            "high": 8329
           },
           "opex_year": {
             "low": 1060,
@@ -11302,9 +11302,9 @@
           "high": 110.2
         },
         "woodlot_acres": {
-          "low": 1.798,
-          "value": 5.087,
-          "high": 10.69
+          "low": 0.6142,
+          "value": 1.178,
+          "high": 1.919
         },
         "built_acres": {
           "low": 0.2885,
@@ -11312,42 +11312,42 @@
           "high": 0.485
         },
         "total_acres": {
-          "low": 82.99,
-          "value": 114.9,
-          "high": 136
+          "low": 79.25,
+          "value": 111,
+          "high": 131.3
         }
       },
       "totals": {
         "capex": {
-          "low": 3406000,
-          "value": 4148000,
-          "high": 5682000
+          "low": 3463000,
+          "value": 4224000,
+          "high": 5795000
         },
         "opex_year": {
-          "low": 84770,
-          "value": 100200,
-          "high": 167900
+          "low": 86030,
+          "value": 101900,
+          "high": 171300
         },
         "capex_per_person": {
-          "low": 113500,
-          "value": 138300,
-          "high": 189400
+          "low": 115400,
+          "value": 140800,
+          "high": 193200
         },
         "opex_per_person_year": {
-          "low": 2826,
-          "value": 3341,
-          "high": 5596
+          "low": 2868,
+          "value": 3396,
+          "high": 5709
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 1562000,
+          "swing_usd": 1603000,
           "direction": "high raises"
         },
         {
           "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 1373000,
+          "swing_usd": 1413000,
           "direction": "high raises"
         },
         {
@@ -11367,12 +11367,12 @@
         },
         {
           "id": "floor_m2_common_house_per_person",
-          "swing_usd": 246800,
+          "swing_usd": 253300,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_workshop_per_person",
-          "swing_usd": 164600,
+          "swing_usd": 168900,
           "direction": "high raises"
         },
         {
@@ -11382,12 +11382,12 @@
         },
         {
           "id": "fire_resistant_house_cost_premium",
-          "swing_usd": 134600,
+          "swing_usd": 138500,
           "direction": "high raises"
         },
         {
           "id": "insul_passivehouse_cost_premium",
-          "swing_usd": 131400,
+          "swing_usd": 135200,
           "direction": "high raises"
         }
       ],
@@ -11752,9 +11752,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 5.984,
-                "value": 16.94,
-                "high": 35.6
+                "low": 2.044,
+                "value": 3.922,
+                "high": 6.393
               },
               "unit": "acres",
               "inputs": [
@@ -11796,9 +11796,9 @@
               "id": "total_acres",
               "label": "All land",
               "value": {
-                "low": 276.6,
-                "value": 383,
-                "high": 453.2
+                "low": 264.2,
+                "value": 370,
+                "high": 437.6
               },
               "unit": "acres",
               "inputs": [
@@ -11861,9 +11861,9 @@
             }
           ],
           "capex": {
-            "low": 747500,
-            "value": 978200,
-            "high": 1716000
+            "low": 726600,
+            "value": 956600,
+            "high": 1693000
           },
           "opex_year": {
             "low": 0,
@@ -12746,9 +12746,9 @@
               "id": "woodlot_acres",
               "label": "Woodlot",
               "value": {
-                "low": 5.984,
-                "value": 16.94,
-                "high": 35.6
+                "low": 2.044,
+                "value": 3.922,
+                "high": 6.393
               },
               "unit": "acres",
               "inputs": [
@@ -12913,9 +12913,9 @@
               "id": "build_usd_ft2",
               "label": "Build cost, envelope and fire hardening included",
               "value": {
-                "low": 166.4,
-                "value": 189.7,
-                "high": 262.5
+                "low": 171.2,
+                "value": 195.2,
+                "high": 270.1
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -12929,9 +12929,9 @@
               "id": "storage_usd_ft2",
               "label": "Build cost of the post-frame stores",
               "value": {
-                "low": 21,
-                "value": 48,
-                "high": 64
+                "low": 21.61,
+                "value": 49.39,
+                "high": 65.85
               },
               "unit": "USD/ft2",
               "inputs": [
@@ -12952,14 +12952,14 @@
             }
           ],
           "capex": {
-            "low": 7111000,
-            "value": 9497000,
-            "high": 14200000
+            "low": 7316000,
+            "value": 9771000,
+            "high": 14610000
           },
           "opex_year": {
-            "low": 197800,
-            "value": 246900,
-            "high": 465700
+            "low": 202000,
+            "value": 252400,
+            "high": 477100
           },
           "note": "Private floor per person plus shared rooms, each at least its minimum size. Built stick by contractors to Passive House, ignition-resistant, insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. Site work, septic and the road are under land, the water line under water."
         },
@@ -13383,9 +13383,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 267800,
-                "value": 319100,
-                "high": 543800
+                "low": 272000,
+                "value": 324600,
+                "high": 555100
               },
               "unit": "USD/year",
               "inputs": [
@@ -13465,9 +13465,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 8981,
-                "value": 16370,
-                "high": 30600
+                "low": 9128,
+                "value": 16650,
+                "high": 31200
               },
               "unit": "USD/year",
               "inputs": [
@@ -13588,9 +13588,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 458700,
-                "value": 635000,
-                "high": 751400
+                "low": 438000,
+                "value": 613400,
+                "high": 725600
               },
               "unit": "USD",
               "inputs": [
@@ -13606,6 +13606,7 @@
                 "heat_wh_per_m2_hdd_passive",
                 "kcal_per_person_day",
                 "land_per_person_acres_more_meat",
+                "land_per_person_acres_plant_dairy_eggs",
                 "land_peters2016_diet_kcal_basis",
                 "loss_planting_margin_fraction",
                 "loss_postharvest_fraction",
@@ -13617,9 +13618,9 @@
             }
           ],
           "capex": {
-            "low": 9495,
-            "value": 10980,
-            "high": 12950
+            "low": 9326,
+            "value": 10860,
+            "high": 12640
           },
           "opex_year": {
             "low": 1060,
@@ -13641,9 +13642,9 @@
           "high": 367.4
         },
         "woodlot_acres": {
-          "low": 5.984,
-          "value": 16.94,
-          "high": 35.6
+          "low": 2.044,
+          "value": 3.922,
+          "high": 6.393
         },
         "built_acres": {
           "low": 0.9635,
@@ -13651,42 +13652,42 @@
           "high": 1.619
         },
         "total_acres": {
-          "low": 276.6,
-          "value": 383,
-          "high": 453.2
+          "low": 264.2,
+          "value": 370,
+          "high": 437.6
         }
       },
       "totals": {
         "capex": {
-          "low": 10830000,
-          "value": 13300000,
-          "high": 18390000
+          "low": 11020000,
+          "value": 13550000,
+          "high": 18760000
         },
         "opex_year": {
-          "low": 267800,
-          "value": 319100,
-          "high": 543800
+          "low": 272000,
+          "value": 324600,
+          "high": 555100
         },
         "capex_per_person": {
-          "low": 108300,
-          "value": 133000,
-          "high": 183900
+          "low": 110200,
+          "value": 135500,
+          "high": 187600
         },
         "opex_per_person_year": {
-          "low": 2678,
-          "value": 3191,
-          "high": 5438
+          "low": 2720,
+          "value": 3246,
+          "high": 5551
         }
       },
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 5204000,
+          "swing_usd": 5340000,
           "direction": "high raises"
         },
         {
           "id": "build_usd_per_ft2_stick_contracted",
-          "swing_usd": 4575000,
+          "swing_usd": 4707000,
           "direction": "high raises"
         },
         {
@@ -13706,22 +13707,22 @@
         },
         {
           "id": "floor_m2_common_house_per_person",
-          "swing_usd": 823000,
+          "swing_usd": 844700,
           "direction": "high raises"
         },
         {
           "id": "floor_m2_workshop_per_person",
-          "swing_usd": 617200,
+          "swing_usd": 633400,
           "direction": "high raises"
         },
         {
           "id": "fire_resistant_house_cost_premium",
-          "swing_usd": 448500,
+          "swing_usd": 461500,
           "direction": "high raises"
         },
         {
           "id": "insul_passivehouse_cost_premium",
-          "swing_usd": 437800,
+          "swing_usd": 450400,
           "direction": "high raises"
         },
         {
@@ -14139,6 +14140,18 @@
           "low": 102,
           "high": 190,
           "unit": "ft"
+        },
+        "build_cost_region_factor": {
+          "value": 1.0289,
+          "low": null,
+          "high": null,
+          "unit": "ratio"
+        },
+        "woodlot_cords_per_acre_year": {
+          "value": 2.16,
+          "low": 1.51,
+          "high": 3.22,
+          "unit": "cords/acre/yr"
         }
       }
     },

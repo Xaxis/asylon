@@ -28,8 +28,10 @@ export function HomeCost() {
         <span className="answer-note">
           To build a village of {p.people}, from {usd(each.low)} to {usd(each.high)}, at US prices
           {borrowed.length ? `, with US values for the ${listText(borrowed)} for now` : ""}
-          {unpriced.length ? `, and the ${listText(unpriced)} not yet priced` : ""}.{" "}
-          <span className="answer-go">Size it yourself</span>
+          {unpriced.length
+            ? `${borrowed.length ? ", and" : ", with"} no figure yet for the ${listText(unpriced)}`
+            : ""}
+          . <span className="answer-go">Size it yourself</span>
         </span>
       </Link>
     </li>
