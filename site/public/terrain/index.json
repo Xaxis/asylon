@@ -1,6 +1,6 @@
 {
   "computed_by": "scripts/geo-terrain.ts",
-  "note": "Regions with terrain: every region in the top five under any ranking variant. Each has <id>.json and <id>.bin.",
+  "note": "Regions with terrain: every chosen region, and every region in the top five under any variant of either ranking rule. Each has <id>.json and <id>.bin.",
   "regions": [
     "us-mo-ozarks",
     "uy-sierras",
@@ -9,12 +9,16 @@
     "nz-nelson-tasman",
     "us-me-north",
     "us-ak-kenai",
+    "us-ak-lynn-canal",
     "au-nsw-new-england",
     "us-ak-matsu",
     "us-mi-up",
     "jp-hokkaido",
+    "us-id-panhandle",
     "us-nh-coos",
+    "us-ca-klamath",
     "au-tas-northwest",
-    "au-tas-south"
+    "au-tas-south",
+    "pt-centro"
   ]
 }

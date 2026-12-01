@@ -53,9 +53,10 @@ export default async function Pledges() {
         <p>
           If the village goes ahead, money moves only in this order. You join the cooperative; you
           pay your part of a small founding fund, which can be lost; you pledge your share of the
-          land into an escrow of your own; at closing the land trust buys the land and leases it to
-          the cooperative; then the first homes are built. The figures are one household&apos;s,
-          from the capacity model.
+          land into an escrow of your own; at closing the body that will hold the land for good buys
+          it (in Uruguay and New Zealand the co-operative itself, in the United States a land trust
+          that leases it to the cooperative); then the first homes are built. The figures are one
+          household&apos;s, from the capacity model.
         </p>
         <MoneyPath variant="summary" href="/join#money" />
       </section>

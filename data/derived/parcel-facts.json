@@ -1,15 +1,17 @@
 {
   "computed_by": "scripts/geo-parcel.ts",
-  "sources": [
-    "usgs2026nwis",
-    "nrcs2026sdafarmland"
-  ],
   "notes": [
     "gauges: monthly means of daily discharge over each gauge's record, converted from cubic feet a second to litres a second. median_lps is the typical year's mean for that month; lowest_lps the lowest that month's mean has been in the record. A month's mean hides its lowest days.",
-    "soils: shares of each soil survey area's mapped acres by farmland classification (SSURGO map unit acres). Prime farmland and farmland of statewide importance are the soils fit for crops; a map unit's class describes its dominant soils, not every acre in it."
+    "soils: shares of each soil survey area's mapped acres by farmland classification (SSURGO map unit acres). Prime farmland and farmland of statewide importance are the soils fit for crops; a map unit's class describes its dominant soils, not every acre in it.",
+    "coneat: rural padrones in each catastral section that holds a search place, and in the whole department, weighted by cadastral area (AREAHA hectares plus AREAMC square metres). The CONEAT index rates a padrón's capacity to produce beef, mutton and wool against the national mean of 100, as the area-weighted mean of its soil groups; it does not rate cropland directly. at_or_above_mean_pct is the share of the land in padrones rated 100 or more, below_50_pct the share rated under 50. Padrones with no index or no area are left out.",
+    "flow_gauges: for each search place, the nearest gauge in Dinagua's public station catalogue whose type measures flow (Hidrométrica), still open and with a drainage area, with the straight-line distance from the place. Their records are not in the open data catalogue; the checklist names them for a buyer to ask Dinagua about."
   ],
   "regions": {
     "us-mo-ozarks": {
+      "sources": [
+        "usgs2026nwis",
+        "nrcs2026sdafarmland"
+      ],
       "gauges": [
         {
           "site": "07058000",
@@ -206,6 +208,71 @@
           "prime_if_drained_pct": 0,
           "statewide_pct": 1.8,
           "not_prime_pct": 93.4
+        }
+      ]
+    },
+    "uy-sierras": {
+      "sources": [
+        "mgap2026coneatservice",
+        "mgap2026coneatuy",
+        "dinagua2026catalogo",
+        "osm2026solisnominatim"
+      ],
+      "gauges": [],
+      "soils": [],
+      "coneat": [
+        {
+          "area": "LAVALLEJA-2",
+          "name": "Catastral section 2 (Solís de Mataojo)",
+          "padrones": 1691,
+          "hectares": 46462,
+          "mean_index": 73,
+          "at_or_above_mean_pct": 31.5,
+          "below_50_pct": 34.9
+        },
+        {
+          "area": "LAVALLEJA-13",
+          "name": "Catastral section 13 (Estación Solís)",
+          "padrones": 2156,
+          "hectares": 41995,
+          "mean_index": 105,
+          "at_or_above_mean_pct": 59.6,
+          "below_50_pct": 8
+        },
+        {
+          "area": "LAVALLEJA",
+          "name": "All of Lavalleja",
+          "padrones": 15119,
+          "hectares": 980766,
+          "mean_index": 80,
+          "at_or_above_mean_pct": 26,
+          "below_50_pct": 14.2
+        }
+      ],
+      "flow_gauges": [
+        {
+          "near": "Solís de Mataojo",
+          "km": 29,
+          "station": 710,
+          "code": "71.0",
+          "name": "Pan de Azucar Pte. R-9",
+          "river": "Ao. Pan De Azúcar",
+          "drainage_km2": 318,
+          "from_year": 1956,
+          "lat": -34.78102,
+          "lon": -55.23375
+        },
+        {
+          "near": "Estación Solís",
+          "km": 11,
+          "station": 1170,
+          "code": "117.0",
+          "name": "Paso Roldán",
+          "river": "Río Santa Lucía",
+          "drainage_km2": 1078,
+          "from_year": 1969,
+          "lat": -34.26716639396738,
+          "lon": -55.454576432639435
         }
       ]
     }

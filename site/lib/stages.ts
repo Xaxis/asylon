@@ -27,7 +27,7 @@ export const STAGES = [
     label: "Founding member",
     short:
       "In the founding circle: joins the cooperative, pays a part of the founding fund, then pledges a share of the land into an escrow of their own.",
-    next: "At closing the land trust, formed to be the buyer, buys the land and leases it to the cooperative; then the first homes are built.",
+    next: "At closing the body that will hold the land for good buys it (in Uruguay the agrarian co-operative, in New Zealand the co-operative company, in the United States a land trust that leases it to the cooperative); then the first homes are built.",
   },
   {
     id: "resident",

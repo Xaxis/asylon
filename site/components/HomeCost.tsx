@@ -18,7 +18,7 @@ export function HomeCost({ c }: { c: Choice }) {
   const climate = primary ? v.climates[primary.id] : undefined;
   if (!climate) return null;
   const each = plan(v.inputs, climate, { people: c.people, diet: "plant" }).totals.capex_per_person;
-  const missing = standingIn(climate.regional);
+  const { borrowed, unpriced } = standingIn(climate.regional, v.inputs);
   return (
     <li>
       <Link className="answer" href="/village">
@@ -26,8 +26,11 @@ export function HomeCost({ c }: { c: Choice }) {
         <span className="answer-a">{usd(each.value)} a person</span>
         <span className="answer-note">
           To build a village of {c.people}, from {usd(each.low)} to {usd(each.high)}, at US prices
-          {missing.length ? `, with US values for the ${listText(missing)} for now` : ""}.{" "}
-          <span className="answer-go">Size it yourself</span>
+          {borrowed.length ? `, with US values for the ${listText(borrowed)} for now` : ""}
+          {unpriced.length
+            ? `${borrowed.length ? ", and" : ", with"} no figure yet for the ${listText(unpriced)}`
+            : ""}
+          . <span className="answer-go">Size it yourself</span>
         </span>
       </Link>
     </li>

@@ -338,7 +338,7 @@
     "high": null,
     "unit": "ratio",
     "kind": "design",
-    "note": "A region's contract building price as a share of the 178 USD/ft2 base (build_usd_per_ft2_stick_contracted), applied to every building method because each is priced from that base. 1 for candidate regions in the Census Northeast and West, whose medians (179.30 and 176.87) the base averages to within 1 percent, and for regions outside the US without a factor of their own, which are priced in US dollars at US prices. Candidate regions in the Midwest and the South, and the New Zealand West Coast and Nelson-Tasman, carry their own measured factor (build_cost_region_factor_<region>).",
+    "note": "A region's contract building price as a share of the 178 USD/ft2 base (build_usd_per_ft2_stick_contracted), applied to every building method because each is priced from that base. 1 for candidate regions in the Census Northeast and West, whose medians (179.30 and 176.87) the base averages to within 1 percent, and for regions outside the US without a factor of their own, which are priced in US dollars at US prices. Candidate regions in the Midwest and the South, the New Zealand West Coast and Nelson-Tasman, and Uruguay's Lavalleja hills carry their own measured factor (build_cost_region_factor_<region>).",
     "sources": [
       "census2026soccontract"
     ],
@@ -451,6 +451,26 @@
       "census2026soccontract"
     ],
     "date": "2026-09"
+  },
+  {
+    "id": "build_cost_region_factor_uy_sierras",
+    "value": 1.0289,
+    "low": null,
+    "high": null,
+    "unit": "ratio",
+    "kind": "measured",
+    "note": "The housing ministry's (MVOT) turnkey contract for 30 homes in Minas, Lavalleja (Licitación Pública 10/2022, offers opened 13 October 2022, awarded 22 November 2024), priced at September 2022: UYU 2,876,125.01 a home before tax, 3,508,872.51 with VAT, the land a separate line. The ministry pays the social security on the building labour itself, on a taxable wage of UYU 16,714,300 for the 30 homes; at the unified construction rate of 71.8 percent that adds 400,028.91 a home, so 3,908,901.43 in all. Brought to October 2026 by INE's construction cost index for publicly funded housing (ICCVPu, 100.2396 to 119.6396): 4,665,414. The tender fixes the mix at 10 to 20 percent one-bedroom homes of 35 to 40 m2, 60 to 70 percent two-bedroom of 55 to 60 and 20 to 30 percent three-bedroom of 70 to 75, walls counted in, so the average home is 54.0 to 62.5 m2. At the middle, 58.25 m2, that is 80,093 UYU/m2; at fx_uyu_per_usd 40.629, 1,971.32 USD/m2, or 183.14 USD/ft2 at 10.7639 ft2 per m2. Over the 178 base of build_usd_per_ft2_stick_contracted: 183.14 / 178 = 1.0289. The ends of the mix give 0.9589 and 1.1099. The ministry's 20 homes in Florida, the next department (Licitación Pública 6/2024, priced at October 2024), work out the same way at 1.2906, and its 2026 caps for cooperative housing built traditionally (2,345 UR for a two-bedroom home of 55 m2, land and site works included, at uyu_per_ur 1948.97) at 1.0675. All lie within the base's own range (0.88 to 1.38 of it), which carries the uncertainty, so this factor has none. These are small homes, some joined, built to a state tender, where the US base is privately contracted single-family houses; the 4 percent levy for the professionals' fund is left out.",
+    "sources": [
+      "mvot2024minaslp10",
+      "mvot2022minaspliego",
+      "bps2026aporteconstruccion",
+      "ine2026iccv",
+      "mvot2026floridalp6",
+      "mvot2026rm54",
+      "bcu2026cotizaciones",
+      "census2026soccontract"
+    ],
+    "date": "2026-10"
   },
   {
     "id": "build_usd_per_ft2_stick_owner",

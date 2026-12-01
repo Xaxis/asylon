@@ -177,7 +177,7 @@ export function VillageCalculator({
               </option>
             ))}
           </select>
-          <p className="facts-note">{pricesNote(climate.regional)}</p>
+          <p className="facts-note">{pricesNote(climate.regional, inputs)}</p>
         </div>
       </div>
 

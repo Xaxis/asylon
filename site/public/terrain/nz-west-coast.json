@@ -1,16 +1,16 @@
 {
   "computed_by": "scripts/geo-terrain.ts",
   "region": "nz-west-coast",
-  "source": "copernicus2026glo30",
-  "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "source": "linz2026westcoastdem",
+  "attribution": "West Coast LiDAR 1m DEM (2020-2024), from West Coast Regional Council (licensor), Aerial Surveys (producer) and Toitū Te Whenua Land Information New Zealand, under CC BY 4.0; averaged from 1 m to 9.4 m cells",
   "point": "the region's scored point, -42.35, 171.55",
   "place": "West Coast, New Zealand (Grey Valley), around the point the region is scored at",
-  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative. Copernicus GLO-30 is a surface model: heights include trees and buildings.",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative.",
   "n": 256,
   "cell_m": 9.375,
-  "min_m": 48.5,
-  "max_m": 156.8,
-  "creek_m": 48.5,
+  "min_m": 50,
+  "max_m": 140.9,
+  "creek_m": 50,
   "bbox": [
     171.535413938271,
     -42.36077973409989,
@@ -18,11 +18,11 @@
     -42.33922026590011
   ],
   "bench": {
-    "x": 14,
-    "y": 82,
+    "x": 122,
+    "y": 118,
     "cells": 35,
-    "mean_m": 70,
-    "mean_slope": 0.054,
+    "mean_m": 83.2,
+    "mean_slope": 0.077,
     "above_creek": true
   }
 }

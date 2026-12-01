@@ -86,11 +86,11 @@ export default async function Settings() {
           <h2 id="ranking">{SETTING_LABELS["location.ranking"]}</h2>
           <p className="muted" style={{ margin: 0 }}>
             Choose the rule and its floors, change the assumptions and the weights, and see each
-            rule&apos;s pick and the top ten move before you save. Saved, the public pages follow the
-            rule&apos;s first choice under these settings, unless you choose the regions yourself
-            below. While that is still the research&apos;s first choice, the backups stay the ones
-            the research names for it; otherwise they are the rule&apos;s next picks from other
-            countries.
+            rule&apos;s pick and the top ten move before you save. Saved, the public pages follow
+            the rule&apos;s first choice under these settings, unless you choose the regions
+            yourself below. While that is still the research&apos;s first choice, the backups stay
+            the ones the research names for it; otherwise they are the rule&apos;s next picks from
+            other countries.
           </p>
         </div>
         <SettingForm

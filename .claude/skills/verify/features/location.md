@@ -14,7 +14,7 @@ Where the village goes, why, what argues against it, and every region's scores a
 - try your own weights (`#try`): `components/RankingExplorer.tsx` on the public page, starting from the ranking in force: the rule, the floors, the assumptions, a multiplier on each criterion and regions left out, then what the site would show, the research's decision, both rules' picks and the top ten. It runs in the browser and saves nothing; the admin's settings page wraps the same component in its save form.
 - region page: the four headline facts two by two beside a close locator map (`locatorView()` in `site/lib/location.ts`, a conic centred on the region), then every criterion's score with its evidence, and the sources at the foot.
 - globe: the page head's 3D globe (`components/GlobeCanvas.tsx`, `lib/three/globe-scene.ts`), every region a spike as tall as its overall score, the primary and backups labelled; hover names a region, a click opens it. Land dots come from `/globe/land` (static, Natural Earth 110m via world-atlas, about 7,500 points). The same globe sits in Home's Where section.
-- parcel checklist: `/location/parcel`, printable. Every threshold a parcel must meet (cropland, pasture, woodlot, land, well, stream, hydro, solar, septic) at the planned size and at 100 people, from `parcelSpec()` in `model/src/parcel.ts`; how to check each from `data/parcel.json`; the region's creek gauges and soils from `data/derived/parcel-facts.json`.
+- parcel checklist: `/location/parcel`, printable. Every threshold a parcel must meet (cropland, pasture, woodlot, land, well, stream, hydro, solar, septic) at the planned size and at 100 people, from `parcelSpec()` in `model/src/parcel.ts`; how to check each from `data/parcel.json`, in the chosen region's country (a check's `by_country` entry, else the default with a line saying this country's way is not written yet, and the head's note naming those checks; Uruguay has its own way for all nine); from `data/derived/parcel-facts.json`, the region's creek gauges and soil classes (US) or its CONEAT sections and Dinagua's nearest flow gauges (Uruguay).
 
 ## How to reach it
 
@@ -34,12 +34,12 @@ curl -s $B/location | sed 's/<!-- -->//g' | grep -o 'Every region, ranked\|The c
 curl -s -o /dev/null -w "%{http_code}\n" $B/location/us-mo-ozarks
 node scripts/build-data.ts --offline | grep chosen
 node tools/site/shots.ts --url $B --only /location,/location/us-mo-ozarks,/location/parcel
-curl -s $B/location/parcel | sed 's/<!-- -->//g' | grep -o 'What a parcel must have\|Well yield, pumped around the clock\|Bryant Creek near Tecumseh' | sort -u
+curl -s $B/location/parcel | sed 's/<!-- -->//g' | grep -o 'What a parcel must have\|Well yield, pumped around the clock\|Catastral section 2 (Solís de Mataojo)\|Paso Roldán\|roof facing north\|is not written yet' | sort -u
 curl -s $B/globe/land | python3 -c "import json,sys; d=json.load(sys.stdin); print(len(d)//2, 'land points')"
 node .claude/skills/verify/scripts/scene.mjs $B/location ".globe.ready" /tmp/globe.png dark
 ```
 
-Proves it when: the page has the eight strings (`None is in force` only while no setting is) (the West Coast line reads `from 4th to 20th` while sites.json says so); the region page is `200`; build-data prints `chosen (protection rule): uy-sierras; named backups nz-west-coast, us-mo-ozarks` with the rule's own runners-up and the balanced rule's pick (`us-mo-ozarks`); shots prints `"ok":true`; the parcel page shows its title, a well-yield row and the Bryant Creek gauge; `/globe/land` gives about 7,500 points; scene.mjs exits 0 and the screenshot shows the globe with the chosen region's label (Lavalleja).
+Proves it when: the page has the eight strings (`None is in force` only while no setting is; the West Coast line reads `from 4th to 20th` while sites.json says so); the region page is `200`; build-data prints `chosen (protection rule): uy-sierras; named backups nz-west-coast, us-mo-ozarks` with the rule's own runners-up and the balanced rule's pick (`us-mo-ozarks`); shots prints `"ok":true`; the parcel page shows its title, a well-yield row, the CONEAT row for Solís de Mataojo's section, the Paso Roldán gauge and the Uruguayan solar method (`roof facing north`), and no "is not written yet" once every check has a Uruguayan method (while the Ozarks were primary it showed the Bryant Creek gauge instead); `/globe/land` gives about 7,500 points; scene.mjs exits 0 and the screenshot shows the globe with the chosen region's label (Lavalleja).
 
 ## Gotchas
 

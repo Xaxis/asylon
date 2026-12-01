@@ -1,0 +1,28 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "us-ak-lynn-canal",
+  "source": "usgs2026_3dep",
+  "attribution": null,
+  "point": "the region's scored point, 59.236, -135.445",
+  "place": "Southeast Alaska: Lynn Canal (Haines, Juneau, Gustavus), around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square at least 12 m above the creek; the village drawn there is illustrative.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 0,
+  "max_m": 436.6,
+  "creek_m": 0,
+  "bbox": [
+    -135.46607462275585,
+    59.225220265900106,
+    -135.42392537724413,
+    59.24677973409989
+  ],
+  "bench": {
+    "x": 150,
+    "y": 208,
+    "cells": 35,
+    "mean_m": 64.8,
+    "mean_slope": 0.119,
+    "above_creek": true
+  }
+}

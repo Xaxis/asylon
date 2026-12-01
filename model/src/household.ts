@@ -93,9 +93,10 @@ function households(p: Plan): number {
 }
 
 /**
- * The checks and formation the founding fund pays for: forming the land trust and the
- * cooperative and the escrow agent's fee (the plan's legal capital cost) and a boundary survey of
- * the parcel. Title insurance and the water and soil tests are not priced, and are listed as such.
+ * The checks and formation the founding fund pays for: forming the bodies that hold the land and
+ * the homes in the region's law (a land trust and a cooperative in the United States, an agrarian
+ * co-operative in Uruguay) and the escrow agent's fee (the plan's legal capital cost), and a
+ * boundary survey of the parcel. Title insurance and the water and soil tests are not priced, and are listed as such.
  */
 const foundingCosts = (p: Plan, inputs: InputMap) =>
   add(system(p, "legal").capex, input(inputs, "survey_parcel_usd"));
