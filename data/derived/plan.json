@@ -4765,6 +4765,11 @@
         },
         {
           "system": "water",
+          "what": "Engineered plans for the state's approval of the water system",
+          "why": "The state must approve a public water system's plans, drawn by an engineer, before it is built (Missouri's rule); no source we could open prices that engineering."
+        },
+        {
+          "system": "water",
           "what": "Slow sand filter beds",
           "why": "No source we could open prices filter sand or a built filter box."
         },
@@ -7127,6 +7132,11 @@
           "system": "food",
           "what": "Farm tools and the first year's seed",
           "why": "The model sizes the cropland from land per person, not crop by crop, so it cannot yet say which tools and seed to buy."
+        },
+        {
+          "system": "water",
+          "what": "Engineered plans for the state's approval of the water system",
+          "why": "The state must approve a public water system's plans, drawn by an engineer, before it is built (Missouri's rule); no source we could open prices that engineering."
         },
         {
           "system": "water",
@@ -11867,6 +11877,11 @@
         },
         {
           "system": "water",
+          "what": "Engineered plans for the state's approval of the water system",
+          "why": "The state must approve a public water system's plans, drawn by an engineer, before it is built (Missouri's rule); no source we could open prices that engineering."
+        },
+        {
+          "system": "water",
           "what": "Slow sand filter beds",
           "why": "No source we could open prices filter sand or a built filter box."
         },
@@ -14243,6 +14258,11 @@
           "system": "food",
           "what": "Farm tools and the first year's seed",
           "why": "The model sizes the cropland from land per person, not crop by crop, so it cannot yet say which tools and seed to buy."
+        },
+        {
+          "system": "water",
+          "what": "Engineered plans for the state's approval of the water system",
+          "why": "The state must approve a public water system's plans, drawn by an engineer, before it is built (Missouri's rule); no source we could open prices that engineering."
         },
         {
           "system": "water",

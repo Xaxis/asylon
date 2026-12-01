@@ -830,6 +830,9 @@ test("the re-examined systems are priced, each from its own input", () => {
   );
   assert.match(sys(base, "water").note, /public water system/);
   assert.doesNotMatch(sys(small, "water").note, /public water system/);
+  // Its engineering for the state's construction approval is listed, not guessed.
+  const engineered = (p: Plan) => p.unpriced.some((u) => /state's approval/.test(u.what));
+  assert.ok(engineered(base) && !engineered(small));
   // Fifteen homes make one too, however few live in them.
   const homes = v("pws_connections_threshold");
   const onePerHome = withValue(INPUTS, "floor_cohousing_persons_per_unit", 1);

@@ -792,6 +792,12 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       what: "What the law asks of a shared drinking water supply",
       why: "A supply this size is regulated; only the United States rules (operator, testing, chlorine) are priced.",
     });
+  if (usPublicSystem)
+    unpriced.push({
+      system: "water",
+      what: "Engineered plans for the state's approval of the water system",
+      why: "The state must approve a public water system's plans, drawn by an engineer, before it is built (Missouri's rule); no source we could open prices that engineering.",
+    });
   if (o.water_source === "well" && wellDepthM === null)
     unpriced.push({
       system: "water",
