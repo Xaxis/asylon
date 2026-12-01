@@ -1,0 +1,209 @@
+[
+  {
+    "id": "household_water_gal_per_person_day",
+    "value": 1,
+    "low": 1,
+    "high": 2,
+    "unit": "gal/person/day",
+    "kind": "spec",
+    "note": "Ready.gov: store at least one gallon of water per person per day for several days, for drinking and sanitation. High: in very hot temperatures water needs can double; children, nursing mothers and sick people may need more. Ready.gov names no number of days beyond several; the Phase 0 target sets the days.",
+    "sources": ["readygov2026water", "readygov2026kit"],
+    "date": "2021-02"
+  },
+  {
+    "id": "bottled_water_gallon_usd",
+    "value": 1.49,
+    "low": 1.49,
+    "high": 2.59,
+    "unit": "USD/gal",
+    "kind": "price",
+    "note": "One gallon jug of drinking water. Value and low: Meijer Purified Drinking Water, 128 oz, 1.49 (Meijer spring and distilled also 1.49). High: Ice Mountain Spring Water, 1 gallon, 2.59. Meijer's default online store, no store named; no sales shown. Walmart, Target and Amazon refused automated access.",
+    "sources": ["meijer2026water"],
+    "date": "2026-12"
+  },
+  {
+    "id": "water_container_usd",
+    "value": 24.99,
+    "low": 20.99,
+    "high": 26.99,
+    "unit": "USD per container",
+    "kind": "price",
+    "note": "A 7 gallon food-safe water container (FDA approved, BPA-free, per the listings). Value: Reliance Aqua-Tainer 7 gallon at Sportsman's Warehouse, in stock, no sale. Low: Reliance Jumbo-Tainer 2.0 on Reliance's own store, shown unavailable (the Aqua-Tainer is 23.99 there, also unavailable). High: Reliance Jumbo-Tainer 2.0 at Sportsman's Warehouse. Five gallon cans are a different size and are not counted.",
+    "sources": ["sportsmans2026aquatainer", "sportsmans2026jumbotainer", "reliance2026store"],
+    "date": "2026-12"
+  },
+  {
+    "id": "water_container_gal",
+    "value": 7,
+    "low": null,
+    "high": null,
+    "unit": "gal",
+    "kind": "spec",
+    "note": "Reliance Aqua-Tainer and Jumbo-Tainer 2.0: 7 gallons (26 L).",
+    "sources": ["sportsmans2026aquatainer", "sportsmans2026jumbotainer"],
+    "date": "2026-12"
+  },
+  {
+    "id": "water_boil_minutes",
+    "value": 1,
+    "low": null,
+    "high": null,
+    "unit": "minutes",
+    "kind": "spec",
+    "note": "Ready.gov: bring water to a rolling boil for one full minute, then let it cool.",
+    "sources": ["readygov2026water"],
+    "date": "2021-02"
+  },
+  {
+    "id": "stored_water_replace_months",
+    "value": 6,
+    "low": null,
+    "high": null,
+    "unit": "months",
+    "kind": "spec",
+    "note": "Ready.gov: water that has not been commercially bottled should be replaced every six months.",
+    "sources": ["readygov2026water"],
+    "date": "2021-02"
+  },
+  {
+    "id": "power_station_usd",
+    "value": 289,
+    "low": 239,
+    "high": 299.95,
+    "unit": "USD",
+    "kind": "price",
+    "note": "A portable power station of about 250 to 300 Wh with a lithium iron phosphate (LiFePO4) battery and AC outlets. Value: EcoFlow River 3 Plus (286 Wh) at Best Buy, no sale (Jackery Explorer 300, 292 Wh, is also 289 at Jackery). Low: EcoFlow River 2 (256 Wh) at Best Buy, no sale. High: Goal Zero Yeti 300 (297 Wh) at Sportsman's Warehouse, no sale. DC-only units are cheaper and not counted: Jackery Explorer 300D 199.99 on sale (249 regular) and Anker SOLIX C300 DC 229.99 on sale (239.99 regular), both at Best Buy.",
+    "sources": [
+      "bestbuy2026river",
+      "ecoflow2026river3plus",
+      "ecoflow2026river2",
+      "jackery2026explorer300",
+      "sportsmans2026yeti300",
+      "bestbuy2026jackery300",
+      "bestbuy2026solix",
+      "ankersolix2026c300dc"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "power_station_wh",
+    "value": 286,
+    "low": 256,
+    "high": 297,
+    "unit": "Wh",
+    "kind": "spec",
+    "note": "Battery capacity of the stations priced in power_station_usd. Value: EcoFlow River 3 Plus, 286 Wh by EcoFlow's own page (Best Buy's listing says 268 Wh). Low: EcoFlow River 2, 256 Wh. High: Goal Zero Yeti 300, 296.96 Wh.",
+    "sources": ["ecoflow2026river3plus", "ecoflow2026river2", "sportsmans2026yeti300"],
+    "date": "2026-12"
+  },
+  {
+    "id": "solar_panel_folding_usd",
+    "value": 249,
+    "low": 124.99,
+    "high": 299,
+    "unit": "USD",
+    "kind": "price",
+    "note": "A folding solar panel of about 100 W that charges a portable power station. Value: Jackery SolarSaga 100 Air at Best Buy, 249 on sale, 299 regular (BLUETTI 100W foldable is also 249 at Best Buy, through a marketplace seller, no sale). Low: Renogy E.Flex 100W portable panel at Renogy, no sale. High: EcoFlow Foldable 110W at Best Buy, no sale. Jackery SolarSaga 100 Prime was 199.99 on sale, 299.99 regular.",
+    "sources": ["bestbuy2026solarsaga", "bestbuy2026panels", "renogy2026portable", "bestbuy2026ecoflowpanel"],
+    "date": "2026-12"
+  },
+  {
+    "id": "noaa_radio_usd",
+    "value": 49.99,
+    "low": 39.99,
+    "high": 59.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "A battery or hand-crank radio with the NOAA weather band, which Ready.gov's basic kit lists. Value: Midland All-Hazard Weather Band Radio at Best Buy, no sale. Low: Emerson Emergency AM/FM Radio with Weather Band and Power Bank at Best Buy, through a marketplace seller. High: Midland Emergency Crank Weather Alert Radio at Best Buy, no sale.",
+    "sources": ["bestbuy2026noaaradio", "readygov2026kit"],
+    "date": "2026-12"
+  },
+  {
+    "id": "co_alarm_battery_usd",
+    "value": 24.95,
+    "low": 21.95,
+    "high": 39.95,
+    "unit": "USD",
+    "kind": "price",
+    "note": "A battery-operated carbon monoxide alarm. Value: First Alert CO3-B01 at the First Alert Store, 24.95 on sale, 32.95 regular, in stock. Low: First Alert CO400, out of stock. High: First Alert CO410 with a display, out of stock. Zoro lists a First Alert battery CO two-pack at 52.49 (26.25 each). Kidde's battery-only alarm page says the product is discontinued.",
+    "sources": ["firstalert2026co3b01", "firstalert2026co400", "firstalert2026co410", "zoro2026coalarm"],
+    "date": "2026-12"
+  },
+  {
+    "id": "co_alarm_replace_years",
+    "value": 5,
+    "low": null,
+    "high": null,
+    "unit": "years",
+    "kind": "spec",
+    "note": "CDC: replace your CO detector following the manufacturer's instructions or every 5 years; check its batteries each spring and fall.",
+    "sources": ["cdc2026cobasics"],
+    "date": "2026-10"
+  },
+  {
+    "id": "generator_min_distance_ft",
+    "value": 20,
+    "low": null,
+    "high": null,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "CDC: only use generators outside, more than 20 feet away from any windows, doors and vents; never inside the home or garage, even with doors and windows open.",
+    "sources": ["cdc2026cobasics", "cdc2026copsa"],
+    "date": "2026-10"
+  },
+  {
+    "id": "stove_butane_usd",
+    "value": 39.99,
+    "low": 19.5,
+    "high": 114.99,
+    "unit": "USD",
+    "kind": "price",
+    "note": "A single-burner butane camp stove, for outdoor use. Value: Stansport Portable Outdoor 1 Burner Butane Stove (8,000 BTU) at Sportsman's Warehouse, in stock, no sale (the Gas One GS-3000 is 29.99 on Gas One's store but shown unavailable). Low: Choice 1-Burner Butane Range (8,000 BTU) at WebstaurantStore. High: Iwatani 35FW (15,000 BTU) at Wasserstrom, 114.99 on sale, 224.00 list.",
+    "sources": ["sportsmans2026stansport", "gasone2026gs3000", "webstaurant2026stove", "wasserstrom2026iwatani"],
+    "date": "2026-12"
+  },
+  {
+    "id": "butane_canister_usd",
+    "value": 2.08,
+    "low": 1.46,
+    "high": 4.99,
+    "unit": "USD per 8 oz canister",
+    "kind": "price",
+    "note": "An 8 oz butane canister. Value: Chef Master, 24.99 for a case of 12 at WebstaurantStore (2.08 each as quoted). Low: Choice, 69.99 for 48 (1.46 each). High: a single Stansport canister at Sportsman's Warehouse (GSI three-pack 10.99; Sterno case of 12 at 2.71 each). No sales shown.",
+    "sources": ["webstaurant2026butane", "sportsmans2026butane", "sportsmans2026gsibutane"],
+    "date": "2026-12"
+  },
+  {
+    "id": "butane_canister_burn_hours",
+    "value": 2,
+    "low": 0.92,
+    "high": 4,
+    "unit": "hours per 8 oz canister",
+    "kind": "spec",
+    "note": "Value and high: the Stansport stove (8,000 BTU) runs on an 8 oz canister for 2 to 4 hours (retailer copy). Low: Iwatani's ZA-3HP manual, about 55 minutes per new canister at maximum heat (12,000 BTU/h); the Iwatani 35FW is also listed at 55 minutes at full power. A Choice stove's instructions give 5 oz an hour.",
+    "sources": ["sportsmans2026stansport", "iwatani2026manual", "wasserstrom2026iwatani", "webstaurant2026choicemanual"],
+    "date": "2026-12"
+  },
+  {
+    "id": "course_first_aid_cpr_usd",
+    "value": 107,
+    "low": 78,
+    "high": 107,
+    "unit": "USD per person",
+    "kind": "price",
+    "note": "American Red Cross Adult First Aid/CPR/AED, blended: an online part, then an instructor-led skills session; a digital certificate valid two years. Value and high: a Red Cross session in Leominster, MA, 2026-11-08. Low: the same course from licensed provider Nation's Best CPR, Hershey, PA, 2026-06-06. Prices vary by session and provider; read from Internet Archive captures of 2026-11-02 and 2026-06-06 because redcross.org refused automated access. The online-only course (37.00) has no skills session and is not counted.",
+    "sources": ["redcross2026blended", "redcross2026hershey", "redcross2026course", "redcross2026online"],
+    "date": "2026-11"
+  },
+  {
+    "id": "course_stop_the_bleed_usd",
+    "value": 0,
+    "low": null,
+    "high": null,
+    "unit": "USD per person",
+    "kind": "price",
+    "note": "ACS: Stop the Bleed courses typically carry no charge. Some hosts may charge; none was priced.",
+    "sources": ["acs2026stopthebleed"],
+    "date": "2026-11"
+  }
+]

@@ -241,6 +241,128 @@ for (const file of walk(join(ROOT, "data/inputs"), ".json")) {
   }
 }
 
+// Phase 0 -----------------------------------------------------------------------------------------
+
+{
+  const where = "data/phase0.json";
+  // biome-ignore lint/suspicious/noExplicitAny: this is the code that checks the shape
+  const p = (readJson(join(ROOT, where)) ?? {}) as Record<string, any>;
+  const days = (v: unknown) => Number.isInteger(v) && (v as number) > 0;
+  const t = p.target ?? {};
+  if (!days(t.start_days) || !days(t.goal_days))
+    fail(where, "target.start_days and target.goal_days must be whole days above zero");
+  else if (t.start_days > t.goal_days) fail(where, "target starts after its goal");
+  if (!text(t.why)) fail(where, "target has no why");
+  if (!text(p.note)) fail(where, "no note");
+  // The target may be filled into any text; the guidance may also name an input, {in:id}, whose
+  // value the page prints, so a sourced number is read from data/inputs rather than typed.
+  const tokens = (w: string, s: unknown, inputsToo = false) => {
+    for (const m of String(s).matchAll(/\{([^}]*)\}/g)) {
+      const id = /^in:([a-z0-9_]+)$/.exec(m[1] as string)?.[1];
+      if (m[1] === "start" || m[1] === "goal") continue;
+      if (inputsToo && id && inputIds.has(id)) continue;
+      fail(w, `unknown placeholder {${m[1]}}`);
+    }
+  };
+  // [@key] citations in the page's text.
+  const cites = (w: string, s: unknown) => {
+    for (const m of String(s).matchAll(/\[(@[^\]]+)\]/g))
+      for (const part of (m[1] as string).split(";")) {
+        const key = /@([a-z0-9][a-z0-9_-]*)/.exec(part.trim())?.[1];
+        if (!key) continue;
+        cited.add(key);
+        if (!sources.has(key)) fail(w, `unknown source @${key}`);
+      }
+  };
+  tokens(where, p.note);
+  tokens(where, t.why, true);
+  cites(where, t.why);
+  const guides = new Set<string>();
+  for (const g of p.household ?? []) {
+    const w = `${where} household ${g.id}`;
+    if (!/^[a-z][a-z0-9-]*$/.test(String(g.id)) || guides.has(g.id))
+      fail(w, "missing or duplicate id");
+    guides.add(g.id);
+    if (!text(g.title)) fail(w, "no title");
+    if (!Array.isArray(g.text) || !g.text.length || !g.text.every(text))
+      fail(w, "text must be paragraphs");
+    for (const s of g.text ?? []) {
+      tokens(w, s, true);
+      cites(w, s);
+    }
+    for (const l of g.links ?? [])
+      if (
+        !text(l.label) ||
+        !/^\/[a-z0-9/#-]*$/.test(String(l.href)) ||
+        /^\/(members|signin)/.test(l.href)
+      )
+        fail(w, `link ${String(l.href)} must be a public page of the site`);
+  }
+  const WHEN = new Set(["month", "quarter", "year"]);
+  const DAYS = new Set(["start", "goal", "rest"]);
+  const itemIds = new Set<string>();
+  for (const g of p.groups ?? []) {
+    if (!text(g.id) || !text(g.label))
+      fail(`${where} ${String(g.id)}`, "a group needs an id and a label");
+    tokens(`${where} ${g.id}`, g.label);
+    for (const it of g.items ?? []) {
+      const w = `${where} ${it.id}`;
+      if (!/^[a-z][a-z0-9-]*$/.test(String(it.id)) || itemIds.has(it.id))
+        fail(w, "missing or duplicate id");
+      itemIds.add(it.id);
+      for (const f of ["label", "why"]) {
+        if (!text(it[f])) fail(w, `no ${f}`);
+        tokens(w, it[f]);
+      }
+      cites(w, it.why);
+      if (!WHEN.has(it.when)) fail(w, `when ${String(it.when)} is not month, quarter or year`);
+      if (it.guide !== undefined && !guides.has(it.guide))
+        fail(w, `no household section ${it.guide}`);
+      if (
+        it.link !== undefined &&
+        (!/^\/[a-z0-9/-]*$/.test(String(it.link)) || /^\/(members|signin)/.test(it.link))
+      )
+        fail(w, `link ${String(it.link)} must be a public page of the site`);
+      if (it.optional !== undefined && !text(it.optional))
+        fail(w, "optional must say who needs it");
+      const lines = it.lines ?? [];
+      if (it.no_cost === true) {
+        if (lines.length) fail(w, "no_cost, yet it lists things to buy");
+      } else if (!Array.isArray(lines) || !lines.length) fail(w, "needs lines, or no_cost");
+      const input = (id: unknown, what: string) => {
+        if (typeof id !== "string" || !inputIds.has(id))
+          fail(w, `${what} ${String(id)} is not an input`);
+      };
+      for (const l of lines) {
+        const lw = `${w} "${String(l.what)}"`;
+        if (!text(l.what) || !text(l.unit)) fail(lw, "needs what and unit");
+        if (l.per !== "person" && l.per !== "household")
+          fail(lw, "per must be person or household");
+        // A literal amount is a count the plan chooses (one filter a household); a measured or
+        // priced amount is an input.
+        if (typeof l.amount === "number") {
+          if (!(Number.isInteger(l.amount) && l.amount > 0))
+            fail(lw, "a literal amount must be a whole count");
+        } else input(l.amount, "amount");
+        if (l.days !== undefined && !DAYS.has(l.days)) fail(lw, `days ${String(l.days)}`);
+        if (l.yearly !== undefined && (l.yearly !== true || l.days === undefined))
+          fail(lw, "yearly needs days");
+        if (l.pack !== undefined) input(l.pack, "pack");
+        const how = ["price", "rate", "unpriced"].filter((k) => l[k] !== undefined);
+        if (how.length !== 1) fail(lw, "needs exactly one of price, rate or unpriced");
+        if (l.price !== undefined) input(l.price, "price");
+        if (l.rate !== undefined) input(l.rate, "rate");
+        if (l.unpriced !== undefined && !text(l.unpriced)) fail(lw, "unpriced must say why");
+      }
+    }
+  }
+  for (const g of guides)
+    if (
+      ![...(p.groups ?? [])].some((gr) => gr.items?.some((i: { guide?: string }) => i.guide === g))
+    )
+      fail(`${where} household ${g}`, "no item points at it");
+}
+
 // Decisions ---------------------------------------------------------------------------------------
 
 const AREAS = new Set(["place", "law", "money", "systems", "plan"]);
