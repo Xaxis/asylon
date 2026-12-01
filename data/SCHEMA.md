@@ -452,6 +452,11 @@ The phases, in order, each with its goal, checklist and gates (`text`, `basis`, 
 - Text may name a model input as `{input_id}` (for example `{pws_people_threshold}`); the site
   writes in the input's value, so a threshold the model uses is typed once. `check:data` fails on a
   name with no numeric input.
+- `releases` (optional, on a gate) names the contract in `data/contracts.json` whose money the gate
+  holds back, for example `founding-escrow`. That contract's `agreement` must state the gate's
+  conditions: `check:data` splits the gate's text (after its first colon, if it has one) at commas,
+  semicolons and "and", and fails unless every piece appears in the agreement's latest version. A
+  published version never changes, so rewording such a gate means a new version of the agreement.
 
 ## Phase 0 target: `target` in `data/phase0.json`
 
@@ -479,6 +484,7 @@ it names and never types an amount.
   "refund": "Whether and until when it can come back.",
   "risk": "When and how it is at risk.",
   "contract": "founding-escrow",
+  "agreement": "escrow",
   "decisions": ["plan-gates"],
   "sources": ["key"]
 }
@@ -491,6 +497,10 @@ it names and never types an amount.
   `at_risk` (what a household could lose by then) the step shows, or `null`.
 - `contract` is an id in `data/contracts.json` or `null`; `decisions` are ids in
   `data/decisions/*.json`, at least one.
+- `agreement` is the Register document that governs the step, an id with a folder
+  `agreements/<id>/` holding at least one `v<n>.md`, or `null` where none does (nothing is paid, or
+  no agreement is drafted yet). Where the step's contract names an agreement too, the two are the
+  same. The money path links it to `/charter/<id>`.
 - The steps `join`, `founding-fund`, `escrow`, `closing` and `build` must appear in that order: the
   cooperative forms before any money moves, and capital waits in escrow before the land is bought.
 - `terms` defines, in a sentence each, every word a household might not know (`term`, `means`).
@@ -501,6 +511,10 @@ Every money arrangement, one object each, read by /treasury, /treasury/<id>, the
 `tools/contracts/regtest.ts`. The on-chain fields (`policy`, `miniscript`, `descriptor_wsh`,
 `taproot`, `compile`) are proven by the regtest run and change only with it. Each contract also has:
 
+- `agreement` (optional): the Register document that governs the contract, an id with a folder
+  `agreements/<id>/` holding at least one `v<n>.md`. /treasury/<id> links it to `/charter/<id>`.
+  The documents are drafts until a lawyer where the land lies has reviewed them and the cooperative
+  adopts them; an arrangement no agreement governs yet has none.
 - `plain`: one sentence a household can read before anything technical, shown first on
   /treasury/<id>. It says who can move the money and when, in words. `check:data` refuses a
   contract without one, or one that uses `P2WSH`, `SIGHASH`, `miniscript`, `descriptor`, `wsh(` or

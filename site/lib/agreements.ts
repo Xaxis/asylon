@@ -52,6 +52,8 @@ export interface Contract {
     compile?: Record<string, unknown>;
   };
   legal: { document: string; clause: string; enforces: string };
+  /** The Register document that governs it, read at /charter/<id>, if one is drafted. */
+  agreement?: string;
   records: string[];
   failure_modes: string[];
   mitigations: string[];
