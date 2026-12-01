@@ -86,6 +86,7 @@
       "area": "data",
       "tests": [
         "site/test/lab.test.ts",
+        "site/test/pathway.test.ts",
         "model/test/capacity.test.ts",
         "model/test/choose.test.ts",
         "model/test/household.test.ts",
@@ -187,6 +188,14 @@
       "kind": "cli",
       "entry": "tools/site/admin.ts",
       "reach": "node --env-file=.env tools/site/admin.ts",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "cli:apply-e2e",
+      "kind": "cli",
+      "entry": "tools/site/apply.ts",
+      "reach": "node --env-file=.env tools/site/apply.ts",
       "area": "members",
       "tests": []
     },
@@ -324,7 +333,9 @@
       "entry": "site/app/(site)/charter/page.tsx",
       "reach": "http://localhost:4610/charter",
       "area": "charter",
-      "tests": []
+      "tests": [
+        "site/test/pathway.test.ts"
+      ]
     },
     {
       "id": "page:/charter/[doc]",
@@ -332,7 +343,9 @@
       "entry": "site/app/(site)/charter/[doc]/page.tsx",
       "reach": "http://localhost:4610/charter/[doc]",
       "area": "charter",
-      "tests": []
+      "tests": [
+        "site/test/pathway.test.ts"
+      ]
     },
     {
       "id": "page:/decisions",
@@ -415,6 +428,14 @@
       "tests": []
     },
     {
+      "id": "page:/members/admin/applications",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/applications/page.tsx",
+      "reach": "http://localhost:4610/members/admin/applications",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "page:/members/admin/audit",
       "kind": "page",
       "entry": "site/app/(portal)/members/admin/audit/page.tsx",
@@ -467,6 +488,14 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/agreements/[id]/page.tsx",
       "reach": "http://localhost:4610/members/agreements/[id]",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/apply",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/apply/page.tsx",
+      "reach": "http://localhost:4610/members/apply",
       "area": "members",
       "tests": []
     },
@@ -531,6 +560,14 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/stewards/page.tsx",
       "reach": "http://localhost:4610/members/stewards",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/stewards/applications",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/stewards/applications/page.tsx",
+      "reach": "http://localhost:4610/members/stewards/applications",
       "area": "members",
       "tests": []
     },
