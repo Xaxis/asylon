@@ -102,61 +102,66 @@
     "id": "law-fair-housing",
     "area": "law",
     "question": "How can the village choose its members lawfully?",
-    "recommendation": "Admit members on written criteria applied the same way to everyone: acceptance of the charter, a provisional year, participation, skills the village needs, and the ability to pay or an agreed work path. Every objection that blocks an applicant must name the criterion it rests on, and a fair housing lawyer reviews the process before the first admission.",
+    "recommendation": "In every country, admit members on written criteria applied the same way to everyone, make every objection that blocks an applicant name the criterion it rests on, record the reason for every decision, and have a lawyer where the land lies review the process before the first admission. In Uruguay, the first choice, the criteria must follow from the co-operatives' purpose: the farm work the statutes require, living in the home, the share at cost or the mutual aid work that pays it, and the duties of membership. There the board the members elect admits, a refused applicant can appeal to the members, no test of politics, religion or philosophy is allowed, and the provisional year ends before a home is allocated. In New Zealand the same kind of criteria hold, but the law also bars choosing by age, political opinion, marital or family status, or being out of work or on a benefit, and a New Zealand lawyer reviews the process. In the United States the criteria are acceptance of the charter, a provisional year, participation, skills the village needs, and the ability to pay or an agreed work path, and a fair housing lawyer reviews the process.",
     "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "reviewed": "2026-12-01",
     "why": [
       {
-        "text": "Fair housing law reaches a cooperative's admissions. Where shareholders voted on an applicant, one vote cast because of race was enough to deny housing because of race, and compatibility is not a proper reason where it has a discriminatory effect.",
-        "sources": ["robinson1979coop"]
+        "text": "In Uruguay entry to a co-operative is free but may be made subject to conditions that follow from its purpose, written in its statutes. Members join by signing the founding act or later by decision of the board the members elect, with appeal to the general assembly or an appeals committee. Co-operatives must be neutral in politics, religion and philosophy and may not discriminate by nationality, social class, race or gender, and the law gives its principle of open membership the meaning universal co-operative practice does: open to all who can use the services and accept the responsibilities of membership.",
+        "sources": ["impo2008ley18407uy", "ica1995identity"]
       },
       {
-        "text": "Missouri protects the federal classes and adds ancestry. The exemptions for small owners, religious organizations and private clubs do not fit a secular village that recruits in public.",
-        "sources": ["rsmo213040", "usc42s3603", "usc42s3607"]
+        "text": "Each member of a Uruguayan agrarian co-operative must do the farm work its statutes require, a household in a users' housing co-operative must live in its home, and mutual aid work is valued into a member's share, so a work path is the statute's own. A couple holds one membership jointly whatever its gender, and once a home is allocated only a court can exclude its household. Uruguay's anti-discrimination law names race, skin colour, religion, national or ethnic origin, disability, appearance, gender and sexual orientation or identity.",
+        "sources": ["impo2008ley18407uy", "impo2004ley17817uy"]
       },
       {
-        "text": "A village of all ages cannot cap or exclude children: the only familial status exemption is housing for older persons.",
-        "sources": ["usc42s3607", "rsmo213040"]
+        "text": "In New Zealand it is unlawful to refuse anyone an interest in land or the right to occupy a home, or to end it, because of sex, marital status, religious or ethical belief, colour, race, ethnic or national origin including nationality or citizenship, disability, age from 16, political opinion, employment status, family status or sexual orientation, and a neutral rule with that effect needs good reason. The exceptions cover a home shared with the person who lets it, hostels and institutions for one sex, belief or age group, and a disability, an infection included, whose risk of harm reasonable measures cannot lower.",
+        "sources": ["nzleg1993hra"]
+      },
+      {
+        "text": "In the United States fair housing law reaches a cooperative's admissions: where shareholders voted on an applicant, one vote cast because of race was enough to deny housing because of race, and compatibility is not a proper reason where it has a discriminatory effect. Missouri adds ancestry to the federal classes; the exemptions for small owners, religious organizations and private clubs do not fit a secular village that recruits in public; and the only familial status exemption is housing for older persons, so a village of all ages cannot cap children.",
+        "sources": ["robinson1979coop", "rsmo213040", "usc42s3603", "usc42s3607"]
       }
     ],
     "alternative": {
-      "text": "Choosing members by consent on personal fit, where any objection can block without a stated reason. It lost because a single unexplained objection is the exposure the court found in a cooperative's vote.",
-      "sources": ["robinson1979coop"]
+      "text": "Choosing members by consent on personal fit, where any objection can block without a stated reason. It lost in every country. In the United States a single unexplained objection is the exposure the court found in a cooperative's vote. In Uruguay the elected board must decide on the conditions the statutes set. In New Zealand a judgment of fit that turns on age, belief, opinion or family breaks the law whatever form it takes, and the exception for institutions that house one belief or age group does not fit a secular village of all ages.",
+      "sources": ["robinson1979coop", "impo2008ley18407uy", "nzleg1993hra"]
     },
-    "would_change": "A ruling that a membership village is a private club not in fact open to the public, which would also require the village to stop recruiting in public.",
-    "changed": "The answer held but became concrete for Missouri: ancestry added to the protected classes, an eight-point entry process, and a rule that every blocking objection names a charter criterion.",
-    "link": { "href": "/research/legal-governance", "label": "Legal and governance research" }
+    "would_change": "In Uruguay, a lawyer's reading on whether the statutes may rank applicants by the skills the village needs, or make a trial period a condition of entry, would change those two criteria there. In New Zealand, a lawyer's view that requiring members to accept the charter tests their political opinion, or on whether the co-operative may turn away people who are neither citizens nor residents to stay under the overseas investment line, would change the process there. In the United States, a ruling that a membership village is a private club not in fact open to the public, which would also require the village to stop recruiting in public.",
+    "changed": "Uruguay became the first choice on 2026-12-01, so the answer is now given for each country, Uruguay first, from Uruguay's co-operatives and anti-discrimination laws and New Zealand's Human Rights Act. In Uruguay the conditions of entry must follow from the co-operatives' purpose, the elected board decides with appeal to the members, beliefs are never a test, and the provisional year ends before a home is allocated; in New Zealand the protected grounds also include age, political opinion, and marital, family and employment status. The US answer from the review before holds: ancestry added to the protected classes, an eight-point entry process, and a rule that every blocking objection names a charter criterion.",
+    "link": { "href": "/research/legal-backups", "label": "The legal research for Uruguay and New Zealand" }
   },
   {
     "id": "law-no-dao",
     "area": "law",
     "question": "Should the village use a DAO LLC or a DUNA as its main legal vehicle?",
-    "recommendation": "No. Keep conventional Missouri entities, and get the on-chain benefits (a multisig treasury, timelocked escrow, signed and timestamped records) by contract inside them.",
-    "verdict": "stands",
-    "reviewed": "2026-11-30",
+    "recommendation": "No. In every country keep conventional entities under the law where the land lies: in Uruguay, the first choice, the agrarian and housing co-operatives; in New Zealand the co-operative company; in the United States the Missouri land trust and cooperative. Get the on-chain benefits (a multisig treasury, timelocked escrow, signed and timestamped records) by contract inside them.",
+    "verdict": "refined",
+    "reviewed": "2026-12-01",
     "why": [
       {
-        "text": "A Wyoming DAO LLC dissolves by statute after a year with no approved proposal, and its smart contracts must stay upgradeable.",
-        "sources": ["wyoleg2026title17"]
+        "text": "A Wyoming DAO LLC dissolves by statute after a year with no approved proposal, and its smart contracts must stay upgradeable. A DUNA cannot form with fewer than 100 members, a floor Wyoming's 2026 amendments kept, and a bank refused one DUNA an account because it could not verify its status.",
+        "sources": ["wyoleg2026title17", "wyoleg2024duna", "wyoleg2026duna", "nouns2025duna"]
       },
       {
-        "text": "A DUNA cannot form with fewer than 100 members, and Wyoming's 2026 amendments kept that floor.",
-        "sources": ["wyoleg2024duna", "wyoleg2026duna"]
+        "text": "In Uruguay an entity formed abroad is not among the kinds of holder the land law names, so it would need the Executive's authorisation to own rural land, and a co-operative may not turn itself into another legal form unless that is the only way to keep a failing one going. The 2024 virtual asset law creates no form for an organisation run on a blockchain: it brings virtual asset service providers under the Central Bank and lets securities be recorded on a distributed ledger under the Central Bank's rules. Signed records bind members who agreed to accept such signatures, but the founding act needs notarially certified signatures and a housing co-operative elects its board by secret ballot, which a publicly signed vote cannot be.",
+        "sources": ["impo2007ley18092uy", "impo2008ley18407uy", "impo2024ley20345uy", "impo2009ley18600uy"]
       },
       {
-        "text": "A bank refused one DUNA an account because it could not verify its status.",
-        "sources": ["nouns2025duna"]
+        "text": "In New Zealand an entity incorporated overseas is an overseas person and needs consent to buy non-urban land of 5 ha or more, while the co-operative company is an ordinary New Zealand company. A signature from a key its holder alone controls is presumed reliable, so the portal's signed records need no special entity. A wallet provider that stores virtual assets for others has anti-money laundering duties, which a co-operative holding its own treasury does not obviously take on. This review found no New Zealand Act that gives an on-chain organisation a legal form.",
+        "sources": ["linz2026whoneedsconsent", "linz2026sensitivelandnz", "nzleg1996cca", "nzleg2017ccla", "dia2026vasp"]
       },
       {
-        "text": "Missouri law gives electronic records and signatures full effect, so the portal's signed records need no special entity.",
+        "text": "Missouri law gives electronic records and signatures full effect, so the portal's signed records need no special entity there either.",
         "sources": ["rsmo432230", "esign7001"]
       }
     ],
     "alternative": {
-      "text": "A Wyoming DUNA as the main vehicle, for its on-chain governance and separate legal personality. It lost on the 100-member floor and on banking; it stays possible later for a supporters' association that reaches 100 members.",
-      "sources": ["wyoleg2024duna", "nouns2025duna"]
+      "text": "A Wyoming DUNA as the main vehicle, for its on-chain governance and separate legal personality. It lost on the 100-member floor and on banking, and outside the United States it would be a foreign body under land laws written for local ones: in Uruguay it is not among the kinds of holder the land law names, so it would need the Executive's authorisation, and in New Zealand it would need consent to buy rural land whenever the overseas investment rules count it as an overseas person. It stays possible later for a supporters' association that reaches 100 members.",
+      "sources": ["wyoleg2024duna", "nouns2025duna", "impo2007ley18092uy", "linz2026whoneedsconsent"]
     },
-    "would_change": "A Missouri DAO or DUNA statute that banks, lenders and title insurers accept, with no minimum membership a small village could fall below.",
+    "would_change": "A DAO or DUNA statute where the land lies, in Uruguay, New Zealand or Missouri, that banks, lenders, notaries, land registries and title insurers accept, with no minimum membership a small village could fall below. This review found none: Uruguay's 2024 virtual asset law regulates providers and securities recorded on a ledger, not organisations.",
+    "changed": "With Uruguay the first choice since 2026-12-01, the answer now names the conventional entities in each country rather than Missouri's alone, and says why a Wyoming entity would not fit abroad: Uruguay's land law does not name it as a holder of rural land, and New Zealand's overseas investment rules can treat it as an overseas person. Uruguay's 2024 virtual asset law was read and changes nothing, and New Zealand's electronic signature law gives signed records effect inside an ordinary company. The Wyoming reasons are unchanged.",
     "link": { "href": "/research/legal-governance", "label": "Legal and governance research" }
   }
 ]
