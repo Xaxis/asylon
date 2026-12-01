@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GlobeCanvas } from "@/components/GlobeCanvas";
+import { GroundCredit } from "@/components/GroundCredit";
 import { HomeCost } from "@/components/HomeCost";
 import { SealDiagram } from "@/components/SealDiagram";
 import { VillageCanvas } from "@/components/VillageCanvas";
@@ -102,9 +103,8 @@ export default function Home() {
         {village && land ? (
           <div className="wrap hero-credit">
             <p>
-              Real ground: {land.place}, from <a href={land.source.url}>{land.source.label}</a>
-              {land.attribution ? ` (${land.attribution})` : ""}. The village is drawn to the plan
-              for {plan.people}: {village.households} homes, the solar rows and the fields.{" "}
+              Real ground: <GroundCredit land={land} />. The village is drawn to the plan for{" "}
+              {plan.people}: {village.households} homes, the solar rows and the fields.{" "}
               <Link href="/location/parcel">What a parcel needs</Link>
             </p>
           </div>

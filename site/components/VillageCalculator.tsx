@@ -10,6 +10,7 @@ import {
 } from "@asylon/model";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { GroundCredit } from "@/components/GroundCredit";
 import { TableScroll } from "@/components/TableScroll";
 import { VillageCanvas } from "@/components/VillageCanvas";
 import { usd } from "@/lib/format";
@@ -219,13 +220,8 @@ export function VillageCalculator({
           />
           <figcaption>
             {households} homes, {Math.round(panelM2).toLocaleString("en-US")} m² of panels and{" "}
-            {num(p.land.cropland_acres.value, "acres")} of fields, drawn to scale on {land.place} (
-            {land.source.url ? (
-              <a href={land.source.url}>{land.source.label}</a>
-            ) : (
-              land.source.label
-            )}
-            {land.attribution ? `, ${land.attribution}` : ""}). Drag to turn it.
+            {num(p.land.cropland_acres.value, "acres")} of fields, drawn to scale on{" "}
+            <GroundCredit land={land} />. Drag to turn it.
             {land.id === region
               ? null
               : " No ground has been built for this region yet, so the village stands on the default region's."}
