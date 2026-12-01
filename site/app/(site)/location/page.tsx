@@ -13,10 +13,11 @@ import {
 } from "@asylon/model";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChoiceSection } from "@/components/ChoiceSection";
+import { ChoiceSection, choiceSourceKeys } from "@/components/ChoiceSection";
 import { GlobeCanvas } from "@/components/GlobeCanvas";
 import { PageHead } from "@/components/PageHead";
 import { type ExplorerRegion, SiteExplorer } from "@/components/SiteExplorer";
+import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
 import { GROUPS, globeRegions, mapViews, siteData, weightThreats } from "@/lib/location";
 import {
@@ -352,6 +353,11 @@ export default function LocationPage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+      <section className="section section-sources" aria-label="Sources for the choice">
+        <div className="wrap">
+          <SourceList keys={choiceSourceKeys()} title="Sources for the choice" />
         </div>
       </section>
     </>

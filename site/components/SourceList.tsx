@@ -1,14 +1,17 @@
 import { SourceLine } from "@/components/Markdown";
+import { RefDetails } from "@/components/RefDetails";
 import { sources } from "@/lib/sources";
 
-/** The sources behind a fact, by key, in a short numbered list. */
+/**
+ * The sources behind a page, by key, in a numbered list that stays folded under its count until a
+ * reader opens it or follows a citation into it (components/RefDetails.tsx).
+ */
 export function SourceList({ keys, title = "Sources" }: { keys: string[]; title?: string }) {
   const all = sources();
   const unique = [...new Set(keys)];
   if (!unique.length) return null;
   return (
-    <section className="references" style={{ marginTop: "2.5rem" }} aria-label={title}>
-      <h2 style={{ fontSize: "1.25rem", marginBottom: "0.75rem" }}>{title}</h2>
+    <RefDetails title={title} count={unique.length}>
       <ol>
         {unique.map((k) => {
           const s = all.get(k);
@@ -19,6 +22,6 @@ export function SourceList({ keys, title = "Sources" }: { keys: string[]; title?
           );
         })}
       </ol>
-    </section>
+    </RefDetails>
   );
 }

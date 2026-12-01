@@ -27,22 +27,40 @@ export function shortCite(s: Source | undefined, key: string): string {
   return year ? `${who} ${year}` : who;
 }
 
-/** Citation links to the page's source list, after a sentence. */
+/**
+ * Citation links to the page's source list, after a sentence. Sources that would show the same
+ * label ("Missouri General Assembly 2026" three times) share one pill with their count; it links
+ * to the first, and its tooltip names them all.
+ */
 export function Cites({ keys }: { keys: string[] }) {
   if (!keys.length) return null;
   const all = sources();
+  const byLabel = new Map<string, string[]>();
+  for (const k of new Set(keys)) {
+    const label = shortCite(all.get(k), k);
+    byLabel.set(label, [...(byLabel.get(label) ?? []), k]);
+  }
   return (
     <>
       {" "}
       <span className="cites">
-        {keys.map((k) => {
-          const s = all.get(k);
-          return (
-            <a key={k} href={`#ref-${k}`} className="cite-label" title={s?.title ?? k}>
-              {shortCite(s, k)}
-            </a>
-          );
-        })}
+        {[...byLabel].map(([label, ks]) => (
+          <a
+            key={ks[0]}
+            href={`#ref-${ks[0]}`}
+            className="cite-label"
+            title={ks.map((k) => all.get(k)?.title ?? k).join("; ")}
+          >
+            {label}
+            {ks.length > 1 ? (
+              <span className="cite-n">
+                <span className="sr-only">, </span>
+                {ks.length}
+                <span className="sr-only"> sources</span>
+              </span>
+            ) : null}
+          </a>
+        ))}
       </span>
     </>
   );

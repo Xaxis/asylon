@@ -1028,6 +1028,82 @@ table.data th.r {
   background: var(--accent-wash);
   border-radius: 2px;
 }
+/* A page's own sources (components/SourceList.tsx): folded under their count until asked for. */
+/* A section that holds only a page's sources sits close under the last one. */
+.section.section-sources {
+  padding-top: 0;
+}
+.section-sources .source-list {
+  margin-top: var(--space-6);
+  padding-top: 0;
+  border-top: 0;
+}
+.source-list {
+  max-width: none;
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+}
+.source-list summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+.source-list summary::-webkit-details-marker {
+  display: none;
+}
+.source-list summary::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid var(--ink-3);
+  border-bottom: 1.5px solid var(--ink-3);
+  rotate: -45deg;
+  transition: rotate 160ms var(--ease);
+}
+.source-list[open] summary::before {
+  rotate: 45deg;
+}
+.source-list summary h2 {
+  margin: 0;
+  font-size: var(--step-2);
+  color: var(--ink);
+}
+.source-list summary:hover h2 {
+  color: var(--accent-ink);
+}
+.source-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  margin-left: var(--space-1);
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: var(--bg-sunk);
+  border: 1px solid var(--rule);
+  font: 500 var(--step--1) / 1 var(--sans);
+  color: var(--ink-2);
+  vertical-align: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+.source-list ol {
+  margin: var(--space-4) 0 0;
+}
+@media (min-width: 960px) {
+  .source-list ol {
+    display: block;
+    columns: 2;
+    column-gap: var(--space-7);
+  }
+  .source-list li {
+    break-inside: avoid;
+    margin-bottom: 0.45rem;
+  }
+}
 .prose :target {
   scroll-margin-top: 5rem;
 }
@@ -3615,6 +3691,20 @@ tr.is-withdrawn td:last-child {
   background: var(--bg-sunk);
   border: 1px solid var(--rule);
   text-decoration: none;
+}
+.cite-n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  margin-left: 0.35rem;
+  margin-right: -0.25rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--rule);
+  color: var(--ink-2);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
 }
 .cite-label:hover,
 .cite-label:focus-visible {

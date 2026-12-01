@@ -1,8 +1,9 @@
+import { TOP_PLACES } from "@asylon/model";
 import Link from "next/link";
 import { Cites } from "@/components/Cites";
-import { SourceList } from "@/components/SourceList";
 import { type Choice, choice } from "@/lib/choice";
 import { GROUPS } from "@/lib/location";
+import { inSentence, numberWord } from "@/lib/text";
 
 type Chosen = Choice["regions"][number];
 
@@ -38,8 +39,8 @@ function Region({ c, people, variants }: { c: Chosen; people: number; variants: 
           <h4>Why</h4>
           <ul>
             <li>
-              In the top five under {c.topFive} of the {variants} ways of weighting{" "}
-              <a href="#robust">tested below</a>.
+              In the top {numberWord(TOP_PLACES)} under {c.topFive} of the {variants} ways of
+              weighting <a href="#robust">tested below</a>.
             </li>
             {c.why.map((w) => (
               <li key={w.text}>
@@ -58,7 +59,7 @@ function Region({ c, people, variants }: { c: Chosen; people: number; variants: 
                 {c.costliest.map((k, n) => (
                   <span key={k.id}>
                     {n ? "; " : ""}
-                    {k.label.toLowerCase()}, <strong>{k.score.toFixed(1)}</strong>
+                    {inSentence(k.label)}, <strong>{k.score.toFixed(1)}</strong>
                   </span>
                 ))}
                 .
@@ -117,17 +118,21 @@ function Region({ c, people, variants }: { c: Chosen; people: number; variants: 
   );
 }
 
-/** The decision, with its reasons, its case against and its parcel conditions. */
-export function ChoiceSection() {
-  const ch = choice();
-  const [primary, ...backups] = ch.regions;
-  if (!primary) return null;
-  const keys = ch.regions.flatMap((c) => [
+/** Every source the choice cites, for the source list at the end of the page that holds it. */
+export function choiceSourceKeys(): string[] {
+  return choice().regions.flatMap((c) => [
     ...c.why.flatMap((w) => w.sources),
     ...c.against.flatMap((w) => w.sources),
     ...c.parcel.search.flatMap((s) => s.sources),
     ...c.parcel.conditions.flatMap((w) => w.sources),
   ]);
+}
+
+/** The decision, with its reasons, its case against and its parcel conditions. */
+export function ChoiceSection() {
+  const ch = choice();
+  const [primary, ...backups] = ch.regions;
+  if (!primary) return null;
   return (
     <section className="section" aria-labelledby="choice">
       <div className="wrap stack" style={{ "--stack": "1.5rem" } as React.CSSProperties}>
@@ -135,7 +140,7 @@ export function ChoiceSection() {
           <h2 id="choice">The choice</h2>
           <p>
             Decided {ch.decided}, by a rule written down before the last corrections came in: the
-            region that stays in the top five under the most of the assumptions{" "}
+            region that stays in the top {numberWord(TOP_PLACES)} under the most of the assumptions{" "}
             <a href="#robust">tested below</a>, then backups from other countries, so that a backup
             does not fail for the same national reasons as the first choice. The first choice is
             where a village can be built now; the backups are where the plan goes if what threatens
@@ -154,7 +159,6 @@ export function ChoiceSection() {
             and costs
           </Link>
         </p>
-        <SourceList keys={keys} title="Sources for the choice" />
       </div>
     </section>
   );
