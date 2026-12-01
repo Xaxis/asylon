@@ -16,6 +16,8 @@ const OPEN: RegExp[] = [
   /^\/api\/cron\//,
   /^\/api\/ledger(\/.*)?$/,
   /^\/api\/health$/,
+  // Bearer tokens, not cookies: the route signs its callers in itself (app/api/mcp/route.ts).
+  /^\/api\/mcp$/,
 ];
 
 // Live sessions seen recently, so most requests skip the database. Short enough that an ended

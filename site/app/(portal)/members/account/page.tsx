@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ActionForm } from "@/components/portal/ActionForm";
+import { scopesFor } from "@/lib/scopes";
+import { DAY_CHOICES, isLive } from "@/lib/tokens";
 import { listSessions } from "@/server/auth/sessions";
 import { requireViewer } from "@/server/auth/viewer";
-import { deleteAccount, endOne, endOthers } from "./actions";
+import { env } from "@/server/env";
+import { listTokens } from "@/server/tokens";
+import { deleteAccount, endOne, endOthers, endToken, makeToken } from "./actions";
+import { TokenForm } from "./TokenForm";
 
 export const metadata: Metadata = { title: "Account" };
 export const dynamic = "force-dynamic";
@@ -36,7 +42,12 @@ function browser(ua: string | null): string {
 
 export default async function Account() {
   const viewer = await requireViewer();
-  const sessions = await listSessions(viewer.memberId);
+  const [sessions, tokens] = await Promise.all([
+    listSessions(viewer.memberId),
+    listTokens(viewer.memberId),
+  ]);
+  const liveTokens = tokens.filter((t) => isLive(t)).length;
+  const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
   return (
     <>
       <header>
@@ -76,13 +87,69 @@ export default async function Account() {
             </li>
           ))}
         </ul>
-        {sessions.length > 1 ? (
+        {sessions.length > 1 || liveTokens ? (
           <ActionForm
             action={endOthers}
             submit="Sign out everywhere else"
             busy="Signing out…"
             quiet
-          />
+          >
+            {liveTokens ? (
+              <p className="muted" style={{ margin: 0 }}>
+                This also revokes your access tokens.
+              </p>
+            ) : null}
+          </ActionForm>
+        ) : null}
+      </section>
+
+      <section className="panel stack" aria-labelledby="tokens">
+        <h2 id="tokens">Access tokens</h2>
+        <p style={{ margin: 0 }}>
+          A token lets your own assistant, such as Claude Code or Claude Desktop, read Asylon&apos;s
+          research and act for you through its MCP server, within the scopes you give it.{" "}
+          <Link href="/members/account/connect">How to connect, and every tool</Link>.
+        </p>
+        <TokenForm
+          action={makeToken}
+          allowed={scopesFor(viewer)}
+          days={DAY_CHOICES}
+          origin={env().PUBLIC_ORIGIN}
+        />
+        {tokens.length ? (
+          <ul className="session-list">
+            {tokens.map((t) => {
+              const live = isLive(t);
+              return (
+                <li key={t.id} data-token-row={t.name}>
+                  <div>
+                    <strong>{t.name}</strong>{" "}
+                    <span className={live ? "tag defend" : "tag"} style={{ marginLeft: "0.25rem" }}>
+                      {live ? "Live" : t.revoked_at ? "Revoked" : "Expired"}
+                    </span>
+                    <p className="muted" style={{ margin: "0.15rem 0 0", fontSize: "0.85rem" }}>
+                      {t.scopes.join(", ")} · made {day.format(t.created_at)} ·{" "}
+                      {t.last_used_at ? `last used ${fmt.format(t.last_used_at)}` : "never used"} ·{" "}
+                      {t.revoked_at
+                        ? `revoked ${day.format(t.revoked_at)}`
+                        : `${live ? "ends" : "ended"} ${day.format(t.expires_at)}`}
+                    </p>
+                  </div>
+                  {live ? (
+                    <ActionForm
+                      action={endToken}
+                      submit="Revoke"
+                      busy="…"
+                      quiet
+                      className="inline-form"
+                    >
+                      <input type="hidden" name="id" value={t.id} />
+                    </ActionForm>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
         ) : null}
       </section>
 
@@ -90,7 +157,8 @@ export default async function Account() {
         <h2 id="export">Your data</h2>
         <p style={{ margin: 0 }}>
           Everything we hold about you, in one file: profile, skills, checklist, pledges, keys,
-          signatures, ledger records with their salts, sessions and your audit log.
+          signatures, ledger records with their salts, sessions, access tokens, the places you
+          proposed and your audit log.
         </p>
         <p style={{ margin: 0 }}>
           <a className="btn quiet" href="/members/account/export" download>
@@ -102,10 +170,12 @@ export default async function Account() {
       <section className="panel stack danger" aria-labelledby="delete">
         <h2 id="delete">Delete your account</h2>
         <p style={{ margin: 0 }}>
-          This deletes your profile, skills, pledges, keys, signatures and sessions now. Your ledger
-          entries keep only their hash (so other people&apos;s receipts still verify) and lose their
-          content and salt, so nothing about you can be recovered from them. Download your data
-          first if you want your receipts.
+          This deletes your profile, skills, pledges, keys, signatures, sessions, access tokens and
+          the places you proposed that were never featured now. A place the founder featured stays
+          on the site without your name, as the form said it would. Your ledger entries keep only
+          their hash (so other people&apos;s receipts still verify) and lose their content and salt,
+          so nothing about you can be recovered from them. Download your data first if you want your
+          receipts.
         </p>
         <ActionForm action={deleteAccount} submit="Delete my account" busy="Deleting…" quiet>
           <label className="field">

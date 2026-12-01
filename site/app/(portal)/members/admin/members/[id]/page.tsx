@@ -212,7 +212,8 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
             <h2>Sessions</h2>
             <p style={{ margin: 0 }}>
               Signed in on {r.counts.sessions} browser{r.counts.sessions === 1 ? "" : "s"} now.
-              Ending them all signs the member out everywhere, as when a device is lost.
+              Ending them all signs the member out everywhere, as when a device is lost, and revokes
+              their access tokens.
             </p>
             <input type="hidden" name="member_id" value={m.id} />
             <label className="check">

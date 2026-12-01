@@ -10,6 +10,7 @@ import { endAllSessions } from "@/server/auth/sessions";
 import { requireAdmin } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { eraseMember } from "@/server/members";
+import { revokeAllTokens } from "@/server/tokens";
 
 const plural = (x: number, one: string) => `${x} ${one}${x === 1 ? "" : "s"}`;
 
@@ -28,12 +29,24 @@ export async function endSessions(_prev: ActionState, form: FormData): Promise<A
   if (memberId === admin.memberId) return failed("That's you. Use your Account page instead.");
   if (form.get("confirm") !== "on") return failed("Confirm that you are signing them out.");
   const count = await endAllSessions(memberId);
-  await audit({ actor: admin.email, action: "admin.sessions_ended", detail: { memberId, count } });
-  revalidatePath("/members/admin/members", "layout");
+  // Signing out everywhere ends their access tokens too.
+  const tokens = await revokeAllTokens(memberId);
+  await audit({
+    actor: admin.email,
+    action: "admin.sessions_ended",
+    detail: { memberId, count, tokens },
+  });
+  revalidatePath("/members/admin", "layout");
+  const ended = [
+    count ? plural(count, "session") : "",
+    tokens ? plural(tokens, "access token") : "",
+  ]
+    .filter(Boolean)
+    .join(" and ");
   return done(
-    count
-      ? `Ended ${plural(count, "session")}. They sign in again with a new code.`
-      : "They had no sessions to end.",
+    ended
+      ? `Ended ${ended}. They sign in again with a new code.`
+      : "They had no sessions or tokens to end.",
   );
 }
 

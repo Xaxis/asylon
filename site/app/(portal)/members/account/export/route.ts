@@ -27,6 +27,11 @@ export async function GET(req: Request) {
       await pg()`select seq, kind, record, salt, leaf, batch_id, created_at from asylon.ledger_entries where member_id = ${id} order by seq`,
     sessions:
       await pg()`select created_at, seen_at, user_agent, ip_prefix from asylon.sessions where member_id = ${id}`,
+    // A token's name, scopes and dates; never its hash.
+    access_tokens:
+      await pg()`select name, scopes, created_at, last_used_at, expires_at, revoked_at, revoked_why from asylon.access_tokens where member_id = ${id} order by created_at`,
+    proposals:
+      await pg()`select id, name, lat, lon, country, why, sources, status, public_reason, decided_at, decision_note, region_id, created_at, updated_at from asylon.proposals where proposer_id = ${id} order by created_at`,
     audit_log:
       await pg()`select at, action, detail from asylon.audit_log where actor = ${viewer.email} order by at`,
   };

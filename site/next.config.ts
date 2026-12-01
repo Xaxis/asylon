@@ -70,6 +70,8 @@ const nextConfig: NextConfig = {
       "../data/inputs/**",
       "../data/sites/**",
       "../data/threats/**",
+      // The score rubrics model_point quotes (lib/point.ts).
+      "../data/SCHEMA.md",
       "../research/**",
       "../agreements/**",
     ],
