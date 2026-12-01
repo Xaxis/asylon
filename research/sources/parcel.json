@@ -212,8 +212,8 @@
     "url": "https://gis.dnr.mo.gov/host/rest/services/geology/water_wells/MapServer/1",
     "doi": null,
     "type": "dataset",
-    "accessed": "2026-11-30",
-    "note": "Queried 2026-11-30: records with WELL_TYPE 'Domestic' inside the Ozark and Douglas county polygons of the department's county boundary service, field WELL_YIELD (gallons per minute, as reported at completion). Ozark: 2,254 records, 2,076 with a yield, median 30 gpm, quartiles 20 and 40. Douglas: 2,929 records, 2,718 with a yield, median 32, quartiles 25 and 50. Together 4,794 yields, median 30, quartiles 23 and 40; 17 below 5 gpm. A reported yield is the driller's figure at completion, not a long pumping test. Depth, casing and water level for the same area are in mdnr2026waterwells."
+    "accessed": "2026-12-01",
+    "note": "Records with WELL_TYPE 'Domestic' inside the Ozark and Douglas county polygons of the department's county boundary service, field WELL_YIELD (gallons per minute, as reported at completion). Recounted 2026-12-01 by listing every matching object id first; the paged query of 2026-11-30 had counted some records twice, which changed the counts but not the medians or quartiles. Ozark: 2,220 records, 2,042 with a yield, median 30 gpm, quartiles 20 and 40. Douglas: 2,853 records, 2,643 with a yield, median 32, quartiles 25 and 50. Together 4,685 yields, median 30, quartiles 23 and 40; 17 below 5 gpm, one of them zero. A reported yield is the driller's figure at completion, not a long pumping test. Depth, casing and water level for the same area are in mdnr2026waterwells."
   },
   {
     "key": "usc2026nfip4012",

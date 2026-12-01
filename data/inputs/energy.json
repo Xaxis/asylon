@@ -1076,23 +1076,6 @@
     "date": "2025-01"
   },
   {
-    "id": "firewood_cords_per_person_year",
-    "value": 0.41,
-    "low": 0.15,
-    "high": 1.06,
-    "unit": "cords/person/yr",
-    "kind": "estimate",
-    "note": "Wood needed for space heating only. Value: 30 m2 heated floor per person (assumption) x PHI Low Energy envelope 10.35 Wh/m2/HDD x 4,504 HDD (Kalispell) = 1,399 kWh/yr; mixed softwood 18 MBtu x 293.07 x 0.65 stove = 3,429 kWh useful per cord; 1,399 / 3,429 = 0.41. Low: Passive House 5.17 x 4,237 HDD (Bangor) x 30 = 657 kWh on hardwood (4,382 kWh/cord) = 0.15. High: code-built 16.0 x 7,455 HDD (Fairbanks) x 30 = 3,578 kWh on birch and spruce (17.75 MBtu, 3,381 kWh/cord) = 1.06. Scales linearly with heated floor area: the shelter design is 49 m2 per person (`floor_m2_private_per_person` 35 + `floor_m2_common_per_person` 14), which is 1.63 times the 30 m2 used here if all of it is heated to the same standard; common rooms heated part-time need less.",
-    "sources": [
-      "phi2023criteria",
-      "eia2024recsmicro",
-      "noaa2021normalsannual",
-      "ross2021woodhandbook",
-      "stelzer2017mu"
-    ],
-    "date": "2026-11"
-  },
-  {
     "id": "woodlot_growth_maine_cords_per_acre_year",
     "value": 0.54,
     "low": 0.54,
@@ -1275,25 +1258,6 @@
       "usfs2016mofia"
     ],
     "date": "2016-10"
-  },
-  {
-    "id": "woodlot_acres_per_person",
-    "value": 0.8,
-    "low": 0.3,
-    "high": 4.4,
-    "unit": "acres/person",
-    "kind": "estimate",
-    "note": "Woodlot to heat a well-insulated village with wood: `firewood_cords_per_person_year` / `woodlot_cords_per_acre_year`. Value: 0.41 cords / 0.5 = 0.82, rounded 0.8 acre (0.33 ha) per person (PHI Low Energy envelope, Kalispell climate, conifer fuel, 30 m2 per person). Low: Passive House in Bangor on hardwood, 0.15 / 0.54 = 0.28. High: code-built in Fairbanks on birch and spruce, 1.06 / 0.24 = 4.4. Add about a third more for wood-fired hot water and cooking, and a reserve for blowdown and years of poor growth. Scales linearly with heated floor area: the shelter design is 49 m2 per person (`floor_m2_private_per_person` 35 + `floor_m2_common_per_person` 14), which is 1.63 times the 30 m2 used here if all of it is heated to the same standard; common rooms heated part-time need less.",
-    "sources": [
-      "oswalt2019rpa",
-      "foresteurope2020soef",
-      "phi2023criteria",
-      "eia2024recsmicro",
-      "noaa2021normalsannual",
-      "ross2021woodhandbook",
-      "stelzer2017mu"
-    ],
-    "date": "2026-11"
   },
   {
     "id": "hydro_power_w_per_lps_m",

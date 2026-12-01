@@ -6,12 +6,15 @@ import {
   rankUnder,
   type Scores,
   SEVERITY_STEP,
+  SEVERITY_STEP_CHOICES,
   type ThreatForWeights,
+  UNKNOWN_P_CHOICES,
 } from "@asylon/model";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TableScroll } from "@/components/TableScroll";
 import type { MapView } from "@/lib/map";
+import { inSentence, percent, timesWord } from "@/lib/text";
 
 export interface ExplorerRegion {
   id: string;
@@ -25,19 +28,19 @@ export interface ExplorerRegion {
 
 const STEPS = [
   {
-    value: 3,
-    label: "3×",
-    hint: "Each level of severity counts three times the one below: common, milder harms weigh more.",
+    value: SEVERITY_STEP_CHOICES.low,
+    label: `${SEVERITY_STEP_CHOICES.low}×`,
+    hint: `Each level of severity counts ${timesWord(SEVERITY_STEP_CHOICES.low)} the one below: common, milder harms weigh more.`,
   },
   {
     value: SEVERITY_STEP,
     label: `${SEVERITY_STEP}×`,
-    hint: "Each level reaches about ten times as many people as the one below, and harms them at least as badly. The default.",
+    hint: `Each level reaches about ten times as many people as the one below, and harms them at least as badly, so it counts ${timesWord(SEVERITY_STEP)} as much. The default.`,
   },
   {
-    value: 30,
-    label: "30×",
-    hint: "Each level counts thirty times the one below: the worst cases dominate.",
+    value: SEVERITY_STEP_CHOICES.high,
+    label: `${SEVERITY_STEP_CHOICES.high}×`,
+    hint: `Each level counts ${timesWord(SEVERITY_STEP_CHOICES.high)} the one below: the worst cases dominate.`,
   },
 ];
 const UNKNOWN = [
@@ -46,21 +49,32 @@ const UNKNOWN = [
     label: "Leave out",
     hint: "A threat nobody has put a probability on carries no weight. The default: any number would be invented.",
   },
-  {
-    value: 0.01,
-    label: "1%",
-    hint: "Count each as a 1% chance over 25 years.",
-  },
-  {
-    value: 0.05,
-    label: "5%",
-    hint: "Count each as a 5% chance over 25 years. Mirror life and other severe unknowns then dominate.",
-  },
+  ...UNKNOWN_P_CHOICES.map((p, i) => ({
+    value: p,
+    label: percent(p),
+    hint: `Count each as a ${percent(p)} chance over 25 years.${
+      i === UNKNOWN_P_CHOICES.length - 1
+        ? " Mirror life and other severe unknowns then dominate."
+        : ""
+    }`,
+  })),
 ];
 const DEFAULT = { balance: 0.5, step: SEVERITY_STEP, unknown: null as number | null };
 
 /** The short name: the part before the first comma or parenthesis. */
 const shortName = (name: string) => name.split(/[,(]/)[0]?.trim() ?? name;
+
+/**
+ * The rest of the name, for the line under it. After a comma it stays whole, brackets and all
+ * ("West Virginia (Pocahontas)"); a bracket straight after the short name loses only its own pair
+ * ("Lavalleja"). Null when the name has no rest.
+ */
+function subName(name: string): string | null {
+  const rest = name.slice(shortName(name).length).trim();
+  if (rest.startsWith(",")) return rest.slice(1).trim() || null;
+  if (rest.startsWith("(") && rest.endsWith(")")) return rest.slice(1, -1).trim() || null;
+  return rest || null;
+}
 
 export function SiteExplorer({
   regions,
@@ -319,9 +333,7 @@ export function SiteExplorer({
                   <th scope="row">
                     <Link href={`/location/${r.id}`}>{shortName(reg?.name ?? r.id)}</Link>
                     <span className="muted region-sub">
-                      {reg?.name.includes(",") || reg?.name.includes("(")
-                        ? reg?.name.slice(shortName(reg.name).length).replace(/^[\s,(]+|\)$/g, "")
-                        : groups[reg?.group ?? ""]}
+                      {(reg && subName(reg.name)) ?? groups[reg?.group ?? ""]}
                     </span>
                   </th>
                   <td className="num overall">{r.overall.toFixed(1)}</td>
@@ -332,7 +344,7 @@ export function SiteExplorer({
                     <Bar value={r.feasibility} />
                     {r.gated ? (
                       <span className="gate-tag">
-                        Capped by {CRITERION[r.gated]?.label.toLowerCase() ?? r.gated}
+                        Capped by {inSentence(CRITERION[r.gated]?.label ?? r.gated)}
                       </span>
                     ) : null}
                   </td>

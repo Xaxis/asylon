@@ -536,7 +536,7 @@
     "location_sensitivity": {
       "level": 0,
       "criteria": [],
-      "note": "Location does not matter against a superintelligence. Remoteness helps only in the intermediate scenarios described under village_can_soften."
+      "note": "Location does not matter against a superintelligence. Remoteness helps only in the intermediate scenarios described under what a village can soften."
     },
     "infrastructure": [
       "knowledge",
@@ -664,7 +664,7 @@
     ],
     "defensibility": {
       "level": 2,
-      "village_can_defend": "Its own members' skills, relationships and decision-making. This is the threat where a village has the most leverage.",
+      "village_can_defend": "Its own members' skills, relationships and decision-making. Of the AI threats, this is the one where a village has the most leverage.",
       "village_can_soften": "Members' dependence on outside institutions that have removed human channels.",
       "village_cannot_touch": "The trajectory of the wider economy and culture."
     },

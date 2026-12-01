@@ -13,7 +13,8 @@
  *  - field and garden yields fall in proportion to growing degree days below those of the places the
  *    cool-climate yields were measured (`yield_reference_gdd5`); a warmer site keeps the measured
  *    yields and is not credited with more;
- *  - frost-free months set how many days stored hay must feed the animals;
+ *  - months too cold for pasture to grow (`pasture_growth_min_mean_c`) set how many days stored
+ *    hay must feed the animals, within the feeding seasons the inputs carry;
  *  - the worst month's irradiance sets the solar array;
  *  - heating degree days set space heat, firewood and the woodlot;
  *  - annual precipitation sets the roof a rain-only supply would need;
@@ -38,7 +39,8 @@
  * sees exactly what the totals leave out, and a filled input moves its cost into them.
  *
  * Regional inputs. Some inputs are measured for one region only (the depth and casing of its
- * domestic wells, its building prices against the national base). A climate carries those in `regional`, under the general input's id, and they
+ * domestic wells, its building prices against the national base, the smallest home site its law
+ * allows a septic system). A climate carries those in `regional`, under the general input's id, and they
  * stand in for it in that region's plan, ranges included.
  */
 
@@ -107,6 +109,8 @@ export const REGIONAL_INPUTS = [
   "well_casing_ft",
   "build_cost_region_factor",
   "woodlot_cords_per_acre_year",
+  "septic_site_acres_min",
+  "septic_site_rule_min_sites",
 ] as const;
 
 /** Building envelope: Passive House, or recent code-era construction. */
@@ -139,7 +143,7 @@ export interface PlanOptions {
   water_source?: WaterSource;
   /** Default "heat_pump": `elec_dhw_heat_pump_kwh_per_person_day`; "wood" burns `dhw_kwh_per_person_day`. */
   hot_water?: HotWater;
-  /** Default "softwood", the conifer fuel of the `firewood_cords_per_person_year` design case. */
+  /** Default "softwood": conifers give the least heat per cord, so the woodlot errs large. */
   firewood?: Firewood;
   /** Share of the darkest month's load the solar array must carry; the generator carries the rest. Default 1: size for the dark month. */
   pv_dark_month_share?: number;
@@ -396,10 +400,6 @@ export const NOT_A_SWING: Record<string, { sides: Side[]; why: string }> = {
   starlink_terminal_usd: {
     sides: ["low"],
     why: "The low is the Mini kit; the power input is the Standard kit's.",
-  },
-  signer_multisig_set_usd: {
-    sides: ["low", "high"],
-    why: "The design is three signers from three vendors; the low and high sets break that rule.",
   },
   legal_tax_filing_usd_per_entity_year: {
     sides: ["low"],
@@ -1201,14 +1201,25 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   // footprint, a septic system per household and a gravel road, of the design length until the
   // parcel says how long.
   const quarantineM2 = (quarantineUnits * get("quarantine_unit_area_sqft")) / FT2_PER_M2;
-  const builtAcres = (floorM2 + quarantineM2) / M2_PER_ACRE;
+  const footprintAcres = (floorM2 + quarantineM2) / M2_PER_ACRE;
+  // Home sites for the septic systems. Where a region's rule sets the smallest home site that may
+  // have its own system once a development has enough sites (Missouri: 0.92 acre from seven sites),
+  // every household needs that much ground, less its home's floor, which the footprint counts.
+  // Bought and counted in the land, but not cleared and graded.
+  const siteMinAcres = maybe("septic_site_acres_min");
+  const siteRuleFrom = maybe("septic_site_rule_min_sites");
+  const septicSiteAcres =
+    siteMinAcres !== null && siteRuleFrom !== null && households >= siteRuleFrom
+      ? Math.max(0, households * siteMinAcres - privateM2 / M2_PER_ACRE)
+      : 0;
+  const builtAcres = footprintAcres + septicSiteAcres;
   const totalAcres = croplandAcres + pastureAcres + woodlotAcres + builtAcres;
   const landPrice =
     c.land_cost_usd_acre !== null && Number.isFinite(c.land_cost_usd_acre)
       ? c.land_cost_usd_acre
       : null;
   const purchaseUsd = landPrice === null ? 0 : totalAcres * landPrice;
-  const sitePrepUsd = builtAcres * get("site_prep_usd_per_acre");
+  const sitePrepUsd = footprintAcres * get("site_prep_usd_per_acre");
   const septicUsd = households * get("septic_usd_per_household");
   const roadKm = o.road_km ?? get("road_km_default");
   const roadUsd = roadKm * get("road_usd_per_km_gravel");
@@ -1223,10 +1234,25 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     q("cropland_acres", "Cropland", "acres", croplandAcres),
     q("pasture_acres", "Pasture", "acres", pastureAcres),
     q("woodlot_acres", "Woodlot", "acres", woodlotAcres),
-    q("built_acres", "Building footprint", "acres", builtAcres),
+    q("built_acres", "Buildings and home sites", "acres", builtAcres),
     q("total_acres", "All land", "acres", totalAcres),
     q("septic_systems", "Septic systems, one per household", "systems", households),
   ];
+  if (siteMinAcres !== null)
+    landQs.push(
+      q(
+        "septic_site_acres",
+        "Ground the home sites add for their septic systems, at the state minimum",
+        "acres",
+        septicSiteAcres,
+      ),
+    );
+  else
+    unpriced.push({
+      system: "land",
+      what: "Ground for each home's septic system",
+      why: "The inputs hold a smallest home site for a septic system only where a region's rule was read (Missouri); here the land total counts the buildings' footprint alone.",
+    });
   if (landPrice !== null)
     landQs.push(q("price_usd_acre", "Land price in this region", "USD/acre", landPrice));
   else
@@ -1264,7 +1290,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     quantities: landQs,
     capex: purchaseUsd + surveyUsd + sitePrepUsd + septicUsd + roadUsd,
     opex: propertyTaxUsd,
-    note: "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top.",
+    note: "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top.",
   };
 
   // Legal ----------------------------------------------------------------------------------------
@@ -1415,7 +1441,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     quantities: economyQs,
     capex: economyCapex,
     opex: 0,
-    note: "A 2-of-3 multisig from three vendors with steel backups and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them.",
+    note: "The signing devices for the treasury, the reserve and the operating account, no maker holding a quorum, with a fourth kind of signer under test, a steel backup for each key and the village's own node. Remote salaries carry the build; once food, heat and power come from the land, the cash need shrinks to the running costs this plan prices, property tax and insurance among them.",
   };
 
   const parts: Record<System, Part> = {

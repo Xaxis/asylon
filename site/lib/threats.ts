@@ -22,6 +22,10 @@ export interface Threat {
   };
   horizon: "near" | "mid" | "long";
   severity: number;
+  /** Observable signs a village could watch for. */
+  warning_signs: string[];
+  /** What reduces the harm, most effective first. */
+  defenses: string[];
   defensibility: {
     level: number;
     village_can_defend: string;
@@ -81,6 +85,28 @@ export const BASIS: Record<string, string> = {
   "expert-judgment": "Expert judgment",
   none: "No credible estimate",
 };
+
+/** The village systems a threat's `infrastructure` names, as the village write-up heads them. */
+export const INFRASTRUCTURE: Record<string, string> = {
+  water: "Water",
+  food: "Food",
+  energy: "Energy",
+  shelter: "Shelter",
+  health: "Health",
+  comms: "Communications",
+  knowledge: "Knowledge",
+  compute: "Compute",
+  economy: "Economy",
+  security: "Security",
+  governance: "Governance",
+};
+
+/** The threats before and after this one in its own field, in the order the threats page lists them. */
+export function neighbours(t: Threat): { prev: Threat | null; next: Threat | null } {
+  const field = threats().filter((x) => x.category === t.category);
+  const i = field.findIndex((x) => x.id === t.id);
+  return { prev: field[i - 1] ?? null, next: field[i + 1] ?? null };
+}
 
 let cache: Threat[] | undefined;
 export function threats(): Threat[] {

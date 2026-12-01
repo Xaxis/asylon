@@ -572,7 +572,8 @@ the cooperative's purchase account for conversion to dollars. Two ways to make i
   Lighthouse, where pledges stayed in the pledger's wallet and could be revoked at any time, here a
   pledge cannot be pulled back by the member alone before the refund date.
 
-For pledges that should stay fully revocable (an early, informal round), the plain Lighthouse
+For pledges that should stay fully revocable until the goal is met (pledges from members of the
+cooperative only, on terms a securities lawyer has approved), the plain Lighthouse
 version is a member's ordinary output `pk(member)` signed `ALL|ANYONECANPAY` against the target
 output, with no change output; the pledger first creates an output of exactly the pledge amount
 [@bitcoinwiki2026contract]. Lighthouse's repository is archived and was last updated in 2016
@@ -1011,32 +1012,40 @@ larger. Because each compiled script is logically equivalent to its policy, no s
 timelock the policy requires, and the satisfier lists each timelocked path with the `nLockTime` or
 `nSequence` it needs.
 
-**Spent on a real node (2026-11-30).** The project's own test, `tools/contracts/regtest.ts`, takes
-each P2WSH Miniscript in `data/contracts.json`, builds it with fresh software keys
-(@bitcoinerlab/descriptors 3.2.1 and @bitcoinerlab/miniscript 2.0.1), and swaps each distinct
-timelock for a short one in the same order: relative locks of 2, 4 and 6 blocks, absolute locks 2
-and 4 blocks past the tip. On a private regtest node running Bitcoin Core 32.1.0, for every
-non-malleable spending path, it funds a fresh copy, tries the spend before the path's timelock
-opens, mines until it opens, and spends again. Every path of all ten designs behaved as its policy
-says. Each timelocked spend was refused while closed (relative locks as `non-BIP68-final`, absolute
-ones as `non-final`), then accepted and mined; each path without a timelock was accepted and mined
-at once. The paths tried per design match the table's last column, and the run is recorded in
-`data/derived/contract-tests.json`. What it does not show:
+**Spent on a real node (2026-12-01).** The project's own test, `tools/contracts/regtest.ts`, takes
+each Miniscript in `data/contracts.json`, builds it with fresh software keys
+(@bitcoinerlab/descriptors 3.2.1, @bitcoinerlab/miniscript 2.0.1, bitcoinjs-lib 7.0.5), and swaps
+each distinct timelock for a short one in the same order: relative locks of 2, 4 and 6 blocks, and
+absolute locks that stay dates, 20 and 40 minutes past the chain's median time past. On a private
+regtest node running Bitcoin Core 32.1.0, for every non-malleable spending path, it funds a fresh
+copy, tries the spend before the path's timelock opens, moves the chain on until it opens (mining
+for an age, moving the node's clock forward for a date), and spends again. It does this in the
+P2WSH form and again in the Taproot form of each design that has one, where the owner-only path
+of the inheritance wallet spends by the key path and every other path by its own leaf. Every path
+of all ten designs behaved as its policy says in both forms. Each timelocked spend was refused
+while closed (relative locks as `non-BIP68-final`; dates as `non-final`, since consensus compares
+them with the median time of the past eleven blocks [@bip113]), then accepted and mined; each
+path without a timelock was accepted and mined at once.
+
+The founding pledge was also run as the assurance contract it is. Three members each signed their
+own coin with `SIGHASH_ALL|SIGHASH_ANYONECANPAY` against one fixed output. Two of the three
+together were refused (`bad-txns-in-belowout`: inputs short of the output), all three with the goal
+changed were refused for their signatures, and all three as signed were accepted and mined, in
+both forms. The run is recorded in `data/derived/contract-tests.json`. What it does not show:
 
 - *The real lock lengths.* Every relative lock in these designs counts blocks and fits BIP-68's 16
   bits; the reserve's and the inheritance wallet's 65,535 blocks is the largest value BIP-68 allows
   [@bip68]. The test proves the order and enforcement of the locks, not their length.
-- *Date-based locks.* The real absolute locks (escrow refund, exit tranches, loan collateral) are
-  dates, which consensus compares with the median time of the past eleven blocks [@bip113]; the test
-  used block heights.
-- *Taproot.* Only the P2WSH forms were spent; the Taproot forms were compiled (above), not spent.
-- *Real signers and other sighash types.* Software keys signed with the default `SIGHASH_ALL`, so
-  neither hardware devices nor the `ANYONECANPAY` pledge were exercised, and the wallet library
-  chose each branch from the keys present, as a coordinator would.
+- *Real signers.* Software keys signed throughout, so no hardware device was exercised, and the
+  wallet library chose each branch from the keys present, as a coordinator would. Two library
+  behaviours had to be worked around, both found by this run: with every Taproot leaf left on the
+  transaction being signed, a key that sits in more than one leaf ended with an invalid signature,
+  so the signer keeps only the chosen leaf; and a key-path input lacked the tree's root its tweak
+  needs [@bip341]. A coordinator built on the same libraries needs the same care.
 
-So the timelocked designs now rest on more than compilation: Bitcoin Core 32.1 enforced each path's
-keys and timelocks, at test lengths, as the policies say. What remains for the signet contract lab
-(section 6.1) is real devices, date-based locks, the Taproot forms and the pledge's sighash.
+So the designs now rest on more than compilation: Bitcoin Core 32.1 enforced each path's keys and
+timelocks, at test lengths, in both forms, and the pledge's all-or-nothing rule. What remains for
+the signet contract lab (section 6.1) is real devices.
 
 To reproduce: parse each policy with `miniscript::policy::Concrete<String>`, call
 `compile::<Segwitv0>()` and `compile_tr(Some("NUMS"))`, then pass each result to `compileMiniscript`
@@ -1219,8 +1228,8 @@ a registered key.
    move. This gives the founding circle a real number before any escrow exists.
 4. **A signet contract lab.** Members generate signet keys on their own devices, build the escrow,
    treasury and inheritance descriptors from this file, fund them from a faucet, spend through every
-   path, and watch timelocks expire on short test values. This also tests real signers, date-based
-   locks and the Taproot forms, which section 3's regtest run did not.
+   path, and watch timelocks expire on short test values. This also tests real signers, which
+   section 3's regtest run did not.
 5. **Watch-only transparency, demo first.** A page that renders balances, UTXO ages and "refresh
    due" dates from a descriptor, shown on signet until real funds exist.
 

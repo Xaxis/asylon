@@ -1,5 +1,6 @@
 {
   "note": "Phase 0 is what one household does now, where it lives, whatever comes of the village. Every item makes that household safer on its own, and every item is also practice for the village. Quantities and product choices are in the linked research, with sources.",
+  "target": { "start_days": 14, "goal_days": 90 },
   "groups": [
     {
       "id": "home",

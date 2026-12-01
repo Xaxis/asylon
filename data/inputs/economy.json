@@ -1,35 +1,23 @@
 [
   {
-    "id": "signer_usd",
-    "value": 150,
-    "low": 39,
-    "high": 328,
-    "unit": "USD",
-    "kind": "design",
-    "note": "Planning price per hardware signing device. Value is a mid-range, open-source, Bitcoin-capable signer (Blockstream Jade Plus USD 149). Low is the Trezor Safe 3 in a Black Friday sale (USD 39); high is Foundation Passport Prime (USD 328). Prices seen 2026-11; BitBox02 and Keystone prices could not be read (sites blocked automated access).",
-    "sources": [
-      "blockstream2026jadestore",
-      "trezor2026safe3",
-      "foundation2026passport"
-    ],
-    "date": "2026-11"
-  },
-  {
     "id": "signer_multisig_set_usd",
-    "value": 447,
-    "low": 150,
-    "high": 866,
+    "value": 1433,
+    "low": 1428,
+    "high": 1613,
     "unit": "USD",
     "kind": "estimate",
-    "note": "A 2-of-3 multisig set from three vendors, so one firmware flaw cannot sign alone: COLDCARD Mk5 (219) + Jade Plus (149) + Trezor Safe 5 (79, sale) = USD 447. Low: three DIY SeedSigners (about 50 each). High: COLDCARD Q (319) + Passport Prime (328) + COLDCARD Mk5 (219).",
+    "note": "The signing devices for the key set research/bitcoin-contracts.md decides: five council signers for the 3-of-5 treasury (their decaying-path keys and the 4-of-5 reserve's keys are further accounts on the same devices), three recovery signers, three operators for the 2-of-3 operating account, and a fourth kind of signer bought now to test. Only Ledger, BitBox02 and Jade sign these timelocked policies in production firmware, and no maker may hold a quorum: in the 3-of-5 council two Ledger, two BitBox02 and one Jade; in each 2-of-3 one of each. So 4 Ledger Nano S Plus x 69 + 4 BitBox02 x 166 + 3 Jade Plus x 149 + 1 Krux on a WonderMV x 45.99 = USD 1,433. Low 1,428 with the WonderMV at its sale price (40.99); high 1,613 with Nano X Ledgers (99) and metal Jade Plus (169). The Ledger Bitcoin app runs on the Nano S Plus and Nano X. A professional key service holding a recovery key may bring its own device. Prices seen 2026-12-01 (Ledger, Jade), in the maker's shop as archived 2026-10-15 (BitBox02, whose live shop blocks automated reads) and 2026-09-30 (WonderMV).",
     "sources": [
-      "coinkite2026coldcard",
+      "ledger2026nanosplus",
+      "ledger2026nanox",
+      "ledger2026btcappdevices",
+      "bitbox2026shop",
       "blockstream2026jadestore",
-      "trezor2026safe5",
-      "seedsigner2026",
-      "foundation2026passport"
+      "blockstream2026storejadeplus",
+      "hiwonder2026wondermv",
+      "krux2026parts"
     ],
-    "date": "2026-11"
+    "date": "2026-12"
   },
   {
     "id": "signer_coldcard_q_usd",
@@ -112,15 +100,16 @@
   {
     "id": "signer_jade_plus_usd",
     "value": 149,
-    "low": 99,
-    "high": 149,
+    "low": null,
+    "high": 169,
     "unit": "USD",
     "kind": "price",
-    "note": "Blockstream Jade Plus USD 149; Jade Core USD 99 (low). A banner offered 21% off all Jades to 25 December; unclear whether the shown prices include it. Seen 2026-11.",
+    "note": "Blockstream Jade Plus USD 149 in black plastic, 169 in metal (high). The cheaper Jade Core (USD 99) is a separate model whose firmware was not checked. A banner on 2026-11-30 offered 21% off all Jades to 25 December; unclear whether the shown prices include it. Seen 2026-11-30 and 2026-12-01.",
     "sources": [
-      "blockstream2026jadestore"
+      "blockstream2026jadestore",
+      "blockstream2026storejadeplus"
     ],
-    "date": "2026-11"
+    "date": "2026-12"
   },
   {
     "id": "signer_seedsigner_parts_usd",
@@ -134,6 +123,60 @@
       "seedsigner2026"
     ],
     "date": "2026-11"
+  },
+  {
+    "id": "signer_ledger_nano_s_plus_usd",
+    "value": 69,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Ledger Nano S Plus USD 69 in Ledger's own shop, no discount shown. Seen 2026-12-01.",
+    "sources": [
+      "ledger2026nanosplus"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "signer_ledger_nano_x_usd",
+    "value": 99,
+    "low": null,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "Ledger Nano X USD 99 in Ledger's own shop, no discount shown. Seen 2026-12-01.",
+    "sources": [
+      "ledger2026nanox"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "signer_bitbox02_usd",
+    "value": 166,
+    "low": null,
+    "high": 197,
+    "unit": "USD",
+    "kind": "price",
+    "note": "BitBox02 (Bitcoin-only or Multi edition) USD 166 in the maker's shop as archived 2026-10-15; the BitBox02 Nova was USD 195 there and EUR 175 (USD 197 shown) on 2026-11-04 (high). The shop prices in euros, so the dollar price moves with the exchange rate.",
+    "sources": [
+      "bitbox2026shop"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "signer_krux_wondermv_usd",
+    "value": 45.99,
+    "low": 40.99,
+    "high": null,
+    "unit": "USD",
+    "kind": "price",
+    "note": "A WonderMV vision module, one of the devices Krux runs on, USD 45.99 regular and 40.99 on sale (low) in Hiwonder's store as archived 2026-09-30. Krux signs Miniscript in P2WSH and Taproot; its release notes call its K210 hardware discontinued, though the WonderMV was still in stock, so check availability before relying on it.",
+    "sources": [
+      "hiwonder2026wondermv",
+      "krux2026parts",
+      "krux2026releases"
+    ],
+    "date": "2026-09"
   },
   {
     "id": "seed_steel_usd",
@@ -151,17 +194,17 @@
   },
   {
     "id": "seed_steel_set_usd",
-    "value": 180,
-    "low": 144,
-    "high": 235,
+    "value": 660,
+    "low": 528,
+    "high": 862,
     "unit": "USD",
     "kind": "estimate",
-    "note": "Three steel backups for a 2-of-3 multisig (one per key, stored apart): 3 x 59.97 SEEDPLATE = USD 180; low 3 x 47.98 Tiny 12 = 144; high Billfodl Multishard 3-pack = 235.",
+    "note": "One steel backup for each of the eleven production signers in signer_multisig_set_usd (five council, three recovery, three operators), stored apart; the test signer holds no funds. 11 x 59.97 SEEDPLATE = USD 660; low 11 x 47.98 SEEDPLATE Tiny 12 = 528; high 11 x 78.33, the Billfodl Multishard at its three-pack price, = 862.",
     "sources": [
       "coinkite2026seedtools",
       "billfodl2026products"
     ],
-    "date": "2026-11"
+    "date": "2026-12"
   },
   {
     "id": "node_usd",
@@ -624,7 +667,7 @@
     "high": 80443,
     "unit": "USD/BTC",
     "kind": "price",
-    "note": "Bitcoin spot price on 2026-11-30, USD 59,749. November 2026 daily range USD 58,818 (Nov 21) to 80,443 (Nov 5): a 27% fall within the month. Dated; it will be wrong by the time anyone reads it.",
+    "note": "Bitcoin spot price on 2026-11-30, USD 59,749. November 2026: USD 77,521 on Nov 1 to 59,749 on Nov 30, a 23% fall over the month; the daily range ran from 80,443 (Nov 5) to 58,818 (Nov 21), 27% from high to low. Dated; it will be wrong by the time anyone reads it.",
     "sources": [
       "coingecko2026btc30d"
     ],

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
+import { DOWNLOADS } from "@/lib/downloads";
 import { groupOrder, readingMinutes, researchDocs } from "@/lib/research";
 import { sources } from "@/lib/sources";
 
@@ -9,11 +10,6 @@ export const metadata: Metadata = {
   description:
     "Every write-up behind Asylon, with its sources and data, open to read, check and argue with.",
 };
-
-const DOWNLOADS: [string, string][] = [
-  ["/data/threats.json", "Every threat: likelihood, severity, what a village can do"],
-  ["/data/sources.json", "Every source cited, with links and the date it was read"],
-];
 
 export default function ResearchPage() {
   const docs = researchDocs();
@@ -84,9 +80,9 @@ export default function ResearchPage() {
             <div>
               <h2 style={{ fontSize: "1.5rem" }}>Data</h2>
               <ul className="downloads">
-                {DOWNLOADS.map(([href, what]) => (
-                  <li key={href}>
-                    <a href={href}>{href.split("/").pop()}</a>
+                {DOWNLOADS.map(({ file, what }) => (
+                  <li key={file}>
+                    <a href={`/data/${file}`}>{file}</a>
                     <span className="muted">{what}</span>
                   </li>
                 ))}

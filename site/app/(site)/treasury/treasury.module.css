@@ -1,0 +1,11 @@
+/* The treasury's own layout: each phase's heading sits clear of the cards above and close to its own. */
+
+.phase h3 {
+  margin: 0 0 1.25rem;
+}
+
+/* A section heading on a contract's page, a step below the page's own, kept off what follows. */
+.sub {
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
+}

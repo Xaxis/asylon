@@ -123,3 +123,30 @@ export function mapViews(): MapView[] {
   ];
   return views;
 }
+
+/**
+ * A close map for one region's page: a conic centred on it, framing about 2,000 km north to south,
+ * enough to take in the nearest coasts and borders, so the dot sits in a place a reader can
+ * recognise. One point cannot set a frame, so the frame's corners are passed as points too.
+ */
+export function locatorView(r: { id: string; lon: number; lat: number }): MapView {
+  const halfLat = 9;
+  const halfLon = Math.min(60, (halfLat * 2) / Math.cos((r.lat * Math.PI) / 180));
+  const corners = [
+    [-1, -1],
+    [-1, 1],
+    [1, -1],
+    [1, 1],
+  ].map(([x = 0, y = 0], i) => ({
+    id: `frame-${i}`,
+    lon: r.lon + x * halfLon,
+    lat: Math.max(-85, Math.min(85, r.lat + y * halfLat)),
+  }));
+  return mapView({
+    id: `locator-${r.id}`,
+    label: "Locator",
+    points: [{ id: r.id, lon: r.lon, lat: r.lat }, ...corners],
+    conic: { lon: r.lon, parallels: [r.lat - halfLat / 2, r.lat + halfLat / 2] },
+    pad: 0,
+  });
+}

@@ -236,8 +236,8 @@
     "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Counties/FeatureServer/0",
     "doi": null,
     "type": "dataset",
-    "accessed": "2026-11-30",
-    "note": "NRI_VER 'December 2025'. Wildfire risk rating and national score: Essex VT Very Low 3.8; Orleans VT Very Low 18.9; Coos NH Very Low 16.4; Piscataquis ME Very Low 9.2; Aroostook Very Low 26.2; Marquette MI Relatively Low 68.7; St. Louis MN Relatively Low 81.7; Lake MN Very Low 62.3; Pocahontas WV Very Low 13.2; Cumberland TN Relatively Low 72.6; Ozark MO Very Low 60.8; Howell MO Relatively Low 75.4; Yancey NC Very Low 51.8. Inland flooding: Greenbrier WV Relatively Moderate 84.6; St. Louis MN Relatively Moderate 91.8; Coos NH Relatively Moderate 77.6; Orleans VT Relatively Low 60.7. Landslide score: Greenbrier WV 99.0 (Relatively High); Yancey NC 96.7; Mitchell NC 94.5; Pocahontas WV 89.8."
+    "accessed": "2026-12-01",
+    "note": "NRI_VER 'December 2025'. Wildfire risk rating and national score: Essex VT Very Low 3.8; Orleans VT Very Low 18.9; Coos NH Very Low 16.4; Piscataquis ME Very Low 9.2; Aroostook Very Low 26.2; Marquette MI Relatively Low 68.7; St. Louis MN Relatively Low 81.7; Lake MN Very Low 62.3; Pocahontas WV Very Low 13.2; Cumberland TN Relatively Low 72.6; Ozark MO Very Low 60.8; Douglas MO Very Low 58.7; Howell MO Relatively Low 75.4; Yancey NC Very Low 51.8. Inland flooding: Greenbrier WV Relatively Moderate 84.6; St. Louis MN Relatively Moderate 91.8; Coos NH Relatively Moderate 77.6; Orleans VT Relatively Low 60.7. Landslide score: Greenbrier WV 99.0 (Relatively High); Yancey NC 96.7; Mitchell NC 94.5; Pocahontas WV 89.8. Ice storm risk rating and score (ISTM_RISKR, ISTM_RISKS, read 2026-12-01): Ozark MO Relatively High 82.3; Douglas MO Relatively Moderate 80.9; Howell MO Relatively High 93.8."
   },
   {
     "key": "fema2026declarations",
@@ -1508,8 +1508,8 @@
     "url": "https://gis.dnr.mo.gov/host/rest/services/boundary/county/MapServer/0",
     "doi": null,
     "type": "dataset",
-    "accessed": "2026-11-30",
-    "note": "Queried 2026-11-30 for COUNTYNAME, CO_CLASS and CNTY_SEAT: Ozark 3 (Gainesville), Douglas 3 (Ava), Howell 3 (West Plains), Stone 3 (Galena), Taney 1, Christian 1. The layer does not date the class field; the State Auditor's reports confirm Ozark (2023) and Douglas (2020) as third class."
+    "accessed": "2026-12-01",
+    "note": "Queried 2026-11-30 for COUNTYNAME, CO_CLASS and CNTY_SEAT: Ozark 3 (Gainesville), Douglas 3 (Ava), Howell 3 (West Plains), Stone 3 (Galena), Taney 1, Christian 1. The layer does not date the class field; the State Auditor's reports confirm Ozark (2023) and Douglas (2020) as third class. Queried again 2026-12-01 for the counties whose boundaries touch each county polygon: Ozark touches Douglas, Howell and Taney; Douglas touches Christian, Howell, Ozark, Taney, Texas, Webster and Wright; Stone touches Barry, Christian, Lawrence and Taney. So Stone does not border Ozark or Douglas; Taney lies between."
   },
   {
     "key": "morev2026countyclass",
@@ -1712,8 +1712,8 @@
     "url": "https://gis.dnr.mo.gov/host/rest/services/geology/water_wells/MapServer/1",
     "doi": null,
     "type": "dataset",
-    "accessed": "2026-11-30",
-    "note": "Queried 2026-11-30: records with WELL_TYPE 'Domestic' inside the Ozark and Douglas county polygons of the department's county boundary service, field WELL_YIELD (gallons per minute, as reported at completion). Ozark: 2,254 records, 2,076 with a yield, median 30 gpm, quartiles 20 and 40. Douglas: 2,929 records, 2,718 with a yield, median 32, quartiles 25 and 50. Together 4,794 yields, median 30, quartiles 23 and 40; 17 below 5 gpm. A reported yield is the driller's figure at completion, not a long pumping test. Depth, casing and water level for the same area are in mdnr2026waterwells."
+    "accessed": "2026-12-01",
+    "note": "Records with WELL_TYPE 'Domestic' inside the Ozark and Douglas county polygons of the department's county boundary service, field WELL_YIELD (gallons per minute, as reported at completion). Recounted 2026-12-01 by listing every matching object id first; the paged query of 2026-11-30 had counted some records twice, which changed the counts but not the medians or quartiles. Ozark: 2,220 records, 2,042 with a yield, median 30 gpm, quartiles 20 and 40. Douglas: 2,853 records, 2,643 with a yield, median 32, quartiles 25 and 50. Together 4,685 yields, median 30, quartiles 23 and 40; 17 below 5 gpm, one of them zero. A reported yield is the driller's figure at completion, not a long pumping test. Depth, casing and water level for the same area are in mdnr2026waterwells."
   },
   {
     "key": "mocsr2026housingdev",

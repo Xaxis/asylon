@@ -462,9 +462,9 @@ capable stranger: useful, checkable, never authoritative.
 **An explicit limit on dependence.** Write it into the charter: every survival-critical function has a
 human-run fallback that is practised at least yearly; children learn to reason, write and build before they
 learn to delegate; no village decision is made solely on an AI recommendation; and the assembly reviews
-AI use each year. This is the single practice that addresses the threat (gradual disempowerment) where the
-village has the most leverage, and it softens the fallout of the threat (superintelligence) where it has
-the least.
+AI use each year. This is the single practice that addresses the AI threat (gradual disempowerment) where
+the village has the most leverage, and it softens the fallout of the AI threat (superintelligence) where it
+has the least.
 
 ## The hopeful case
 

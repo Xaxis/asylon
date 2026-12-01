@@ -1,4 +1,16 @@
-import { topCount } from "@asylon/model";
+import {
+  CRITERION,
+  GATE_FACTOR,
+  LEGAL_GATES,
+  RESILIENCE_FLOOR,
+  RESILIENCE_FLOOR_POINTS,
+  SEVERITY_STEP,
+  SEVERITY_STEP_CHOICES,
+  TOP_PLACES,
+  topCount,
+  UNKNOWN_P_CHOICES,
+  VARIANTS,
+} from "@asylon/model";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChoiceSection } from "@/components/ChoiceSection";
@@ -7,6 +19,15 @@ import { PageHead } from "@/components/PageHead";
 import { type ExplorerRegion, SiteExplorer } from "@/components/SiteExplorer";
 import { TableScroll } from "@/components/TableScroll";
 import { GROUPS, globeRegions, mapViews, siteData, weightThreats } from "@/lib/location";
+import {
+  capitalise,
+  inSentence,
+  listText,
+  numberWord,
+  ordinal,
+  percent,
+  timesWord,
+} from "@/lib/text";
 import { threats } from "@/lib/threats";
 
 export const metadata: Metadata = {
@@ -14,6 +35,16 @@ export const metadata: Metadata = {
   description:
     "Where on Earth a village is safest and most practical: every candidate region scored on stated rules, with weights you can change.",
 };
+
+/** Criteria named in a sentence, each linked to its row in the tables below. */
+function CriteriaList({ ids }: { ids: readonly string[] }) {
+  return ids.map((c, i) => (
+    <span key={c}>
+      {i === 0 ? "" : i === ids.length - 1 ? " and " : ", "}
+      <a href={`#criterion-${c}`}>{inSentence(CRITERION[c]?.label ?? c)}</a>
+    </span>
+  ));
+}
 
 export default function LocationPage() {
   const data = siteData();
@@ -35,6 +66,14 @@ export default function LocationPage() {
     .sort((a, b) => topCount(b.variant_ranks) - topCount(a.variant_ranks) || a.rank - b.rank)
     .slice(0, 12);
   const chosen = new Set([data.choice.primary, ...data.choice.backups]);
+  const top = numberWord(TOP_PLACES);
+  // The red team's variant that counts local hazards as global ones, and where it puts the West Coast.
+  const localAt = data.variants.findIndex(
+    (v) => v.id === VARIANTS.find((x) => x.change.localSeverity)?.id,
+  );
+  const wc = data.regions.find((r) => r.id === "nz-west-coast");
+  const wcLocal = wc && localAt >= 0 ? wc.variant_ranks[localAt] : null;
+  const westCoast = wc && wcLocal ? { rank: wc.rank, local: wcLocal } : null;
 
   return (
     <>
@@ -45,13 +84,20 @@ export default function LocationPage() {
         aside={
           <GlobeCanvas
             regions={globeRegions()}
-            label={`A globe of the ${data.regions.length} scored regions, each a spike as tall as its overall score; the chosen region and its two backups are highlighted.`}
+            label={`A globe of the ${data.regions.length} scored regions, each a spike as tall as its overall score; the chosen region and its ${numberWord(data.choice.backups.length)} backups are highlighted.`}
           />
         }
       />
-      <ChoiceSection />
-      <section className="section">
-        <div className="wrap">
+      <section className="section" aria-labelledby="explore">
+        <div className="wrap stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
+          <div className="prose">
+            <h2 id="explore">Every region, ranked</h2>
+            <p>
+              The ranking as published, on a map and in a table. Move the balance between protection
+              and practicality, or change how much worse each level of severity counts, and the
+              order changes with it.
+            </p>
+          </div>
           <SiteExplorer
             regions={regions}
             threats={weightThreats()}
@@ -60,6 +106,7 @@ export default function LocationPage() {
           />
         </div>
       </section>
+      <ChoiceSection />
 
       <section className="section" aria-labelledby="robust">
         <div className="wrap stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
@@ -69,21 +116,21 @@ export default function LocationPage() {
               No single set of weights is right, and the leaders are close. So each region is ranked
               again with one assumption changed at a time: the ones an independent{" "}
               <Link href="/research/site-redteam">red team</Link> found move the order most. The
-              choice takes the region that stays in the top five most often, not the one that
+              choice takes the region that stays in the top {top} most often, not the one that
               happens to come first.
             </p>
           </div>
           <TableScroll label="Robustness table">
             <table className="data robust-table">
               <caption className="sr-only">
-                Rank of the twelve steadiest regions under each assumption, with how many of the{" "}
-                {data.variants.length} rankings put each in the top five.
+                Rank of the {numberWord(steady.length)} steadiest regions under each assumption,
+                with how many of the {data.variants.length} rankings put each in the top {top}.
               </caption>
               <thead>
                 <tr>
                   <th scope="col">Region</th>
                   <th scope="col" className="num">
-                    Top five in
+                    Top {top} in
                   </th>
                   {data.variants.map((v) => (
                     <th key={v.id} scope="col" className="num variant">
@@ -109,7 +156,7 @@ export default function LocationPage() {
                     {r.variant_ranks.map((n, i) => (
                       <td
                         key={data.variants[i]?.id ?? i}
-                        className={`num vr${n !== null && n <= 5 ? (n === 1 ? " v1" : " v5") : ""}`}
+                        className={`num vr${n !== null && n <= TOP_PLACES ? (n === 1 ? " v1" : " v5") : ""}`}
                       >
                         {n ?? "-"}
                       </td>
@@ -163,9 +210,14 @@ export default function LocationPage() {
               already local, as harmfully as a global catastrophe. We keep each threat&apos;s own
               severity: for a village of light, well-built houses set back from the fault, the
               threat model expects the harm to be{" "}
-              <Link href="/threats/crustal-fault-earthquake">isolation, not loss of life</Link>. The
-              table above shows what happens if you side with the red team: the West Coast falls
-              from near the top to about twentieth.
+              <Link href="/threats/crustal-fault-earthquake">isolation, not loss of life</Link>.
+              {westCoast ? (
+                <>
+                  {" "}
+                  The table above shows what happens if you side with the red team: the West Coast
+                  falls from {ordinal(westCoast.rank)} to {ordinal(westCoast.local)}.
+                </>
+              ) : null}
             </p>
             <p>
               It would also score food in a nuclear winter by national starvation rather than by the
@@ -186,20 +238,22 @@ export default function LocationPage() {
               years, how far it reaches, and how much location changes what it does to a village,
               and that weight is shared among the criteria it names. Reach is the step that decides
               the most: the severity scale runs from local to regional, national and global, each
-              reaching about ten times as many people as the one below, so each counts ten times as
-              much. Set it to three times above and common local hazards weigh more; set it to
-              thirty and the worst cases dominate.
+              reaching about ten times as many people as the one below, so each counts{" "}
+              {timesWord(SEVERITY_STEP)} as much. Set it to {timesWord(SEVERITY_STEP_CHOICES.low)}{" "}
+              above and common local hazards weigh more; set it to{" "}
+              {timesWord(SEVERITY_STEP_CHOICES.high)} and the worst cases dominate.
             </p>
             <p>
-              A fifth of the weight is held back for what matters every day whatever happens: water,
-              soil and season, energy and the rule of law. Practicality weights are our judgement,
-              stated here so you can disagree with them.
+              {RESILIENCE_FLOOR_POINTS} of the 100 points of protection weight are held back for
+              what matters every day whatever happens:{" "}
+              <CriteriaList ids={Object.keys(RESILIENCE_FLOOR)} />. Practicality weights are our
+              judgement, stated here so you can disagree with them.
             </p>
             {data.unweighted.length ? (
               <p>
                 {data.unweighted.length} threats have no published probability, so they carry no
-                weight here; any number would be invented. The explorer above can count them at 1%
-                or 5%. They are:{" "}
+                weight here; any number would be invented. The explorer above can count them at{" "}
+                {listText(UNKNOWN_P_CHOICES.map(percent), "or")}. They are:{" "}
                 {data.unweighted.map((id, i) => (
                   <span key={id}>
                     {i ? ", " : ""}
@@ -272,13 +326,13 @@ export default function LocationPage() {
               <h2>How the score is made</h2>
               <p>
                 Each axis is a weighted average of its criteria, out of 10. The overall score is
-                their geometric mean, so a place cannot win on one axis while failing the other.
-                Three criteria are gates rather than averages: residency, land open to the founders,
-                and whether a village is legal at all. Practicality can be no more than twice the
-                lowest of them, because a village that cannot lawfully be built is not a slightly
-                worse village. A criterion the research could not score takes the median across
-                countries, each counted once, so a gap neither helps nor hurts; each region&apos;s
-                page says which.
+                their geometric mean, so a place cannot win on one axis while failing the other.{" "}
+                {capitalise(numberWord(LEGAL_GATES.length))} criteria are gates rather than
+                averages: <CriteriaList ids={LEGAL_GATES} />. Practicality can be no more than{" "}
+                {timesWord(GATE_FACTOR)} the lowest of them, because a village that cannot lawfully
+                be built is not a slightly worse village. A criterion the research could not score
+                takes the median across countries, each counted once, so a gap neither helps nor
+                hurts; each region&apos;s page says which.
               </p>
             </div>
             <div className="prose">
@@ -291,7 +345,7 @@ export default function LocationPage() {
                 {Object.entries(GROUPS).map(([g, label], i) => (
                   <span key={g}>
                     {i ? ", " : ""}
-                    <Link href={`/research/sites/${g}`}>{label.toLowerCase()}</Link>
+                    <Link href={`/research/sites/${g}`}>{label}</Link>
                   </span>
                 ))}
                 .

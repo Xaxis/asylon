@@ -25,7 +25,7 @@
       "sources": ["honzik2025timelock", "trezor2026changelog", "seedsigner2026releases", "sparrow2026policy"]
     },
     "would_change": "The village deciding it never wants an outside recovery path, a covenant soft fork activating that allows true vaults, or the signing devices that support these policies dropping that support.",
-    "changed": "Coins are now refreshed by a quarterly self-transfer signed by a rotating three of the five, which also proves each key still signs; the reserve is refreshed every six months. Liana's installer now defaults to Taproot, so the plan chooses the older SegWit form on purpose for its wider device support. Every spending path was also spent on a private Bitcoin Core test node, with short test timelocks and software keys.",
+    "changed": "Coins are now refreshed by a quarterly self-transfer signed by a rotating three of the five, which also proves each key still signs; the reserve is refreshed every six months. Liana's installer now defaults to Taproot, so the plan chooses the older SegWit form on purpose for its wider device support. Every spending path was also spent on a private Bitcoin Core test node, in the SegWit form and again in the Taproot form, with short test timelocks (dates kept as dates) and software keys, and the founding pledge was run as the assurance contract it is.",
     "link": { "href": "/treasury", "label": "The treasury contracts" }
   },
   {

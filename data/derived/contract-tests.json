@@ -1,8 +1,8 @@
 {
   "kind": "contract-tests",
   "computed_by": "tools/contracts/regtest.ts",
-  "tested": "2026-11-30",
-  "note": "Every non-malleable spending path of every contract with a miniscript policy, spent on a private regtest node with fresh software keys. Each distinct timelock is replaced by a short one in the same order (relative: 2, 4, 6 blocks; absolute: block heights 2, 4 past the tip), so absolute locks by date were tested as heights. P2WSH only; the Taproot variants and hardware signers were not tested here.",
+  "tested": "2026-12-01",
+  "note": "Every non-malleable spending path of every contract with a miniscript policy, spent on a private regtest node with fresh software keys, in the SegWit (P2WSH) form and in the Taproot form where the contract has one; each spend must carry exactly its path's locks. Each distinct timelock is replaced by a short one in the same order: relative locks wait 2, 4, 6 blocks; locks by date stay dates, 20 and 40 minutes past the chain's median time past, opened by moving the node's clock forward (BIP-113). The founding pledge is also run as an assurance contract, three pledges signed SIGHASH_ALL|ANYONECANPAY in each form. Hardware signers were not tested here.",
   "node": "Satoshi:32.1.0",
   "libraries": {
     "@bitcoinerlab/descriptors": "3.2.1",
@@ -10,7 +10,6 @@
     "bitcoinjs-lib": "7.0.5"
   },
   "ok": true,
-  "core": "Satoshi:32.1.0",
   "paths": 113,
   "timelocked": 63,
   "refused_relative": 50,
@@ -27,5 +26,41 @@
     "mutual-aid-pool": 20,
     "internal-loans": 4
   },
+  "taproot": {
+    "paths": 113,
+    "timelocked": 63,
+    "refused_relative": 50,
+    "refused_absolute": 13,
+    "byContract": {
+      "founding-pledge-assurance": 1,
+      "founding-escrow": 4,
+      "treasury": 23,
+      "reserve": 18,
+      "operating-account": 13,
+      "exit-buyback": 21,
+      "fedimint-pilot": 4,
+      "inheritance": 5,
+      "mutual-aid-pool": 20,
+      "internal-loans": 4
+    }
+  },
+  "assurance": [
+    {
+      "form": "wsh",
+      "pledges": 3,
+      "short": "refused: bad-txns-in-belowout",
+      "altered": "refused: mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation)",
+      "whole": "accepted and mined",
+      "ok": true
+    },
+    {
+      "form": "tr",
+      "pledges": 3,
+      "short": "refused: bad-txns-in-belowout",
+      "altered": "refused: mempool-script-verify-flag-failed (Invalid Schnorr signature)",
+      "whole": "accepted and mined",
+      "ok": true
+    }
+  ],
   "failures": []
 }
