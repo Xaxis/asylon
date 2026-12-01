@@ -1,7 +1,7 @@
 import { TOP_PLACES } from "@asylon/model";
 import Link from "next/link";
 import { CitedText, Cites } from "@/components/Cites";
-import type { Choice } from "@/lib/choice";
+import { type Choice, headline } from "@/lib/choice";
 import { citedKeys } from "@/lib/cite";
 import { GROUPS } from "@/lib/location";
 import { inSentence, listText, numberWord } from "@/lib/text";
@@ -82,9 +82,10 @@ function Region({ c, ch }: { c: Chosen; ch: Choice }) {
         <Link href={`/location/${c.id}`}>{c.region.name}</Link>
       </h3>
       <p className="choice-headline">
-        {w
-          ? w.headline
-          : "Its full write-up is not done yet: what follows is the model's scores and the region's research notes."}
+        {headline(
+          c,
+          "Its full write-up is not done yet: what follows is the model's scores and the region's research notes.",
+        )}
       </p>
       <div className={primary ? "grid grid-2 choice-cols" : "stack choice-cols"}>
         <div>

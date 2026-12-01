@@ -190,3 +190,14 @@ export function choice(settings: InForce = PUBLISHED): Choice {
   memo.set(key, out);
   return out;
 }
+
+/**
+ * A chosen region's headline: its write-up's, with a word when the research wrote it for another
+ * role than the one a setting gives the region now (a backup shown as the first choice), or `none`
+ * when it has no write-up.
+ */
+export function headline(c: ChosenRegion, none = "Its full write-up is not done yet."): string {
+  if (!c.writeUp) return none;
+  if (c.writeUp.role === c.role) return c.writeUp.headline;
+  return `${c.writeUp.headline} (The research wrote this for it as ${c.writeUp.role === "primary" ? "its first choice" : "a backup"}.)`;
+}

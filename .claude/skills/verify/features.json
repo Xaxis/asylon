@@ -86,6 +86,8 @@
       "area": "data",
       "tests": [
         "site/test/lab.test.ts",
+        "site/test/pick.test.ts",
+        "site/test/settings.test.ts",
         "model/test/capacity.test.ts",
         "model/test/choose.test.ts",
         "model/test/household.test.ts",
@@ -259,6 +261,14 @@
       "kind": "cli",
       "entry": "tools/site/portal.ts",
       "reach": "node --env-file=.env tools/site/portal.ts",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "cli:settings-e2e",
+      "kind": "cli",
+      "entry": "tools/site/settings.ts",
+      "reach": "node --env-file=.env tools/site/settings.ts",
       "area": "members",
       "tests": []
     },
@@ -447,6 +457,14 @@
       "tests": []
     },
     {
+      "id": "page:/members/admin/settings",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/settings/page.tsx",
+      "reach": "http://localhost:4610/members/admin/settings",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "page:/members/admin/stewards",
       "kind": "page",
       "entry": "site/app/(portal)/members/admin/stewards/page.tsx",
@@ -556,7 +574,9 @@
       "entry": "site/app/(site)/research/page.tsx",
       "reach": "http://localhost:4610/research",
       "area": "research",
-      "tests": []
+      "tests": [
+        "site/test/pick.test.ts"
+      ]
     },
     {
       "id": "page:/research/[...slug]",
@@ -564,7 +584,9 @@
       "entry": "site/app/(site)/research/[...slug]/page.tsx",
       "reach": "http://localhost:4610/research/[...slug]",
       "area": "research",
-      "tests": []
+      "tests": [
+        "site/test/pick.test.ts"
+      ]
     },
     {
       "id": "page:/roadmap",
@@ -613,6 +635,7 @@
       "reach": "http://localhost:4610/threats",
       "area": "threats",
       "tests": [
+        "site/test/pick.test.ts",
         "model/test/choose.test.ts"
       ]
     },
@@ -623,6 +646,7 @@
       "reach": "http://localhost:4610/threats/[id]",
       "area": "threats",
       "tests": [
+        "site/test/pick.test.ts",
         "model/test/choose.test.ts"
       ]
     },

@@ -5,7 +5,7 @@ import { SealDiagram } from "@/components/SealDiagram";
 import { SettingsNotice } from "@/components/SettingsNotice";
 import { VillageCanvas } from "@/components/VillageCanvas";
 import { LevelBar, LevelLegend } from "@/components/VillageLevels";
-import { choice } from "@/lib/choice";
+import { choice, headline } from "@/lib/choice";
 import { GROUPS, globeRegions, siteData } from "@/lib/location";
 import { villageSizes } from "@/lib/parcel";
 import { roadmap } from "@/lib/roadmap";
@@ -261,7 +261,7 @@ export default async function Home() {
                       {c.role === "primary" ? "Chosen" : "Backup"} · {GROUPS[c.region.group]}
                     </p>
                     <h3>{c.region.name}</h3>
-                    <p>{c.writeUp?.headline ?? "Its full write-up is not done yet."}</p>
+                    <p>{headline(c)}</p>
                     <p className="muted">
                       Protection {c.resilience.toFixed(1)} · practicality {c.feasibility.toFixed(1)}
                     </p>

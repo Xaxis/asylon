@@ -4,7 +4,7 @@ import { CitedText, Cites } from "@/components/Cites";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { SettingsNotice } from "@/components/SettingsNotice";
-import { choice } from "@/lib/choice";
+import { choice, headline } from "@/lib/choice";
 import { usd } from "@/lib/format";
 import { householdTotal, moneyPath, scf } from "@/lib/money";
 import { roadmap } from "@/lib/roadmap";
@@ -56,7 +56,7 @@ export default async function SummaryPage() {
               <strong>
                 {primary.region.name}, {primary.region.country}.
               </strong>{" "}
-              {w ? w.headline : "Its full write-up is not done yet."}{" "}
+              {headline(primary)}{" "}
               {c.how === "published" ? (
                 <>
                   It is the safest of the {c.reachable} regions where members of any nationality can
@@ -108,7 +108,7 @@ export default async function SummaryPage() {
                   <strong>
                     {b.region.name}, {b.region.country}.
                   </strong>{" "}
-                  {b.writeUp ? b.writeUp.headline : "Its full write-up is not done yet."}
+                  {headline(b)}
                 </li>
               ))}
             </ul>
