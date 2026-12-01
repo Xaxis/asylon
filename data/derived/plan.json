@@ -7,9 +7,10 @@
     "name": "Uruguay interior hills (Lavalleja)",
     "rank": 2,
     "chosen_by": "choice.primary",
-    "measured": [],
+    "measured": [
+      "well_depth_ft"
+    ],
     "standing_in": [
-      "well_depth_ft",
       "well_casing_ft",
       "build_cost_region_factor",
       "woodlot_cords_per_acre_year",
@@ -467,6 +468,19 @@
               ]
             },
             {
+              "id": "well_depth_m",
+              "label": "Well depth",
+              "value": {
+                "low": 31.09,
+                "value": 45.11,
+                "high": 57.91
+              },
+              "unit": "m",
+              "inputs": [
+                "well_depth_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -479,9 +493,9 @@
             }
           ],
           "capex": {
-            "low": 43900,
-            "value": 65770,
-            "high": 91200
+            "low": 50280,
+            "value": 72440,
+            "high": 98120
           },
           "opex_year": {
             "low": 155.7,
@@ -1989,9 +2003,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1362000,
-          "value": 1621000,
-          "high": 2169000
+          "low": 1369000,
+          "value": 1627000,
+          "high": 2176000
         },
         "opex_year": {
           "low": 36250,
@@ -1999,9 +2013,9 @@
           "high": 67350
         },
         "capex_per_person": {
-          "low": 136200,
-          "value": 162100,
-          "high": 216900
+          "low": 136900,
+          "value": 162700,
+          "high": 217600
         },
         "opex_per_person_year": {
           "low": 3625,
@@ -2299,7 +2313,9 @@
         "water_irrigation_mm_per_week",
         "water_line_installed_usd_per_ft",
         "water_storage_days_autonomy",
+        "well_casing_ft",
         "well_depth_ft",
+        "well_drilled_usd_per_m",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -2327,8 +2343,8 @@
         },
         {
           "system": "water",
-          "what": "Drilling and casing the well",
-          "why": "This region has no measured well depths, and the parcel's own depth is not known yet."
+          "what": "The well's casing",
+          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
         },
         {
           "system": "water",
@@ -2758,6 +2774,19 @@
               ]
             },
             {
+              "id": "well_depth_m",
+              "label": "Well depth",
+              "value": {
+                "low": 31.09,
+                "value": 45.11,
+                "high": 57.91
+              },
+              "unit": "m",
+              "inputs": [
+                "well_depth_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -2773,9 +2802,9 @@
             }
           ],
           "capex": {
-            "low": 92360,
-            "value": 151300,
-            "high": 213700
+            "low": 98920,
+            "value": 158000,
+            "high": 220500
           },
           "opex_year": {
             "low": 155.7,
@@ -4302,9 +4331,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3227000,
-          "value": 3966000,
-          "high": 5500000
+          "low": 3233000,
+          "value": 3973000,
+          "high": 5506000
         },
         "opex_year": {
           "low": 84710,
@@ -4312,9 +4341,9 @@
           "high": 167900
         },
         "capex_per_person": {
-          "low": 107600,
-          "value": 132200,
-          "high": 183300
+          "low": 107800,
+          "value": 132400,
+          "high": 183500
         },
         "opex_per_person_year": {
           "low": 2824,
@@ -4612,7 +4641,9 @@
         "water_irrigation_mm_per_week",
         "water_line_installed_usd_per_ft",
         "water_storage_days_autonomy",
+        "well_casing_ft",
         "well_depth_ft",
+        "well_drilled_usd_per_m",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -4645,8 +4676,8 @@
         },
         {
           "system": "water",
-          "what": "Drilling and casing the well",
-          "why": "This region has no measured well depths, and the parcel's own depth is not known yet."
+          "what": "The well's casing",
+          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
         },
         {
           "system": "water",
@@ -5072,6 +5103,19 @@
               ]
             },
             {
+              "id": "well_depth_m",
+              "label": "Well depth",
+              "value": {
+                "low": 31.09,
+                "value": 45.11,
+                "high": 57.91
+              },
+              "unit": "m",
+              "inputs": [
+                "well_depth_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -5094,9 +5138,9 @@
             }
           ],
           "capex": {
-            "low": 271100,
-            "value": 469000,
-            "high": 673200
+            "low": 277700,
+            "value": 475700,
+            "high": 679900
           },
           "opex_year": {
             "low": 155.7,
@@ -6613,9 +6657,9 @@
       },
       "totals": {
         "capex": {
-          "low": 10280000,
-          "value": 12740000,
-          "high": 17830000
+          "low": 10290000,
+          "value": 12750000,
+          "high": 17840000
         },
         "opex_year": {
           "low": 267800,
@@ -6623,9 +6667,9 @@
           "high": 543800
         },
         "capex_per_person": {
-          "low": 102800,
-          "value": 127400,
-          "high": 178300
+          "low": 102900,
+          "value": 127500,
+          "high": 178400
         },
         "opex_per_person_year": {
           "low": 2678,
@@ -6923,7 +6967,9 @@
         "water_irrigation_mm_per_week",
         "water_line_installed_usd_per_ft",
         "water_storage_days_autonomy",
+        "well_casing_ft",
         "well_depth_ft",
+        "well_drilled_usd_per_m",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -6956,8 +7002,8 @@
         },
         {
           "system": "water",
-          "what": "Drilling and casing the well",
-          "why": "This region has no measured well depths, and the parcel's own depth is not known yet."
+          "what": "The well's casing",
+          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
         },
         {
           "system": "water",
@@ -7393,6 +7439,19 @@
               ]
             },
             {
+              "id": "well_depth_m",
+              "label": "Well depth",
+              "value": {
+                "low": 31.09,
+                "value": 45.11,
+                "high": 57.91
+              },
+              "unit": "m",
+              "inputs": [
+                "well_depth_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -7405,9 +7464,9 @@
             }
           ],
           "capex": {
-            "low": 43920,
-            "value": 65780,
-            "high": 91220
+            "low": 50290,
+            "value": 72460,
+            "high": 98140
           },
           "opex_year": {
             "low": 155.7,
@@ -8921,9 +8980,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1424000,
-          "value": 1684000,
-          "high": 2232000
+          "low": 1431000,
+          "value": 1690000,
+          "high": 2239000
         },
         "opex_year": {
           "low": 36430,
@@ -8931,9 +8990,9 @@
           "high": 67350
         },
         "capex_per_person": {
-          "low": 142400,
-          "value": 168400,
-          "high": 223200
+          "low": 143100,
+          "value": 169000,
+          "high": 223900
         },
         "opex_per_person_year": {
           "low": 3643,
@@ -9232,7 +9291,9 @@
         "water_irrigation_mm_per_week",
         "water_line_installed_usd_per_ft",
         "water_storage_days_autonomy",
+        "well_casing_ft",
         "well_depth_ft",
+        "well_drilled_usd_per_m",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -9260,8 +9321,8 @@
         },
         {
           "system": "water",
-          "what": "Drilling and casing the well",
-          "why": "This region has no measured well depths, and the parcel's own depth is not known yet."
+          "what": "The well's casing",
+          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
         },
         {
           "system": "water",
@@ -9698,6 +9759,19 @@
               ]
             },
             {
+              "id": "well_depth_m",
+              "label": "Well depth",
+              "value": {
+                "low": 31.09,
+                "value": 45.11,
+                "high": 57.91
+              },
+              "unit": "m",
+              "inputs": [
+                "well_depth_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -9712,9 +9786,9 @@
             }
           ],
           "capex": {
-            "low": 92400,
-            "value": 151300,
-            "high": 213400
+            "low": 98970,
+            "value": 158000,
+            "high": 220200
           },
           "opex_year": {
             "low": 155.7,
@@ -11245,9 +11319,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3399000,
-          "value": 4142000,
-          "high": 5676000
+          "low": 3406000,
+          "value": 4148000,
+          "high": 5682000
         },
         "opex_year": {
           "low": 84770,
@@ -11255,9 +11329,9 @@
           "high": 167900
         },
         "capex_per_person": {
-          "low": 113300,
-          "value": 138100,
-          "high": 189200
+          "low": 113500,
+          "value": 138300,
+          "high": 189400
         },
         "opex_per_person_year": {
           "low": 2826,
@@ -11556,7 +11630,9 @@
         "water_irrigation_mm_per_week",
         "water_line_installed_usd_per_ft",
         "water_storage_days_autonomy",
+        "well_casing_ft",
         "well_depth_ft",
+        "well_drilled_usd_per_m",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -11589,8 +11665,8 @@
         },
         {
           "system": "water",
-          "what": "Drilling and casing the well",
-          "why": "This region has no measured well depths, and the parcel's own depth is not known yet."
+          "what": "The well's casing",
+          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
         },
         {
           "system": "water",
@@ -12024,6 +12100,19 @@
               ]
             },
             {
+              "id": "well_depth_m",
+              "label": "Well depth",
+              "value": {
+                "low": 31.09,
+                "value": 45.11,
+                "high": 57.91
+              },
+              "unit": "m",
+              "inputs": [
+                "well_depth_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -12046,9 +12135,9 @@
             }
           ],
           "capex": {
-            "low": 266500,
-            "value": 464500,
-            "high": 668000
+            "low": 273200,
+            "value": 471200,
+            "high": 674700
           },
           "opex_year": {
             "low": 155.7,
@@ -13569,9 +13658,9 @@
       },
       "totals": {
         "capex": {
-          "low": 10820000,
-          "value": 13290000,
-          "high": 18380000
+          "low": 10830000,
+          "value": 13300000,
+          "high": 18390000
         },
         "opex_year": {
           "low": 267800,
@@ -13579,9 +13668,9 @@
           "high": 543800
         },
         "capex_per_person": {
-          "low": 108200,
-          "value": 132900,
-          "high": 183800
+          "low": 108300,
+          "value": 133000,
+          "high": 183900
         },
         "opex_per_person_year": {
           "low": 2678,
@@ -13880,7 +13969,9 @@
         "water_irrigation_mm_per_week",
         "water_line_installed_usd_per_ft",
         "water_storage_days_autonomy",
+        "well_casing_ft",
         "well_depth_ft",
+        "well_drilled_usd_per_m",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -13913,8 +14004,8 @@
         },
         {
           "system": "water",
-          "what": "Drilling and casing the well",
-          "why": "This region has no measured well depths, and the parcel's own depth is not known yet."
+          "what": "The well's casing",
+          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
         },
         {
           "system": "water",
@@ -14041,7 +14132,15 @@
         17.6,
         20.6
       ],
-      "land_cost_usd_acre": 1658
+      "land_cost_usd_acre": 1658,
+      "regional": {
+        "well_depth_ft": {
+          "value": 148,
+          "low": 102,
+          "high": 190,
+          "unit": "ft"
+        }
+      }
     },
     {
       "id": "us-wv-highlands",

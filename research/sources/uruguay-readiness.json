@@ -1,0 +1,46 @@
+[
+  {
+    "key": "dinagua2026pozosgs",
+    "title": "Dinagua GeoServer: registered wells (V_Pozos_publica) and declared works inventory (V_Pozos2_inventario), department of Lavalleja",
+    "authors": "Dirección Nacional de Aguas",
+    "publisher": "Ministerio de Ambiente",
+    "date": "2026",
+    "url": "https://www.ambiente.gub.uy/dinagua-gs/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "type": "dataset",
+    "accessed": "2026-12-01",
+    "note": "Public WFS layers, queried 2026-12-01 with departamento = LAVALLEJA. V_Pozos_publica: 195 works, 181 of them wells (POZO) with a depth, 191 'Registrada', permits starting 2015 to 2026; depth median 43 m (quartiles 30 and 55); permitted flow ('Caudal (m3/h)') median 3.5 m3/h (quartiles 1.4 and 5.0); static level median 6 m, pumping level median 20 m; aquifer 'FISURADO' for 133. V_Pozos2_inventario: 306 declared works, 301 'Enviada', 186 wells with a depth (median 48 m, quartiles 31 and 60), 123 of all works declared for 'Uso doméstico'. Together, dropping 8 inventory wells that repeat a registered one at the same place and depth: 359 wells, median 45 m, quartiles 31 and 58 m; the 61 declared domestic wells, median 40 m. The layer of all works (view_pozos, 13,089 nationally) failed for Lavalleja with a numeric overflow on the server."
+  },
+  {
+    "key": "dinagua2026catalogo",
+    "title": "Dinagua GeoServer: catalogue of hydrological stations (V_Catalogo_publica)",
+    "authors": "Dirección Nacional de Aguas",
+    "publisher": "Ministerio de Ambiente",
+    "date": "2026",
+    "url": "https://www.ambiente.gub.uy/dinagua-gs/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=dinagua:V_Catalogo_publica&outputFormat=application/json",
+    "type": "dataset",
+    "accessed": "2026-12-01",
+    "note": "101 stations with type, river, drainage area and start date. Flow gauges ('Hidrométrica') nearest the search places: Paso Roldán on the Río Santa Lucía (station 117.0, 1,077.5 km2, since 1969-12-01), 11 km from Estación Solís; Pan de Azúcar Puente Ruta 9 on the Arroyo Pan de Azúcar (71.0, 317.9 km2, since 1956-07-06), 29 km from Solís de Mataojo; Paso de los Troncos on the Arroyo Casupá (119.0, 690 km2, since 1970-05-13). Peaje Solís on the Arroyo Solís Grande measures levels only. The catalogue gives each station's latest reading, not its record."
+  },
+  {
+    "key": "impo2004dec86pozosuy",
+    "title": "Decreto 86/004: Reglamentación de norma técnica de construcción de pozos perforados para captación de agua subterránea",
+    "authors": "Poder Ejecutivo",
+    "publisher": "IMPO",
+    "date": "2004-03-10",
+    "url": "https://www.impo.com.uy/bases/decretos-reglamento/86-2004",
+    "type": "law",
+    "accessed": "2026-12-01",
+    "note": "Art. 1: capturing groundwater needs the Ministry's prior authorisation 'a excepción de aquellas que estuvieren destinadas a dar satisfacción a las necesidades de bebida e higiene humana y abrevado de ganado'. Art. 2: every well, whatever its use, is drilled only by firms registered and authorised by the national water authority. Art. 7: the driller keeps a site log and issues a completion report with the lithology, pumping tests and recommended yield. Art. 39: in partly cased wells the annular space is cemented 'hasta el encaje del tubo de revestimiento con la roca sana, alcanzando como mínimo una longitud de 10 (diez) metros desde la superficie del terreno'. Art. 49: a constant-rate production test runs at least 12 hours, 24 hours for public supply. Art. 52: the well is disinfected with chlorine at 5 ppm free chlorine for at least 2 hours. Art. 14 as amended by Decreto 224/004: siting and design by a qualified geologist."
+  },
+  {
+    "key": "osm2026solisnominatim",
+    "title": "Nominatim geocodes for Solís de Mataojo and Estación Solís, Lavalleja",
+    "authors": "OpenStreetMap contributors",
+    "publisher": "OpenStreetMap",
+    "date": "2026-12-01",
+    "url": "https://nominatim.openstreetmap.org/",
+    "type": "dataset",
+    "accessed": "2026-12-01",
+    "note": "Solís de Mataojo (town, relation 2545592) at -34.5991619, -55.4665676; Estación Solís (hamlet, relation 2556729) at -34.3687359, -55.4493674. Data ODbL."
+  }
+]
