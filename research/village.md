@@ -44,8 +44,12 @@ shown as a tornado chart on the Village page. Some of them are choices rather th
 area per person, above all, is something the members decide.
 
 **Land.** The village's land is four parts: cropland and pasture to feed it, a woodlot to heat it,
-and the footprint of its buildings. Paths, yards, wild margins and streamside buffers come on top,
-and a real parcel will be larger. Buying it means a boundary survey, priced for the 40 to 80 acres a
+and the footprint of its buildings. Where a state sets the smallest home site that may have its own
+septic system, the homes take that much ground each: in Missouri 0.92 acre once members hold seven
+or more home sites, and 2 to 3 acres on thinner soil [@mocsr2026housingdev], so the model counts
+the home sites at that size there and lists the ground as unpriced where no such rule has been
+read. Paths, yards, wild margins and streamside buffers come on top, and a real parcel will be
+larger. Buying it means a boundary survey, priced for the 40 to 80 acres a
 village is likely to buy [@fixr2025survey]. Preparing it means clearing and grading the building
 footprint [@fixr2025siteprep], a septic system for every household [@fixr2025septic] and a gravel
 road, priced from a 2022 guide [@fixr2022gravel] and brought to 2026 with the producer price index

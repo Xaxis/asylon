@@ -39,7 +39,8 @@
  * sees exactly what the totals leave out, and a filled input moves its cost into them.
  *
  * Regional inputs. Some inputs are measured for one region only (the depth and casing of its
- * domestic wells, its building prices against the national base). A climate carries those in `regional`, under the general input's id, and they
+ * domestic wells, its building prices against the national base, the smallest home site its law
+ * allows a septic system). A climate carries those in `regional`, under the general input's id, and they
  * stand in for it in that region's plan, ranges included.
  */
 
@@ -108,6 +109,8 @@ export const REGIONAL_INPUTS = [
   "well_casing_ft",
   "build_cost_region_factor",
   "woodlot_cords_per_acre_year",
+  "septic_site_acres_min",
+  "septic_site_rule_min_sites",
 ] as const;
 
 /** Building envelope: Passive House, or recent code-era construction. */
@@ -1202,14 +1205,25 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   // footprint, a septic system per household and a gravel road, of the design length until the
   // parcel says how long.
   const quarantineM2 = (quarantineUnits * get("quarantine_unit_area_sqft")) / FT2_PER_M2;
-  const builtAcres = (floorM2 + quarantineM2) / M2_PER_ACRE;
+  const footprintAcres = (floorM2 + quarantineM2) / M2_PER_ACRE;
+  // Home sites for the septic systems. Where a region's rule sets the smallest home site that may
+  // have its own system once a development has enough sites (Missouri: 0.92 acre from seven sites),
+  // every household needs that much ground, less its home's floor, which the footprint counts.
+  // Bought and counted in the land, but not cleared and graded.
+  const siteMinAcres = maybe("septic_site_acres_min");
+  const siteRuleFrom = maybe("septic_site_rule_min_sites");
+  const septicSiteAcres =
+    siteMinAcres !== null && siteRuleFrom !== null && households >= siteRuleFrom
+      ? Math.max(0, households * siteMinAcres - privateM2 / M2_PER_ACRE)
+      : 0;
+  const builtAcres = footprintAcres + septicSiteAcres;
   const totalAcres = croplandAcres + pastureAcres + woodlotAcres + builtAcres;
   const landPrice =
     c.land_cost_usd_acre !== null && Number.isFinite(c.land_cost_usd_acre)
       ? c.land_cost_usd_acre
       : null;
   const purchaseUsd = landPrice === null ? 0 : totalAcres * landPrice;
-  const sitePrepUsd = builtAcres * get("site_prep_usd_per_acre");
+  const sitePrepUsd = footprintAcres * get("site_prep_usd_per_acre");
   const septicUsd = households * get("septic_usd_per_household");
   const roadKm = o.road_km ?? get("road_km_default");
   const roadUsd = roadKm * get("road_usd_per_km_gravel");
@@ -1224,10 +1238,25 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     q("cropland_acres", "Cropland", "acres", croplandAcres),
     q("pasture_acres", "Pasture", "acres", pastureAcres),
     q("woodlot_acres", "Woodlot", "acres", woodlotAcres),
-    q("built_acres", "Building footprint", "acres", builtAcres),
+    q("built_acres", "Buildings and home sites", "acres", builtAcres),
     q("total_acres", "All land", "acres", totalAcres),
     q("septic_systems", "Septic systems, one per household", "systems", households),
   ];
+  if (siteMinAcres !== null)
+    landQs.push(
+      q(
+        "septic_site_acres",
+        "Ground the home sites add for their septic systems, at the state minimum",
+        "acres",
+        septicSiteAcres,
+      ),
+    );
+  else
+    unpriced.push({
+      system: "land",
+      what: "Ground for each home's septic system",
+      why: "The inputs hold a smallest home site for a septic system only where a region's rule was read (Missouri); here the land total counts the buildings' footprint alone.",
+    });
   if (landPrice !== null)
     landQs.push(q("price_usd_acre", "Land price in this region", "USD/acre", landPrice));
   else
@@ -1265,7 +1294,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     quantities: landQs,
     capex: purchaseUsd + surveyUsd + sitePrepUsd + septicUsd + roadUsd,
     opex: propertyTaxUsd,
-    note: "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Paths, yards and wild margins come on top.",
+    note: "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top.",
   };
 
   // Legal ----------------------------------------------------------------------------------------
