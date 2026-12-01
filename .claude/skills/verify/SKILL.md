@@ -60,7 +60,11 @@ P=4610; curl -s -o /dev/null -w "page %{http_code}\n" localhost:$P/ && curl -s l
 ```
 
 Healthy: `page 200`, `{"ok":true}`, and the listening pid belongs to the process tree you started
-(`pstree -p $(cat /tmp/asylon-$P.pid)`). For a production build, `curl -s localhost:4611/ | grep -o 'build [^<]*'`
+(`pstree -p $(cat /tmp/asylon-$P.pid)`). After a merge or fast-forward that changes many files under
+the server's own checkout, restart it before driving anything: twice on 2026-12-01 Turbopack kept
+serving stale modules (a 500 with `Cannot read properties of undefined` on a constant the current
+source exports, and once a `FATAL ... Turbopack error` in the log), which only a restart cleared.
+Curl the pages the change touches and grep the log for `⨯|FATAL` before handing the server to a run. For a production build, `curl -s localhost:4611/ | grep -o 'build [^<]*'`
 shows the build marker in the footer.
 
 ## Drive
