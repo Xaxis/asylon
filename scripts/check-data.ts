@@ -661,6 +661,16 @@ for (const t of money?.terms ?? [])
       )
     )
       fail(where, "an IDE Uruguay square must name the provider, the licence and the sheets");
+    if (
+      meta.source.startsWith("linz") &&
+      !/LiDAR.*licensor.*Land Information New Zealand.*CC BY 4\.0.*averaged/.test(
+        meta.attribution ?? "",
+      )
+    )
+      fail(
+        where,
+        "a LINZ square must name the survey, its licensor and host, CC BY 4.0 and the change",
+      );
     if (!text(meta.place)) fail(where, "needs a place in words");
   }
 }

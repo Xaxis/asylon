@@ -57,7 +57,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-12-01",
-    "note": "Opened 2026-12-01: the AWS registry page (registry.opendata.aws/copernicus-dem) and its bucket readme describe GLO-30 Public as 30 m tiles from the Copernicus DEM 2021 release, one 1 degree tile a file, ocean without tiles; the Copernicus page describes it as a Digital Surface Model 'including buildings, infrastructure and vegetation', free to registered users at 30 m and 90 m, and asks that adapted data carry the notice 'produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved'. scripts/geo-terrain.ts reads only the window of each tile it needs (copernicus-dem-30m.s3.amazonaws.com) for the 2.4 km square around the scored point of each region outside the United States and Uruguay that is chosen or in the top five under any variant of either ranking rule, resampled bilinearly to about 9.4 m cells; a spot check of five pixels against the raw tile agreed within 5 m."
+    "note": "Opened 2026-12-01: the AWS registry page (registry.opendata.aws/copernicus-dem) and its bucket readme describe GLO-30 Public as 30 m tiles from the Copernicus DEM 2021 release, one 1 degree tile a file, ocean without tiles; the Copernicus page describes it as a Digital Surface Model 'including buildings, infrastructure and vegetation', free to registered users at 30 m and 90 m, and asks that adapted data carry the notice 'produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved'. scripts/geo-terrain.ts reads only the window of each tile it needs (copernicus-dem-30m.s3.amazonaws.com) for the 2.4 km square around the scored point of each region outside the United States, Uruguay and the New Zealand West Coast that is chosen or in the top five under any variant of either ranking rule, resampled bilinearly to about 9.4 m cells; a spot check of five pixels against the raw tile agreed within 5 m."
   },
   {
     "key": "modhss2026owtspermits",
@@ -262,6 +262,18 @@
     "type": "web",
     "accessed": "2026-12-01",
     "note": "Opened 2026-12-01: the data may be reproduced, adapted, published and combined, for commercial and non-commercial use; every use must cite the provider's name, the licence and the dataset used, and changes or new designs must be mentioned in that note of origin."
+  },
+  {
+    "key": "linz2026westcoastdem",
+    "title": "West Coast LiDAR 1m DEM (2020-2024)",
+    "authors": "West Coast Regional Council; Aerial Surveys; Toitū Te Whenua Land Information New Zealand",
+    "publisher": "Toitū Te Whenua Land Information New Zealand",
+    "date": "2024",
+    "url": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/west-coast/west-coast_2020-2022/dem_1m/2193/collection.json",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-01",
+    "note": "Opened 2026-12-01: the collection in the public New Zealand elevation bucket (its catalog.json lists every survey) describes a 1 m bare-earth model from LiDAR flown 15 May 2020 to 10 July 2024, licence CC-BY-4.0, with West Coast Regional Council as licensor, Aerial Surveys as producer and Toitū Te Whenua Land Information New Zealand as host and processor; 843 cloud-optimised GeoTIFF tiles in NZGD2000 / New Zealand Transverse Mercator 2000 (EPSG 2193), each with a STAC item giving its bounds. scripts/geo-terrain.ts reads only the window it needs of the tiles over the 2.4 km square around the region's scored point in the Grey Valley, each 9.4 m cell the mean of the 1 m pixels inside it. Against the Copernicus surface model over the same square the median difference is 0.4 m, with Copernicus higher where it measures the forest canopy."
   },
   {
     "key": "wikipedia2026solismataojo",

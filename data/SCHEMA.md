@@ -369,7 +369,8 @@ any variant of either ranking rule in `data/derived/sites.json`, so whichever re
 ground: a 2.4 km square around the region's scored point (the Missouri Ozarks: around the USGS gauge
 on Bryant Creek; Uruguay's Lavalleja hills: around Solís de Mataojo, its parcel search area). Heights
 come from USGS 3DEP in the United States, Uruguay's national terrain model (IDE Uruguay, bare earth,
-2.5 m, each cell the mean of the pixels inside it) in Uruguay, and the Copernicus DEM GLO-30
+2.5 m, each cell the mean of the pixels inside it) in Uruguay, the West Coast LiDAR survey (LINZ,
+bare earth, 1 m, the same mean) for the New Zealand West Coast, and the Copernicus DEM GLO-30
 elsewhere (a surface model that includes trees and buildings). The `.bin` is heights in decimetres
 above `min_m` (Uint16, little-endian, row 0 north), then one flow byte a cell; the `.json` gives
 `region`, `source` (a source key), `attribution` (the notice the data's licence asks for, or null),
@@ -377,8 +378,8 @@ above `min_m` (Uint16, little-endian, row 0 north), then one flow byte a cell; t
 village stands on (`above_creek` false where no village-sized square stands 12 m above a creek).
 `index.json` lists the regions built. The village drawn there illustrates the plan's size; it is not
 a parcel. `check:data` fails if a candidate has no terrain, a file is the wrong size, a Copernicus
-square lacks its notice, or an IDE Uruguay square does not name the provider, the licence and the
-sheets.
+square lacks its notice, an IDE Uruguay square does not name the provider, the licence and the
+sheets, or a LINZ square does not name the survey, its licensor and host, CC BY 4.0 and the change.
 
 ## Contract tests: `data/derived/contract-tests.json`
 
