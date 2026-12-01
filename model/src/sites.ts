@@ -57,6 +57,40 @@ export const ISLAND_SCORE: Record<IslandKind, number> = {
   mainland: 0,
 };
 
+/** Countries whose only borders are the sea, as the island criterion's rule names them. */
+export const ISLAND_COUNTRIES: ReadonlySet<string> = new Set(["NZ", "AU", "IS", "FO", "JP"]);
+/** Island countries with a land border or a fixed link to a continent. */
+export const LINKED_ISLANDS: ReadonlySet<string> = new Set(["GB", "IE"]);
+/** The one candidate region on an island reached only by sea inside a country with land borders. */
+const ISLANDS_IN_COUNTRY: ReadonlySet<string> = new Set(["ca-bc-vancouver-island"]);
+
+/** Whether the sea can close a region's border, by its country and, for one region, its id. */
+export function islandOf(id: string, country: string): IslandKind {
+  if (ISLAND_COUNTRIES.has(country)) return "island_country";
+  if (ISLANDS_IN_COUNTRY.has(id)) return "island_in_country";
+  if (LINKED_ISLANDS.has(country)) return "linked_island";
+  return "mainland";
+}
+
+/** The researched scores a region's file in data/sites/ holds, each `{ score, note, sources }`. */
+export const RESEARCHED_SCORES = [
+  "soil",
+  "wildfire",
+  "flood_landslide",
+  "tsunami",
+  "water",
+  "water_rights",
+  "hydro_permit",
+  "building",
+  "density_legal",
+  "tax",
+  "firearms",
+  "community",
+  "resupply",
+  "healthcare",
+  "climate_2075",
+] as const;
+
 /** Fallout parameters, from data/inputs/fallout.json. */
 export interface FalloutParams {
   /** Distance over which a target's fallout weight falls by e (the caution distance). */

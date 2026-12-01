@@ -47,6 +47,14 @@
   ],
   "features": [
     {
+      "id": "api:DELETE /api/mcp",
+      "kind": "api",
+      "entry": "site/app/api/mcp/route.ts",
+      "reach": "DELETE http://localhost:4610/api/mcp",
+      "area": "mcp",
+      "tests": []
+    },
+    {
       "id": "api:GET /api/cron/daily",
       "kind": "api",
       "entry": "site/app/api/cron/daily/route.ts",
@@ -71,6 +79,14 @@
       "tests": []
     },
     {
+      "id": "api:GET /api/mcp",
+      "kind": "api",
+      "entry": "site/app/api/mcp/route.ts",
+      "reach": "GET http://localhost:4610/api/mcp",
+      "area": "mcp",
+      "tests": []
+    },
+    {
       "id": "api:GET /apple-icon",
       "kind": "api",
       "entry": "site/app/apple-icon.tsx",
@@ -91,6 +107,7 @@
         "model/test/household.test.ts",
         "model/test/parcel.test.ts",
         "model/test/phase0.test.ts",
+        "model/test/point.test.ts",
         "model/test/skills.test.ts"
       ]
     },
@@ -183,12 +200,23 @@
       "tests": []
     },
     {
+      "id": "api:POST /api/mcp",
+      "kind": "api",
+      "entry": "site/app/api/mcp/route.ts",
+      "reach": "POST http://localhost:4610/api/mcp",
+      "area": "mcp",
+      "tests": []
+    },
+    {
       "id": "cli:admin-e2e",
       "kind": "cli",
       "entry": "tools/site/admin.ts",
       "reach": "node --env-file=.env tools/site/admin.ts",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/mcp-tools.test.ts",
+        "site/test/tokens.test.ts"
+      ]
     },
     {
       "id": "cli:build-plan",
@@ -239,6 +267,14 @@
       "tests": []
     },
     {
+      "id": "cli:mcp-e2e",
+      "kind": "cli",
+      "entry": "tools/site/mcp.ts",
+      "reach": "node --env-file=.env tools/site/mcp.ts",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "cli:nuclear-targets",
       "kind": "cli",
       "entry": "scripts/targets/build.py",
@@ -260,6 +296,14 @@
       "entry": "tools/site/portal.ts",
       "reach": "node --env-file=.env tools/site/portal.ts",
       "area": "members",
+      "tests": []
+    },
+    {
+      "id": "cli:pull-proposals",
+      "kind": "cli",
+      "entry": "scripts/pull-proposals.ts",
+      "reach": "node --env-file=.env scripts/pull-proposals.ts",
+      "area": "location",
       "tests": []
     },
     {
@@ -407,6 +451,14 @@
       "tests": []
     },
     {
+      "id": "page:/members/account/connect",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/account/connect/page.tsx",
+      "reach": "http://localhost:4610/members/account/connect",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "page:/members/admin",
       "kind": "page",
       "entry": "site/app/(portal)/members/admin/page.tsx",
@@ -419,6 +471,14 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/admin/audit/page.tsx",
       "reach": "http://localhost:4610/members/admin/audit",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/admin/candidates",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/candidates/page.tsx",
+      "reach": "http://localhost:4610/members/admin/candidates",
       "area": "members",
       "tests": []
     },
@@ -451,6 +511,14 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/admin/stewards/page.tsx",
       "reach": "http://localhost:4610/members/admin/stewards",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/admin/tokens",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/tokens/page.tsx",
+      "reach": "http://localhost:4610/members/admin/tokens",
       "area": "members",
       "tests": []
     },
@@ -491,6 +559,14 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/phase-0/page.tsx",
       "reach": "http://localhost:4610/members/phase-0",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/places",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/places/page.tsx",
+      "reach": "http://localhost:4610/members/places",
       "area": "members",
       "tests": []
     },
@@ -548,7 +624,9 @@
       "entry": "site/app/(site)/privacy/page.tsx",
       "reach": "http://localhost:4610/privacy",
       "area": "privacy",
-      "tests": []
+      "tests": [
+        "model/test/point.test.ts"
+      ]
     },
     {
       "id": "page:/research",
@@ -556,7 +634,9 @@
       "entry": "site/app/(site)/research/page.tsx",
       "reach": "http://localhost:4610/research",
       "area": "research",
-      "tests": []
+      "tests": [
+        "site/test/proposals.test.ts"
+      ]
     },
     {
       "id": "page:/research/[...slug]",
@@ -564,7 +644,9 @@
       "entry": "site/app/(site)/research/[...slug]/page.tsx",
       "reach": "http://localhost:4610/research/[...slug]",
       "area": "research",
-      "tests": []
+      "tests": [
+        "site/test/proposals.test.ts"
+      ]
     },
     {
       "id": "page:/roadmap",

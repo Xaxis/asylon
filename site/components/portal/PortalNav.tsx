@@ -13,6 +13,7 @@ const ITEMS = [
   { href: "/members/keys", label: "Bitcoin keys" },
   { href: "/members/receipts", label: "Receipts" },
   { href: "/members/directory", label: "Directory" },
+  { href: "/members/places", label: "Places" },
   { href: "/members/account", label: "Account" },
 ];
 

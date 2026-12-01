@@ -537,3 +537,27 @@ Every money arrangement, one object each, read by /treasury, /treasury/<id>, the
   `tr(`.
 - `onchain.paths[].signers`: who signs on a path, in words; key names in it (`member_r`, `C1..C5`)
   are put in plain words by `site/lib/keys.ts`.
+
+## Proposed places: `data/proposals.json`
+
+Written by `scripts/pull-proposals.ts` from `asylon.proposals` (migration 0008), never by hand:
+the places members proposed that the founder featured or handed to research. It is a starting
+point for research, not a dataset any page or score reads. `pulled` is the date it was written,
+`note` says what it is, and `proposals` holds one object each, with exactly these fields:
+
+- `id`: the proposal's id, `p_` and 14 letters or digits.
+- `name`, `country` (ISO two-letter code), `status` (`featured` or `researching`), `featured` (the
+  date it was featured, or null).
+- `lat`, `lon`: the point to one decimal place, about 11 km. A proposal names an area, never a home,
+  and the precise point stays in the database.
+- `reason`: the founder's public reason for featuring it, as shown on /location.
+- `why`: the proposer's case, as they wrote it.
+- `leads`: up to ten `{url, says}`, the pages the proposer offered. They are leads, not citations:
+  nothing in them is cited until research has read the page and added it to
+  `research/sources/<track>.json`.
+
+Nothing identifying the proposer is written. `check:data` refuses the file if it holds an email
+address, a field beyond these, or a point given more precisely than one decimal place. A long dash
+in the text is written as a comma, as the writing rules ask. A place becomes a region only when it
+has a row in `data/regions.csv` and research in `data/sites/<group>.json`, like every other
+(`.claude/skills/verify/features/location.md`, "from a featured place to a scored region").

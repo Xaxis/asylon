@@ -2,11 +2,13 @@
 
 Where the village goes, why, what argues against it, and every region's scores and evidence.
 
-<!-- covers: page:/location, page:/location/[id], page:/location/parcel, api:GET /globe/land -->
+<!-- covers: page:/location, page:/location/[id], page:/location/parcel, api:GET /globe/land, cli:pull-proposals -->
 
 ## Sub-features
 
 - choice: the primary region and two backups, each with reasons, the case against (with its weakest protection scores computed), parcel conditions and land from the capacity model; its sources close the `/location` page, not the section (`choiceSourceKeys()`). The top count reads `TOP_PLACES` from `model/src/sites.ts`. Text in `data/site-choice.json`. The primary is the published rule's pick (`chooseUnder` in `model/src/choose.ts`, rule `"protection"`: the safest region every founding household can reach, by `chooseSites` over the protection variants); the backups are the ones the write-up names, for the ways the primary could fail. The section names the rule's own runners-up and the earlier balanced rule's pick (`sites.json` `choices`).
+- considering: "Places the founder is considering" (`#considering`, `components/ProposedPlaces.tsx`), right after the choice. It lists the proposals the founder featured, handed to research or marked scored (`publicPlaces` in `site/server/proposals.ts`): the founder's reason, a locator map, the point to one decimal place and only the criteria the point gives by the published rules (`pointReport`), never an overall score or a rank, and never the proposer. The page stays prerendered: the section reads the database when the page is built and whenever a decision changes a public place (`revalidatePath("/location")`). If the database cannot be read it is left out; if that happened at build time, it stays out until the next decision or deploy. With nothing featured the section is absent.
+- pull-proposals: `node --env-file=.env scripts/pull-proposals.ts` writes the featured and researching places to `data/proposals.json` (public fields only; long dashes become commas), validated by `check:data`.
 - explorer: the first section under the head ("Every region, ranked"): map and ranking table; controls for protection vs practicality balance, severity step, and unknown odds (client side, `components/SiteExplorer.tsx`). The step and odds offered are `SEVERITY_STEP_CHOICES` and `UNKNOWN_P_CHOICES` in `model/src/scoring.ts`; a region's subtitle is the rest of its name, brackets kept whole.
 - page prose: every number in the sentences is read, not typed: the floor's share (`RESILIENCE_FLOOR_POINTS`), the gate factor (`GATE_FACTOR`), the gates and floor criteria by label, the top-places count (`TOP_PLACES` in `model/src/sites.ts`), and the West Coast's rank as published and under the local-hazards variant from `data/derived/sites.json`. Number words come from `site/lib/text.ts`.
 - robust: the table of top-five finishes on protection under the seven protection variants, for the regions that reach the floors (`reaches`); a backup outside them is named under the table.
@@ -48,3 +50,11 @@ Proves it when: the page has the six strings (the West Coast line reads `from 4t
 - The explorer's controls run the model in the browser; curl only sees the default ranking.
 - `/location/parcel` throws at build if `data/parcel.json` lacks a check for a threshold `parcelSpec()` returns: add the check, do not filter the threshold.
 - The first request for `/globe/land` in dev takes a few seconds (it tests every lattice point against the land polygons); in production it is built once.
+
+## Recipe: from a featured place to a scored region
+
+1. The founder features the place (`/members/admin/candidates` or `feature_proposal`), then hands it to research (`hand_to_research`).
+2. `node --env-file=.env scripts/pull-proposals.ts` writes it to `data/proposals.json`; commit that.
+3. Research it like every region: a row in `data/regions.csv` (an id such as `uy-lavalleja-east`), its research in `data/sites/<group>.json` with every field's sources, and its country in `data/sites/countries-<group>.json` if new. `node scripts/check-data.ts`.
+4. `pnpm data`, then check the region's page at `/location/<id>`. Deploy.
+5. Mark it scored with that region id (`mark_scored` or the candidates page). It is refused until the deployed `data/derived/sites.json` holds the region. The public section then links to the region's page instead of showing the point's few criteria.
