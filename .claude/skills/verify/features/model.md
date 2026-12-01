@@ -13,6 +13,7 @@ The `@asylon/model` package: every calculation the scripts and the site share, a
 - merkle: leaves, trees, proofs and `verifyReceipt`.
 - ots: parse OpenTimestamps proofs, find Bitcoin attestations and pending calendar nodes.
 - parcel: `parcelSpec(plan, inputs)` turns a plan into what a parcel must give: land, well yield, dry-season creek flow, the fall times flow that carries the electric load by micro-hydro (the inverse of the model's own hydro credit), panel area, septic sites. Tested in `model/test/parcel.test.ts` (the hydro threshold round-trips to no solar, battery or generator).
+- phase0 (`src/phase0.ts`): `phase0Plan(spec, inputs, people, target?)` sizes and prices `data/phase0.json` for one household: each line's quantity (per person or household, times the target's days where it has them, whole packs), its cost range from the price input's low and high, the totals by when (`month`, `quarter`, `year`, `all`, with `optional` kept out), and every unpriced line with its reason. `daysInWords` and `fillTarget` word the target ("two weeks", "three months"). Tested in `model/test/phase0.test.ts` (hand-worked arithmetic on a small spec, then the real checklist against the real inputs).
 
 ## How to reach it
 
@@ -21,7 +22,7 @@ The `@asylon/model` package: every calculation the scripts and the site share, a
 
 ## How to check it
 
-Static: `pnpm --filter @asylon/model test` runs `model/test/capacity.test.ts`, `merkle.test.ts`, `ots.test.ts`, `sites.test.ts`; `pnpm typecheck`.
+Static: `pnpm --filter @asylon/model test` runs `model/test/capacity.test.ts`, `merkle.test.ts`, `ots.test.ts`, `parcel.test.ts`, `phase0.test.ts`, `sites.test.ts`; `pnpm typecheck`.
 
 Runtime:
 
