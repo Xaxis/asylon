@@ -36,6 +36,15 @@ export function SignInForm({ next }: { next: string }) {
   const [error, setError] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(0);
   const codeRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  // Until React has hydrated, a tap on the button would submit the form natively, reloading the
+  // page and losing the address. The button waits for hydration, which keeps anything typed first.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const typed = emailRef.current?.value;
+    if (typed) setEmail(typed);
+    setReady(true);
+  }, []);
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -107,6 +116,7 @@ export function SignInForm({ next }: { next: string }) {
           <label className="field">
             <span>Email</span>
             <input
+              ref={emailRef}
               id="email"
               type="email"
               autoComplete="email"
@@ -122,7 +132,7 @@ export function SignInForm({ next }: { next: string }) {
           <button
             type="submit"
             className="btn"
-            disabled={busy || cooldown > 0}
+            disabled={!ready || busy || cooldown > 0}
             style={{ width: "100%" }}
           >
             {busy ? "Sending…" : cooldown > 0 ? `Wait ${String(cooldown)}s` : "Email me a code"}
