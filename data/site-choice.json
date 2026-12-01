@@ -11,8 +11,8 @@
       "headline": "Build first where a village can actually be built, and run, now.",
       "why": [
         {
-          "text": "Missouri law puts county codes and zoning behind a public vote: a second or third class county may adopt a plan, or zone for density and land use, only after a vote of its residents, and a county with no building code by August 2001 needs voter approval to adopt one. Whether Ozark, Douglas and Howell counties have adopted either is to be confirmed with each county clerk.",
-          "sources": ["morev2026buildingcode", "morev2026zoning", "morev2026countyzoning"]
+          "text": "Missouri law puts county codes and zoning behind a public vote: a second or third class county may adopt a plan, or zone for density and land use, only after a vote of its residents, and a county with no building code by August 2001 needs voter approval to adopt one. Ozark and Douglas are third class counties, which cannot adopt a building code, and the State Auditor's reports on both name no planning, zoning or building office; each clerk's written answer is still the first step.",
+          "sources": ["morev2026buildingcode", "morev2026zoning", "morev2026countyzoning", "moauditor2023ozarkco", "moauditor2020douglasco", "morev2026bldgcodeclasses"]
         },
         {
           "text": "Water rules are light: only a user able to draw 100,000 gallons a day or more must register, and dams of 35 feet or less sit outside the state's dam safety rules.",
@@ -60,11 +60,6 @@
             "name": "Ava and southern Douglas County",
             "why": "Cheap land around a small town.",
             "sources": ["redfin2026ozarks", "census2024citypop"]
-          },
-          {
-            "name": "around West Plains, Howell County",
-            "why": "The hospital and the region's largest town, at higher land prices.",
-            "sources": ["hifld2018hospitals", "census2024citypop", "redfin2026ozarks"]
           }
         ],
         "conditions": [

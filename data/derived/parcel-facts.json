@@ -206,15 +206,6 @@
           "prime_if_drained_pct": 0,
           "statewide_pct": 1.8,
           "not_prime_pct": 93.4
-        },
-        {
-          "area": "MO091",
-          "name": "Howell County, Missouri",
-          "acres": 593754,
-          "prime_pct": 30.3,
-          "prime_if_drained_pct": 1,
-          "statewide_pct": 14.5,
-          "not_prime_pct": 54.1
         }
       ]
     }

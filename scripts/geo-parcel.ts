@@ -17,10 +17,10 @@ import { cached, DERIVED, writeJson } from "./lib/repo.ts";
 
 // For each region with a parcel search (data/site-choice.json): the long-record gauges on the
 // creeks the search areas follow, and the soil survey areas of the search counties. In the Ozarks,
-// Bryant Creek and the North Fork of the White River, both gauged near Tecumseh, and Ozark,
-// Douglas and Howell counties.
+// Bryant Creek and the North Fork of the White River, both gauged near Tecumseh, and Ozark and
+// Douglas counties (Howell is out of the search until its wells and septic are checked).
 const REGIONS: Record<string, { gauges: string[]; soil_areas: string[] }> = {
-  "us-mo-ozarks": { gauges: ["07058000", "07057500"], soil_areas: ["MO153", "MO067", "MO091"] },
+  "us-mo-ozarks": { gauges: ["07058000", "07057500"], soil_areas: ["MO153", "MO067"] },
 };
 const SDA = "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest";
 const STAT = "https://waterservices.usgs.gov/nwis/stat/";
