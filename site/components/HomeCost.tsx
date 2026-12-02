@@ -18,7 +18,7 @@ export function HomeCost({ c }: { c: Choice }) {
   const climate = primary ? v.climates[primary.id] : undefined;
   if (!climate) return null;
   const each = plan(v.inputs, climate, { people: c.people, diet: "plant" }).totals.capex_per_person;
-  const { borrowed, unpriced } = standingIn(climate.regional, v.inputs);
+  const { borrowed, unpriced } = standingIn(climate, v.inputs);
   return (
     <li>
       <Link className="answer" href="/village">

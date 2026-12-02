@@ -152,7 +152,7 @@ export function parcelSpec(p: Plan, inputs: InputMap): ParcelNeed[] {
     {
       id: "septic",
       label: "Septic sites, one per household",
-      value: quantity(p, "land", "septic_systems"),
+      value: quantity(p, "sanitation", "septic_tanks"),
       unit: "sites",
     },
   );

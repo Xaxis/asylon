@@ -10,6 +10,7 @@ import {
   plan,
   type Range,
   REGIONAL_INPUTS,
+  regionalInputsFor,
   type SiteClimate,
   SYSTEMS,
   usedInputIds,
@@ -366,17 +367,15 @@ const v = (id: string): number => {
   return x;
 };
 
-test("site work is priced from the footprint, the households and the road, at its design length until the parcel says", () => {
+test("site work is priced from the footprint and the road, at its design length until the parcel says", () => {
   const unknown = plan(INPUTS, site({ land_cost_usd_acre: null }), opts());
-  const households = qty(base, "shelter", "households");
   near(
     sys(unknown, "land").capex.value,
     v("survey_parcel_usd") +
       base.land.built_acres.value * v("site_prep_usd_per_acre") +
-      households * v("septic_usd_per_household") +
       v("road_km_default") * v("road_usd_per_km_gravel"),
     1e-9,
-    "a survey, clearing the footprint, a septic system per household and the design road",
+    "a survey, clearing the footprint and the design road; septic is under sanitation",
   );
   assert.equal(qty(base, "land", "road_km"), v("road_km_default"));
   const road = plan(INPUTS, SITE, opts({ road_km: 2 }));
@@ -444,7 +443,23 @@ test("Uruguayan, New Zealand and New South Wales law are priced from their own i
     1e-9,
     "the company's annual return",
   );
-  near(sys(uy, "legal").capex.value - escrow, uyForm, 1e-9, "the agrarian co-operative formed");
+  // In Uruguay the shared filter's bed adds a little land; with no bed the land, and so the escrow
+  // fee on it, is the same as elsewhere.
+  const uyNoBed = plan(
+    withValue(
+      withValue(INPUTS, "vf_wetland_m2_per_person", 0),
+      "vf_max_hydraulic_load_l_per_m2_day",
+      1e12,
+    ),
+    site({ id: "uy-test", country: "UY" }),
+    opts(),
+  );
+  near(
+    sys(uyNoBed, "legal").capex.value - escrow,
+    uyForm,
+    1e-9,
+    "the agrarian co-operative formed",
+  );
   near(
     sys(nsw, "legal").capex.value - escrow,
     nswForm,
@@ -665,7 +680,7 @@ test("where a state sets a smallest septic home site, the home sites are bought 
     p.land.total_acres.high - p.land.total_acres.value >
       base.land.total_acres.high - base.land.total_acres.value,
   );
-  assert.ok(!p.unpriced.some((u) => /septic/i.test(u.what)));
+  assert.ok(!p.unpriced.some((u) => u.system === "land" && /septic/i.test(u.what)));
   // Below the rule's number of sites no minimum applies.
   const small = plan(INPUTS, rule, opts({ people: 10 }));
   assert.ok(qty(small, "shelter", "households") < 7, "fixture: ten people make fewer than seven");
@@ -886,10 +901,27 @@ test("the re-examined systems are priced, each from its own input", () => {
   assert.doesNotMatch(water(onePerHome, homes - 1).note, /public water system/);
   assert.ok(homes < v("pws_people_threshold"), "the homes rule binds first at one per home");
   // Elsewhere the rule is the country's own, and listed as unpriced rather than guessed.
-  const uy = { ...SITE, id: "uy-test", country: "UY" };
   const shared = (p: Plan) => p.unpriced.some((u) => /shared drinking water/.test(u.what));
-  assert.ok(shared(at(INPUTS, {}, uy)));
-  assert.ok(!shared(base) && !shared(at(INPUTS, { people: below }, uy)));
+  assert.ok(shared(at(INPUTS, {}, ELSEWHERE)));
+  assert.ok(!shared(base) && !shared(at(INPUTS, { people: below }, ELSEWHERE)));
+  // In Uruguay, which sets no size, the laboratory tests are priced at every size and the rest of
+  // what the law may ask is listed.
+  const uy = { ...SITE, id: "uy-test", country: "UY" };
+  for (const people of [below, 30]) {
+    const p = at(INPUTS, { people }, uy);
+    assert.ok(p.unpriced.some((u) => u.system === "water" && /law may ask/.test(u.what)));
+    assert.ok(!shared(p));
+    near(
+      sys(p, "water").opex_year.value -
+        sys(at(withValue(INPUTS, "uy_water_test_ur", 0), { people }, uy), "water").opex_year.value,
+      ((v("uy_water_faecal_samples_per_year") + v("uy_water_chemistry_samples_per_year")) *
+        v("uy_water_test_ur") *
+        v("uyu_per_ur")) /
+        v("fx_uyu_per_usd"),
+      1e-9,
+      "a year of drinking water tests",
+    );
+  }
 });
 
 test("a region's own woodlot growth sizes its woodlot", () => {
@@ -1017,4 +1049,187 @@ test("the yield reference is the mean of the reference regions, with their extre
   ]);
   assert.deepEqual(r, { value: 1150, low: 800, high: 1600, unit: "C-day/yr" });
   assert.throws(() => yieldReferenceGdd5([{ id: "us-me-north", gdd5: 1600 }]), /no-trondelag/);
+});
+
+test("sanitation: a septic system for each household where only that is priced, the shared design in Uruguay", () => {
+  const households = qty(base, "shelter", "households");
+  // In the United States (and elsewhere) each household's septic system at the contractor's price.
+  for (const p of [base, plan(INPUTS, ELSEWHERE, opts())]) {
+    near(
+      sys(p, "sanitation").capex.value,
+      households * v("septic_usd_per_household"),
+      1e-9,
+      "septic",
+    );
+    assert.equal(qty(p, "sanitation", "septic_tanks"), households);
+    assert.ok(!sys(p, "sanitation").quantities.some((x) => x.id === "wetland_m2"));
+    assert.ok(
+      p.unpriced.some((u) => u.system === "sanitation" && /Emptying the septic/.test(u.what)),
+    );
+  }
+  const UY = site({ id: "uy-test", country: "UY" });
+  const uy = plan(INPUTS, UY, opts());
+  const at = (inputs: InputMap, people = 30) => plan(inputs, UY, opts({ people }));
+  assert.equal(qty(uy, "sanitation", "septic_tanks"), qty(uy, "shelter", "households"));
+  assert.ok(!uy.unpriced.some((u) => /Emptying the septic/.test(u.what)));
+
+  // Each home's tank never falls under the least size; above it, it follows the people it serves.
+  assert.equal(qty(uy, "sanitation", "septic_tank_l"), v("septic_min_l"));
+  const noFloor = at(withValue(INPUTS, "septic_min_l", 0));
+  const perHome = 30 / qty(noFloor, "shelter", "households");
+  near(
+    qty(noFloor, "sanitation", "septic_tank_l"),
+    perHome * v("septic_l_per_person"),
+    1e-9,
+    "tank by people",
+  );
+
+  // The bed is its area a person, unless the day's water over the most a bed may take is larger.
+  near(
+    qty(uy, "sanitation", "wetland_m2"),
+    30 * v("vf_wetland_m2_per_person"),
+    1e-9,
+    "bed by people",
+  );
+  const thirsty = at(withValue(INPUTS, "water_domestic_l_per_person_day", 400));
+  near(
+    qty(thirsty, "sanitation", "wetland_m2"),
+    (30 * 400) / v("vf_max_hydraulic_load_l_per_m2_day"),
+    1e-9,
+    "bed by water",
+  );
+  assert.ok(qty(thirsty, "sanitation", "wetland_m2") > qty(uy, "sanitation", "wetland_m2"));
+
+  // The plot takes up the nitrogen left: it grows with the people, and halves when the trees take
+  // up twice as much.
+  const plot = qty(uy, "sanitation", "plot_ha");
+  // EPA's design loading, Ln = U / (1 - f): the nitrogen applied over what the plot may take.
+  const appliedKg =
+    (30 * v("ww_n_g_per_person_day") * 365 * (1 - v("ww_n_removed_fraction"))) / 1000;
+  near(
+    plot,
+    appliedKg / (v("plot_n_uptake_kg_ha_year") / (1 - v("plot_n_loss_fraction"))),
+    1e-9,
+    "plot at the design loading",
+  );
+  near(qty(at(INPUTS, 100), "sanitation", "plot_ha"), (plot * 100) / 30, 1e-9, "plot with people");
+  const greedy = withValue(INPUTS, "plot_n_uptake_kg_ha_year", 2 * v("plot_n_uptake_kg_ha_year"));
+  near(qty(at(greedy), "sanitation", "plot_ha"), plot / 2, 1e-9, "plot with uptake");
+  // Removing more nitrogen ahead of the plot shrinks it.
+  const cleaner = withValue(INPUTS, "ww_n_removed_fraction", 0.6);
+  assert.ok(qty(at(cleaner), "sanitation", "plot_ha") < plot);
+  // The plot fits inside the woodlot at every planned size.
+  for (const people of [10, 30, 100]) {
+    const p = at(INPUTS, people);
+    assert.ok(
+      qty(p, "sanitation", "plot_ha") * 10_000 < p.land.woodlot_acres.value * 4046.8564224,
+      `plot inside the woodlot at ${people}`,
+    );
+  }
+
+  // Septage pumped is the sludge the people make over the share a tank is pumped at: a bigger tank
+  // waits longer but pumps no more.
+  near(
+    qty(uy, "sanitation", "pumped_m3_year"),
+    qty(at(withValue(INPUTS, "septic_min_l", 4000)), "sanitation", "pumped_m3_year"),
+    1e-9,
+    "septage does not depend on the tank",
+  );
+  // A dearer tanker raises the yearly cost by its loads; a dearer test by the samples.
+  const uyu = v("fx_uyu_per_usd");
+  const opex = (inputs: InputMap) => sys(at(inputs), "sanitation").opex_year.value;
+  near(
+    opex(withValue(INPUTS, "tanker_uyu_per_trip", v("tanker_uyu_per_trip") + 1000)) - opex(INPUTS),
+    (qty(uy, "sanitation", "tanker_trips_year") * 1000) / uyu,
+    1e-9,
+    "tanker",
+  );
+  near(
+    opex(withValue(INPUTS, "effluent_sample_ur", v("effluent_sample_ur") + 1)) - opex(INPUTS),
+    (v("effluent_samples_per_year") * v("uyu_per_ur")) / uyu,
+    1e-9,
+    "laboratory",
+  );
+  // The design fee is paid once, whatever the size, so it is the same at 10 and 100.
+  const noFee = withValue(INPUTS, "sanitation_design_uyu", 0);
+  for (const people of [10, 100])
+    near(
+      sys(at(INPUTS, people), "sanitation").capex.value -
+        sys(at(noFee, people), "sanitation").capex.value,
+      v("sanitation_design_uyu") / uyu,
+      1e-9,
+      `design at ${people}`,
+    );
+
+  // A price nobody published is listed, not counted; once found, it is priced.
+  assert.equal(INPUTS.liner_usd_per_m2?.value, null, "fixture: no liner price");
+  assert.ok(uy.unpriced.some((u) => u.system === "sanitation" && /liner/i.test(u.what)));
+  const lined = at(withValue(INPUTS, "liner_usd_per_m2", 10));
+  assert.ok(!lined.unpriced.some((u) => /liner/i.test(u.what)));
+  assert.ok(
+    sys(lined, "sanitation").capex.value - sys(uy, "sanitation").capex.value >
+      10 * qty(uy, "sanitation", "wetland_m2"),
+    "the liner covers the floor and more",
+  );
+
+  // Household waste is the same everywhere: the national rate, split into compost and dry waste.
+  for (const p of [base, uy])
+    near(
+      qty(p, "sanitation", "compost_t_year"),
+      (30 * v("waste_kg_per_person_day") * 365 * v("waste_organic_fraction")) / 1000,
+      1e-9,
+      "compost",
+    );
+});
+
+test("sanitation's ground: Uruguay buys the shared filter's bed and any plot beyond the woodlot, and has no home site rule", () => {
+  const UY = site({ id: "uy-test", country: "UY" });
+  const ACRE = 4046.8564224;
+  const atUy = (inputs: InputMap) => plan(inputs, UY, opts());
+  const uy = atUy(INPUTS);
+  const noFilter = atUy(withValue(INPUTS, "vf_wetland_m2_per_person", 0));
+  // The bed's area is bought with the land and counted under buildings and home sites.
+  const bed = qty(uy, "sanitation", "wetland_m2") - qty(noFilter, "sanitation", "wetland_m2");
+  assert.ok(bed > 0);
+  near(
+    uy.land.built_acres.value - noFilter.land.built_acres.value,
+    bed / ACRE,
+    1e-9,
+    "bed in the built land",
+  );
+  // Where the plot fits in the woodlot it adds nothing; where it is larger, only the excess.
+  const plotAcres = (p: Plan) => (qty(p, "sanitation", "plot_ha") * 10_000) / ACRE;
+  assert.ok(plotAcres(uy) < uy.land.woodlot_acres.value);
+  near(
+    qty(uy, "land", "sanitation_acres"),
+    qty(uy, "sanitation", "wetland_m2") / ACRE,
+    1e-9,
+    "bed only",
+  );
+  const hungry = atUy(withValue(INPUTS, "plot_n_uptake_kg_ha_year", 1));
+  assert.ok(plotAcres(hungry) > hungry.land.woodlot_acres.value);
+  near(
+    qty(hungry, "land", "sanitation_acres"),
+    qty(hungry, "sanitation", "wetland_m2") / ACRE +
+      plotAcres(hungry) -
+      hungry.land.woodlot_acres.value,
+    1e-9,
+    "plot beyond the woodlot",
+  );
+  // No septic home site is missing in Uruguay; elsewhere without a rule it still is.
+  const siteItem = (p: Plan) =>
+    p.unpriced.some((u) => /Ground for each home's septic/.test(u.what));
+  assert.ok(!siteItem(uy));
+  assert.ok(siteItem(plan(INPUTS, ELSEWHERE, opts())));
+  assert.ok(
+    !sys(plan(INPUTS, ELSEWHERE, opts()), "land").quantities.some(
+      (x) => x.id === "sanitation_acres",
+    ),
+  );
+  assert.deepEqual(
+    [...regionalInputsFor(UY)].sort(),
+    REGIONAL_INPUTS.filter((b) => !b.startsWith("septic_site_")).sort(),
+  );
+  assert.deepEqual(regionalInputsFor(ELSEWHERE), REGIONAL_INPUTS);
+  assert.deepEqual(regionalInputsFor(SITE), REGIONAL_INPUTS);
 });

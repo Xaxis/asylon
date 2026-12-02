@@ -91,7 +91,7 @@ test("land follows the plan, and pasture appears only where the diet grazes anim
   assert.ok(!parcelSpec(plant, INPUTS).some((n) => n.id === "pasture"));
   const meat = make({ diet: "meat" });
   assert.ok(need(meat, "pasture").value > 0);
-  assert.equal(need(meat, "septic").value, qty(meat, "land", "septic_systems"));
+  assert.equal(need(meat, "septic").value, qty(meat, "sanitation", "septic_tanks"));
 });
 
 test("every threshold is a finite, ordered range", () => {

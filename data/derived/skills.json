@@ -1,7 +1,7 @@
 {
   "computed_by": "scripts/build-skills.ts",
   "model": "model/src/skills.ts",
-  "built": "2026-12-01",
+  "built": "2026-12-02",
   "region": {
     "id": "uy-sierras",
     "name": "Uruguay interior hills (Lavalleja)",
@@ -617,15 +617,15 @@
       "group": "water",
       "id": "wastewater",
       "label": "Wastewater and composting toilets",
-      "why": "Sanitation that protects the water and the soil: septic tanks and toilets inspected, emptied by licensed tankers, and kept on record.",
+      "why": "Sanitation that protects the water and the soil: the septic tanks, the shared planted filter and the plot it feeds run and checked, samples taken for the laboratory, licensed tankers booked, records kept, and dry toilets ready if the tankers stop.",
       "level": 3,
       "basis": "law",
-      "text": "Uruguay's effluent decree of 2025: a group of homes not connected to a public sewer needs a discharge authorisation, and whoever holds one must have, at all times, a competent professional technically responsible for the design, start-up, upkeep and monitoring of its wastewater system, with a degree that qualifies them in Uruguay, specific training in effluents and a place on the environment ministry's register. The plan retains that professional; a member can hold the role only with such a degree. Members still inspect the systems, keep the records and book the licensed tankers that empty them.",
+      "text": "Uruguay's effluent decree of 2025: a group of homes not connected to a public sewer needs a discharge authorisation, and whoever holds one must have, at all times, a competent professional technically responsible for the design, start-up, upkeep and monitoring of its wastewater system, with a degree that qualifies them in Uruguay, specific training in effluents and a place on the environment ministry's register. The plan retains that professional; a member can hold the role only with such a degree. Members run the tanks, the shared planted filter and the plot it feeds, take the samples, keep the records and book the licensed tankers that empty the tanks.",
       "inputs": [
         "wastewater_competent_professionals_min"
       ],
       "quantities": [
-        "land.septic_systems"
+        "sanitation.septic_tanks"
       ],
       "quantity_inputs": [],
       "phase": "1",
@@ -637,7 +637,7 @@
           "low": 1,
           "high": 1,
           "hours": null,
-          "note": "5 homes, each on its own septic system and none on a public sewer: one registered professional, retained or a member. No list found exempts a small group of homes."
+          "note": "5 homes, each with its own septic tank and none on a public sewer: one registered professional, retained or a member. No list found exempts a small group of homes."
         },
         {
           "people": 30,
@@ -645,7 +645,7 @@
           "low": 1,
           "high": 1,
           "hours": null,
-          "note": "13 homes, each on its own septic system and none on a public sewer: one registered professional, retained or a member. No list found exempts a small group of homes."
+          "note": "13 homes, each with its own septic tank and none on a public sewer: one registered professional, retained or a member. No list found exempts a small group of homes."
         },
         {
           "people": 100,
@@ -653,7 +653,7 @@
           "low": 1,
           "high": 1,
           "hours": null,
-          "note": "44 homes, each on its own septic system and none on a public sewer: one registered professional, retained or a member. No list found exempts a small group of homes."
+          "note": "44 homes, each with its own septic tank and none on a public sewer: one registered professional, retained or a member. No list found exempts a small group of homes."
         }
       ],
       "sources": [

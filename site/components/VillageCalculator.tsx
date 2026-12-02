@@ -21,6 +21,7 @@ import type { Ground } from "@/lib/terrain";
 const SYSTEM_LABEL: Record<string, string> = {
   land: "Land",
   water: "Water",
+  sanitation: "Sanitation and waste",
   food: "Food",
   energy: "Energy and heat",
   shelter: "Shelter",
@@ -34,6 +35,7 @@ const SYSTEM_LABEL: Record<string, string> = {
 };
 const ANCHOR: Record<string, string> = {
   water: "water",
+  sanitation: "sanitation-and-waste",
   food: "food",
   energy: "energy",
   shelter: "shelter",
@@ -178,7 +180,7 @@ export function VillageCalculator({
               </option>
             ))}
           </select>
-          <p className="facts-note">{pricesNote(climate.regional, inputs)}</p>
+          <p className="facts-note">{pricesNote(climate, inputs)}</p>
         </div>
       </div>
 

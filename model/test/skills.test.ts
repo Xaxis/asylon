@@ -169,8 +169,8 @@ test("a registered wastewater professional is counted where Uruguay's decree gov
   // A group of homes on their own septic systems needs one at every size.
   assert.deepEqual(counts(here), [1, 1, 1]);
   assert.deepEqual(here.inputs, ["wastewater_competent_professionals_min"]);
-  assert.deepEqual(here.quantities, ["land.septic_systems"]);
-  assert.match(here.cells[0]?.note ?? "", /^5 homes, each on its own septic system/);
+  assert.deepEqual(here.quantities, ["sanitation.septic_tanks"]);
+  assert.match(here.cells[0]?.note ?? "", /^5 homes, each with its own septic tank/);
   // The count follows the input, not a number typed into the rule.
   const two = row(
     matrix({ ctx: UY, inputs: withInput("wastewater_competent_professionals_min", 2) }),

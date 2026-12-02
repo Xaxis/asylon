@@ -57,6 +57,8 @@ const SUMMARY: Record<string, string> = {
     "For a site in the United States: a land trust that holds the land and cannot sell it without a supermajority of members and trustees, a cooperative that runs the village, and a charter both can be held to: the structure, its law, and where a lawyer must decide.",
   "legal-backups":
     "How the village would be held in Uruguay, now the first choice, and in New Zealand and New South Wales: which legal entities fit (in Uruguay an agrarian co-operative and a housing co-operative of users, in New Zealand a co-operative company), who may own rural land, how many homes planning allows, what Bitcoin agreements mean there, and what it costs.",
+  "village-sanitation":
+    "The village's sewage and household waste, off the grid and run by its members: the options weighed, the Uruguayan law that decides between them, the design chosen, what it costs and what the village does when it fails.",
   precedents:
     "Earlier attempts at small self-reliant communities, from religious colonies to modern ecovillages, and what separated the ones that lasted from the ones that did not.",
 };
