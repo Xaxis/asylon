@@ -4,6 +4,7 @@ import { CitedText, Cites } from "@/components/Cites";
 import { type Choice, headline } from "@/lib/choice";
 import { citedKeys } from "@/lib/cite";
 import { GROUPS } from "@/lib/location";
+import { CIRCLE } from "@/lib/settings";
 import { inSentence, listText, numberWord } from "@/lib/text";
 
 type Chosen = Choice["regions"][number];
@@ -33,7 +34,12 @@ function RuleLine({ c, all }: { c: Chosen; all: Choice }) {
         : "not every founding household could live or own land there."}
     </>
   );
-  if (all.how === "pin") return <li>Chosen by the founder. {standing}</li>;
+  if (all.how === "pin")
+    return (
+      <li>
+        Chosen by {all.chooser}. {standing}
+      </li>
+    );
   const under = all.how === "ranking";
   if (c.role !== "primary")
     return all.backupsFrom === "rule" ? (
@@ -215,8 +221,11 @@ function How({ ch }: { ch: Choice }) {
   if (ch.how === "pin")
     return (
       <p>
-        {ch.notices.choice} These regions are the founder&apos;s own choice, not the result of the
-        rule. {research} <a href="#settings">What is set, and why</a>.
+        {ch.notices.choice}{" "}
+        {ch.chooser === CIRCLE
+          ? "These regions are the founding circle's choice, by its vote, not the result of the rule."
+          : "These regions are the founder's own choice, not the result of the rule."}{" "}
+        {research} <a href="#settings">What is set, and why</a>.
       </p>
     );
   if (ch.how === "ranking")

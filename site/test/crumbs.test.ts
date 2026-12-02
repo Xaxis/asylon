@@ -68,6 +68,8 @@ test("the pages under Location, Roadmap, Treasury and the ledger", () => {
   assert.deepEqual(leads(trails.skills), ["/roadmap"]);
   assert.deepEqual(leads(trails.lab), ["/treasury"]);
   assert.deepEqual(leads(trails.receipt), ["/ledger"]);
+  assert.equal(reads(trails.voteRound(3)), "Location / The founding circle's vote / Round 3");
+  assert.deepEqual(leads(trails.voteRound(3)), ["/location", "/location#vote"]);
 });
 
 test("a charter document: Charter, then its title without the draft", () => {
@@ -135,6 +137,7 @@ test("every crumb above a page leads to a page the site has", () => {
     trails.threat(threats[0] ?? { name: "", category: "" }, "Field"),
     trails.region(regions[0] ?? { name: "" }),
     trails.parcel,
+    trails.voteRound(1),
     trails.phase0,
     trails.skills,
     trails.charterDoc(documents[0] ?? { title: "" }),

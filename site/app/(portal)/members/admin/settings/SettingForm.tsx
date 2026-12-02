@@ -75,7 +75,7 @@ export function PinFields({
   const [b1, setB1] = useState(start.backups[0]);
   const [b2, setB2] = useState(start.backups[1]);
   const ctx: Context = { regions, people };
-  const warnings = pinWarnings({ primary, backups: [b1, b2], reason: "" }, ctx);
+  const warnings = pinWarnings({ primary, backups: [b1, b2] }, ctx);
   const same = new Set([primary, b1, b2]).size < 3;
   const sorted = [...regions].sort((a, b) => a.name.localeCompare(b.name));
   const select = (name: string, label: string, value: string, set: (v: string) => void) => (

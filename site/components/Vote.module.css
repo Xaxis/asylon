@@ -1,0 +1,153 @@
+/* The founding circle's vote: the ballot, the founder's shortlist, and a round's published count. */
+
+/* A list of checkboxes, one a line. */
+.checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+/* The ballot: one card a region, its summary on the left and its rank on the right. */
+.ballot {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.region {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1.5rem;
+  align-items: start;
+  padding: 1.1rem 1.25rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.region h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.region p,
+.region ul {
+  margin: 0;
+}
+.summary {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.meta {
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+.points {
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+  display: grid;
+  gap: 0.25rem;
+}
+.rank {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 9rem;
+}
+.rank > span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+@media (max-width: 40rem) {
+  .region {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Counts in a row: the roll, ballots that count, advisory ballots. */
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0;
+}
+.counts > div {
+  display: grid;
+  gap: 0.1rem;
+}
+.counts dt {
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+.counts dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The order the count gives, first place first. */
+.order {
+  margin: 0;
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.order li::marker {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+/* The two matrices: a number a cell, the row's region over the column's. */
+.matrix td,
+.matrix th {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.matrix th[scope="row"] {
+  text-align: left;
+}
+/* On a phone a region's name wraps, so the first counts show before the table scrolls. */
+@media (max-width: 40rem) {
+  .matrix th[scope="row"] {
+    white-space: normal;
+    min-width: 9rem;
+  }
+}
+.matrix td.self {
+  color: var(--ink-3);
+}
+.matrix td.wins {
+  font-weight: 600;
+}
+.against {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+/* The circle's result beside the founder's choice. */
+.sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.sides > * {
+  min-width: 0;
+}
+
+/* Ledger leaves: long hashes that wrap anywhere on a phone. */
+.leaves {
+  margin: 0;
+  padding-left: 1.5rem;
+  font-size: 0.82rem;
+  display: grid;
+  gap: 0.2rem;
+}
+.leaves code {
+  overflow-wrap: anywhere;
+}

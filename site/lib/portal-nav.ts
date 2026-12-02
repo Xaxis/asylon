@@ -20,6 +20,7 @@ export const MEMBERS_NAV: readonly NavItem[] = [
   { href: "/members/receipts", label: "Receipts" },
   { href: "/members/directory", label: "Directory" },
   { href: "/members/places", label: "Places" },
+  { href: "/members/vote", label: "Vote" },
   { href: "/members/account", label: "Account" },
 ];
 export const STEWARDS_NAV: NavItem = { href: "/members/stewards", label: "Stewards" };
@@ -33,6 +34,7 @@ export const ADMIN_NAV: readonly NavItem[] = [
   { href: "/members/admin/members", label: "Members" },
   { href: "/members/admin/settings", label: "Settings" },
   { href: "/members/admin/candidates", label: "Candidates" },
+  { href: "/members/admin/votes", label: "Votes" },
   { href: "/members/admin/tokens", label: "Tokens" },
   { href: "/members/admin/audit", label: "Audit" },
 ];

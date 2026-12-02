@@ -44,7 +44,10 @@ export interface Version {
   reason: string;
   /** ISO date and time. */
   setAt: string;
-  /** Who, in words a public page may show: "the founder", or a steward's name. Never an address. */
+  /**
+   * Who, in words a public page may show: "the founder", a steward's name, or "the founding circle"
+   * for a binding vote's result (site/server/vote.ts). Never an address.
+   */
   setBy: string;
 }
 
@@ -364,15 +367,26 @@ export const asSentence = (s: string) => {
   return /[.!?]$/.test(t) ? t : `${t}.`;
 };
 
-/** "Chosen by the founder: <reason>" */
-export const pinSentence = (p: Pin) => `Chosen by the founder: ${asSentence(p.reason)}`;
+/** Who a binding vote of the founding circle credits, wherever a page names who chose. */
+export const CIRCLE = "the founding circle";
+
+/** Who chose the regions a pin holds: the founding circle by its vote, else the founder. */
+export const pinChooser = (s: Pick<InForce, "versions">) =>
+  s.versions["location.pin"]?.setBy === CIRCLE ? CIRCLE : "the founder";
+
+/** "Chosen by the founder: <reason>", or by the founding circle. */
+export const pinSentence = (p: Pin, by = "the founder") =>
+  `Chosen by ${by}: ${asSentence(p.reason)}`;
 
 /** "Planned for 50 people, the founder's choice; the research plans for 30." */
 export const peopleSentence = (people: number, published: number) =>
   `Planned for ${people} people, the founder's choice; the research plans for ${published}.`;
 
 /** A backup in the primary's country fails for the same national reasons: the rule avoids it. */
-export function pinWarnings(p: Pin, ctx: Context): string[] {
+export function pinWarnings(
+  p: { primary: string; backups: readonly string[] },
+  ctx: Pick<Context, "regions">,
+): string[] {
   const country = new Map(ctx.regions.map((r) => [r.id, r.country]));
   const name = new Map(ctx.regions.map((r) => [r.id, r.name ?? r.id]));
   const home = country.get(p.primary);
@@ -387,7 +401,7 @@ export function pinWarnings(p: Pin, ctx: Context): string[] {
 /** Each setting's name, as the admin page and /location#settings list it. */
 export const SETTING_LABELS: Record<SettingKey, string> = {
   "location.ranking": "How the regions are ranked",
-  "location.pin": "The regions, chosen by the founder",
+  "location.pin": "The regions, chosen outright",
   "plan.people": "The planned village size",
 };
 

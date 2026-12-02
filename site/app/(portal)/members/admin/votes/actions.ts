@@ -1,0 +1,29 @@
+"use server";
+
+import { type ActionState, done, failed, firstIssue } from "@/lib/action";
+import { roundDates, shortlistWarning } from "@/lib/vote";
+import { requireAdmin } from "@/server/auth/viewer";
+import { ballotRegions, openRound } from "@/server/vote";
+
+/**
+ * Opens a round of the founding circle's vote for the founder: the shortlist and the window as the
+ * form posted them, checked again on the server (openRound). A shortlist in too few countries for
+ * two backups abroad is opened with a warning, never refused, as a pin is.
+ */
+export async function openRoundAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const dates = roundDates.safeParse({
+    opens: String(form.get("opens") ?? ""),
+    closes: String(form.get("closes") ?? ""),
+  });
+  if (!dates.success) return failed(firstIssue(dates.error));
+  const shortlist = form.getAll("shortlist").map(String);
+  const r = await openRound(admin, {
+    shortlist,
+    opens: dates.data.opens,
+    closes: dates.data.closes,
+  });
+  if (!r.ok) return failed(r.message);
+  const warn = shortlistWarning(shortlist, ballotRegions().countryOf);
+  return done(warn ? `${r.message} ${warn}` : r.message);
+}

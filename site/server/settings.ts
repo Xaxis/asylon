@@ -14,6 +14,7 @@ import { cache } from "react";
 import { siteData } from "@/lib/location";
 import { readJson } from "@/lib/repo";
 import {
+  CIRCLE,
   type Context,
   type InForce,
   loadSettings,
@@ -30,6 +31,7 @@ import type { Viewer } from "./auth/viewer";
 import { sha256 } from "./crypto";
 import { pg } from "./db";
 import { appendEntry } from "./ledger";
+import type { Sql } from "./sql";
 
 /** Who saves a setting: the founder or a steward, from the admin page or through an MCP token. */
 export type SettingActor = Pick<Viewer, "memberId" | "actor" | "steward" | "admin"> & {
@@ -55,12 +57,13 @@ export function settingsContext(): Context {
 export const readSettings = cache(
   (): Promise<InForce> =>
     loadSettings(
-      // Who set it, as a public page may say it: the founder, or a steward by name. Never an
-      // address.
+      // Who set it, as a public page may say it: the founder, a steward by name, or the founding
+      // circle by a binding vote. Never an address.
       async () =>
         pg()<Row[]>`
           select distinct on (v.key) v.id, v.key, v.value, v.reason, v.set_at,
                  case when v.set_by_role = 'admin' then 'the founder'
+                      when v.set_by_role = 'circle' then ${CIRCLE}
                       else coalesce(nullif(m.display_name, ''), 'a steward') end as set_by
             from asylon.settings_versions v
             left join asylon.members m on m.id = v.set_by
@@ -84,6 +87,7 @@ export async function settingsHistory(): Promise<HistoryRow[]> {
   return pg()<HistoryRow[]>`
     select v.id, v.key, v.value, v.reason, v.set_at,
            case when v.set_by_role = 'admin' then 'the founder'
+                when v.set_by_role = 'circle' then ${CIRCLE}
                 else coalesce(nullif(m.display_name, ''), 'a steward') end as set_by
       from asylon.settings_versions v
       left join asylon.members m on m.id = v.set_by
@@ -91,56 +95,79 @@ export async function settingsHistory(): Promise<HistoryRow[]> {
      limit 500`;
 }
 
+/** Who a version is written for: the founder or a steward, or the founding circle by its vote. */
+type Setter =
+  | { role: "admin" | "steward"; memberId: string; actor: string; via: Record<string, string> }
+  | { role: "circle"; round: number };
+
 /**
- * Saves a new version of one setting: the version row, its audit row and its ledger entry, all or
- * none. The value is already parsed (null: back to the published default). The ledger entry holds
- * the key, the version, and fingerprints of the value and the reason, never who set it by address.
+ * Writes one version inside `tx`: the version row, its audit row and its ledger entry. The value is
+ * already parsed (null: back to the published default). The ledger entry holds the key, the
+ * version, and fingerprints of the value and the reason, never who set it by address. A binding
+ * vote's result is written here too (site/server/vote.ts), inside the transaction that closes its
+ * round, credited to the founding circle.
  */
+export async function writeSetting(
+  tx: Sql,
+  key: SettingKey,
+  value: unknown,
+  reason: string,
+  who: Setter,
+): Promise<{ id: number; seq: number }> {
+  if (!SETTING_KEYS.includes(key)) throw new Error(`not a setting: ${key}`);
+  const [row] = await tx<{ id: number; set_at: Date }[]>`
+    insert into asylon.settings_versions (key, value, reason, set_by, set_by_role)
+    values (${key}, ${value === null ? null : tx.json(value)}, ${reason},
+            ${who.role === "circle" ? `vote:${who.round}` : who.memberId}, ${who.role})
+    returning id, set_at`;
+  if (!row) throw new Error("The setting was not saved.");
+  await audit(
+    {
+      actor: who.role === "circle" ? CIRCLE : who.actor,
+      action: "admin.setting_saved",
+      detail: {
+        key,
+        version: row.id,
+        value,
+        reason,
+        ...(who.role === "circle" ? { via: "vote", round: who.round } : who.via),
+      },
+    },
+    tx,
+  );
+  const { seq } = await appendEntry(tx, {
+    kind: "setting",
+    refId: `${key}#${row.id}`,
+    memberId: null,
+    record: {
+      type: "setting",
+      key,
+      version: row.id,
+      default: value === null,
+      value_sha256: sha256(canonical(value)),
+      reason_sha256: sha256(reason),
+      at: row.set_at.toISOString(),
+    },
+  });
+  return { id: row.id, seq };
+}
+
+/** Saves a new version of one setting for the founder or a steward, all or none (writeSetting). */
 export async function saveSetting(
   key: SettingKey,
   value: unknown,
   reason: string,
   by: SettingActor,
 ): Promise<{ id: number; seq: number }> {
-  if (!SETTING_KEYS.includes(key)) throw new Error(`not a setting: ${key}`);
   if (!by.admin && !by.steward) throw new Error("only the founder or a steward saves settings");
-  return pg().begin(async (tx) => {
-    const [row] = await tx<{ id: number; set_at: Date }[]>`
-      insert into asylon.settings_versions (key, value, reason, set_by, set_by_role)
-      values (${key}, ${value === null ? null : tx.json(value)}, ${reason}, ${by.memberId},
-              ${by.admin ? "admin" : "steward"})
-      returning id, set_at`;
-    if (!row) throw new Error("The setting was not saved.");
-    await audit(
-      {
-        actor: by.actor,
-        action: "admin.setting_saved",
-        detail: {
-          key,
-          version: row.id,
-          value,
-          reason,
-          ...(by.via ? { via: "mcp", token: by.via } : { via: "portal" }),
-        },
-      },
-      tx,
-    );
-    const { seq } = await appendEntry(tx, {
-      kind: "setting",
-      refId: `${key}#${row.id}`,
-      memberId: null,
-      record: {
-        type: "setting",
-        key,
-        version: row.id,
-        default: value === null,
-        value_sha256: sha256(canonical(value)),
-        reason_sha256: sha256(reason),
-        at: row.set_at.toISOString(),
-      },
-    });
-    return { id: row.id, seq };
-  });
+  return pg().begin((tx) =>
+    writeSetting(tx, key, value, reason, {
+      role: by.admin ? "admin" : "steward",
+      memberId: by.memberId,
+      actor: by.actor,
+      via: by.via ? { via: "mcp", token: by.via } : { via: "portal" },
+    }),
+  );
 }
 
 /**

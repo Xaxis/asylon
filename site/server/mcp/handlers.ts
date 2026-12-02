@@ -21,6 +21,16 @@ import { sources, sourceUrl } from "@/lib/sources";
 import { CRITERIA, CRITERION_IDS } from "@/lib/stages";
 import { categoryLabel, DEFENSIBILITY, rangeText, SEVERITY, threats } from "@/lib/threats";
 import { villageData } from "@/lib/village";
+import {
+  bindingWords,
+  METHOD,
+  pickWarnings,
+  pickWords,
+  roundState,
+  type Tally,
+  TIE_BREAK,
+  tieWords,
+} from "@/lib/vote";
 import { decide as decideApplication, queue } from "../applications";
 import { maskEmail } from "../auth/people";
 import { pg } from "../db";
@@ -35,6 +45,7 @@ import {
   withdraw,
 } from "../proposals";
 import { applySetting, readSettings } from "../settings";
+import { closeDue, type Round, round, rounds } from "../vote";
 import type { Caller } from "./caller";
 
 /** A refusal the caller should read: answered as a tool error in plain words. */
@@ -259,10 +270,13 @@ export const HANDLERS: Handlers = {
       decided: write.decided ?? null,
       how_picked:
         ch.how === "pin"
-          ? "The founder pinned these regions (get_settings says why)."
+          ? ch.chooser === "the founder"
+            ? "The founder pinned these regions (get_settings says why)."
+            : "The founding circle chose these regions by a binding vote (get_votes gives the count; get_settings says when)."
           : ch.how === "ranking"
             ? "The rule picked these under the founder's ranking settings (get_settings says which)."
             : "The research's own decision.",
+      chosen_by: ch.how === "pin" ? ch.chooser : null,
       backups_from: ch.backupsFrom,
       people: ch.people,
       published_people: ch.publishedPeople,
@@ -287,6 +301,87 @@ export const HANDLERS: Handlers = {
       variants: data.variants.map((v) => v.label),
       protection_variants: data.protection_variants.map((v) => v.label),
       link: `${c.origin}/location`,
+    };
+  },
+
+  async get_votes(i, c) {
+    // Count any round past its closing first, as the pages do: a reader never sees a stale "open".
+    await closeDue("request", "now");
+    const names = Object.fromEntries(siteData().regions.map((r) => [r.id, r.name]));
+    const now = new Date();
+    const brief = (r: Round) => ({
+      round: r.id,
+      state: roundState(r, now),
+      opens_at: r.opens_at.toISOString(),
+      closes_at: r.closes_at.toISOString(),
+      closed_at: r.closed_at?.toISOString() ?? null,
+      shortlist: r.shortlist.map((id) => ({ id, name: names[id] ?? id })),
+      link: `${c.origin}/location/vote/${r.id}`,
+    });
+    if (i.round === undefined) {
+      const all = await rounds();
+      return {
+        how_it_works: [
+          "Every member at candidate, founding or resident when a round opens is on its roll and has one equal ballot. Other members may cast advisory ballots, counted and shown apart, never in the result.",
+          "Only regions that pass the research's floors may be on a ballot: a vote weighs values and never overrules a floor.",
+          "A member ranks as many regions as they like; regions left unranked are tied last. A ballot can be changed until the round closes.",
+          METHOD,
+          TIE_BREAK,
+          "A round binds only if more than half the members on its roll cast a ballot. A binding result becomes the location.pin setting when the round closes, credited to the founding circle; the founder may change it afterwards, with a reason, and /location shows both.",
+        ],
+        source: "schulze2026method",
+        rounds: all.map((r) => ({
+          ...brief(r),
+          result: r.result
+            ? {
+                binding: r.result.binding,
+                turnout: r.result.turnout,
+                roll: r.result.roll,
+                in_words: bindingWords(r.result),
+                pick: r.result.counted.ballots ? pickWords(r.result.pick, names) : null,
+              }
+            : null,
+        })),
+      };
+    }
+    const r = await round(i.round);
+    if (!r) throw new Refusal(`There is no round ${i.round}.`);
+    const res = r.result;
+    if (!res)
+      return { ...brief(r), result: null, note: "The count is published when the round closes." };
+    const tally = (t: Tally) => ({
+      ballots: t.ballots,
+      order: t.order.map((id) => ({ id, name: names[id] ?? id })),
+      level_with_the_one_above: t.decided.map((d) => !d),
+      winners: t.winners,
+      head_to_head: t.pairwise,
+      strongest_paths: t.paths.map((row) =>
+        row.map((p) => (p ? { support: p[0], opposition: p[1] } : null)),
+      ),
+      ledger_leaves: t.leaves,
+    });
+    return {
+      ...brief(r),
+      result: {
+        method: res.method,
+        candidates_in_order_of_the_matrices: res.candidates,
+        roll: res.roll,
+        turnout: res.turnout,
+        binding: res.binding,
+        in_words: bindingWords(res),
+        pick: res.counted.ballots
+          ? {
+              primary: res.pick.primary,
+              backups: res.pick.backups,
+              in_words: pickWords(res.pick, names),
+              warnings: pickWarnings(res.pick, siteData().regions),
+              ties: tieWords(res.counted, names),
+            }
+          : null,
+        settings_version: r.pin_version,
+        counted: tally(res.counted),
+        advisory: tally(res.advisory),
+      },
     };
   },
 

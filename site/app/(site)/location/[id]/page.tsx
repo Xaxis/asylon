@@ -74,7 +74,7 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
               {role ? (
                 <Link className="tag" href="/location#choice">
                   {role === "primary" ? "Chosen" : "Backup"}
-                  {ch.how === "pin" ? " by the founder" : ""}
+                  {ch.how === "pin" ? ` by ${ch.chooser}` : ""}
                 </Link>
               ) : null}
               {research ? (

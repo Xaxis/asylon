@@ -135,7 +135,7 @@ export default async function Home() {
                     {plan.how === "published"
                       ? `The safest of the ${plan.reachable} regions, of ${plan.scored} scored, that every founding household can reach`
                       : plan.how === "pin"
-                        ? `Chosen by the founder, from the ${plan.scored} regions scored`
+                        ? `Chosen by ${plan.chooser}, from the ${plan.scored} regions scored`
                         : `The rule's pick under the founder's weighting, from the ${plan.scored} regions scored`}
                     , with {backups.length} backups{abroad ? " in other countries" : ""}.{" "}
                     <span className="answer-go">Why there</span>

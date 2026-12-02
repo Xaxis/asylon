@@ -7,6 +7,7 @@ export * from "./household.ts";
 export * from "./parcel.ts";
 export * from "./phase0.ts";
 export * from "./point.ts";
+export * from "./schulze.ts";
 export * from "./scoring.ts";
 export * from "./sites.ts";
 export * from "./skills.ts";

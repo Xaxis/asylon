@@ -3,7 +3,7 @@ import { type ChoiceRule, plan, type Range, topCount } from "@asylon/model";
 import { type SiteRegion, siteData, weightThreats } from "./location";
 import { type Notices, notices, type Picked, pick } from "./pick";
 import { readJson } from "./repo";
-import { type InForce, PUBLISHED } from "./settings";
+import { type InForce, PUBLISHED, pinChooser } from "./settings";
 import { villageData } from "./village";
 
 interface Claim {
@@ -59,6 +59,8 @@ export interface Choice {
   how: Picked["how"];
   /** Where the backups come from: the research's names, the rule's next picks, or the founder. */
   backupsFrom: Picked["backupsFrom"];
+  /** Who chose the regions when a pin holds them: "the founder", or "the founding circle" by its vote. */
+  chooser: string;
   regions: ChosenRegion[];
   /** The research's decision: the published rule's primary and the backups the write-up names. */
   published: { primary: string; backups: string[] };
@@ -174,6 +176,7 @@ export function choice(settings: InForce = PUBLISHED): Choice {
     publishedPeople: file.plan_people,
     how: p.how,
     backupsFrom: p.backupsFrom,
+    chooser: pinChooser(settings),
     regions: [view(p.primary, "primary"), ...p.backups.map((id) => view(id, "backup"))],
     published: data.choice,
     rule,

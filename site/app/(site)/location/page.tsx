@@ -22,7 +22,9 @@ import { SettingsNotice } from "@/components/SettingsNotice";
 import { type ExplorerRegion, SiteExplorer } from "@/components/SiteExplorer";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
+import { VOTE_SOURCE, VoteSection } from "@/components/VoteSection";
 import { type Choice, choice } from "@/lib/choice";
+import { VOTE_ANCHOR } from "@/lib/crumbs";
 import { GROUPS, globeRegions, mapViews, siteData, weightThreats } from "@/lib/location";
 import { SETTING_KEYS, SETTING_LABELS, valueWords } from "@/lib/settings";
 import {
@@ -135,6 +137,7 @@ export default async function LocationPage() {
       </section>
       <ChoiceSection ch={ch} />
       <SettingsSection ch={ch} />
+      <VoteSection />
       <ProposedPlaces />
 
       <section className="section" aria-labelledby="robust">
@@ -426,7 +429,10 @@ export default async function LocationPage() {
       </section>
       <section className="section section-sources" aria-label="Sources for the choice">
         <div className="wrap">
-          <SourceList keys={choiceSourceKeys(ch)} title="Sources for the choice" />
+          <SourceList
+            keys={[...choiceSourceKeys(ch), VOTE_SOURCE]}
+            title="Sources for the choice"
+          />
         </div>
       </section>
     </>
@@ -450,9 +456,10 @@ function SettingsSection({ ch }: { ch: Choice }) {
           <h2 id="settings">The founder&apos;s settings</h2>
           <p>
             The founder may change how the regions are ranked, choose the regions outright, or set
-            the size the village is planned for. A setting is the founder&apos;s choice, not
-            research: wherever one changes what a page shows, the page says so beside it, with what
-            the research&apos;s own rule picks.
+            the size the village is planned for, and a binding round of the{" "}
+            <a href={`#${VOTE_ANCHOR}`}>founding circle&apos;s vote</a> chooses the regions as a
+            setting of its own. A setting is a choice, not research: wherever one changes what a
+            page shows, the page says so beside it, with what the research&apos;s own rule picks.
           </p>
           {!s.held ? (
             <p>The settings could not be read when this page was made, so it shows {research}.</p>

@@ -31,6 +31,10 @@ const CASES: Record<ToolName, { good: unknown[]; bad: unknown[] }> = {
   },
   get_choice: { good: [{}], bad: [{ rule: "balanced" }] },
   get_settings: { good: [{}], bad: [{ key: "plan.people" }] },
+  get_votes: {
+    good: [{}, { round: 1 }, { round: 12 }],
+    bad: [{ round: 0 }, { round: -1 }, { round: 1.5 }, { round: "1" }, { round: 1, member: "x" }],
+  },
   get_source: {
     good: [{ key: "xia2022nuclearwinter" }],
     bad: [{}, { key: "Xia 2022" }, { key: "-x" }, { key: "a".repeat(81) }],
