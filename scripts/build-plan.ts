@@ -16,6 +16,7 @@ import {
   type Plan,
   plan,
   REGIONAL_INPUTS,
+  regionalInputsFor,
   type SiteClimate,
   usedInputIds,
   YIELD_REFERENCE_REGIONS,
@@ -164,9 +165,10 @@ await writeJson(join(DERIVED, "plan.json"), {
     rank: top.rank,
     chosen_by: sitesFile.choice?.primary ? "choice.primary" : "rank",
     // The inputs this region has measured for itself, and those where the general (mostly United
-    // States) value still stands in, so a page can say which.
-    measured: REGIONAL_INPUTS.filter((b) => topClimate.regional?.[b]),
-    standing_in: REGIONAL_INPUTS.filter((b) => !topClimate.regional?.[b]),
+    // States) value still stands in, so a page can say which. Only the inputs that bear on its plan:
+    // Uruguay's homes share one planted filter, so no septic home site rule applies there.
+    measured: regionalInputsFor(topClimate).filter((b) => topClimate.regional?.[b]),
+    standing_in: regionalInputsFor(topClimate).filter((b) => !topClimate.regional?.[b]),
   },
   notes: [
     "Each range is the central value with the inputs' one-at-a-time swings to their low and high combined by root-sum-square, assuming the inputs vary independently.",

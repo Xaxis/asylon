@@ -266,6 +266,14 @@ const LEGAL_ENTITIES = 2;
 const ESCROW_TIERS = 9;
 /** Wood stoves beyond the households': the common house's. */
 const SHARED_STOVES = 1;
+/**
+ * The countries where the plan's heat decision (systems-heat in data/decisions/systems.json) puts
+ * the homes' heat on their heat pumps: Uruguay, whose mild winters a Passive House home barely
+ * feels, so wood heats only the common house. Elsewhere every home keeps a stove.
+ */
+const HEAT_PUMP_HOMES = new Set(["UY"]);
+/** The base of the heating degree days in climate.json (`hdd18`). */
+const HDD_BASE_C = 18;
 /** The property tax input and the attorney, filing and insurance inputs are United States prices. */
 const LAW_PRICED_IN = "US";
 
@@ -726,6 +734,9 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     (floorM2 - storageM2) * FT2_PER_M2 * usdPerFt2 +
     storageM2 * FT2_PER_M2 * storeUsdPerFt2 +
     safeRooms * get("safe_room_usd") * region;
+  // In Uruguay the homes are masonry, as nearly all its homes are (systems-shelter); where the
+  // region's factor is measured, it prices them from the housing ministry's masonry homes.
+  const masonry = o.method === "stick" && c.country === "UY";
   const shelter: Part = {
     quantities: [
       q("households", "Households", "households", households),
@@ -749,8 +760,8 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       get("insurance_shared_buildings_usd_per_year") +
       (buildUsd * get("upkeep_pct_of_building_value_year")) / 100,
     note:
-      `Private floor per person plus shared rooms, each at least its minimum size. Built ${o.method.replaceAll("_", " ")} by ${o.builder === "owner" ? "the members" : "contractors"} to ${o.envelope === "passive" ? "Passive House" : "code"}, ignition-resistant, ` +
-      "insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. " +
+      `Private floor per person plus shared rooms, each at least its minimum size. Built ${masonry ? `in masonry, as Uruguay builds,${c.regional?.build_cost_region_factor ? " at the price of its masonry homes," : ""}` : o.method.replaceAll("_", " ")} by ${o.builder === "owner" ? "the members" : "contractors"} to ${o.envelope === "passive" ? "Passive House" : "code"}, ignition-resistant, ` +
+      `insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and ${masonry ? "a reinforced fallout refuge that also stands up to storms" : "a safe room against tornadoes that doubles as a fallout refuge"} stands beside the cellar. ` +
       "Site work and the road are under land, the water line under water, the septic tanks under sanitation.",
   };
   unpriced.push({
@@ -930,6 +941,10 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   const byHomes = households >= get("pws_connections_threshold");
   const publicSystem = byPeople || byHomes;
   const usPublicSystem = publicSystem && lawOf(c) === LAW_PRICED_IN;
+  // In Uruguay the water is chlorinated at any size: its pipes reach every home from the first ten,
+  // and WHO asks a piped supply to keep a free chlorine residual at the tap, which UV leaves none of
+  // (systems-water in data/decisions/systems.json). UV stays behind it.
+  const chlorinated = usPublicSystem || lawOf(c) === "UY";
   // In Uruguay the village has its own water tested at OSE's tariff for homes, at any size: WHO's
   // monthly faecal indicator samples for a small piped supply, and its chemistry each season.
   const uyWaterTestsUsd =
@@ -969,14 +984,14 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       get("uv_system_14gpm_usd") +
       get("pump_hand_simplepump_usd") +
       households * get("filter_ceramic_gravity_system_usd") +
-      (usPublicSystem ? get("chlorinator_usd") : 0),
+      (chlorinated ? get("chlorinator_usd") : 0),
     opex:
       (get("uv_lamp_price_usd") * HOURS_PER_YEAR) / get("uv_lamp_interval_h") +
       (usPublicSystem ? get("pws_operator_usd_per_year") + get("pws_sampling_usd_per_year") : 0) +
       uyWaterTestsUsd,
     note:
       `${o.water_source === "well" ? "A well with a solar pump and a hand pump, a week of treated storage" : "Roof rain only, storing the dry season"} ` +
-      `and a separate fire reserve, treated by slow sand filtration then ${usPublicSystem ? "chlorine, with UV as backup, as a public water system with a certified operator" : "UV"}, ` +
+      `and a separate fire reserve, treated by slow sand filtration then ${usPublicSystem ? "chlorine, with UV as backup, as a public water system with a certified operator" : chlorinated ? "UV, with a chlorine residual carried to every tap" : "UV"}, ` +
       "piped to every home, with a ceramic filter in each as backup" +
       (uyWaterTestsUsd > 0 ? ", and tested at OSE's laboratory every month." : "."),
   };
@@ -1183,6 +1198,29 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     o.hot_water === "heat_pump" ? N * get("elec_dhw_heat_pump_kwh_per_person_day") : 0;
   const sharedKwhDay = ((commsW + knowledgeW + computeW + nodeW) * 24) / 1000 + uvKwhDay;
   const loadKwhDay = householdKwhDay + hotWaterKwhDay + sharedKwhDay;
+  // Heat: floor x envelope x heating degree days. Where the homes' heat pumps heat them
+  // (HEAT_PUMP_HOMES), their share of it is electricity, spread over the months by each month's
+  // heating degree days from its mean temperature, at the heat pump's seasonal efficiency. The
+  // coldest month's load joins the load the array and battery carry in the darkest month: the two
+  // are at most a month or two apart, so this errs toward a larger system.
+  const heatWhPerM2Hdd = get(
+    o.envelope === "passive" ? "heat_wh_per_m2_hdd_passive" : "heat_wh_per_m2_hdd_code",
+  );
+  const heatKwhYear = (heatedM2 * heatWhPerM2Hdd * c.hdd18) / 1000;
+  const homesByHeatPump = HEAT_PUMP_HOMES.has(c.country);
+  const homeHeatKwhYear = homesByHeatPump ? (privateM2 * heatWhPerM2Hdd * c.hdd18) / 1000 : 0;
+  const monthHdd = c.temp_monthly_c.map((t) => Math.max(0, HDD_BASE_C - t));
+  const hddSum = monthHdd.reduce((a, b) => a + b, 0);
+  const coldest = monthHdd.indexOf(Math.max(...monthHdd));
+  const heatPumpCop = homesByHeatPump ? get("minisplit_heating_cop") : 1;
+  /** The heat pumps' electricity a day in the month m after the coldest (0: the coldest). */
+  const heatPumpKwhDay = (m: number) =>
+    homeHeatKwhYear > 0 && hddSum > 0
+      ? (homeHeatKwhYear * ((monthHdd[(coldest + m) % MONTHS_PER_YEAR] ?? 0) / hddSum)) /
+        (DAYS_PER_YEAR / MONTHS_PER_YEAR) /
+        heatPumpCop
+      : 0;
+  const darkLoadKwhDay = loadKwhDay + heatPumpKwhDay(0);
   // Micro-hydro, where the parcel has head and flow: P = 9.81 x Q x net head x water-to-wire.
   const hydro = o.hydro_head_m > 0 && o.hydro_flow_lps > 0;
   const hydroKw = hydro
@@ -1202,14 +1240,15 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   const sunWorst =
     c.solar_worst_month_kwh_m2_day * (1 - get("pv_snow_loss_annual_fraction_general"));
   const roundTrip = get("lfp_round_trip_efficiency_ac");
-  const pvCarriesKwhDay = Math.max(0, o.pv_dark_month_share * loadKwhDay - hydroKwhDay);
+  const pvCarriesKwhDay = Math.max(0, o.pv_dark_month_share * darkLoadKwhDay - hydroKwhDay);
   if (pvCarriesKwhDay > 0 && sunWorst <= 0)
     throw new RangeError(`capacity: climate ${c.id} has no sun in its darkest month`);
   const pvKwp = pvCarriesKwhDay > 0 ? pvCarriesKwhDay / (sunWorst * roundTrip) : 0;
-  const generatorKwhDay = Math.max(0, loadKwhDay - hydroKwhDay - pvCarriesKwhDay);
+  const generatorKwhDay = Math.max(0, darkLoadKwhDay - hydroKwhDay - pvCarriesKwhDay);
   // The year's generator energy. The climate gives only the darkest month and the annual mean, so
   // the months between are taken to follow a sine from one to the other: an assumption about the
-  // seasonal swing, exact in the darkest month, where the generator matters most.
+  // seasonal swing, exact in the darkest month, where the generator matters most. The heat pumps'
+  // heating follows the months from the coldest, set on the darkest.
   let generatorKwhYear = 0;
   for (let m = 0; m < MONTHS_PER_YEAR; m++) {
     const sun =
@@ -1219,13 +1258,14 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     const pvKwhDay =
       pvCarriesKwhDay > 0 ? (pvCarriesKwhDay * sun) / c.solar_worst_month_kwh_m2_day : 0;
     generatorKwhYear +=
-      (Math.max(0, loadKwhDay - hydroKwhDay - pvKwhDay) * DAYS_PER_YEAR) / MONTHS_PER_YEAR;
+      (Math.max(0, loadKwhDay + heatPumpKwhDay(m) - hydroKwhDay - pvKwhDay) * DAYS_PER_YEAR) /
+      MONTHS_PER_YEAR;
   }
   // A bank that empties overnight in a dark week fails exactly when it is needed, so it carries
   // battery_autonomy_days of load unless the planner sets the days.
   const batteryDays = o.battery_days ?? get("battery_autonomy_days");
   const batteryKwh =
-    (batteryDays * Math.max(0, loadKwhDay - hydroKwhDay)) / get("lfp_usable_dod_fraction");
+    (batteryDays * Math.max(0, darkLoadKwhDay - hydroKwhDay)) / get("lfp_usable_dod_fraction");
   const pvUsd =
     pvKwp *
     1000 *
@@ -1265,25 +1305,22 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     fuel === "propane"
       ? propaneTankGal * get("propane_tank_usd_per_gal")
       : get("fuel_tank_oil_usd");
-  // A certified wood stove and its chimney in every home and in the common house.
-  const stoves = households + SHARED_STOVES;
+  // A certified wood stove and its chimney in the common house, and in every home unless its heat
+  // pump heats it.
+  const stoves = (homesByHeatPump ? 0 : households) + SHARED_STOVES;
   const stovesUsd = stoves * (get("stove_wood_epa_usd") + get("chimney_stove_installed_usd"));
   // A small heat pump in every home for summer cooling and the mild months. It runs on the summer
   // surplus of an array sized for December, so it adds no panels; wood carries the dark months.
   const heatPumpsUsd = households * get("minisplit_usd_per_home");
-  // Heat: floor x envelope x heating degree days, burned in certified stoves.
-  const heatKwhYear =
-    (heatedM2 *
-      get(o.envelope === "passive" ? "heat_wh_per_m2_hdd_passive" : "heat_wh_per_m2_hdd_code") *
-      c.hdd18) /
-    1000;
+  // The heat wood carries, burned in certified stoves: all of it, or the shared rooms' where the
+  // homes' heat pumps carry theirs.
   const hotWaterHeatKwhYear =
     o.hot_water === "wood" ? N * get("dhw_kwh_per_person_day") * DAYS_PER_YEAR : 0;
   const cordKwh =
     get(`firewood_mbtu_per_cord_${o.firewood}`) *
     get("firewood_kwh_per_mbtu") *
     get("stove_efficiency_epa_certified");
-  const cords = (heatKwhYear + hotWaterHeatKwhYear) / cordKwh;
+  const cords = (heatKwhYear - homeHeatKwhYear + hotWaterHeatKwhYear) / cordKwh;
   const woodlotAcres = cords / get("woodlot_cords_per_acre_year");
   const energyQs = [
     q("load_kwh_day", "Electricity", "kWh/day", loadKwhDay),
@@ -1314,8 +1351,32 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       ? [q("fuel_tank_gal", "Propane tank for the reserve", "gal", propaneTankGal)]
       : []),
     q("heat_kwh_year", "Space heat", "kWh/year", heatKwhYear),
-    q("wood_stoves", "Wood stoves, one per home and one for the common house", "stoves", stoves),
-    q("heat_pumps", "Small heat pumps for cooling, one per home", "units", households),
+    ...(homesByHeatPump
+      ? [
+          q(
+            "home_heat_kwh_year",
+            "of which the homes, from their heat pumps",
+            "kWh/year",
+            homeHeatKwhYear,
+          ),
+          q(
+            "heat_pump_dark_kwh_day",
+            "Heat pumps' electricity in the coldest month",
+            "kWh/day",
+            heatPumpKwhDay(0),
+          ),
+          q("wood_stoves", "Wood stoves, in the common house", "stoves", stoves),
+          q("heat_pumps", "Small heat pumps to heat and cool, one per home", "units", households),
+        ]
+      : [
+          q(
+            "wood_stoves",
+            "Wood stoves, one per home and one for the common house",
+            "stoves",
+            stoves,
+          ),
+          q("heat_pumps", "Small heat pumps for cooling, one per home", "units", households),
+        ]),
     q("firewood_cords", "Firewood", "cords/year", cords),
     q("woodlot_acres", "Woodlot", "acres", woodlotAcres),
   ];
@@ -1351,7 +1412,9 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     note:
       `Solar sized for the darkest month, a battery for sunless days, and a generator with a week of ${fuel} for longer dark spells` +
       (hydro ? ", with micro-hydro carrying what it can." : ".") +
-      " Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer.",
+      (homesByHeatPump
+        ? " A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove."
+        : " Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer."),
   };
   if (fuel === "diesel" && gensetUsdPerKw === null)
     unpriced.push({

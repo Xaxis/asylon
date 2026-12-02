@@ -5,6 +5,9 @@ import { SettingsNotice } from "@/components/SettingsNotice";
 import { SystemDiagram } from "@/components/SystemDiagram";
 import { VillageCalculator } from "@/components/VillageCalculator";
 import { choice } from "@/lib/choice";
+import { borrowedNote, choicesNote } from "@/lib/decision-country";
+import { decisionsFor, VERDICTS } from "@/lib/decisions";
+import { countryName } from "@/lib/proposals";
 import { ground, grounds } from "@/lib/terrain";
 import { INPUT_LABELS, villageData } from "@/lib/village";
 import { readSettings } from "@/server/settings";
@@ -24,6 +27,11 @@ export default async function VillagePage() {
   const chosen = primary && v.climates[primary.id] && ground(primary.id) ? primary.id : null;
   const fallback = v.climates[ch.published.primary] ? ch.published.primary : v.region.id;
   const defaultRegion = chosen ?? fallback;
+  // The systems' decisions as argued for the country of the region in force (data/SCHEMA.md).
+  const country = primary?.region.country ?? "";
+  const where = countryName(country) ?? country;
+  const choices = decisionsFor(country).filter((d) => d.area === "systems");
+  const borrowed = choicesNote(choices, where);
   return (
     <>
       <PageHead
@@ -38,6 +46,11 @@ export default async function VillagePage() {
           </p>
         ) : null}
         <SettingsNotice c={ch} />
+        {borrowed ? (
+          <p className="note" data-borrowed-choices="">
+            {borrowed} <a href="#choices">The choices</a>
+          </p>
+        ) : null}
       </PageHead>
       <section className="section">
         <div className="wrap">
@@ -63,6 +76,38 @@ export default async function VillagePage() {
             </p>
           </div>
           <SystemDiagram />
+        </div>
+      </section>
+      <section className="section" aria-labelledby="choices">
+        <div className="wrap stack stack-5">
+          <div className="prose">
+            <h2 id="choices">The choices behind each system</h2>
+            <p>
+              Each system&apos;s design is a decision, argued from the climate, law and prices of
+              the place it is for and set against its strongest alternative. The reasons and their
+              sources are on <Link href="/decisions#systems">the decisions page</Link>.
+            </p>
+          </div>
+          <ul className="village-choices" aria-label="The systems' decisions">
+            {choices.map((d) => (
+              <li key={d.id} className="card decision" data-decision={d.id}>
+                <header>
+                  <h3>{d.question}</h3>
+                  <span className={`tag verdict-${d.verdict}`}>{VERDICTS[d.verdict].label}</span>
+                </header>
+                <p>{d.recommendation}</p>
+                {d.borrowed ? (
+                  <p className="note decision-borrowed" data-borrowed={d.borrowed}>
+                    {borrowedNote(d.borrowed, where)}
+                  </p>
+                ) : null}
+                <p className="decision-meta">
+                  <Link href={`/decisions#${d.id}`}>Why, and the alternative</Link>
+                  <Link href={d.link.href}>{d.link.label}</Link>
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <section className="section" aria-labelledby="read">

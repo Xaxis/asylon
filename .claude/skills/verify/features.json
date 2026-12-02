@@ -102,6 +102,7 @@
       "area": "data",
       "tests": [
         "site/test/crumbs.test.ts",
+        "site/test/decisions.test.ts",
         "site/test/heartbeat.test.ts",
         "site/test/lab.test.ts",
         "site/test/pathway.test.ts",
@@ -450,7 +451,9 @@
       "entry": "site/app/(site)/decisions/page.tsx",
       "reach": "http://localhost:4610/decisions",
       "area": "decisions",
-      "tests": []
+      "tests": [
+        "site/test/decisions.test.ts"
+      ]
     },
     {
       "id": "page:/join",
@@ -852,6 +855,7 @@
       "area": "threats",
       "tests": [
         "site/test/crumbs.test.ts",
+        "site/test/decisions.test.ts",
         "site/test/pick.test.ts",
         "model/test/choose.test.ts"
       ]
@@ -864,6 +868,7 @@
       "area": "threats",
       "tests": [
         "site/test/crumbs.test.ts",
+        "site/test/decisions.test.ts",
         "site/test/pick.test.ts",
         "model/test/choose.test.ts"
       ]
@@ -902,7 +907,9 @@
       "entry": "site/app/(site)/village/page.tsx",
       "reach": "http://localhost:4610/village",
       "area": "village",
-      "tests": []
+      "tests": [
+        "site/test/decisions.test.ts"
+      ]
     }
   ]
 }

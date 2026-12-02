@@ -533,6 +533,37 @@ array; a track writes only its own file and the site merges them (`/decisions`).
   them. Sourced facts, such as a statute's threshold or a quoted price, are fine with their source.
 - `link.href` is a page of the site.
 
+A decision that rests on one country's climate, law, prices or institutions says where it was
+argued, as `data/parcel.json` does for its checks; every `systems` decision must:
+
+```json
+"written_for": { "country": "UY", "place": "Uruguay and the Sierras de Minas", "also": ["NZ"] },
+"by_country": {
+  "US": {
+    "place": "the Missouri Ozarks",
+    "recommendation": "...", "verdict": "refined", "reviewed": "2026-11-30",
+    "why": [{ "text": "...", "sources": ["key"] }],
+    "alternative": { "text": "...", "sources": ["key"] },
+    "would_change": "...", "changed": "..."
+  }
+}
+```
+
+- `written_for.country` is the candidate country (ISO code, a country in `data/regions.csv`) whose
+  facts the default text argues from; `place` names it in words. `also` (optional) lists other
+  candidate countries the same text already argues for in brief, such as the sanitation decisions'
+  lines on New Zealand and Missouri.
+- `by_country` argues the same decision for another candidate country, keyed by its ISO code, for a
+  backup that needs its own facts. Each entry has `place` and the decision's own fields
+  (`recommendation`, `verdict`, `reviewed`, `why`, `alternative`, `would_change`, `changed`) under the
+  same rules. A country may not be both the default's, in `also` and in `by_country`.
+- The site shows each decision for the country of the region in force (the research's primary, or
+  the one the founder's settings choose: `choice()` in `site/lib/choice.ts`): its `by_country` entry
+  there, else the default. Where the default was not argued for that country, `/village` and
+  `/decisions` say it was argued for `place` and is not rewritten for that country yet.
+- `check:data` fails on a `systems` decision with no `written_for`, a code that is not a candidate
+  country, a country listed twice, or a `by_country` entry missing a field or a cited reason.
+
 ## Roadmap: `data/roadmap.json`
 
 The phases, in order, each with its goal, checklist and gates (`text`, `basis`, `sources`).

@@ -142,6 +142,80 @@ test("a colder site burns more firewood and needs a bigger woodlot", () => {
   assert.ok(cold.land.total_acres.value > mild.land.total_acres.value);
 });
 
+test("in Uruguay the homes' heat pumps heat them, wood only the common house, and the array grows for it", () => {
+  const mildMonths = [22.6, 22, 19.8, 16.4, 12.9, 10.1, 9.1, 10.6, 11.9, 14.8, 17.6, 20.6];
+  const at = (country: string, inputs: InputMap = INPUTS) =>
+    plan(
+      inputs,
+      site({ id: `${country}-heat`, country, hdd18: 1247, temp_monthly_c: mildMonths }),
+      opts(),
+    );
+  const uy = at("UY");
+  const us = at("US");
+  const households = qty(us, "shelter", "households");
+  assert.equal(qty(us, "energy", "wood_stoves"), households + 1);
+  assert.equal(qty(uy, "energy", "wood_stoves"), 1, "one stove, in the common house");
+  assert.equal(qty(uy, "energy", "heat_pumps"), households);
+  // The homes' heat leaves the wood: only the shared rooms and any wood-heated water burn it.
+  const privateM2 = qty(uy, "shelter", "private_m2");
+  const homeKwh = (privateM2 * v("heat_wh_per_m2_hdd_passive") * 1247) / 1000;
+  near(qty(uy, "energy", "home_heat_kwh_year"), homeKwh, 1e-9, "the homes' heat");
+  near(
+    qty(us, "energy", "firewood_cords") - qty(uy, "energy", "firewood_cords"),
+    homeKwh /
+      (v("firewood_mbtu_per_cord_softwood") *
+        v("firewood_kwh_per_mbtu") *
+        v("stove_efficiency_epa_certified")),
+    1e-6,
+    "the homes' wood saved",
+  );
+  // July, the coldest month, carries its share of the year's degree days, at the heat pump's
+  // efficiency, on top of the load the array and battery carry in the darkest month.
+  const dd = mildMonths.map((t) => Math.max(0, 18 - t));
+  const july =
+    (homeKwh * ((dd[6] ?? 0) / dd.reduce((a, b) => a + b, 0))) /
+    (365 / 12) /
+    v("minisplit_heating_cop");
+  near(qty(uy, "energy", "heat_pump_dark_kwh_day"), july, 1e-9, "the coldest month's heat pumps");
+  assert.ok(qty(uy, "energy", "pv_kwp") > qty(us, "energy", "pv_kwp"));
+  assert.ok(qty(uy, "energy", "battery_kwh") > qty(us, "energy", "battery_kwh"));
+  // A better heat pump needs a smaller array.
+  const better = at(
+    "UY",
+    withValue(INPUTS, "minisplit_heating_cop", 2 * v("minisplit_heating_cop")),
+  );
+  near(qty(better, "energy", "heat_pump_dark_kwh_day"), july / 2, 1e-9, "twice the efficiency");
+  assert.ok(qty(better, "energy", "pv_kwp") < qty(uy, "energy", "pv_kwp"));
+  assert.match(sys(uy, "energy").note, /heat pump in each home heats it/);
+  assert.match(sys(us, "energy").note, /one in every home and one in the common house/);
+});
+
+test("in Uruguay the homes are masonry and the reinforced room is first a fallout refuge", () => {
+  const uy = plan(INPUTS, site({ id: "uy-test", country: "UY" }), opts());
+  const measured = plan(
+    INPUTS,
+    site({
+      id: "uy-test",
+      country: "UY",
+      regional: { build_cost_region_factor: { value: 1.03, low: null, high: null, unit: "ratio" } },
+    }),
+    opts(),
+  );
+  assert.match(sys(uy, "shelter").note, /in masonry, as Uruguay builds, by contractors/);
+  assert.match(sys(measured, "shelter").note, /at the price of its masonry homes/);
+  assert.match(sys(uy, "shelter").note, /reinforced fallout refuge that also stands up to storms/);
+  // The same room is priced either way; only what it is first for differs.
+  assert.equal(qty(uy, "shelter", "safe_rooms"), qty(base, "shelter", "safe_rooms"));
+  assert.match(sys(base, "shelter").note, /Built stick by contractors/);
+  assert.match(sys(base, "shelter").note, /safe room against tornadoes/);
+  const timber = plan(
+    INPUTS,
+    site({ id: "uy-test", country: "UY" }),
+    opts({ method: "timber_frame" }),
+  );
+  assert.match(sys(timber, "shelter").note, /Built timber frame/);
+});
+
 test("a short growing season needs more cropland; a long one gets no credit past the reference", () => {
   const short = plan(INPUTS, site({ gdd5: 600 }), opts());
   const ref = plan(INPUTS, site({ gdd5: 1200 }), opts());
@@ -443,19 +517,16 @@ test("Uruguayan, New Zealand and New South Wales law are priced from their own i
     1e-9,
     "the company's annual return",
   );
-  // In Uruguay the shared filter's bed adds a little land; with no bed the land, and so the escrow
-  // fee on it, is the same as elsewhere.
-  const uyNoBed = plan(
-    withValue(
-      withValue(INPUTS, "vf_wetland_m2_per_person", 0),
-      "vf_max_hydraulic_load_l_per_m2_day",
-      1e12,
-    ),
+  // In Uruguay the land differs from elsewhere (the shared filter's bed, a smaller woodlot where
+  // the homes' heat pumps heat them), and so does the escrow fee on it: the formation is what moves
+  // with its own input.
+  const uyUnformed = plan(
+    withValue(INPUTS, "uy_coop_formation_uyu", 0),
     site({ id: "uy-test", country: "UY" }),
     opts(),
   );
   near(
-    sys(uyNoBed, "legal").capex.value - escrow,
+    sys(uy, "legal").capex.value - sys(uyUnformed, "legal").capex.value,
     uyForm,
     1e-9,
     "the agrarian co-operative formed",
@@ -921,7 +992,33 @@ test("the re-examined systems are priced, each from its own input", () => {
       1e-9,
       "a year of drinking water tests",
     );
+    // And chlorinated at every size, with UV behind it, but with no operator's fee to pay.
+    const chlorine =
+      sys(
+        at(withValue(INPUTS, "chlorinator_usd", 2 * v("chlorinator_usd")), { people }, uy),
+        "water",
+      ).capex.value - sys(p, "water").capex.value;
+    near(chlorine, v("chlorinator_usd"), 1e-9, `a chlorinator for ${people} in Uruguay`);
+    assert.match(sys(p, "water").note, /chlorine residual carried to every tap/);
+    const operator =
+      sys(
+        at(
+          withValue(INPUTS, "pws_operator_usd_per_year", 2 * v("pws_operator_usd_per_year")),
+          { people },
+          uy,
+        ),
+        "water",
+      ).opex_year.value - sys(p, "water").opex_year.value;
+    assert.equal(operator, 0, "no operator's fee in Uruguay");
   }
+  // Below the United States threshold elsewhere, UV alone.
+  assert.equal(
+    sys(
+      at(withValue(INPUTS, "chlorinator_usd", 2 * v("chlorinator_usd")), { people: below }),
+      "water",
+    ).capex.value - sys(small, "water").capex.value,
+    0,
+  );
 });
 
 test("a region's own woodlot growth sizes its woodlot", () => {

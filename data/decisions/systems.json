@@ -3,50 +3,113 @@
     "id": "systems-water",
     "area": "systems",
     "question": "How does the village get safe drinking water?",
-    "recommendation": "A drilled well with a hand pump for outages. Once 15 connections or 25 people share it, the water is chlorinated with UV as a backup, and the village runs it as a regulated public water system with a certified operator.",
-    "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "written_for": {
+      "country": "UY",
+      "place": "Lavalleja, Uruguay"
+    },
+    "recommendation": "A drilled well, sited by a geologist, drilled by a registered firm and proven by a pumping test before the land is bought, with a hand pump for outages and roof rain stored in cisterns as the second source. The water passes a slow sand filter and UV, carries a small chlorine residual to every tap at any size, and a laboratory tests it to Uruguay's drinking water standard.",
+    "verdict": "changed",
+    "reviewed": "2026-12-02",
     "why": [
       {
-        "text": "Federal rules make any system that pipes water to 15 connections, or regularly serves an average of 25 people for 60 days a year, a public water system. A village of 30 or 100 sharing a well is one.",
+        "text": "The eastern hills are crystalline rock, where Uruguay's hydrogeological map finds aquifers 'prácticamente ausentes' (practically absent) in several units and wells rarely pass 50 m. OSE's wells in crystalline ground are 35 percent of its wells but give 19 percent of its groundwater, and its drilling around Villa Serrana found too little for a network. DINAGUA's records put Lavalleja's median well at 45 m.",
         "sources": [
-          "ecfr2026pws",
-          "epa2026publicwater"
+          "dinamige1986cartahidrouy",
+          "ose2026aguasubterraneauy",
+          "idl2020villaserranauy",
+          "dinagua2026pozosgs"
         ]
       },
       {
-        "text": "Where Missouri requires a system to disinfect, it accepts only free chlorine or chloramines as the disinfectant entering the pipes, at least 0.5 mg/L of free chlorine, so UV can back chlorine up but not replace it.",
+        "text": "Rain is the holding's own. It may be kept in cisterns for drinking, hygiene, livestock and household gardens without the ministry's authorisation, while a well needs a permit for any use beyond drinking, hygiene and livestock. Minas gets about 1,228 mm a year, at least 88 in every month.",
         "sources": [
-          "mo2019csr604"
+          "impo1978codigoaguasart19uy",
+          "impo1995dec432pluvialesuy",
+          "impo2004dec86pozosuy",
+          "nasa2026powerminasprecip"
         ]
       },
       {
-        "text": "Missouri requires a certified chief operator, who may be a contract operator under a written agreement, and the state does the required testing for fees set in regulation.",
+        "text": "Uruguay's drinking water standard asks for no E. coli in 100 ml and caps free chlorine at 2.5 mg/L, but sets no minimum residual. WHO asks a piped supply for at least 0.2 mg/L at the tap, which UV alone does not leave.",
         "sources": [
-          "mo2019csr6014",
-          "mdnr2020contractoperator",
-          "mdnr2026pwsfees",
-          "mdnr2023primacyfee"
+          "unit2008aguapotableuy",
+          "who2022gdwq"
+        ]
+      },
+      {
+        "text": "Water piped to others answers to the regulator URSEA at any size, and the Constitution reserves the public drinking water service to the state, so whether a members' network needs OSE's consent needs a Uruguayan lawyer's written reading before the purchase.",
+        "sources": [
+          "impo2002ley17598uy",
+          "impo2004constitucionart47uy"
         ]
       }
     ],
     "alternative": {
-      "text": "UV alone, as the plan first had it. It needs no chemicals, but Missouri does not accept it as the disinfectant entering a regulated system, and a karst spring ruled under the direct influence of surface water would also need the surface water treatment credits.",
+      "text": "UV alone, as the plan first had it outside the United States. It needs no chemicals, and Uruguay's standard sets no chlorine minimum, but it leaves nothing in the pipes to every home against contamination after treatment.",
       "sources": [
-        "mo2019csr604"
+        "unit2008aguapotableuy",
+        "who2022gdwq"
       ]
     },
-    "would_change": "A village kept below 25 people and 15 connections would stay outside these rules, and UV with a hand pump could stand alone.",
-    "changed": "Chlorination with UV behind it from 15 connections or 25 people, a certified or contract operator, and the state testing fees are now part of the plan and priced in the United States; elsewhere the rules for a shared supply are listed as unpriced.",
+    "would_change": "A lawyer's reading that the village must take OSE's water or seek its consent would change the design; a pumping test that finds too little water would make roof rain the main supply; a Uruguayan rule setting a residual would set the chlorine dose.",
+    "changed": "Argued now for Lavalleja: the well must prove its yield in crystalline rock before the purchase, roof rain is the second source, and the water is chlorinated at every size with UV behind it; the model now prices the chlorinator in Uruguay beside the laboratory tests it already priced, and no operator, since no Uruguayan rule asks for one.",
     "link": {
       "href": "/research/village",
       "label": "Water in the village design"
+    },
+    "by_country": {
+      "US": {
+        "place": "the Missouri Ozarks",
+        "recommendation": "A drilled well with a hand pump for outages. Once 15 connections or 25 people share it, the water is chlorinated with UV as a backup, and the village runs it as a regulated public water system with a certified operator.",
+        "verdict": "refined",
+        "reviewed": "2026-11-30",
+        "why": [
+          {
+            "text": "Federal rules make any system that pipes water to 15 connections, or regularly serves an average of 25 people for 60 days a year, a public water system. A village of 30 or 100 sharing a well is one.",
+            "sources": [
+              "ecfr2026pws",
+              "epa2026publicwater"
+            ]
+          },
+          {
+            "text": "Where Missouri requires a system to disinfect, it accepts only free chlorine or chloramines as the disinfectant entering the pipes, at least 0.5 mg/L of free chlorine, so UV can back chlorine up but not replace it.",
+            "sources": [
+              "mo2019csr604"
+            ]
+          },
+          {
+            "text": "Missouri requires a certified chief operator, who may be a contract operator under a written agreement, and the state does the required testing for fees set in regulation.",
+            "sources": [
+              "mo2019csr6014",
+              "mdnr2020contractoperator",
+              "mdnr2026pwsfees",
+              "mdnr2023primacyfee"
+            ]
+          }
+        ],
+        "alternative": {
+          "text": "UV alone, as the plan first had it. It needs no chemicals, but Missouri does not accept it as the disinfectant entering a regulated system, and a karst spring ruled under the direct influence of surface water would also need the surface water treatment credits.",
+          "sources": [
+            "mo2019csr604"
+          ]
+        },
+        "would_change": "A village kept below 25 people and 15 connections would stay outside these rules, and UV with a hand pump could stand alone.",
+        "changed": "Chlorination with UV behind it from 15 connections or 25 people, a certified or contract operator, and the state testing fees are now part of the plan and priced in the United States; elsewhere the rules for a shared supply are listed as unpriced."
+      }
     }
   },
   {
     "id": "systems-sanitation-expertise",
     "area": "systems",
     "question": "What sanitation and water expertise does the village need, and who provides it?",
+    "written_for": {
+      "country": "UY",
+      "place": "Lavalleja, Uruguay",
+      "also": [
+        "NZ",
+        "US"
+      ]
+    },
     "recommendation": "No sanitation expert among the members at 10 or 30 people. In Uruguay, the first choice, the village retains a professional on the environment ministry's register, with a degree valid in Uruguay, who designs the sewage, seeks its approvals and stays technically responsible for it at all times; a professional geologist sites the well and a laboratory tests the water. At least two trained members run and check the water and sewage day to day, every household sorts its waste, and one or two members return batteries, electronics, chemical containers and the health post's sharps through lawful channels. If the village builds a shared treatment plant, the law then asks for trained staff dedicated to running it, which makes it a member's part-time role. In New Zealand, the first backup, no operator licence applies: from 26 people the supply is registered with its operator named and run by trained or experienced people, samples go to an accredited laboratory, and licensed drainlayers build the septic systems. In Missouri a public water system has a certified chief operator, a member or a contract operator, a registered installer builds each septic system, and homes on their own systems need no certified wastewater operator.",
     "verdict": "changed",
     "reviewed": "2026-12-01",
@@ -111,6 +174,14 @@
     "id": "systems-sanitation",
     "area": "systems",
     "question": "How does the village treat its sewage and handle its waste, off the grid and by its own hands?",
+    "written_for": {
+      "country": "UY",
+      "place": "Lavalleja, Uruguay",
+      "also": [
+        "NZ",
+        "US"
+      ]
+    },
     "recommendation": "In Uruguay, the first choice: a septic tank at each home, a small sewer for the settled water, one shared planted sand filter dosed by a siphon with no power, and a plot of trees the treated water feeds no faster than they take up its nitrogen. Members build it from Uruguayan stock and run it; a registered professional designs it and answers for it; licensed tankers empty the tanks every few years; a laboratory tests the water; dry toilets stand ready if the tankers stop. Every household sorts its waste and composts what it can. In New Zealand and Missouri a septic system for each home still fits their rules.",
     "verdict": "changed",
     "reviewed": "2026-12-02",
@@ -166,221 +237,487 @@
     "id": "systems-power",
     "area": "systems",
     "question": "How is the village powered?",
-    "recommendation": "Solar panels with a lithium iron phosphate (LFP) battery and a backup generator, sized for the darkest month, with the battery priced as contractor-installed rather than as bare modules. Where a cooperative line reaches the parcel, a grid-tied system that islands in an outage is the members' alternative.",
+    "written_for": {
+      "country": "UY",
+      "place": "Lavalleja, Uruguay"
+    },
+    "recommendation": "Solar panels with a lithium iron phosphate (LFP) battery and a backup generator, sized for June, the darkest month, and registered with the national energy directorate, as Uruguay asks of every plant up to 150 kW, connected or not. Where UTE's line runs within 500 m, a connection that islands in an outage is the members' alternative, with a smaller array.",
     "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "reviewed": "2026-12-02",
     "why": [
       {
-        "text": "Installed storage costs several times its modules: the Department of Energy's 2025 benchmark adds about 970 USD per kWh for a home battery with its inverter, and about 500 for a 500 kWh commercial system.",
+        "text": "Near Minas June is the darkest month, with about a third of December's sunlight, 2.26 kWh a square metre a day, and the coldest month, July, follows it, so the heat pumps' winter load falls in the weeks that size the system.",
         "sources": [
-          "doe2026pvbenchmarks",
-          "nlr2025atbcombattery"
+          "nasa2026powerminas",
+          "nasa2026powerminastemp"
         ]
       },
       {
-        "text": "Sodium-ion reached European homes in 2026, but the 48 V pack made for common off-grid inverters still charges only above 0 C, as LFP does, and has no published price; another maker only plans a US launch.",
+        "text": "Every generating plant up to 150 kW, connected or isolated, must be registered with the energy directorate, at no cost, and solar panels are exempt from IVA.",
         "sources": [
-          "pvmag2026accupower",
-          "pvmag2026auroracell",
-          "pvmag2026unigrid"
+          "impo2023dec147uy",
+          "miem2026registrogeneracionuy",
+          "impo2016ley19406uy"
         ]
       },
       {
-        "text": "The largest geomagnetic storm in more than two decades, in May 2024, left North America's grid stable, so solar storms are a small direct risk to a compact system.",
+        "text": "In 2025 UTE's rural customers were without power about 20 hours on average, three times the country's 6.7, and the regulator's target allows rural low-voltage customers 36 hours a half year, so even a connected village keeps its own battery.",
         "sources": [
-          "nerc2026gannon"
+          "ursea2026informecalidaduy"
         ]
       }
     ],
     "alternative": {
-      "text": "A grid-tied system that islands in an outage. Missouri requires every retail electric supplier, rural cooperatives included, to offer net metering to systems up to 100 kW, with credits that lapse after twelve months, so a connected village could carry a smaller battery and earn credit for the summer surplus of an array sized for December. It gives up independence in ordinary times, not in an outage, and depends on a line reaching the parcel.",
+      "text": "A connection to UTE that islands in an outage. Within 500 m of the grid UTE builds the line for the connection fee alone; farther out the village hires its own contractor for it. The 2010 microgeneration decree has UTE buy what the village feeds in at its own energy charge for ten years, a 2023 decree's route for self-consumption pays the hourly spot price, and either way no more may be fed in over a year than is used, so the array would be sized to the year rather than to June and the grid would carry the winter. Which terms a new plant gets is UTE's to say.",
       "sources": [
-        "morev2026netmetering"
+        "ute2026accesoruraluy",
+        "ute2022obrasmixtasuy",
+        "impo2010dec173art2y4uy",
+        "impo2023dec147uy",
+        "ute2026microgeneracionuy"
       ]
     },
-    "would_change": "A sodium-ion pack sold in the US that charges below freezing at a price near LFP's would replace LFP; a cooperative line at the parcel and the members' choice would make the grid-tied design the plan.",
-    "changed": "The battery is now priced installed, inverters included, instead of at retail module prices, and the grid-tied option is written up.",
+    "would_change": "A UTE line within 500 m of the homes and the members' choice would make the connected design the plan; a sodium-ion pack sold in Uruguay at a price near LFP's would replace LFP.",
+    "changed": "Argued now for Lavalleja: the array is sized for June, the plant is registered with the energy directorate, the panels are free of IVA, the heat pumps' winter load is in the sizing, and the grid alternative follows UTE's rules for a line and for microgenerators.",
     "link": {
       "href": "/research/infrastructure-inputs",
       "label": "Energy and storage inputs"
+    },
+    "by_country": {
+      "US": {
+        "place": "the Missouri Ozarks",
+        "recommendation": "Solar panels with a lithium iron phosphate (LFP) battery and a backup generator, sized for the darkest month, with the battery priced as contractor-installed rather than as bare modules. Where a cooperative line reaches the parcel, a grid-tied system that islands in an outage is the members' alternative.",
+        "verdict": "refined",
+        "reviewed": "2026-11-30",
+        "why": [
+          {
+            "text": "Installed storage costs several times its modules: the Department of Energy's 2025 benchmark adds about 970 USD per kWh for a home battery with its inverter, and about 500 for a 500 kWh commercial system.",
+            "sources": [
+              "doe2026pvbenchmarks",
+              "nlr2025atbcombattery"
+            ]
+          },
+          {
+            "text": "Sodium-ion reached European homes in 2026, but the 48 V pack made for common off-grid inverters still charges only above 0 C, as LFP does, and has no published price; another maker only plans a US launch.",
+            "sources": [
+              "pvmag2026accupower",
+              "pvmag2026auroracell",
+              "pvmag2026unigrid"
+            ]
+          },
+          {
+            "text": "The largest geomagnetic storm in more than two decades, in May 2024, left North America's grid stable, so solar storms are a small direct risk to a compact system.",
+            "sources": [
+              "nerc2026gannon"
+            ]
+          }
+        ],
+        "alternative": {
+          "text": "A grid-tied system that islands in an outage. Missouri requires every retail electric supplier, rural cooperatives included, to offer net metering to systems up to 100 kW, with credits that lapse after twelve months, so a connected village could carry a smaller battery and earn credit for the summer surplus of an array sized for December. It gives up independence in ordinary times, not in an outage, and depends on a line reaching the parcel.",
+          "sources": [
+            "morev2026netmetering"
+          ]
+        },
+        "would_change": "A sodium-ion pack sold in the US that charges below freezing at a price near LFP's would replace LFP; a cooperative line at the parcel and the members' choice would make the grid-tied design the plan.",
+        "changed": "The battery is now priced installed, inverters included, instead of at retail module prices, and the grid-tied option is written up."
+      }
     }
   },
   {
     "id": "systems-heat",
     "area": "systems",
     "question": "How are the homes heated and cooled?",
-    "recommendation": "A small ductless heat pump in each home for cooling and the mild months, and wood for the dark months and for outages: in the common house, and in low-output stoves where members want one.",
+    "written_for": {
+      "country": "UY",
+      "place": "Lavalleja, Uruguay"
+    },
+    "recommendation": "In Lavalleja a small ductless heat pump in each home heats it through the mild winter and cools it in summer, on the village's own solar power. Wood from a planted eucalyptus woodlot heats the common house in one closed, certified stove, and the common house is the warm room in an outage.",
     "verdict": "changed",
-    "reviewed": "2026-11-30",
+    "reviewed": "2026-12-02",
     "why": [
       {
-        "text": "A Passive House is designed for a peak heat load of about 10 W per square metre, about 1 kW for a 100 m2 home, and the stoves suited to it run down to 2 kW with sealed combustion air; a full-size stove gives far more heat than such a home can use.",
+        "text": "NASA POWER's normals give Minas 1,247 heating degree days a year (base 18 C) and a coldest month of 9.1 C. A Passive House is designed for about 10 W of peak heat a square metre, and even the stoves made for it run down only to 2 kW, so a stove would give a small home far more heat than it can use.",
         "sources": [
+          "nasa2026powerminastemp",
           "sintef2014stablewood"
         ]
       },
       {
-        "text": "An Ozarks summer asks for cooling: Springfield's normals give 1,540 cooling degree days a year against 4,277 heating (base 65 F).",
+        "text": "The heat pump is how Uruguay already heats: in the energy ministry's survey for 2023, 498,075 of its 1,270,887 households heated with a split air conditioner, more than with any other appliance, and 578,906 cooled with one.",
         "sources": [
-          "ncei2026springfieldnormals"
+          "miem2026beuresidencialuy"
         ]
       },
       {
-        "text": "A ductless heat pump costs about 4,400 USD installed on average, most between 2,000 and 8,000, and its cooling falls in summer, when a solar array sized for December has power to spare.",
+        "text": "Summer asks for cooling: Minas averages 22.6 C in January with afternoons reaching 39 C, and INUMET's stations each see about one heat wave a summer.",
         "sources": [
-          "fixr2026ductless"
+          "nasa2026powerminastemp",
+          "inumet2020veranouy"
         ]
       },
       {
-        "text": "Wood needs no electricity and grows on the parcel: Missouri's forests add about a third of a cord an acre a year.",
+        "text": "Most of Uruguay's firewood burns in open fireplaces at about 15 percent efficiency, against 75 for a closed stove, and where MEVIR replaced fireplaces with closed stoves in Solís de Mataojo, comfort and indoor air improved. The one stove the village keeps is closed and certified.",
         "sources": [
-          "usfs2016mofia"
+          "miem2026beuresidencialuy",
+          "miem2023mevireficienciauy"
         ]
       }
     ],
     "alternative": {
-      "text": "A certified wood stove in every home, as the plan first had it. It needs no power, but it overheats a small Passive House home and does nothing for summer heat. Heat pumps alone would instead add their load to the darkest month, which sizes the whole power system.",
+      "text": "A closed wood stove in every home as well, as MEVIR builds in Solís de Mataojo. It needs no electricity and keeps every home warm in an outage, but in a Passive House home in Minas it would burn a fraction of a cord a year and overheat the rooms when lit, for the price of a stove and chimney in every home. Wood alone, as the plan first had it, gives up the summer cooling.",
       "sources": [
-        "sintef2014stablewood"
+        "miem2020solismataojouy",
+        "sintef2014stablewood",
+        "usstove2026woodstoves",
+        "fixr2025chimney"
       ]
     },
-    "would_change": "A grid connection, or a cheap way to carry summer power into winter, would let heat pumps take more of the winter; a low-output Passive House stove at a modest price would put wood back in every home.",
-    "changed": "A heat pump per home is added and priced for cooling and shoulder heat, and the Ozarks woodlot now uses Missouri's measured forest growth. The write-up moves full-size stoves to the common house, but until a low-output stove for Passive House homes is priced the model still counts a full-size stove in every home.",
+    "would_change": "A low-output stove made for Passive House homes at a modest price would put wood back in the homes for outages; a grid connection would carry the heat pumps' winter load without a larger array; a parcel much colder than Minas would weigh toward wood again.",
+    "changed": "Argued now for Lavalleja: the homes' heat pumps heat them as well as cool them, and the model prices it, with no stove in the homes, the heat pumps' winter load added to the array and battery, and a woodlot sized for the common house's stove alone.",
     "link": {
       "href": "/research/village",
       "label": "Energy and heat in the village design"
+    },
+    "by_country": {
+      "US": {
+        "place": "the Missouri Ozarks",
+        "recommendation": "A small ductless heat pump in each home for cooling and the mild months, and wood for the dark months and for outages: in the common house, and in low-output stoves where members want one.",
+        "verdict": "changed",
+        "reviewed": "2026-11-30",
+        "why": [
+          {
+            "text": "A Passive House is designed for a peak heat load of about 10 W per square metre, about 1 kW for a 100 m2 home, and the stoves suited to it run down to 2 kW with sealed combustion air; a full-size stove gives far more heat than such a home can use.",
+            "sources": [
+              "sintef2014stablewood"
+            ]
+          },
+          {
+            "text": "An Ozarks summer asks for cooling: Springfield's normals give 1,540 cooling degree days a year against 4,277 heating (base 65 F).",
+            "sources": [
+              "ncei2026springfieldnormals"
+            ]
+          },
+          {
+            "text": "A ductless heat pump costs about 4,400 USD installed on average, most between 2,000 and 8,000, and its cooling falls in summer, when a solar array sized for December has power to spare.",
+            "sources": [
+              "fixr2026ductless"
+            ]
+          },
+          {
+            "text": "Wood needs no electricity and grows on the parcel: Missouri's forests add about a third of a cord an acre a year.",
+            "sources": [
+              "usfs2016mofia"
+            ]
+          }
+        ],
+        "alternative": {
+          "text": "A certified wood stove in every home, as the plan first had it. It needs no power, but it overheats a small Passive House home and does nothing for summer heat. Heat pumps alone would instead add their load to the darkest month, which sizes the whole power system.",
+          "sources": [
+            "sintef2014stablewood"
+          ]
+        },
+        "would_change": "A grid connection, or a cheap way to carry summer power into winter, would let heat pumps take more of the winter; a low-output Passive House stove at a modest price would put wood back in every home.",
+        "changed": "A heat pump per home is added and priced for cooling and shoulder heat, and the Ozarks woodlot now uses Missouri's measured forest growth. The write-up moves full-size stoves to the common house, but until a low-output stove for Passive House homes is priced the model still counts a full-size stove in every home."
+      }
     }
   },
   {
     "id": "systems-shelter",
     "area": "systems",
     "question": "What should the buildings be?",
-    "recommendation": "Superinsulated, ignition-resistant stick-frame homes to Passive House standard; reinforced safe rooms against tornadoes in the common house, partly below grade beside the root cellar, one for each roomful of people, that also serve as the fallout refuge; and unheated stores, fuel and machinery in post-frame outbuildings.",
-    "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "written_for": {
+      "country": "UY",
+      "place": "Lavalleja, Uruguay"
+    },
+    "recommendation": "Masonry homes, as Uruguay builds, insulated to Passive House standard and ignition-resistant, drawn by a technician registered with the Intendencia de Lavalleja and built partly by the members, as MEVIR's families build theirs. In the common house, partly below grade beside the root cellar, a reinforced room for each roomful of people is the fallout refuge and keeps its storm rating. Unheated stores, fuel and machinery go in post-frame sheds.",
+    "verdict": "changed",
+    "reviewed": "2026-12-02",
     "why": [
       {
-        "text": "All of Missouri is in Wind Zone IV, where gusts can exceed 250 mph, and its extension service calls a shelter the preferred protection.",
+        "text": "Nine in ten Uruguayan households live behind walls of brick, block or concrete. Anything else is a non-traditional system, which public housing money accepts only with the housing ministry's certificate; Uruguay has no timber certified for structural use, and a timber building can be refused by its local government for lacking an incombustible structure.",
         "sources": [
-          "muext2017saferooms"
+          "ine2023censohogaresuy",
+          "mvot2020datuy",
+          "mvot2022hojarutamaderauy"
         ]
       },
       {
-        "text": "FEMA's safe room designs meet ICC 500 and cost less built with a new building than added later; a room for more than 16 people is a community safe room, allowing 5 square feet for each standing or seated occupant.",
+        "text": "The price is measured there: the housing ministry's turnkey contract for 30 masonry homes in Minas comes to about 183 USD a square foot once its labour's social security is added and it is brought to 2026, close to the national base the model starts from.",
         "sources": [
-          "fema2014p320",
-          "fema2026saferoomfaq"
+          "mvot2024minaslp10",
+          "bps2026aporteconstruccion",
+          "ine2026iccv"
         ]
       },
       {
-        "text": "Stores, fuel and machinery need a roof but no heat, and post-frame buildings cost 20 to 60 USD per square foot with labor (2022).",
+        "text": "Lavalleja asks for plans signed by a technician registered with the Intendencia, exterior walls of 20 cm of masonry or a heat loss of at most 1.6 W/m2K, and no work before approval. MEVIR builds rural homes with their families' mutual-aid labour and built insulated ones with closed stoves in Solís de Mataojo.",
         "sources": [
-          "fixr2022polebarn"
+          "gubuy2026permisolavallejauy",
+          "lavalleja2023requisitostecnicosuy",
+          "mevir2026terrenomeviruy",
+          "miem2020solismataojouy"
+        ]
+      },
+      {
+        "text": "INUMET's meteorologists write that no tornado climatology exists for Uruguay. Its two strongest were Fray Marcos, in neighbouring Florida, rated F4 in 1970, and Dolores in 2016, which killed five, and none is listed in Lavalleja; the wind code designs inland buildings for 135 km/h.",
+        "sources": [
+          "torena2023doloresuy",
+          "sinae2026doloresuy",
+          "inumet2014eventosextremosuy",
+          "iica2023entramadouy"
         ]
       }
     ],
     "alternative": {
-      "text": "A safe room in every home. FEMA prices small prefabricated units at about 5,000 to 6,000 USD before site work, and no one walks to shelter in a storm, which suits homes spread far apart. Where homes cluster near the common house, one shared room that everyone can reach quickly is simpler to build and keep.",
+      "text": "Light timber frame, as the plan first had it, which a 2023 national guide now designs for Uruguay's pine and eucalyptus. It builds fast and dry, but there it is a non-traditional system with no certified structural timber, subterranean termites to guard against and local rules that can refuse it, so it would add approvals to the first homes.",
       "sources": [
-        "fema2026saferoomfaq",
-        "fema2014p320"
+        "iica2023entramadouy",
+        "mvot2022hojarutamaderauy"
       ]
     },
-    "would_change": "A site with little tornado risk would let the room be built as a fallout refuge alone; a builder's quote showing straw bale or earth-sheltered homes reaching Passive House for less would change the frame.",
-    "changed": "Storm and fallout safe rooms and post-frame buildings for unheated stores are added and priced; stores were priced at the homes' rate before.",
+    "would_change": "A timber system holding the housing ministry's certificate and accepted by the Intendencia, at a lower price than masonry, would bring timber back; a tornado record showing real risk in the eastern hills would make the storm rating the room's first purpose again.",
+    "changed": "Argued now for Lavalleja: the homes are masonry rather than stick frame, priced from the housing ministry's masonry homes in Minas, and the reinforced room is first a fallout refuge, since no tornado is recorded in Lavalleja; it keeps its price.",
     "link": {
-      "href": "/village",
-      "label": "The village"
+      "href": "/research/village",
+      "label": "Shelter in the village design"
+    },
+    "by_country": {
+      "US": {
+        "place": "the Missouri Ozarks",
+        "recommendation": "Superinsulated, ignition-resistant stick-frame homes to Passive House standard; reinforced safe rooms against tornadoes in the common house, partly below grade beside the root cellar, one for each roomful of people, that also serve as the fallout refuge; and unheated stores, fuel and machinery in post-frame outbuildings.",
+        "verdict": "refined",
+        "reviewed": "2026-11-30",
+        "why": [
+          {
+            "text": "All of Missouri is in Wind Zone IV, where gusts can exceed 250 mph, and its extension service calls a shelter the preferred protection.",
+            "sources": [
+              "muext2017saferooms"
+            ]
+          },
+          {
+            "text": "FEMA's safe room designs meet ICC 500 and cost less built with a new building than added later; a room for more than 16 people is a community safe room, allowing 5 square feet for each standing or seated occupant.",
+            "sources": [
+              "fema2014p320",
+              "fema2026saferoomfaq"
+            ]
+          },
+          {
+            "text": "Stores, fuel and machinery need a roof but no heat, and post-frame buildings cost 20 to 60 USD per square foot with labor (2022).",
+            "sources": [
+              "fixr2022polebarn"
+            ]
+          }
+        ],
+        "alternative": {
+          "text": "A safe room in every home. FEMA prices small prefabricated units at about 5,000 to 6,000 USD before site work, and no one walks to shelter in a storm, which suits homes spread far apart. Where homes cluster near the common house, one shared room that everyone can reach quickly is simpler to build and keep.",
+          "sources": [
+            "fema2026saferoomfaq",
+            "fema2014p320"
+          ]
+        },
+        "would_change": "A site with little tornado risk would let the room be built as a fallout refuge alone; a builder's quote showing straw bale or earth-sheltered homes reaching Passive House for less would change the frame.",
+        "changed": "Storm and fallout safe rooms and post-frame buildings for unheated stores are added and priced; stores were priced at the homes' rate before."
+      }
     }
   },
   {
     "id": "systems-health",
     "area": "systems",
     "question": "How long can the village stay closed, and who handles an emergency?",
-    "recommendation": "The village is designed to stay closed for twelve months. Members are trained to handle the first half hour of an emergency themselves, with a hospital within driving distance for surgery and serious trauma.",
-    "verdict": "changed",
-    "reviewed": "2026-11-30",
+    "written_for": {
+      "country": "UY",
+      "place": "Lavalleja, Uruguay"
+    },
+    "recommendation": "The village is designed to stay closed for twelve months. Every member registers with a provider in Uruguay's national health system, the public ASSE or a mutualista, and members are trained to handle the first half hour of an emergency themselves, snakebite included, with the departmental hospital and Sanatorio CAMDEL in Minas, both with intensive care, for surgery and serious cases.",
+    "verdict": "refined",
+    "reviewed": "2026-12-02",
     "why": [
       {
-        "text": "A new virus can run a long time without a vaccine: for coronavirus disease 2019, the first US vaccine was authorized on 2020-12-11.",
+        "text": "Uruguay confirmed its first four cases of COVID-19 on 2020-03-13 and began vaccinating on 2021-03-01, almost a year later.",
         "sources": [
-          "fda2020eua"
+          "impo2020decreto93uy",
+          "msp2021vacunacioncovid19uy"
         ]
       },
       {
-        "text": "A rural ambulance takes a median 13 minutes to arrive, and one call in ten waits 26 minutes or more, before the drive to hospital.",
+        "text": "ASSE's departmental hospital in Minas treats up to the third level of care, with an adult intensive care unit and a surgical block renovated in 2024; the private Sanatorio CAMDEL there has adult and children's intensive care and CT; the most complex public cases go to the Hospital de Clínicas in Montevideo.",
         "sources": [
-          "mell2017ems"
+          "asse2025olimarsierrasuy",
+          "asse2017hospitallavallejauy",
+          "asse2024areaadministrativauy",
+          "camdel2026coberturauy",
+          "asse2025clinicasconveniouy"
         ]
       },
       {
-        "text": "Ticks are the Ozarks' everyday hazard: Missouri reports Rocky Mountain spotted fever, ehrlichiosis, tularemia and the Heartland and Bourbon viruses, and tick bites can cause alpha-gal syndrome.",
+        "text": "Every resident has a right to emergency care at the nearest centre from any provider, but the national plan of benefits owes urgent home visits 'salvo en zonas rurales' (except in rural areas), and in August 2026 the health ministry had no national register of ambulances, so the first half hour belongs to the village.",
         "sources": [
-          "modhss2026ticks",
-          "kcur2025alphagal"
+          "impo2017ley19535uy",
+          "msp2026urgenciadomiciliouy",
+          "msp2026registroambulanciasuy"
+        ]
+      },
+      {
+        "text": "Lavalleja is among the seven departments where snakebite is most frequent, with antivenom held by ASSE in Minas, and it had the country's highest rate of hydatid disease in 2019 to 2024, which the health ministry ties to farm slaughter and dogs fed offal.",
+        "sources": [
+          "msp2023araneismoofidismouy",
+          "msp2026sueroantiofidicouy",
+          "msp2025equinococosisuy"
         ]
       }
     ],
     "alternative": {
-      "text": "Six months, the figure the plan first used. It needs fewer stores, but a new virus on the COVID-19 timetable would outlast it.",
+      "text": "Six months, the figure the plan first used. It needs fewer stores, but Uruguay began vaccinating almost a year after its first cases.",
       "sources": [
-        "fda2020eua"
+        "impo2020decreto93uy",
+        "msp2021vacunacioncovid19uy"
       ]
     },
-    "would_change": "Evidence that vaccines for a new pathogen reliably arrive within six months would bring the default back down.",
-    "changed": "The isolation default rises from six months to twelve, with the protective gear stocked to match, and the write-up now says the first half hour of any emergency belongs to the village.",
+    "would_change": "Evidence that vaccines for a new pathogen reliably reach Uruguay within six months would bring the default back down; an ambulance service covering rural Lavalleja with a published response time, or a parcel far from Minas, would change how much of an emergency the village must carry itself.",
+    "changed": "Argued now for Lavalleja: Uruguay's own pandemic timetable backs the twelve months, members register with a provider on arrival, and the first half hour adds snakebite, since the national plan sends no urgent home visits to rural areas.",
     "link": {
       "href": "/research/village",
       "label": "Health in the village design"
+    },
+    "by_country": {
+      "US": {
+        "place": "the Missouri Ozarks",
+        "recommendation": "The village is designed to stay closed for twelve months. Members are trained to handle the first half hour of an emergency themselves, with a hospital within driving distance for surgery and serious trauma.",
+        "verdict": "changed",
+        "reviewed": "2026-11-30",
+        "why": [
+          {
+            "text": "A new virus can run a long time without a vaccine: for coronavirus disease 2019, the first US vaccine was authorized on 2020-12-11.",
+            "sources": [
+              "fda2020eua"
+            ]
+          },
+          {
+            "text": "A rural ambulance takes a median 13 minutes to arrive, and one call in ten waits 26 minutes or more, before the drive to hospital.",
+            "sources": [
+              "mell2017ems"
+            ]
+          },
+          {
+            "text": "Ticks are the Ozarks' everyday hazard: Missouri reports Rocky Mountain spotted fever, ehrlichiosis, tularemia and the Heartland and Bourbon viruses, and tick bites can cause alpha-gal syndrome.",
+            "sources": [
+              "modhss2026ticks",
+              "kcur2025alphagal"
+            ]
+          }
+        ],
+        "alternative": {
+          "text": "Six months, the figure the plan first used. It needs fewer stores, but a new virus on the COVID-19 timetable would outlast it.",
+          "sources": [
+            "fda2020eua"
+          ]
+        },
+        "would_change": "Evidence that vaccines for a new pathogen reliably arrive within six months would bring the default back down.",
+        "changed": "The isolation default rises from six months to twelve, with the protective gear stocked to match, and the write-up now says the first half hour of any emergency belongs to the village."
+      }
     }
   },
   {
     "id": "systems-food",
     "area": "systems",
     "question": "What does the village grow and eat?",
-    "recommendation": "A mostly plant diet grown on the parcel, with a year's pantry behind it. In the Ozarks the nuts can be the region's own, grain and pulses take the best bottom ground, and the animals graze stockpiled fescue into the winter.",
+    "written_for": {
+      "country": "UY",
+      "place": "Lavalleja, Uruguay"
+    },
+    "recommendation": "A mostly plant diet grown on the parcel, with a year's pantry behind it. In Lavalleja the oil can be the hills' own olives and the nuts pecans, the garden and the best field get water for the dry summers, and the goats graze the native grass all year with hay through June and July, when it grows least.",
     "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "reviewed": "2026-12-02",
     "why": [
       {
-        "text": "The University of Missouri's agroforestry centre grows and improves chestnuts, black walnuts, pecans and hazelnuts for a regional nut industry.",
+        "text": "Four fifths of Uruguay's olive groves stand in its eastern zone, which takes in Lavalleja, mostly on the light soils of the eastern hills; olives bear in alternate years, 2,047 t of oil in 2023 and 560 in 2024. Pecans grow mainly in neighbouring Maldonado.",
         "sources": [
-          "mu2025nuts"
+          "diea2020censoolivosuy",
+          "diea2023censoolivosuy",
+          "diea2026anuariouy",
+          "conde2026pecanuy"
         ]
       },
       {
-        "text": "In Missouri hay carries stock for about a hundred days, not most of the year: a University of Missouri example feeds it from January 1 to April 10, after grazing stockpiled tall fescue through December.",
+        "text": "Summer drought, not cold, decides the harvest: in 2025 to 2026 Uruguay's first-crop maize gave 5,088 kg a hectare without irrigation and 11,680 with it. Watering from a well is not among the uses the well decree frees from a permit.",
         "sources": [
-          "mu2024winterfeeding",
-          "mu2024stockpile"
+          "diea2026encuestainviernouy",
+          "impo2004dec86pozosuy"
         ]
       },
       {
-        "text": "Cool-season pasture barely grows below about 5 C: a pasture growth model tested in Australia and New Zealand sets its minimum there, and Irish and Missouri guidance put the start of growth at a soil temperature of about 4 to 5 C.",
+        "text": "The hills' native grass is mostly summer grass: on average it grows 168 kg of dry matter a hectare in June and 180 in July, under half its monthly mean, against 657 in January, and its low phase runs from May to August.",
         "sources": [
-          "cullen2008pasture",
-          "teagasc2021grassgrow",
-          "mdc2026coolseason"
+          "diea2026anuariouy",
+          "ipa2011sierrasesteuy",
+          "mgap2018comunidad4uy"
         ]
       },
       {
-        "text": "The lone star tick, Missouri's most common, can cause alpha-gal syndrome, a delayed allergy to mammal meat and, for some, dairy, so eggs, pulses and nuts should be able to stand in for milk and meat.",
+        "text": "Uruguayans ate 50.2 kg of beef each in 2025, yet the health ministry's dietary guide asks for a wide variety of plant foods with some animal foods, and names beans, lentils and peas among its basic foods.",
         "sources": [
-          "kcur2025alphagal"
+          "inac2026consumouy",
+          "msp2021guiaalimentariauy"
         ]
       }
     ],
     "alternative": {
-      "text": "A diet with more meat, grazed on ground that grows grass but not crops. It uses rough ground well, but in the Ozarks alpha-gal syndrome makes mammal meat and dairy a risky staple.",
+      "text": "A diet with more meat, grazed on the native grass as Uruguay eats. It uses ground that grows grass but not crops, but the open grassland on the hills' shallow soils grows only 1,711 kg of grass a hectare a year, so the meat would take far more of the parcel, the land the plant diet saves.",
       "sources": [
-        "kcur2025alphagal"
+        "gallego2017sierrasuy",
+        "peters2016carrying"
       ]
     },
-    "would_change": "A parcel with deep, prime soils would carry more of the grain itself and lean less on the pantry.",
-    "changed": "Winter feeding is now counted from the months too cold for pasture to grow, instead of from frost-free months, which had given the Ozarks a subarctic winter; Ozark nut trees and alpha-gal are in the write-up.",
+    "would_change": "A parcel with deep soils and water to irrigate would carry more of the grain itself; the parcel's own grass record showing a longer winter gap would raise the hay.",
+    "changed": "Argued now for Lavalleja: olives and pecans for the oil and nuts, water for the garden through the summer droughts under a DINAGUA right of use, and hay in the two months the hills' summer grasses rest, which the model's 60 days already cover.",
     "link": {
       "href": "/research/village",
       "label": "Food in the village design"
+    },
+    "by_country": {
+      "US": {
+        "place": "the Missouri Ozarks",
+        "recommendation": "A mostly plant diet grown on the parcel, with a year's pantry behind it. In the Ozarks the nuts can be the region's own, grain and pulses take the best bottom ground, and the animals graze stockpiled fescue into the winter.",
+        "verdict": "refined",
+        "reviewed": "2026-11-30",
+        "why": [
+          {
+            "text": "The University of Missouri's agroforestry centre grows and improves chestnuts, black walnuts, pecans and hazelnuts for a regional nut industry.",
+            "sources": [
+              "mu2025nuts"
+            ]
+          },
+          {
+            "text": "In Missouri hay carries stock for about a hundred days, not most of the year: a University of Missouri example feeds it from January 1 to April 10, after grazing stockpiled tall fescue through December.",
+            "sources": [
+              "mu2024winterfeeding",
+              "mu2024stockpile"
+            ]
+          },
+          {
+            "text": "Cool-season pasture barely grows below about 5 C: a pasture growth model tested in Australia and New Zealand sets its minimum there, and Irish and Missouri guidance put the start of growth at a soil temperature of about 4 to 5 C.",
+            "sources": [
+              "cullen2008pasture",
+              "teagasc2021grassgrow",
+              "mdc2026coolseason"
+            ]
+          },
+          {
+            "text": "The lone star tick, Missouri's most common, can cause alpha-gal syndrome, a delayed allergy to mammal meat and, for some, dairy, so eggs, pulses and nuts should be able to stand in for milk and meat.",
+            "sources": [
+              "kcur2025alphagal"
+            ]
+          }
+        ],
+        "alternative": {
+          "text": "A diet with more meat, grazed on ground that grows grass but not crops. It uses rough ground well, but in the Ozarks alpha-gal syndrome makes mammal meat and dairy a risky staple.",
+          "sources": [
+            "kcur2025alphagal"
+          ]
+        },
+        "would_change": "A parcel with deep, prime soils would carry more of the grain itself and lean less on the pantry.",
+        "changed": "Winter feeding is now counted from the months too cold for pasture to grow, instead of from frost-free months, which had given the Ozarks a subarctic winter; Ozark nut trees and alpha-gal are in the write-up."
+      }
     }
   }
 ]

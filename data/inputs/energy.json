@@ -1063,6 +1063,19 @@
     "date": "2026-11"
   },
   {
+    "id": "minisplit_heating_cop",
+    "value": 2.34,
+    "low": null,
+    "high": null,
+    "unit": "kWh heat/kWh electricity",
+    "kind": "estimate",
+    "note": "The seasonal heating efficiency of the homes' small heat pumps, where they heat the homes (systems-heat: Uruguay). Fixr's guide gives HSPF 8 or better for ENERGY STAR ductless units; HSPF is Btu of heat per Wh of electricity over a heating season, so 8 / 3.412 Btu per Wh = 2.34. HSPF is rated over a United States heating season colder than Lavalleja's, where the outdoor air is warmer and a heat pump does better, so this errs toward a larger array.",
+    "sources": [
+      "fixr2026ductless"
+    ],
+    "date": "2026-11"
+  },
+  {
     "id": "chimney_stove_installed_usd",
     "value": 2080,
     "low": 1365,
