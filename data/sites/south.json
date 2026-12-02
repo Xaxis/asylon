@@ -2068,7 +2068,7 @@
     "hospital": {
       "value": 1.2,
       "unit": "km",
-      "note": "Hospital Departamental de Lavalleja 'Dr. Alfredo Vidal y Fuentes' (ASSE), Avda. Varela 1185, Minas, measured to the OSM geocode of the avenue (-34.3683, -55.2271), not the building; ASSE inaugurated renovations of its surgical block (block quirúrgico) on 2024-11-19. Whether it has an ICU was not found. The private Sanatorio CAMDEL is 0.7 km (OSM). Hospital de Maldonado (ASSE) is 64.6 km.",
+      "note": "Hospital Departamental de Lavalleja 'Dr. Alfredo Vidal y Fuentes' (ASSE), Avda. Varela 1185, Minas, measured to the OSM geocode of the avenue (-34.3683, -55.2271), not the building; ASSE inaugurated renovations of its surgical block (block quirúrgico) on 2024-11-19. It has an adult intensive care unit (CTI), enlarged in January 2021 from 8 beds to 12 [@asse2021ctiminasuy]. The private Sanatorio CAMDEL is 0.7 km (OSM) and lists adult and paediatric intensive care as of 2026-04 [@camdel2026coberturauy]. Hospital de Maldonado (ASSE) is 64.6 km.",
       "sources": [
         "asse2025hospitallavallejauy",
         "presidencia2024hospitalminasuy",

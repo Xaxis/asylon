@@ -308,6 +308,16 @@ try {
   const choice = await call("get_choice", {});
   check(!choice.error && typeof choice.data?.rule === "string", "get_choice gives the rule");
   check(choice.text === JSON.stringify(choice.data), "the text content is the same JSON");
+  // In Uruguay the homes share one planted filter, so no septic home-site rule applies there.
+  const standing = (r: string) =>
+    call("plan_village", { region: r, people: 30 }).then(
+      (x) => (x.data?.regional_inputs_standing_in ?? []) as string[],
+    );
+  const uy = await standing("uy-sierras");
+  check(
+    !uy.some((b) => b.startsWith("septic_site_")) && uy.includes("well_casing_ft"),
+    `plan_village names no septic rule as standing in for Uruguay: ${uy.join(", ")}`,
+  );
   const point = await call("model_point", { lat: -34.4, lon: -55.2, country: "UY" });
   const computed = (point.data?.computed ?? []) as { id: string; score: number }[];
   const missing = (point.data?.missing ?? []) as { id: string }[];

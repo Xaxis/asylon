@@ -5,7 +5,7 @@
  * named by display name and id, and the audit log's addresses are masked.
  */
 import "server-only";
-import { type InputMap, POINT_SOURCES, plan, REGIONAL_INPUTS } from "@asylon/model";
+import { type InputMap, POINT_SOURCES, plan, regionalInputsFor } from "@asylon/model";
 import { choice } from "@/lib/choice";
 import { siteData } from "@/lib/location";
 import type { InputOf, ToolName } from "@/lib/mcp-tools";
@@ -528,7 +528,7 @@ export const HANDLERS: Handlers = {
       })),
       unpriced: p.unpriced,
       drivers: p.drivers,
-      regional_inputs_standing_in: REGIONAL_INPUTS.filter((b) => !climate.regional?.[b]),
+      regional_inputs_standing_in: regionalInputsFor(climate).filter((b) => !climate.regional?.[b]),
       link: `${c.origin}/village`,
     };
   },
