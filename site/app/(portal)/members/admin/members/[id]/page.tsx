@@ -31,13 +31,15 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
   const r = await memberRecord(id);
   if (!r) notFound();
   const m = r.member;
-  const limits = await limitsOf(m.email);
+  // A member who joined with orangecheck and gave no address has no sign-in limits to clear.
+  const limits = m.email ? await limitsOf(m.email) : [];
   const self = m.id === admin.memberId;
-  const steward = isSettingsSteward(m.email)
-    ? "By the site's settings"
-    : r.appointedAt
-      ? `Appointed ${day.format(r.appointedAt)}`
-      : "No";
+  const steward =
+    m.email && isSettingsSteward(m.email)
+      ? "By the site's settings"
+      : r.appointedAt
+        ? `Appointed ${day.format(r.appointedAt)}`
+        : "No";
 
   return (
     <>
@@ -45,7 +47,8 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
         <p className="label">Admin: member</p>
         <h1>{m.display_name || "No name yet"}</h1>
         <p className={`lede ${styles.wrapAny}`}>
-          {m.email} · {stageOf(m.stage).label} · joined {day.format(m.created_at)}
+          {m.email ?? `orangecheck only, ${m.did_oc ?? "no did:oc"}`} · {stageOf(m.stage).label} ·
+          joined {day.format(m.created_at)}
         </p>
       </header>
 
@@ -216,23 +219,25 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
           </ActionForm>
         )}
 
-        <ActionForm
-          action={clearLimits}
-          submit="Clear sign-in limits"
-          busy="Clearing…"
-          quiet
-          className="panel stack"
-        >
-          <h2>Sign-in limits</h2>
-          <p style={{ margin: 0 }}>
-            {limits.length
-              ? `${limits.length} limit${limits.length === 1 ? "" : "s"} counting against this address now, the last ending ${when.format(
-                  limits.reduce((a, b) => (a.reset_at > b.reset_at ? a : b)).reset_at,
-                )} UTC.`
-              : "Nothing is counting against this address now."}
-          </p>
-          <input type="hidden" name="email" value={m.email} />
-        </ActionForm>
+        {m.email ? (
+          <ActionForm
+            action={clearLimits}
+            submit="Clear sign-in limits"
+            busy="Clearing…"
+            quiet
+            className="panel stack"
+          >
+            <h2>Sign-in limits</h2>
+            <p style={{ margin: 0 }}>
+              {limits.length
+                ? `${limits.length} limit${limits.length === 1 ? "" : "s"} counting against this address now, the last ending ${when.format(
+                    limits.reduce((a, b) => (a.reset_at > b.reset_at ? a : b)).reset_at,
+                  )} UTC.`
+                : "Nothing is counting against this address now."}
+            </p>
+            <input type="hidden" name="email" value={m.email} />
+          </ActionForm>
+        ) : null}
       </div>
 
       {self ? null : (
@@ -251,10 +256,17 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
             verify; the content and salt of theirs are erased. It cannot be undone.
           </p>
           <input type="hidden" name="member_id" value={m.id} />
-          <label className="field">
-            <span>Type their email address to confirm</span>
-            <input name="confirm" type="email" autoComplete="off" required />
-          </label>
+          {m.email ? (
+            <label className="field">
+              <span>Type their email address to confirm</span>
+              <input name="confirm" type="email" autoComplete="off" required />
+            </label>
+          ) : (
+            <label className="field">
+              <span>They have no email address: type their member id ({m.id}) to confirm</span>
+              <input name="confirm" type="text" autoComplete="off" required />
+            </label>
+          )}
         </ActionForm>
       )}
     </>

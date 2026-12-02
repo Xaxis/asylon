@@ -72,7 +72,7 @@ export async function proveKey(_prev: ActionState, form: FormData): Promise<Acti
     });
   });
   await audit({
-    actor: viewer.email,
+    actor: viewer.actor,
     action: "key.proven",
     detail: { address, network: decoded.network },
   });
@@ -106,7 +106,7 @@ export async function revokeKey(_prev: ActionState, form: FormData): Promise<Act
     return true;
   });
   if (!changed) return failed("That key isn't active.");
-  await audit({ actor: viewer.email, action: "key.revoked", detail: { address } });
+  await audit({ actor: viewer.actor, action: "key.revoked", detail: { address } });
   revalidatePath("/members", "layout");
   return done(
     "Revoked. Signatures made with it before now still stand; it can't sign anything new.",

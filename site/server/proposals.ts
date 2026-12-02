@@ -22,7 +22,8 @@ import { pg } from "./db";
 /** Who is acting: a signed-in member, through the portal or through a token. */
 export interface Actor {
   memberId: string;
-  email: string;
+  /** Who, in the records: the address, or the member id of a member without one. */
+  actor: string;
   steward: boolean;
   admin: boolean;
   /** The access token's name, when the act came through /api/mcp. */
@@ -65,7 +66,7 @@ const isPublic = (s: Status) => PUBLIC_STATUSES.includes(s);
 
 function auditOf(actor: Actor, action: string, detail: Record<string, unknown>) {
   return audit({
-    actor: actor.email,
+    actor: actor.actor,
     action,
     detail: { ...detail, ...(actor.via ? { via: "mcp", token: actor.via } : { via: "portal" }) },
   });

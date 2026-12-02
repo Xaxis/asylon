@@ -51,7 +51,9 @@ export default async function Tokens() {
                       <Link href={`/members/admin/members/${t.member_id}`}>
                         {t.display_name || "No name yet"}
                       </Link>{" "}
-                      <span className={`muted ${styles.wrapAny}`}>{t.email}</span>
+                      <span className={`muted ${styles.wrapAny}`}>
+                        {t.email ?? "orangecheck, no email"}
+                      </span>
                     </p>
                     <p className="muted" style={{ fontSize: "0.9rem" }}>
                       {t.scopes.join(", ")} · made {day.format(t.created_at)} ·{" "}

@@ -188,6 +188,14 @@
       "tests": []
     },
     {
+      "id": "api:POST /api/auth/oc",
+      "kind": "api",
+      "entry": "site/app/api/auth/oc/route.ts",
+      "reach": "POST http://localhost:4610/api/auth/oc",
+      "area": "auth",
+      "tests": []
+    },
+    {
       "id": "api:POST /api/auth/signout",
       "kind": "api",
       "entry": "site/app/api/auth/signout/route.ts",
@@ -292,6 +300,22 @@
       "entry": "scripts/targets/build.py",
       "reach": "python3 scripts/targets/build.py",
       "area": "data-pipeline",
+      "tests": []
+    },
+    {
+      "id": "cli:oc-backfill",
+      "kind": "cli",
+      "entry": "site/scripts/oc-backfill.ts",
+      "reach": "pnpm --filter @asylon/site oc-backfill [-- --send]",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "cli:orangecheck-e2e",
+      "kind": "cli",
+      "entry": "tools/site/orangecheck.ts",
+      "reach": "node --env-file=.env tools/site/orangecheck.ts (local DATABASE_URL, server on the test stack)",
+      "area": "members",
       "tests": []
     },
     {
@@ -736,7 +760,9 @@
       "entry": "site/app/(portal)/signin/page.tsx",
       "reach": "http://localhost:4610/signin",
       "area": "signin",
-      "tests": []
+      "tests": [
+        "site/test/oc-exchange.test.ts"
+      ]
     },
     {
       "id": "page:/summary",

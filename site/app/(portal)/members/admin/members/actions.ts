@@ -14,25 +14,26 @@ import { revokeAllTokens } from "@/server/tokens";
 
 const plural = (x: number, one: string) => `${x} ${one}${x === 1 ? "" : "s"}`;
 
-async function emailOf(memberId: string): Promise<string | undefined> {
+/** The member's address, null when they joined with orangecheck and gave none. */
+async function found(memberId: string): Promise<{ email: string | null } | undefined> {
   const [m] = await pg()<
-    { email: string }[]
+    { email: string | null }[]
   >`select email from asylon.members where id = ${memberId}`;
-  return m?.email;
+  return m;
 }
 
 /** Signs a member out everywhere, as when a device is lost. */
 export async function endSessions(_prev: ActionState, form: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
   const memberId = String(form.get("member_id") ?? "");
-  if (!(await emailOf(memberId))) return failed("There is no such member.");
+  if (!(await found(memberId))) return failed("There is no such member.");
   if (memberId === admin.memberId) return failed("That's you. Use your Account page instead.");
   if (form.get("confirm") !== "on") return failed("Confirm that you are signing them out.");
   const count = await endAllSessions(memberId);
   // Signing out everywhere ends their access tokens too.
   const tokens = await revokeAllTokens(memberId);
   await audit({
-    actor: admin.email,
+    actor: admin.actor,
     action: "admin.sessions_ended",
     detail: { memberId, count, tokens },
   });
@@ -57,7 +58,7 @@ export async function clearLimits(_prev: ActionState, form: FormData): Promise<A
   if (!email) return failed("That doesn't look like an email address.");
   const count = await clearLimitsOf(email);
   await audit({
-    actor: admin.email,
+    actor: admin.actor,
     action: "admin.limits_cleared",
     detail: { email: maskEmail(email), count },
   });
@@ -71,22 +72,24 @@ export async function clearLimits(_prev: ActionState, form: FormData): Promise<A
 
 /**
  * Deletes a member's account for them, exactly as the Account page does it for themselves
- * (eraseMember), behind their address typed out in full.
+ * (eraseMember), behind their address typed out in full (their member id when they have none).
  */
 export async function erase(_prev: ActionState, form: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
   const memberId = String(form.get("member_id") ?? "");
-  const email = await emailOf(memberId);
-  if (!email) return failed("There is no such member.");
+  const m = await found(memberId);
+  if (!m) return failed("There is no such member.");
   if (memberId === admin.memberId) return failed("That's you. Use your Account page instead.");
-  if (
-    String(form.get("confirm") ?? "")
-      .trim()
-      .toLowerCase() !== email
-  )
-    return failed("Type the member's email address exactly to confirm.");
+  // A member with no address (they joined with orangecheck) is confirmed by their member id.
+  const typed = String(form.get("confirm") ?? "").trim();
+  if (m.email ? typed.toLowerCase() !== m.email : typed !== memberId)
+    return failed(
+      m.email
+        ? "Type the member's email address exactly to confirm."
+        : "Type the member's id exactly to confirm.",
+    );
   await eraseMember(memberId);
-  await audit({ actor: admin.email, action: "admin.member_erased", detail: { memberId } });
+  await audit({ actor: admin.actor, action: "admin.member_erased", detail: { memberId } });
   revalidatePath("/members", "layout");
   redirect("/members/admin/members?erased=1");
 }

@@ -22,7 +22,7 @@ export default async function Stewards() {
     pg()<
       {
         id: string;
-        email: string;
+        email: string | null;
         display_name: string;
         stage: string;
         created_at: Date;
@@ -106,7 +106,7 @@ export default async function Stewards() {
                     <strong>{m.display_name || "No name yet"}</strong>
                     <br />
                     <span className="muted" style={{ fontSize: "0.85rem" }}>
-                      {m.email}
+                      {m.email ?? "orangecheck, no email"}
                       {m.home_region ? ` · ${m.home_region}` : ""}
                     </span>
                   </td>

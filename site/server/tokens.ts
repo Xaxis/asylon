@@ -66,7 +66,7 @@ export async function listTokens(memberId: string): Promise<TokenRow[]> {
 
 export interface AdminTokenRow extends TokenRow {
   display_name: string;
-  email: string;
+  email: string | null;
 }
 
 /** Every token, for the admin: whose it is, its name, scopes and last use. */
@@ -108,7 +108,7 @@ export interface TokenCaller {
   tokenId: string;
   tokenName: string;
   memberId: string;
-  email: string;
+  email: string | null;
   displayName: string;
   steward: boolean;
   admin: boolean;
@@ -123,14 +123,14 @@ const TOUCH_EVERY_MS = 60_000;
 /** The caller behind a token, or undefined when it is unknown, revoked or expired. */
 export async function findToken(token: string): Promise<TokenCaller | undefined> {
   if (!looksLikeToken(token)) return undefined;
-  const [row] = await pg()<(TokenRow & { email: string; display_name: string })[]>`
+  const [row] = await pg()<(TokenRow & { email: string | null; display_name: string })[]>`
     select t.id, t.member_id, t.name, t.scopes, t.created_at, t.last_used_at, t.expires_at,
            t.revoked_at, t.revoked_why, m.email, m.display_name
       from asylon.access_tokens t join asylon.members m on m.id = t.member_id
      where t.token_hash = ${hashToken(token)}`;
   if (!row || !isLive(row)) return undefined;
-  const steward = await isSteward(row.email);
-  const admin = isAdmin(row.email);
+  const steward = row.email !== null && (await isSteward(row.email));
+  const admin = row.email !== null && isAdmin(row.email);
   if (!row.last_used_at || Date.now() - row.last_used_at.getTime() > TOUCH_EVERY_MS)
     await pg()`update asylon.access_tokens set last_used_at = now() where id = ${row.id}`;
   return {

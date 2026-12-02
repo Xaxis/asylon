@@ -45,7 +45,8 @@ import type { Sql } from "./sql";
 /** Who is acting: the viewer's identity and roles. */
 export interface Actor {
   memberId: string;
-  email: string;
+  /** Who, in the records: the address, or the member id of a member without one. */
+  actor: string;
   steward: boolean;
   admin: boolean;
   /** The access token's name, when the act came through /api/mcp. */
@@ -205,12 +206,12 @@ export async function submit(a: Actor, answers: Answers): Promise<Result> {
     await tx`insert into asylon.applications (id, member_id, from_stage, stage, answers)
              values (${id}, ${m.id}, ${m.stage}, ${check.to}, ${tx.json(stored)})`;
     await tx`insert into asylon.application_events (application_id, actor, role, kind, answers)
-             values (${id}, ${a.email}, 'applicant', 'submitted', ${tx.json(stored)})`;
+             values (${id}, ${a.actor}, 'applicant', 'submitted', ${tx.json(stored)})`;
     return { ok: true, message: "", id, to: check.to };
   });
   if (!out.ok) return out;
   await audit({
-    actor: a.email,
+    actor: a.actor,
     action: "application.submitted",
     detail: { applicationId: out.id, stage: out.to },
   });
@@ -256,13 +257,13 @@ export async function reconsider(a: Actor, id: string, why: string): Promise<Res
              values (${fresh}, ${m.id}, ${row.from_stage}, ${row.stage},
                      ${tx.json(row.answers as StoredAnswers)}, ${id})`;
     await tx`insert into asylon.application_events (application_id, actor, role, kind, message, answers)
-             values (${fresh}, ${a.email}, 'applicant', 'submitted', ${why},
+             values (${fresh}, ${a.actor}, 'applicant', 'submitted', ${why},
                      ${tx.json(row.answers as StoredAnswers)})`;
     return { ok: true, message: "", id: fresh, to: row.stage };
   });
   if (!out.ok) return out;
   await audit({
-    actor: a.email,
+    actor: a.actor,
     action: "application.reconsider",
     detail: { applicationId: out.id, reconsiders: id, stage: out.to },
   });
@@ -297,11 +298,11 @@ export async function answer(
                 set status = ${l.to}, answers = ${tx.json(stored)}, updated_at = now()
               where id = ${id}`;
     await tx`insert into asylon.application_events (application_id, actor, role, kind, message, answers)
-             values (${id}, ${a.email}, 'applicant', 'answered', ${reply}, ${tx.json(stored)})`;
+             values (${id}, ${a.actor}, 'applicant', 'answered', ${reply}, ${tx.json(stored)})`;
     return { ok: true, message: "Sent. Your application is with the stewards again." };
   });
   if (out.ok)
-    await audit({ actor: a.email, action: "application.answered", detail: { applicationId: id } });
+    await audit({ actor: a.actor, action: "application.answered", detail: { applicationId: id } });
   return out;
 }
 
@@ -312,11 +313,11 @@ export async function withdraw(a: Actor, id: string): Promise<Result> {
     if (!l.ok) return l;
     await tx`update asylon.applications set status = ${l.to}, updated_at = now() where id = ${id}`;
     await tx`insert into asylon.application_events (application_id, actor, role, kind)
-             values (${id}, ${a.email}, 'applicant', 'withdrawn')`;
+             values (${id}, ${a.actor}, 'applicant', 'withdrawn')`;
     return { ok: true, message: "Withdrawn. You can apply again whenever you are ready." };
   });
   if (out.ok)
-    await audit({ actor: a.email, action: "application.withdrawn", detail: { applicationId: id } });
+    await audit({ actor: a.actor, action: "application.withdrawn", detail: { applicationId: id } });
   return out;
 }
 
@@ -355,7 +356,7 @@ export async function decide(
             ok: false,
             message: `They have moved to ${stageOf(m.stage).label.toLowerCase()} since they applied. Decline this application, naming why, or ask them to withdraw it.`,
           };
-        await moveStage(tx, m.id, l.row.stage, a.email, d.note, d.criterion);
+        await moveStage(tx, m.id, l.row.stage, a.actor, d.note, d.criterion);
       }
       let decidedAt: Date | null = null;
       if (d.move === "ask")
@@ -364,13 +365,13 @@ export async function decide(
         const [u] = await tx<{ decided_at: Date }[]>`
           update asylon.applications
              set status = ${l.to}, updated_at = now(), decided_at = now(),
-                 decided_by = ${a.email}, criterion = ${criterion}, decision_note = ${d.note}
+                 decided_by = ${a.actor}, criterion = ${criterion}, decision_note = ${d.note}
            where id = ${id}
        returning decided_at`;
         decidedAt = u?.decided_at ?? null;
       }
       await tx`insert into asylon.application_events (application_id, actor, role, kind, message)
-               values (${id}, ${a.email}, ${roleOf(a, false)}, ${KIND[d.move]}, ${d.note})`;
+               values (${id}, ${a.actor}, ${roleOf(a, false)}, ${KIND[d.move]}, ${d.note})`;
       // A reconsidering's wait runs from the decline it asked about (canApply).
       const [first] = l.row.reconsiders
         ? await tx<{ decided_at: Date | null }[]>`
@@ -389,13 +390,13 @@ export async function decide(
   const { member, app } = out;
   const criterion = d.move === "ask" ? null : d.criterion;
   await audit({
-    actor: a.email,
+    actor: a.actor,
     action: `application.${KIND[d.move]}`,
     detail: { applicationId: id, memberId: member.id, stage: app.stage, criterion, ...through(a) },
   });
   if (d.move === "approve")
     await audit({
-      actor: a.email,
+      actor: a.actor,
       action: "member.stage",
       detail: {
         memberId: member.id,
@@ -406,11 +407,19 @@ export async function decide(
         ...through(a),
       },
     });
-  let mail: Mailed = "sent";
+  let mail: Mailed = member.email === null ? "no_address" : "sent";
   try {
-    await sendMail(
-      decisionMail(member, app, d, `${id}-${KIND[d.move]}-${Date.now()}`, out.coolsFrom),
-    );
+    if (member.email !== null) {
+      await sendMail(
+        decisionMail(
+          { ...member, email: member.email },
+          app,
+          d,
+          `${id}-${KIND[d.move]}-${Date.now()}`,
+          out.coolsFrom,
+        ),
+      );
+    }
   } catch (e) {
     mail = e instanceof MailNotConfigured ? "unconfigured" : "failed";
     if (mail === "failed") console.error("application mail failed", id, (e as Error).message);
@@ -418,8 +427,8 @@ export async function decide(
   return { ok: true, message: saidOf(app.status, app.stage, member.display_name, mail), mail };
 }
 
-export type Mailed = "sent" | "unconfigured" | "failed";
-export const MAILED: readonly Mailed[] = ["sent", "unconfigured", "failed"];
+export type Mailed = "sent" | "unconfigured" | "failed" | "no_address";
+export const MAILED: readonly Mailed[] = ["sent", "unconfigured", "failed", "no_address"];
 
 /** What a decision did, in words, for the steward who made it. */
 export function saidOf(status: Status, stage: Stage, name: string, mail: Mailed): string {
@@ -435,6 +444,8 @@ export function saidOf(status: Status, stage: Stage, name: string, mail: Mailed)
     sent: "They have been emailed.",
     unconfigured: "Email isn't configured, so nothing was sent.",
     failed: "The email to them failed; tell them another way.",
+    no_address:
+      "They joined with orangecheck and gave no email address, so they read it on their home page.",
   }[mail];
   return `${done} ${sent}`;
 }
@@ -450,7 +461,7 @@ export async function saidFor(id: string, mail: Mailed): Promise<string | null> 
 
 /** The email an applicant gets for each decision: what was decided, and where to go next. */
 export function decisionMail(
-  m: Pick<Member, "email" | "display_name">,
+  m: Pick<Member, "display_name"> & { email: string },
   app: Pick<Application, "stage" | "decided_at" | "reconsiders">,
   d: Decision,
   key: string,
@@ -606,10 +617,10 @@ export async function recordMark(
   if (!m) return { ok: false, message: "There is no such member." };
   const added = await pg()`
     insert into asylon.member_marks (member_id, mark, by_email, note)
-    values (${memberId}, ${mark}, ${a.email}, ${note})
+    values (${memberId}, ${mark}, ${a.actor}, ${note})
     on conflict (member_id, mark) do nothing`;
   if (added.count === 0) return { ok: false, message: `${known.title}: already recorded.` };
-  await audit({ actor: a.email, action: "member.mark_recorded", detail: { memberId, mark } });
+  await audit({ actor: a.actor, action: "member.mark_recorded", detail: { memberId, mark } });
   await maybePromote(memberId);
   return { ok: true, message: `Recorded: ${known.title}.` };
 }
@@ -619,6 +630,6 @@ export async function clearMark(a: Actor, memberId: string, mark: string): Promi
   const gone = await pg()`
     delete from asylon.member_marks where member_id = ${memberId} and mark = ${mark}`;
   if (gone.count === 0) return { ok: false, message: "That step was not recorded." };
-  await audit({ actor: a.email, action: "member.mark_cleared", detail: { memberId, mark } });
+  await audit({ actor: a.actor, action: "member.mark_cleared", detail: { memberId, mark } });
   return { ok: true, message: "Cleared." };
 }

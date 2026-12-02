@@ -6,6 +6,7 @@ import { DAY_CHOICES, isLive } from "@/lib/tokens";
 import { listSessions } from "@/server/auth/sessions";
 import { requireViewer } from "@/server/auth/viewer";
 import { env } from "@/server/env";
+import { getMember } from "@/server/members";
 import { listTokens } from "@/server/tokens";
 import { deleteAccount, endOne, endOthers, endToken, makeToken } from "./actions";
 import { TokenForm } from "./TokenForm";
@@ -42,10 +43,12 @@ function browser(ua: string | null): string {
 
 export default async function Account() {
   const viewer = await requireViewer();
-  const [sessions, tokens] = await Promise.all([
+  const [sessions, tokens, member] = await Promise.all([
     listSessions(viewer.memberId),
     listTokens(viewer.memberId),
+    getMember(viewer.memberId),
   ]);
+  const did = member.did_oc_from === "signin" ? member.did_oc : null;
   const liveTokens = tokens.filter((t) => isLive(t)).length;
   const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
   return (
@@ -53,7 +56,15 @@ export default async function Account() {
       <header>
         <p className="label">Account</p>
         <h1>Your account</h1>
-        <p className="lede">Signed in as {viewer.email}.</p>
+        {viewer.email ? (
+          <p className="lede">Signed in as {viewer.email}.</p>
+        ) : (
+          <p className="lede">
+            Signed in with orangecheck, as <code style={{ overflowWrap: "anywhere" }}>{did}</code>.
+            You gave no email address, so Asylon sends you no mail: decisions and notices wait for
+            you here.
+          </p>
+        )}
       </header>
 
       <section className="panel stack" aria-labelledby="sessions">
@@ -178,10 +189,17 @@ export default async function Account() {
           receipts.
         </p>
         <ActionForm action={deleteAccount} submit="Delete my account" busy="Deleting…" quiet>
-          <label className="field">
-            <span>Type your email address to confirm</span>
-            <input name="confirm" type="email" autoComplete="off" required />
-          </label>
+          {viewer.email ? (
+            <label className="field">
+              <span>Type your email address to confirm</span>
+              <input name="confirm" type="email" autoComplete="off" required />
+            </label>
+          ) : (
+            <label className="field">
+              <span>Type the word delete to confirm</span>
+              <input name="confirm" type="text" autoComplete="off" required />
+            </label>
+          )}
         </ActionForm>
       </section>
     </>

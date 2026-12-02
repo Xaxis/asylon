@@ -7,11 +7,16 @@ import { audit } from "./audit";
 import { endAllSessions } from "./auth/sessions";
 import { pg } from "./db";
 import { appendEntry } from "./ledger";
+import { forgetErased } from "./oc/site";
 import type { Sql } from "./sql";
 
 export interface Member {
   id: string;
-  email: string;
+  /** Null for a member who joined with orangecheck and has not added an address. */
+  email: string | null;
+  /** Their orangecheck id: made for them through Connect, or their own from signing in with it. */
+  did_oc: string | null;
+  did_oc_from: "connect" | "signin" | null;
   created_at: Date;
   display_name: string;
   stage: Stage;
@@ -149,7 +154,9 @@ export async function maybePromote(memberId: string): Promise<boolean> {
  * sessions and access tokens go now, and so do the places they proposed that never went public
  * (the trigger in migration 0008; a featured place stays, never naming its proposer). Ledger entries keep their leaf hash, so receipts of others in the same batch
  * still verify, but lose their record and salt: nothing about the member can be recovered from
- * them. A member deletes their own account from the Account page; the admin can do it for them.
+ * them. The orangecheck identity made for them through Connect is deleted too (oc/provision.ts);
+ * an orangecheck account of their own is theirs and is left alone. A member deletes their own
+ * account from the Account page; the admin can do it for them.
  */
 export async function eraseMember(memberId: string): Promise<void> {
   await pg().begin(async (tx) => {
@@ -158,4 +165,5 @@ export async function eraseMember(memberId: string): Promise<void> {
     await tx`delete from asylon.members where id = ${memberId}`;
   });
   await endAllSessions(memberId);
+  forgetErased(memberId);
 }

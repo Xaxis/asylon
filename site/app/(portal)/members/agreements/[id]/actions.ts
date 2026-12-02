@@ -103,7 +103,7 @@ export async function signDocument(_prev: ActionState, form: FormData): Promise<
     throw e;
   }
   await audit({
-    actor: viewer.email,
+    actor: viewer.actor,
     action: "agreement.signed",
     detail: { doc: doc.id, version: doc.version, key: Boolean(address) },
   });

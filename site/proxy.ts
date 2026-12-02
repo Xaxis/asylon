@@ -12,7 +12,7 @@ import { sha256 } from "./server/crypto";
 
 const OPEN: RegExp[] = [
   /^\/signin$/,
-  /^\/api\/auth\/(code|verify|signout)$/,
+  /^\/api\/auth\/(code|verify|signout|oc)$/,
   /^\/api\/cron\//,
   /^\/api\/ledger(\/.*)?$/,
   /^\/api\/health$/,
@@ -22,23 +22,30 @@ const OPEN: RegExp[] = [
 
 // Live sessions seen recently, so most requests skip the database. Short enough that an ended
 // session dies within half a minute; pages and actions check again on their own.
-const recent = new Map<string, number>();
+const recent = new Map<string, { until: number; readOnly: boolean }>();
 const FRESH_MS = 30_000;
 
-async function live(token: string | undefined): Promise<boolean> {
-  if (!token) return false;
+/**
+ * Whether the cookie is a live session, and whether it may only read: a session that began with
+ * orangecheck while orangecheck cannot confirm it is still live (server/oc/ended.ts).
+ */
+async function live(token: string | undefined): Promise<{ readOnly: boolean } | undefined> {
+  if (!token) return undefined;
   const key = sha256(token);
-  const until = recent.get(key);
-  if (until && until > Date.now()) return true;
+  const seen = recent.get(key);
+  if (seen && seen.until > Date.now()) return seen;
   const found = await findSession(token);
   if (!found) {
     recent.delete(key);
-    return false;
+    return undefined;
   }
   if (recent.size > 500) recent.clear();
-  recent.set(key, Date.now() + FRESH_MS);
-  return true;
+  const entry = { until: Date.now() + FRESH_MS, readOnly: found.session.readOnly };
+  recent.set(key, entry);
+  return entry;
 }
+
+const READS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 /** `https` is false only when PUBLIC_ORIGIN is plain http (a production build checked locally). */
 export function contentSecurityPolicy(nonce: string, dev: boolean, https = true): string {
@@ -74,7 +81,18 @@ export async function proxy(req: NextRequest) {
   }
 
   const open = OPEN.some((re) => re.test(pathname));
-  if (!open && !(await live(req.cookies.get(COOKIE)?.value))) {
+  const session = open ? undefined : await live(req.cookies.get(COOKIE)?.value);
+  if (session?.readOnly && !READS.has(req.method)) {
+    return NextResponse.json(
+      {
+        error: "revocations_unavailable",
+        message:
+          "orangecheck can't confirm your sign-in just now, so changes are paused. Try again in a few minutes.",
+      },
+      { status: 503, headers: { "cache-control": "no-store", "retry-after": "120" } },
+    );
+  }
+  if (!open && !session) {
     const isPage =
       req.method === "GET" && !pathname.startsWith("/api/") && !req.headers.has("next-action");
     if (isPage) {

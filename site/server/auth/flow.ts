@@ -13,6 +13,7 @@
 import { audit } from "../audit";
 import { randomToken, sha256 } from "../crypto";
 import { env } from "../env";
+import { provisionNewMember } from "../oc/site";
 import {
   askerCookie,
   askerOf,
@@ -180,6 +181,8 @@ export async function verifyCode(req: Request): Promise<Response> {
   }
 
   const member = await memberFor(email);
+  // Their orangecheck identity is made after this answer, so sign-in never waits on it.
+  if (member.created) provisionNewMember(member.id);
   const { token, session } = await createSession(member.id, email, {
     userAgent: browserName(req.headers.get("user-agent")),
     ipPrefix: ip,

@@ -66,7 +66,7 @@ export async function addPledge(_prev: ActionState, form: FormData): Promise<Act
       },
     });
   });
-  await audit({ actor: viewer.email, action: "pledge.added", detail: { kind, unit } });
+  await audit({ actor: viewer.actor, action: "pledge.added", detail: { kind, unit } });
   revalidatePath("/members", "layout");
   return done("Recorded. It binds no one and you can withdraw it at any time.");
 }
@@ -93,7 +93,7 @@ export async function withdrawPledge(_prev: ActionState, form: FormData): Promis
     return true;
   });
   if (!ok) return failed("That pledge isn't active.");
-  await audit({ actor: viewer.email, action: "pledge.withdrawn" });
+  await audit({ actor: viewer.actor, action: "pledge.withdrawn" });
   revalidatePath("/members", "layout");
   return done("Withdrawn.");
 }

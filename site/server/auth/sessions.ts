@@ -5,6 +5,7 @@
  */
 import { randomId, randomToken, sha256 } from "../crypto";
 import { pg } from "../db";
+import { endedStatus, type Handle, sessionCheck } from "../oc/ended";
 
 export const COOKIE = "__Host-asylon_session";
 export const IDLE_SEC = 14 * 24 * 3600;
@@ -17,25 +18,36 @@ const TOKEN = /^[A-Za-z0-9_-]{43}$/;
 export interface Session {
   id: string;
   memberId: string;
-  email: string;
+  /** Null for a member who joined with orangecheck and has not added an address. */
+  email: string | null;
   createdAt: Date;
   seenAt: Date;
   idleUntil: Date;
   endsAt: Date;
   userAgent: string | null;
   ipPrefix: string | null;
+  /** The orangecheck token's revocation handle, for a session that began with orangecheck. */
+  oc: Handle | null;
+  /**
+   * orangecheck could not confirm the session is still live (its list is unreachable or stale):
+   * pages still read, but changes are refused until it can (proxy.ts).
+   */
+  readOnly: boolean;
 }
 
 interface Row {
   id: string;
   member_id: string;
-  email: string;
+  email: string | null;
   created_at: Date;
   seen_at: Date;
   idle_until: Date;
   ends_at: Date;
   user_agent: string | null;
   ip_prefix: string | null;
+  oc_rh: string | null;
+  oc_aud: string | null;
+  oc_iat: number | null;
 }
 
 const fromRow = (r: Row): Session => ({
@@ -48,6 +60,8 @@ const fromRow = (r: Row): Session => ({
   endsAt: r.ends_at,
   userAgent: r.user_agent,
   ipPrefix: r.ip_prefix,
+  oc: r.oc_rh ? { rh: r.oc_rh, aud: r.oc_aud, iat: r.oc_iat } : null,
+  readOnly: false,
 });
 
 /** The member for an address, created on its first verified sign-in. */
@@ -60,24 +74,68 @@ export async function memberFor(email: string): Promise<{ id: string; created: b
   return row;
 }
 
+/**
+ * The member who signs in with their own orangecheck, found by its did:oc, and where that did:oc
+ * came from (a Connect identity never signs in).
+ */
+export async function memberByDid(
+  did: string,
+): Promise<{ id: string; from: "connect" | "signin" } | undefined> {
+  const [row] = await pg()<{ id: string; from: "connect" | "signin" }[]>`
+    select id, did_oc_from as "from" from asylon.members where did_oc = ${did}`;
+  return row;
+}
+
+/**
+ * A new member for someone whose orangecheck matches no member: their did:oc and no email. Two
+ * first sign-ins at once make one member: the second reads the first's row.
+ */
+export async function joinWithDid(did: string): Promise<{ id: string; created: boolean }> {
+  const [made] = await pg()<{ id: string }[]>`
+    insert into asylon.members (id, did_oc, did_oc_from)
+    values (${`m_${randomId(14)}`}, ${did}, 'signin')
+    on conflict (did_oc) do nothing
+    returning id`;
+  if (made) return { id: made.id, created: true };
+  const found = await memberByDid(did);
+  if (found?.from !== "signin") throw new Error("Joining with orangecheck found no member to use.");
+  return { id: found.id, created: false };
+}
+
 export async function createSession(
   memberId: string,
-  email: string,
+  email: string | null,
   meta: { userAgent: string | null; ipPrefix: string },
+  oc: Handle | null = null,
 ): Promise<{ token: string; session: Session }> {
   const token = randomToken(32);
   const now = Date.now();
-  const [row] = await pg()<Row[]>`
-    insert into asylon.sessions (id, token_hash, member_id, email, idle_until, ends_at, user_agent, ip_prefix)
-    values (${`s_${randomToken(9)}`}, ${sha256(token)}, ${memberId}, ${email},
-            ${new Date(now + IDLE_SEC * 1000)}, ${new Date(now + MAX_SEC * 1000)},
-            ${meta.userAgent}, ${meta.ipPrefix})
-    returning *`;
+  const id = `s_${randomToken(9)}`;
+  const idle = new Date(now + IDLE_SEC * 1000);
+  const ends = new Date(now + MAX_SEC * 1000);
+  // An email sign-in names none of migration 0010's columns, so it works with or without them.
+  const [row] = oc
+    ? await pg()<Row[]>`
+        insert into asylon.sessions (id, token_hash, member_id, email, idle_until, ends_at,
+                                     user_agent, ip_prefix, oc_rh, oc_aud, oc_iat)
+        values (${id}, ${sha256(token)}, ${memberId}, ${email}, ${idle}, ${ends},
+                ${meta.userAgent}, ${meta.ipPrefix}, ${oc.rh}, ${oc.aud}, ${oc.iat})
+        returning *`
+    : await pg()<Row[]>`
+        insert into asylon.sessions (id, token_hash, member_id, email, idle_until, ends_at,
+                                     user_agent, ip_prefix)
+        values (${id}, ${sha256(token)}, ${memberId}, ${email}, ${idle}, ${ends},
+                ${meta.userAgent}, ${meta.ipPrefix})
+        returning *`;
   if (!row) throw new Error("Creating a session returned no row.");
   return { token, session: fromRow(row) };
 }
 
-/** The live session behind a cookie token; `touched` when this use renewed it. */
+/**
+ * The live session behind a cookie token; `touched` when this use renewed it. A session that began
+ * with orangecheck is also checked against the sessions its holder ended there (oc/ended.ts): an
+ * ended one is deleted, and one that cannot be confirmed is read-only.
+ */
 export async function findSession(
   token: string | undefined,
 ): Promise<{ session: Session; touched: boolean } | undefined> {
@@ -88,6 +146,14 @@ export async function findSession(
     limit 1`;
   if (!row) return undefined;
   const s = fromRow(row);
+  if (s.oc) {
+    const ended = await endedStatus(sessionCheck(), s.oc);
+    if (ended === "revoked") {
+      await pg()`delete from asylon.sessions where id = ${s.id}`;
+      return undefined;
+    }
+    s.readOnly = ended === "unverified";
+  }
   const now = new Date();
   if (now.getTime() - s.seenAt.getTime() < TOUCH_EVERY_MS) return { session: s, touched: false };
   const idleUntil = new Date(Math.min(now.getTime() + IDLE_SEC * 1000, s.endsAt.getTime()));

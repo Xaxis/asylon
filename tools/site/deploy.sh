@@ -21,7 +21,8 @@
 # A deploy counts only when a production domain proves it:
 #   - / answers 200 with the security headers and this commit's build marker;
 #   - its share card, icons, stylesheet, manifest, robots and sitemap answer with their types;
-#   - a missing page is a 404, /signin answers 200, and /api/health reaches the database;
+#   - a missing page is a 404, /signin answers 200 with Cross-Origin-Opener-Policy
+#     same-origin-allow-popups (orangecheck's sign-in window), and /api/health reaches the database;
 #   - every page is shot at desktop and phone width, light and dark, none scrolls sideways and axe
 #     finds nothing serious (tools/site/shots.ts).
 # The portal's end-to-end test (tools/site/portal.ts) runs against a local server only: it reads
@@ -243,11 +244,14 @@ for domain in "${live[@]}"; do
   echo "  ok  $url/no-such-page (404)"
   checks=$((checks + 1))
 
-  code="$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "$url/signin")"
-  [[ "$code" == 200 ]] || fail "$url/signin returned $code"
+  curl -sS --max-time 30 -D "$work/signin.headers" -o /dev/null "$url/signin" || true
+  grep -qE '^HTTP/[0-9.]+ 200' "$work/signin.headers" || fail "$url/signin: $(head -n 1 "$work/signin.headers")"
+  # orangecheck's sign-in window hands its token back to this page: `same-origin` would cut it off.
+  grep -qi '^cross-origin-opener-policy: same-origin-allow-popups' "$work/signin.headers" ||
+    fail "$url/signin: Cross-Origin-Opener-Policy is not same-origin-allow-popups"
   health="$(curl -sS --max-time 30 "$url/api/health" || true)"
   [[ "$(jq -r '.ok // false' <<<"$health" 2>/dev/null)" == "true" ]] || fail "$url/api/health: ${health:-no answer}"
-  echo "  ok  $url/signin (200) and $url/api/health (the database answers)"
+  echo "  ok  $url/signin (200, opener policy allows the sign-in window) and $url/api/health (the database answers)"
   checks=$((checks + 1))
 
   name="${domain//./-}"
