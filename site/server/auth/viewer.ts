@@ -13,7 +13,13 @@ import { isAdmin, isSteward } from "./stewards";
 
 export interface Viewer {
   memberId: string;
-  email: string;
+  /** Null for a member who joined with orangecheck and has not added an address. */
+  email: string | null;
+  /**
+   * Who did it, in the audit log: the address, or the member id for a member without one. A member
+   * without an address is never a steward or the admin, who are named by address.
+   */
+  actor: string;
   steward: boolean;
   /** The founder (ADMIN_EMAIL), the only one who may open the admin panel. Always a steward too. */
   admin: boolean;
@@ -27,8 +33,9 @@ async function fromToken(token: string | undefined): Promise<Viewer | undefined>
   return {
     memberId: s.memberId,
     email: s.email,
-    steward: await isSteward(s.email),
-    admin: isAdmin(s.email),
+    actor: s.email ?? s.memberId,
+    steward: s.email !== null && (await isSteward(s.email)),
+    admin: s.email !== null && isAdmin(s.email),
     session: s,
   };
 }

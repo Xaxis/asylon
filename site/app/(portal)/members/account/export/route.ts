@@ -44,7 +44,7 @@ export async function GET(req: Request) {
     proposals:
       await pg()`select id, name, lat, lon, country, why, sources, status, public_reason, decided_at, decision_note, region_id, created_at, updated_at from asylon.proposals where proposer_id = ${id} order by created_at`,
     audit_log:
-      await pg()`select at, action, detail from asylon.audit_log where actor = ${viewer.email} order by at`,
+      await pg()`select at, action, detail from asylon.audit_log where actor = ${viewer.actor} order by at`,
   };
   return new Response(`${JSON.stringify(out, null, 2)}\n`, {
     headers: {

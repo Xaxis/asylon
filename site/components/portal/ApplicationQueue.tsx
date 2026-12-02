@@ -77,16 +77,17 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
       className={`panel ${s.item}`}
       aria-labelledby={`app-${app.id}`}
       data-application={app.id}
-      data-member={member.email}
+      data-member={member.email ?? member.id}
     >
       <div className={s.itemHead}>
         <h3 id={`app-${app.id}`}>{member.display_name || "No name yet"}</h3>
         <StatusTag status={app.status} />
       </div>
       <p className={s.meta}>
-        {member.email} · {app.reconsiders ? "asked to reconsider" : "applied"}{" "}
-        {day.format(app.created_at)} to {applyFor(app.stage)}, from{" "}
-        {stageOf(app.from_stage).label.toLowerCase()} · waiting {waited(app.updated_at)} day
+        {member.email ?? "orangecheck, no email"} ·{" "}
+        {app.reconsiders ? "asked to reconsider" : "applied"} {day.format(app.created_at)} to{" "}
+        {applyFor(app.stage)}, from {stageOf(app.from_stage).label.toLowerCase()} · waiting{" "}
+        {waited(app.updated_at)} day
         {waited(app.updated_at) === 1 ? "" : "s"}
       </p>
 

@@ -1,0 +1,160 @@
+// OC Connect over HTTP (site/server/oc/connect.ts), with fetch replaced at the boundary: the exact
+// request (host, path, bearer key, a body of the member id alone, no redirect), the two allowed
+// hosts, the did:oc pattern, and how every answer maps to a result without ever throwing.
+import assert from "node:assert/strict";
+import { afterEach, test } from "node:test";
+import { LIVE_ORIGIN, TEST_ORIGIN } from "../server/oc/config.ts";
+import { connectDelete, connectProvision } from "../server/oc/connect.ts";
+
+const KEY = "occk_test_fake_key_0000000000000000";
+const DID = `did:oc:${"0123456789abcdef".repeat(2)}`;
+const real = globalThis.fetch;
+afterEach(() => {
+  globalThis.fetch = real;
+});
+
+type Seen = { url: string; init: RequestInit };
+
+/** Replaces fetch with one that records each request and answers `status` with `body`. */
+function answer(status: number, body: unknown): Seen[] {
+  const seen: Seen[] = [];
+  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    seen.push({ url: String(url), init: init ?? {} });
+    return new Response(typeof body === "string" ? body : JSON.stringify(body), { status });
+  }) as typeof fetch;
+  return seen;
+}
+
+test("provisioning posts the member id alone, with the key as a bearer, and follows no redirect", async () => {
+  const seen = answer(200, { ok: true, did_oc: DID, is_new: true });
+  const r = await connectProvision({ apiKey: KEY, userId: "m_abc", origin: LIVE_ORIGIN });
+  assert.deepEqual(r, { ok: true, did_oc: DID, is_new: true });
+  assert.equal(seen.length, 1);
+  const [{ url, init }] = seen as [Seen];
+  assert.equal(url, "https://ochk.io/api/connect/provision");
+  assert.equal(init.method, "POST");
+  assert.equal(init.redirect, "error", "a redirect could carry the key elsewhere");
+  const headers = new Headers(init.headers);
+  assert.equal(headers.get("authorization"), `Bearer ${KEY}`);
+  assert.equal(headers.get("content-type"), "application/json");
+  // Nothing about the person: no email, no email_verified, no consent.
+  assert.deepEqual(JSON.parse(String(init.body)), { user_id: "m_abc" });
+  assert.ok(init.signal instanceof AbortSignal, "the request can time out");
+});
+
+test("the test stack is a configured host, and deleting posts the member id alone too", async () => {
+  const seen = answer(200, { ok: true, result: "deleted" });
+  const r = await connectDelete({ apiKey: KEY, userId: "m_abc", origin: TEST_ORIGIN });
+  assert.deepEqual(r, { ok: true, result: "deleted" });
+  assert.equal(seen[0]?.url, "https://oc-www-test.vercel.app/api/connect/delete");
+  assert.equal(seen[0]?.init.redirect, "error");
+  assert.deepEqual(JSON.parse(String(seen[0]?.init.body)), { user_id: "m_abc" });
+});
+
+test("any host but the two allowed is refused before anything is sent", async () => {
+  const seen = answer(200, { ok: true, did_oc: DID, is_new: true });
+  for (const origin of ["https://ochk.io.evil.example", "http://ochk.io", "https://ochk.app", ""]) {
+    await assert.rejects(
+      connectProvision({ apiKey: KEY, userId: "m_abc", origin: origin as typeof LIVE_ORIGIN }),
+      TypeError,
+    );
+    await assert.rejects(
+      connectDelete({ apiKey: KEY, userId: "m_abc", origin: origin as typeof LIVE_ORIGIN }),
+      TypeError,
+    );
+  }
+  await assert.rejects(connectProvision({ apiKey: " ", userId: "m_abc", origin: LIVE_ORIGIN }));
+  await assert.rejects(connectProvision({ apiKey: KEY, userId: "", origin: LIVE_ORIGIN }));
+  await assert.rejects(
+    connectProvision({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN, timeoutMs: 30_001 }),
+  );
+  assert.equal(seen.length, 0, "a caller's mistake sends nothing");
+});
+
+test("a 200 is a success only with a did:oc of the published shape and a boolean is_new", async () => {
+  const bad = [
+    { ok: true, did_oc: "did:oc:ABC", is_new: true },
+    { ok: true, did_oc: `${DID}0`, is_new: true },
+    { ok: true, did_oc: `did:key:${"0".repeat(32)}`, is_new: true },
+    { ok: true, did_oc: DID, is_new: "yes" },
+    { ok: false, did_oc: DID, is_new: true },
+    [DID],
+    "not json",
+  ];
+  for (const body of bad) {
+    answer(200, body);
+    assert.deepEqual(
+      await connectProvision({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN }),
+      { ok: false, reason: "unavailable", status: 200 },
+      JSON.stringify(body),
+    );
+  }
+  answer(200, { ok: true, did_oc: DID, is_new: false });
+  assert.deepEqual(await connectProvision({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN }), {
+    ok: true,
+    did_oc: DID,
+    is_new: false,
+  });
+});
+
+test("refusals keep Connect's reason when it is a known one, and anything else is unavailable", async () => {
+  const cases: [number, unknown, string][] = [
+    [410, { ok: false, reason: "account_deleted" }, "account_deleted"],
+    [429, { ok: false, reason: "daily_limit" }, "daily_limit"],
+    [429, { ok: false, reason: "rate_limited" }, "rate_limited"],
+    [401, { ok: false, reason: "missing_api_key" }, "invalid_api_key"],
+    [401, { ok: false, reason: "invalid_api_key" }, "invalid_api_key"],
+    [403, { ok: false, reason: "app_suspended" }, "app_suspended"],
+    [400, { ok: false, reason: "bad_request" }, "bad_request"],
+    [418, { ok: false, reason: "made_up" }, "unavailable"],
+    [500, "<html>oops</html>", "unavailable"],
+    [302, null, "unavailable"],
+  ];
+  for (const [status, body, reason] of cases) {
+    answer(status, body);
+    assert.deepEqual(
+      await connectProvision({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN }),
+      { ok: false, reason, status },
+      `${status} ${JSON.stringify(body)}`,
+    );
+  }
+  answer(410, { ok: false, reason: "account_deleted" });
+  assert.deepEqual(
+    await connectDelete({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN }),
+    { ok: false, reason: "unavailable", status: 410 },
+    "account_deleted is not a deletion's answer",
+  );
+  for (const reason of ["unknown_user", "holds_earnings", "not_deletable"]) {
+    answer(reason === "unknown_user" ? 404 : 409, { ok: false, reason });
+    const r = await connectDelete({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN });
+    assert.equal(r.ok === false && r.reason, reason);
+  }
+  answer(200, { ok: true, result: "erased" });
+  assert.deepEqual(await connectDelete({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN }), {
+    ok: false,
+    reason: "unavailable",
+    status: 200,
+  });
+});
+
+test("an outage, a refused redirect and a timeout are results, never throws", async () => {
+  globalThis.fetch = (async () => {
+    throw new TypeError("fetch failed", { cause: { code: "ECONNREFUSED" } });
+  }) as typeof fetch;
+  assert.deepEqual(await connectProvision({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN }), {
+    ok: false,
+    reason: "unavailable",
+    status: 0,
+  });
+  // A hang: fetch resolves only when its signal aborts.
+  globalThis.fetch = ((_url: string, init: RequestInit) =>
+    new Promise((_resolve, reject) => {
+      init.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+    })) as typeof fetch;
+  const started = Date.now();
+  assert.deepEqual(
+    await connectDelete({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN, timeoutMs: 50 }),
+    { ok: false, reason: "unavailable", status: 0 },
+  );
+  assert.ok(Date.now() - started < 2000, "gave up at its timeout");
+});

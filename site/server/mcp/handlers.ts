@@ -50,7 +50,7 @@ function actorOf(c: Caller): Actor {
   if (!c.token) throw new Refusal("Sign in first: send an access token as Authorization: Bearer.");
   return {
     memberId: c.token.memberId,
-    email: c.token.email,
+    actor: c.token.email ?? c.token.memberId,
     steward: c.token.steward,
     admin: c.token.admin,
     via: c.token.tokenName,
@@ -535,7 +535,7 @@ export const HANDLERS: Handlers = {
     >`
       select a.id, a.at, a.actor, a.action, a.detail, m.id as member_id,
              nullif(m.display_name, '') as display_name
-        from asylon.audit_log a left join asylon.members m on m.email = a.actor
+        from asylon.audit_log a left join asylon.members m on m.email = a.actor or m.id = a.actor
        ${i.action ? pg()`where starts_with(a.action, ${i.action})` : pg()``}
        order by a.at desc, a.id desc limit ${i.limit ?? 50}`;
     return {

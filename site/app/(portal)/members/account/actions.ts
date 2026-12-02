@@ -30,7 +30,7 @@ export async function endOthers(_prev: ActionState): Promise<ActionState> {
   // Signing out everywhere ends the access tokens too: they are sign-ins of their own.
   const tokens = await revokeAllTokens(viewer.memberId);
   await audit({
-    actor: viewer.email,
+    actor: viewer.actor,
     action: "auth.signed_out_others",
     detail: { count: rows.count, tokens },
   });
@@ -71,7 +71,7 @@ export async function makeToken(_prev: TokenState, form: FormData): Promise<Toke
   try {
     const { token, row } = await createToken(viewer.memberId, viewer, parsed.data);
     await audit({
-      actor: viewer.email,
+      actor: viewer.actor,
       action: "token.created",
       detail: { token: row.id, name: row.name, scopes: row.scopes, expires: row.expires_at },
     });
@@ -95,7 +95,7 @@ export async function endToken(_prev: ActionState, form: FormData): Promise<Acti
   const ended = await revokeToken(id, "member", viewer.memberId);
   if (!ended) return failed("That token is already revoked, or not yours.");
   await audit({
-    actor: viewer.email,
+    actor: viewer.actor,
     action: "token.revoked",
     detail: { token: id, name: ended.name },
   });
@@ -106,12 +106,18 @@ export async function endToken(_prev: ActionState, form: FormData): Promise<Acti
 /** Deletes the member's own account (eraseMember says what that keeps and what it erases). */
 export async function deleteAccount(_prev: ActionState, form: FormData): Promise<ActionState> {
   const viewer = await requireViewer();
+  // A member who joined with orangecheck and has no address types the word instead.
+  const expected = viewer.email ?? "delete";
   if (
     String(form.get("confirm") ?? "")
       .trim()
-      .toLowerCase() !== viewer.email.toLowerCase()
+      .toLowerCase() !== expected.toLowerCase()
   ) {
-    return failed("Type your email address exactly to confirm.");
+    return failed(
+      viewer.email
+        ? "Type your email address exactly to confirm."
+        : "Type the word delete to confirm.",
+    );
   }
   await eraseMember(viewer.memberId);
   await audit({ actor: null, action: "member.deleted", detail: { memberId: viewer.memberId } });

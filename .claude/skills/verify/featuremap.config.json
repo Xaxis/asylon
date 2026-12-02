@@ -15,7 +15,9 @@
     { "kind": "cli", "label": "mcp-e2e", "entry": "tools/site/mcp.ts", "reach": "node --env-file=.env tools/site/mcp.ts", "area": "members" },
     { "kind": "cli", "label": "pull-proposals", "entry": "scripts/pull-proposals.ts", "reach": "node --env-file=.env scripts/pull-proposals.ts", "area": "location" },
     { "kind": "cli", "label": "settings-e2e", "entry": "tools/site/settings.ts", "reach": "node --env-file=.env tools/site/settings.ts", "area": "members" },
-    { "kind": "cli", "label": "apply-e2e", "entry": "tools/site/apply.ts", "reach": "node --env-file=.env tools/site/apply.ts", "area": "members" }
+    { "kind": "cli", "label": "apply-e2e", "entry": "tools/site/apply.ts", "reach": "node --env-file=.env tools/site/apply.ts", "area": "members" },
+    { "kind": "cli", "label": "orangecheck-e2e", "entry": "tools/site/orangecheck.ts", "reach": "node --env-file=.env tools/site/orangecheck.ts (local DATABASE_URL, server on the test stack)", "area": "members" },
+    { "kind": "cli", "label": "oc-backfill", "entry": "site/scripts/oc-backfill.ts", "reach": "pnpm --filter @asylon/site oc-backfill [-- --send]", "area": "members" }
   ],
   "ignore": ["data/raw/**"],
   "url": "http://localhost:4610"

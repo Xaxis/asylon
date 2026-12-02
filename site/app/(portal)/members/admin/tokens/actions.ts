@@ -13,7 +13,7 @@ export async function revokeAny(_prev: ActionState, form: FormData): Promise<Act
   const ended = await revokeToken(id, "admin");
   if (!ended) return failed("That token is already revoked, or there is no such token.");
   await audit({
-    actor: admin.email,
+    actor: admin.actor,
     action: "admin.token_revoked",
     detail: { memberId: ended.member_id, token: id, name: ended.name },
   });

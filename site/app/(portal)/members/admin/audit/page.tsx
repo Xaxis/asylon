@@ -88,7 +88,7 @@ export default async function Audit() {
   // Actions taken by the admin and the stewards; sign-ins and members' own changes are left out.
   const rows = await pg()<Row[]>`
     select a.id, a.at, a.actor, a.action, a.detail,
-           m.id as member_id, coalesce(nullif(m.display_name, ''), m.email) as member
+           m.id as member_id, coalesce(nullif(m.display_name, ''), m.email, m.id) as member
       from asylon.audit_log a
       left join asylon.members m on m.id = a.detail->>'memberId'
      where a.action like 'admin.%' or a.action = 'notice.posted'

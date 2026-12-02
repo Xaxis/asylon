@@ -141,7 +141,7 @@ export async function overview(): Promise<Overview> {
 
 export interface MemberRow {
   id: string;
-  email: string;
+  email: string | null;
   display_name: string;
   stage: string;
   created_at: Date;

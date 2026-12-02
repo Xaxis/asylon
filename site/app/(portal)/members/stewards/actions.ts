@@ -24,7 +24,7 @@ export async function changeStage(_prev: ActionState, form: FormData): Promise<A
     return failed("Name the written criterion this rests on.");
   if (to !== "interested" && to !== "correspondent" && note.length < 3)
     return failed("Say briefly why, for the record.");
-  await setStage(memberId, to, steward.email, note, criterion);
+  await setStage(memberId, to, steward.actor, note, criterion);
   revalidatePath("/members", "layout");
   return done("Moved.");
 }
@@ -66,13 +66,14 @@ export async function postNotice(_prev: ActionState, form: FormData): Promise<Ac
   if (title.length < 3 || title.length > 140) return failed("A title of 3 to 140 characters.");
   if (body.length < 10 || body.length > 6000) return failed("A notice of 10 to 6,000 characters.");
   const id = newId("n");
-  await pg()`insert into asylon.notices (id, title, body, author) values (${id}, ${title}, ${body}, ${steward.email})`;
-  await audit({ actor: steward.email, action: "notice.posted", detail: { id, title } });
+  await pg()`insert into asylon.notices (id, title, body, author) values (${id}, ${title}, ${body}, ${steward.actor})`;
+  await audit({ actor: steward.actor, action: "notice.posted", detail: { id, title } });
   revalidatePath("/members", "layout");
   if (form.get("email") !== "on") return done("Posted.");
 
   const to = await pg()<{ id: string; email: string }[]>`
-    select id, email from asylon.members where email_updates and stage <> 'alumni'`;
+    select id, email from asylon.members
+     where email_updates and email is not null and stage <> 'alumni'`;
   const origin = env().PUBLIC_ORIGIN;
   const html = frame(
     title,

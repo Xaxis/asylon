@@ -11,7 +11,7 @@ export default async function MembersLayout({ children }: { children: React.Reac
       <aside className="portal-side">
         <div className="portal-who">
           <p className="label">Signed in</p>
-          <p className="portal-name">{member.display_name || member.email}</p>
+          <p className="portal-name">{member.display_name || member.email || "Member"}</p>
           <p className="tag">{stageOf(member.stage).label}</p>
         </div>
         <PortalNav steward={viewer.steward} admin={viewer.admin} />

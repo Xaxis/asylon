@@ -14,12 +14,12 @@ export async function sealNow(_prev: ActionState): Promise<ActionState> {
   const admin = await requireAdmin();
   const batch = await sealBatch();
   if (!batch) {
-    await audit({ actor: admin.email, action: "admin.ledger_sealed", detail: { batch: null } });
+    await audit({ actor: admin.actor, action: "admin.ledger_sealed", detail: { batch: null } });
     return done("Nothing was waiting, so no batch was sealed.");
   }
   const stamped = await stampBatch(batch.id, batch.root);
   await audit({
-    actor: admin.email,
+    actor: admin.actor,
     action: "admin.ledger_sealed",
     detail: { batch: batch.id, leafCount: batch.leafCount, calendars: stamped.calendars },
   });
@@ -51,7 +51,7 @@ export async function stampNow(_prev: ActionState): Promise<ActionState> {
   const upgraded = results.filter((r) => r.upgraded).map((r) => r.id);
   const anchored = results.filter((r) => r.anchored !== null);
   await audit({
-    actor: admin.email,
+    actor: admin.actor,
     action: "admin.ledger_stamped",
     detail: {
       stamped,

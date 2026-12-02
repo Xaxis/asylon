@@ -26,7 +26,7 @@ export async function publishDocument(_prev: ActionState, form: FormData): Promi
   }
   if (!added) return done(`${doc.title} v${doc.version} was already published, unchanged.`);
   await audit({
-    actor: admin.email,
+    actor: admin.actor,
     action: "admin.document_published",
     detail: { id: doc.id, version: doc.version, sha256: doc.sha256 },
   });

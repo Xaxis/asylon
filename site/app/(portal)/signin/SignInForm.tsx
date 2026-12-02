@@ -28,7 +28,8 @@ function messageOf(data: Record<string, unknown>, fallback: string): string {
   return typeof data.message === "string" && data.message !== "" ? data.message : fallback;
 }
 
-export function SignInForm({ next }: { next: string }) {
+/** `children`: another way in, shown under the email form (OcSignIn, when it is on). */
+export function SignInForm({ next, children }: { next: string; children?: React.ReactNode }) {
   const [step, setStep] = useState<Step>({ kind: "email" });
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -210,6 +211,7 @@ export function SignInForm({ next }: { next: string }) {
           {error}
         </p>
       ) : null}
+      {step.kind === "email" ? children : null}
     </div>
   );
 }

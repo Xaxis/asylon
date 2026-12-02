@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getViewer } from "@/server/auth/viewer";
+import { oc } from "@/server/oc/site";
+import { OcSignIn } from "./OcSignIn";
 import { SignInForm } from "./SignInForm";
 
 export const metadata: Metadata = { title: "Sign in" };
@@ -19,6 +21,8 @@ export default async function SignInPage({
 }) {
   const next = safeNext((await searchParams).next);
   if (await getViewer()) redirect(next);
+  // Each is off, and nothing about it shows, until its keys exist (server/oc/config.ts).
+  const { signIn, connect } = oc();
   return (
     <section className="section signin-page">
       <div className="wrap grid split" style={{ gap: "clamp(2rem, 6vw, 5rem)" }}>
@@ -41,11 +45,19 @@ export default async function SignInPage({
               Agreements you sign are hashed and anchored in Bitcoin, so neither side can quietly
               rewrite them.
             </li>
+            {connect ? (
+              <li>
+                An account opened with your email also gets an orangecheck identity at ochk.io.
+                orangecheck is sent an opaque member id, never your email.
+              </li>
+            ) : null}
             <li>You can download everything about you, and leave, at any time.</li>
           </ul>
         </div>
         <div>
-          <SignInForm next={next} />
+          <SignInForm next={next}>
+            {signIn ? <OcSignIn popupOrigin={signIn.meOrigin} next={next} /> : null}
+          </SignInForm>
         </div>
       </div>
     </section>

@@ -67,7 +67,7 @@ export async function saveProfile(_prev: ActionState, form: FormData): Promise<A
       hours_per_month = ${p.hours_per_month}, about = ${p.about},
       directory_opt_in = ${p.directory_opt_in}, email_updates = ${p.email_updates}, updated_at = now()
     where id = ${viewer.memberId}`;
-  await audit({ actor: viewer.email, action: "member.profile" });
+  await audit({ actor: viewer.actor, action: "member.profile" });
   const promoted = await maybePromote(viewer.memberId);
   revalidatePath("/members", "layout");
   return done(promoted ? "Saved. You are now a correspondent." : "Saved.");

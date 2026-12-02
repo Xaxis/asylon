@@ -23,7 +23,7 @@ export async function saveSkills(_prev: ActionState, form: FormData): Promise<Ac
     if (rows.length)
       await tx`insert into asylon.member_skills ${tx(rows, "member_id", "skill_id", "level")}`;
   });
-  await audit({ actor: viewer.email, action: "member.skills", detail: { count: rows.length } });
+  await audit({ actor: viewer.actor, action: "member.skills", detail: { count: rows.length } });
   revalidatePath("/members", "layout");
   return done(
     rows.length

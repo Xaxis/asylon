@@ -24,7 +24,7 @@ description: Verify Asylon (Next.js 16 site with public pages, an OTP members po
 | data | `pnpm check:data` | every data file matches `data/SCHEMA.md`; every cited key exists; the latest charter names the criteria `site/lib/stages.ts` names, in order | passes, 1s (79 sources listed but not cited on 2026-12-02: a note, not a failure) |
 | lint | `pnpm lint` | Biome lint and formatting across the repo | passes, 2s |
 | typecheck | `pnpm typecheck` | types in `model/` (with `scripts/`) and `site/` | passes, 4s |
-| test | `pnpm test` | model tests (scoring, site choice, capacity, Merkle receipts, OpenTimestamps) and site tests (stage criteria, BIP-322 vectors, the path to join, which version a member is told to sign, the cron heartbeat, the portal's signed events to Overlook, every kind of page's breadcrumb trail) | 112 and 109 pass on 2026-12-02, a few seconds |
+| test | `pnpm test` | model tests (scoring, site choice, capacity, Merkle receipts, OpenTimestamps) and site tests (stage criteria, BIP-322 vectors, the path to join, which version a member is told to sign, the cron heartbeat, the portal's signed events to Overlook, orangecheck, no session-level SET through the pooler, every kind of page's breadcrumb trail) | 112 and 141 pass on 2026-12-02, a few seconds |
 | verify | `pnpm check` | all of the above in order | passes, about 15s |
 | build | `heavy pnpm build` | production build of `site/` | passes, a few minutes under load; no "Dynamic filesystem access" warnings |
 

@@ -95,6 +95,12 @@ const nextConfig: NextConfig = {
         source: "/(members|signin)(.*)",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      // Sign-in opens orangecheck's sign-in window, which hands its token back to this page; a page
+      // sent with `same-origin` would never get it. tools/site/deploy.sh checks it.
+      {
+        source: "/signin",
+        headers: [{ key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }],
+      },
     ];
   },
 };

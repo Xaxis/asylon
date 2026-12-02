@@ -18,10 +18,10 @@ export async function appoint(_prev: ActionState, form: FormData): Promise<Actio
   if (!email) return failed("That doesn't look like an email address.");
   const note = noteOf(form);
   if (note.length < 3) return failed("Say briefly why, for the record.");
-  const r = await appointSteward(email, note, admin.email);
+  const r = await appointSteward(email, note, admin.actor);
   if (!r.ok) return failed(r.reason);
   await audit({
-    actor: admin.email,
+    actor: admin.actor,
     action: "admin.steward_appointed",
     detail: { memberId: r.memberId, note },
   });
@@ -35,9 +35,9 @@ export async function remove(_prev: ActionState, form: FormData): Promise<Action
   const note = noteOf(form);
   if (form.get("confirm") !== "on") return failed("Confirm that you are ending their role.");
   if (note.length < 3) return failed("Say briefly why, for the record.");
-  const r = await removeSteward(memberId, note, admin.email);
+  const r = await removeSteward(memberId, note, admin.actor);
   if (!r.ok) return failed(r.reason);
-  await audit({ actor: admin.email, action: "admin.steward_removed", detail: { memberId, note } });
+  await audit({ actor: admin.actor, action: "admin.steward_removed", detail: { memberId, note } });
   revalidatePath("/members", "layout");
   return done("Removed. They are a member as before, without the steward's role.");
 }

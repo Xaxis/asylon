@@ -58,7 +58,7 @@ export default async function Members({
                   </Link>
                   <br />
                   <span className={`muted ${styles.wrapAny}`} style={{ fontSize: "0.85rem" }}>
-                    {m.email}
+                    {m.email ?? "orangecheck, no email"}
                   </span>
                 </td>
                 <td>{stageOf(m.stage).label}</td>

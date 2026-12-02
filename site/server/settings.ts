@@ -32,7 +32,7 @@ import { pg } from "./db";
 import { appendEntry } from "./ledger";
 
 /** Who saves a setting: the founder or a steward, from the admin page or through an MCP token. */
-export type SettingActor = Pick<Viewer, "memberId" | "email" | "steward" | "admin"> & {
+export type SettingActor = Pick<Viewer, "memberId" | "actor" | "steward" | "admin"> & {
   /** The access token's name, when the save came through /api/mcp. */
   via?: string;
 };
@@ -113,7 +113,7 @@ export async function saveSetting(
     if (!row) throw new Error("The setting was not saved.");
     await audit(
       {
-        actor: by.email,
+        actor: by.actor,
         action: "admin.setting_saved",
         detail: {
           key,
