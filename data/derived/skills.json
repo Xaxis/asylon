@@ -13,9 +13,7 @@
       "woodlot_cords_per_acre_year"
     ],
     "standing_in": [
-      "well_casing_ft",
-      "septic_site_acres_min",
-      "septic_site_rule_min_sites"
+      "well_casing_ft"
     ]
   },
   "diet": "plant",
@@ -928,7 +926,6 @@
         "floor_m2_clinic_min",
         "floor_m2_common_house_min",
         "floor_m2_common_house_per_person",
-        "floor_m2_private_per_person",
         "floor_m2_school_per_pupil",
         "floor_m2_workshop_min",
         "floor_school_age_fraction",
@@ -944,11 +941,11 @@
           "low": 1,
           "high": 1,
           "hours": {
-            "low": 0.4604618283060097,
-            "value": 1.5063882786881602,
-            "high": 5.496046206114463
+            "low": 0.138048025196592,
+            "value": 0.4192988743448401,
+            "high": 1.5360744524781451
           },
-          "note": "0.9 cords a year: about 2 hours a year (0 to 5), the work of less than 0.01 full-time members."
+          "note": "0.3 cords a year: about 0 hours a year (0 to 2), the work of less than 0.01 full-time members."
         },
         {
           "people": 30,
@@ -956,11 +953,11 @@
           "low": 1,
           "high": 1,
           "hours": {
-            "low": 1.252993277877264,
-            "value": 4.1782073495232,
-            "high": 15.389758343365767
+            "low": 0.2774538998213472,
+            "value": 0.9162821856521199,
+            "high": 3.3233256772719284
           },
-          "note": "2.5 cords a year: about 4 hours a year (1 to 15), the work of less than 0.01 full-time members."
+          "note": "0.6 cords a year: about 1 hours a year (0 to 3), the work of less than 0.01 full-time members."
         },
         {
           "people": 100,
@@ -968,11 +965,11 @@
           "low": 1,
           "high": 1,
           "hours": {
-            "low": 4.168597744461023,
-            "value": 13.9142188149216,
-            "high": 51.271562269710344
+            "low": 0.9074960344890719,
+            "value": 3.0433247714884004,
+            "high": 11.029395893265905
           },
-          "note": "8.5 cords a year: about 14 hours a year (4 to 51), the work of less than 0.01 full-time members."
+          "note": "1.9 cords a year: about 3 hours a year (1 to 11), the work of less than 0.01 full-time members."
         }
       ],
       "sources": [

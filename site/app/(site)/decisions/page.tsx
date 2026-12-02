@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cites } from "@/components/Cites";
 import { PageHead } from "@/components/PageHead";
+import { SettingsNotice } from "@/components/SettingsNotice";
 import { SourceList } from "@/components/SourceList";
-import { AREAS, type Area, decisions, VERDICTS, type Verdict } from "@/lib/decisions";
+import { choice } from "@/lib/choice";
+import { borrowedNote } from "@/lib/decision-country";
+import { AREAS, type Area, decisionsFor, VERDICTS, type Verdict } from "@/lib/decisions";
+import { countryName } from "@/lib/proposals";
 import { SITE } from "@/lib/site";
+import { listText } from "@/lib/text";
+import { readSettings } from "@/server/settings";
 
 export const metadata: Metadata = {
   title: "Decisions",
@@ -32,8 +38,12 @@ const day = (iso: string) => {
   return `${d} ${MONTHS[(m ?? 1) - 1]} ${y}`;
 };
 
-export default function DecisionsPage() {
-  const all = decisions();
+export default async function DecisionsPage() {
+  // Each decision as argued for the country of the region in force (data/SCHEMA.md).
+  const ch = choice(await readSettings());
+  const country = ch.regions[0]?.region.country ?? "";
+  const where = countryName(country) ?? country;
+  const all = decisionsFor(country);
   const areas = (Object.keys(AREAS) as Area[]).filter((a) => all.some((d) => d.area === a));
   const latest =
     all
@@ -48,7 +58,9 @@ export default function DecisionsPage() {
         eyebrow="Decisions"
         title="Every choice, argued again"
         lede={`The plan's ${all.length} main choices, each set against the strongest alternative we could find and the newest evidence we could open, last on ${day(latest)}. Where the evidence moved a choice, it says so.`}
-      />
+      >
+        <SettingsNotice c={ch} />
+      </PageHead>
       <section className="section">
         <div className="wrap stack stack-7">
           <div className="decision-tally">
@@ -91,6 +103,11 @@ export default function DecisionsPage() {
                           <strong>What the last review changed.</strong> {d.changed}
                         </p>
                       ) : null}
+                      {d.borrowed ? (
+                        <p className="note decision-borrowed" data-borrowed={d.borrowed}>
+                          {borrowedNote(d.borrowed, where)}
+                        </p>
+                      ) : null}
                       <details>
                         <summary>Why, the alternative, and what would change it</summary>
                         <div className="decision-body">
@@ -110,6 +127,11 @@ export default function DecisionsPage() {
                           </p>
                           <h4>What would change it</h4>
                           <p>{d.would_change}</p>
+                          {d.elsewhere.length ? (
+                            <p className="muted">
+                              Also argued on its own facts for {listText(d.elsewhere)}.
+                            </p>
+                          ) : null}
                         </div>
                       </details>
                       <p className="decision-meta">

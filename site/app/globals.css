@@ -4676,3 +4676,18 @@ a.question:hover .q-go {
   align-items: center;
   min-height: 1.5rem;
 }
+/* The systems' decisions on /village, two abreast where there is room. */
+.village-choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+.village-choices .decision {
+  align-content: start;
+}
+.decision-borrowed {
+  max-width: 70ch;
+}

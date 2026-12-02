@@ -72,12 +72,13 @@ first version of the model left out, and it now counts all four. A safe room aga
 doubles as a fallout refuge, in the common house and partly below grade beside the root cellar, one
 for each roomful of people at the 5 square feet an occupant FEMA allows: all of Missouri lies in the
 highest wind zone, where gusts can pass 250 mph [@muext2017saferooms], and FEMA's designs for a room
-built with a new building meet the ICC 500 standard [@fema2014p320; @fema2026saferoomfaq]. A small
-heat pump in every home for summer cooling (see Energy). The battery as a contractor installs it,
+built with a new building meet the ICC 500 standard [@fema2014p320; @fema2026saferoomfaq]; in
+Lavalleja the same room is first a fallout refuge (see Shelter). A small heat pump in every home for
+summer cooling, which in Lavalleja heats the home too (see Energy). The battery as a contractor installs it,
 not as bare modules (see Energy). And, in the United States, running a public water system once 15
 homes or 25 people draw from it (see Water). Two things remain unsized: low-output wood stoves made
-for Passive House homes, which no opened source prices, and a grid-tied system that islands in an
-outage, a planner's choice described under Energy.
+for Passive House homes outside Uruguay, which no opened source prices, and a grid-tied system that
+islands in an outage, a planner's choice described under Energy.
 
 ## Water
 
@@ -109,7 +110,38 @@ spring, a creek or a roof. In karst a spring can be ruled groundwater under the 
 surface water, which Missouri holds to the surface water rules for disinfection contact time and
 removal credits [@mo2019csr604].
 
-**The law at 15 connections or 25 people.** A system that pipes water to 15 service connections, or
+**Water in Lavalleja.** The first choice's hills are crystalline rock. Uruguay's hydrogeological map
+finds aquifers "prácticamente ausentes" (practically absent) in several of their units, and wells
+there rarely pass 50 m, because deeper down there are no water-bearing fractures
+[@dinamige1986cartahidrouy]; OSE's wells in crystalline ground are 35 percent of its wells but give 19
+percent of its groundwater [@ose2026aguasubterraneauy], and its drilling around Villa Serrana found
+too little water for a network [@idl2020villaserranauy]. DINAGUA's records of 359 wells in Lavalleja
+give a median depth of 45 m with water standing a median 6 m down [@dinagua2026pozosgs], which suits
+a hand pump. So in Lavalleja a geologist sites the well, a registered firm drills it
+[@impo2004dec86pozosuy], and a pumping test proves its yield before the land is bought. Rain is the
+second source, and the holding's own: rain that falls on a holding belongs to its owner while it runs
+over it [@impo1978codigoaguasart19uy], and it may be stored in cisterns and used for "bebida e higiene
+humanas, bebida del ganado, ... riego de jardines y pequeñas huertas cuya producción se destine a
+consumo doméstico" (drinking and hygiene, livestock, and watering gardens and small household plots)
+without the ministry's authorisation [@impo1995dec432pluvialesuy], where a well needs a permit for
+anything beyond drinking, hygiene and livestock [@impo2004dec86pozosuy]. Minas gets about 1,228 mm of
+rain a year and at least 88 mm in every month [@nasa2026powerminasprecip].
+
+Uruguay's drinking water standard, adopted by decree, asks for no E. coli in 100 ml and caps free
+chlorine at 2.5 mg/L, but sets no minimum residual [@unit2008aguapotableuy; @impo2011dec375uy]; the
+regulator's 2011 draft that would have set one, 0.2 mg/L anywhere in the network, was not found in
+force [@ursea2011recapouy]. WHO asks a piped supply for at least 0.2 mg/L at the point of delivery
+[@who2022gdwq], and UV leaves none. The village's water runs through a buried line to every home, so
+in Lavalleja it is chlorinated at every size, with UV behind it, and the model prices the
+chlorinator there as well as the laboratory's tests at OSE's prices [@ose2026tarifasuy]. No
+Uruguayan rule certifies an operator, so none is priced. What stays open is the law of the pipes
+themselves: water carried to others falls under the regulator URSEA at any size
+[@impo2002ley17598uy], and the Constitution reserves the public drinking water service to the state
+[@impo2004constitucionart47uy]; whether a members' network counts, and needs OSE's consent, needs a
+Uruguayan lawyer's written reading before the purchase.
+
+**The law at 15 connections or 25 people.** In the United States, home of the Missouri Ozarks
+backup, a system that pipes water to 15 service connections, or
 to an average of 25 people for 60 days a year, is a public water system [@ecfr2026pws;
 @epa2026publicwater]. A village of 10 stays below both lines; a village of 30 or 100 sharing a well
 runs a regulated community water system, and a smaller one does too once its pipes serve 15
@@ -124,24 +156,32 @@ toward the operator's certificate and sampling to the state's schedule. In the U
 model prices it from whichever line comes first: a chlorine feed pump [@poolweb2026stenner], a
 contract operator at the rate one asked of a small Ozarks system [@mopsc2019carriageoaks], and the
 state's testing fees [@mdnr2026pwsfees]. A member certified as operator would save most of the
-operator's fee. The engineer's plans for the state's approval are not priced. Elsewhere the law's
+operator's fee. The engineer's plans for the state's approval are not priced. Uruguay's demands are
+set out above, and what else its law may ask waits on the lawyer's reading; in New Zealand the law's
 demands on a shared supply are listed as unpriced.
 
 **What fails first.** Power to the pump, the chlorinator and the UV lamp. The common 14 gpm UV units
 also need water clearer than 1 NTU [@viqua2026manual], so the sand filter comes first and the hand
 pump and household filters are the fallback. In cold water a slow sand bed works more slowly. Pipes
 freeze where they are not buried below the frost line. Drilling costs 25 to 65 USD a foot
-[@oldani2025driller], and steel casing 33 to 130 [@maday2023bobvila]. A well's depth belongs to its
-parcel, but the state's records show what is typical: domestic wells drilled since 2010 in Ozark
-and Douglas counties have a median depth of 370 ft, half of them between 306 and 440, with about
-84 ft of steel casing [@mdnr2026waterwells]. The model prices that well for the region until the
-calculator is given the parcel's own depth; a region without such records leaves it unpriced. Water
-there stands a median 160 ft below the ground, so the hand pump, priced for a 50 ft water level
-[@simplepump2026deep], will cost more in that region.
+[@oldani2025driller], and steel casing 33 to 130 [@maday2023bobvila]. Lavalleja's own 2025 tender
+for up to 15 rural wells paid 4,400 pesos a metre, plus IVA, to drill in crystalline rock, about 33
+USD a foot at the exchange rate the model uses and so inside that range, and 1,980 pesos a metre for
+6 inch PVC casing [@idl2025pozosuy; @bcu2026cotizaciones]. A well's depth belongs to its parcel, but
+public records show what is typical, and the model prices that well for the region until the
+calculator is given the parcel's own depth; a region without such records leaves it unpriced. In
+Lavalleja that is DINAGUA's median of 45 m. No record there gives the length of casing, and wells in
+fractured rock "se entuban parcialmente" (are only partly cased) [@mgap2012manualaguauy], so the
+casing stays unpriced there until a driller's quote for the parcel gives its length. In the Missouri
+Ozarks, a backup, domestic wells drilled since 2010 in Ozark and Douglas counties have a median depth
+of 370 ft, half of them between 306 and 440, with about 84 ft of steel casing
+[@mdnr2026waterwells]. Water there stands a median 160 ft below the ground, so the hand pump, priced
+for a 50 ft water level [@simplepump2026deep], will cost more in that region.
 
 **At 10, 30 and 100.** Storage, filter area, garden water, solar pumps and the water line grow with
-the village. One well, one UV unit, one hand pump and one fire reserve serve any size here, and from
-15 connections or 25 people one chlorinator and one operator, so their cost per person falls. At 100
+the village. One well, one UV unit, one hand pump and one fire reserve serve any size here, and one
+chlorinator, at any size in Uruguay and from 15 connections or 25 people in the United States, where
+one operator comes with it, so their cost per person falls. At 100
 people the houses will sit in several clusters, and each cluster will need its own fire reserve; the
 local fire authority sets that number [@rcofm2023tp23001].
 
@@ -212,7 +252,37 @@ land, and that land is the cheapest thing a village can save. Animals still earn
 ground that grows grass but not crops, which is most of the meat diet's extra land
 [@peters2016carrying]. In a cool climate the plant diet's
 oils and nuts mean rapeseed or camelina and a press, hazelnuts, or more grain and potatoes instead.
-In the Missouri Ozarks the nuts can be the region's own: the University of Missouri's agroforestry
+
+In Lavalleja, the first choice, the oil can be the hills' own. Four fifths of Uruguay's olive groves
+stand in its eastern zone, which takes in Lavalleja, most of them on the light soils of the eastern
+hills [@diea2020censoolivosuy]. Olives bear in alternate years: the country pressed 2,047 t of oil in
+2023 and 560 t in 2024 [@diea2023censoolivosuy; @diea2026anuariouy], so the pantry carries the oil
+through an off year. Pecans grow mainly in neighbouring Maldonado, where at least 50 growers keep
+about 4 ha each [@conde2026pecanuy]. Summer drought, not the cold, is what decides a harvest there.
+In the 2022 to 2023 drought Uruguay's maize gave 1,415 kg a hectare against 6,758 the year after, and
+in 2025 to 2026 first-crop maize gave 5,088 kg a hectare without irrigation and 11,680 with it
+[@diea2026anuariouy; @diea2026encuestainviernouy], so the garden and the best field get water.
+Watering them from the well is not one of the uses Uruguay's well decree frees from a permit, which
+are drinking, hygiene and livestock [@impo2004dec86pozosuy], so the village holds DINAGUA's right of
+use for it (see Water). Uruguayans ate 50.2 kg of beef each in 2025 [@inac2026consumouy], yet the
+health ministry's own dietary guide asks for "una gran variedad de alimentos naturales de origen
+vegetal, junto con algunos alimentos naturales de origen animal" (a wide variety of natural plant
+foods, with some natural animal foods) and names beans, lentils and peas among its basic foods
+[@msp2021guiaalimentariauy], which is the plant diet. The grass on the hills is mostly summer grass:
+on average it grows 168 kg of dry matter a hectare in June and 180 in July, against 657 in January,
+and its low phase runs from May to August [@diea2026anuariouy; @ipa2011sierrasesteuy;
+@mgap2018comunidad4uy]. No month there averages below 5 C [@nasa2026powerminastemp], so the model
+gives the goats its smallest season on hay, 60 days, about June and July, the two months whose grass
+grows less than half its monthly mean; a dry autumn or a heavier stocking needs more, which the
+year's hay reserve is for. The open grassland on the hills' shallow soils grows only 1,711 kg of grass
+a hectare a year and the dense grassland 2,876 [@gallego2017sierrasuy], which is why a meat diet
+there would take far more of the parcel. Frost comes from May to October, most of it in July: about
+29 grass frosts a year at Treinta y Tres and 33 at Rocha, stations east of the hills
+[@inia2011caracagrouy]; the guide to Uruguayan home gardens sows garlic, onions and spinach in
+autumn and winter and the frost-tender beans, tomatoes and sweet potatoes from October
+[@zoppolo2008huertauy].
+
+In the Missouri Ozarks, a backup, the nuts can be the region's own: the University of Missouri's agroforestry
 centre grows and improves chestnuts, black walnuts, pecans and hazelnuts for a regional nut industry
 [@mu2025nuts]. The soil survey classes little of the Ozark counties as prime farmland
 [@nrcs2026sdafarmland], so the grain and pulses need the parcel's best bottom ground and the pantry
@@ -283,9 +353,16 @@ region's own measure where one exists. Missouri's forests grew a net 26 ft3 of t
 year in the state's 2013 inventory, about a third of a cord, and the model uses that for the Ozarks
 [@usfs2016mofia]; good management, and the tops and limbs the inventory leaves out, can do better.
 The fuel there is oak and hickory, a hardwood, which gives more heat per cord; the calculator keeps
-softwood as its cautious default and lets a planner choose hardwood. In the model every home and the
-common house has an EPA-certified stove [@usstove2026woodstoves] on an installed chimney
-[@fixr2025chimney]. The propane reserve sits in a tank bought by its capacity and filled to 80
+softwood as its cautious default and lets a planner choose hardwood. In Lavalleja the woodlot is
+planted eucalyptus cut and left to regrow from the stumps, about 2.2 cords an acre a year at the
+growth Uruguay's forest researchers use for the southeast [@balmelli2023eucalyptussureste;
+@pintos2026globulus]. The native forest grows a small fraction of that [@mvotma2017ingei2014], and
+the forest law lets a holding cut it only for its own household use and fences or with the forestry
+directorate's permit [@impo1987ley15939uy], so the plan grows its fuel rather than count on it.
+Outside Uruguay the model gives every
+home and the common house an EPA-certified stove [@usstove2026woodstoves] on an installed chimney
+[@fixr2025chimney]; in Uruguay only the common house has one, and the homes' heat pumps heat them
+(below). The propane reserve sits in a tank bought by its capacity and filled to 80
 percent [@fixr2025propanetank]; a diesel reserve sits in one heating-oil tank [@fixr2026oilboiler;
 @fixr2026oilfurnace].
 
@@ -304,20 +381,48 @@ House home it would give many times the heat the rooms can use. That stove suits
 and code-built homes; a Passive House home needs a stove made for low loads, down to 2 kW with
 sealed combustion air [@sintef2014stablewood], or its heat from elsewhere. The strongest alternative
 is a small ductless heat pump in each home, about 4,400 USD installed (2,000 to 8,000)
-[@fixr2026ductless]. It also cools and dries the air, which an Ozarks summer asks for: Springfield's
+[@fixr2026ductless]. It also cools and dries the air, which a summer in the Missouri Ozarks, a
+backup, asks for: Springfield's
 normals give 1,540 cooling degree days (base 65 F) against 4,277 heating
 [@ncei2026springfieldnormals], and summer is when a December-sized array has power to spare. In the
 darkest, coldest weeks, though, a heat pump would add its load to the month that sizes the whole
 power system, and ice storm risk is rated relatively high in Ozark County and relatively moderate in
-Douglas County, the two the land search covers [@fema2025nri]. So the plan pairs the two: a heat pump in every home for cooling and the mild
+Douglas County, the two the land search covers [@fema2025nri]. So there the plan pairs the two: a heat pump in every home for cooling and the mild
 months, and wood, which needs no electricity, for the dark months and for outages, in the common
 house and in a low-output stove wherever members want one. The model prices a heat pump in every
 home and adds no panels for it, since it runs on the summer surplus. No opened source prices the
-smaller stoves, so the model still counts a full-size stove in every home.
+smaller stoves, so outside Uruguay the model still counts a full-size stove in every home.
+
+**Heat in Lavalleja.** Uruguay's first choice turns that balance over. NASA POWER's normals give
+Minas 1,247 heating degree days a year, about half the Ozarks' 2,445, a coldest month of 9.1 C in
+July and a July minimum of -2.7 C [@nasa2026powerminastemp]. A 100 m2 Passive House home there needs
+about 650 kWh of heat a year, too little for any stove, and its heat pump can carry it. So in Uruguay
+the homes have no stoves: each home's heat pump heats it in winter and cools it in summer, and wood
+from the planted woodlot heats the common house, which is also the warm room in an outage. The model
+counts that heat as electricity at the heat pump's seasonal efficiency, spread over the months by
+their degree days, and adds the coldest month's share to the load the array and battery carry in the
+darkest, a month apart in Minas (June for sun, July for cold) [@nasa2026powerminas], which errs
+toward a larger system. The
+calculator shows what it costs for each size: a larger array and battery, against the stoves and
+chimneys not bought and a smaller woodlot.
 
 **Grid or no grid.** The strongest alternative to a village wholly off the grid is one connected to
-the local electric cooperative, with the same array and battery built to island when the grid fails.
-Missouri requires every retail electric supplier, rural cooperatives included, to offer net metering
+the grid, with the array and battery built to island when it fails. In Lavalleja the grid is UTE's.
+For a supply within 500 m of its lines UTE builds the line and charges only the connection fee;
+farther out, a holding hires a contractor registered with UTE and UTE gives eight basic materials
+[@ute2026accesoruraluy; @ute2022obrasmixtasuy]. Under the 2010 microgeneration decree UTE buys
+every kWh a microgenerator feeds in at its own tariff's energy charge, for ten years
+[@impo2010dec173art2y4uy]; a 2023 decree's route for self-consumption pays the hourly spot
+price instead [@impo2023dec147uy], and which terms a new plant gets is UTE's to say. Either way its
+yearly generation may not exceed its yearly use [@ute2026microgeneracionuy], so a connected village
+sizes its array to the year, not to June, and lets the grid carry the winter. The grid fails more in
+the country: in 2025 UTE's rural customers were without power about 20 hours on average, 10.8 and 9.0
+in the two halves of the year, against 6.7 for the whole country, and the regulator's target allows
+rural low-voltage customers 36 hours a half year [@ursea2026informecalidaduy], so a connected village
+keeps a battery for the loads that must not fail. Every plant up to 150 kW, connected or isolated, is
+registered with the energy directorate at no cost [@impo2023dec147uy; @miem2026registrogeneracionuy],
+and solar panels are sold free of IVA [@impo2016ley19406uy]. In the Missouri Ozarks, a backup, the
+line is the local electric cooperative's. Missouri requires every retail electric supplier, rural cooperatives included, to offer net metering
 to systems of up to 100 kW, first come, first served until such systems reach 5 percent of its peak
 load [@morev2026netmetering]. A connected village could size its battery for the loads that must not
 fail rather than for four days of everything, and its December-sized array,
@@ -359,7 +464,9 @@ at 5 m2 a pupil, roomier than classroom standards [@tac2021classroom]; and stora
 cellar. Building cost starts from the Census contract price for new houses, excluding land: 179
 USD/ft2 in the Northeast and 177 in the West, used as 178, and moved to the region's own median
 where it differs, 194 in the Midwest, which holds the Missouri Ozarks, and 157 in the South
-[@census2026soccontract]. Stores and the root cellar are unheated, so they are priced as post-frame
+[@census2026soccontract]. In Lavalleja it moves to the housing ministry's turnkey masonry homes in
+Minas, about 183 with their labour's social security and brought to 2026 [@mvot2024minaslp10;
+@bps2026aporteconstruccion; @ine2026iccv]. Stores and the root cellar are unheated, so they are priced as post-frame
 buildings [@fixr2022polebarn], moved by the same regional factor and never dearer than a home; the
 workshop is heated and built like the homes. Every village also has a safe room against storms and
 fallout for each roomful of people, in the common house beside the root cellar, priced from FEMA's
@@ -383,6 +490,26 @@ heat, so they go in post-frame buildings, which cost 20 to 60 USD/ft2 with labor
 [@fixr2022polebarn]. Only the root cellar needs earth around it, and digging it below grade is
 listed as unpriced.
 
+**Building in Lavalleja.** Uruguay builds in masonry. In the 2023 census nine in ten households
+lived behind walls of heavy materials, brick, block or concrete, and fewer than one in twenty in
+light ones [@ine2023censohogaresuy]. Anything else is a non-traditional system, which public housing
+money accepts only with the housing ministry's certificate of fitness [@mvot2020datuy;
+@gubuy2026tramitedatuy]; "En Uruguay no hay madera certificada para uso estructural" (Uruguay has no
+timber certified for structural use), and a timber building can be refused by its local government
+for lacking an incombustible structure [@mvot2022hojarutamaderauy]. So in Lavalleja the homes are
+masonry, the price the model uses is that of the housing ministry's masonry homes in Minas
+[@mvot2024minaslp10], and the members' timber skills go to roofs, stores and furniture. Lavalleja asks
+an exterior wall for 20 cm of masonry or a heat loss of at most 1.6 W/m2K, and the same of a roof
+[@lavalleja2023requisitostecnicosuy]. The plan's Passive House envelope answers to its own, stricter
+limit on heat demand [@phi2023criteria], and no Passive House built in Uruguay was found, so the first
+homes are also the village's test of it. The plans need a technician registered with the Intendencia, and no work starts before it
+approves them [@gubuy2026permisolavallejauy]. MEVIR, the public body that builds rural homes with
+their future owners' labour, is the precedent for members building their own: in
+2023 it finished 464 new homes with an average of 2,778 participants working mutual-aid hours each
+month [@mevir2023memoriauy; @mevir2026terrenomeviruy], and in Solís de Mataojo, near where the
+village would look for land, it built insulated homes with closed double-combustion stoves and solar
+water heaters [@miem2020solismataojouy].
+
 **What fails first.** The budget. Buildings are by far the largest capital cost, and floor area per
 person is the strongest single lever in the whole plan. Fire comes next, mostly from embers
 [@ibhs2025wildfireprepared]. In seismic regions light timber frame does well, while earth walls need
@@ -390,10 +517,17 @@ reinforcement [@fema2024sdcmaps; @pics2026rammedearth]. A root cellar or basemen
 can serve as a fallout refuge, since packed earth halves the dose every few inches [@kearny1987nwss;
 @fema2022planning]. The plan makes the same room a tornado safe room everywhere, built in the common
 house, partly below grade beside the cellar, so one reinforced room answers the storm, the fallout
-and the cellar at once. In Missouri it is essential: the whole state lies in the highest wind zone,
-and its extension service calls a shelter the preferred protection [@muext2017saferooms]. FEMA's
-plans meet the ICC 500 standard and cost less built with a new building than added later
-[@fema2014p320; @fema2026saferoomfaq]. Rural homes far from a fire station, and owner-built or
+and the cellar at once. In Lavalleja the room is first a fallout refuge: the site model counts
+fallout reaching the hills from Montevideo and Buenos Aires, both in its list of targets. Tornadoes there are rare but not absent. INUMET's meteorologists write that "no existe una
+climatología" (no climatology exists) of tornadoes in Uruguay; the two strongest were Fray Marcos, in the
+neighbouring department of Florida, rated F4 in 1970, and Dolores in 2016, which killed five and may
+have been an EF4 [@torena2023doloresuy; @sinae2026doloresuy], and none is listed in Lavalleja
+[@inumet2014eventosextremosuy]. Uruguay's wind code designs inland buildings for 135 km/h
+[@iica2023entramadouy]. So the room keeps its storm rating and its price, which errs high for a
+refuge built for fallout alone. In the Missouri Ozarks, a backup, it is essential: the whole state
+lies in the highest wind zone, and its extension service calls a shelter the preferred protection
+[@muext2017saferooms]. FEMA's plans meet the ICC 500 standard and cost less built with a new
+building than added later [@fema2014p320; @fema2026saferoomfaq]. Rural homes far from a fire station, and owner-built or
 unconventional ones, can cost more to insure or be hard to insure at all [@iii2026homeowners].
 
 **At 10, 30 and 100.** At 10 people the shared rooms sit at their minimums, so each person carries
@@ -405,8 +539,9 @@ person falls; by 100 it settles near the private floor plus the shared allowance
 **How it is sized.** The village is designed to stay closed for twelve months. Influenza plans expect
 a pandemic vaccine within about six [@cdc2007mitigation; @dh2011pandemic], but a new virus can take
 longer: the first US COVID-19 vaccine was authorized on 2020-12-11, more than ten months after WHO
-declared the emergency [@who2020pheic; @fda2020eua]. Twelve months covers that timetable with room
-to spare, and it matches the pantry, which already holds a year; the respirator filters and gloves
+declared the emergency [@who2020pheic; @fda2020eua]. Uruguay, the first choice, waited longer: it
+confirmed its first four cases on 2020-03-13 and began vaccinating on 2021-03-01, almost a year
+later [@impo2020decreto93uy; @msp2021vacunacioncovid19uy]. Twelve months covers that timetable, and it matches the pantry, which already holds a year; the respirator filters and gloves
 are stocked for the same twelve months. It keeps a
 quarantine cabin for every 30 members, with its own bathroom and exhausted air, at the finished cost
 of a small prefab [@jcs2026kit]. Newcomers and returning members stay 14 days, longer than almost
@@ -436,11 +571,41 @@ stops and skills overlap. Medicines are next: the price basis is generic referen
 village buying through US pharmacies will not get [@wirtz2017medicines], and every stock has to be
 rotated before it lapses. Serious trauma, surgery and complicated births still need a hospital, and the
 plan keeps one within reach. Within reach is not close: a rural ambulance takes a median 13 minutes
-to arrive, and one call in ten waits 26 minutes or more [@mell2017ems], before the drive back. In the
-Missouri Ozarks the nearest hospital is about 40 km away in a straight line, and the nearest Level I
-trauma centre about 96 km [@hifld2018hospitals]. So the first half hour of any emergency belongs to
-the village: stopping bleeding, keeping an airway, treating anaphylaxis, and a practiced handoff to
-the ambulance. Ticks are the Ozarks' everyday hazard. Missouri reports Rocky Mountain spotted fever,
+to arrive, and one call in ten waits 26 minutes or more [@mell2017ems], before the drive back. So the
+first half hour of any emergency belongs to the village: stopping bleeding, keeping an airway,
+treating anaphylaxis, and a practiced handoff to the ambulance or a member's car.
+
+In Lavalleja, the first choice, the hospital is in Minas, the department's capital. ASSE's
+departmental hospital "atiende hasta el tercer nivel de atención" (treats up to the third level of
+care) [@asse2025olimarsierrasuy]: it had 74 beds, an adult intensive care unit, an emergency
+service and a surgical block in 2017 [@asse2017hospitallavallejauy], grew its intensive care in 2021
+[@asse2021ctiminasuy], and reopened the surgical block, renovated, in 2024
+[@asse2024areaadministrativauy]. The private Sanatorio CAMDEL in Minas has adult and children's
+intensive care and CT [@camdel2026coberturauy]. The most complex public cases go to the Hospital de
+Clínicas in Montevideo, ASSE's reference centre for the region since 2025 [@asse2025clinicasconveniouy].
+Every resident has a right to emergency care at the nearest centre that can give it, from any
+provider, with the patient's own provider paying the transfer [@impo2017ley19535uy]. But the national
+plan of benefits owes urgent home visits "salvo en zonas rurales" (except in rural areas)
+[@msp2026urgenciadomiciliouy], and the health ministry said in August 2026 that Uruguay has no
+national register of its ambulances yet [@msp2026registroambulanciasuy]. Uruguay's health system
+covers everyone who lives there and registers with a provider, the public ASSE or a mutualista
+[@impo2007ley18211uy]; a migrant whose residence is still in process can register with ASSE
+[@gubuy2026afiliacionasseuy]. So each member registers with a provider on arrival, and the village's
+first half hour matters as much in Lavalleja as in Missouri.
+
+Lavalleja's rural hazards are its own. It is among the seven departments where snakebite, by the
+crucera and the yara, is most frequent, most of it from January to April; antivenom is held by ASSE,
+in Lavalleja at Minas and José Batlle y Ordóñez, and given to public and mutualista patients alike
+[@msp2023araneismoofidismouy; @msp2026sueroantiofidicouy]. The poison centre answers on 1722 at any hour
+[@toxicologia2014ciatuy]. Lavalleja had the country's highest rate of hydatid disease in hospital in
+2019 to 2024, and its farms the most infected dogs. The health ministry's report blames farm
+slaughter, dogs not dewormed and "alimentar a los caninos con vísceras" (feeding dogs offal)
+[@msp2025equinococosisuy], so the village deworms its dogs and never feeds them offal. Leptospirosis strikes about 15 people in 100,000 a
+year, mostly young men on farms [@schelotto2012leptospirosisuy].
+
+In the Missouri Ozarks, a backup, the nearest hospital is about 40 km away in a straight line, and
+the nearest Level I trauma centre about 96 km [@hifld2018hospitals]. Ticks are the Ozarks' everyday
+hazard. Missouri reports Rocky Mountain spotted fever,
 ehrlichiosis, tularemia and the Heartland and Bourbon viruses, and tick bites can cause alpha-gal
 syndrome [@modhss2026ticks], whose reactions come hours after eating mammal meat or, for some, dairy
 [@kcur2025alphagal]. Repellent on skin, permethrin on clothing and a daily tick check belong to the

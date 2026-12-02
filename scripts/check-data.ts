@@ -6,6 +6,7 @@
 //   node scripts/check-data.ts
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { parseCsv } from "../model/src/csv.ts";
 import { HOUSEHOLD_FIGURES } from "../model/src/household.ts";
 import { PARCEL_NEED_IDS } from "../model/src/parcel.ts";
 import { PathwayFile } from "../site/lib/pathway.ts";
@@ -430,6 +431,25 @@ const cites = (where: string, p: unknown, what: string) => {
   if (!text(point?.text)) fail(where, `${what} has no text`);
   if (!Array.isArray(point?.sources) || !point.sources.length) fail(where, `${what} cites nothing`);
 };
+// The argued part of a decision: the default, or its version for another country (`by_country`).
+const argued = (where: string, d: Record<string, unknown>) => {
+  if (!VERDICTS.has(String(d.verdict))) fail(where, `verdict ${String(d.verdict)}`);
+  for (const k of ["recommendation", "would_change"] as const)
+    if (!text(d[k])) fail(where, `no ${k}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d.reviewed))) fail(where, "reviewed is not a date");
+  if (d.verdict !== "stands" && !text(d.changed))
+    fail(where, "a refined or changed decision must say what changed");
+  if (d.verdict === "stands" && d.changed !== undefined) fail(where, "stands, yet says it changed");
+  const why = d.why as unknown[];
+  if (!Array.isArray(why) || why.length < 1 || why.length > 4)
+    fail(where, "needs one to four reasons");
+  else for (const [i, w] of why.entries()) cites(where, w, `reason ${i + 1}`);
+  cites(where, d.alternative, "the alternative");
+};
+// The countries a decision may be argued for: those with a candidate region.
+const candidateCountries = new Set(
+  parseCsv(readFileSync(join(ROOT, "data/regions.csv"), "utf8")).map((r) => r.country),
+);
 for (const file of walk(join(ROOT, "data/decisions"), ".json")) {
   const list = readJson(file);
   if (!Array.isArray(list)) {
@@ -441,19 +461,44 @@ for (const file of walk(join(ROOT, "data/decisions"), ".json")) {
     if (!text(d.id) || decisionIds.has(String(d.id))) fail(where, "missing or duplicate id");
     decisionIds.add(String(d.id));
     if (!AREAS.has(String(d.area))) fail(where, `area ${String(d.area)}`);
-    if (!VERDICTS.has(String(d.verdict))) fail(where, `verdict ${String(d.verdict)}`);
-    for (const k of ["question", "recommendation", "would_change"] as const)
-      if (!text(d[k])) fail(where, `no ${k}`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d.reviewed))) fail(where, "reviewed is not a date");
-    if (d.verdict !== "stands" && !text(d.changed))
-      fail(where, "a refined or changed decision must say what changed");
-    if (d.verdict === "stands" && d.changed !== undefined)
-      fail(where, "stands, yet says it changed");
-    const why = d.why as unknown[];
-    if (!Array.isArray(why) || why.length < 1 || why.length > 4)
-      fail(where, "needs one to four reasons");
-    else for (const [i, w] of why.entries()) cites(where, w, `reason ${i + 1}`);
-    cites(where, d.alternative, "the alternative");
+    if (!text(d.question)) fail(where, "no question");
+    argued(where, d);
+    // Where it was argued (data/SCHEMA.md): a systems decision rests on a country's climate, law
+    // and prices, so it names that country; another country's version goes in `by_country`.
+    const wf = d.written_for as { country?: unknown; place?: unknown; also?: unknown } | undefined;
+    if (wf === undefined) {
+      if (d.area === "systems") fail(where, "a systems decision needs written_for");
+      if (d.by_country !== undefined) fail(where, "by_country without written_for");
+    } else {
+      const home = String(wf.country);
+      if (!candidateCountries.has(home) || !text(wf.place))
+        fail(where, "written_for needs a candidate country's ISO code and the place in words");
+      const seen = new Set([home]);
+      const also = wf.also ?? [];
+      if (!Array.isArray(also)) fail(where, "written_for.also must list ISO codes");
+      for (const code of Array.isArray(also) ? also : []) {
+        if (!candidateCountries.has(String(code)) || seen.has(String(code)))
+          fail(where, `written_for.also ${String(code)} is not another candidate country`);
+        seen.add(String(code));
+      }
+      const by = d.by_country;
+      if (by !== undefined && (!by || typeof by !== "object" || Array.isArray(by)))
+        fail(where, "by_country must map ISO codes to the decision argued there");
+      else
+        for (const [code, v] of Object.entries((by ?? {}) as Record<string, unknown>)) {
+          const at = `${where} ${code}`;
+          if (!candidateCountries.has(code) || seen.has(code))
+            fail(at, "by_country names a country that is not another candidate country");
+          seen.add(code);
+          if (!v || typeof v !== "object") {
+            fail(at, "not a decision");
+            continue;
+          }
+          const e = v as Record<string, unknown>;
+          if (!text(e.place)) fail(at, "no place");
+          argued(at, e);
+        }
+    }
     const link = d.link as { href?: unknown; label?: unknown } | undefined;
     if (!text(link?.label) || !/^\/[a-z0-9/-]*$/.test(String(link?.href)))
       fail(where, "link needs a label and a site path");

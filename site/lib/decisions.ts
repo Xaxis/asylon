@@ -1,29 +1,8 @@
 import "server-only";
+import { type Area, type Decision, type Shown, shownFor, type Verdict } from "./decision-country";
 import { list, readJson } from "./repo";
 
-/** A claim with the sources that carry it (keys into research/sources/*.json). */
-export interface Point {
-  text: string;
-  sources: string[];
-}
-export type Verdict = "stands" | "refined" | "changed";
-export type Area = "place" | "law" | "money" | "systems" | "plan";
-
-/** One recommendation of the plan, as last re-examined (data/decisions/*.json, see data/SCHEMA.md). */
-export interface Decision {
-  id: string;
-  area: Area;
-  question: string;
-  recommendation: string;
-  verdict: Verdict;
-  reviewed: string;
-  why: Point[];
-  alternative: Point;
-  would_change: string;
-  /** What the last review changed; absent when it changed nothing. */
-  changed?: string;
-  link: { href: string; label: string };
-}
+export type { Area, Decision, Point, Shown, Verdict } from "./decision-country";
 
 export const AREAS: Record<Area, string> = {
   place: "Where",
@@ -50,3 +29,7 @@ export function decisions(): Decision[] {
     .sort((a, b) => order.indexOf(a.d.area) - order.indexOf(b.d.area) || a.i - b.i)
     .map(({ d }) => d);
 }
+
+/** Every decision as shown where the region in force lies in `country` (data/SCHEMA.md). */
+export const decisionsFor = (country: string): Shown[] =>
+  decisions().map((d) => shownFor(d, country));
