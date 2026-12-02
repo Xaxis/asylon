@@ -13,9 +13,11 @@
 # directory, which reads research/, data/ and agreements/ from the repository root.
 #
 # Production settings are created once and never printed or passed on a command line.
-# DATABASE_URL, OWNER_EMAILS, ADMIN_EMAIL, MAIL_FROM and RESEND_API_KEY come from .env; CODE_SECRET and
-# CRON_SECRET are generated for production alone; PUBLIC_ORIGIN is https://asylon.space. A
-# setting that already exists in Vercel is left as it is: to change one, delete it there first.
+# DATABASE_URL, OWNER_EMAILS, ADMIN_EMAIL, MAIL_FROM, RESEND_API_KEY, OVERLOOK_SITE (the visit
+# counter's site key, read at build) and OVERLOOK_KEY (signs the portal's events) come from .env;
+# CODE_SECRET and CRON_SECRET are generated for production alone; PUBLIC_ORIGIN is
+# https://asylon.space. A setting that already exists in Vercel is left as it is: to change one,
+# delete it there first.
 # RESEND_API_KEY is added as soon as .env has one; until then sign-in says mail is not set up.
 #
 # A deploy counts only when a production domain proves it:
@@ -134,7 +136,7 @@ if [[ $check_only == 0 ]]; then
       fail "could not set $1: $(body "$r" | jq -r '.error.message // empty' | head -c 200)"
     echo "set $1 for production"
   }
-  for key in DATABASE_URL OWNER_EMAILS ADMIN_EMAIL MAIL_FROM RESEND_API_KEY; do
+  for key in DATABASE_URL OWNER_EMAILS ADMIN_EMAIL MAIL_FROM RESEND_API_KEY OVERLOOK_SITE OVERLOOK_KEY; do
     VALUE="$(from_env "$key")" set_env "$key"
   done
   VALUE="https://$apex" set_env PUBLIC_ORIGIN
