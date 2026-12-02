@@ -27,6 +27,7 @@ import { type Browser, type BrowserContext, chromium } from "playwright-core";
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
+import { clearTestLimits } from "../lib/limits.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const siteRequire = createRequire(join(ROOT, "site/package.json"));
@@ -282,14 +283,7 @@ async function look(who: Who, path: string, name: string, part?: string) {
 // --- the run ---
 
 await db.connect();
-// The test admin is one fixed address (the server's ADMIN_EMAIL), allowed 10 codes a day; its own
-// code and guess limits are cleared first, which touches no one else's.
-if (!/^test-[a-z0-9-]+@example\.com$/.test(ADMIN)) throw new Error("ADMIN must be a test address.");
-await q(
-  `update asylon.rate_limits set reset_at = now()
-    where (bucket like 'code-%:' || $1 || '%' or bucket like 'guess-%:' || $1 || '%') and reset_at > now()`,
-  [ADMIN],
-);
+await clearTestLimits(db, [ADMIN]);
 const made: string[] = [];
 let settingsTouched = false;
 try {

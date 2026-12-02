@@ -38,6 +38,7 @@ import { type Browser, chromium } from "playwright-core";
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
+import { clearTestLimits } from "../lib/limits.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const pg = createRequire(join(ROOT, "site/package.json"))("pg") as typeof import("pg");
@@ -532,18 +533,7 @@ async function deleteAccount(who: Person): Promise<true | string> {
 
 await db.connect();
 const since = new Date();
-// The admin and the steward are fixed test addresses, allowed 10 codes a day. Their code and guess
-// windows end now, as the admin panel's clear does, so a day of runs does not run them out. Only
-// test addresses: anything else is left alone.
-for (const email of [ADMIN, STEWARD])
-  if (/^test-[\w.-]+@example\.com$/.test(email))
-    await db.query(
-      `delete from asylon.rate_limits
-        where (bucket like 'code-%' or bucket like 'guess-%')
-          and (substr(bucket, strpos(bucket, ':') + 1) = $1
-               or starts_with(substr(bucket, strpos(bucket, ':') + 1), $1 || ' '))`,
-      [email],
-    );
+await clearTestLimits(db, [ADMIN, STEWARD]);
 try {
   // Who may open the queue at all.
   for (const path of [

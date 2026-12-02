@@ -25,6 +25,7 @@ import { type Browser, type BrowserContext, chromium, type Page } from "playwrig
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
+import { clearTestLimits } from "../lib/limits.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const pg = createRequire(join(ROOT, "site/package.json"))("pg") as typeof import("pg");
@@ -218,6 +219,7 @@ const versions = async () =>
   (await q<{ n: number }>("select count(*)::int as n from asylon.settings_versions"))[0]?.n ?? 0;
 
 await db.connect();
+await clearTestLimits(db, [ADMIN]);
 const [{ max: startId } = { max: 0 }] = await q<{ max: number }>(
   "select coalesce(max(id), 0)::int as max from asylon.settings_versions",
 );
@@ -344,7 +346,7 @@ try {
       JSON.stringify(rv.value.floors) === JSON.stringify({ residency: 5 }) &&
       rv.set_by === admin.id &&
       rv.set_by_role === "admin",
-    "the version row holds exactly what was changed, set by the admin",
+    `the version row holds exactly what was changed, set by the admin (${JSON.stringify(rv?.value)}, ${rv?.set_by_role}, ${rv?.set_by === admin.id ? "the admin's id" : "another id"})`,
   );
   const [audit] = await q<{ detail: Record<string, unknown> }>(
     "select detail from asylon.audit_log where action = 'admin.setting_saved' and actor = $1 and (detail->>'version')::int = $2",
@@ -536,9 +538,12 @@ try {
   // Others are turned away: a plain member, and a direct POST from their session.
   const plain = await signIn(browser, PLAIN);
   const res = await plain.page.goto(PAGE);
+  // A notFound() thrown in a layout is drawn once the browser hydrates, as in admin.ts: on a busy
+  // machine that is after the load event.
+  const nothing = plain.page.getByRole("heading", { name: "Nothing here" });
+  await nothing.waitFor({ timeout: 60_000 }).catch(() => undefined);
   check(
-    res?.status() === 404 &&
-      (await plain.page.getByRole("heading", { name: "Nothing here" }).count()) === 1,
+    res?.status() === 404 && (await nothing.count()) === 1,
     "a plain member gets the ordinary 404",
   );
   const n1 = await versions();

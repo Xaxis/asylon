@@ -20,6 +20,7 @@ import { parseDetachedFile } from "../../model/src/ots.ts";
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
+import { clearTestLimits } from "../lib/limits.ts";
 
 const pg = createRequire(resolve(import.meta.dirname, "../../site/package.json"))(
   "pg",
@@ -123,6 +124,14 @@ async function submit(page: Page, button: string, expect: RegExp) {
   check(expect.test(text), `${button}: "${text.trim()}"`);
 }
 
+const db = new pg.Client({
+  connectionString: DATABASE_URL,
+  ssl: /@(localhost|127\.0\.0\.1)[:/]/.test(DATABASE_URL)
+    ? false
+    : { ca: SUPABASE_ROOT_CA, rejectUnauthorized: true },
+});
+await db.connect();
+await clearTestLimits(db, [STEWARD]);
 const browser = await chromium.launch({ args: CHROMIUM_ARGS });
 try {
   // A new member.
@@ -398,13 +407,6 @@ try {
   await browser.close();
   // A run that stopped early has not reached the Account pages: erase its test members here, as
   // eraseMember does. The test notice goes too, run or no run: members would see it otherwise.
-  const db = new pg.Client({
-    connectionString: DATABASE_URL,
-    ssl: /@(localhost|127\.0\.0\.1)[:/]/.test(DATABASE_URL)
-      ? false
-      : { ca: SUPABASE_ROOT_CA, rejectUnauthorized: true },
-  });
-  await db.connect();
   const left = await db.query<{ id: string }>(
     "select id from asylon.members where email = any($1)",
     [[member, STEWARD]],

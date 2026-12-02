@@ -87,6 +87,8 @@ shows the build marker in the footer.
 - **API:** curl with the real method and headers (cron needs `Authorization: Bearer $CRON_SECRET`), then
   a read-only request to confirm side effects.
 - **Portal:** `node --env-file=.env tools/site/portal.ts` against the dev server drives the whole member path.
+  A drive that signs in a fixed test address (test-admin, test-steward) clears that address's sign-in
+  limits first with `clearTestLimits` (`tools/lib/limits.ts`): each address may ask for 10 codes a day.
 - **CLI:** run the command; check stdout, the exit code and `git status --short data/derived`.
 
 ## Evidence

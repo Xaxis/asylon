@@ -23,6 +23,7 @@ import { type Browser, type BrowserContext, chromium, type Page } from "playwrig
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
+import { clearTestLimits } from "../lib/limits.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const pg = createRequire(join(ROOT, "site/package.json"))("pg") as typeof import("pg");
@@ -220,20 +221,7 @@ async function askCode(email: string): Promise<number> {
 }
 
 await db.connect();
-// The fixed test addresses sign in on every run, so their daily sign-in limits would stop the tenth
-// run of a day. Each run starts them clear, as the admin's "Clear sign-in limits" does, and touches
-// no address outside test-*@example.com.
-for (const email of [ADMIN, STEWARD]) {
-  if (!/^test-[a-z0-9-]+@example\.com$/.test(email))
-    throw new Error(`${email} is not a test address`);
-  await db.query(
-    `delete from asylon.rate_limits
-      where (bucket like 'code-%' or bucket like 'guess-%')
-        and (substr(bucket, strpos(bucket, ':') + 1) = $1
-             or starts_with(substr(bucket, strpos(bucket, ':') + 1), $1 || ' '))`,
-    [email],
-  );
-}
+await clearTestLimits(db, [ADMIN, STEWARD]);
 const since = new Date();
 const browser = await chromium.launch({ args: CHROMIUM_ARGS });
 try {
