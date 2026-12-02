@@ -17,7 +17,7 @@ import {
   UNKNOWN_P_CHOICES,
 } from "@asylon/model";
 import { z } from "zod";
-import { capitalise, inSentence, listText, percent, timesWord } from "./text.ts";
+import { capitalise, inSentence, listText, numberWord, percent, timesWord } from "./text.ts";
 
 export const SETTING_KEYS = ["location.ranking", "location.pin", "plan.people"] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
@@ -133,6 +133,27 @@ export function normalRanking(s: LocationSettings): LocationSettings | undefined
   return Object.keys(out).length ? out : undefined;
 }
 
+/**
+ * Why the rule could not choose under these settings, or null. It needs a first choice and two
+ * backups, each from another country, among the regions it may pick: those not left out and, for
+ * the protection rule, those that reach the floors. The regions every household can reach under
+ * the published floors lie in only three countries, so leaving one of them out is refused here, and
+ * in the explorer before a save, with what to change instead.
+ */
+export function rankingProblem(s: LocationSettings, regions: Context["regions"]): string | null {
+  const out = new Set(s.exclude ?? []);
+  const protection = (s.rule ?? PUBLISHED_RULE) === "protection";
+  const floors = { ...REACH_FLOORS, ...(s.floors ?? {}) };
+  const open = regions.filter(
+    (r) => !out.has(r.id) && (!protection || !r.scores || reaches(r.scores, floors)),
+  );
+  const countries = new Set(open.map((r) => r.country)).size;
+  if (countries >= 3) return null;
+  return protection
+    ? `The regions every founding household can reach, less those left out, are in ${countries ? numberWord(countries) : "no"} ${countries === 1 ? "country" : "countries"}; the rule needs three, for a first choice and two backups in other countries. Leave fewer regions out, lower a floor, or use the balanced rule.`
+    : "Leave regions in at least three countries, or the rule cannot choose a first choice and two backups in other countries.";
+}
+
 /** The schema for each key's value, against the regions that exist. */
 export function schemas(ctx: Context) {
   const ids = ctx.regions.map((r) => r.id) as [string, ...string[]];
@@ -175,18 +196,10 @@ export function schemas(ctx: Context) {
         .optional(),
       exclude: z.array(region).optional(),
     })
-    .refine((s) => {
-      // The rule needs a primary and two backups, each from another country, among the regions it
-      // may pick: those not left out and, for the protection rule, those that reach the floors.
-      const out = new Set(s.exclude ?? []);
-      const floors = { ...REACH_FLOORS, ...(s.floors ?? {}) };
-      const open = ctx.regions.filter(
-        (r) =>
-          !out.has(r.id) &&
-          ((s.rule ?? PUBLISHED_RULE) !== "protection" || !r.scores || reaches(r.scores, floors)),
-      );
-      return new Set(open.map((r) => r.country)).size >= 3;
-    }, "Leave regions open in at least three countries, or the rule cannot choose a primary and two backups.")
+    .superRefine((s, check) => {
+      const problem = rankingProblem(s as LocationSettings, ctx.regions);
+      if (problem) check.addIssue({ code: "custom", message: problem });
+    })
     .transform((s) => normalRanking(s as LocationSettings) ?? null);
   const pin = z
     .strictObject({

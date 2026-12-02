@@ -375,7 +375,8 @@ force. The keys:
   `residency`, `foreign_land`, `density_legal`, whole numbers 0 to 10), `balance` (0.2 to 0.8 in
   steps of 0.05), `gate` (false), `severityStep` (`SEVERITY_STEP_CHOICES`), `unknownP`
   (`UNKNOWN_P_CHOICES`), `equalResilience` (true), `scale` (criterion id to a multiplier, 0 to 3 in
-  steps of 0.25) and `exclude` (region ids). Regions in at least three countries must stay open.
+  steps of 0.25) and `exclude` (region ids). The regions the rule may pick (for the protection rule, those that reach the floors) must stay
+  in at least three countries: `rankingProblem` in `site/lib/settings.ts` says what to change.
 - `location.pin`: `{primary, backups: [id, id], reason}`, three different scored regions; the
   reason is shown on the public pages.
 - `plan.people`: a whole number from 10 to 100, in place of `plan_people` above.

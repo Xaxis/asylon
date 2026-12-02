@@ -18,7 +18,13 @@ import {
 const read = (p: string) =>
   JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), "utf8"));
 const sites = read("data/derived/sites.json") as {
-  regions: { id: string; country: string; name: string; scores: Record<string, number | null> }[];
+  regions: {
+    id: string;
+    country: string;
+    name: string;
+    reaches: boolean;
+    scores: Record<string, number | null>;
+  }[];
 };
 const ctx: Context = {
   regions: sites.regions.map(({ id, country, name, scores }) => ({ id, country, name, scores })),
@@ -68,8 +74,21 @@ test("ranking values off the published choices or steps are refused", () => {
   assert.match(refused("location.ranking", { balance: 0.53 }), /steps of 0\.05/);
   assert.match(
     refused("location.ranking", { floors: { residency: 10, foreign_land: 10, density_legal: 10 } }),
-    /at least three countries/,
+    /can reach, less those left out, are in no countries; .*lower a floor/,
   );
+  // Under the published floors every household can reach regions in only three countries, one of
+  // them with a single region: leave that region out and the rule has two countries left.
+  const reachable = new Map<string, string[]>();
+  for (const r of sites.regions.filter((x) => x.reaches))
+    reachable.set(r.country, [...(reachable.get(r.country) ?? []), r.id]);
+  const alone = [...reachable.values()].find((ids) => ids.length === 1)?.[0];
+  if (reachable.size === 3 && alone) {
+    assert.match(
+      refused("location.ranking", { exclude: [alone] }),
+      /are in two countries; the rule needs three/,
+    );
+    assert.ok(accepted("location.ranking", { exclude: [alone], rule: "balanced" }));
+  }
 });
 
 test("ranking values are kept only where they differ from the published ranking", () => {

@@ -31,6 +31,7 @@ import {
   FLOOR_KEYS,
   FLOOR_WORDS,
   normalRanking,
+  rankingProblem,
   rankingWords,
   SCALE,
 } from "@/lib/settings";
@@ -123,6 +124,9 @@ export function RankingExplorer({
   }, [regions, threats]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `key` is the settings, serialised
   const result = useMemo(() => {
+    // The same check the save makes, so the preview never shows a pick that cannot be saved.
+    const problem = rankingProblem(settings ?? {}, regions);
+    if (problem) return { ok: false as const, message: problem };
     try {
       return { ok: true as const, ...chooseUnder(regions, threats, settings ?? {}) };
     } catch (e) {
@@ -360,21 +364,16 @@ export function RankingExplorer({
 
       <div className={styles.summary} aria-live="polite">
         <H className={styles.title}>What the rule picks</H>
+        <p>
+          {settings
+            ? `${capitalise(rankingWords(settings, names).join("; "))}.`
+            : "As published: nothing is changed."}{" "}
+          <button type="button" className="btn quiet small" disabled={!settings} onClick={reset}>
+            Reset these controls to the published ranking
+          </button>
+        </p>
         {result.ok && shown ? (
           <>
-            <p>
-              {settings
-                ? `${capitalise(rankingWords(settings, names).join("; "))}.`
-                : "As published: nothing is changed."}{" "}
-              <button
-                type="button"
-                className="btn quiet small"
-                disabled={!settings}
-                onClick={reset}
-              >
-                Back to the published ranking
-              </button>
-            </p>
             <dl className={styles.picks}>
               <div data-pick="shown">
                 <dt>Shown under these settings</dt>
@@ -413,7 +412,9 @@ export function RankingExplorer({
             </p>
           </>
         ) : !result.ok ? (
-          <p className="form-error">{result.message}</p>
+          <p className="form-error" data-problem>
+            {result.message}
+          </p>
         ) : null}
       </div>
 
