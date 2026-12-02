@@ -3,7 +3,8 @@ import Link from "next/link";
 import { DocReader } from "@/components/DocReader";
 import { PageHead } from "@/components/PageHead";
 import { TableScroll } from "@/components/TableScroll";
-import { entities, registerDoc, registerDocs } from "@/lib/agreements";
+import { entities, registerDoc, registerDocs, registerVersions } from "@/lib/agreements";
+import { repoLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Charter",
@@ -24,13 +25,14 @@ const LAYERS = [
   },
   {
     name: "The members",
-    does: "Live there, work there, and decide together. Each signs the charter and the agreements that apply to them.",
+    does: "Live there, work there, and decide together. Each signs the charter and the agreements that apply to them. The board they elect admits new members, and anyone it refuses may appeal to them all.",
     link: null,
   },
 ];
 
 export default function CharterPage() {
   const charter = registerDoc("charter");
+  const earlier = charter ? registerVersions("charter").filter((v) => v < charter.version) : [];
   const others = registerDocs().filter((d) => d.id !== "charter");
   const forms = entities();
   return (
@@ -80,10 +82,20 @@ export default function CharterPage() {
         <section className="section" aria-labelledby="text">
           <div className="wrap doc-title">
             <h2 id="text">The charter, draft {charter.version}</h2>
-            {/\bLand Trust\b/.test(charter.body) ? (
-              <p className="muted">
-                This draft names the form for the United States, a land trust and its ground lease.
-                Where the land is in Uruguay or New Zealand, the forms above take their place.
+            <p className="muted narrow">{charter.summary}</p>
+            {earlier.length ? (
+              <p className="muted narrow">
+                Members sign each draft in the portal once the founder has entered it in the
+                Register; until then the portal offers the draft before it. A signature on any draft
+                still counts on the path to join, and anyone who signed an earlier draft is invited
+                to sign the newest. Earlier drafts, kept as they were signed:{" "}
+                {earlier.map((v, i) => (
+                  <span key={v}>
+                    {i ? ", " : ""}
+                    <a href={repoLink(`agreements/charter/v${v}.md`)}>draft {v}</a>
+                  </span>
+                ))}
+                .
               </p>
             ) : null}
           </div>

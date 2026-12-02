@@ -51,9 +51,14 @@ export default async function Agreements() {
                       {sig.key_address ? " · with key" : ""}
                     </span>
                     {!current ? (
-                      <Link className="btn small" href={`/members/agreements/${d.id}`}>
-                        Review v{d.version}
-                      </Link>
+                      <>
+                        <span className="muted" style={{ fontSize: "0.8rem" }}>
+                          Still counts on your path
+                        </span>
+                        <Link className="btn small" href={`/members/agreements/${d.id}`}>
+                          Review v{d.version}
+                        </Link>
+                      </>
                     ) : null}
                   </>
                 ) : (

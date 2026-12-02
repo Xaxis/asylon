@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Markdown } from "@/components/Markdown";
 import { CopyButton } from "@/components/portal/CopyButton";
 import { SignForm } from "@/components/portal/SignForm";
+import { registerDoc } from "@/lib/agreements";
+import { versionNotes } from "@/lib/register";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { getMember } from "@/server/members";
@@ -39,6 +41,12 @@ export default async function AgreementPage({
     >`select address from asylon.keys where member_id = ${viewer.memberId} and revoked_at is null order by verified_at`,
   ]);
   const signed = sigs.find((s) => s.doc_id === doc.id && s.doc_version === doc.version);
+  const notes = versionNotes(
+    doc.version,
+    sigs.filter((s) => s.doc_id === doc.id).map((s) => s.doc_version),
+    registerDoc(doc.id)?.version,
+  );
+  const earlier = sigs.find((s) => s.doc_id === doc.id && s.doc_version === notes.signedEarlier);
   const { summary, body } = splitHeader(doc.body);
   // Minute precision: the statement must be identical in the wallet and on the server.
   const at = `${new Date().toISOString().slice(0, 16)}Z`;
@@ -50,6 +58,15 @@ export default async function AgreementPage({
         </p>
         <h1>{doc.title}</h1>
         <p className="lede">{summary}</p>
+        {notes.draftAhead ? (
+          <p className="muted" style={{ marginTop: "0.75rem" }}>
+            Version {notes.draftAhead} is out for discussion on the{" "}
+            <Link href={doc.id === "charter" ? "/charter" : `/charter/${doc.id}`}>public page</Link>
+            , and is not open for signing yet: it opens here once the founder enters it in the
+            Register. You can sign version {doc.version} now. A signature on any version counts on
+            your path.
+          </p>
+        ) : null}
       </header>
       <div className="hash-line">
         <span className="label">SHA-256</span>
@@ -80,14 +97,23 @@ export default async function AgreementPage({
           </p>
         </section>
       ) : (
-        <SignForm
-          action={signDocument}
-          doc={{ id: doc.id, version: doc.version, title: doc.title, sha256: doc.sha256 }}
-          memberId={viewer.memberId}
-          defaultName={member.display_name}
-          at={at}
-          keys={keys.map((k) => k.address)}
-        />
+        <>
+          {earlier ? (
+            <p className="panel" style={{ margin: 0 }}>
+              You signed version {earlier.doc_version} on {fmt.format(earlier.signed_at)} UTC. That
+              signature still counts on your path to join. You are invited to sign version{" "}
+              {doc.version} too, to say you endorse it as well.
+            </p>
+          ) : null}
+          <SignForm
+            action={signDocument}
+            doc={{ id: doc.id, version: doc.version, title: doc.title, sha256: doc.sha256 }}
+            memberId={viewer.memberId}
+            defaultName={member.display_name}
+            at={at}
+            keys={keys.map((k) => k.address)}
+          />
+        </>
       )}
     </>
   );

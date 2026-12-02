@@ -94,7 +94,7 @@
           "id": "charter",
           "title": "Sign the charter draft",
           "why": "The charter is what a founding household agrees to build under; signing the draft says you accept its rules as the basis for founding, whatever your own views.",
-          "how": "Read the latest draft under Agreements and sign it.",
+          "how": "Read the latest draft under Agreements and sign it. A signature on an earlier draft still counts; when a new draft opens for signing, you are invited to sign that one too.",
           "evidence": { "kind": "signed", "doc": "charter" },
           "criteria": ["charter"]
         },
@@ -117,8 +117,8 @@
         {
           "id": "bitcoin-key",
           "title": "Prove a Bitcoin key",
-          "why": "A founding household's share of the land waits in an escrow of its own, which needs your key to move and lets you alone take it back after the refund date.",
-          "how": "Sign a short message with a wallet you control, on the Bitcoin keys page. It costs nothing and moves no money.",
+          "why": "The charter makes it a condition of becoming a founding member: a founding household's share of the land waits in an escrow of its own, which needs your key to move and lets you alone take it back after the refund date.",
+          "how": "Sign a short message with a wallet you control, on the Bitcoin keys page. It costs nothing and moves no money. If a disability makes setting up a wallet hard, ask the stewards: they help you set one up, and the key is still yours alone.",
           "evidence": { "kind": "key" },
           "criteria": ["means"]
         }
@@ -128,7 +128,7 @@
       "stage": "founding",
       "next": "resident",
       "advance": "stewards",
-      "summary": "In the founding circle. Residence begins when there are homes: the stewards record it when your household moves in, and the provisional year starts.",
+      "summary": "In the founding circle. Residence begins when your household moves to the village: the stewards record it, and the provisional year starts. A home of your own is allocated only after that year, as the charter says.",
       "quests": []
     }
   ],

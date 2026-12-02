@@ -78,3 +78,21 @@ export function keyChallenge(memberId: string, address: string, day: string): st
     `Date: ${day}`,
   ].join("\n");
 }
+
+/**
+ * What to tell a member beside the newest version of a document the database holds: the latest
+ * earlier version they signed, which still counts on their path (it reads any version), unless they
+ * signed this one too; and a newer version the repository holds that is out for discussion but not
+ * yet open for signing, because only the founder enters a version in the Register.
+ */
+export function versionNotes(
+  published: number,
+  signed: readonly number[],
+  inRepository: number | undefined,
+): { signedEarlier: number | null; draftAhead: number | null } {
+  const earlier = signed.filter((v) => v < published);
+  return {
+    signedEarlier: signed.includes(published) || !earlier.length ? null : Math.max(...earlier),
+    draftAhead: inRepository !== undefined && inRepository > published ? inRepository : null,
+  };
+}

@@ -85,8 +85,10 @@ export default async function Stewards() {
         <h2 id="members">Members</h2>
         <p className="muted">
           Every move names the written criterion it rests on, the same for everyone. Fit or
-          compatibility is never a reason: the law on who may join covers it, in Uruguay and New
-          Zealand as in the United States.
+          compatibility is never a reason. The law where the land lies governs who may join: in
+          Uruguay the co-operatives law and the law against discrimination, in New Zealand the Human
+          Rights Act, and in the United States the Fair Housing Act and the state&apos;s own fair
+          housing law.
         </p>
         <TableScroll label="Stewards table">
           <table className="data">

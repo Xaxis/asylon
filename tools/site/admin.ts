@@ -293,11 +293,18 @@ try {
     "---\ntitle: Admin test document\nkind: privacy\nbinding: false\nsummary: Exists only while tools/site/admin.ts runs.\n---\n\n# Admin test document\n\nThis exists only while the admin test runs.\n",
   );
   await admin.page.goto("/members/admin/documents");
-  const charter = admin.page.locator('li[data-doc="charter@2"]');
+  // The newest charter draft, while the founder has not yet published it, is offered with a button
+  // this run never presses.
+  const draft = Math.max(
+    ...readdirSync(join(ROOT, "agreements/charter")).map((f) =>
+      Number(/^v(\d+)\.md$/.exec(f)?.[1] ?? 0),
+    ),
+  );
+  const charter = admin.page.locator(`li[data-doc="charter@${draft}"]`);
   if ((await charter.locator(".tag", { hasText: "Not published" }).count()) === 1)
     check(
-      (await charter.getByRole("button", { name: "Publish v2" }).count()) === 1,
-      "charter v2 is listed as not published, with a Publish button (not pressed)",
+      (await charter.getByRole("button", { name: `Publish v${draft}` }).count()) === 1,
+      `charter v${draft} is listed as not published, with a Publish button (not pressed)`,
     );
   const docRow = admin.page.locator(`li[data-doc="${DOC}@1"]`);
   await docRow.getByRole("checkbox").evaluate((el) => el.removeAttribute("required"));

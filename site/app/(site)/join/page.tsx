@@ -102,8 +102,9 @@ export default function JoinPage() {
             once its published steps are done, and the stewards decide, with a note that you can
             read. Every decision names the written criterion it rests on, and the criteria are the
             same for everyone: the charter, taking part, skills, the means to pay the share or an
-            agreed way to work it off, and conduct that bears on others&apos; safety.
-            &ldquo;Fit&rdquo; is never a reason. <a href="#how">How joining works</a>
+            agreed way to work it off, living in the village through a provisional year, and conduct
+            that bears on others&apos; safety. &ldquo;Fit&rdquo; is never a reason.{" "}
+            <a href="#how">How joining works</a>
           </p>
         </div>
       </section>

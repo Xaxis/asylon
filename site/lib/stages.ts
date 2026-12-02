@@ -51,13 +51,17 @@ export const STAGES = [
  * law-fair-housing in data/decisions/legal.json): its rules, the farm and community work, living
  * there, the share at cost or the mutual aid work that pays it, and taking part. Never belief, fit
  * or compatibility. Recorded with every move a steward makes; db/migrations/0004_stage_criterion.sql
- * lists the same ids, which stay as they are while the words follow the law.
+ * lists the same ids, which stay as they are while the words follow the law. The charter's own list
+ * (section 3 of agreements/charter/v<n>.md) names them by CRITERION_SHORT, in this order, and
+ * check:data fails if the two drift apart.
  */
 export const CRITERIA = {
   charter: "Accepts the charter's rules and the co-operative's statutes, whatever their own views",
   participation: "Takes part as agreed: calls, Phase 0, visits and the duties of membership",
-  skills: "Does, or will learn, the farm and community work the village requires",
-  means: "Can pay the share at cost, or has agreed the mutual aid work that pays it",
+  skills:
+    "Has the skills the village needs for its farm and community work, or is willing to learn them",
+  means:
+    "Can pay the share at cost, or has agreed the mutual aid work that pays it, and to be a founding member controls a Bitcoin key of their own",
   provisional: "Intends to live in the village, through a provisional year either side may end",
   safety: "Keeps the rules of conduct where others' safety is at stake",
   request: "At the member's own request",
