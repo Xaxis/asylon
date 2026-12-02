@@ -118,8 +118,10 @@ home sites, and the plan counts that ground as `septic_site_acres_min` from
 absent and the plan lists the septic ground as unpriced. What the rules do say:
 
 - Lavalleja's departmental guidelines (Decreto 3571, article 65) require each home without a sewer
-  to have a suitable system of its own, a sealed pit or septic tank, placed if possible in the front
-  setback and at least 2 m from the boundary [@lavalleja2019directricesdec3571]. Since 2023 the
+  to have a suitable system, its own being a cesspit, septic tank or similar, placed if possible in
+  the front setback and at least 2 m from the boundary, and let a housing group adopt another
+  solution the Intendencia's technical offices accept [@lavalleja2019directricesdec3571;
+  @jdl2019art65uy]. Since 2023 the
   sanitary drawings must show the pit's or tank's capacity and its distance to the boundaries and to
   watercourses, with no distance set [@lavalleja2023dec3854].
 - Effluent let into the ground must meet national limits under a plan for the land it goes on, and
@@ -394,7 +396,7 @@ Each part of the work, and who should do it:
 | Part | Who | How it changes from 10 to 100 |
 | --- | --- | --- |
 | Design and approvals | An outside professional. In Uruguay, a professional on the environment ministry's register with a degree valid there designs the sewage, seeks its approvals and stays technically responsible; a professional geologist sites the well; a university professional signs any impact study | The same at every size. A member could take the sewage role only with a degree valid in Uruguay and a place on the register, which becomes worth seeking at 100, not before |
-| Daily running and testing | A skill trained across several members: at least two, so the one who runs the water is not the one who checks it, and either can stand in. They test chlorine and turbidity, sample for the laboratory, inspect the tanks, book the tankers and keep the records the authorisation asks for | Two at 10. More hands as the systems grow, and if the village builds a shared treatment plant, which the plan does not yet, the decree's dedicated, trained operating staff make running it a part-time member role, under the professional |
+| Daily running and testing | A skill trained across several members: at least two, so the one who runs the water is not the one who checks it, and either can stand in. They test chlorine and turbidity, sample for the laboratory, inspect the tanks, book the tankers and keep the records the authorisation asks for | Two at 10. More hands as the systems grow, and if the village builds a shared treatment plant, as the plan now does ([the sanitation design](/research/village-sanitation)), the decree's dedicated, trained operating staff make running it a part-time member role, under the professional |
 | Solid waste | Every household sorts; one or two members keep the returns and the records | The same, with more volume |
 | Hygiene and outbreak response | The public health skill, trained across members beside the health post, who also report unusual illness | Grows with the health post; at 100 a member with nursing or public health training leads it |
 
@@ -406,8 +408,9 @@ law-based need, and moves wastewater to Phase 1, when the approvals are sought.
 
 ### Does a septic system for each home still fit?
 
-In part. Lavalleja asks each home without a sewer for a system of its own, a sealed pit or a septic
-tank [@lavalleja2019directricesdec3571], so a tank for each home is the local form. But the homes
+In part. Lavalleja asks each home without a sewer for a suitable system, its own being a cesspit or
+a septic tank [@lavalleja2019directricesdec3571; @jdl2019art65uy], so a tank for each home is the
+local form. But the homes
 together are a group of homes without a public sewer, and that changes four things:
 
 - **One authorisation for the group.** Whoever holds the group of homes seeks the discharge
@@ -417,17 +420,18 @@ together are a group of homes without a public sewer, and that changes four thin
   the system's national technical approval and the Intendencia's for each case [@impo2008ley18308uy].
 - **What reaches the ground must meet a limit.** Effluent let into the ground must meet the decree's
   Table 6 under a land application plan with monitoring, away from flood plains and saturated soil
-  [@impo2025dec226uy]. A septic tank alone gives only primary treatment [@who2018sanitation]. Table 6
-  is published as an image that was not read, so whether a tank and drain field meet it, or each home
-  needs further treatment or a sealed pit emptied by tanker, is not settled.
+  [@impo2025dec226uy]. A septic tank alone gives only primary treatment [@who2018sanitation]. Table 6,
+  read on 2026-12-02, holds effluent let into the ground to 10 mg/L of Kjeldahl nitrogen, 20 of
+  nitrate and 5 of phosphorus, which a tank and drain field cannot meet, and effluent applied to a
+  planted plot to the plot's nutrient balance [@impo2025dec226uy; @epa2002owts].
 - **Sludge goes by licensed tanker** to an authorised plant [@impo2025dec226uy].
 - **The professional is a running cost**, for as long as the systems run, not a fee paid once.
 
-The model is unchanged. What this touches in it: `septic_usd_per_household` is a United States price
-for a conventional tank and drain field, which may be too little if Table 6 asks for more
-treatment; `land.septic_systems` counts one system for each household, which still holds as the
-local form; the plan has no line yet for the professional's fees, the authorisation's monitoring and
-reports, or emptying by tanker; and `septic_site_acres_min` stays absent for Uruguay.
+On 2026-12-02 the plan answered this with its own design, in [Sanitation and
+waste](/research/village-sanitation): a tank at each home, a small sewer, one shared planted filter
+and a plot of trees held to its nutrient balance, priced in the model's sanitation system with the
+tankers, the laboratory and the professional's design. `septic_site_acres_min` stays absent for
+Uruguay.
 
 ## What is still a stand-in
 
@@ -436,13 +440,14 @@ reports, or emptying by tanker; and `septic_site_acres_min` stays absent for Uru
 - **Septic ground.** No least area for an onsite system, so the plan leaves it unpriced; suburban
   land's 2,000 m2 a home would be a larger need if the homes are built there.
 - **Every other price.** The plan is still priced in United States dollars at United States prices
-  for everything except the building factor; only the regional inputs above are Lavalleja's.
+  for everything except the building factor and, since 2026-12-02, the sewage and the water tests;
+  only the regional inputs above are Lavalleja's.
 - **Stream flows.** The nearest gauges are named, but their flow records are not open.
 - **The building factor's homes.** The Minas contract is for small homes, some joined, built to a
   state tender; a co-operative's homes may cost more or less for each m2.
 - **The open legal questions** in section 4, and the ministry's list of which housing groups need a
   discharge authorisation.
-- **Sanitation's open points** in section 5: the effluent decree's Table 6 limits for disposal on
-  land, the ministry's register of competent professionals and what it asks of them, which foreign
-  degrees treaties admit, whether solar panels are general or specialised electronic equipment, and
-  whether the battery and electronics collection networks reach rural Lavalleja yet.
+- **Sanitation's open points** in section 5 and in [Sanitation and
+  waste](/research/village-sanitation): which foreign degrees treaties admit, whether solar panels
+  are general or specialised electronic equipment, and whether the battery and electronics
+  collection networks reach rural Lavalleja yet.

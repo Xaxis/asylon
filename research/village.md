@@ -51,8 +51,7 @@ the home sites at that size there and lists the ground as unpriced where no such
 read. Paths, yards, wild margins and streamside buffers come on top, and a real parcel will be
 larger. Buying it means a boundary survey, priced for the 40 to 80 acres a
 village is likely to buy [@fixr2025survey]. Preparing it means clearing and grading the building
-footprint [@fixr2025siteprep], a septic system for every household [@fixr2025septic] and a gravel
-road, priced from a 2022 guide [@fixr2022gravel] and brought to 2026 with the producer price index
+footprint [@fixr2025siteprep] and a gravel road, priced from a 2022 guide [@fixr2022gravel] and brought to 2026 with the producer price index
 for crushed stone [@bls2026ppistone]. The road's length belongs to the parcel; until a planner gives
 it, the model prices a design length of 0.4 km, a quarter-mile lane from the county road to
 buildings set back from it, with 0.1 and 1 km as its range.
@@ -145,6 +144,36 @@ the village. One well, one UV unit, one hand pump and one fire reserve serve any
 15 connections or 25 people one chlorinator and one operator, so their cost per person falls. At 100
 people the houses will sit in several clusters, and each cluster will need its own fire reserve; the
 local fire authority sets that number [@rcofm2023tp23001].
+
+## Sanitation and waste
+
+**How it is sized.** In Uruguay, the first choice, the village builds and runs its own sewage
+system, chosen and costed in [Sanitation and waste](/research/village-sanitation). Each home's
+water drains to its own septic tank, at least 2 m3 by Austria's rule for the tank ahead of a
+planted filter [@dotro2017wetlands]. A small sewer carries the settled water to one shared planted
+sand filter of 2 m2 a person, never loaded with more than 80 L a m2 a day and dosed by a siphon with
+no power [@dotro2017wetlands; @hoffmann2011wetlands]. The treated water feeds a plot of trees sized
+so they take up the nitrogen left in it [@epa2006landtreatment], which is the route Uruguay's
+effluent decree leaves open [@impo2025dec226uy]. Licensed tankers empty the tanks when members find
+them 30 percent full [@epa2002owts; @norris2000sludge], a laboratory tests the treated water and
+the drinking water at OSE's prices [@ose2026tarifasuy], and a registered professional designs the
+system and answers for it. Household waste is counted at Uruguay's national rate, about 45 percent
+of it organic and composted [@mambiente2024pngruy]. Elsewhere the model keeps a septic system for
+each household at a United States contractor's price [@fixr2025septic].
+
+**What we chose and why.** The decree's limits for effluent let into the ground are beyond a septic
+tank, or a tank and filter, so a drain field at each home will not do there; a planted plot held to
+its nutrient balance will. The shared filter needs no power or imported parts, its tanks and pipe
+are made in Uruguay, and members can run it. Dry toilets are the fallback, not the base. The bed's ground is bought with the land; the plot is
+part of the woodlot, and adds land only where it is the larger.
+
+**What fails first.** A filter clogs when solids escape tanks left too long; wet weeks stop the
+plot from taking water, so the design needs a store or a reserve plot, which the site's water
+balance sizes; tankers can stop coming. The write-up sets out what the village does then.
+
+**At 10, 30 and 100.** Tanks, sewer, filter and plot grow with the people; the professional, the
+authorisation and the tests are the village's at any size, so their cost per person falls. From 100
+people the filter is split so one part can rest [@dotro2017wetlands].
 
 ## Food
 
@@ -342,7 +371,7 @@ the median premium of the candidate states [@iii2026homeowners], and the shared 
 commercial property policy at a small business's median premium [@insureon2026property]. Every
 building is kept up at 2 percent of what it cost to build each year, the low end of the 2 to 4
 percent a National Research Council committee proposed for a stock of buildings, because these are
-new [@nrc1990ownership]. Site work and septic are counted with the land, the water line with water.
+new [@nrc1990ownership]. Site work is counted with the land, the water line with water, the septic tanks with sanitation.
 
 **What we chose and why.** Modest private homes and generous shared rooms, because a shared kitchen,
 workshop and school are where a village lives, and because they cost less per person than every

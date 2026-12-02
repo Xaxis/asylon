@@ -2,7 +2,8 @@
 
 The capacity calculator and the cost model compute everything from the entries in `data/inputs/`:
 `food`, `water`, `energy`, `shelter`, `comms`, `knowledge`, `compute`, `economy` and `security`,
-each with its sources, which are listed in `research/sources/infra.json`. This document says
+each with its sources, which are listed in `research/sources/infra.json`, and `sanitation`, whose
+sources are in `research/sources/sanitation.json`. This document says
 where the important ones come from, which climate they fit, how uncertain they are, and what a
 planner still has to decide. Prices were read in November 2026 unless an entry says otherwise.
 
@@ -111,6 +112,57 @@ Demand hides in four places: people, animals, garden and fire. The model counts 
 **Public water system.** Water piped to 15 service connections or to an average of 25 people for 60 days a year is a public water system [@ecfr2026pws; @epa2026publicwater], so a village of 30 or more is regulated, and a smaller one once its pipes serve 15 connections. Missouri needs the state's written construction authorization, on plans by an engineer, before a community water system or a water system serving a subdivision, land divided into 15 or more lots or tracts, is built [@mocsr2026pwspermit; @mocsr2026pwsdefs]; the engineering is not priced. In Missouri a certified chief operator, or a contract operator under a written agreement, must have responsible charge of its treatment and pipes [@mo2019csr6014]; where the state requires disinfection, only free chlorine (at least 0.5 mg/L entering the pipes) or chloramines are accepted as the disinfectant entering distribution, and a spring ruled under the direct influence of surface water must meet surface water treatment credits [@mo2019csr604]. UV then backs up chlorine. From `pws_people_threshold` (25 people) or `pws_connections_threshold` (15 connections), whichever is reached first, both from 40 CFR 141.2 [@ecfr2026pws], in United States regions the model adds `chlorinator_usd`, a Stenner peristaltic feed pump with its tank at 780 USD (690 to 975) [@poolweb2026stenner]; `pws_operator_usd_per_year`, 3,300 USD (3,000 to 6,600), from a contract operator's 2019 price for a small Stone County system's water, about 2,490 USD a year for two visits a month and a monthly sample, brought to 2026 with the consumer price index [@mopsc2019carriageoaks; @mdnr2020contractoperator; @bls2026cpiu]; and `pws_sampling_usd_per_year`, Missouri's fees for the state's own testing, 300 USD a year for a small groundwater system plus a primacy fee of 5.28 USD a connection (50 minimum) [@mdnr2026pwsfees; @mdnr2023primacyfee]. Outside the United States the law's demands on a shared supply are listed as unpriced.
 
 **Wells.** `well_drill_usd_per_ft` is 25 to 65 [@oldani2025driller; @maday2023bobvila], about 27 percent more in Alaska [@upgradedhome2022well]. Steel casing adds 33 to 130 USD a foot [@maday2023bobvila]. Manual backup pumps cost about 2,000 to 4,000 USD [@simplepump2026deep; @bison2026store; @simplepump2026solar]. In Ozark and Douglas counties, the Missouri Ozarks search area, domestic wells drilled since 2010 have a median depth of 370 ft (306 to 440) and about 84 ft of steel casing (84 to 126), with water standing a median 160 ft down [@mdnr2026waterwells]; other regions' depths were not found. A solar well pump kit with its drop pipe, cable and mount costs about 4,680 USD on sale (8,238 at its regular price) and lifts about 6,000 L a day from 300 ft [@rps2026solarpumps].
+
+## Sanitation and waste
+
+The design and its law are in [Sanitation and waste](/research/village-sanitation). Prices are
+Uruguayan, read on 2026-12-02 unless an entry says otherwise, and converted at `fx_uyu_per_usd`.
+
+**Tanks.** `septic_l_per_person` is 250 L and `septic_min_l` 2,000 L, Austria's rule for the septic
+tank ahead of a vertical-flow filter, with Germany's 300 L and 3,000 L as the high
+[@dotro2017wetlands]. `septic_tank_buried_usd_per_l` is a 1,000 L buried polyethylene tank made in
+Uruguay, USD 1,115, the only one sold for burying at Sodimac Uruguay; a packaged septic tank with a
+filter for 1,500 L a day is USD 1,999 there [@sodimac2026tanqueenterrableuy;
+@sodimac2026biodigestoruy]. `septic_sludge_l_per_person_year` is 29 L (22 to 95), from 0.08 L a day
+measured in South Africa [@norris2000sludge], and `septic_pump_at_fraction` is EPA's 30 percent
+[@epa2002owts].
+
+**The planted filter.** `vf_wetland_m2_per_person` is 2 m2 (1.2 to 4), capped below by
+`vf_max_hydraulic_load_l_per_m2_day`, 80 L a m2 (DWA 2017) [@dotro2017wetlands;
+@hoffmann2011wetlands]. `vf_sand_depth_m` is 0.5 m (1.0 in Denmark), `vf_gravel_depth_m` 0.3 m and
+`vf_freeboard_m` 0.15 m [@hoffmann2011wetlands; @dotro2017wetlands]; `vf_doses_per_day` is 4, at
+least 6 hours apart. Sand and gravel are priced by the 25 kg bag, `sand_uyu_per_t` UYU 2,960 and
+`gravel_uyu_per_t` UYU 3,320 (2,840 to 5,160) [@sodimac2026arenauy; @sodimac2026pedregullouy], at
+dry densities of 1.555 and 1.68 t a m3 [@engtoolbox2026soildensity]; a truckload is likely cheaper,
+washed and graded filter sand dearer. `pipe_pvc_110_uyu_per_m` is UYU 366 a metre of 110 mm PVC
+made in Uruguay [@sodimac2026tubopvc110uy]. `liner_usd_per_m2` is null: no geomembrane price was
+found.
+
+**The plot.** `ww_n_g_per_person_day` is 11.2 g (6 to 17) [@epa2002owts];
+`ww_n_removed_fraction` 0.30 (0.18 to 0.40) [@hoffmann2011wetlands; @epa2002owts;
+@dotro2017wetlands]; `plot_n_uptake_kg_ha_year` 157 kg (to 302) for coppiced hybrid poplar and
+`plot_n_loss_fraction` 0.20 (0.15 to 0.25) [@epa2006landtreatment]. `plot_storage_days` is EPA's
+7 to 14 days for a tree plot's first estimate, shown but not priced.
+
+**Running it.** `tanker_uyu_per_trip` is UYU 1,830 a 10,000 L load (`tanker_m3_per_trip`), from a
+2026 contract for a public school in Minas, with Florida's public tariff (1,076) and the 2025 Minas
+contract (2,642) as its range; travel to a rural site is not counted
+[@anep2026barometricauy; @anep2025barometricauy; @florida2024tarifasuy]. `effluent_sample_ur` is
+UR 15.5 at OSE's 2026 tariff, `effluent_samples_per_year` an assumed 4 until the ministry sets the
+frequency [@ose2026tarifasuy; @impo2025dec226uy]. Drinking water in Uruguay is tested 12 times a
+year for faecal indicators [@who2022gdwq] and an assumed 4 times for its chemistry, at UR 1.5 a
+sample (`uy_water_test_ur`) [@ose2026tarifasuy; @lavalleja2026analisisaguauy]. Members' upkeep is
+`vf_check_hours_per_month`, 1, and `vf_vegetation_hours_per_m2_year`, 0.119, from an Austrian
+farmhouse bed [@dotro2017wetlands].
+
+**The professional.** `sanitation_design_uyu` is UYU 65,800, what a public technical school paid in
+2025 for the design of its sewage system and treatment plant [@utu2025proyectosanitariouy]; the
+ministry charges no fee, only a UYU 270 professional stamp a filing [@ambiente2026saduy;
+@cjppu2026timbresuy]. `sanitation_professional_uyu_per_year` is null: the engineers' fee scale's
+hourly unit has no published current value [@aiu2004aranceluy].
+
+**Household waste.** `waste_kg_per_person_day` is 1.0 kg, `waste_organic_fraction` 0.45 and
+`waste_dry_fraction` 0.38, from Uruguay's national waste plan [@mambiente2024pngruy].
 
 ## Energy: demand, heat, firewood and micro-hydro
 

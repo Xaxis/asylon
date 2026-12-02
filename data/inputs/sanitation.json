@@ -1,0 +1,484 @@
+[
+  {
+    "id": "waste_kg_per_person_day",
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "unit": "kg/person/day",
+    "kind": "estimate",
+    "note": "Household waste a person makes in Uruguay: the national waste plan has no national measurement and adopts 1.0 kg a person a day, the UN's rate for Latin America and the Caribbean, which also counts the cleaning of public spaces, so it likely errs high for a village.",
+    "sources": [
+      "mambiente2024pngruy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "waste_organic_fraction",
+    "value": 0.45,
+    "low": 0.45,
+    "high": 0.45,
+    "unit": "share",
+    "kind": "measured",
+    "note": "Share of Uruguay's household waste that is organic (food, wood, branches and prunings): 'en el entorno del 45 %' in the national waste plan, from studies of waste reaching disposal sites in seven departments.",
+    "sources": [
+      "mambiente2024pngruy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "waste_dry_fraction",
+    "value": 0.38,
+    "low": 0.38,
+    "high": 0.38,
+    "unit": "share",
+    "kind": "measured",
+    "note": "Share that is dry recyclable material (plastics, paper, card, cartons, glass, metals): 'cerca del 38 %' in the same studies. The rest is nappies, textiles, hazardous and other waste.",
+    "sources": [
+      "mambiente2024pngruy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "septic_l_per_person",
+    "value": 250,
+    "low": 250,
+    "high": 300,
+    "unit": "L/person",
+    "kind": "spec",
+    "note": "Septic tank volume for each person ahead of a vertical-flow planted filter: 0.25 m3 a person in the Austrian standard (ONORM B 2505); high is Germany's 0.3 m3 (DWA 2017), both as tabulated by Dotro et al.",
+    "sources": [
+      "dotro2017wetlands"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "septic_min_l",
+    "value": 2000,
+    "low": 2000,
+    "high": 3000,
+    "unit": "L",
+    "kind": "spec",
+    "note": "Least septic tank ahead of a vertical-flow planted filter: 2 m3 in Austria (ONORM B 2505), as Denmark's 2 m3 for one household; high is Germany's 3 m3 (DWA 2017). Two 1,000 L tanks in series make the two chambers a septic tank should have.",
+    "sources": [
+      "dotro2017wetlands",
+      "tilley2014compendium"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "septic_sludge_l_per_person_year",
+    "value": 29,
+    "low": 22,
+    "high": 95,
+    "unit": "L/person/year",
+    "kind": "measured",
+    "note": "Sludge a person adds to a septic tank: 0.08 L a day (29 L a year) measured in South Africa, where scum needed no allowance; low and high are the 0.06 to 0.26 L a day of the published rates the same report gathers.",
+    "sources": [
+      "norris2000sludge"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "septic_pump_at_fraction",
+    "value": 0.3,
+    "low": 0.3,
+    "high": 0.3,
+    "unit": "share of tank",
+    "kind": "spec",
+    "note": "A septic tank is pumped when its sludge and scum exceed 30 percent of its volume (EPA); members check the depth each year, so the tanks are pumped when they need it, not on a calendar. EPA's every 3 to 5 years is for tanks nobody inspects.",
+    "sources": [
+      "epa2002owts"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "septic_tank_buried_usd_per_l",
+    "value": 1.115,
+    "low": 1.115,
+    "high": 1.115,
+    "unit": "USD/L",
+    "kind": "price",
+    "note": "A 1,000 L polyethylene tank made in Uruguay for burying (Nicoll), USD 1,115 at Sodimac Uruguay on 2026-12-02: the only tank sold there for burying. A packaged septic tank with a filter for 1,500 L a day (Fortlev) is USD 1,999 at the same store.",
+    "sources": [
+      "sodimac2026tanqueenterrableuy",
+      "sodimac2026biodigestoruy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "vf_wetland_m2_per_person",
+    "value": 2.0,
+    "low": 1.2,
+    "high": 4.0,
+    "unit": "m2/person",
+    "kind": "design",
+    "note": "Area of the planted vertical-flow sand filter for each person, after a septic tank. Austrian experience reaches the cold-climate standard's treatment with 2 m2 a person where the effluent stays at 10 C or warmer; GIZ's review gives 1 to 2 m2 in warm regions, with good results at 1.2 (low); high is the 4 m2 of the German and Austrian standards for cold winters.",
+    "sources": [
+      "dotro2017wetlands",
+      "hoffmann2011wetlands"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "vf_max_hydraulic_load_l_per_m2_day",
+    "value": 80,
+    "low": 80,
+    "high": 200,
+    "unit": "L/m2/day",
+    "kind": "spec",
+    "note": "Most water a vertical-flow bed should take a day: 80 L a m2 (DWA 2017, in Dotro et al.). High is the 200 mm a day GIZ's review found warm climates allow. The bed is never smaller than the day's wastewater over this load.",
+    "sources": [
+      "dotro2017wetlands",
+      "hoffmann2011wetlands"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "vf_sand_depth_m",
+    "value": 0.5,
+    "low": 0.5,
+    "high": 1.0,
+    "unit": "m",
+    "kind": "design",
+    "note": "Depth of the filter sand: at least 50 cm (GIZ's review; Germany and Austria more than 50 cm); high is Denmark's 100 cm. The sand is washed, with d10 0.2 to 0.4 mm in the German and Austrian standards.",
+    "sources": [
+      "hoffmann2011wetlands",
+      "dotro2017wetlands"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "vf_gravel_depth_m",
+    "value": 0.3,
+    "low": 0.3,
+    "high": 0.4,
+    "unit": "m",
+    "kind": "design",
+    "note": "Gravel in the bed: 20 cm over the drainage pipes at the base (GIZ's review) and a 10 cm transition layer between it and the sand (Dotro et al.); high adds the 10 cm of gravel on top that GIZ's review says can be left out where the public has no access.",
+    "sources": [
+      "hoffmann2011wetlands",
+      "dotro2017wetlands"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "vf_freeboard_m",
+    "value": 0.15,
+    "low": 0.15,
+    "high": 0.15,
+    "unit": "m",
+    "kind": "design",
+    "note": "Freeboard above the bed for water to stand during a dose: 15 cm (GIZ's review).",
+    "sources": [
+      "hoffmann2011wetlands"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "vf_doses_per_day",
+    "value": 4,
+    "low": 4,
+    "high": 8,
+    "unit": "doses/day",
+    "kind": "design",
+    "note": "Doses a day to the bed: at least 6 hours apart in the German standard (DWA 2017), so 4; high is the Austrian 3 to 6 hours (up to 8). A siphon doses with no power where the ground falls enough (Dotro et al.).",
+    "sources": [
+      "dotro2017wetlands"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "ww_n_g_per_person_day",
+    "value": 11.2,
+    "low": 6,
+    "high": 17,
+    "unit": "g N/person/day",
+    "kind": "measured",
+    "note": "Nitrogen in a person's household wastewater: 11.2 g a day on average (EPA, Table 3-8); low and high are the 6 to 17 g of EPA's Table 3-7. WHO gives 13 g for excreta.",
+    "sources": [
+      "epa2002owts"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "ww_n_removed_fraction",
+    "value": 0.3,
+    "low": 0.18,
+    "high": 0.4,
+    "unit": "share",
+    "kind": "measured",
+    "note": "Share of the nitrogen the septic tank and the vertical-flow bed remove together: 30 percent for a vertical-flow bed in GIZ's review; low is the 18 percent at the bottom of EPA's range for an intermittent sand filter (18 to 33); high the 40 percent of the Austrian farmhouse bed in Dotro et al. The bed turns most of the rest from ammonia into nitrate.",
+    "sources": [
+      "hoffmann2011wetlands",
+      "epa2002owts",
+      "dotro2017wetlands"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "plot_n_uptake_kg_ha_year",
+    "value": 157,
+    "low": 157,
+    "high": 302,
+    "unit": "kg N/ha/year",
+    "kind": "measured",
+    "note": "Nitrogen a plot of fast-growing trees takes up: hybrid poplar on a 4 to 5 year coppice, 140 lb an acre a year (157 kg a ha) in the Lake States and 270 lb (302 kg) in the West (EPA, Table 4-11). The value is the lower, because if only the stems are harvested the net nitrogen removed is less than 30 percent of what the trees store. No open study of eucalyptus, the Lavalleja woodlot's tree, was found.",
+    "sources": [
+      "epa2006landtreatment"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "plot_n_loss_fraction",
+    "value": 0.2,
+    "low": 0.15,
+    "high": 0.25,
+    "unit": "share",
+    "kind": "spec",
+    "note": "Share of the applied nitrogen lost to the air from the soil, so the plot may take uptake / (1 - f): 0.15 to 0.25 for secondary treated effluent (EPA, Table 8-1 and Eq. 8-9).",
+    "sources": [
+      "epa2006landtreatment"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "plot_storage_days",
+    "value": 14,
+    "low": 7,
+    "high": 14,
+    "unit": "days",
+    "kind": "spec",
+    "note": "Days of wastewater a tree plot's system stores for a first estimate of its land: 7 to 14 (EPA). The site's water balance sets the real figure, and EPA says reserve application areas can be used instead of storage.",
+    "sources": [
+      "epa2006landtreatment"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "sand_dry_t_per_m3",
+    "value": 1.555,
+    "low": 1.555,
+    "high": 1.555,
+    "unit": "t/m3",
+    "kind": "spec",
+    "note": "Dry sand, 1,555 kg a m3 (Engineering ToolBox); wet sand is 1,905, a different case.",
+    "sources": [
+      "engtoolbox2026soildensity"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "gravel_dry_t_per_m3",
+    "value": 1.68,
+    "low": 1.68,
+    "high": 1.68,
+    "unit": "t/m3",
+    "kind": "spec",
+    "note": "Dry gravel, 1,680 kg a m3 (Engineering ToolBox); wet gravel is 2,000, a different case.",
+    "sources": [
+      "engtoolbox2026soildensity"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "sand_uyu_per_t",
+    "value": 2960,
+    "low": 2960,
+    "high": 2960,
+    "unit": "UYU/t",
+    "kind": "price",
+    "note": "Fine sand in 25 kg bags, UYU 74 a bag at Sodimac Uruguay on 2026-12-02, so UYU 2,960 a tonne. Bagged retail, so likely high for a truckload; no bulk price was found. Filter sand must also be washed and graded, which may cost more.",
+    "sources": [
+      "sodimac2026arenauy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "gravel_uyu_per_t",
+    "value": 3320,
+    "low": 2840,
+    "high": 5160,
+    "unit": "UYU/t",
+    "kind": "price",
+    "note": "Pedregullo (gravel) in 25 kg bags, UYU 83 a bag at Sodimac Uruguay on 2026-12-02, so UYU 3,320 a tonne; low is balasto at UYU 71, high piedra partida at UYU 129. Bagged retail, so likely high for a truckload.",
+    "sources": [
+      "sodimac2026pedregullouy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "pipe_pvc_110_uyu_per_m",
+    "value": 366.33,
+    "low": 366.33,
+    "high": 366.33,
+    "unit": "UYU/m",
+    "kind": "price",
+    "note": "PVC sanitary pipe, 110 mm with a 3.2 mm wall, made in Uruguay (Eterplast): UYU 1,099 for 3 m at Sodimac Uruguay on 2026-12-02. The sewer for settled water needs no larger pipe.",
+    "sources": [
+      "sodimac2026tubopvc110uy",
+      "tilley2014compendium"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "vf_check_hours_per_month",
+    "value": 1,
+    "low": 1,
+    "high": 1,
+    "unit": "hours/month",
+    "kind": "measured",
+    "note": "Members' routine checks of a planted filter: one hour a month for sampling pH and ammonia and checking the screen, at an 8-person farmhouse bed in Austria (2015, Dotro et al.).",
+    "sources": [
+      "dotro2017wetlands"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "vf_vegetation_hours_per_m2_year",
+    "value": 0.119,
+    "low": 0.119,
+    "high": 0.119,
+    "unit": "hours/m2/year",
+    "kind": "measured",
+    "note": "Cutting the reeds in autumn and clearing them in spring: five hours a year for the same 42 m2 bed (Dotro et al.), so 0.119 hours a m2.",
+    "sources": [
+      "dotro2017wetlands"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "effluent_samples_per_year",
+    "value": 4,
+    "low": 2,
+    "high": 12,
+    "unit": "samples/year",
+    "kind": "assumption",
+    "note": "Laboratory samples of the treated water a year. The decree leaves the frequency to the ministry, which has not published it; the plan budgets one a season until it does, between twice a year and monthly.",
+    "sources": [
+      "impo2025dec226uy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "tanker_m3_per_trip",
+    "value": 10,
+    "low": 10,
+    "high": 10,
+    "unit": "m3",
+    "kind": "spec",
+    "note": "A licensed tanker's load in Minas: the public schools' contracts there are for trips 'de capacidad de 10.000 litros' (2025 and 2026). One load empties five of the plan's 2,000 L tanks.",
+    "sources": [
+      "anep2026barometricauy",
+      "anep2025barometricauy"
+    ],
+    "date": "2026-08"
+  },
+  {
+    "id": "tanker_uyu_per_trip",
+    "value": 1830,
+    "low": 1076,
+    "high": 2642,
+    "unit": "UYU/trip",
+    "kind": "price",
+    "note": "A licensed tanker's load near Minas: the 2026 contract for a public school there was UYU 420,900 with tax (345,000 before) for 230 loads of 10,000 L and a monthly grease-trap clean, so at most UYU 1,830 a load with tax. Low is Florida's public tariff of UYU 1,076 for a home without a sewer (2024); high is the 2025 Minas school contract, UYU 184,952 for 70 loads, two unblockings and four grease-trap cleans, so UYU 2,642 a load. A rural site adds travel, which Florida charges at UYU 77 a km in its other towns; the distance is the parcel's and is not counted. The tanker firm pays OSE UYU 24.31 a m3 to unload at its plants (2026).",
+    "sources": [
+      "anep2026barometricauy",
+      "anep2025barometricauy",
+      "florida2024tarifasuy",
+      "ose2026tarifasuy"
+    ],
+    "date": "2026-08"
+  },
+  {
+    "id": "effluent_sample_ur",
+    "value": 15.5,
+    "low": 15.5,
+    "high": 15.5,
+    "unit": "UR/sample",
+    "kind": "price",
+    "note": "One sample of treated effluent at OSE's 2026 tariff: its 'Análisis Residual' (pH, BOD, dissolved oxygen, suspended and settleable solids) UR 10, total or Kjeldahl nitrogen UR 3.5 and fats UR 2. Members take the sample and bring it, so OSE's sampling (UR 2) and travel (UR 2) are not added. Nitrate is not on OSE's list; a university laboratory charged UYU 463 for it in 2026.",
+    "sources": [
+      "ose2026tarifasuy"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "sanitation_design_uyu",
+    "value": 65800,
+    "low": 65800,
+    "high": 65800,
+    "unit": "UYU",
+    "kind": "price",
+    "note": "The registered professional's design and filings: a public technical school's 2025 contract for 'proyecto y diseño de sistema sanitario y planta de tratamiento' of its black and grey water at Atlántida went for UYU 65,800 with tax (53,934 before; the signed resolution says 65,880). The ministry charges no fee for the authorisation, only the professional's stamp, UYU 270 a document in 2026.",
+    "sources": [
+      "utu2025proyectosanitariouy",
+      "ambiente2026saduy",
+      "cjppu2026timbresuy"
+    ],
+    "date": "2025-09"
+  },
+  {
+    "id": "sanitation_professional_uyu_per_year",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "UYU/year",
+    "kind": "estimate",
+    "note": "Open: what a registered professional charges to answer for a small system each year. The engineers' association's fee scale sets fees by hours and by a share of the works, but its hourly unit is a 2004 value indexed monthly and no current value is published.",
+    "sources": [
+      "aiu2004aranceluy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "liner_usd_per_m2",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "USD/m2",
+    "kind": "estimate",
+    "note": "Open: a geomembrane liner's price in Uruguay. No retailer's listing was found.",
+    "sources": [],
+    "date": "2026-12"
+  },
+  {
+    "id": "uy_water_faecal_samples_per_year",
+    "value": 12,
+    "low": 12,
+    "high": 12,
+    "unit": "samples/year",
+    "kind": "spec",
+    "note": "Faecal indicator samples a year for a piped supply serving under 5,000 people: at least 12 (WHO Guidelines, Table 4.4).",
+    "sources": [
+      "who2022gdwq"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "uy_water_chemistry_samples_per_year",
+    "value": 4,
+    "low": 4,
+    "high": 12,
+    "unit": "samples/year",
+    "kind": "assumption",
+    "note": "Laboratory samples a year of the drinking water's chemistry (nitrate, nitrite, ammonia, hardness and the like), beyond the chlorine, turbidity and pH members test on site: one a season, up to monthly. No Uruguayan rule found sets the number for a village's own supply.",
+    "sources": [
+      "who2022gdwq"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "uy_water_test_ur",
+    "value": 1.5,
+    "low": 1.5,
+    "high": 1.5,
+    "unit": "UR/sample",
+    "kind": "price",
+    "note": "One drinking water sample at OSE's 2026 tariff for homes: the bacteriological analysis (total and thermotolerant coliforms and Pseudomonas aeruginosa) UR 1.5, and the physical and chemical one (smell, colour, pH, turbidity, conductivity, nitrite, nitrate, residual chlorine, ammonia, chloride, hardness) UR 1.5. The Intendencia de Lavalleja charges the same 1.50 UR for its physical and chemical analysis.",
+    "sources": [
+      "ose2026tarifasuy",
+      "lavalleja2026analisisaguauy"
+    ],
+    "date": "2026-01"
+  }
+]

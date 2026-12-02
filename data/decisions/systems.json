@@ -108,6 +108,61 @@
     }
   },
   {
+    "id": "systems-sanitation",
+    "area": "systems",
+    "question": "How does the village treat its sewage and handle its waste, off the grid and by its own hands?",
+    "recommendation": "In Uruguay, the first choice: a septic tank at each home, a small sewer for the settled water, one shared planted sand filter dosed by a siphon with no power, and a plot of trees the treated water feeds no faster than they take up its nitrogen. Members build it from Uruguayan stock and run it; a registered professional designs it and answers for it; licensed tankers empty the tanks every few years; a laboratory tests the water; dry toilets stand ready if the tankers stop. Every household sorts its waste and composts what it can. In New Zealand and Missouri a septic system for each home still fits their rules.",
+    "verdict": "changed",
+    "reviewed": "2026-12-02",
+    "why": [
+      {
+        "text": "Uruguay's effluent decree holds effluent let into the ground to 10 mg/L of Kjeldahl nitrogen, 20 of nitrate and 5 of phosphorus, but effluent applied to a planted plot only to the plot's nutrient balance. Septic tank effluent carries 40 to 100 mg/L of nitrogen and 5 to 15 of phosphorus, and a planted filter removes only about a third of the nitrogen, so only the planted plot route is open.",
+        "sources": [
+          "impo2025dec226uy",
+          "epa2002owts",
+          "hoffmann2011wetlands"
+        ]
+      },
+      {
+        "text": "A vertical-flow planted filter after septic tanks removes over 90 percent of organic matter, solids and ammonia, needs no power when a siphon doses it, and took an Austrian farmhouse an hour a month and five hours a year of upkeep.",
+        "sources": [
+          "dotro2017wetlands"
+        ]
+      },
+      {
+        "text": "A septic tank at each home with small sewers for settled water is how MEVIR serves its rural housing groups, and Lavalleja lets a housing group adopt a shared solution its technical offices accept.",
+        "sources": [
+          "mvotma2020saneamientouy",
+          "jdl2019art65uy"
+        ]
+      },
+      {
+        "text": "Its parts are made or sold in Uruguay: buried tanks, sanitary pipe, sand and gravel; a public school near Minas pays licensed tankers by the 10,000 L load, and OSE publishes its laboratory's prices for testing effluent and drinking water.",
+        "sources": [
+          "sodimac2026tanqueenterrableuy",
+          "sodimac2026tubopvc110uy",
+          "anep2026barometricauy",
+          "ose2026tarifasuy"
+        ]
+      }
+    ],
+    "alternative": {
+      "text": "Dry toilets in every home and a separate greywater system. They need no tanker, which is why they are the fallback, but they ask every household to manage compost safely for years, no Uruguayan rule read accepts them as a home's system, and the greywater still needs an authorised outlet. A packaged plant was weighed too and lost: it stops when its power or parts fail.",
+      "sources": [
+        "who2006excreta",
+        "epa1999composting",
+        "jdl2019art65uy",
+        "epa2002owts"
+      ]
+    },
+    "would_change": "A ministry ruling that watering a tree plot is not surface application, or a site whose water balance leaves no ground to water in winter, would push the design toward sealed tanks emptied by tanker or toward dry toilets.",
+    "changed": "The plan priced a septic tank and drain field at each home at a United States price, under land. In Uruguay that system cannot meet the decree's limits, so sanitation is now its own system: the shared design, members' work, tankers, laboratory tests and the professional's design fee, with household waste counted beside it.",
+    "link": {
+      "href": "/research/village-sanitation",
+      "label": "Sanitation and waste"
+    }
+  },
+  {
     "id": "systems-power",
     "area": "systems",
     "question": "How is the village powered?",

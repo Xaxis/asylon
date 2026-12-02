@@ -353,18 +353,18 @@ const RULES: Record<string, Rule> = {
     basis: "law",
     level: 3,
     inputs: ["wastewater_competent_professionals_min"],
-    quantities: [["land", "septic_systems"]],
+    quantities: [["sanitation", "septic_tanks"]],
     text: () =>
-      "Uruguay's effluent decree of 2025: a group of homes not connected to a public sewer needs a discharge authorisation, and whoever holds one must have, at all times, a competent professional technically responsible for the design, start-up, upkeep and monitoring of its wastewater system, with a degree that qualifies them in Uruguay, specific training in effluents and a place on the environment ministry's register. The plan retains that professional; a member can hold the role only with such a degree. Members still inspect the systems, keep the records and book the licensed tankers that empty them.",
+      "Uruguay's effluent decree of 2025: a group of homes not connected to a public sewer needs a discharge authorisation, and whoever holds one must have, at all times, a competent professional technically responsible for the design, start-up, upkeep and monitoring of its wastewater system, with a degree that qualifies them in Uruguay, specific training in effluents and a place on the environment ministry's register. The plan retains that professional; a member can hold the role only with such a degree. Members run the tanks, the shared planted filter and the plot it feeds, take the samples, keep the records and book the licensed tankers that empty the tanks.",
     cell: (p, c) => {
-      const homes = quantity(p, "land", "septic_systems").value;
+      const homes = quantity(p, "sanitation", "septic_tanks").value;
       const n = c.get("wastewater_competent_professionals_min");
       return {
         count: n,
         low: n,
         high: n,
         hours: null,
-        note: `${fmt(homes)} homes, each on its own septic system and none on a public sewer: one registered professional, retained or a member. No list found exempts a small group of homes.`,
+        note: `${fmt(homes)} homes, each with its own septic tank and none on a public sewer: one registered professional, retained or a member. No list found exempts a small group of homes.`,
       };
     },
     governs: (ctx) => ctx.region.country === "UY",

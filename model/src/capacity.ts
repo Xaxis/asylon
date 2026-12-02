@@ -48,6 +48,7 @@ export type Diet = "plant" | "meat"; // (a) plant with dairy and eggs, (b) more 
 export type System =
   | "land"
   | "water"
+  | "sanitation"
   | "food"
   | "energy"
   | "shelter"
@@ -61,6 +62,7 @@ export type System =
 export const SYSTEMS: System[] = [
   "land",
   "water",
+  "sanitation",
   "food",
   "energy",
   "shelter",
@@ -112,6 +114,18 @@ export const REGIONAL_INPUTS = [
   "septic_site_acres_min",
   "septic_site_rule_min_sites",
 ] as const;
+
+/**
+ * The regional inputs that bear on a site's plan. In Uruguay the homes share one planted filter
+ * rather than each having its own drain field, so no rule for a septic home site applies there.
+ */
+export function regionalInputsFor(
+  c: Pick<SiteClimate, "id" | "country">,
+): readonly (typeof REGIONAL_INPUTS)[number][] {
+  return lawOf(c) === "UY"
+    ? REGIONAL_INPUTS.filter((b) => !b.startsWith("septic_site_"))
+    : REGIONAL_INPUTS;
+}
 
 /** Building envelope: Passive House, or recent code-era construction. */
 export type Envelope = "passive" | "code";
@@ -239,6 +253,7 @@ const DAYS_PER_YEAR = 365;
 const MONTHS_PER_YEAR = 12;
 const HOURS_PER_YEAR = DAYS_PER_YEAR * 24;
 const M2_PER_ACRE = 4046.8564224;
+const M2_PER_HA = 10000;
 const FT2_PER_M2 = 10.763910417;
 const FT2_PER_ACRE = 43560;
 const FT_PER_M = 3.280839895;
@@ -262,7 +277,7 @@ const LAW_PRICED_IN = "US";
  * apart by the state in its id (`au-nsw-...`). Anywhere else the legal costs are unpriced.
  */
 type Law = "US" | "UY" | "NZ" | "AU-NSW";
-function lawOf(c: SiteClimate): Law | null {
+function lawOf(c: Pick<SiteClimate, "id" | "country">): Law | null {
   if (c.country === "US" || c.country === "UY" || c.country === "NZ") return c.country;
   if (c.country === "AU" && c.id.startsWith("au-nsw-")) return "AU-NSW";
   return null;
@@ -497,6 +512,174 @@ function checkClimate(c: SiteClimate): void {
       );
 }
 
+// --- Sanitation ------------------------------------------------------------------------------------
+
+/**
+ * The village's sewage and household waste, built and run by its members
+ * (research/village-sanitation.md).
+ *
+ * Everywhere: the household waste the village makes, at Uruguay's national rate per person, sorted
+ * into what it composts and what it returns.
+ *
+ * In Uruguay, the design the write-up chose and the law that shapes it. Each home keeps a septic
+ * tank, as Lavalleja asks of a home without a sewer, sized by the Austrian rule for the tank ahead of
+ * a planted filter. The settled water runs by gravity in a small sewer along the water line's route
+ * to one shared vertical-flow wetland, a planted sand bed dosed by a siphon with no power, sized by
+ * area per person or by the most water a bed may take a day, whichever is larger. It then waters a
+ * planted plot of fast-growing trees sized so they take up the nitrogen that is left: Decreto
+ * 226/025 lets effluent applied to cropped ground meet its nitrogen limit by that balance, where
+ * effluent let into the ground must meet limits a septic tank and filter cannot. Wet weeks, when
+ * the plot may not be watered, need a store or a reserve plot. Members build it from Uruguayan
+ * stock; a registered professional designs it and answers for it; licensed tankers empty the tanks
+ * when members find them filled to the share they check for; a laboratory tests the treated water.
+ *
+ * Elsewhere, a septic system for every household at the United States price, as before, with what
+ * that country's law asks of it listed as unpriced.
+ */
+function sanitationPart(
+  get: Get,
+  maybe: Maybe,
+  c: SiteClimate,
+  v: {
+    people: number;
+    households: number;
+    wastewaterLd: number;
+    sewerM: number;
+    unpriced: Unpriced[];
+  },
+): Part {
+  const N = v.people;
+  const wasteKgYear = N * get("waste_kg_per_person_day") * DAYS_PER_YEAR;
+  const wasteQs = [
+    q(
+      "compost_t_year",
+      "Kitchen and garden waste composted",
+      "t/year",
+      (wasteKgYear * get("waste_organic_fraction")) / 1000,
+    ),
+    q(
+      "dry_waste_t_year",
+      "Dry waste to sort and return",
+      "t/year",
+      (wasteKgYear * get("waste_dry_fraction")) / 1000,
+    ),
+  ];
+  v.unpriced.push({
+    system: "sanitation",
+    what: "Taking sorted waste and returns to lawful collectors",
+    why: "Collection seldom reaches rural land, and no source we opened prices the trips to a collector.",
+  });
+  if (lawOf(c) !== "UY") {
+    v.unpriced.push({
+      system: "sanitation",
+      what: "Emptying the septic tanks, and what the law asks of the village's sewage",
+      why: `The shared design, its tankers, tests and professional are priced for Uruguay's law; here (${c.country}) only a septic system for each household is priced.`,
+    });
+    return {
+      quantities: [
+        q("septic_tanks", "Septic systems, one per household", "systems", v.households),
+        ...wasteQs,
+      ],
+      capex: v.households * get("septic_usd_per_household"),
+      opex: 0,
+      note: "A septic system for every household at the United States price, each with its own drain field; household waste sorted, kitchen and garden waste composted, the rest returned.",
+    };
+  }
+  const uyu = get("fx_uyu_per_usd");
+  const tankUsdPerL = get("septic_tank_buried_usd_per_l");
+  // Each home's tank, by the people it serves, never under the least size.
+  const perHome = N / v.households;
+  const tankL = Math.max(perHome * get("septic_l_per_person"), get("septic_min_l"));
+  // The shared bed, its sand and gravel, and a liner over its floor and walls.
+  const wetlandM2 = Math.max(
+    N * get("vf_wetland_m2_per_person"),
+    v.wastewaterLd / get("vf_max_hydraulic_load_l_per_m2_day"),
+  );
+  const sandT = wetlandM2 * get("vf_sand_depth_m") * get("sand_dry_t_per_m3");
+  const gravelT = wetlandM2 * get("vf_gravel_depth_m") * get("gravel_dry_t_per_m3");
+  const bedDepthM = get("vf_sand_depth_m") + get("vf_gravel_depth_m") + get("vf_freeboard_m");
+  const linerM2 = wetlandM2 + 4 * Math.sqrt(wetlandM2) * bedDepthM;
+  // The siphon's chamber holds one dose. Wet weeks, when the plot may not be watered, need a store
+  // or a reserve plot; the store is sized at a tree plot's first estimate, its form left to design.
+  const doseL = v.wastewaterLd / get("vf_doses_per_day");
+  const wetStoreL = v.wastewaterLd * get("plot_storage_days");
+  // The plot: the nitrogen left after the tank and the bed, at the loading its trees take up.
+  const nAppliedKgYear =
+    (N * get("ww_n_g_per_person_day") * DAYS_PER_YEAR * (1 - get("ww_n_removed_fraction"))) / 1000;
+  const plotHa =
+    (nAppliedKgYear * (1 - get("plot_n_loss_fraction"))) / get("plot_n_uptake_kg_ha_year");
+  // Tanks are pumped out whole when their sludge reaches the share members check for.
+  const pumpedM3Year =
+    (N * get("septic_sludge_l_per_person_year")) / get("septic_pump_at_fraction") / 1000;
+  const tankerTrips = pumpedM3Year / get("tanker_m3_per_trip");
+  const samples = get("effluent_samples_per_year");
+  // Members' hours: the Austrian farmhouse bed's monthly check and its yearly cutting, for the area.
+  const memberHours =
+    get("vf_check_hours_per_month") * MONTHS_PER_YEAR +
+    wetlandM2 * get("vf_vegetation_hours_per_m2_year");
+  // Prices no seller or fee scale found are listed, not counted as nothing.
+  const priced = (id: string, what: string, why: string): number => {
+    const x = maybe(id);
+    if (x === null) v.unpriced.push({ system: "sanitation", what, why });
+    return x ?? 0;
+  };
+  const tankerUyu = get("tanker_uyu_per_trip");
+  const sampleUyu = get("effluent_sample_ur") * get("uyu_per_ur");
+  const designUyu = get("sanitation_design_uyu");
+  const yearlyProUyu = priced(
+    "sanitation_professional_uyu_per_year",
+    "The registered professional's yearly responsibility",
+    "No current fee scale or quote for a professional to answer for a small system each year was found.",
+  );
+  const linerUsd = priced(
+    "liner_usd_per_m2",
+    "A liner for the planted filter",
+    "No seller's price for a geomembrane in Uruguay was found.",
+  );
+  v.unpriced.push(
+    {
+      system: "sanitation",
+      what: "Pipes, fittings and the dosing siphon inside the filter and across the plot",
+      why: "Their lengths follow the ground's layout, which the professional's design sets.",
+    },
+    {
+      system: "sanitation",
+      what: "A store for wet weeks, or a reserve plot instead",
+      why: "Which one, and how big, comes from the site's water balance in the application plan.",
+    },
+  );
+  const capex =
+    (v.households * tankL + doseL) * tankUsdPerL +
+    linerM2 * linerUsd +
+    (v.sewerM * get("pipe_pvc_110_uyu_per_m") +
+      sandT * get("sand_uyu_per_t") +
+      gravelT * get("gravel_uyu_per_t") +
+      designUyu) /
+      uyu;
+  const opex = (tankerTrips * tankerUyu + samples * sampleUyu + yearlyProUyu) / uyu;
+  return {
+    quantities: [
+      q("septic_tanks", "Septic tanks, one per household", "tanks", v.households),
+      q("septic_tank_l", "Each home's septic tank", "L", tankL),
+      q("sewer_m", "Small sewer for the settled water", "m", v.sewerM),
+      q("wetland_m2", "Planted sand filter (vertical-flow wetland)", "m2", wetlandM2),
+      q("filter_sand_t", "Sand for the filter", "t", sandT),
+      q("filter_gravel_t", "Gravel for the filter", "t", gravelT),
+      q("dose_l", "Siphon chamber, one dose", "L", doseL),
+      q("wet_store_l", "Store for wet weeks, at a first estimate", "L", wetStoreL),
+      q("plot_ha", "Planted plot the treated water feeds", "ha", plotHa),
+      q("pumped_m3_year", "Septage pumped out by tanker", "m3/year", pumpedM3Year),
+      q("tanker_trips_year", "Tanker loads", "loads/year", tankerTrips),
+      q("effluent_samples_year", "Samples to the laboratory", "samples/year", samples),
+      q("member_hours_year", "Members' hours to run the filter", "hours/year", memberHours),
+      ...wasteQs,
+    ],
+    capex,
+    opex,
+    note: "A septic tank at every home, a small sewer to one shared planted sand filter dosed by a siphon, and a planted plot of trees that takes up the nitrogen left, built by the members from Uruguayan stock and run by them; designed and answered for by a registered professional, emptied by licensed tankers and tested by a laboratory. Household waste is sorted, kitchen and garden waste composted, the rest returned.",
+  };
+}
+
 // --- The village, sized from first principles (central numbers only) -------------------------------
 
 function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
@@ -568,7 +751,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     note:
       `Private floor per person plus shared rooms, each at least its minimum size. Built ${o.method.replaceAll("_", " ")} by ${o.builder === "owner" ? "the members" : "contractors"} to ${o.envelope === "passive" ? "Passive House" : "code"}, ignition-resistant, ` +
       "insured, and kept up each year at a share of what the buildings cost. Stores go in unheated post-frame buildings, and a safe room against tornadoes that doubles as a fallout refuge stands beside the cellar. " +
-      "Site work, septic and the road are under land, the water line under water.",
+      "Site work and the road are under land, the water line under water, the septic tanks under sanitation.",
   };
   unpriced.push({
     system: "shelter",
@@ -747,6 +930,15 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   const byHomes = households >= get("pws_connections_threshold");
   const publicSystem = byPeople || byHomes;
   const usPublicSystem = publicSystem && lawOf(c) === LAW_PRICED_IN;
+  // In Uruguay the village has its own water tested at OSE's tariff for homes, at any size: WHO's
+  // monthly faecal indicator samples for a small piped supply, and its chemistry each season.
+  const uyWaterTestsUsd =
+    lawOf(c) === "UY"
+      ? ((get("uy_water_faecal_samples_per_year") + get("uy_water_chemistry_samples_per_year")) *
+          get("uy_water_test_ur") *
+          get("uyu_per_ur")) /
+        get("fx_uyu_per_usd")
+      : 0;
   const water: Part = {
     quantities: [
       q("domestic_l_day", "Household water", "L/day", domesticLd),
@@ -780,13 +972,21 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       (usPublicSystem ? get("chlorinator_usd") : 0),
     opex:
       (get("uv_lamp_price_usd") * HOURS_PER_YEAR) / get("uv_lamp_interval_h") +
-      (usPublicSystem ? get("pws_operator_usd_per_year") + get("pws_sampling_usd_per_year") : 0),
+      (usPublicSystem ? get("pws_operator_usd_per_year") + get("pws_sampling_usd_per_year") : 0) +
+      uyWaterTestsUsd,
     note:
       `${o.water_source === "well" ? "A well with a solar pump and a hand pump, a week of treated storage" : "Roof rain only, storing the dry season"} ` +
       `and a separate fire reserve, treated by slow sand filtration then ${usPublicSystem ? "chlorine, with UV as backup, as a public water system with a certified operator" : "UV"}, ` +
-      "piped to every home, with a ceramic filter in each as backup.",
+      "piped to every home, with a ceramic filter in each as backup" +
+      (uyWaterTestsUsd > 0 ? ", and tested at OSE's laboratory every month." : "."),
   };
-  if (publicSystem && !usPublicSystem)
+  if (lawOf(c) === "UY")
+    unpriced.push({
+      system: "water",
+      what: "What else the law may ask of the village's drinking water",
+      why: "Its laboratory tests are priced; whether the supply is regulated, and the water safety plan that would bring, waits on a legal reading.",
+    });
+  else if (publicSystem && !usPublicSystem)
     unpriced.push({
       system: "water",
       what: "What the law asks of a shared drinking water supply",
@@ -819,7 +1019,16 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   unpriced.push({
     system: "water",
     what: "Slow sand filter beds",
-    why: "No source we could open prices filter sand or a built filter box.",
+    why: "No source we could open prices sand graded for slow sand filtration or a built filter box.",
+  });
+
+  // Sanitation -----------------------------------------------------------------------------------
+  const sanitation = sanitationPart(get, maybe, c, {
+    people: N,
+    households,
+    wastewaterLd: domesticLd,
+    sewerM: lineM,
+    unpriced,
   });
 
   // Communications -------------------------------------------------------------------------------
@@ -1198,8 +1407,8 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
 
   // Land -----------------------------------------------------------------------------------------
   // Buying the land, then preparing it: a boundary survey, clearing and grading the building
-  // footprint, a septic system per household and a gravel road, of the design length until the
-  // parcel says how long.
+  // footprint and a gravel road, of the design length until the parcel says how long. The septic
+  // tanks and what treats their water are under sanitation.
   const quarantineM2 = (quarantineUnits * get("quarantine_unit_area_sqft")) / FT2_PER_M2;
   const footprintAcres = (floorM2 + quarantineM2) / M2_PER_ACRE;
   // Home sites for the septic systems. Where a region's rule sets the smallest home site that may
@@ -1212,7 +1421,13 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     siteMinAcres !== null && siteRuleFrom !== null && households >= siteRuleFrom
       ? Math.max(0, households * siteMinAcres - privateM2 / M2_PER_ACRE)
       : 0;
-  const builtAcres = footprintAcres + septicSiteAcres;
+  // In Uruguay the homes share one planted filter instead: its bed is bought with the land, and the
+  // plot it waters is part of the woodlot, adding ground only where the woodlot is smaller.
+  const sanitationQ = (id: string) => sanitation.quantities.find((x) => x.id === id)?.value ?? 0;
+  const filterAcres =
+    sanitationQ("wetland_m2") / M2_PER_ACRE +
+    Math.max(0, (sanitationQ("plot_ha") * M2_PER_HA) / M2_PER_ACRE - woodlotAcres);
+  const builtAcres = footprintAcres + septicSiteAcres + filterAcres;
   const totalAcres = croplandAcres + pastureAcres + woodlotAcres + builtAcres;
   const landPrice =
     c.land_cost_usd_acre !== null && Number.isFinite(c.land_cost_usd_acre)
@@ -1220,7 +1435,6 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       : null;
   const purchaseUsd = landPrice === null ? 0 : totalAcres * landPrice;
   const sitePrepUsd = footprintAcres * get("site_prep_usd_per_acre");
-  const septicUsd = households * get("septic_usd_per_household");
   const roadKm = o.road_km ?? get("road_km_default");
   const roadUsd = roadKm * get("road_usd_per_km_gravel");
   const surveyUsd = get("survey_parcel_usd");
@@ -1236,7 +1450,6 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     q("woodlot_acres", "Woodlot", "acres", woodlotAcres),
     q("built_acres", "Buildings and home sites", "acres", builtAcres),
     q("total_acres", "All land", "acres", totalAcres),
-    q("septic_systems", "Septic systems, one per household", "systems", households),
   ];
   if (siteMinAcres !== null)
     landQs.push(
@@ -1245,6 +1458,15 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
         "Ground the home sites add for their septic systems, at the state minimum",
         "acres",
         septicSiteAcres,
+      ),
+    );
+  else if (lawOf(c) === "UY")
+    landQs.push(
+      q(
+        "sanitation_acres",
+        "Ground for the shared planted filter, and for its plot beyond the woodlot",
+        "acres",
+        filterAcres,
       ),
     );
   else
@@ -1288,9 +1510,9 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   });
   const land: Part = {
     quantities: landQs,
-    capex: purchaseUsd + surveyUsd + sitePrepUsd + septicUsd + roadUsd,
+    capex: purchaseUsd + surveyUsd + sitePrepUsd + roadUsd,
     opex: propertyTaxUsd,
-    note: "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with septic for every household and a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top.",
+    note: "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top.",
   };
 
   // Legal ----------------------------------------------------------------------------------------
@@ -1411,9 +1633,20 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
 
   // Economy: what the village must earn in cash each year for the costs this plan prices ----------
   const opexElsewhere = sum(
-    [shelter, food, water, comms, knowledge, compute, health, energy, security, land, legal].map(
-      (p) => p.opex,
-    ),
+    [
+      shelter,
+      food,
+      water,
+      sanitation,
+      comms,
+      knowledge,
+      compute,
+      health,
+      energy,
+      security,
+      land,
+      legal,
+    ].map((p) => p.opex),
   );
   const earners = N * get("need_age_share_19_64") * get("remote_work_village_earner_share");
   const economyQs = [
@@ -1447,6 +1680,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   const parts: Record<System, Part> = {
     land,
     water,
+    sanitation,
     food,
     energy,
     shelter,
