@@ -11,24 +11,33 @@
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { createRequire } from "node:module";
+import { join, resolve } from "node:path";
 import { addressFromPrivateKey, signMessage } from "@orangecheck/bip322";
 import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
 import { verifyReceipt } from "../../model/src/merkle.ts";
 import { parseDetachedFile } from "../../model/src/ots.ts";
+import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
+
+const pg = createRequire(resolve(import.meta.dirname, "../../site/package.json"))(
+  "pg",
+) as typeof import("pg");
 
 const ORIGIN = process.env.ORIGIN ?? "http://localhost:4610";
 const MAIL_DIR = process.env.MAIL_DIR;
 const CRON_SECRET = process.env.CRON_SECRET;
+const DATABASE_URL = process.env.DATABASE_URL;
 const STEWARD = "test-steward@example.com";
 const SHOTS = process.env.SHOTS ?? join(process.env.TMPDIR ?? "/tmp", "asylon-portal-shots");
-if (!MAIL_DIR || !CRON_SECRET)
-  throw new Error("MAIL_DIR and CRON_SECRET must be set (node --env-file=.env).");
+if (!MAIL_DIR || !CRON_SECRET || !DATABASE_URL)
+  throw new Error("MAIL_DIR, CRON_SECRET and DATABASE_URL must be set (node --env-file=.env).");
 mkdirSync(SHOTS, { recursive: true });
 
 const member = `portal-test-${Date.now()}@example.com`;
+const NOTICE_TITLE = "Test notice";
+const NOTICE_BODY = "This notice exists only during the portal test.";
 const problems: string[] = [];
 let step = 0;
 
@@ -129,12 +138,24 @@ try {
     .getByLabel("Why you are here")
     .fill("Testing the portal end to end, as a member would use it, every step.");
   await page.getByLabel(/Show my name, region/).check();
+  await page.getByLabel(/^Capital you might put/).selectOption("none");
   await submit(page, "Save profile", /^Saved\.$/);
+  // A saved select must show what was saved, not the default it first rendered with: a form reset
+  // to that stale default would store it again on the next save.
+  check(
+    (await page.getByLabel(/^Capital you might put/).inputValue()) === "none",
+    "the saved capital band stays chosen after the save",
+  );
 
   await page.goto("/members/skills");
   await page.getByLabel("Market gardening").selectOption("2");
   await page.getByLabel("Amateur radio").selectOption("3");
   await submit(page, "Save skills", /Saved 2 skills/);
+  check(
+    (await page.getByLabel("Market gardening", { exact: true }).inputValue()) === "2" &&
+      (await page.getByLabel("Amateur radio", { exact: true }).inputValue()) === "3",
+    "the saved skill levels stay chosen after the save",
+  );
 
   await page.goto("/members/agreements/letter-of-intent");
   await page.getByLabel(/I have read/).check();
@@ -199,7 +220,7 @@ try {
 
   await page.goto("/members/phase-0");
   await page.getByLabel(/Know your neighbours/).check();
-  await page.getByLabel(/Take a first aid course/).check();
+  await page.getByLabel(/Take Stop the Bleed and a first aid and CPR course/).check();
   await submit(page, "Save progress", /^Saved\. 2 of \d+ done\.$/);
 
   await page.goto("/members");
@@ -217,9 +238,9 @@ try {
   const steward = await signIn(browser, STEWARD);
   await steward.page.goto("/members/stewards");
   const row = steward.page.getByRole("row", { name: new RegExp(member.replace(/[.+]/g, "\\$&")) });
-  await row.locator("summary").click();
+  await row.locator("summary", { hasText: "Correspondent" }).click();
   await row.getByLabel("New stage").selectOption("candidate");
-  await row.getByLabel("Note").fill("Visited and invited, in the test.");
+  await row.getByLabel("Note", { exact: true }).fill("Visited and invited, in the test.");
   // A move must name the written criterion it rests on: the server refuses one that does not,
   // even when the browser's own required check is taken away.
   await row.getByLabel("Criterion").evaluate((el) => el.removeAttribute("required"));
@@ -229,16 +250,18 @@ try {
   await row.getByLabel("Criterion").selectOption("participation");
   await row.getByRole("button", { name: "Move" }).click();
   await row.getByText("Moved.").waitFor();
-  ok("the steward moves the member to candidate");
-  await steward.page.getByLabel("Title").fill("Test notice");
-  await steward.page
-    .getByLabel("Notice", { exact: true })
-    .fill("This notice exists only during the portal test.");
+  await row.locator("summary", { hasText: "Candidate" }).waitFor();
+  check(
+    (await row.getByLabel("New stage").inputValue()) === "candidate",
+    "the steward moves the member to candidate, and the stage form shows candidate",
+  );
+  await steward.page.getByLabel("Title").fill(NOTICE_TITLE);
+  await steward.page.getByLabel("Notice", { exact: true }).fill(NOTICE_BODY);
   await submit(steward.page, "Post notice", /^Posted\.$/);
   await audit(steward.page, "stewards");
 
   await page.goto("/members");
-  check((await page.getByText("Test notice").count()) > 0, "the member sees the steward's notice");
+  check((await page.getByText(NOTICE_TITLE).count()) > 0, "the member sees the steward's notice");
   check(
     (await page.locator("li[aria-current=step]").textContent())?.includes("Candidate"),
     "the member's path shows candidate",
@@ -373,6 +396,32 @@ try {
   check(page.url().includes("/signin"), "a deleted member is signed out");
 } finally {
   await browser.close();
+  // A run that stopped early has not reached the Account pages: erase its test members here, as
+  // eraseMember does. The test notice goes too, run or no run: members would see it otherwise.
+  const db = new pg.Client({
+    connectionString: DATABASE_URL,
+    ssl: /@(localhost|127\.0\.0\.1)[:/]/.test(DATABASE_URL)
+      ? false
+      : { ca: SUPABASE_ROOT_CA, rejectUnauthorized: true },
+  });
+  await db.connect();
+  const left = await db.query<{ id: string }>(
+    "select id from asylon.members where email = any($1)",
+    [[member, STEWARD]],
+  );
+  for (const { id } of left.rows) {
+    await db.query("update asylon.ledger_entries set record = $2, salt = '' where member_id = $1", [
+      id,
+      JSON.stringify({ erased: true }),
+    ]);
+    await db.query("delete from asylon.sessions where member_id = $1", [id]);
+    await db.query("delete from asylon.members where id = $1", [id]);
+  }
+  await db.query("delete from asylon.notices where title = $1 and body = $2", [
+    NOTICE_TITLE,
+    NOTICE_BODY,
+  ]);
+  await db.end();
 }
 
 if (problems.length) {

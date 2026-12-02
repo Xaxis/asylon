@@ -125,7 +125,12 @@ export default async function Stewards() {
                         className="stack stage-form"
                       >
                         <input type="hidden" name="member_id" value={m.id} />
-                        <select name="stage" defaultValue={m.stage} aria-label="New stage">
+                        <select
+                          key={m.stage}
+                          name="stage"
+                          defaultValue={m.stage}
+                          aria-label="New stage"
+                        >
                           {STAGES.map((s) => (
                             <option key={s.id} value={s.id}>
                               {s.label}

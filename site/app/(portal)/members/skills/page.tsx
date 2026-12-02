@@ -45,6 +45,7 @@ export default async function Skills() {
                   <p className="muted skill-why">{s.why}</p>
                 </div>
                 <select
+                  key={String(level.get(s.id) ?? "")}
                   name={`skill:${s.id}`}
                   defaultValue={String(level.get(s.id) ?? "")}
                   aria-labelledby={`l-${s.id}`}

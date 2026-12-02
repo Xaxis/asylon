@@ -87,7 +87,11 @@ export default async function ProfilePage() {
             </label>
             <label className="field">
               <span>Could move</span>
-              <select name="relocate_window" defaultValue={m.relocate_window}>
+              <select
+                key={m.relocate_window}
+                name="relocate_window"
+                defaultValue={m.relocate_window}
+              >
                 {Object.entries(RELOCATE).map(([k, v]) => (
                   <option key={k} value={k}>
                     {v}
@@ -123,7 +127,7 @@ export default async function ProfilePage() {
           <div className="fields">
             <label className="field">
               <span>Capital you might put toward a home and share</span>
-              <select name="capital_band" defaultValue={m.capital_band}>
+              <select key={m.capital_band} name="capital_band" defaultValue={m.capital_band}>
                 {Object.entries(CAPITAL).map(([k, v]) => (
                   <option key={k} value={k}>
                     {v}

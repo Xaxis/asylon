@@ -61,7 +61,7 @@ function Pick({
   return (
     <label className="field">
       <span>{q.label}</span>
-      <select name={q.id} defaultValue={value} aria-describedby={`hint-${q.id}`}>
+      <select key={value} name={q.id} defaultValue={value} aria-describedby={`hint-${q.id}`}>
         {Object.entries(options).map(([k, label]) => (
           <option key={k} value={k}>
             {label}
