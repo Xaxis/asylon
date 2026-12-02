@@ -52,6 +52,15 @@ Ready when: `curl -sf localhost:4610/ >/dev/null` succeeds (dev compiles a page 
 Needs: `.env` at the repo root with `DATABASE_URL`, `CODE_SECRET`, `CRON_SECRET`, `MAIL_DIR`.
 Public pages render without it; `/api/health` answers 503 and the portal fails without `DATABASE_URL`.
 
+`DATABASE_URL` is production, through Supabase's transaction pooler (port 6543): a server connection
+is shared by every client in turn, and a session-level `SET` stays on it for whoever borrows it next.
+On 2026-12-02 one probe's `set default_transaction_read_only = on` made the live site's sign-in fail.
+Never `SET` (or `set_config(..., false)`) through it. For a read-only probe use
+`begin read only; ...; commit`, or `set local` inside a transaction. If writes fail with "read-only
+transaction", check every server connection: hold 40 parallel transactions for a second each, read
+`current_setting('default_transaction_read_only')` and `pg_backend_pid()`, and on any that says on run
+`select set_config('default_transaction_read_only', 'off', false)` inside that same transaction.
+
 ## Doctor
 
 ```sh
