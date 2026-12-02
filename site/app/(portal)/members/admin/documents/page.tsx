@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Crumbs } from "@/components/Crumbs";
+import { trails } from "@/lib/crumbs";
 import { register } from "@/server/admin";
 import { requireAdmin } from "@/server/auth/viewer";
 import { AdminForm } from "../AdminForm";
@@ -16,7 +18,7 @@ export default async function Documents() {
   return (
     <>
       <header>
-        <p className="label">Admin</p>
+        <Crumbs trail={trails.admin("/members/admin/documents")} />
         <h1>Documents</h1>
         <p className="lede">
           Every version in the repository&apos;s agreements/ folder, and whether members can read

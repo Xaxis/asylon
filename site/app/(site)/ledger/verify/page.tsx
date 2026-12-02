@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { PageHead } from "@/components/PageHead";
 import { PortalLink } from "@/components/PortalLink";
 import { ReceiptCheck } from "@/components/ReceiptCheck";
+import { trails } from "@/lib/crumbs";
 
 export const metadata: Metadata = {
   title: "Check a receipt",
@@ -13,7 +14,7 @@ export default function VerifyPage() {
   return (
     <>
       <PageHead
-        eyebrow="Public ledger"
+        trail={trails.receipt}
         title="Check a receipt"
         lede="Your browser does the arithmetic. The receipt never leaves this page."
       />

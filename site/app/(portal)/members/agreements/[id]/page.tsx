@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Crumbs } from "@/components/Crumbs";
 import { Markdown } from "@/components/Markdown";
 import { CopyButton } from "@/components/portal/CopyButton";
 import { SignForm } from "@/components/portal/SignForm";
+import { trails } from "@/lib/crumbs";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { getMember } from "@/server/members";
@@ -45,14 +47,12 @@ export default async function AgreementPage({
   return (
     <>
       <header>
-        <p className="label">
-          <Link href="/members/agreements">Agreements</Link> · version {doc.version}
-        </p>
+        <Crumbs trail={trails.agreement(doc)} />
         <h1>{doc.title}</h1>
         <p className="lede">{summary}</p>
       </header>
       <div className="hash-line">
-        <span className="label">SHA-256</span>
+        <span className="label">Version {doc.version} · SHA-256</span>
         <code className="mono-break">{doc.sha256}</code>
         <CopyButton text={doc.sha256} label="Copy hash" />
       </div>

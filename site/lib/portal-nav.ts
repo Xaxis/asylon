@@ -1,0 +1,38 @@
+/**
+ * The portal's pages by path and name: the side navigation every member has (Stewards and Admin
+ * only for those who hold them) and the admin panel's own. The navigations draw them and the
+ * breadcrumbs (lib/crumbs.ts) name pages by them, so a page is called the same in both. No client
+ * or server imports, so either side may read it.
+ */
+export interface NavItem {
+  href: string;
+  label: string;
+}
+
+export const MEMBERS_NAV: readonly NavItem[] = [
+  { href: "/members", label: "Overview" },
+  { href: "/members/profile", label: "Profile" },
+  { href: "/members/skills", label: "Skills" },
+  { href: "/members/phase-0", label: "Phase 0" },
+  { href: "/members/agreements", label: "Agreements" },
+  { href: "/members/pledges", label: "Pledges" },
+  { href: "/members/keys", label: "Bitcoin keys" },
+  { href: "/members/receipts", label: "Receipts" },
+  { href: "/members/directory", label: "Directory" },
+  { href: "/members/places", label: "Places" },
+  { href: "/members/account", label: "Account" },
+];
+export const STEWARDS_NAV: NavItem = { href: "/members/stewards", label: "Stewards" };
+export const ADMIN_LINK: NavItem = { href: "/members/admin", label: "Admin" };
+
+export const ADMIN_NAV: readonly NavItem[] = [
+  { href: "/members/admin", label: "Overview" },
+  { href: "/members/admin/applications", label: "Applications" },
+  { href: "/members/admin/documents", label: "Documents" },
+  { href: "/members/admin/stewards", label: "Stewards" },
+  { href: "/members/admin/members", label: "Members" },
+  { href: "/members/admin/settings", label: "Settings" },
+  { href: "/members/admin/candidates", label: "Candidates" },
+  { href: "/members/admin/tokens", label: "Tokens" },
+  { href: "/members/admin/audit", label: "Audit" },
+];

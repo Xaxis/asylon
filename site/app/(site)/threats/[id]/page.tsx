@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/PageHead";
 import { SourceList } from "@/components/SourceList";
+import { trails } from "@/lib/crumbs";
 import { researchDocs } from "@/lib/research";
 import { slug } from "@/lib/slug";
 import { inSentence } from "@/lib/text";
@@ -52,7 +53,7 @@ export default async function ThreatPage({ params }: { params: Promise<{ id: str
   const field = categoryLabel(t.category);
   return (
     <>
-      <PageHead eyebrow={field} title={t.name} lede={t.summary} />
+      <PageHead trail={trails.threat(t, field)} title={t.name} lede={t.summary} />
       <section className="section">
         <div className="wrap">
           <dl className="facts">

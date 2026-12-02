@@ -6,6 +6,7 @@ import { PageHead } from "@/components/PageHead";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
 import { contracts, PHASES } from "@/lib/agreements";
+import { trails } from "@/lib/crumbs";
 import { pathLock, pathSigners } from "@/lib/keys";
 import styles from "../treasury.module.css";
 
@@ -38,7 +39,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
   return (
     <>
       <PageHead
-        eyebrow={`Treasury · ${PHASES[c.phase]?.short ?? `Phase ${c.phase}`}`}
+        trail={trails.contract(c, PHASES[c.phase]?.short ?? `Phase ${c.phase}`)}
         title={c.name}
         lede={c.plain}
       />

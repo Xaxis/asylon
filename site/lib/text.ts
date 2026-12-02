@@ -6,6 +6,12 @@
 export const inSentence = (label: string): string =>
   label.replace(/^\p{Lu}(?=\p{Ll}|\s)/u, (c) => c.toLowerCase());
 
+/**
+ * A region's short name: the part before the first comma or bracket, where its names put the
+ * state or country and the towns ("West Coast, New Zealand (Grey Valley)" reads "West Coast").
+ */
+export const regionShortName = (name: string): string => name.split(/[,(]/)[0]?.trim() || name;
+
 const ONES = [
   "zero",
   "one",

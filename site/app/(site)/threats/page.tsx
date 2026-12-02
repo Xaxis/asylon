@@ -4,6 +4,7 @@ import { PageHead } from "@/components/PageHead";
 import { TableScroll } from "@/components/TableScroll";
 import { type ChartGroup, ThreatChart } from "@/components/ThreatChart";
 import { LevelLegend } from "@/components/VillageLevels";
+import { fieldAnchor } from "@/lib/crumbs";
 import {
   CATEGORY,
   categoryLabel,
@@ -113,7 +114,7 @@ export default function ThreatsPage() {
             The same data as the chart, as a table. Select a threat for its evidence and sources.
           </p>
           {cats.map((c) => (
-            <div key={c} className="table-group">
+            <div key={c} id={fieldAnchor(c)} className="table-group">
               <h3 className="label">{categoryLabel(c)}</h3>
               <TableScroll label={`${categoryLabel(c)} threats`}>
                 <table className="data threat-table">

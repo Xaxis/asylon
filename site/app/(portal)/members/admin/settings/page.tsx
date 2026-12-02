@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Crumbs } from "@/components/Crumbs";
 import { RankingExplorer } from "@/components/RankingExplorer";
+import { trails } from "@/lib/crumbs";
 import { siteData, weightThreats } from "@/lib/location";
 import { PEOPLE, SETTING_KEYS, SETTING_LABELS, valueWords } from "@/lib/settings";
 import { requireAdmin } from "@/server/auth/viewer";
@@ -32,7 +34,7 @@ export default async function Settings() {
   return (
     <>
       <header>
-        <p className="label">Admin</p>
+        <Crumbs trail={trails.admin("/members/admin/settings")} />
         <h1>Settings</h1>
         <p className="lede">
           Where the village goes and the size it is planned for. A setting is your choice, not

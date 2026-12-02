@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Crumbs } from "@/components/Crumbs";
 import { ActionForm } from "@/components/portal/ActionForm";
+import { trails } from "@/lib/crumbs";
 import { appointments } from "@/server/auth/stewards";
 import { requireAdmin } from "@/server/auth/viewer";
 import { env } from "@/server/env";
@@ -20,7 +22,7 @@ export default async function Stewards() {
   return (
     <>
       <header>
-        <p className="label">Admin</p>
+        <Crumbs trail={trails.admin("/members/admin/stewards")} />
         <h1>Stewards</h1>
         <p className="lede">
           Stewards move members along the pathway and post notices. They are elected and change, so

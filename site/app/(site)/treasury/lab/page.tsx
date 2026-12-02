@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ContractLab, type LabSpec } from "@/components/ContractLab";
 import { PageHead } from "@/components/PageHead";
 import { contractTests, labContracts } from "@/lib/agreements";
+import { trails } from "@/lib/crumbs";
 
 export const metadata: Metadata = {
   title: "Try the contracts",
@@ -27,7 +28,7 @@ export default function LabPage() {
   return (
     <>
       <PageHead
-        eyebrow="Treasury"
+        trail={trails.lab}
         title="Try the contracts"
         lede="Each village contract, built with throwaway keys on a Bitcoin test network. Fund it with test coins, then spend it by every path its policy allows, and watch the network refuse a path until its timelock opens."
       />

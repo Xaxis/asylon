@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
+import { Crumbs } from "@/components/Crumbs";
 import { CopyButton } from "@/components/portal/CopyButton";
+import { trails } from "@/lib/crumbs";
 import { TOOLS, type ToolScope } from "@/lib/mcp-tools";
 import { SCOPE_LABEL, scopesFor } from "@/lib/scopes";
 import { requireViewer } from "@/server/auth/viewer";
@@ -43,7 +45,7 @@ export default async function Connect() {
   return (
     <>
       <header>
-        <p className="label">Account</p>
+        <Crumbs trail={trails.connect} />
         <h1>Connect an assistant</h1>
         <p className="lede">
           Asylon runs an MCP server, so an assistant you use, such as Claude Code or Claude Desktop,

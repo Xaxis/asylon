@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Crumbs } from "@/components/Crumbs";
 import { ApplicationQueue } from "@/components/portal/ApplicationQueue";
+import { trails } from "@/lib/crumbs";
 import { decided, queue } from "@/server/applications";
 import { requireAdmin } from "@/server/auth/viewer";
 
@@ -21,7 +23,7 @@ export default async function Applications({
   return (
     <>
       <header>
-        <p className="label">Admin</p>
+        <Crumbs trail={trails.admin("/members/admin/applications")} />
         <h1>Applications</h1>
         <p className="lede">
           Oldest first. Every decision names the written criterion it rests on, the same for

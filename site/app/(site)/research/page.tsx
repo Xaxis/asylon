@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
+import { groupAnchor } from "@/lib/crumbs";
 import { DOWNLOADS } from "@/lib/downloads";
 import { groupOrder, readingMinutes, researchDocs } from "@/lib/research";
 import { sources } from "@/lib/sources";
@@ -35,7 +36,11 @@ export default function ResearchPage() {
         <div className="wrap stack" style={{ "--stack": "3rem" } as React.CSSProperties}>
           {groups.map((g) => (
             <div key={g}>
-              <h2 className="label" style={{ fontSize: "0.75rem", marginBottom: "1rem" }}>
+              <h2
+                id={groupAnchor(g)}
+                className="label"
+                style={{ fontSize: "0.75rem", marginBottom: "1rem" }}
+              >
                 {g}
               </h2>
               <div className="grid grid-2">

@@ -8,6 +8,7 @@ import { SettingsNotice } from "@/components/SettingsNotice";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
 import { choice } from "@/lib/choice";
+import { trails } from "@/lib/crumbs";
 import { type ParcelChecklist, type ParcelRow, parcelChecklist } from "@/lib/parcel";
 import { hydroExamples, parcelNumber, parcelRange, parcelValue } from "@/lib/parcel-format";
 import { SITE } from "@/lib/site";
@@ -323,7 +324,7 @@ export default async function ParcelPage() {
   return (
     <>
       <PageHead
-        eyebrow="Location · Parcel checklist"
+        trail={trails.parcel}
         title="What a parcel must have"
         lede={`For the first village of ${p.people} in the ${r.region.name}, with room to grow to ${p.grown}. Every number is computed from the village plan, on a mostly plant diet; take it on a site visit and write down what you find.`}
       >

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Crumbs } from "@/components/Crumbs";
 import { ApplicationQueue } from "@/components/portal/ApplicationQueue";
+import { trails } from "@/lib/crumbs";
 import { decided, queue } from "@/server/applications";
 import { requireSteward } from "@/server/auth/viewer";
 
@@ -18,7 +20,7 @@ export default async function StewardApplications({
   return (
     <>
       <header>
-        <p className="label">Stewards</p>
+        <Crumbs trail={trails.stewardQueue} />
         <h1>Applications</h1>
         <p className="lede">
           Oldest first. Every decision names the written criterion it rests on, the same for
