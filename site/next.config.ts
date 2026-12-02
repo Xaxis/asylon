@@ -11,20 +11,25 @@ const dev = process.env.NODE_ENV === "development";
 const https = !(process.env.PUBLIC_ORIGIN ?? "https:").startsWith("http:");
 
 // Public pages are prerendered and take no input, so their policy cannot carry a per-request nonce:
-// Next inlines its hydration data, so scripts allow 'unsafe-inline' from this origin only. The
+// Next inlines its hydration data, so scripts allow 'unsafe-inline', and files only from this
+// origin and Overlook (below). The
 // members portal and sign-in are rendered per request and get a nonce policy from proxy.ts
 // instead; two policies on one response would both apply, so the static one skips those paths.
-// The contract lab (/treasury/lab) also talks to the public test networks' explorers, from the
-// visitor's browser; no other page may connect anywhere but this origin.
+// Public pages load Overlook's visit counter (components/VisitCounter.tsx), the founder's own
+// analytics: its script comes from there and reports there, so it is allowed in script-src and
+// connect-src and nowhere else. The portal's policy (proxy.ts) never allows it. The contract lab
+// (/treasury/lab) also talks to the public test networks' explorers, from the visitor's browser; no
+// other page may connect anywhere but this origin and Overlook.
+const COUNTER = "https://overlook.technology";
 const LAB_CONNECT = "https://mutinynet.com https://mempool.space";
 const staticCsp = (connect: string) =>
   [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+    `script-src 'self' 'unsafe-inline' ${COUNTER}${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
-    `connect-src 'self'${connect}${dev ? " ws: wss:" : ""}`,
+    `connect-src 'self' ${COUNTER}${connect}${dev ? " ws: wss:" : ""}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",

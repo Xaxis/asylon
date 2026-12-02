@@ -34,8 +34,8 @@ export default async function SignInPage({
             style={{ paddingLeft: "1.1rem", margin: 0, display: "grid", gap: "0.4rem" }}
           >
             <li>
-              We store your email and what you choose to tell us. No trackers, no ads, no
-              third-party scripts.
+              We store your email and what you choose to tell us. No ads and no tracking across
+              sites; sign-in and the portal are never counted.
             </li>
             <li>
               Agreements you sign are hashed and anchored in Bitcoin, so neither side can quietly

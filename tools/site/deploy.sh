@@ -19,7 +19,8 @@
 # RESEND_API_KEY is added as soon as .env has one; until then sign-in says mail is not set up.
 #
 # A deploy counts only when a production domain proves it:
-#   - / answers 200 with the security headers and this commit's build marker;
+#   - / answers 200 with the security headers and this commit's build marker, and carries
+#     Overlook's visit counter with a CSP that lets it run; /signin does not carry it;
 #   - its share card, icons, stylesheet, manifest, robots and sitemap answer with their types;
 #   - a missing page is a 404, /signin answers 200, and /api/health reaches the database;
 #   - every page is shot at desktop and phone width, light and dark, none scrolls sideways and axe
@@ -224,6 +225,17 @@ for domain in "${live[@]}"; do
   echo "  ok  $url/ (200, build $sha, nosniff, referrer-policy, frame DENY, CSP)"
   checks=$((checks + 1))
 
+  # Overlook's visit counter (site/components/VisitCounter.tsx): on public pages, allowed to load
+  # and to report, and never on sign-in or the portal.
+  for directive in script-src connect-src; do
+    grep -qiE "^content-security-policy:.*$directive [^;]*https://overlook\.technology" "$work/page.headers" ||
+      fail "$url/: the CSP's $directive does not allow https://overlook.technology"
+  done
+  grep -qF 'https://overlook.technology/s.js' "$work/page.html" ||
+    fail "$url/ has no visit counter: is OVERLOOK_SITE set in Vercel's production environment?"
+  echo "  ok  $url/ carries Overlook's visit counter, and its CSP lets it load and report"
+  checks=$((checks + 1))
+
   og="$(grep -oE '<meta property="og:image" content="[^"]+"' "$work/page.html" | sed -nE '1s/.*content="([^"]+)"/\1/p' | sed 's/&amp;/\&/g' || true)"
   [[ "$og" == "https://$apex/"* ]] || fail "og:image is not on https://$apex: ${og:-missing}"
   expect_asset "$url${og#"https://$apex"}" "image/png"
@@ -243,11 +255,12 @@ for domain in "${live[@]}"; do
   echo "  ok  $url/no-such-page (404)"
   checks=$((checks + 1))
 
-  code="$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "$url/signin")"
+  code="$(curl -sS --max-time 30 -o "$work/signin.html" -w '%{http_code}' "$url/signin")"
   [[ "$code" == 200 ]] || fail "$url/signin returned $code"
+  ! grep -qF 'https://overlook.technology/s.js' "$work/signin.html" || fail "$url/signin carries the visit counter"
   health="$(curl -sS --max-time 30 "$url/api/health" || true)"
   [[ "$(jq -r '.ok // false' <<<"$health" 2>/dev/null)" == "true" ]] || fail "$url/api/health: ${health:-no answer}"
-  echo "  ok  $url/signin (200) and $url/api/health (the database answers)"
+  echo "  ok  $url/signin (200, no visit counter) and $url/api/health (the database answers)"
   checks=$((checks + 1))
 
   name="${domain//./-}"
