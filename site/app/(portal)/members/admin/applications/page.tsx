@@ -8,8 +8,9 @@ export const dynamic = "force-dynamic";
 
 /**
  * The approval queue in the founder's panel. The stewards see the same queue on their own page
- * (/members/stewards/applications) and may decide too: the charter gives admission to the
- * membership circle, not to the founder alone.
+ * (/members/stewards/applications) and may decide too: until the co-operative is formed the
+ * stewards decide together (who_decides in data/pathway.json), and after it the board the members
+ * elect (the charter, section 3), never the founder alone.
  */
 export default async function Applications({
   searchParams,

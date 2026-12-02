@@ -9,6 +9,7 @@ import { join, relative } from "node:path";
 import { HOUSEHOLD_FIGURES } from "../model/src/household.ts";
 import { PARCEL_NEED_IDS } from "../model/src/parcel.ts";
 import { PathwayFile } from "../site/lib/pathway.ts";
+import { CRITERION_IDS, CRITERION_SHORT } from "../site/lib/stages.ts";
 import { ROOT } from "./lib/repo.ts";
 
 const FIGURES = new Set<string>(HOUSEHOLD_FIGURES);
@@ -897,6 +898,26 @@ if (existsSync(proposalsFile)) {
       for (const q of s.quests)
         if (q.evidence.kind === "signed" && registerText(q.evidence.doc) === undefined)
           fail(where, `${q.id} asks for ${q.evidence.doc}, which has no agreements/ folder`);
+}
+
+// The latest charter's written criteria (its "**The criteria.**" list) are the ones the portal
+// records with every decision (site/lib/stages.ts), named by the same short words in the same order.
+{
+  const where = "agreements/charter (latest version)";
+  const after = (registerText("charter") ?? "").split("**The criteria.**")[1];
+  const named: string[] = [];
+  for (const line of (after ?? "").split("\n")) {
+    const m = /^\d+\. \*\*(.+?):\*\*/.exec(line);
+    if (m) named.push(m[1] as string);
+    else if (named.length && /^\S/.test(line)) break;
+  }
+  const expected = CRITERION_IDS.map((id) => CRITERION_SHORT[id]);
+  if (after === undefined) fail(where, 'has no "**The criteria.**" list');
+  else if (named.join("|") !== expected.join("|"))
+    fail(
+      where,
+      `lists the criteria as ${named.join(", ") || "nothing"}; site/lib/stages.ts has ${expected.join(", ")}`,
+    );
 }
 
 // -------------------------------------------------------------------------------------------------

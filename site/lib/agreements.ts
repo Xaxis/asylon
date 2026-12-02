@@ -5,6 +5,13 @@ import { dirs, list, readJson, readText } from "./repo";
 
 export type PublicDoc = RegisterDoc & { sha256: string; file: string };
 
+/** Every version of a document the repository holds, oldest first. */
+export const registerVersions = (id: string): number[] =>
+  list(`agreements/${id}`, ".md")
+    .map((f) => Number(/^v(\d+)\.md$/.exec(f)?.[1]))
+    .filter((v) => Number.isInteger(v) && v > 0)
+    .sort((a, b) => a - b);
+
 /**
  * The Register's documents as the repository holds them, read at build time. The hash is the one
  * scripts/publish-documents.ts records and members sign: SHA-256 of the file with LF line endings.
@@ -12,11 +19,8 @@ export type PublicDoc = RegisterDoc & { sha256: string; file: string };
 export function registerDocs(): PublicDoc[] {
   const out: PublicDoc[] = [];
   for (const id of dirs("agreements")) {
-    const versions = list(`agreements/${id}`, ".md")
-      .map((f) => Number(/^v(\d+)\.md$/.exec(f)?.[1]))
-      .filter((v) => Number.isInteger(v) && v > 0);
-    const latest = Math.max(...versions);
-    if (!Number.isFinite(latest)) continue;
+    const latest = registerVersions(id).at(-1);
+    if (latest === undefined) continue;
     const file = `agreements/${id}/v${latest}.md`;
     const text = readText(file).replace(/\r\n/g, "\n");
     out.push({
