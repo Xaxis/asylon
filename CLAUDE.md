@@ -57,4 +57,4 @@ tools/site/deploy.sh         # deploy HEAD to Vercel and prove it live (its brow
 - Secrets live in `.env` (gitignored) and in the Vercel project, never in the repo.
 - `DATABASE_URL` is production through a transaction pooler: never run a session-level `SET` on
   it (it stays on a shared connection and breaks the live site). Read-only probes use
-  `begin read only ... commit`. See the verify skill.
+  `begin read only ... commit`. See the verify skill; `site/test/pooler.test.ts` fails on one in code.

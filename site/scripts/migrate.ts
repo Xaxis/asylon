@@ -21,7 +21,6 @@ const client = new pg.Client({
 
 await client.connect();
 try {
-  await client.query("set client_min_messages = warning");
   await client.query(`create schema if not exists asylon;
     create table if not exists asylon.schema_migrations (
       name text primary key, applied_at timestamptz not null default now())`);
@@ -36,6 +35,9 @@ try {
     const sql = readFileSync(new URL(name, dir), "utf8");
     await client.query("begin");
     try {
+      // Local to this transaction: DATABASE_URL is a transaction pooler, and a session-level SET
+      // would stay on a server connection other clients borrow (see CLAUDE.md).
+      await client.query("set local client_min_messages = warning");
       await client.query(sql);
       await client.query("insert into asylon.schema_migrations (name) values ($1)", [name]);
       await client.query("commit");
