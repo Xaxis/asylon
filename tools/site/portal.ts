@@ -30,7 +30,7 @@ const ORIGIN = process.env.ORIGIN ?? "http://localhost:4610";
 const MAIL_DIR = process.env.MAIL_DIR;
 const CRON_SECRET = process.env.CRON_SECRET;
 const DATABASE_URL = process.env.DATABASE_URL;
-const STEWARD = "test-steward@example.com";
+const STEWARD = process.env.STEWARD ?? "test-steward@example.com";
 const SHOTS = process.env.SHOTS ?? join(process.env.TMPDIR ?? "/tmp", "asylon-portal-shots");
 if (!MAIL_DIR || !CRON_SECRET || !DATABASE_URL)
   throw new Error("MAIL_DIR, CRON_SECRET and DATABASE_URL must be set (node --env-file=.env).");

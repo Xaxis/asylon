@@ -56,7 +56,7 @@ if (!MAIL_DIR || !DATABASE_URL)
   throw new Error("MAIL_DIR and DATABASE_URL must be set (node --env-file=.env).");
 if (LOOK) mkdirSync(SHOTS, { recursive: true });
 
-const ADMIN = "test-admin@example.com";
+const ADMIN = process.env.ADMIN ?? "test-admin@example.com";
 const STEWARD = process.env.STEWARD ?? "test-steward@example.com";
 const stamp = Date.now();
 const A = `test-apply-a-${stamp}@example.com`;

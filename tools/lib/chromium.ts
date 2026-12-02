@@ -1,4 +1,4 @@
-import type { BrowserContext } from "playwright-core";
+import type { BrowserContext, Locator } from "playwright-core";
 
 // How every browser run here launches Chromium: on SwiftShader, never the box's GPU, which other
 // projects' renders hold (the owner's rule: share the box).
@@ -43,4 +43,22 @@ export async function withoutHotReload<T extends BrowserContext>(ctx: T): Promis
     });
   });
   return ctx;
+}
+
+/**
+ * Waits until React has hydrated the element. Before that, a fill on an input React controls is
+ * drawn over with React's own state when hydration arrives, and a click on a button with only a
+ * handler does nothing: on a busy machine a step taken right after a load is lost without an
+ * error (settings.ts's slider, 2026-12-02). React keeps its fiber on each node it has hydrated.
+ */
+export async function hydrated(el: Locator, timeout = 60_000): Promise<void> {
+  await el.waitFor({ timeout });
+  const handle = await el.elementHandle({ timeout });
+  await el
+    .page()
+    .waitForFunction(
+      (node) => node !== null && Object.keys(node).some((k) => k.startsWith("__reactFiber$")),
+      handle,
+      { timeout },
+    );
 }

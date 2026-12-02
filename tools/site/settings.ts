@@ -24,7 +24,7 @@ import { join, resolve } from "node:path";
 import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
-import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
+import { CHROMIUM_ARGS, hydrated, withoutHotReload } from "../lib/chromium.ts";
 import { clearTestLimits } from "../lib/limits.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -305,7 +305,13 @@ try {
   // floors the regions every household can reach are then in too few countries for the rule, and
   // the preview says so, with what to change, before any save; a lower residency floor opens more.
   const rank = form("location.ranking");
-  await rank.getByLabel("Protection or practicality").fill("0.6");
+  const slider = rank.getByLabel("Protection or practicality");
+  await hydrated(slider);
+  await slider.fill("0.6");
+  check(
+    (await rank.getByText("Protection 60%", { exact: true }).count()) === 1,
+    "the slider holds the new balance once the page is live",
+  );
   await rank.getByText("Regions left out").click();
   await rank.getByLabel(name(PUBLISHED), { exact: true }).check();
   const problem = rank.locator("[data-problem]");
@@ -412,7 +418,11 @@ try {
   await admin.page.reload();
   const BALANCED = sites.choices.balanced.primary;
   // This button only moves the controls; the form's "Back to the published ranking" saves.
-  await rank.getByRole("button", { name: "Reset these controls to the published ranking" }).click();
+  const resetControls = rank.getByRole("button", {
+    name: "Reset these controls to the published ranking",
+  });
+  await hydrated(resetControls);
+  await resetControls.click();
   await rank.getByLabel("Protection and practicality together (the earlier rule)").check();
   await rank
     .locator("[data-pick=shown] strong")

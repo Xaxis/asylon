@@ -93,6 +93,16 @@ shows the build marker in the footer.
   helper keeps the socket and drops only the messages that reload or patch the page: blocking the
   socket outright stops a Turbopack dev page from ever hydrating (a click then submits natively, as
   `GET /signin?`).
+- **Wait for hydration before the first step on a page.** A fill on an input React controls, taken
+  before hydration, is drawn over with React's state when hydration arrives, and a click on a button
+  with only a handler does nothing; on a busy box this loses a step with no error. Call
+  `hydrated(locator)` from `tools/lib/chromium.ts` on the control first, then check the change shows.
+- **One set of addresses per runner.** Every drive's fixed addresses (`test-admin@example.com`,
+  `test-steward@example.com`) are rows in the shared production database, and a drive's `finally`
+  erases its steward: on 2026-12-02 one agent's portal.ts erased the steward under another's
+  apply.ts. An agent or a parallel run passes its own suffix through `ADMIN` and `STEWARD`
+  (`test-steward-oc@example.com`), gives its server the same in `OWNER_EMAILS` and `ADMIN_EMAIL`, and
+  its own `MAIL_DIR`, so two servers never write codes for one address into one folder.
 - **API:** curl with the real method and headers (cron needs `Authorization: Bearer $CRON_SECRET`), then
   a read-only request to confirm side effects.
 - **Portal:** `node --env-file=.env tools/site/portal.ts` against the dev server drives the whole member path.
