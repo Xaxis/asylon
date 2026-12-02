@@ -333,13 +333,14 @@ export default async function RoundPage({ params }: { params: Promise<{ round: s
                 <h2>How to check it</h2>
                 <p>
                   Every ballot went on the <Link href="/ledger">public ledger</Link> when it was
-                  cast or changed, as SHA-256 of the ballot with a salt only its voter holds, and
-                  never with the voter&apos;s name. A voter&apos;s receipt holds their ballot, its
-                  salt and its leaf: the leaf is in the list above if the ballot was counted. Anyone
-                  can work the strongest paths and the order out again from the head to head
-                  numbers, and a voter who shows their ballot and salt lets anyone check that it was
-                  counted as cast. The ledger is sealed daily with a timestamp on Bitcoin, so no
-                  ballot entry can be added or changed after its seal without it showing.
+                  cast or changed, as SHA-256 of the ballot with a random salt, and with no name in
+                  the public record. The salt is kept with the ballot and handed to its voter in
+                  their receipt. A voter&apos;s receipt holds their ballot, its salt and its leaf:
+                  the leaf is in the list above if the ballot was counted. Anyone can work the
+                  strongest paths and the order out again from the head to head numbers, and a voter
+                  who shows their ballot and salt lets anyone check that it was counted as cast. The
+                  ledger is sealed daily with a timestamp on Bitcoin, so no ballot entry can be
+                  added or changed after its seal without it showing.
                 </p>
               </div>
             </>

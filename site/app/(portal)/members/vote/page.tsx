@@ -186,8 +186,12 @@ export default async function Vote() {
               : `You were not at ${voterStages} when this round opened, so your ballot is advisory: it is counted and published apart, and never changes the result.`}
         </p>
         <p className="muted" style={{ margin: 0 }}>
-          No one sees your ballot but you: not the stewards and not the founder. The public sees the
-          count and a fingerprint of each ballot, which your receipt lets you find.
+          The portal shows your ballot to no one but you: not the stewards and not the founder. It
+          is still kept with your account in the village&apos;s database, which those who run it
+          could read: the software keeps it private, not cryptography. The public sees the count and
+          a fingerprint of each ballot, which your receipt lets you find. Your receipt can also show
+          someone else how you voted, so no one should ask you for it; if anyone presses you, change
+          your ballot before the close, since only your last one counts.
         </p>
       </section>
 

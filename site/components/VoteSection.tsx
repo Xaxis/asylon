@@ -54,10 +54,11 @@ export async function VoteSection() {
           <p>
             A round binds only if more than half the members on its roll vote. Its result then
             becomes the choice when it closes, credited to the founding circle; otherwise it is
-            advisory and binds nothing. No one&apos;s ballot is shown to anyone but its voter. Each
-            ballot cast or changed goes on the <Link href="/ledger">public ledger</Link> as a salted
-            fingerprint, and each round&apos;s page lists the fingerprints it counted with the full
-            count, so a voter can find theirs and anyone can check the arithmetic.
+            advisory and binds nothing. The site shows no one&apos;s ballot to anyone but its voter,
+            though those who run its database could read the ballots kept there. Each ballot cast or
+            changed goes on the <Link href="/ledger">public ledger</Link> as a salted fingerprint,
+            and each round&apos;s page lists the fingerprints it counted with the full count, so a
+            voter can find theirs and anyone can check the arithmetic.
           </p>
           {open ? (
             <p data-open-round={open.id}>
