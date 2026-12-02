@@ -9,6 +9,10 @@
 }
 .chart {
   display: none;
+  /* The timeline is at least 640px wide, wider than the column on a narrow wide screen: it scrolls
+     on its own, and is positioned so its screen-reader text cannot widen the page. */
+  overflow-x: auto;
+  position: relative;
 }
 /* After the rules above, so that on a wide screen these win. */
 @media (min-width: 40rem) {

@@ -196,7 +196,7 @@ export default function RoadmapPage() {
               </ol>
               {/* On a wide screen, a chart; it can still scroll sideways, so it takes focus. */}
               {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs focus to scroll */}
-              <section className={`tm-scroll ${styles.chart}`} tabIndex={0} aria-label="Timeline">
+              <section className={styles.chart} tabIndex={0} aria-label="Timeline">
                 <svg
                   viewBox={`0 0 ${W} ${H}`}
                   className="roadmap-svg"

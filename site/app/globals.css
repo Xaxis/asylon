@@ -2399,6 +2399,51 @@ tr.is-withdrawn td:last-child {
   padding: 0;
   overflow: hidden;
 }
+/* The region under the pointer, over the map. Out of the flow: in it, the tip pushed the ranking
+   table down under a still pointer, which hovered the next row, and the page shook. */
+.map-tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.7rem 0.85rem;
+  width: 15rem;
+  font-size: 0.8rem;
+}
+.map-tip p:not(.map-tip-name) {
+  margin: 0;
+}
+.map-tip-cat {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.map-tip-name {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.25;
+  margin-top: 0.15rem;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+}
+.map-tip dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.6rem;
+  margin: 0;
+}
+.map-tip dt {
+  color: var(--ink-3);
+}
+.map-tip dd {
+  margin: 0;
+  color: var(--ink);
+}
 .map-svg {
   display: block;
   width: 100%;

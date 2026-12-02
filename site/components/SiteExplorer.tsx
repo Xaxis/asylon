@@ -251,17 +251,17 @@ export function SiteExplorer({
             </svg>
             {active && activeAt ? (
               <div
-                className="tm-tip"
+                className="map-tip"
                 style={{
                   left: `${(activeAt[0] / view.width) * 100}%`,
                   top: `${(activeAt[1] / view.height) * 100}%`,
                   transform: `translate(${activeAt[0] > view.width * 0.6 ? "calc(-100% - 14px)" : "14px"}, -50%)`,
                 }}
               >
-                <p className="tm-tip-cat">
+                <p className="map-tip-cat">
                   {groups[byId.get(active.id)?.group ?? ""]} · rank {active.rank}
                 </p>
-                <p className="tm-tip-name">{byId.get(active.id)?.name}</p>
+                <p className="map-tip-name">{byId.get(active.id)?.name}</p>
                 <dl>
                   <dt>Overall</dt>
                   <dd>{active.overall.toFixed(1)}</dd>
