@@ -37,4 +37,4 @@ Proves it when: health is `{"ok":true}`; each asset is `200` with `image/png`, `
   `/opengraph-image-12o0cb?<hash>`; bare `/opengraph-image` is a 404 by design. Follow the page's
   `og:image` meta, as `tools/site/deploy.sh` does.
 - The sitemap uses `https://asylon.space` URLs whatever the host; `tools/site/shots.ts` rewrites them to the base it is given.
-- Public pages carry a static CSP from `next.config.ts`; `/members`, `/signin` and `/api` carry a nonce CSP from `proxy.ts`. HSTS and `upgrade-insecure-requests` are on only when `PUBLIC_ORIGIN` is https, so a local `next start` must set `PUBLIC_ORIGIN=http://localhost:4611`.
+- Public pages carry a static CSP from `next.config.ts`, which allows `https://overlook.technology` (the visit counter, public-pages.md) in `script-src` and `connect-src` and nowhere else; `/members`, `/signin` and `/api` carry a nonce CSP from `proxy.ts`, which never names it. HSTS and `upgrade-insecure-requests` are on only when `PUBLIC_ORIGIN` is https, so a local `next start` must set `PUBLIC_ORIGIN=http://localhost:4611`.

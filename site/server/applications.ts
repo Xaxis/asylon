@@ -12,6 +12,7 @@
  * decides their own application.
  */
 import "server-only";
+import { after } from "next/server";
 import {
   type Answers,
   type ApplyCheck,
@@ -40,6 +41,7 @@ import { esc, frame, MailNotConfigured, sendMail } from "./auth/mail";
 import { pg } from "./db";
 import { env } from "./env";
 import { evidenceOf, getMember, type Member, maybePromote, moveStage, newId } from "./members";
+import { overlookKey, tell } from "./overlook";
 import type { Sql } from "./sql";
 
 /** Who is acting: the viewer's identity and roles. */
@@ -214,6 +216,9 @@ export async function submit(a: Actor, answers: Answers): Promise<Result> {
     action: "application.submitted",
     detail: { applicationId: out.id, stage: out.to },
   });
+  // Overlook counts the application, never whose it is or what it says (server/overlook.ts).
+  const ref = out.id;
+  if (ref) after(() => tell(overlookKey(process.env), { type: "application.submitted", ref }));
   return {
     ok: true,
     message: `Sent. Your application to ${applyFor(out.to as string)} is with the stewards.`,

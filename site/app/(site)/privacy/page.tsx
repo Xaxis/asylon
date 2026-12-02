@@ -4,11 +4,10 @@ import { DocReader } from "@/components/DocReader";
 import { PageHead } from "@/components/PageHead";
 import { registerDoc } from "@/lib/agreements";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description:
-    "What the Asylon portal stores about you, why, who sees it, and how to take it with you or delete it.",
-};
+// The description is the newest notice's own summary, so the two can never say different things.
+export function generateMetadata(): Metadata {
+  return { title: "Privacy", description: registerDoc("privacy")?.summary };
+}
 
 export default function PrivacyPage() {
   const d = registerDoc("privacy");

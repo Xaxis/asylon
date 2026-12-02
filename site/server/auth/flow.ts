@@ -10,9 +10,11 @@
  * member hasn't signed in on, and a wrong guess counts only when there was a code to guess.
  */
 
+import { after } from "next/server";
 import { audit } from "../audit";
 import { randomToken, sha256 } from "../crypto";
 import { env } from "../env";
+import { overlookKey, tell } from "../overlook";
 import {
   askerCookie,
   askerOf,
@@ -189,6 +191,9 @@ export async function verifyCode(req: Request): Promise<Response> {
     action: member.created ? "auth.joined" : "auth.signed_in",
     detail: { ip, session: session.id },
   });
+  // Overlook counts the new account, never whose it is (server/overlook.ts).
+  if (member.created)
+    after(() => tell(overlookKey(process.env), { type: "user.signup", ref: member.id }));
   return json(200, { ok: true, new_member: member.created }, [
     ["set-cookie", cookieFor(token, session)],
     // From now on this browser is the member's own: strangers' limits never reach it.
