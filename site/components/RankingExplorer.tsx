@@ -369,7 +369,7 @@ export function RankingExplorer({
             ? `${capitalise(rankingWords(settings, names).join("; "))}.`
             : "As published: nothing is changed."}{" "}
           <button type="button" className="btn quiet small" disabled={!settings} onClick={reset}>
-            Back to the published ranking
+            Reset these controls to the published ranking
           </button>
         </p>
         {result.ok && shown ? (

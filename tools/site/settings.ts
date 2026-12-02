@@ -336,7 +336,7 @@ try {
     set_by: string;
     set_by_role: string;
   }>(
-    "select id, value, set_by, set_by_role from asylon.settings_versions where key = 'location.ranking' order by id desc limit 1",
+    "select id::int as id, value, set_by, set_by_role from asylon.settings_versions where key = 'location.ranking' order by id desc limit 1",
   );
   check(
     rv?.value.balance === 0.6 &&
@@ -409,7 +409,8 @@ try {
   // The earlier balanced rule, from the published ranking otherwise.
   await admin.page.reload();
   const BALANCED = sites.choices.balanced.primary;
-  await rank.getByRole("button", { name: "Back to the published ranking" }).click();
+  // This button only moves the controls; the form's "Back to the published ranking" saves.
+  await rank.getByRole("button", { name: "Reset these controls to the published ranking" }).click();
   await rank.getByLabel("Protection and practicality together (the earlier rule)").check();
   await rank
     .locator("[data-pick=shown] strong")
@@ -605,6 +606,20 @@ try {
     [startSeq],
   );
   console.log(`removed ${gone.rowCount} settings versions and ${entries.rowCount} ledger entries`);
+  // A run that stopped early has not reached the Account pages: erase its test members here, as
+  // eraseMember does, so none is left in the database.
+  const left = await q<{ id: string }>("select id from asylon.members where email = any($1)", [
+    [ADMIN, PLAIN],
+  ]);
+  for (const { id } of left) {
+    await db.query("update asylon.ledger_entries set record = $2, salt = '' where member_id = $1", [
+      id,
+      JSON.stringify({ erased: true }),
+    ]);
+    await db.query("delete from asylon.sessions where member_id = $1", [id]);
+    await db.query("delete from asylon.members where id = $1", [id]);
+  }
+  if (left.length) console.log(`erased ${left.length} test member(s) the run left`);
   await db.end();
 }
 
