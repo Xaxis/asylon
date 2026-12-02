@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Markdown } from "@/components/Markdown";
 import { PageHead } from "@/components/PageHead";
+import { trails } from "@/lib/crumbs";
 import { readingMinutes, researchDocs } from "@/lib/research";
 
 export const dynamicParams = false;
@@ -30,7 +31,7 @@ export default async function ResearchDocPage({ params }: { params: Promise<{ sl
   if (!d) notFound();
   return (
     <>
-      <PageHead eyebrow={`Research · ${d.group}`} title={d.title}>
+      <PageHead trail={trails.research(d)} title={d.title}>
         <p className="doc-meta">
           {readingMinutes(d.words)} minute read · {d.citations} sources
           {d.asOf ? <> · Evidence as of {d.asOf}</> : null} ·{" "}

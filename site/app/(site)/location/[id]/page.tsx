@@ -8,6 +8,7 @@ import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
 import { choice } from "@/lib/choice";
 import { citedKeys } from "@/lib/cite";
+import { trails } from "@/lib/crumbs";
 import { evidence, regionResearch } from "@/lib/evidence";
 import { GROUPS, locatorView, siteData } from "@/lib/location";
 import { readSettings } from "@/server/settings";
@@ -66,11 +67,7 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
 
   return (
     <>
-      <PageHead
-        eyebrow={`Location · ${GROUPS[r.group] ?? r.group}`}
-        title={r.name}
-        lede={r.why_considered}
-      >
+      <PageHead trail={trails.region(r)} title={r.name} lede={r.why_considered}>
         {role || research ? (
           <>
             <p className="head-tags">

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Crumbs } from "@/components/Crumbs";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
+import { trails } from "@/lib/crumbs";
 import { CAPITAL, CRITERIA, RELOCATE, stageOf } from "@/lib/stages";
 import { memberRecord } from "@/server/admin";
 import { limitsOf } from "@/server/auth/limits";
@@ -42,7 +44,7 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
   return (
     <>
       <header>
-        <p className="label">Admin: member</p>
+        <Crumbs trail={trails.adminMember(m)} />
         <h1>{m.display_name || "No name yet"}</h1>
         <p className={`lede ${styles.wrapAny}`}>
           {m.email} · {stageOf(m.stage).label} · joined {day.format(m.created_at)}

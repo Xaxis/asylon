@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Crumbs } from "@/components/Crumbs";
 import { PointMap } from "@/components/PointMap";
+import { trails } from "@/lib/crumbs";
 import { pointReport } from "@/lib/point";
 import { countryName, type Decision, STATUS_LABEL, TRANSITIONS } from "@/lib/proposals";
 import { requireAdmin } from "@/server/auth/viewer";
@@ -203,7 +205,7 @@ export default async function Candidates() {
   return (
     <>
       <header>
-        <p className="label">Admin</p>
+        <Crumbs trail={trails.admin("/members/admin/candidates")} />
         <h1>Candidate places</h1>
         <p className="lede">
           Places members proposed, here or through the MCP server. Featuring one shows it on the

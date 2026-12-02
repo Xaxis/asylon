@@ -101,6 +101,7 @@
       "reach": "GET http://localhost:4610/data/[file]",
       "area": "data",
       "tests": [
+        "site/test/crumbs.test.ts",
         "site/test/heartbeat.test.ts",
         "site/test/lab.test.ts",
         "site/test/pathway.test.ts",
@@ -219,6 +220,7 @@
       "reach": "node --env-file=.env tools/site/admin.ts",
       "area": "members",
       "tests": [
+        "site/test/crumbs.test.ts",
         "site/test/mcp-tools.test.ts",
         "site/test/tokens.test.ts"
       ]
@@ -325,7 +327,9 @@
       "entry": "tools/site/settings.ts",
       "reach": "node --env-file=.env tools/site/settings.ts",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "cli:shots",
@@ -390,6 +394,7 @@
       "reach": "http://localhost:4610/charter",
       "area": "charter",
       "tests": [
+        "site/test/crumbs.test.ts",
         "site/test/pathway.test.ts",
         "site/test/register.test.ts"
       ]
@@ -401,6 +406,7 @@
       "reach": "http://localhost:4610/charter/[doc]",
       "area": "charter",
       "tests": [
+        "site/test/crumbs.test.ts",
         "site/test/pathway.test.ts",
         "site/test/register.test.ts"
       ]
@@ -427,7 +433,9 @@
       "entry": "site/app/(site)/ledger/page.tsx",
       "reach": "http://localhost:4610/ledger",
       "area": "ledger",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/ledger/verify",
@@ -443,7 +451,9 @@
       "entry": "site/app/(site)/location/page.tsx",
       "reach": "http://localhost:4610/location",
       "area": "location",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/location/[id]",
@@ -451,7 +461,9 @@
       "entry": "site/app/(site)/location/[id]/page.tsx",
       "reach": "http://localhost:4610/location/[id]",
       "area": "location",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/location/parcel",
@@ -467,7 +479,9 @@
       "entry": "site/app/(portal)/members/page.tsx",
       "reach": "http://localhost:4610/members",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/account",
@@ -475,7 +489,9 @@
       "entry": "site/app/(portal)/members/account/page.tsx",
       "reach": "http://localhost:4610/members/account",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/account/connect",
@@ -491,7 +507,9 @@
       "entry": "site/app/(portal)/members/admin/page.tsx",
       "reach": "http://localhost:4610/members/admin",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/admin/applications",
@@ -507,7 +525,9 @@
       "entry": "site/app/(portal)/members/admin/audit/page.tsx",
       "reach": "http://localhost:4610/members/admin/audit",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/admin/candidates",
@@ -531,7 +551,9 @@
       "entry": "site/app/(portal)/members/admin/members/page.tsx",
       "reach": "http://localhost:4610/members/admin/members",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/admin/members/[id]",
@@ -539,7 +561,9 @@
       "entry": "site/app/(portal)/members/admin/members/[id]/page.tsx",
       "reach": "http://localhost:4610/members/admin/members/[id]",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/admin/settings",
@@ -547,7 +571,9 @@
       "entry": "site/app/(portal)/members/admin/settings/page.tsx",
       "reach": "http://localhost:4610/members/admin/settings",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/admin/stewards",
@@ -571,7 +597,9 @@
       "entry": "site/app/(portal)/members/agreements/page.tsx",
       "reach": "http://localhost:4610/members/agreements",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/agreements/[id]",
@@ -579,7 +607,9 @@
       "entry": "site/app/(portal)/members/agreements/[id]/page.tsx",
       "reach": "http://localhost:4610/members/agreements/[id]",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/apply",
@@ -659,7 +689,9 @@
       "entry": "site/app/(portal)/members/stewards/page.tsx",
       "reach": "http://localhost:4610/members/stewards",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/stewards/applications",
@@ -694,6 +726,7 @@
       "reach": "http://localhost:4610/research",
       "area": "research",
       "tests": [
+        "site/test/crumbs.test.ts",
         "site/test/pick.test.ts",
         "site/test/proposals.test.ts"
       ]
@@ -705,6 +738,7 @@
       "reach": "http://localhost:4610/research/[...slug]",
       "area": "research",
       "tests": [
+        "site/test/crumbs.test.ts",
         "site/test/pick.test.ts",
         "site/test/proposals.test.ts"
       ]
@@ -715,7 +749,9 @@
       "entry": "site/app/(site)/roadmap/page.tsx",
       "reach": "http://localhost:4610/roadmap",
       "area": "roadmap",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/roadmap/phase-0",
@@ -756,6 +792,7 @@
       "reach": "http://localhost:4610/threats",
       "area": "threats",
       "tests": [
+        "site/test/crumbs.test.ts",
         "site/test/pick.test.ts",
         "model/test/choose.test.ts"
       ]
@@ -767,6 +804,7 @@
       "reach": "http://localhost:4610/threats/[id]",
       "area": "threats",
       "tests": [
+        "site/test/crumbs.test.ts",
         "site/test/pick.test.ts",
         "model/test/choose.test.ts"
       ]
@@ -777,7 +815,9 @@
       "entry": "site/app/(site)/treasury/page.tsx",
       "reach": "http://localhost:4610/treasury",
       "area": "treasury",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/treasury/[id]",
@@ -785,7 +825,9 @@
       "entry": "site/app/(site)/treasury/[id]/page.tsx",
       "reach": "http://localhost:4610/treasury/[id]",
       "area": "treasury",
-      "tests": []
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/treasury/lab",

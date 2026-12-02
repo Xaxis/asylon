@@ -854,6 +854,49 @@ table.data th.r {
 .hero-content .eyebrow {
   max-width: 36rem;
 }
+/* The breadcrumb trail stands where the eyebrow would on a page below a section's own page, in the
+   portal too (components/Crumbs.tsx): its size, its gap and its rule, the links up in the link
+   colour, the page itself in quieter ink. A link never breaks; the trail wraps after one, and the
+   page's own name keeps to one line and ends in an ellipsis on a narrow screen, since the title
+   under it gives it in full. */
+.crumbs {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+.crumbs::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--rule);
+  transform: translateY(-0.25em);
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crumbs li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.crumbs li[aria-current="page"] {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-2);
+}
+.crumb-sep {
+  color: var(--ink-3);
+}
 
 .page-head {
   padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 3.5rem);

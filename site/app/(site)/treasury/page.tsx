@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { contracts, PHASES } from "@/lib/agreements";
+import { phaseAnchor } from "@/lib/crumbs";
 import styles from "./treasury.module.css";
 
 export const metadata: Metadata = {
@@ -70,8 +71,8 @@ export default function TreasuryPage() {
             </p>
           </div>
           {phases.map((p) => (
-            <section key={p} className={styles.phase} aria-labelledby={`phase-${p}`}>
-              <h3 id={`phase-${p}`}>{PHASES[p]?.label ?? `Phase ${p}`}</h3>
+            <section key={p} className={styles.phase} aria-labelledby={phaseAnchor(p)}>
+              <h3 id={phaseAnchor(p)}>{PHASES[p]?.label ?? `Phase ${p}`}</h3>
               <div className="grid grid-3 contract-grid">
                 {all
                   .filter((c) => c.phase === p)

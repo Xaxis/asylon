@@ -5,6 +5,7 @@ import { Cites } from "@/components/Cites";
 import { PageHead } from "@/components/PageHead";
 import { PortalLink } from "@/components/PortalLink";
 import { SourceList } from "@/components/SourceList";
+import { trails } from "@/lib/crumbs";
 import { skillsMatrix } from "@/lib/skills";
 import styles from "./skills.module.css";
 
@@ -59,7 +60,7 @@ export default function SkillsPage() {
   return (
     <>
       <PageHead
-        eyebrow="Roadmap · Skills"
+        trail={trails.skills}
         title="Who the village needs"
         lede={
           <>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Crumbs } from "@/components/Crumbs";
+import { trails } from "@/lib/crumbs";
 import { CRITERIA, stageOf } from "@/lib/stages";
 import { requireAdmin } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
@@ -96,7 +98,7 @@ export default async function Audit() {
   return (
     <>
       <header>
-        <p className="label">Admin</p>
+        <Crumbs trail={trails.admin("/members/admin/audit")} />
         <h1>Audit</h1>
         <p className="lede">
           The last 100 things the admin and the stewards did, newest first. Sign-ins and

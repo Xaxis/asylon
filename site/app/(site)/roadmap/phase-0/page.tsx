@@ -19,6 +19,7 @@ import { PrintButton } from "@/components/PrintButton";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
 import { citedKeys } from "@/lib/cite";
+import { trails } from "@/lib/crumbs";
 import { SITE } from "@/lib/site";
 import { sources } from "@/lib/sources";
 import { inputSources, phase0, phase0Href, phase0Inputs } from "@/server/phase0";
@@ -203,7 +204,7 @@ export default function Phase0Page() {
 
   return (
     <>
-      <PageHead eyebrow="Roadmap · Phase 0" title="Start where you are" lede={fill(data.note)}>
+      <PageHead trail={trails.phase0} title="Start where you are" lede={fill(data.note)}>
         <p className="head-actions no-print">
           <PrintButton />
           <PortalLink className="btn quiet" href="/members/phase-0">

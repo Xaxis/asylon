@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Crumbs } from "@/components/Crumbs";
+import { trails } from "@/lib/crumbs";
 import { isLive } from "@/lib/tokens";
 import { requireAdmin } from "@/server/auth/viewer";
 import { allTokens } from "@/server/tokens";
@@ -26,7 +28,7 @@ export default async function Tokens() {
   return (
     <>
       <header>
-        <p className="label">Admin</p>
+        <Crumbs trail={trails.admin("/members/admin/tokens")} />
         <h1>Access tokens</h1>
         <p className="lede">
           Every member&apos;s tokens for the MCP server: whose, what each may do and when it was

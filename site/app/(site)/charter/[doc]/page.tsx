@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DocReader } from "@/components/DocReader";
 import { PageHead } from "@/components/PageHead";
 import { registerDoc, registerDocs } from "@/lib/agreements";
+import { trails } from "@/lib/crumbs";
 
 export const dynamicParams = false;
 
@@ -28,7 +29,7 @@ export default async function DocPage({ params }: { params: Promise<{ doc: strin
   if (!d) notFound();
   return (
     <>
-      <PageHead eyebrow="Charter" title={d.title} lede={d.summary} />
+      <PageHead trail={trails.charterDoc(d)} title={d.title} lede={d.summary} />
       <section className="section">
         <DocReader doc={d} />
       </section>

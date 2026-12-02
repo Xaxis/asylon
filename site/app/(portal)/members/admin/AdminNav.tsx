@@ -2,26 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ADMIN_NAV } from "@/lib/portal-nav";
 import styles from "./admin.module.css";
-
-const ITEMS = [
-  { href: "/members/admin", label: "Overview" },
-  { href: "/members/admin/applications", label: "Applications" },
-  { href: "/members/admin/documents", label: "Documents" },
-  { href: "/members/admin/stewards", label: "Stewards" },
-  { href: "/members/admin/members", label: "Members" },
-  { href: "/members/admin/settings", label: "Settings" },
-  { href: "/members/admin/candidates", label: "Candidates" },
-  { href: "/members/admin/tokens", label: "Tokens" },
-  { href: "/members/admin/audit", label: "Audit" },
-];
 
 export function AdminNav() {
   const path = usePathname();
   return (
     <nav className={styles.subnav} aria-label="Admin">
       <ul>
-        {ITEMS.map((i) => {
+        {ADMIN_NAV.map((i) => {
           const current =
             i.href === "/members/admin"
               ? path === i.href

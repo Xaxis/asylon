@@ -14,7 +14,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TableScroll } from "@/components/TableScroll";
 import type { MapView } from "@/lib/map";
-import { inSentence, percent, timesWord } from "@/lib/text";
+import { inSentence, percent, regionShortName, timesWord } from "@/lib/text";
 
 export interface ExplorerRegion {
   id: string;
@@ -61,16 +61,13 @@ const UNKNOWN = [
 ];
 const DEFAULT = { balance: 0.5, step: SEVERITY_STEP, unknown: null as number | null };
 
-/** The short name: the part before the first comma or parenthesis. */
-const shortName = (name: string) => name.split(/[,(]/)[0]?.trim() ?? name;
-
 /**
  * The rest of the name, for the line under it. After a comma it stays whole, brackets and all
  * ("West Virginia (Pocahontas)"); a bracket straight after the short name loses only its own pair
  * ("Lavalleja"). Null when the name has no rest.
  */
 function subName(name: string): string | null {
-  const rest = name.slice(shortName(name).length).trim();
+  const rest = name.slice(regionShortName(name).length).trim();
   if (rest.startsWith(",")) return rest.slice(1).trim() || null;
   if (rest.startsWith("(") && rest.endsWith(")")) return rest.slice(1, -1).trim() || null;
   return rest || null;
@@ -331,7 +328,7 @@ export function SiteExplorer({
                     ) : null}
                   </td>
                   <th scope="row">
-                    <Link href={`/location/${r.id}`}>{shortName(reg?.name ?? r.id)}</Link>
+                    <Link href={`/location/${r.id}`}>{regionShortName(reg?.name ?? r.id)}</Link>
                     <span className="muted region-sub">
                       {(reg && subName(reg.name)) ?? groups[reg?.group ?? ""]}
                     </span>

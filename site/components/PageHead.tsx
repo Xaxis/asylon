@@ -1,11 +1,18 @@
+import type { Trail } from "@/lib/crumbs";
+import { Crumbs } from "./Crumbs";
+
+/**
+ * A page's head. A section's own page opens with an eyebrow naming it; a page below one opens with
+ * its breadcrumb trail in the same place instead, which names the section and what the eyebrow
+ * said (lib/crumbs.ts), so a head never has both.
+ */
 export function PageHead({
-  eyebrow,
   title,
   lede,
   children,
   aside,
-}: {
-  eyebrow: string;
+  ...over
+}: ({ eyebrow: string; trail?: never } | { trail: Trail; eyebrow?: never }) & {
   title: string;
   lede?: React.ReactNode;
   children?: React.ReactNode;
@@ -14,7 +21,7 @@ export function PageHead({
 }) {
   const words = (
     <>
-      <p className="eyebrow">{eyebrow}</p>
+      {over.trail ? <Crumbs trail={over.trail} data /> : <p className="eyebrow">{over.eyebrow}</p>}
       <h1>{title}</h1>
       {lede ? <p className="lede">{lede}</p> : null}
       {children}

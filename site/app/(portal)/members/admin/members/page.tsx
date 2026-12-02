@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Crumbs } from "@/components/Crumbs";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
+import { trails } from "@/lib/crumbs";
 import { stageOf } from "@/lib/stages";
 import { members } from "@/server/admin";
 import { requireAdmin } from "@/server/auth/viewer";
@@ -23,7 +25,7 @@ export default async function Members({
   return (
     <>
       <header>
-        <p className="label">Admin</p>
+        <Crumbs trail={trails.admin("/members/admin/members")} />
         <h1>Members</h1>
         <p className="lede">
           Each member&apos;s whole record, and the few things only the admin can do for them.
