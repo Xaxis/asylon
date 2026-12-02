@@ -6,6 +6,7 @@ import { env } from "@/server/env";
 import { beat, heartbeatUrl } from "@/server/heartbeat";
 import { sealBatch, stampBatch, upgradeBatches } from "@/server/ledger";
 import { dailyOc } from "@/server/oc/site";
+import { closeDue } from "@/server/vote";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -19,7 +20,8 @@ function authorized(req: Request): boolean {
 /**
  * Once a day (vercel.json): finish yesterday's proofs, seal today's entries into a batch and stamp
  * its root, sweep expired sign-in state, and catch up on orangecheck (identities for members still
- * without one, deletions for erased members). Each step runs even if another fails. Only when every
+ * without one, deletions for erased members), and count any round of the founding circle's vote
+ * past its closing time. Each step runs even if another fails. Only when every
  * step worked does production ping Overlook's heartbeat, after the response, so a run that fails
  * or never happens shows there as a missed beat.
  */
@@ -51,6 +53,12 @@ export async function GET(req: Request) {
   } catch (e) {
     out.orangecheck_error = (e as Error).message;
   }
+  // The founding circle's vote: count any round past its closing time (also done on the first
+  // request to a page that shows it). A round that could not be counted fails the job, so the
+  // missed heartbeat says so; the next request or run tries it again.
+  const votes = await closeDue("cron");
+  out.votes_closed = votes.closed;
+  if (votes.failed.length) out.vote_error = `not counted: ${votes.failed.join(", ")}`;
   await audit({ actor: "cron", action: "cron.daily", detail: out });
   const failed = Object.keys(out).some((k) => k.endsWith("_error"));
   if (!failed) after(() => beat(heartbeatUrl(process.env)));

@@ -2,12 +2,14 @@
 
 Where the village goes, why, what argues against it, and every region's scores and evidence.
 
-<!-- covers: page:/location, page:/location/[id], page:/location/parcel, api:GET /globe/land, cli:pull-proposals -->
+<!-- covers: page:/location, page:/location/[id], page:/location/parcel, page:/location/vote/[round], api:GET /globe/land, cli:pull-proposals -->
 
 ## Sub-features
 
 - choice: the primary region and two backups, each with reasons, the case against (with its weakest protection scores computed), parcel conditions and land from the capacity model; its sources close the `/location` page, not the section (`choiceSourceKeys()`). The top count reads `TOP_PLACES` from `model/src/sites.ts`. Text in `data/site-choice.json`. The primary is the published rule's pick (`chooseUnder` in `model/src/choose.ts`, rule `"protection"`: the safest region every founding household can reach, by `chooseSites` over the protection variants); the backups are the ones the write-up names, for the ways the primary could fail. The section names the rule's own runners-up and the earlier balanced rule's pick (`sites.json` `choices`).
 - considering: "Places the founder is considering" (`#considering`, `components/ProposedPlaces.tsx`), right after the choice. It lists the proposals the founder featured, handed to research or marked scored (`publicPlaces` in `site/server/proposals.ts`): the founder's reason, a locator map, the point to one decimal place and only the criteria the point gives by the published rules (`pointReport`), never an overall score or a rank, and never the proposer. The page stays prerendered: the section reads the database when the page is built and whenever a decision changes a public place (`revalidatePath("/location")`). If the database cannot be read it is left out; if that happened at build time, it stays out until the next decision or deploy. With nothing featured the section is absent.
+- vote (`#vote`, `components/VoteSection.tsx`), after the settings: how the founding circle chooses (who votes, floors never voted on, the Schulze method named with one sentence on why and its source, `schulze2026method`, and the tie break), the round under way with a link to members, every round counted, and the newest binding round's result. When the founder (or a steward) saved the pin after it, the circle's result and that choice stand side by side (`data-sides`, `data-circle-result`, `data-founder-choice`) with the founder's reason and date; otherwise it says the circle's result is the choice in force. The page stays prerendered: the section reads the database at build and whenever a round opens or is counted (`revalidatePath`); it says so if the rounds cannot be read. The member side is in members.md.
+- round page: `/location/vote/<n>` (`app/(site)/location/vote/[round]/page.tsx`, rendered on every request, not in the sitemap), under the trail `Location / The founding circle's vote / Round <n>` (the middle crumb is `/location#vote`). Before the close: the ballot in the research's order and the dates, never the count. After: whether it binds in a plain sentence (`bindingWords`), the pick and any backup in the primary's country (`pickWarnings`, the pin's own warning), ties the research's order broke (`tieWords`), whether the founder changed the choice since, then for the counted ballots and apart for the advisory ones: the order, the head-to-head matrix and the strongest-path matrix (support, with the opposition under it; bold where the row beats the column) in `TableScroll`, and every counted ballot's ledger leaf; then how to check it. A request after the closing counts the round first (`closeDue`).
 - pull-proposals: `node --env-file=.env scripts/pull-proposals.ts` writes the featured and researching places to `data/proposals.json` (public fields only; long dashes become commas), validated by `check:data`.
 - explorer: the first section under the head ("Every region, ranked"): map and ranking table; controls for protection vs practicality balance, severity step, and unknown odds (client side, `components/SiteExplorer.tsx`). The step and odds offered are `SEVERITY_STEP_CHOICES` and `UNKNOWN_P_CHOICES` in `model/src/scoring.ts`; a region's subtitle is the rest of its name, brackets kept whole.
 - page prose: every number in the sentences is read, not typed: the floor's share (`RESILIENCE_FLOOR_POINTS`), the gate factor (`GATE_FACTOR`), the gates and floor criteria by label, the top-places count (`TOP_PLACES` in `model/src/sites.ts`), and the West Coast's rank as published and under the local-hazards variant from `data/derived/sites.json`. Number words come from `site/lib/text.ts`.
@@ -23,10 +25,13 @@ Where the village goes, why, what argues against it, and every region's scores a
 - `/location`, `/location#choice`, `/location#robust`, `/location/us-mo-ozarks`, `/location/uy-sierras`, `/location/au-nsw-new-england`.
 - From Home: the Where section's cards and its link.
 - `/location/parcel`: from the choice section's button, the Village calculator's "What the parcel must give", and Phase 1 on the roadmap.
+- `/location#vote`, and `/location/vote/<n>` from its list of rounds, the members' vote page and the admin's past rounds.
 
 ## How to check it
 
-Static: `model/test/sites.test.ts` (gap filling, unknown odds, local severity, legal gate, `chooseSites`); `pnpm check`.
+Static: `model/test/sites.test.ts` (gap filling, unknown odds, local severity, legal gate, `chooseSites`); `model/test/schulze.test.ts` and `site/test/vote.test.ts` for the vote; `pnpm check`.
+
+The vote's public side, the round pages and `#vote` before and after a binding close and a founder's change, is driven by `tools/site/vote.ts` (members.md), which needs a local database.
 
 Runtime:
 

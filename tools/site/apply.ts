@@ -227,9 +227,10 @@ function latestCode(email: string, after: number): string {
   }
   throw new Error(`No sign-in mail for ${email}`);
 }
-/** The mail to someone since a moment whose subject reads so. */
+/** The latest mail to someone since a moment whose subject reads so: the window reaches a second
+ * back, so an earlier mail with the same subject can fall inside it when steps come quickly. */
 const mailed = (email: string, after: number, subject: string) =>
-  mailFor(email, after).find((m) => m.text.includes(`\nSubject: ${subject}\n`));
+  mailFor(email, after).findLast((m) => m.text.includes(`\nSubject: ${subject}\n`));
 
 async function signIn(email: string): Promise<Person> {
   const who = new Person(email);

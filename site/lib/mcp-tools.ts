@@ -124,8 +124,24 @@ export const TOOLS = [
     title: "The founder's settings in force",
     scope: "public",
     description:
-      "What the founder has set that changes the public site, as every page discloses it: the ranking (location.ranking), a pinned primary and backups (location.pin) and the village size (plan.people). For each: the value, the same value in words, the reason given, when, by whom (the founder, or a steward by name) and its version. A key not listed is at the published default. get_choice shows the choice these settings lead to.",
+      "What the founder has set that changes the public site, as every page discloses it: the ranking (location.ranking), a pinned primary and backups (location.pin) and the village size (plan.people). For each: the value, the same value in words, the reason given, when, by whom (the founder, a steward by name, or the founding circle by a binding vote) and its version. A key not listed is at the published default. get_choice shows the choice these settings lead to.",
     input: none,
+    hints: READ,
+  }),
+  tool({
+    name: "get_votes",
+    title: "The founding circle's vote",
+    scope: "public",
+    description:
+      "The founding circle's vote on where the village goes, read only. Without a round: how it works (who votes, the Schulze method, when a round binds) and every round with its dates, state and, once counted, its result in brief. With a round: that round in full: its ballot, and once counted the turnout and roll, whether it binds, the order, the first choice and backups, both matrices (head to head, and strongest paths as support and opposition), the advisory count apart, and every counted ballot's ledger leaf. Never anyone's ballot, and never who voted. Ballots are cast only in the members area, not here.",
+    input: z.strictObject({
+      round: z
+        .number()
+        .int()
+        .positive()
+        .optional()
+        .describe("A round's number, 1 for the first. Leave out for every round in brief."),
+    }),
     hints: READ,
   }),
   tool({

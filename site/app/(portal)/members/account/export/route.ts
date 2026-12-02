@@ -1,5 +1,6 @@
 import { apiViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
+import { myBallots } from "@/server/vote";
 
 export const dynamic = "force-dynamic";
 
@@ -45,6 +46,8 @@ export async function GET(req: Request) {
       await pg()`select id, name, lat, lon, country, why, sources, status, public_reason, decided_at, decision_note, region_id, created_at, updated_at from asylon.proposals where proposer_id = ${id} order by created_at`,
     audit_log:
       await pg()`select at, action, detail from asylon.audit_log where actor = ${viewer.actor} order by at`,
+    // The member's own ballot in each round, as last cast: only they ever see it.
+    ballots: await myBallots(id),
   };
   return new Response(`${JSON.stringify(out, null, 2)}\n`, {
     headers: {

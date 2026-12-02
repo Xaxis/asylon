@@ -1,5 +1,6 @@
 import { apiViewer } from "@/server/auth/viewer";
 import { receiptFor } from "@/server/ledger";
+import { ballotForEntry } from "@/server/vote";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,20 @@ export async function GET(req: Request, { params }: { params: Promise<{ seq: str
   if (!Number.isSafeInteger(n) || n <= 0) return new Response("Not found", { status: 404 });
   const receipt = await receiptFor(viewer.memberId, n);
   if (!receipt) return new Response("Not found", { status: 404 });
-  return new Response(`${JSON.stringify(receipt, null, 2)}\n`, {
+  // A ballot's receipt also carries the ballot and its own salt, which only its voter holds, so they
+  // can show anyone that the hash in the record, and the leaf on the round's public page, is theirs.
+  const ballot = receipt.kind === "ballot" ? await ballotForEntry(viewer.memberId, n) : null;
+  const body =
+    receipt.kind !== "ballot"
+      ? receipt
+      : {
+          ...receipt,
+          ballot: ballot ?? null,
+          how_to_check_the_ballot: ballot
+            ? `The record's ballot_sha256 is SHA-256 of the canonical JSON of {"ranking": ballot.ranking, "round": ballot.round, "salt": ballot.salt} (keys sorted, no spaces, as the ledger hashes records). The round's page at https://asylon.space/location/vote/${ballot.round} lists this receipt's leaf among the ballots counted once the round closes, and its count can be checked against the ballots voters choose to show.`
+            : "This version of the ballot was changed later: the newer one is the one counted, and has its own receipt.",
+        };
+  return new Response(`${JSON.stringify(body, null, 2)}\n`, {
     headers: {
       "content-type": "application/json; charset=utf-8",
       "content-disposition": `attachment; filename="asylon-receipt-${n}.json"`,

@@ -108,6 +108,7 @@
         "site/test/pick.test.ts",
         "site/test/register.test.ts",
         "site/test/settings.test.ts",
+        "site/test/vote.test.ts",
         "model/test/capacity.test.ts",
         "model/test/choose.test.ts",
         "model/test/household.test.ts",
@@ -372,6 +373,14 @@
       "tests": []
     },
     {
+      "id": "cli:vote-e2e",
+      "kind": "cli",
+      "entry": "tools/site/vote.ts",
+      "reach": "node tools/site/vote.ts (local DATABASE_URL only; see members.md)",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "export:@asylon/model",
       "kind": "export",
       "entry": "model/src/index.ts",
@@ -498,6 +507,14 @@
       "tests": []
     },
     {
+      "id": "page:/location/vote/[round]",
+      "kind": "page",
+      "entry": "site/app/(site)/location/vote/[round]/page.tsx",
+      "reach": "http://localhost:4610/location/vote/[round]",
+      "area": "location",
+      "tests": []
+    },
+    {
       "id": "page:/members",
       "kind": "page",
       "entry": "site/app/(portal)/members/page.tsx",
@@ -616,6 +633,14 @@
       "tests": []
     },
     {
+      "id": "page:/members/admin/votes",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/admin/votes/page.tsx",
+      "reach": "http://localhost:4610/members/admin/votes",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "page:/members/agreements",
       "kind": "page",
       "entry": "site/app/(portal)/members/agreements/page.tsx",
@@ -722,6 +747,14 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/stewards/applications/page.tsx",
       "reach": "http://localhost:4610/members/stewards/applications",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/vote",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/vote/page.tsx",
+      "reach": "http://localhost:4610/members/vote",
       "area": "members",
       "tests": []
     },

@@ -8,6 +8,7 @@ import { choice, headline } from "@/lib/choice";
 import { usd } from "@/lib/format";
 import { householdTotal, moneyPath, scf } from "@/lib/money";
 import { roadmap } from "@/lib/roadmap";
+import { CIRCLE } from "@/lib/settings";
 import { inSentence, listText, numberWord } from "@/lib/text";
 import { threats } from "@/lib/threats";
 import { readSettings } from "@/server/settings";
@@ -70,7 +71,13 @@ export default async function SummaryPage() {
                   weighting.
                 </>
               ) : (
-                <>It is the founder&apos;s own choice, not the rule&apos;s.</>
+                <>
+                  It is{" "}
+                  {c.chooser === CIRCLE
+                    ? "the founding circle's choice, by its vote"
+                    : "the founder's own choice"}
+                  , not the rule&apos;s.
+                </>
               )}
             </p>
             <SettingsNotice c={c} />

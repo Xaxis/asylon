@@ -70,6 +70,8 @@ export const documentName = (title: string): string => title.replace(/,\s*draft 
 export const fieldAnchor = (category: string): string => `field-${category}`;
 export const groupAnchor = (group: string): string => `group-${slug(group)}`;
 export const phaseAnchor = (phase: number): string => `phase-${phase}`;
+/** The founding circle's vote, on /location. */
+export const VOTE_ANCHOR = "vote";
 
 export const trails = {
   /** /threats/<id>: Threats, its field in the table of every threat, the threat. */
@@ -83,6 +85,14 @@ export const trails = {
     here: regionShortName(r.name),
   }),
   parcel: { up: [section("/location")], here: "Parcel checklist" } satisfies Trail,
+  /** /location/vote/<n>: one round of the founding circle's vote, under its section on /location. */
+  voteRound: (n: number): Trail => ({
+    up: [
+      section("/location"),
+      { name: "The founding circle's vote", href: `/location#${VOTE_ANCHOR}` },
+    ],
+    here: `Round ${n}`,
+  }),
   phase0: { up: [section("/roadmap")], here: "Phase 0" } satisfies Trail,
   skills: { up: [section("/roadmap")], here: "Skills" } satisfies Trail,
   /** /charter/<doc>: the documents beside the charter. */

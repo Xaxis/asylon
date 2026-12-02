@@ -270,3 +270,30 @@ export function chooseSites(
   if (!primary) throw new Error("chooseSites: no regions");
   return { primary: primary.id, backups: rest.map((r) => r.id) };
 }
+
+/**
+ * A primary and backups from an order already decided (the founding circle's count): the first
+ * place, then the backups by chooseSites' rule, each the next in the order from a country not yet
+ * chosen. When the order has too few countries for that, the rest are the next in the order,
+ * outside the primary's country first, and `fromOtherCountries` says how many followed the rule.
+ */
+export function pickFromOrder(
+  order: readonly string[],
+  countryOf: (id: string) => string,
+  backups = 2,
+): { primary: string; backups: string[]; fromOtherCountries: number } {
+  const rule = chooseSites(
+    order.map((id, i) => ({ id, country: countryOf(id), rank: i + 1, variant_ranks: [] })),
+    backups,
+  );
+  const chosen = [rule.primary, ...rule.backups];
+  const home = countryOf(rule.primary);
+  for (const fits of [(id: string) => countryOf(id) !== home, () => true])
+    for (const id of order)
+      if (chosen.length <= backups && !chosen.includes(id) && fits(id)) chosen.push(id);
+  return {
+    primary: rule.primary,
+    backups: chosen.slice(1),
+    fromOtherCountries: rule.backups.length,
+  };
+}

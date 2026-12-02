@@ -9,6 +9,7 @@ import { chooseUnder, type RegionToRank, type ThreatForWeights } from "@asylon/m
 import {
   type InForce,
   peopleSentence,
+  pinChooser,
   pinSentence,
   rankingSentence,
   type Settings,
@@ -87,7 +88,7 @@ export function pick(
 
 /** What a page says beside the chosen regions when a setting is in force, in plain sentences. */
 export interface Notices {
-  /** "Chosen by the founder: ..." or "Ranked with the founder's weighting: ...". */
+  /** "Chosen by the founder: ...", "Chosen by the founding circle: ..." or "Ranked with the founder's weighting: ...". */
   choice: string | null;
   /** "The research's own rule picks ...", whenever `choice` is said. */
   rule: string | null;
@@ -110,7 +111,11 @@ export function notices(
 ): Notices {
   const pin = s.values["location.pin"];
   const ranking = s.values["location.ranking"];
-  const choice = pin ? pinSentence(pin) : ranking ? rankingSentence(ranking, names) : null;
+  const choice = pin
+    ? pinSentence(pin, pinChooser(s))
+    : ranking
+      ? rankingSentence(ranking, names)
+      : null;
   const people = s.values["plan.people"];
   return {
     choice,

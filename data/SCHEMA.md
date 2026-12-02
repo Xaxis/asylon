@@ -385,6 +385,38 @@ force. The keys:
 No page types a setting: each reads it through `readSettings()` (`site/server/settings.ts`) and says
 whose choice it is beside the research's.
 
+`set_by_role` is `admin`, `steward` or, since migration 0011, `circle`: a `location.pin` saved by a
+binding round of the founding circle's vote, with `set_by` = `vote:<round>` and a reason naming the
+round and its turnout. Pages credit it to "the founding circle".
+
+## The founding circle's vote: `asylon.vote_rounds`, `vote_electors`, `vote_ballots`
+
+Not files: rows in the database (migration `site/db/migrations/0011_votes.sql`), written by
+`site/server/vote.ts`; what may be on a ballot and how a round is counted is `site/lib/vote.ts`, the
+count `model/src/schulze.ts`.
+
+- `vote_rounds`: `id` (the round's number, 1 up), `shortlist` (3 to 60 region ids, in the
+  research's order, every one passing `REACH_FLOORS`), `opens_at`, `closes_at`, `opened_by` (the
+  founder's member id), and once counted `closed_at`, `result`, `binding` and `pin_version` (the
+  settings version a binding result wrote). One round at a time (a unique partial index); a trigger
+  keeps the shortlist and dates fixed and a counted round unchanged.
+- `vote_electors`: the roll, fixed when the round opens: every member then at `candidate`,
+  `founding` or `resident`, with that stage.
+- `vote_ballots`: one per member a round, changed in place until it closes: `ranking` (groups of
+  region ids, first preference first; a group ranks its regions level; regions left out are tied
+  last), `salt` (64 hex), `ballot_sha256` (SHA-256 of the canonical JSON `{ranking, round, salt}`),
+  `ledger_seq`, `cast_at`, `changed_at`, `changes`. A trigger refuses a write outside the round's
+  window. Only the member's own pages read it.
+- `result` (`RoundResult` in `site/lib/vote.ts`): `method` (`"schulze, winning votes"`),
+  `candidates`, `roll`, `turnout`, `binding` (turnout more than half the roll), `counted` and
+  `advisory` (each: `ballots`, `pairwise`, `paths` as `[support, opposition]` or null, `order`,
+  `decided` (false where the research's order broke a tie), `winners`, `leaves` (the ballots'
+  ledger leaves, sorted)), and `pick` (`primary`, `backups`, `fromOtherCountries`).
+
+Ledger kinds: `ballot` (`{type, round, ballot_sha256, change, at}`, under the member, never naming
+them) for each ballot cast or changed, and `vote` (`vote_opened`: round, shortlist, dates, roll;
+`vote_closed`: round, binding, roll, turnout, order, result_sha256) for each round.
+
 ## Parcel facts: `data/derived/parcel-facts.json`
 
 Written by `scripts/geo-parcel.ts`, per region, with the region's own `sources`. In the United
