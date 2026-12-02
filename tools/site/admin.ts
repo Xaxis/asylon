@@ -243,7 +243,7 @@ try {
   const sub = admin.page.getByRole("navigation", { name: "Admin" });
   check(
     (await sub.getByRole("link").allTextContents()).join(",") ===
-      "Overview,Applications,Documents,Stewards,Members,Settings,Candidates,Tokens,Audit",
+      "Overview,Applications,Documents,Stewards,Members,Settings,Candidates,Votes,Tokens,Audit",
     "the admin's own navigation lists every section",
   );
 
