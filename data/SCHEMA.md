@@ -375,8 +375,9 @@ force. The keys:
   `residency`, `foreign_land`, `density_legal`, whole numbers 0 to 10), `balance` (0.2 to 0.8 in
   steps of 0.05), `gate` (false), `severityStep` (`SEVERITY_STEP_CHOICES`), `unknownP`
   (`UNKNOWN_P_CHOICES`), `equalResilience` (true), `scale` (criterion id to a multiplier, 0 to 3 in
-  steps of 0.25) and `exclude` (region ids). The regions the rule may pick (for the protection rule, those that reach the floors) must stay
-  in at least three countries: `rankingProblem` in `site/lib/settings.ts` says what to change.
+  steps of 0.25) and `exclude` (region ids). The regions the rule may pick (for the protection
+  rule, those that reach the floors) must stay in at least three countries: `rankingProblem` in
+  `site/lib/settings.ts` says what to change.
 - `location.pin`: `{primary, backups: [id, id], reason}`, three different scored regions; the
   reason is shown on the public pages.
 - `plan.people`: a whole number from 10 to 100, in place of `plan_people` above.
@@ -397,7 +398,7 @@ nearest open flow gauge to each search place: station, river, drainage, first ye
 flows, which are not published openly). The parcel checklist compares the model's thresholds with
 them.
 
-## Terrain: `site/public/terrain/<region id>.{bin,json}` and `index.json`
+## Terrain: `site/public/terrain/<region id>.{bin,land.bin,json}` and `index.json`
 
 Written by `scripts/geo-terrain.ts` for every chosen region and every region in the top five under
 any variant of either ranking rule in `data/derived/sites.json`, so whichever region is chosen has its
@@ -410,11 +411,34 @@ elsewhere (a surface model that includes trees and buildings). The `.bin` is hei
 above `min_m` (Uint16, little-endian, row 0 north), then one flow byte a cell; the `.json` gives
 `region`, `source` (a source key), `attribution` (the notice the data's licence asks for, or null),
 `point` and `place` (where, in words), the grid size, cell size, bounding box and the `bench` the 3D
-village stands on (`above_creek` false where no village-sized square stands 12 m above a creek).
+village stands on (`above_creek` false where no village-sized square stands 12 m above a creek;
+`open_land` false where no square is open land, at most 10% of it water or built-up in WorldCover,
+so the village is never drawn on a town or in the sea).
 `index.json` lists the regions built. The village drawn there illustrates the plan's size; it is not
-a parcel. `check:data` fails if a candidate has no terrain, a file is the wrong size, a Copernicus
+a parcel.
+
+The land cover and the land around the square are in `<id>.land.bin`, described by the `.json`'s
+`land` and `ring`. Land cover is ESA WorldCover 10 m 2021 v200 everywhere (`esa2026worldcover`): each
+cell takes the class most of the 10 m pixels in it have, stored in four bits (two cells a byte, the
+low half first) as an index into `land.classes`, WorldCover's codes in order (0 no data, 10 tree
+cover, 20 shrubland, 30 grassland, 40 cropland, 50 built-up, 60 bare or sparse vegetation, 70 snow
+and ice, 80 permanent water, 90 herbaceous wetland, 95 mangroves, 100 moss and lichen); a cell
+under a tile ESA did not publish (no land) is 80. `land.attribution` is the notice WorldCover asks
+for; `land.share` is each class's part of the square. The ring is `ring.n` (121) cells a side of
+`ring.cell_m` (150 m), about 18 km, centred on the square, whose edges fall on ring cell centres.
+Its heights come from 3DEP in the United States and Copernicus GLO-30 elsewhere (Copernicus also
+fills any cell 3DEP lacks), each cell the mean of the finer heights in it, as decimetres above
+`ring.min_m` (Uint16, little-endian, row 0 north); `ring.sources` names them, `ring.attribution`
+carries the Copernicus notice when it is used, and `ring.share` is each class's part. The file is
+the square's classes (`ceil(n * n / 2)` bytes), then the ring's heights (`ring.n * ring.n * 2`),
+then the ring's classes (`ceil(ring.n * ring.n / 2)`): 69,371 bytes for the sizes above. The `.bin`
+is unchanged by any of this.
+
+`check:data` fails if a candidate has no terrain, a file is the wrong size, a Copernicus
 square lacks its notice, an IDE Uruguay square does not name the provider, the licence and the
-sheets, or a LINZ square does not name the survey, its licensor and host, CC BY 4.0 and the change.
+sheets, a LINZ square does not name the survey, its licensor and host, CC BY 4.0 and the change, a
+square has no `land` or `ring`, its land cover lacks WorldCover's notice or its codes, a ring source
+is not in `research/sources/`, or a ring read from Copernicus lacks its notice.
 
 ## Contract tests: `data/derived/contract-tests.json`
 

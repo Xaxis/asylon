@@ -1,7 +1,8 @@
-// The village in 3D on real ground: a 2.4 km square of a candidate region's terrain (scripts/
-// geo-terrain.ts: USGS 3DEP in the United States, Copernicus GLO-30 elsewhere), with homes, shared
-// buildings, solar rows and fields drawn to the sizes the capacity model computes. Browser only;
-// loaded after the page renders.
+// The village in 3D on real ground: a 2.4 km square of a candidate region's terrain and land cover
+// (scripts/geo-terrain.ts: heights from USGS 3DEP, Uruguay's and New Zealand's national models or
+// Copernicus GLO-30; land cover from ESA WorldCover), set in a coarser 18 km ring of the land around
+// it, lit by the sun of its own latitude, with homes, shared buildings, solar rows and fields drawn
+// to the sizes the capacity model computes. Browser only; loaded after the page renders.
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -33,13 +34,18 @@ interface Terrain {
   /** Metres above the lowest cell, before exaggeration. */
   h: Float32Array;
   flow: Uint8Array;
+  /** Each cell's ESA WorldCover class code (10 trees, 30 grassland, 80 water, ...). */
+  cover: Uint8Array;
   bench: { x: number; y: number; cells: number };
+  /** The latitude of the square's centre: which way, and how high, the sun stands. */
+  lat: number;
+  /** The land around the square, centred on it: heights in metres above the square's lowest cell. */
+  ring: { n: number; cell: number; h: Float32Array; cover: Uint8Array };
 }
 
 const M2_PER_ACRE = 4046.8564224;
 const PANEL_M2 = 1.998; // the 450 W module of data/inputs/parcel.json, 1762 x 1134 mm
 const CREEK = 214;
-const MEADOW = 170;
 
 const terrainLoads = new Map<string, Promise<Terrain>>();
 function loadTerrain(id: string): Promise<Terrain> {
@@ -50,20 +56,40 @@ function loadTerrain(id: string): Promise<Terrain> {
       if (!r.ok) throw new Error(`terrain ${id}: ${r.status}`);
       return r;
     };
-    const [meta, bin] = await Promise.all([
+    const [meta, bin, land] = await Promise.all([
       fetch(`/terrain/${id}.json`).then((r) => ok(r).json()),
       fetch(`/terrain/${id}.bin`).then((r) => ok(r).arrayBuffer()),
+      fetch(`/terrain/${id}.land.bin`).then((r) => ok(r).arrayBuffer()),
     ]);
     const n = meta.n as number;
     const dv = new DataView(bin);
     const h = new Float32Array(n * n);
     for (let i = 0; i < n * n; i++) h[i] = dv.getUint16(i * 2, true) / 10;
+    // The land file: the square's classes four bits a cell, then the ring's heights and classes
+    // (data/SCHEMA.md, Terrain).
+    const classes = meta.land.classes as number[];
+    const bytes = new Uint8Array(land);
+    const unpack = (from: number, count: number) => {
+      const out = new Uint8Array(count);
+      for (let i = 0; i < count; i++)
+        out[i] = classes[((bytes[from + (i >> 1)] ?? 0) >> ((i & 1) * 4)) & 15] ?? 0;
+      return out;
+    };
+    const rn = meta.ring.n as number;
+    const ringAt = Math.ceil((n * n) / 2);
+    const ldv = new DataView(land);
+    const rh = new Float32Array(rn * rn);
+    for (let i = 0; i < rn * rn; i++)
+      rh[i] = ldv.getUint16(ringAt + i * 2, true) / 10 + meta.ring.min_m - meta.min_m;
     return {
       n,
       cell: meta.cell_m,
       h,
       flow: new Uint8Array(bin, n * n * 2, n * n),
+      cover: unpack(0, n * n),
       bench: meta.bench,
+      lat: (meta.bbox[1] + meta.bbox[3]) / 2,
+      ring: { n: rn, cell: meta.ring.cell_m, h: rh, cover: unpack(ringAt + rn * rn * 2, rn * rn) },
     };
   })();
   // A failed load is not kept, so the next scene can try again.
@@ -86,6 +112,62 @@ function rng(seed: number) {
   };
 }
 
+/**
+ * Toward a body on the celestial equator (the sun at an equinox, or the full moon then) at `lat`,
+ * `hours` from when it is highest (positive after): x east, y up, z south. At 35 degrees north, four
+ * hours after noon, the sun stands about 24 degrees up in the west-south-west; at 35 degrees south,
+ * in the west-north-west.
+ */
+function skyDir(lat: number, hours: number): THREE.Vector3 {
+  const phi = (lat * Math.PI) / 180;
+  const h = (hours * 15 * Math.PI) / 180;
+  const north = -Math.sin(phi) * Math.cos(h);
+  return new THREE.Vector3(-Math.sin(h), Math.cos(phi) * Math.cos(h), -north).normalize();
+}
+
+/** How each cell is drawn. */
+const K = {
+  woods: 0,
+  grass: 1,
+  water: 2,
+  village: 3,
+  field: 4,
+  solar: 5,
+  shrub: 6,
+  crop: 7,
+  built: 8,
+  bare: 9,
+  snow: 10,
+  wetland: 11,
+  moss: 12,
+} as const;
+/** An ESA WorldCover class (scripts/geo-terrain.ts) as the kind of ground the scene draws. */
+function kindOf(code: number): number {
+  switch (code) {
+    case 10: // tree cover
+    case 95: // mangroves
+      return K.woods;
+    case 20:
+      return K.shrub;
+    case 40:
+      return K.crop;
+    case 50:
+      return K.built;
+    case 60:
+      return K.bare;
+    case 70:
+      return K.snow;
+    case 80:
+      return K.water;
+    case 90:
+      return K.wetland;
+    case 100:
+      return K.moss;
+    default: // 30 grassland
+      return K.grass;
+  }
+}
+
 const PALETTE = {
   day: {
     skyTop: 0x8fb3cf,
@@ -97,8 +179,21 @@ const PALETTE = {
     sun: 0xffd29a,
     sunI: 3.6,
     forestFloor: 0x3c4a2a,
-    meadow: 0x8f9c58,
     slope: 0x56633a,
+    // Open land, from WorldCover: grass, scrub, crops, built land, bare ground, snow, marsh, moss.
+    grass: 0x93a05a,
+    grassSteep: 0x7f8c4c,
+    shrub: 0x7b7d4b,
+    crop: 0xb3a865,
+    cropB: 0xa0ab62,
+    // Roofs and roads: a cool grey, so a town does not read as bare earth.
+    built: 0x8a8d91,
+    bare: 0xb8ab8c,
+    snow: 0xeef1f3,
+    wetland: 0x6e8a63,
+    moss: 0x9a9a72,
+    // Woods seen from afar, in the ring round the square, where no single tree is drawn.
+    canopy: 0x4a6430,
     water: 0x4f7f9a,
     fieldA: 0xb9a35a,
     fieldB: 0x7f9449,
@@ -110,6 +205,7 @@ const PALETTE = {
     panel: 0x1d2a44,
     frame: 0xb9bcbf,
     trees: [0x3d5a2a, 0x4a6a2e, 0x587534, 0x4f6630, 0x5d7a34, 0x44602c, 0x6f7a34, 0x8a6f2e],
+    shrubs: [0x6f7440, 0x7d7a44, 0x65703c, 0x84804a],
     stars: 0,
     exposure: 1,
   },
@@ -127,8 +223,18 @@ const PALETTE = {
     sunI: 2.8,
     exposure: 1.3,
     forestFloor: 0x27372d,
-    meadow: 0x5b6b50,
     slope: 0x2f3f33,
+    grass: 0x56664c,
+    grassSteep: 0x4b5a43,
+    shrub: 0x4a5340,
+    crop: 0x646548,
+    cropB: 0x5a6447,
+    built: 0x4d4741,
+    bare: 0x6b6758,
+    snow: 0xb9c3d6,
+    wetland: 0x3f5248,
+    moss: 0x5b5d4c,
+    canopy: 0x2d4535,
     water: 0x5d86ad,
     fieldA: 0x6d6a4c,
     fieldB: 0x4f6046,
@@ -140,6 +246,7 @@ const PALETTE = {
     panel: 0x1d2a4a,
     frame: 0x6d7076,
     trees: [0x2b4334, 0x314b39, 0x38553f, 0x2e4636, 0x3d5642],
+    shrubs: [0x3a4636, 0x40493a, 0x37412f],
     stars: 1,
   },
 } as const;
@@ -166,7 +273,9 @@ export async function createVillageScene(
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(opts.mode === "hero" ? 34 : 40, 1, 5, 12000);
+  const camera = new THREE.PerspectiveCamera(opts.mode === "hero" ? 34 : 40, 1, 5, 30000);
+  // The equator side: +1 where the sun crosses the south (the northern hemisphere), -1 the north.
+  const eq = t.lat >= 0 ? 1 : -1;
 
   // Grid helpers: cell (col, row) to world x, z; terrain height anywhere by bilinear sampling.
   const wx = (col: number) => col * cell - side / 2;
@@ -187,8 +296,9 @@ export async function createVillageScene(
   const center = new THREE.Vector3(wx(b.x + b.cells / 2), 0, wz(b.y + b.cells / 2));
   center.y = heightAt(center.x, center.z);
 
-  // Sky dome: a gradient sphere, drawn behind everything and outside the fog.
-  const skyGeo = new THREE.SphereGeometry(9000, 32, 16);
+  // Sky dome: a gradient sphere, drawn behind everything and outside the fog, larger than the ring.
+  const SKY = 20000;
+  const skyGeo = new THREE.SphereGeometry(SKY, 32, 48);
   const skyColors = new Float32Array(skyGeo.getAttribute("position").count * 3);
   const skyColorAttr = new THREE.BufferAttribute(skyColors, 3);
   skyGeo.setAttribute("color", skyColorAttr);
@@ -205,11 +315,8 @@ export async function createVillageScene(
     for (let i = 0; i < 1600; i++) {
       const u = r() * Math.PI * 2;
       const v = Math.acos(r() * 0.95);
-      pts.push(
-        8000 * Math.sin(v) * Math.cos(u),
-        8000 * Math.cos(v),
-        8000 * Math.sin(v) * Math.sin(u),
-      );
+      const d = SKY * 0.9;
+      pts.push(d * Math.sin(v) * Math.cos(u), d * Math.cos(v), d * Math.sin(v) * Math.sin(u));
     }
     starGeo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
   }
@@ -263,10 +370,78 @@ export async function createVillageScene(
   const normals = geo.attributes.normal as THREE.BufferAttribute;
   const steep = (i: number) => 1 - normals.getY(i); // 0 flat, larger steeper
 
-  // What each cell is: 0 woods, 1 meadow, 2 water, 3 village, 4 field, 5 solar.
+  // The land around: the ring's cells, one vertex each, with the square cut out. Its edge vertices
+  // on the square's border take the square's own heights there, and a skirt hangs from the
+  // square's edge, so no gap opens between the two.
+  const rg = t.ring;
+  const rc = (rg.n - 1) / 2;
+  const half = side / 2;
+  const inner = Math.round(half / rg.cell); // ring cells from the centre to the square's edge
+  const ringPos = new Float32Array(rg.n * rg.n * 3);
+  for (let r = 0; r < rg.n; r++)
+    for (let c = 0; c < rg.n; c++) {
+      const i = r * rg.n + c;
+      const dc = c - rc;
+      const dr = r - rc;
+      const onEdge =
+        Math.max(Math.abs(dc), Math.abs(dr)) === inner &&
+        Math.min(Math.abs(dc), Math.abs(dr)) <= inner;
+      const x = onEdge ? Math.max(-half, Math.min(half, dc * rg.cell)) : dc * rg.cell;
+      const z = onEdge ? Math.max(-half, Math.min(half, dr * rg.cell)) : dr * rg.cell;
+      ringPos[i * 3] = x;
+      ringPos[i * 3 + 1] = onEdge ? heightAt(x, z) : at(rg.h, i) * EX;
+      ringPos[i * 3 + 2] = z;
+    }
+  const ringIndex: number[] = [];
+  for (let r = 0; r < rg.n - 1; r++)
+    for (let c = 0; c < rg.n - 1; c++) {
+      const inside =
+        c >= rc - inner && c + 1 <= rc + inner && r >= rc - inner && r + 1 <= rc + inner;
+      if (inside) continue;
+      const i = r * rg.n + c;
+      ringIndex.push(i, i + rg.n, i + 1, i + 1, i + rg.n, i + rg.n + 1);
+    }
+  const ringGeo = new THREE.BufferGeometry();
+  ringGeo.setAttribute("position", new THREE.BufferAttribute(ringPos, 3));
+  ringGeo.setIndex(ringIndex);
+  ringGeo.computeVertexNormals();
+  const ringColors = new Float32Array(rg.n * rg.n * 3);
+  const ringColorAttr = new THREE.BufferAttribute(ringColors, 3);
+  ringGeo.setAttribute("color", ringColorAttr);
+  const ringMesh = new THREE.Mesh(ringGeo, new THREE.MeshLambertMaterial({ vertexColors: true }));
+  scene.add(ringMesh);
+  const ringNormals = ringGeo.attributes.normal as THREE.BufferAttribute;
+  const skirtMat = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
+  {
+    // The square's border, clockwise from the north-west corner, as cell indices.
+    const border: number[] = [];
+    for (let k = 0; k < n - 1; k++) border.push(k);
+    for (let k = 0; k < n - 1; k++) border.push(k * n + n - 1);
+    for (let k = n - 1; k > 0; k--) border.push((n - 1) * n + k);
+    for (let k = n - 1; k > 0; k--) border.push(k * n);
+    border.push(0);
+    const sk: number[] = [];
+    for (let k = 0; k < border.length - 1; k++) {
+      const a = (border[k] ?? 0) * 3;
+      const b2 = (border[k + 1] ?? 0) * 3;
+      const A = [at(pos, a), at(pos, a + 1), at(pos, a + 2)] as const;
+      const B = [at(pos, b2), at(pos, b2 + 1), at(pos, b2 + 2)] as const;
+      const A0 = [A[0], A[1] - 40, A[2]] as const;
+      const B0 = [B[0], B[1] - 40, B[2]] as const;
+      sk.push(...A, ...A0, ...B, ...B, ...A0, ...B0);
+    }
+    const skirtGeo = new THREE.BufferGeometry();
+    skirtGeo.setAttribute("position", new THREE.Float32BufferAttribute(sk, 3));
+    skirtGeo.computeVertexNormals();
+    scene.add(new THREE.Mesh(skirtGeo, skirtMat));
+  }
+
+  // What each cell is (K): its WorldCover class, the creek where the flow gathers, then the
+  // village's own ground.
   const kind = new Uint8Array(n * n);
   let villageGroup: THREE.Group | null = null;
   let trees: THREE.InstancedMesh | null = null;
+  let treeCount = 0; // trees first in the instances, then shrubs
   let windows: THREE.InstancedMesh | null = null;
   let glow: THREE.Points | null = null;
   const glowTex = (() => {
@@ -316,10 +491,8 @@ export async function createVillageScene(
         if (o instanceof THREE.Mesh || o instanceof THREE.InstancedMesh) o.geometry.dispose();
       });
     }
-    for (let i = 0; i < n * n; i++) {
-      const f = at(t.flow, i);
-      kind[i] = f > CREEK ? 2 : f > MEADOW && steep(i) < 0.02 ? 1 : 0;
-    }
+    for (let i = 0; i < n * n; i++)
+      kind[i] = at(t.flow, i) > CREEK ? K.water : kindOf(at(t.cover, i));
     const g = new THREE.Group();
     const r = rng(42);
 
@@ -347,7 +520,7 @@ export async function createVillageScene(
     for (let i = 0; i < n * n; i++) {
       const dx = wx(i % n) - center.x;
       const dz = wz(Math.floor(i / n)) - center.z;
-      if (dx * dx + dz * dz <= (outer + 8) ** 2) kind[i] = 3;
+      if (dx * dx + dz * dz <= (outer + 8) ** 2) kind[i] = K.village;
     }
 
     const wallGeo = new THREE.BoxGeometry(1, 1, 1);
@@ -424,22 +597,23 @@ export async function createVillageScene(
     walls.receiveShadow = roofs.receiveShadow = true;
     g.add(walls, roofs, windows);
 
-    // Solar rows to the south (+z), tilted to face the sun, as many panels as the area needs.
+    // Solar rows on the equator side of the village (south in the northern hemisphere, north in
+    // the southern), tilted to face the sun, as many panels as the area needs.
     const panels = Math.max(0, Math.round(sizes.panelM2 / PANEL_M2));
     const perRow = Math.min(24, Math.max(8, Math.ceil(Math.sqrt(panels * 2))));
     const rows = Math.ceil(panels / perRow);
     const pw = 1.15;
     const ph = 1.8;
-    const startZ = center.z + outer + 12;
+    const startZ = center.z + eq * (outer + 12);
     const panelGeo = new THREE.BoxGeometry(pw, 0.06, ph);
     const solar = new THREE.InstancedMesh(panelGeo, mats.panel, Math.max(1, panels));
     solar.count = panels;
-    const tilt = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.6);
+    const tilt = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), eq * 0.6);
     for (let p = 0; p < panels; p++) {
       const row = Math.floor(p / perRow);
       const col = p % perRow;
       const x = center.x + (col - perRow / 2) * (pw + 0.15);
-      const z = startZ + row * 5.5;
+      const z = startZ + eq * row * 5.5;
       m.compose(new THREE.Vector3(x, heightAt(x, z) + 1.4, z), tilt, new THREE.Vector3(1, 1, 1));
       solar.setMatrixAt(p, m);
     }
@@ -447,51 +621,71 @@ export async function createVillageScene(
     g.add(solar);
     footprint(
       center.x,
-      startZ + (rows * 5.5) / 2,
+      startZ + (eq * (rows * 5.5)) / 2,
       (perRow * (pw + 0.15)) / 2 + 6,
       (rows * 5.5) / 2 + 6,
-      5,
+      K.solar,
     );
 
-    // Fields: the gentlest open cells nearest the village, until the cropland is drawn.
+    // Fields: the gentlest cells nearest the village, open ground before woods (a village clears
+    // trees only where open land nearby runs out), never water or built land, until the cropland
+    // is drawn.
     const want = Math.round((sizes.cropAcres * M2_PER_ACRE) / (cell * cell));
     const cand: { i: number; s: number }[] = [];
     const ci = (center.x + side / 2) / cell;
     const cj = (center.z + side / 2) / cell;
     for (let i = 0; i < n * n; i++) {
-      if (kind[i] === 2 || kind[i] === 3 || kind[i] === 5) continue;
+      const k = kind[i];
+      if (k === K.water || k === K.village || k === K.solar || k === K.built) continue;
       const c = i % n;
       const rr = (i - c) / n;
-      cand.push({ i, s: Math.hypot(c - ci, rr - cj) * (1 + steep(i) * 40) });
+      const woods = k === K.woods ? 1.6 : 1;
+      cand.push({ i, s: Math.hypot(c - ci, rr - cj) * (1 + steep(i) * 40) * woods });
     }
     cand.sort((a, b2) => a.s - b2.s);
-    for (let k = 0; k < Math.min(want, cand.length); k++) kind[(cand[k] as { i: number }).i] = 4;
+    for (let k = 0; k < Math.min(want, cand.length); k++)
+      kind[(cand[k] as { i: number }).i] = K.field;
 
-    // Woods everywhere else: oak and hickory crowns on the slopes and ridges.
-    // A smooth-shaded crown reads as canopy from the air; a faceted one reads as a toy.
+    // Trees where WorldCover has tree cover and shrubs where it has shrubland, as many in each
+    // block of cells as its share of them. A smooth-shaded crown reads as canopy from the air; a
+    // faceted one reads as a toy.
     const crown = mergeVertices(new THREE.IcosahedronGeometry(1, 0).deleteAttribute("normal"));
     crown.computeVertexNormals();
     crown.translate(0, 0.9, 0);
     const step = small ? 3 : 2;
-    const spots: number[] = [];
+    const tree: number[] = [];
+    const bush: number[] = [];
     for (let rr = 0; rr < n; rr += step)
-      for (let c = 0; c < n; c += step)
-        if (kind[rr * n + c] === 0 && r() < 0.88) spots.push(rr * n + c);
-    trees = new THREE.InstancedMesh(crown, mats.tree, spots.length);
-    const col = new THREE.Color();
-    spots.forEach((i, k) => {
-      const c = (i % n) + (r() - 0.5) * step;
-      const rr = Math.floor(i / n) + (r() - 0.5) * step;
+      for (let c = 0; c < n; c += step) {
+        const woods: number[] = [];
+        const scrub: number[] = [];
+        for (let y = rr; y < Math.min(n, rr + step); y++)
+          for (let x = c; x < Math.min(n, c + step); x++) {
+            const i = y * n + x;
+            if (kind[i] === K.woods) woods.push(i);
+            else if (kind[i] === K.shrub) scrub.push(i);
+          }
+        const pick = (list: number[]) => list[Math.floor(r() * list.length)] ?? 0;
+        if (woods.length && r() < (0.88 * woods.length) / (step * step)) tree.push(pick(woods));
+        else if (scrub.length && r() < (0.6 * scrub.length) / (step * step)) bush.push(pick(scrub));
+      }
+    treeCount = tree.length;
+    trees = new THREE.InstancedMesh(crown, mats.tree, Math.max(1, tree.length + bush.length));
+    trees.count = tree.length + bush.length;
+    [...tree, ...bush].forEach((i, k) => {
+      const c = (i % n) + r() - 0.5;
+      const rr = Math.floor(i / n) + r() - 0.5;
       const x = wx(c);
       const z = wz(rr);
-      const s = 6 + r() * 4;
+      // Shrubs are under 5 m (WorldCover's definition); these crowns are 3 to 4.5 m tall.
+      const shrub = k >= tree.length;
+      const s = shrub ? 2 + r() * 1.5 : 6 + r() * 4;
       m.compose(
-        new THREE.Vector3(x, heightAt(x, z) - 1, z),
+        new THREE.Vector3(x, heightAt(x, z) - (shrub ? 0.4 : 1), z),
         new THREE.Quaternion().setFromAxisAngle(up, r() * 6),
-        new THREE.Vector3(s, s * (0.9 + r() * 0.5), s),
+        new THREE.Vector3(s, s * (shrub ? 0.75 : 0.9 + r() * 0.5), s),
       );
       trees?.setMatrixAt(k, m);
-      trees?.setColorAt(k, col.setHex(palette.trees[Math.floor(r() * palette.trees.length)] ?? 0));
     });
     g.add(trees);
     villageGroup = g;
@@ -504,25 +698,31 @@ export async function createVillageScene(
     const p = palette;
     const top = new THREE.Color(p.skyTop);
     const hor = new THREE.Color(p.skyHorizon);
+    const haze = new THREE.Color(p.fog);
     const sp = skyGeo.getAttribute("position");
     for (let i = 0; i < sp.count; i++) {
-      const k = Math.max(0, Math.min(1, sp.getY(i) / 3500));
+      const y = sp.getY(i);
+      const k = Math.max(0, Math.min(1, y / (SKY * 0.4)));
       const c = hor.clone().lerp(top, k ** 0.6);
+      // The sky meets the land in the haze's own colour, so the ring's far edge melts into it.
+      c.lerp(haze, Math.max(0, Math.min(1, 1 - y / (SKY * 0.12))));
       skyColors.set([c.r, c.g, c.b], i * 3);
     }
     skyColorAttr.needsUpdate = true;
-    scene.fog = new THREE.Fog(p.fog, 1400, 6000);
+    // Haze that thickens with distance: the square clear, the ring's hills fading, its edge gone.
+    scene.fog = new THREE.FogExp2(p.fog, 0.00021);
     hemi.color.setHex(p.hemiSky);
     hemi.groundColor.setHex(p.hemiGround);
     hemi.intensity = p.hemi;
     sun.color.setHex(p.sun);
     sun.intensity = p.sunI;
     renderer.toneMappingExposure = p.exposure;
-    // The moon sits lower than noon so the ridges keep their shading at night.
-    const dir = opts.dark
-      ? new THREE.Vector3(0.45, 0.55, -0.4)
-      : new THREE.Vector3(-0.55, 0.42, 0.72);
-    sun.position.copy(center).addScaledVector(dir.normalize(), 1500);
+    // By day the equinox sun four hours after noon at the square's own latitude, so it stands to
+    // the south in the northern hemisphere and to the north in the southern; by night the full
+    // moon four hours before it is highest. Both are low enough to model the ridges.
+    const dir = skyDir(t.lat, opts.dark ? -4 : 4);
+    sun.position.copy(center).addScaledVector(dir, 1500);
+    skirtMat.color.setHex(p.slope);
     stars.visible = p.stars > 0;
     if (glow) glow.visible = p.stars > 0;
     mats.walls.color.setHex(p.walls);
@@ -532,80 +732,111 @@ export async function createVillageScene(
     mats.frame.color.setHex(p.frame);
     const c = new THREE.Color();
     const tints = [p.fieldA, p.fieldB, p.fieldC];
+    /** The colour of open land of kind `k`; woods are left to the caller. */
+    const open = (k: number, isSteep: boolean, col: number, row: number) => {
+      switch (k) {
+        case K.water:
+          return p.water;
+        case K.shrub:
+          return p.shrub;
+        case K.crop:
+          // Crops in blocks of two tints, so farmland reads as fields, not lawn.
+          return (Math.floor(col / 9) + Math.floor(row / 6)) % 2 ? p.crop : p.cropB;
+        case K.built:
+          return p.built;
+        case K.bare:
+          return p.bare;
+        case K.snow:
+          return p.snow;
+        case K.wetland:
+          return p.wetland;
+        case K.moss:
+          return p.moss;
+        default:
+          return isSteep ? p.grassSteep : p.grass;
+      }
+    };
     for (let i = 0; i < n * n; i++) {
       const col = i % n;
       const row = (i - col) / n;
-      switch (kind[i]) {
-        case 2:
-          c.setHex(p.water);
-          break;
-        case 1:
-          c.setHex(p.meadow);
-          break;
-        case 3:
-        case 5:
-          c.setHex(p.village);
-          break;
-        case 4:
-          c.setHex(tints[(Math.floor(col / 3) * 7 + Math.floor(row / 2) * 3) % 3] ?? p.fieldA);
-          break;
-        default:
-          c.setHex(steep(i) > 0.06 ? p.slope : p.forestFloor);
-      }
+      const k = kind[i] ?? K.grass;
+      if (k === K.village || k === K.solar) c.setHex(p.village);
+      else if (k === K.field)
+        c.setHex(tints[(Math.floor(col / 3) * 7 + Math.floor(row / 2) * 3) % 3] ?? p.fieldA);
+      else if (k === K.woods) c.setHex(steep(i) > 0.06 ? p.slope : p.forestFloor);
+      else c.setHex(open(k, steep(i) > 0.06, col, row));
       colors.set([c.r, c.g, c.b], i * 3);
     }
     colorAttr.needsUpdate = true;
+    // The ring: woods as their canopy (no single tree is drawn so far out), the rest as above.
+    for (let i = 0; i < rg.n * rg.n; i++) {
+      const k = kindOf(at(rg.cover, i));
+      const col = i % rg.n;
+      const isSteep = 1 - ringNormals.getY(i) > 0.06;
+      c.setHex(k === K.woods ? p.canopy : open(k, isSteep, col * 16, ((i - col) / rg.n) * 16));
+      ringColors.set([c.r, c.g, c.b], i * 3);
+    }
+    ringColorAttr.needsUpdate = true;
     if (trees) {
       const r = rng(99);
-      for (let k = 0; k < trees.count; k++)
-        trees.setColorAt(k, c.setHex(p.trees[Math.floor(r() * p.trees.length)] ?? 0));
+      for (let k = 0; k < trees.count; k++) {
+        const set = k < treeCount ? p.trees : p.shrubs;
+        trees.setColorAt(k, c.setHex(set[Math.floor(r() * set.length)] ?? 0));
+      }
       if (trees.instanceColor) trees.instanceColor.needsUpdate = true;
     }
   }
 
-  // Camera: a slow circle round the village; in explore mode the reader can also drag it.
-  const orbit = {
-    radius: opts.mode === "hero" ? 440 : 430,
-    height: 270,
+  // Camera: a slow circle round the village; in explore mode the reader can also drag it. Low
+  // enough, and looking far enough ahead, that the land around the village shows out to the haze
+  // above it. `village` and `horizon` are where each sits in the frame, as a share of its height
+  // from the top: the words and their scrim take the left and the lower half of a wide hero, and
+  // the bottom of a tall one.
+  const pose = () => {
+    const portrait = camera.aspect < 1;
+    const f =
+      opts.mode === "hero"
+        ? portrait
+          ? { radius: 600, village: 0.32, horizon: 0.05 }
+          : { radius: 560, village: 0.55, horizon: 0.1 }
+        : { radius: portrait ? 560 : 470, village: 0.6, horizon: 0.12 };
+    const rad = Math.PI / 180;
+    const pitch = (camera.fov / 2 - f.horizon * camera.fov) * rad; // the view's centre, below level
+    const down = pitch + (f.village - 0.5) * camera.fov * rad; // the village, below level
+    const height = f.radius * Math.tan(down);
+    // The view's centre passes this far above the village.
+    return { radius: f.radius, height, lift: height - f.radius * Math.tan(pitch) };
   };
   let angle = 2.3;
   const place = () => {
-    const portrait = camera.aspect < 1;
-    const radius = orbit.radius * (portrait ? 1.3 : 1);
-    // A tall phone frame looks down more steeply, so its lower edge falls on ground well away
-    // from the camera and no near tree fills it.
-    camera.position.set(
-      center.x + Math.cos(angle) * radius,
-      center.y + orbit.height * (portrait && opts.mode === "hero" ? 1.45 : 1),
-      center.z + Math.sin(angle) * radius,
-    );
-    const aim = new THREE.Vector3(center.x, center.y + 10, center.z);
-    if (opts.mode === "hero") {
-      // The words take the left of a wide frame and the bottom of a tall one, so aim beside the
-      // village: it then sits in the open right third, or the upper third on a phone.
+    const { radius, height, lift } = pose();
+    const x = center.x + Math.cos(angle) * radius;
+    const z = center.z + Math.sin(angle) * radius;
+    camera.position.set(x, Math.max(center.y + height, heightAt(x, z) + 30), z);
+    const aim = new THREE.Vector3(center.x, center.y + lift, center.z);
+    if (opts.mode === "hero" && camera.aspect > 1.3) {
+      // Aim beside the village, so it sits in the open right third of a wide frame (a phone's
+      // band above the words is about square and keeps it in the middle).
       const half = aim.distanceTo(camera.position) * Math.tan((camera.fov * Math.PI) / 360);
-      if (!portrait) {
-        const fwd = aim.clone().sub(camera.position).normalize();
-        const right = new THREE.Vector3().crossVectors(fwd, camera.up).normalize();
-        aim.addScaledVector(right, -half * camera.aspect * 0.4);
-      }
+      const fwd = aim.clone().sub(camera.position).normalize();
+      const right = new THREE.Vector3().crossVectors(fwd, camera.up).normalize();
+      aim.addScaledVector(right, -half * camera.aspect * 0.4);
     }
     camera.lookAt(aim);
   };
-  place();
   let controls: OrbitControls | null = null;
-  if (opts.mode === "explore") {
+  const explore = () => {
     controls = new OrbitControls(camera, canvas);
-    controls.target.set(center.x, center.y + 10, center.z);
+    controls.target.set(center.x, center.y + pose().lift, center.z);
     controls.enableZoom = false;
     controls.enablePan = false;
     controls.enableDamping = true;
     controls.minPolarAngle = 0.5;
-    controls.maxPolarAngle = 1.32;
+    controls.maxPolarAngle = 1.45;
     controls.autoRotate = !opts.reducedMotion;
     controls.autoRotateSpeed = 0.35;
     controls.update();
-  }
+  };
 
   const resize = () => {
     const w = canvas.clientWidth;
@@ -624,7 +855,9 @@ export async function createVillageScene(
     render();
   });
   ro.observe(canvas);
+  place();
   resize();
+  if (opts.mode === "explore") explore();
 
   let visible = true;
   const io = new IntersectionObserver(([e]) => {
@@ -647,8 +880,12 @@ export async function createVillageScene(
     }
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    if (controls) controls.update();
-    else if (animate) {
+    if (controls) {
+      controls.update();
+      // Dragged low, the camera stays above the hill it would otherwise sink into.
+      const p = camera.position;
+      p.y = Math.max(p.y, heightAt(p.x, p.z) + 30);
+    } else if (animate) {
       angle += dt * 0.025;
       place();
     }
@@ -679,6 +916,8 @@ export async function createVillageScene(
         if (o instanceof THREE.Mesh || o instanceof THREE.Points) o.geometry.dispose();
       });
       for (const mat of Object.values(mats)) mat.dispose();
+      skirtMat.dispose();
+      (ringMesh.material as THREE.Material).dispose();
       glowMat.dispose();
       glowTex.dispose();
       renderer.dispose();
