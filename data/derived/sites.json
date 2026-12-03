@@ -2592,10 +2592,10 @@
         7,
         7,
         6,
-        17,
+        15,
         6,
         12,
-        19,
+        18,
         10
       ],
       "scores": {
@@ -4215,10 +4215,10 @@
       "gated": "density_legal",
       "variant_ranks": [
         14,
-        20,
+        18,
         9,
         16,
-        22,
+        21,
         23,
         17,
         8,
@@ -5564,270 +5564,6 @@
       ]
     },
     {
-      "id": "se-jamtland",
-      "name": "Jamtland, Sweden",
-      "country": "SE",
-      "group": "eu",
-      "lat": 63.18,
-      "lon": 14.64,
-      "why_considered": "Very low density, hydro, total-defence culture",
-      "rank": 19,
-      "resilience": 5.65,
-      "feasibility": 6.27,
-      "overall": 5.95,
-      "gated": null,
-      "variant_ranks": [
-        19,
-        17,
-        26,
-        20,
-        20,
-        16,
-        22,
-        22,
-        17,
-        24
-      ],
-      "scores": {
-        "nuclear_distance": 6.14,
-        "fallout_upwind": 4.76,
-        "city_distance": 10,
-        "isolation": 7.32,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 8,
-        "wildfire": 7,
-        "geomagnetic": 3.16,
-        "climate_2075": 8,
-        "nuclear_winter_food": 0.08,
-        "water": 7.81,
-        "growing": 3.87,
-        "hydro": 2.97,
-        "solar": 0.73,
-        "rule_of_law": 8.89,
-        "political_stability": 6.75,
-        "privacy": 5,
-        "island": 0,
-        "residency": 4,
-        "foreign_land": 7,
-        "land_cost": 10,
-        "building": 6,
-        "density_legal": 5,
-        "water_rights": 6,
-        "hydro_permit": 3,
-        "property_rights": 7.91,
-        "tax": 3,
-        "community": 6,
-        "healthcare": 9,
-        "resupply": 9,
-        "firearms": 3
-      },
-      "filled": [],
-      "facts": {
-        "id": "se-jamtland",
-        "country": "SE",
-        "lat": 63.18,
-        "lon": 14.64,
-        "city_500k_km": 417,
-        "pop_within_200km": 514167,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 1305,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 62.1,
-        "relief_20km_m": 167,
-        "precip_mm": 895,
-        "gdd5": 877,
-        "solar_kwh_m2_day": 2.39,
-        "wind_from_deg": 275,
-        "pop_density": 2.7,
-        "land_cost_usd_acre": 918,
-        "researched": {
-          "soil": 6,
-          "wildfire": 7,
-          "flood_landslide": 8,
-          "tsunami": 10,
-          "water": 9,
-          "water_rights": 6,
-          "hydro_permit": 3,
-          "building": 6,
-          "density_legal": 5,
-          "tax": 3,
-          "firearms": 3,
-          "community": 6,
-          "resupply": 9,
-          "healthcare": 9,
-          "climate_2075": 8
-        },
-        "wjp_rule_of_law": 0.85,
-        "wgi_political_stability": 0.85,
-        "ipri_property_rights": 7.561,
-        "nuclear_winter_food_pct": -99.2,
-        "country_scores": {
-          "privacy": 5,
-          "residency": 4,
-          "foreign_land": 7
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "no-orland",
-        "name": "Orland Main Air Station (F-35A)",
-        "km": 257
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Stockholm",
-            "country": "Sweden",
-            "population": 1264000,
-            "km": 466
-          },
-          "city_500k": {
-            "name": "Oslo",
-            "country": "Norway",
-            "population": 835000,
-            "km": 417
-          },
-          "city_100k": {
-            "name": "Trondheim",
-            "country": "Norway",
-            "population": 147139,
-            "km": 213
-          },
-          "town_10k": {
-            "name": "Östersund",
-            "country": "Sweden",
-            "population": 46178,
-            "km": 1
-          },
-          "pop_within_100km": 46178,
-          "pop_within_200km": 147857,
-          "major_highway_km": 153,
-          "secondary_highway_km": 2,
-          "corridor_km": 2
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Jan Mayen",
-            "country": "Norway",
-            "km": 1305,
-            "last_eruption": 1985,
-            "type": "Stratovolcano"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Jan Mayen",
-            "km": 1305,
-            "last_eruption": 1985
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": null
-        },
-        "relief": {
-          "elevation_m": 320,
-          "relief_20km_m": 167,
-          "relief_sd_m": 47,
-          "land_fraction": 1,
-          "geomagnetic_lat": 62.1
-        },
-        "climate": {
-          "temp_mean_c": 2.2,
-          "temp_coldest_month_c": -8.3,
-          "temp_warmest_month_c": 14.3,
-          "temp_min_coldest_c": -32.9,
-          "temp_max_warmest_c": 28.6,
-          "precip_mm": 895,
-          "precip_driest_month_mm": 38,
-          "solar_kwh_m2_day": 2.39,
-          "solar_worst_month_kwh_m2_day": 0.07,
-          "gdd5": 877,
-          "hdd18": 5775,
-          "temp_monthly_c": [
-            -8.3,
-            -7.8,
-            -4.6,
-            1.5,
-            6.9,
-            11.4,
-            14.3,
-            12.8,
-            8.3,
-            1.9,
-            -3.6,
-            -6.9
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 82500,
-          "pop_100km": 117341,
-          "pop_200km": 514167
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "no-orland",
-          "name": "Orland Main Air Station (F-35A)",
-          "km": 257,
-          "share": 0.294
-        },
-        {
-          "id": "no-haakonsvern",
-          "name": "Haakonsvern naval base, Bergen",
-          "km": 587,
-          "share": 0.12
-        },
-        {
-          "id": "gb-faslane",
-          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
-          "km": 1341,
-          "share": 0.112
-        },
-        {
-          "id": "no-bodo",
-          "name": "Bodo (Joint Headquarters, Reitan)",
-          "km": 674,
-          "share": 0.08
-        },
-        {
-          "id": "gb-coulport",
-          "name": "RNAD Coulport (Trident warhead storage)",
-          "km": 1345,
-          "share": 0.055
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Very cheap agricultural land by European standards [@eurostat2026landprices]",
-        "Very low density with a full town nearby",
-        "No nationality restriction on land [@riksdagen2026jordforvarvslag]",
-        "National preparedness culture [@mcf2026booklet]"
-      ],
-      "weaknesses": [
-        "Residency only through self-employment or work [@migrationsverket2025selfemployed]",
-        "Hard hydro permitting",
-        "Long dark winters, short season"
-      ],
-      "reaches": false,
-      "protection_rank": null,
-      "protection_variant_ranks": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    },
-    {
       "id": "us-tn-cumberland",
       "name": "Cumberland Plateau, Tennessee",
       "country": "US",
@@ -5835,22 +5571,22 @@
       "lat": 35.95,
       "lon": -85.03,
       "why_considered": "Long season, cheap land, no income tax",
-      "rank": 20,
+      "rank": 19,
       "resilience": 4.75,
       "feasibility": 7.45,
       "overall": 5.95,
       "gated": null,
       "variant_ranks": [
-        20,
-        18,
+        19,
+        17,
         28,
-        22,
+        21,
         32,
         7,
         14,
         28,
         15,
-        25
+        23
       ],
       "scores": {
         "nuclear_distance": 1.07,
@@ -6102,13 +5838,13 @@
       "lat": 46.2,
       "lon": -116,
       "why_considered": "Low density, farmland on the Camas Prairie, rivers",
-      "rank": 21,
+      "rank": 20,
       "resilience": 5.14,
       "feasibility": 6.89,
       "overall": 5.95,
       "gated": null,
       "variant_ranks": [
-        21,
+        20,
         22,
         20,
         19,
@@ -6117,7 +5853,7 @@
         20,
         25,
         16,
-        26
+        24
       ],
       "scores": {
         "nuclear_distance": 4.64,
@@ -6379,22 +6115,22 @@
       "lat": 62.89,
       "lon": 27.68,
       "why_considered": "Lakes, forestry, the strongest civil-defence culture in Europe",
-      "rank": 22,
+      "rank": 21,
       "resilience": 5.85,
-      "feasibility": 6,
-      "overall": 5.93,
-      "gated": "residency",
+      "feasibility": 5.96,
+      "overall": 5.91,
+      "gated": null,
       "variant_ranks": [
-        22,
-        19,
-        27,
         21,
+        20,
+        26,
+        23,
         29,
-        15,
+        17,
         24,
         21,
         20,
-        22
+        25
       ],
       "scores": {
         "nuclear_distance": 8.04,
@@ -6421,7 +6157,7 @@
         "foreign_land": 6,
         "land_cost": 7.39,
         "building": 6,
-        "density_legal": 5,
+        "density_legal": 4,
         "water_rights": 6,
         "hydro_permit": 4,
         "property_rights": 7.86,
@@ -6460,7 +6196,7 @@
           "water_rights": 6,
           "hydro_permit": 4,
           "building": 6,
-          "density_legal": 5,
+          "density_legal": 4,
           "tax": 3,
           "firearms": 3,
           "community": 8,
@@ -6636,6 +6372,270 @@
       ]
     },
     {
+      "id": "se-jamtland",
+      "name": "Jamtland, Sweden",
+      "country": "SE",
+      "group": "eu",
+      "lat": 63.18,
+      "lon": 14.64,
+      "why_considered": "Very low density, hydro, total-defence culture",
+      "rank": 22,
+      "resilience": 5.65,
+      "feasibility": 6.14,
+      "overall": 5.89,
+      "gated": null,
+      "variant_ranks": [
+        22,
+        19,
+        27,
+        20,
+        22,
+        18,
+        23,
+        22,
+        21,
+        26
+      ],
+      "scores": {
+        "nuclear_distance": 6.14,
+        "fallout_upwind": 4.76,
+        "city_distance": 10,
+        "isolation": 7.32,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 8,
+        "wildfire": 7,
+        "geomagnetic": 3.16,
+        "climate_2075": 8,
+        "nuclear_winter_food": 0.08,
+        "water": 7.81,
+        "growing": 3.87,
+        "hydro": 2.97,
+        "solar": 0.73,
+        "rule_of_law": 8.89,
+        "political_stability": 6.75,
+        "privacy": 5,
+        "island": 0,
+        "residency": 4,
+        "foreign_land": 7,
+        "land_cost": 10,
+        "building": 6,
+        "density_legal": 4,
+        "water_rights": 6,
+        "hydro_permit": 3,
+        "property_rights": 7.91,
+        "tax": 3,
+        "community": 6,
+        "healthcare": 9,
+        "resupply": 9,
+        "firearms": 3
+      },
+      "filled": [],
+      "facts": {
+        "id": "se-jamtland",
+        "country": "SE",
+        "lat": 63.18,
+        "lon": 14.64,
+        "city_500k_km": 417,
+        "pop_within_200km": 514167,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 1305,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 62.1,
+        "relief_20km_m": 167,
+        "precip_mm": 895,
+        "gdd5": 877,
+        "solar_kwh_m2_day": 2.39,
+        "wind_from_deg": 275,
+        "pop_density": 2.7,
+        "land_cost_usd_acre": 918,
+        "researched": {
+          "soil": 6,
+          "wildfire": 7,
+          "flood_landslide": 8,
+          "tsunami": 10,
+          "water": 9,
+          "water_rights": 6,
+          "hydro_permit": 3,
+          "building": 6,
+          "density_legal": 4,
+          "tax": 3,
+          "firearms": 3,
+          "community": 6,
+          "resupply": 9,
+          "healthcare": 9,
+          "climate_2075": 8
+        },
+        "wjp_rule_of_law": 0.85,
+        "wgi_political_stability": 0.85,
+        "ipri_property_rights": 7.561,
+        "nuclear_winter_food_pct": -99.2,
+        "country_scores": {
+          "privacy": 5,
+          "residency": 4,
+          "foreign_land": 7
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "no-orland",
+        "name": "Orland Main Air Station (F-35A)",
+        "km": 257
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Stockholm",
+            "country": "Sweden",
+            "population": 1264000,
+            "km": 466
+          },
+          "city_500k": {
+            "name": "Oslo",
+            "country": "Norway",
+            "population": 835000,
+            "km": 417
+          },
+          "city_100k": {
+            "name": "Trondheim",
+            "country": "Norway",
+            "population": 147139,
+            "km": 213
+          },
+          "town_10k": {
+            "name": "Östersund",
+            "country": "Sweden",
+            "population": 46178,
+            "km": 1
+          },
+          "pop_within_100km": 46178,
+          "pop_within_200km": 147857,
+          "major_highway_km": 153,
+          "secondary_highway_km": 2,
+          "corridor_km": 2
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Jan Mayen",
+            "country": "Norway",
+            "km": 1305,
+            "last_eruption": 1985,
+            "type": "Stratovolcano"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Jan Mayen",
+            "km": 1305,
+            "last_eruption": 1985
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": null
+        },
+        "relief": {
+          "elevation_m": 320,
+          "relief_20km_m": 167,
+          "relief_sd_m": 47,
+          "land_fraction": 1,
+          "geomagnetic_lat": 62.1
+        },
+        "climate": {
+          "temp_mean_c": 2.2,
+          "temp_coldest_month_c": -8.3,
+          "temp_warmest_month_c": 14.3,
+          "temp_min_coldest_c": -32.9,
+          "temp_max_warmest_c": 28.6,
+          "precip_mm": 895,
+          "precip_driest_month_mm": 38,
+          "solar_kwh_m2_day": 2.39,
+          "solar_worst_month_kwh_m2_day": 0.07,
+          "gdd5": 877,
+          "hdd18": 5775,
+          "temp_monthly_c": [
+            -8.3,
+            -7.8,
+            -4.6,
+            1.5,
+            6.9,
+            11.4,
+            14.3,
+            12.8,
+            8.3,
+            1.9,
+            -3.6,
+            -6.9
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 82500,
+          "pop_100km": 117341,
+          "pop_200km": 514167
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "no-orland",
+          "name": "Orland Main Air Station (F-35A)",
+          "km": 257,
+          "share": 0.294
+        },
+        {
+          "id": "no-haakonsvern",
+          "name": "Haakonsvern naval base, Bergen",
+          "km": 587,
+          "share": 0.12
+        },
+        {
+          "id": "gb-faslane",
+          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
+          "km": 1341,
+          "share": 0.112
+        },
+        {
+          "id": "no-bodo",
+          "name": "Bodo (Joint Headquarters, Reitan)",
+          "km": 674,
+          "share": 0.08
+        },
+        {
+          "id": "gb-coulport",
+          "name": "RNAD Coulport (Trident warhead storage)",
+          "km": 1345,
+          "share": 0.055
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Very cheap agricultural land by European standards [@eurostat2026landprices]",
+        "Very low density with a full town nearby",
+        "No nationality restriction on land [@riksdagen2026jordforvarvslag]",
+        "National preparedness culture [@mcf2026booklet]"
+      ],
+      "weaknesses": [
+        "Residency only through self-employment or work [@migrationsverket2025selfemployed]",
+        "Hard hydro permitting",
+        "Long dark winters, short season"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
       "id": "us-vt-nek",
       "name": "Northeast Kingdom, Vermont",
       "country": "US",
@@ -6655,7 +6655,7 @@
         27,
         34,
         10,
-        23,
+        22,
         27,
         27,
         27
@@ -7200,10 +7200,10 @@
         23,
         30,
         43,
-        18,
+        16,
         25,
         26,
-        21,
+        19,
         29
       ],
       "scores": {
@@ -7467,7 +7467,7 @@
         26,
         34,
         17,
-        23,
+        22,
         13,
         41,
         37,
@@ -7737,7 +7737,7 @@
         40,
         16,
         25,
-        21,
+        20,
         40,
         41,
         11,
@@ -8555,7 +8555,7 @@
         31,
         34,
         40,
-        23
+        22
       ],
       "scores": {
         "nuclear_distance": 6.33,
@@ -10740,7 +10740,7 @@
         38,
         27,
         43,
-        18,
+        17,
         40
       ],
       "scores": {

@@ -17714,31 +17714,6 @@
       "land_cost_usd_acre": 11650
     },
     {
-      "id": "se-jamtland",
-      "country": "SE",
-      "gdd5": 877,
-      "precip_mm": 895,
-      "solar_kwh_m2_day": 2.39,
-      "solar_worst_month_kwh_m2_day": 0.07,
-      "temp_mean_c": 2.2,
-      "hdd18": 5775,
-      "temp_monthly_c": [
-        -8.3,
-        -7.8,
-        -4.6,
-        1.5,
-        6.9,
-        11.4,
-        14.3,
-        12.8,
-        8.3,
-        1.9,
-        -3.6,
-        -6.9
-      ],
-      "land_cost_usd_acre": 918
-    },
-    {
       "id": "us-tn-cumberland",
       "country": "US",
       "gdd5": 3274,
@@ -17820,6 +17795,31 @@
         -8
       ],
       "land_cost_usd_acre": 2431
+    },
+    {
+      "id": "se-jamtland",
+      "country": "SE",
+      "gdd5": 877,
+      "precip_mm": 895,
+      "solar_kwh_m2_day": 2.39,
+      "solar_worst_month_kwh_m2_day": 0.07,
+      "temp_mean_c": 2.2,
+      "hdd18": 5775,
+      "temp_monthly_c": [
+        -8.3,
+        -7.8,
+        -4.6,
+        1.5,
+        6.9,
+        11.4,
+        14.3,
+        12.8,
+        8.3,
+        1.9,
+        -3.6,
+        -6.9
+      ],
+      "land_cost_usd_acre": 918
     },
     {
       "id": "us-vt-nek",

@@ -557,9 +557,10 @@
       "sources": []
     },
     "density_legal": {
-      "score": 5,
-      "note": "A cluster of many homes normally needs a detailed plan; companies buying farmland from private sellers need an acquisition permit [@riksdagen2026jordforvarvslag].",
+      "score": 4,
+      "note": "Sweden's planning act has the municipality examine with a detailed plan 'en ny sammanhållen bebyggelse med bygglovspliktiga byggnadsverk' (a new cohesive development of buildings that need a building permit) where its character, extent or effect calls for one (4 kap. 2 §), and counts homes on plots that border each other as cohesive (1 kap. 4 §) [@riksdagen2026pbl]. So a village of clustered homes waits on the municipality's decision to adopt a detailed plan, the rubric's step 4; no source opened shows homes standing as of right. Companies buying farmland from private sellers need an acquisition permit [@riksdagen2026jordforvarvslag].",
       "sources": [
+        "riksdagen2026pbl",
         "riksdagen2026jordforvarvslag"
       ]
     },
@@ -711,9 +712,9 @@
       "sources": []
     },
     "density_legal": {
-      "score": 5,
-      "note": "Clusters normally need a local detailed plan; shoreline plans govern lake frontage. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 4,
+      "note": "Finland's land use act makes a planning need area of land whose use calls for special measures 'kuten teiden, vesijohdon tai viemärin rakentamiseen' (such as building roads, water mains or sewers), and applies the same rules to building that needs 'tavanomaista lupamenettelyä laajempaa harkintaa' (wider consideration than the ordinary permit procedure); shores have their own rule (16 § and 72 §) [@finlex2026alueidenkayttolaki]. A cluster with its own roads, water and sewer is such a case, so the village waits on the municipality's discretionary decision or a detailed plan, the rubric's step 4; no source opened shows homes standing as of right.",
+      "sources": ["finlex2026alueidenkayttolaki"]
     },
     "tax": {
       "score": 3,
