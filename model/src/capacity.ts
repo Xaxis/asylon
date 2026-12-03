@@ -1653,10 +1653,22 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
         if: "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which cedes at least a tenth of the sector (the department may allow 8 percent), here taken as the ground the buildings stand on; a wider sector cedes more.",
         usd: cededAcres * landPrice,
       });
-    unpriced.push({
+    // A new urbanisation also builds its roads and urban services at its own cost (art. 38, with
+    // the services of art. 32 a). Lavalleja asks a paved road surface at least the firm width, kerb
+    // and gutter, drains and power (Decreto 3571 arts. 64, 79 and 95), and art. 32 a adds street
+    // lighting. The road the plan prices is paved to that width over its gravel, kerbed on both
+    // sides and lit on one.
+    const roadM = roadKm * 1000;
+    conditional.push({
       system: "land",
-      what: "The urban services art. 38 would have the village build, if it applies",
-      why: "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay.",
+      what: "The paved road, kerbs, drains and street lights art. 38 would have the village build",
+      if: "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+      usd:
+        (roadM *
+          (get("uy_road_firm_width_m") * get("uy_road_bitumen_uyu_per_m2") +
+            2 * get("uy_kerb_gutter_uyu_per_m") +
+            get("uy_street_lighting_uyu_per_m"))) /
+        get("fx_uyu_per_usd"),
     });
   }
   unpriced.push({

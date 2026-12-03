@@ -2752,7 +2752,11 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_kerb_gutter_uyu_per_m",
         "uy_lawyer_fees_uyu",
+        "uy_road_bitumen_uyu_per_m2",
+        "uy_road_firm_width_m",
+        "uy_street_lighting_uyu_per_m",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -2858,11 +2862,6 @@
         },
         {
           "system": "land",
-          "what": "The urban services art. 38 would have the village build, if it applies",
-          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
-        },
-        {
-          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -2886,6 +2885,16 @@
             "low": 20.54,
             "value": 70.43,
             "high": 108.7
+          }
+        },
+        {
+          "system": "land",
+          "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "usd": {
+            "low": 47690,
+            "value": 191000,
+            "high": 477400
           }
         }
       ]
@@ -5617,7 +5626,11 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_kerb_gutter_uyu_per_m",
         "uy_lawyer_fees_uyu",
+        "uy_road_bitumen_uyu_per_m2",
+        "uy_road_firm_width_m",
+        "uy_street_lighting_uyu_per_m",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -5723,11 +5736,6 @@
         },
         {
           "system": "land",
-          "what": "The urban services art. 38 would have the village build, if it applies",
-          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
-        },
-        {
-          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -5751,6 +5759,16 @@
             "low": 73.89,
             "value": 222,
             "high": 335.4
+          }
+        },
+        {
+          "system": "land",
+          "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "usd": {
+            "low": 47690,
+            "value": 191000,
+            "high": 477400
           }
         }
       ]
@@ -8459,7 +8477,11 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_kerb_gutter_uyu_per_m",
         "uy_lawyer_fees_uyu",
+        "uy_road_bitumen_uyu_per_m2",
+        "uy_road_firm_width_m",
+        "uy_street_lighting_uyu_per_m",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -8565,11 +8587,6 @@
         },
         {
           "system": "land",
-          "what": "The urban services art. 38 would have the village build, if it applies",
-          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
-        },
-        {
-          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -8593,6 +8610,16 @@
             "low": 247.4,
             "value": 741,
             "high": 1119
+          }
+        },
+        {
+          "system": "land",
+          "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "usd": {
+            "low": 47690,
+            "value": 191000,
+            "high": 477400
           }
         }
       ]
@@ -11291,7 +11318,11 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_kerb_gutter_uyu_per_m",
         "uy_lawyer_fees_uyu",
+        "uy_road_bitumen_uyu_per_m2",
+        "uy_road_firm_width_m",
+        "uy_street_lighting_uyu_per_m",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -11397,11 +11428,6 @@
         },
         {
           "system": "land",
-          "what": "The urban services art. 38 would have the village build, if it applies",
-          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
-        },
-        {
-          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -11425,6 +11451,16 @@
             "low": 20.54,
             "value": 70.43,
             "high": 108.7
+          }
+        },
+        {
+          "system": "land",
+          "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "usd": {
+            "low": 47690,
+            "value": 191000,
+            "high": 477400
           }
         }
       ]
@@ -14169,7 +14205,11 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_kerb_gutter_uyu_per_m",
         "uy_lawyer_fees_uyu",
+        "uy_road_bitumen_uyu_per_m2",
+        "uy_road_firm_width_m",
+        "uy_street_lighting_uyu_per_m",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -14275,11 +14315,6 @@
         },
         {
           "system": "land",
-          "what": "The urban services art. 38 would have the village build, if it applies",
-          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
-        },
-        {
-          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -14303,6 +14338,16 @@
             "low": 73.89,
             "value": 222,
             "high": 335.4
+          }
+        },
+        {
+          "system": "land",
+          "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "usd": {
+            "low": 47690,
+            "value": 191000,
+            "high": 477400
           }
         }
       ]
@@ -17019,7 +17064,11 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_kerb_gutter_uyu_per_m",
         "uy_lawyer_fees_uyu",
+        "uy_road_bitumen_uyu_per_m2",
+        "uy_road_firm_width_m",
+        "uy_street_lighting_uyu_per_m",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -17125,11 +17174,6 @@
         },
         {
           "system": "land",
-          "what": "The urban services art. 38 would have the village build, if it applies",
-          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
-        },
-        {
-          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -17153,6 +17197,16 @@
             "low": 247.4,
             "value": 741,
             "high": 1119
+          }
+        },
+        {
+          "system": "land",
+          "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "usd": {
+            "low": 47690,
+            "value": 191000,
+            "high": 477400
           }
         }
       ]
@@ -22399,6 +22453,17 @@
       ]
     },
     {
+      "id": "uy_kerb_gutter_uyu_per_m",
+      "value": 5490.48,
+      "low": null,
+      "high": null,
+      "unit": "UYU/m",
+      "kind": "price",
+      "sources": [
+        "arce2025coloniala11uy"
+      ]
+    },
+    {
       "id": "uy_lawyer_fees_uyu",
       "value": null,
       "low": null,
@@ -22406,6 +22471,41 @@
       "unit": "UYU",
       "kind": "estimate",
       "sources": []
+    },
+    {
+      "id": "uy_road_bitumen_uyu_per_m2",
+      "value": 611.69,
+      "low": 557.17,
+      "high": 611.69,
+      "unit": "UYU/m2",
+      "kind": "price",
+      "sources": [
+        "arce2024paysandula40uy",
+        "arce2024paysandula50uy"
+      ]
+    },
+    {
+      "id": "uy_road_firm_width_m",
+      "value": 7,
+      "low": null,
+      "high": null,
+      "unit": "m",
+      "kind": "spec",
+      "sources": [
+        "lavalleja2019dec3571gubuy"
+      ]
+    },
+    {
+      "id": "uy_street_lighting_uyu_per_m",
+      "value": 4135.11,
+      "low": 4090.33,
+      "high": null,
+      "unit": "UYU/m",
+      "kind": "price",
+      "sources": [
+        "arce2026maldonadola28uy",
+        "arce2024saltola29919uy"
+      ]
     },
     {
       "id": "uy_water_chemistry_samples_per_year",

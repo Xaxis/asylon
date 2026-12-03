@@ -65,12 +65,23 @@ adds property tax, whose input is American law; legal costs, except where a coun
 the co-operative are priced and only lawyers' fees are left out; what the law asks of a shared
 drinking water supply once 15 connections or 25 people share it; where a region has no measured
 wells, drilling and casing the well, and where it has no measured yields, any wells beyond the
-first; and in Uruguay the paved roads, drains and street lighting that art. 38 of Ley 18.308 asks of
-a new urbanisation, if the village's cluster counts as one [@impo2008ley18308uy]. Each plan lists
-them all, so a reader knows exactly what a total does and does not include. One cost is priced but
-kept beside the totals, because it is due only if a legal reading goes against the village: the
-land art. 38 would have it cede to the Intendencia, at least a tenth of the sector it transforms
-[@impo2008ley18308uy].
+first. Each plan lists them all, so a reader knows exactly what a total does and does not include.
+
+Two costs in Uruguay are priced but kept beside the totals, because each is due only if a legal
+reading goes against the village: if the cluster of homes counts as a new urbanisation under art. 38
+of Ley 18.308. Since Ley 20.446 of December 2025 the article names developments in horizontal
+property as well as ordinary subdivisions, so choosing that form of title no longer escapes it
+[@impo2008ley18308uy]. The first is the land it would have the village cede to the Intendencia, at
+least a tenth of the sector it transforms. The second is the urban works it would have the village
+build at its own cost: Lavalleja asks a road surface at least 7 m wide on a granular base, paved,
+with kerb and gutter, culverts and drains, all built by the developer (Decreto 3571 arts. 64, 79 and
+95) [@lavalleja2019dec3571gubuy], and the national law adds street lighting. The model paves the
+road it already prices to that width with a double bituminous treatment over its gravel, at
+Paysandú's award for the streets of a rural housing scheme [@arce2024paysandula40uy], kerbs it on
+both sides at Colonia's award [@arce2025coloniala11uy], and lights one side at Maldonado's award for
+an avenue with Salto's luminaire price added [@arce2026maldonadola28uy; @arce2024saltola29919uy].
+Each is one award, not a market range; the kerb's price leaves out social charges and the lights are
+an avenue's, so the figure is an order of size, not a quote.
 
 **What a review added, and what is still unsized.** A careful reviewer would expect four things the
 first version of the model left out, and it now counts all four. A safe room against tornadoes that

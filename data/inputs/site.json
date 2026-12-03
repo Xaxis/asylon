@@ -131,5 +131,59 @@
       "fixr2025survey"
     ],
     "date": "2025-01"
+  },
+  {
+    "id": "uy_road_bitumen_uyu_per_m2",
+    "value": 611.69,
+    "low": 557.17,
+    "high": 611.69,
+    "unit": "UYU/m2",
+    "kind": "price",
+    "note": "A double bituminous surface treatment with a seal coat, the binder and stone included, on a compacted granular base supplied by others: Paysandú's award for the streets of Orgoroso's MEVIR neighbourhoods, UYU 5,916,269.76 with VAT and social charges for 9,672 m2 (2024-10-23). Low is Paysandú's award for Porvenir and Esperanza, UYU 7,197,469.44 for 12,918 m2 reworked, primed and surfaced (2024-11-18). Each is one award, not a market range. Asphalt concrete or concrete paving would cost more; no award priced either per m2.",
+    "sources": [
+      "arce2024paysandula40uy",
+      "arce2024paysandula50uy"
+    ],
+    "date": "2024-11"
+  },
+  {
+    "id": "uy_kerb_gutter_uyu_per_m",
+    "value": 5490.48,
+    "low": null,
+    "high": null,
+    "unit": "UYU/m",
+    "kind": "price",
+    "note": "Concrete kerb and gutter (cordón cuneta) with its pipe crossings and manholes: Colonia's award for 1,200 m in Florencio Sánchez, UYU 6,588,574.62 with VAT (2025-03-31), the concrete pipe supplied by the Intendencia. Social charges, which the Intendencia paid separately, are not included, so this is low. One award, not a market range.",
+    "sources": [
+      "arce2025coloniala11uy"
+    ],
+    "date": "2025-03"
+  },
+  {
+    "id": "uy_street_lighting_uyu_per_m",
+    "value": 4135.11,
+    "low": 4090.33,
+    "high": null,
+    "unit": "UYU/m",
+    "kind": "price",
+    "note": "Street lighting on one side of a road: Maldonado's award for 53 steel poles 11 m tall with their installation, 2,005 m of duct, conductors and chambers on Avenida Lussich, UYU 7,793,008.64 with VAT and social charges (2026-04-13), or UYU 3,886.79 per metre of duct; plus the 53 luminaires Maldonado supplied itself, priced at Salto's 60 W LED luminaire with arm, UYU 7,700 before tax (2024-09-24), with 22% VAT added (UYU 248.32 a metre; low takes the price as VAT-inclusive). An avenue's poles are taller and closer than a village lane needs, so this is high.",
+    "sources": [
+      "arce2026maldonadola28uy",
+      "arce2024saltola29919uy"
+    ],
+    "date": "2026-04"
+  },
+  {
+    "id": "uy_road_firm_width_m",
+    "value": 7,
+    "low": null,
+    "high": null,
+    "unit": "m",
+    "kind": "spec",
+    "note": "Lavalleja's road project rules for a subdivision ask a road surface ('Ancho de firme') of at least 7 m on a granular structure at least 0.20 m thick (Decreto 3571 art. 64).",
+    "sources": [
+      "lavalleja2019dec3571gubuy"
+    ],
+    "date": "2019"
   }
 ]

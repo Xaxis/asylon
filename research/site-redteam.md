@@ -394,6 +394,16 @@ Uruguay is weak: the local hazards weighting, where water, climate, fire and flo
 - Rain and well yields inside the search areas themselves: the INIA stations are 106 and 157 km
   away, and Dinagua's query by department leaves out the Maldonado side of the Aiguá area.
 
+**Answered since (2026-12-03), by the plan's authors rather than the red team.** Lavalleja's
+planning decree marks some rural land as potentially transformable to suburban tourist and
+residential use: three areas and a list of padrones by number, whole or in part, drawn on its plan
+no. 23, "Fajas de Rutas Potencialmente Transformables" (road bands) (Decreto 3571 art. 35)
+[@lavalleja2019dec3571gubuy]. Decreto 3854 of 2023 amends other articles, not that one. On art. 38,
+Ley 20.446 of December 2025 added that the article reaches developments in horizontal property as
+well as ordinary subdivisions [@impo2008ley18308uy]; whether it reaches one undivided title held by
+a co-operative is still open. The urban works it would ask, from a paved 7 m road surface to street
+lights, are now priced beside the plan's totals, with the ceded land (`research/village.md`).
+
 ## Verdict
 
 - **The top four are a tie, ordered by assumptions rather than evidence.** Overall scores are 6.66,

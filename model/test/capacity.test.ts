@@ -621,8 +621,8 @@ test("in Uruguay art. 38's cession is priced beside the totals, never in them, a
   const share = v("uy_art38_cession_share");
   const ceded = (p.land.built_acres.value * share) / (1 - share);
   near(qty(p, "land", "art38_ceded_acres"), ceded, 1e-9, "the ceded ground");
-  assert.equal(p.conditional.length, 1);
-  const [cession] = p.conditional;
+  assert.equal(p.conditional.length, 2);
+  const [cession, services] = p.conditional;
   assert.equal(cession?.system, "land");
   near(cession?.usd.value ?? 0, ceded * 5000, 1e-9, "the ceded ground at the land price");
   assert.match(cession?.if ?? "", /art\. 38/);
@@ -637,14 +637,35 @@ test("in Uruguay art. 38's cession is priced beside the totals, never in them, a
   assert.ok((wider.conditional[0]?.usd.value ?? 0) > (cession?.usd.value ?? 0));
   assert.equal(wider.totals.capex.value, p.totals.capex.value);
   assert.equal(sys(wider, "land").capex.value, sys(p, "land").capex.value);
-  assert.ok(p.unpriced.some((u) => /urban services art\. 38/.test(u.what)));
-  // Without a land price the cession is not priced.
+  // The road's services: the firm width surfaced, kerb and gutter on both sides, lights on one,
+  // along the road the plan prices, in pesos at the dollar rate. Priced now, so none is unpriced.
+  const perM =
+    v("uy_road_firm_width_m") * v("uy_road_bitumen_uyu_per_m2") +
+    2 * v("uy_kerb_gutter_uyu_per_m") +
+    v("uy_street_lighting_uyu_per_m");
+  const roadKm = qty(p, "land", "road_km");
+  assert.equal(services?.system, "land");
+  near(services?.usd.value ?? 0, (roadKm * 1000 * perM) / v("fx_uyu_per_usd"), 1e-9, "services");
+  assert.match(services?.if ?? "", /art\. 38/);
+  assert.ok(!p.unpriced.some((u) => /art\. 38/.test(u.what)));
+  // A longer road costs more, still beside the totals' services, never in them.
+  const longer = plan(INPUTS, UY, opts({ people: 100, road_km: 2 * roadKm }));
+  near(
+    longer.conditional[1]?.usd.value ?? 0,
+    2 * (services?.usd.value ?? 0),
+    1e-9,
+    "services scale with the road",
+  );
+  // Without a land price the cession is not priced, but the services still are.
   const noPrice = plan(
     INPUTS,
     site({ id: "uy-test", country: "UY", land_cost_usd_acre: null }),
     opts(),
   );
-  assert.equal(noPrice.conditional.length, 0);
+  assert.deepEqual(
+    noPrice.conditional.map((x) => x.what),
+    [services?.what],
+  );
   // Elsewhere there is nothing conditional and no art. 38.
   for (const where of [SITE, ELSEWHERE, site({ id: "nz-test", country: "NZ" })]) {
     const x = plan(INPUTS, where, opts());
