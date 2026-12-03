@@ -183,10 +183,13 @@ export default async function SummaryPage() {
               The founding fund is spent before there is land and can be lost, money can be asked
               only of members on terms a securities lawyer has approved, and no home site can be
               leased or built on until its sewage is approved: in Uruguay from the first group of
-              homes, in Missouri from the seventh home site. The plan answers with gates: capital
-              waits in an escrow the member can reclaim until title, water, the written rules and a
-              priced budget are all in hand.{" "}
-              <Link href="/join#money">Each payment, step by step</Link>
+              homes, in Missouri from the seventh home site. In Uruguay a cluster of homes on rural
+              land also needs the land rezoned. Unless the land is already marked as potentially
+              transformable, the department must declare the change of departmental interest after
+              the law&apos;s full public procedure, and it may refuse.
+              <Cites keys={["impo2008ley18308uy"]} /> The plan answers with gates: capital waits in
+              an escrow the member can reclaim until title, water, the written rules and a priced
+              budget are all in hand. <Link href="/join#money">Each payment, step by step</Link>
             </p>
             <h3>3. What no parcel fixes</h3>
             <p>
