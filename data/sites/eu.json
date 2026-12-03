@@ -490,9 +490,12 @@
     "hospital": {
       "value": 3,
       "unit": "km",
-      "note": "Ostersund Hospital, the county hospital, is in Ostersund (not verified this session); distance is an estimate from the town-centre point.",
-      "sources": [],
-      "date": null
+      "note": "Ostersund Hospital is the county's hospital, complete and well equipped by its own account [@regionjh2026sjukhus], with an emergency department open around the clock [@vardguiden2026akutenostersund]. The distance is an estimate from the town-centre point.",
+      "sources": [
+        "regionjh2026sjukhus",
+        "vardguiden2026akutenostersund"
+      ],
+      "date": "2026"
     },
     "land_cost": {
       "low": 637,
@@ -514,8 +517,12 @@
     },
     "soil": {
       "score": 6,
-      "note": "The Storsjon lake plain around Ostersund is the county's farming core; elsewhere forest soils. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "The soil map shows clay till at the region point and around Brunflo, Myssjo and Oviken, and till at Lit, Hallen, Alsen and Nalden [@sgu2026jordarter]. Farming is mostly ley: 8,207 of Ostersund municipality's 10,018 ha of arable land in 2025, against 758 ha of cereals [@sjv2026jo0104b2]. The lowland growing season averaged five months in 1961 to 1990 [@smhi2015klimatologi34].",
+      "sources": [
+        "sgu2026jordarter",
+        "sjv2026jo0104b2",
+        "smhi2015klimatologi34"
+      ]
     },
     "wildfire": {
       "score": 7,
@@ -526,8 +533,11 @@
     },
     "flood_landslide": {
       "score": 8,
-      "note": "Spring floods along rivers; little slope hazard on the lake plain. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "None of the 26 areas Sweden named in 2024 as having significant flood risk is in Jamtland [@mcf2026oversvamning]. The spring flood is projected to peak earlier, and 10 and 100 year inflows to rise only in the south-west of the county [@smhi2015klimatologi34]. Landslide maps were not read.",
+      "sources": [
+        "mcf2026oversvamning",
+        "smhi2015klimatologi34"
+      ]
     },
     "tsunami": {
       "score": 10,
@@ -540,24 +550,38 @@
     "seismic_note": "Very low seismicity. Qualitative only.",
     "volcanic_note": "No volcanoes.",
     "water": {
-      "score": 9,
-      "note": "Great Lake Storsjon, rivers and groundwater. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 8,
+      "note": "The Storsjon plain lies in a rain shadow, with 500 to 700 mm of precipitation a year, the lowest in the province [@smhi2026jamtlandsklimat]. Projections add 20 to 30 percent to annual precipitation by the century's end, but days of low soil moisture rise from 8 to 10 a year to 25 to 45 [@smhi2015klimatologi34]. The great lake is a large surface source; groundwater yields were not checked.",
+      "sources": [
+        "smhi2026jamtlandsklimat",
+        "smhi2015klimatologi34"
+      ]
     },
     "water_rights": {
       "score": 6,
-      "note": "Water works in Sweden generally need notification or a permit under the Environmental Code; details not verified. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Water works need a permit, but none is needed to take water for the household use or heating of a one- or two-family property or a farm, nor where no public or private interest is obviously harmed [@riksdagen2026miljobalk]. Taking up to 600 m3 a day from a stream, or 1,000 m3 from a lake, needs only a notification [@riksdagen2026vattenverksamheter]. Groundwater has no notification route, so a shared village well beyond household use needs a permit.",
+      "sources": [
+        "riksdagen2026miljobalk",
+        "riksdagen2026vattenverksamheter"
+      ]
     },
     "hydro_permit": {
       "score": 3,
-      "note": "Sweden's environmental courts make new hydro, even small, slow and costly to permit. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "A hydro scheme is a water work decided by the land and environment court [@riksdagen2026miljobalk]. The notification route stops at 600 m3 a day from a stream, about 7 litres a second, too little for useful power [@riksdagen2026vattenverksamheter]. Since 1 November 2026 eel is strictly protected, and a scheme that would harm it needs a dispensation too [@hav2026napfaq]. No lighter route for small plants was found.",
+      "sources": [
+        "riksdagen2026miljobalk",
+        "riksdagen2026vattenverksamheter",
+        "hav2026napfaq"
+      ]
     },
     "building": {
       "score": 6,
-      "note": "Building permit from the municipality; outside detailed plans, scattered houses are often allowed, and shoreline protection limits building near water. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "A new building needs a building permit, but outside a detailed plan an ancillary dwelling of up to 50 m2 and farm buildings need none, and building work needs a certified control supervisor [@riksdagen2026pbl]. A sewage system with flush toilets needs a municipal permit, other systems a notification [@riksdagen2026fmh]. Shoreline protection bars new buildings within 100 m of lakes and streams, though since July 2025 not at lakes of a hectare or less or streams 2 m wide or narrower [@riksdagen2026miljobalk]. No rule against off-grid power was found.",
+      "sources": [
+        "riksdagen2026pbl",
+        "riksdagen2026fmh",
+        "riksdagen2026miljobalk"
+      ]
     },
     "density_legal": {
       "score": 4,
@@ -576,8 +600,10 @@
     },
     "firearms": {
       "score": 3,
-      "note": "Licensed hunting firearms are common; self-defence is not a reason; rules were tightened after 2025. Legal context only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "The weapons act in force since 1 June 2026 lets a person hold a gun they need for hunting, target shooting or protection, but a handgun only for extraordinary reasons [@riksdagen2026vapenlag]. How often protection is accepted was not found. Legal context only.",
+      "sources": [
+        "riksdagen2026vapenlag"
+      ]
     },
     "community": {
       "score": 6,
@@ -587,21 +613,29 @@
       ]
     },
     "resupply": {
-      "score": 9,
-      "note": "Ostersund is a regional town with an airport and rail. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 10,
+      "note": "Ostersund had 64,963 people in 2025 [@scb2026tab5557], and Are Ostersund Airport on Froson is about 7 km from the region point [@swedavia2026ostersund].",
+      "sources": [
+        "scb2026tab5557",
+        "swedavia2026ostersund"
+      ]
     },
     "healthcare": {
       "score": 9,
-      "note": "County hospital in Ostersund (not verified this session); Sweden HAQ 95.5 in 2016 [@gbd2018haq].",
+      "note": "Ostersund Hospital, with a round-the-clock emergency department [@regionjh2026sjukhus] [@vardguiden2026akutenostersund]; the most demanding treatments go to university hospitals such as Umea's [@regionjh2026sjukhus]. Sweden's HAQ was 95.5 in 2016 [@gbd2018haq].",
       "sources": [
+        "regionjh2026sjukhus",
+        "vardguiden2026akutenostersund",
         "gbd2018haq"
       ]
     },
     "climate_2075": {
       "score": 8,
-      "note": "Warming lengthens a short inland season; inland position limits AMOC exposure compared with the coast. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "The growing season lengthens by about 30 to 50 days by 2100 and precipitation rises, but days of dry soil roughly triple [@smhi2015klimatologi34]. SMHI reports that an AMOC tipping point before 2100 is now a real possibility, which would cool the region relative to the warming reached by then [@smhi2026amoc].",
+      "sources": [
+        "smhi2015klimatologi34",
+        "smhi2026amoc"
+      ]
     },
     "privacy_local": null,
     "strengths": [
@@ -674,18 +708,28 @@
     },
     "soil": {
       "score": 6,
-      "note": "Glacial till and clay fields among lakes and forest; dairy and grass farming. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "The 1:200,000 soil map shows mostly bedrock and water with some clay around Kuopio, mixed-grain till around Nilsia, fine-grained soil and clay around Vierema and peat around Rautavaara [@gtk2026maapera]. Farming is mostly fodder grass: 18,079 of Kuopio's 33,159 ha in 2024 [@luke2026maatalousmaa]. The growing season runs about 155 to 180 days [@ilmastoopas2026pohjoissavo].",
+      "sources": [
+        "gtk2026maapera",
+        "luke2026maatalousmaa",
+        "ilmastoopas2026pohjoissavo"
+      ]
     },
     "wildfire": {
       "score": 8,
-      "note": "Boreal forest with an effective rescue service; large fires are uncommon. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Finland's yearly burned areas have been smaller than Sweden's and Karelia's, owing above all to effective prevention, detection and suppression and to intensive forestry [@ilmastoopas2026metsapalo]. The fire season lengthens and burned area grows by 2100 [@fmi2024metsapalot]. No North Savo figures were found.",
+      "sources": [
+        "ilmastoopas2026metsapalo",
+        "fmi2024metsapalot"
+      ]
     },
     "flood_landslide": {
       "score": 9,
-      "note": "Low relief; lake levels rise in spring. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "None of the 18 areas of significant flood risk Finland named in December 2024 is in North Savo [@mmm2024tulvariskialueet] [@syke2024tulvariskialueet]; the region's only other flood-risk areas are the centres of Iisalmi and Kiuruvesi, outside the search areas [@syke2024tulvariskialueet]. Landslide hazard was not researched.",
+      "sources": [
+        "mmm2024tulvariskialueet",
+        "syke2024tulvariskialueet"
+      ]
     },
     "tsunami": {
       "score": 10,
@@ -699,23 +743,34 @@
     "volcanic_note": "No volcanoes.",
     "water": {
       "score": 9,
-      "note": "Lakeland with abundant surface and groundwater. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Lakeland with 550 to 650 mm of precipitation in an average year, falling a little below 400 mm in the driest, and 6 to 16 percent more projected this century [@ilmastoopas2026pohjoissavo]. Under high emissions, very dry summers would come two or three times a decade in Finland late this century [@ilmastoopas2026maaperakuivuu].",
+      "sources": [
+        "ilmastoopas2026pohjoissavo",
+        "ilmastoopas2026maaperakuivuu"
+      ]
     },
     "water_rights": {
-      "score": 6,
-      "note": "Water permits come from the regional permitting authority; details not verified. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 7,
+      "note": "An owner may take surface water or groundwater for ordinary use on the property without a permit; taking more than 100 m3 a day needs written notice 30 days ahead, and more than 250 m3 of groundwater a day a permit [@finlex2025vesilaki]. Every hydropower plant needs a permit, whatever its size.",
+      "sources": [
+        "finlex2025vesilaki"
+      ]
     },
     "hydro_permit": {
       "score": 4,
-      "note": "Low relief gives little head; any dam needs a water permit. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Building a hydropower plant always needs a permit, granted if it does not appreciably harm public or private interests or its benefit is considerable against the losses, and the applicant must hold the right to the water power [@finlex2025vesilaki]. No lighter route for small plants was found, and the flat lakeland gives little head.",
+      "sources": [
+        "finlex2025vesilaki"
+      ]
     },
     "building": {
       "score": 6,
-      "note": "Municipal building permit; rural building outside plans is possible with planning-need consideration. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "A home needs a building permit; outside a detailed plan the site must be at least 1,000 m2 with water, wastewater and stormwater handled without harm, and the work needs a qualified responsible site manager [@finlex2026rakentamislaki]. Joining a water utility is required only inside its service area, with exemptions on application [@finlex2026vesihuoltolaki]. The shore zone cannot be built without a plan [@finlex2026alueidenkayttolaki].",
+      "sources": [
+        "finlex2026rakentamislaki",
+        "finlex2026vesihuoltolaki",
+        "finlex2026alueidenkayttolaki"
+      ]
     },
     "density_legal": {
       "score": 4,
@@ -731,8 +786,10 @@
     },
     "firearms": {
       "score": 3,
-      "note": "Hunting licences widespread; self-defence not a reason. Legal context only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "A firearms licence may serve hunting, sport shooting, work, collecting, signalling or defence training among other listed purposes; self-defence is not one [@finlex2026ampumaaselaki]. Legal context only.",
+      "sources": [
+        "finlex2026ampumaaselaki"
+      ]
     },
     "community": {
       "score": 8,
@@ -743,8 +800,11 @@
     },
     "resupply": {
       "score": 10,
-      "note": "Kuopio is a city with an airport and rail. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Kuopio had 126,572 people at the end of 2025 [@statfin2026vaesto], and its airport is about 14 km from the city centre [@finavia2026kuopio].",
+      "sources": [
+        "statfin2026vaesto",
+        "finavia2026kuopio"
+      ]
     },
     "healthcare": {
       "score": 10,
@@ -756,8 +816,12 @@
     },
     "climate_2075": {
       "score": 8,
-      "note": "Warming lengthens the season; continental position buffers AMOC effects compared with Atlantic coasts. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "North Savo warms about 1.9 to 5.5 degrees this century against 1981 to 2010, with more precipitation [@ilmastoopas2026pohjoissavo]; Finland's growing season lengthens by one to two months [@ilmastoopas2026kasvukaudet], and very dry summers grow more frequent under high emissions [@ilmastoopas2026maaperakuivuu].",
+      "sources": [
+        "ilmastoopas2026pohjoissavo",
+        "ilmastoopas2026kasvukaudet",
+        "ilmastoopas2026maaperakuivuu"
+      ]
     },
     "privacy_local": null,
     "strengths": [

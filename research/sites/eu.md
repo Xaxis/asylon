@@ -14,8 +14,7 @@ repeated here. This write-up deals with what scripts cannot compute: law, land, 
 judgment, services and culture.
 
 Two warnings about the evidence. First, the web search budget for this track ran out partway
-through, so several facts that matter (Swiss residence rules for non-workers, Finland's residence
-routes, Scottish hill land prices, planning law in Portugal, Ireland and Switzerland) are marked
+through, so several facts that matter (Swiss residence rules for non-workers, Scottish hill land prices, planning law in Portugal, Ireland and Switzerland) are marked
 unverified rather than filled in from memory. Second, where a score in the data file rests on
 judgment instead of an opened source, its note says so. Treat those scores as a first pass for a
 lawyer and a site visit to confirm, not as findings. Descriptions of landscape, soils and geology in
@@ -33,7 +32,7 @@ whether the law lets ten to thirty households build homes on one farm. On those 
 | West of Ireland | Yes, with EUR 50,000 a year each, no work | Yes | Hard, rural housing policy | AMOC tail risk, wet ground |
 | Jamtland, Sweden | Founders, via self-employment | Yes; companies need a permit | Needs a detailed plan | Cold, short season |
 | Central Portugal | Yes, cheaply (D7) | Yes | Hard on rustic land; reuse villages | Extreme wildfire |
-| North Savo, Finland | Unverified (work or business) | Yes, after defence screening | Needs a detailed plan | Proximity to Russia |
+| North Savo, Finland | Only to work or run a business | Yes, after defence screening | Needs a detailed plan | Proximity to Russia |
 | North Iceland | Only with an Icelandic job | Only once domiciled | Needs a plan change | Short season, AMOC |
 | Inner Trondelag, Norway | Only with a job or business | Yes, under concession rules | Very hard | Quick clay |
 | Sutherland, Scotland | Only with a sponsored job | Yes, freely | Needs planning consent | Poor soil, moor fires |
@@ -84,9 +83,10 @@ rate [@govuk2026skilledworker], and the government's response to its earned-sett
 raises the baseline wait for permanent settlement from 5 to 10 years
 [@homeoffice2026earnedsettlement].
 
-Switzerland and Finland are gaps: the Swiss cantonal permit for financially independent non-EU
-persons and Finland's routes for non-workers could not be verified this session (the Finnish
-immigration site was behind a bot wall). Nothing in either is assumed.
+Switzerland is a gap: the Swiss cantonal permit for financially independent non-EU persons could
+not be verified this session, and nothing is assumed. Finland's Aliens Act grants permits for work,
+business, Finnish descent or another special reason, and has no ground for people of independent
+means [@finlex2026ulkomaalaislaki]; the immigration service's own pages could not be read.
 
 Portugal's citizenship rules are moving: the reform passed in 2025 proposes 10 years of legal
 residence for most nationals and 7 for Portuguese-speaking and EU citizens, while the old 5-year rule
@@ -218,7 +218,9 @@ western Norway, Scotland and Ireland harder than anywhere else in this study: co
 ice to the north, shorter seasons and possibly drier summers. A village on the Atlantic edge should
 be designed for that tail (greenhouses, heat from hydro or wood, stored grain, livestock that can
 winter indoors) rather than bet against it. Jamtland and North Savo, inland and more continental,
-are less exposed; Graubunden, Pinzgau and Portugal face the opposite problem, heat and drought, with
+are probably less exposed (judgment: no source read measures how much), though SMHI reports that a
+tipping point before 2100 is now a real possibility and would cool Jamtland relative to the warming
+reached by then [@smhi2026amoc]; Graubunden, Pinzgau and Portugal face the opposite problem, heat and drought, with
 the IPCC listing the Mediterranean and Western and Central Europe among regions where agricultural
 and ecological drought is projected to increase [@ipcc2021spm].
 
@@ -388,9 +390,15 @@ farmland rules that make a village hard [@lovdata2025konsesjonsloven] [@lovdata2
 ### 3.4 Jamtland, `se-jamtland`
 
 Jamtland is a vast, quiet county of forest, fells and lakes, with 2.7 people per square kilometre
-(2024) [@eurostat2026density] and one real town, Ostersund, on the Great Lake Storsjon, with a county
-hospital (not verified this session), an airport and a railway. The lake plain around Storsjon is
-the county's farming core.
+(2024) [@eurostat2026density] and one real town, Ostersund, on the Great Lake Storsjon, with 64,963
+people in 2025 [@scb2026tab5557], the county hospital and its round-the-clock emergency department
+[@regionjh2026sjukhus] [@vardguiden2026akutenostersund], and an airport on Froson
+[@swedavia2026ostersund]. The ground around the lake is clay till and till [@sgu2026jordarter], and
+its farms grow mostly ley: 8,207 of Ostersund municipality's 10,018 ha of arable land in 2025
+[@sjv2026jo0104b2]. The plain lies in a rain shadow, with 500 to 700 mm of precipitation a year
+[@smhi2026jamtlandsklimat], and days of dry soil are projected to roughly triple by the century's end
+[@smhi2015klimatologi34]. None of Sweden's 26 areas of significant flood risk is in the county
+[@mcf2026oversvamning].
 
 Land is cheap. Eurostat's 2024 prices for Mellersta Norrland (Jamtland and Vasternorrland) are SEK
 16,100 per hectare for permanent pasture and SEK 30,300 for arable land [@eurostat2026landprices],
@@ -403,8 +411,12 @@ a workshop, can apply for self-employment permits with SEK 200,000 in maintenanc
 [@migrationsverket2025selfemployed]. Individuals can buy farmland without nationality limits, but a
 cooperative or company buying a farm from a private seller in a sparsely populated area needs a permit
 [@riksdagen2026jordforvarvslag]. The workable structure is individual founders buying first, with a
-village entity formed later. Sweden's hydro permitting is slow and costly in practice (judgment), so
-power is more likely solar, wood and small wind than water. Taxes are high: municipal income tax
+village entity formed later. A hydro scheme needs a permit from the land and environment court, since
+the notification route stops at about 7 litres a second [@riksdagen2026miljobalk]
+[@riksdagen2026vattenverksamheter], so power is more likely solar, wood and small wind than water.
+Household water needs no permit, but a shared village well does. Homes need building permits, with
+a certified control supervisor on the work, and shoreline protection keeps new buildings 100 m from
+most lakes and streams [@riksdagen2026pbl] [@riksdagen2026miljobalk]. Taxes are high: municipal income tax
 around 32 percent plus 20 percent national tax above SEK 643,000, and 30 percent on capital income
 [@pwc2026sweden]. Sweden ranked 4th on the WJP index in 2026 [@wjp2026index].
 
@@ -427,15 +439,23 @@ Finland has the most serious civil-defence culture in Europe, from the 72-hour h
 non-EU land purchase is screened by the Ministry of Defence, and since July 2025 citizens of
 designated states are barred [@finlex2025kiinteistonhankinta]. Kuopio's airport is shared with the
 Karelian Air Command [@wikipedia2026kuopioairport], so the village should be well away from the city.
-The lakeland is flat, so micro hydro is poor; wood, solar and heat storage fit better.
+The lakeland is flat and every hydropower plant needs a permit whatever its size
+[@finlex2025vesilaki], so wood, solar and heat storage fit better.
 
-Residence routes for non-workers could not be verified this session. Taxes include municipal income
-tax of 4.70 to 10.90 percent on top of the national scale [@pwc2026finland].
+An owner may take water for ordinary use on the property without a permit [@finlex2025vesilaki].
+Outside a detailed plan a house site must be at least 1,000 m2 and handle its own water and
+wastewater without harm [@finlex2026rakentamislaki]. Precipitation is 550 to 650 mm in an average
+year and the growing season 155 to 180 days [@ilmastoopas2026pohjoissavo]. None of Finland's 18 areas
+of significant flood risk is in North Savo [@syke2024tulvariskialueet].
+
+The Aliens Act has no residence ground for people of independent means: permits serve work,
+business, Finnish descent or another special reason [@finlex2026ulkomaalaislaki]. Taxes include
+municipal income tax of 4.70 to 10.90 percent on top of the national scale [@pwc2026finland].
 
 **Search areas:** Tuusniemi, Nilsia, Rautavaara or Vierema.
 
 **Verdict:** strong services, cheap land and a resilient society, set against front-line geography
-and an unverified residence path.
+and a residence path open only to workers and entrepreneurs.
 
 ### 3.6 Sutherland, Scottish Highlands, `uk-sco-highlands`
 
@@ -656,7 +676,7 @@ Sources: [@eurostat2026landprices] [@ssb2026farmprices], converted at ECB refere
    Weakness: wildfire at a scale that can overwhelm any village, and a drying climate.
 4. **North Savo.** Cheap land, a university hospital and the best preparedness culture in Europe.
    Weaknesses: defence screening of every purchase, a front-line geography and an air command in
-   Kuopio, and an unverified residence route.
+   Kuopio, and residence only for workers and entrepreneurs.
 5. **North Iceland.** The best physical refuge for a nuclear winter and outstanding healthcare.
    Weakness: residency and land both require an Icelandic job first.
 6. **Inner Trondelag** and 7. **Sogn**. Excellent state and water; residency and concession law make a
@@ -679,7 +699,10 @@ there.
 
 - **Switzerland:** cantonal permits for financially independent non-EU persons, the rural land law's
   self-cultivation rule, and the building-zone rule; Swiss farmland prices.
-- **Finland:** residence routes for non-workers (the immigration service site was unreachable).
+- **Finland:** the immigration service's own permit guidance (its site refused automated reads);
+  Kuopio's building ordinance, which sets local site sizes.
+- **Sweden:** police practice on protection permits under the 2026 weapons act; landslide maps for
+  the Storsjon plain.
 - **Norway:** the income test for self-employed permits (regulation section 6-18); per-hectare farm
   prices; quick-clay and avalanche maps for the search areas.
 - **Scotland:** hill and upland land prices; NPF4 and Highland rural housing policy for clustered
@@ -692,5 +715,5 @@ there.
   site; the nationality period now in force.
 - **Iceland and the Faroes:** land prices, building and hydro rules; Faroese density and tax.
 - **All regions:** firearms and privacy entries are legal context and judgment, not researched in
-  depth; hospital distances are estimates and three hospitals (Ostersund, Chur, Torshavn) were not
+  depth; hospital distances are estimates and two hospitals (Chur, Torshavn) were not
   verified from an opened source.

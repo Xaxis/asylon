@@ -206,8 +206,11 @@
     },
     "privacy": {
       "score": 5,
-      "note": "GDPR applies; signals intelligence agency FRA has broad cable-interception powers (judgment, not researched this session).",
-      "sources": []
+      "note": "GDPR applies [@eurlex2016gdpr]. The signals intelligence law lets the state collect electronic signals, in transit or stored, for nine purposes including external military threats and foreign powers' intentions; by cable only from traffic crossing the border, and not where sender and receiver are both in Sweden [@riksdagen2026signalspaning].",
+      "sources": [
+        "eurlex2016gdpr",
+        "riksdagen2026signalspaning"
+      ]
     },
     "healthcare_quality": {
       "value": 95.5,
@@ -266,8 +269,10 @@
     },
     "residency": {
       "score": 3,
-      "note": "Work, entrepreneur and start-up routes only; no passive-income permit was found (the Migri site could not be reached this session, so details are unverified).",
-      "sources": []
+      "note": "The Aliens Act grants a temporary permit for temporary work, temporary business or another special reason, and a continuous one for former citizens, people of Finnish descent, continuous work or continuous business; it has no ground for people of independent means [@finlex2026ulkomaalaislaki]. The immigration service's own pages could not be read.",
+      "sources": [
+        "finlex2026ulkomaalaislaki"
+      ]
     },
     "foreign_land": {
       "score": 6,
@@ -278,8 +283,12 @@
     },
     "privacy": {
       "score": 5,
-      "note": "GDPR applies; 2019 civil and military intelligence laws allow network surveillance (judgment, not researched this session).",
-      "sources": []
+      "note": "GDPR applies [@eurlex2016gdpr]. Military intelligence may search traffic crossing Finland's border, though not by general untargeted monitoring and not where sender and receiver are both in Finland [@finlex2026sotilastiedustelu]; the security police run civil intelligence against listed threats [@finlex2026poliisilaki].",
+      "sources": [
+        "eurlex2016gdpr",
+        "finlex2026sotilastiedustelu",
+        "finlex2026poliisilaki"
+      ]
     },
     "healthcare_quality": {
       "value": 95.9,
@@ -430,8 +439,9 @@
     },
     "privacy": {
       "score": 5,
-      "note": "GDPR applies. Telecoms providers must keep subscriber data and internet source data for a year, and a judge may order every provider to keep traffic and location data for 12 months when the Minister shows a serious threat to state security [@lrc2025retention2011].",
+      "note": "GDPR applies [@eurlex2016gdpr]. Telecoms providers must keep subscriber data and internet source data for a year, and a judge may order every provider to keep traffic and location data for 12 months when the Minister shows a serious threat to state security [@lrc2025retention2011].",
       "sources": [
+        "eurlex2016gdpr",
         "lrc2025retention2011"
       ]
     },
