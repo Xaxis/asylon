@@ -238,8 +238,10 @@
     },
     "soil": {
       "score": 4,
-      "note": "Mostly forested granite uplands with thin, stony, acidic soils; the Connecticut River valley around Lancaster and Colebrook has the better farmland. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "NRCS soil surveys class only 3.7% of the Coos County Area's mapped acres as prime farmland or farmland of statewide importance, and another 11% of local importance [@nrcs2026sdaeast]: mostly forested uplands, with the farmland in the river valleys such as the upper Connecticut around Colebrook and Lancaster. Gardens need building.",
+      "sources": [
+        "nrcs2026sdaeast"
+      ]
     },
     "wildfire": {
       "score": 9,
@@ -801,9 +803,11 @@
       "date": null
     },
     "soil": {
-      "score": 3,
-      "note": "Thin soils over Canadian Shield bedrock with bogs and lakes; gardens must be built. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 4,
+      "note": "NRCS soil surveys class none of Lake County's mapped acres as prime farmland and 11% as farmland of statewide importance; the Embarrass and Crane Lake parts of St. Louis County have 8% and 13% prime or statewide [@nrcs2026sdaeast]. Thin soils over Canadian Shield bedrock with bogs and lakes, much like the Ozarks' share of farmland, so gardens must be built.",
+      "sources": [
+        "nrcs2026sdaeast"
+      ]
     },
     "wildfire": {
       "score": 6,
@@ -988,8 +992,10 @@
     },
     "soil": {
       "score": 5,
-      "note": "Steep forested ridges with narrower limestone valley floors that farm well. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "NRCS soil surveys class 8% of Pocahontas County's mapped acres as prime farmland or farmland of statewide importance, and another 4.5% of local importance; northern Greenbrier's survey area has 17% and another 10% [@nrcs2026sdaeast]. Steep forested ridges, with the farmland on the valley floors, so a farm must be chosen for its bottom land.",
+      "sources": [
+        "nrcs2026sdaeast"
+      ]
     },
     "wildfire": {
       "score": 8,
@@ -1599,8 +1605,10 @@
     },
     "soil": {
       "score": 5,
-      "note": "Steep mountain land with fertile but narrow coves and bottoms. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "NRCS soil surveys class only 7% of Yancey and Madison counties' mapped acres as prime farmland or farmland of statewide importance, but another 13% to 16% as farmland of local importance; Mitchell County has 7% and 35% [@nrcs2026sdaeast]. Steep mountain land whose farmland lies in narrow coves and bottoms.",
+      "sources": [
+        "nrcs2026sdaeast"
+      ]
     },
     "wildfire": {
       "score": 7,

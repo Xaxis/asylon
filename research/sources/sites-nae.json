@@ -1978,5 +1978,17 @@
     "type": "law",
     "accessed": "2026-12-03",
     "note": "Read 2026-12-03: 'Before granting a permit, the District Commission shall find that the subdivision or development' meets each criterion in turn: no undue water or air pollution (1), sufficient water (2), no unreasonable burden on an existing supply (3), no unreasonable soil erosion (4), no unreasonable burden on schools (6) or municipal services (7), no undue adverse effect on scenic or natural beauty (8), and conformance with the state's capability and development plan (9) and with any duly adopted local or regional plan (10). A permit is granted on those findings; it is a decision on stated criteria, not a right."
+  },
+  {
+    "key": "nrcs2026sdaeast",
+    "title": "Soil Data Access (SSURGO tabular query service): map unit farmland classification by soil survey area, eastern US search counties",
+    "authors": "USDA Natural Resources Conservation Service",
+    "publisher": "USDA NRCS",
+    "date": null,
+    "url": "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Queried 2026-12-03: SUM(mapunit.muacres) by farmlndcl for each survey area. Shares of mapped acres (prime in all areas; prime if drained or irrigated; statewide importance; local importance): WV075 Pocahontas 4.0, 0, 4.3, 4.5; WV025 Greenbrier 5.6, 0, 11.6, 9.6; NH607 Coos County Area 2.3, 0, 1.4, 11.1; NC199 Yancey 1.5, 0.9, 5.0, 13.5; NC121 Mitchell 1.8, 1.5, 4.1, 34.8; NC115 Madison 1.0, 1.1, 3.6, 16.3; MN075 Lake 0, 0, 11.3, 0; MN617 St. Louis County Embarrass Part 1.3, 0, 6.7, 0; MN613 St. Louis County Crane Lake Part 3.4, 1.6, 8.4, 0; for comparison MO153 Ozark 6.1, 0.1, 1.5, 0 and MO067 Douglas 4.8, 0, 1.8, 0. The rest is not prime farmland. A map unit's class describes its dominant soils."
   }
 ]

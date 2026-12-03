@@ -3387,11 +3387,11 @@
         "Short season: by 1940 over half of the 1935 colonists had left [@wikipedia2026mvcolony]"
       ],
       "reaches": true,
-      "protection_rank": 17,
+      "protection_rank": 18,
       "protection_variant_ranks": [
-        17,
-        17,
-        17,
+        18,
+        18,
+        18,
         17,
         12,
         18,
@@ -6901,7 +6901,7 @@
         9,
         14,
         12,
-        14,
+        15,
         3,
         13
       ]
@@ -7196,7 +7196,7 @@
       "gated": null,
       "variant_ranks": [
         25,
-        34,
+        35,
         17,
         22,
         13,
@@ -9381,7 +9381,7 @@
         34,
         31,
         26,
-        32,
+        33,
         35,
         28,
         35
@@ -9653,7 +9653,7 @@
         34,
         27,
         37,
-        36,
+        37,
         41,
         21,
         30,
@@ -10195,7 +10195,7 @@
         36,
         26,
         41,
-        37,
+        38,
         40,
         25,
         39,
@@ -10450,6 +10450,273 @@
       ]
     },
     {
+      "id": "us-mn-arrowhead",
+      "name": "Arrowhead, Minnesota (Ely, Grand Marais)",
+      "country": "US",
+      "group": "nae",
+      "lat": 47.9,
+      "lon": -91.9,
+      "why_considered": "Lake Superior water, cited as a climate haven",
+      "rank": 37,
+      "resilience": 4.87,
+      "feasibility": 6.3,
+      "overall": 5.54,
+      "gated": null,
+      "variant_ranks": [
+        37,
+        32,
+        38,
+        36,
+        39,
+        24,
+        32,
+        39,
+        32,
+        38
+      ],
+      "scores": {
+        "nuclear_distance": 8.4,
+        "fallout_upwind": 0.72,
+        "city_distance": 10,
+        "isolation": 6.09,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 7,
+        "wildfire": 6,
+        "geomagnetic": 5.4,
+        "climate_2075": 6,
+        "nuclear_winter_food": 0.03,
+        "water": 6.21,
+        "growing": 5.38,
+        "hydro": 1.11,
+        "solar": 5,
+        "rule_of_law": 5.11,
+        "political_stability": 1,
+        "privacy": 4,
+        "island": 0,
+        "residency": 10,
+        "foreign_land": 9,
+        "land_cost": 5.16,
+        "building": 5,
+        "density_legal": 4,
+        "water_rights": 6,
+        "hydro_permit": 5,
+        "property_rights": 8.12,
+        "tax": 3,
+        "community": 6,
+        "healthcare": 4,
+        "resupply": 6,
+        "firearms": 5
+      },
+      "filled": [],
+      "facts": {
+        "id": "us-mn-arrowhead",
+        "country": "US",
+        "lat": 47.9,
+        "lon": -91.9,
+        "city_500k_km": 341,
+        "pop_within_200km": 503362,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 1517,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 56.5,
+        "relief_20km_m": 108,
+        "precip_mm": 698,
+        "gdd5": 1682,
+        "solar_kwh_m2_day": 3.5,
+        "wind_from_deg": 283,
+        "pop_density": 8.5,
+        "land_cost_usd_acre": 5188.5,
+        "researched": {
+          "soil": 4,
+          "wildfire": 6,
+          "flood_landslide": 7,
+          "tsunami": 10,
+          "water": 8,
+          "water_rights": 6,
+          "hydro_permit": 5,
+          "building": 5,
+          "density_legal": 4,
+          "tax": 3,
+          "firearms": 5,
+          "community": 6,
+          "resupply": 6,
+          "healthcare": 4,
+          "climate_2075": 6
+        },
+        "wjp_rule_of_law": 0.68,
+        "wgi_political_stability": -0.3,
+        "ipri_property_rights": 7.655,
+        "nuclear_winter_food_pct": -99.7,
+        "country_scores": {
+          "privacy": 4,
+          "residency": 10,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "us-minneapolis-city",
+        "name": "Minneapolis (city)",
+        "km": 341
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Minneapolis",
+            "country": "United States of America",
+            "population": 2616000,
+            "km": 341
+          },
+          "city_500k": {
+            "name": "Minneapolis",
+            "country": "United States of America",
+            "population": 2616000,
+            "km": 341
+          },
+          "city_100k": {
+            "name": "St. Cloud",
+            "country": "United States of America",
+            "population": 112794,
+            "km": 312
+          },
+          "town_10k": {
+            "name": "Duluth",
+            "country": "United States of America",
+            "population": 84800,
+            "km": 125
+          },
+          "pop_within_100km": 16065,
+          "pop_within_200km": 143685,
+          "major_highway_km": 126,
+          "secondary_highway_km": 1,
+          "corridor_km": 1
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Dotsero",
+            "country": "United States",
+            "km": 1517,
+            "last_eruption": -2200,
+            "type": "Maar"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "St. Helens",
+            "km": 2287,
+            "last_eruption": 2008
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": null
+        },
+        "relief": {
+          "elevation_m": 406,
+          "relief_20km_m": 108,
+          "relief_sd_m": 19,
+          "land_fraction": 1,
+          "geomagnetic_lat": 56.5
+        },
+        "climate": {
+          "temp_mean_c": 3.7,
+          "temp_coldest_month_c": -14.7,
+          "temp_warmest_month_c": 19.9,
+          "temp_min_coldest_c": -44.4,
+          "temp_max_warmest_c": 37.4,
+          "precip_mm": 698,
+          "precip_driest_month_mm": 22,
+          "solar_kwh_m2_day": 3.5,
+          "solar_worst_month_kwh_m2_day": 0.95,
+          "gdd5": 1682,
+          "hdd18": 5321,
+          "temp_monthly_c": [
+            -14.7,
+            -13,
+            -4.4,
+            3.6,
+            10.6,
+            16.5,
+            19.9,
+            18.8,
+            13.9,
+            5.3,
+            -2.5,
+            -10.8
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 18126,
+          "pop_100km": 101694,
+          "pop_200km": 503362
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "us-minot-field",
+          "name": "Minot AFB Minuteman III field (91st Missile Wing)",
+          "km": 636,
+          "share": 2.276
+        },
+        {
+          "id": "us-malmstrom-field",
+          "name": "Malmstrom AFB Minuteman III field (341st Missile Wing)",
+          "km": 1252,
+          "share": 0.674
+        },
+        {
+          "id": "us-warren-field",
+          "name": "F. E. Warren AFB Minuteman III field (90th Missile Wing)",
+          "km": 1121,
+          "share": 0.504
+        },
+        {
+          "id": "us-minot-afb",
+          "name": "Minot AFB (B-52H bombers, 91st Missile Wing, weapons storage)",
+          "km": 702,
+          "share": 0.502
+        },
+        {
+          "id": "us-cavalier",
+          "name": "Cavalier SFS (PARCS radar)",
+          "km": 453,
+          "share": 0.411
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Very low density in Lake and Cook counties",
+        "Cheap inland land in St. Louis County",
+        "A small hospital in Ely",
+        "Lakes and wilderness all around",
+        "Quiet bedrock geology"
+      ],
+      "weaknesses": [
+        "Poor shield soils and a short season",
+        "Highest income tax in the group",
+        "Water permit expected for a village over 25 people",
+        "Full hospital 124 km away",
+        "Low hydro potential"
+      ],
+      "reaches": true,
+      "protection_rank": 17,
+      "protection_variant_ranks": [
+        17,
+        17,
+        17,
+        18,
+        14,
+        13,
+        14
+      ]
+    },
+    {
       "id": "pt-centro",
       "name": "Central Portugal interior (Cova da Beira, below Serra da Estrela)",
       "country": "PT",
@@ -10457,13 +10724,13 @@
       "lat": 40.14,
       "lon": -7.5,
       "why_considered": "Easy residency, cheap land, mild climate",
-      "rank": 37,
+      "rank": 38,
       "resilience": 5.03,
       "feasibility": 6.03,
       "overall": 5.51,
       "gated": null,
       "variant_ranks": [
-        37,
+        38,
         39,
         36,
         42,
@@ -10472,7 +10739,7 @@
         35,
         38,
         21,
-        39
+        40
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -10727,22 +10994,22 @@
       "lat": 38.87,
       "lon": -107.59,
       "why_considered": "Orchards and organic farming, upwind of the Front Range",
-      "rank": 38,
+      "rank": 39,
       "resilience": 4.26,
       "feasibility": 7.12,
       "overall": 5.51,
       "gated": null,
       "variant_ranks": [
+        39,
         38,
-        38,
-        38,
-        38,
+        39,
+        39,
         37,
         38,
         26,
         43,
         17,
-        40
+        41
       ],
       "scores": {
         "nuclear_distance": 5.64,
@@ -11002,22 +11269,22 @@
       "lat": 48.55,
       "lon": -117.9,
       "why_considered": "Forested valleys, cheap land, no state income tax",
-      "rank": 39,
+      "rank": 40,
       "resilience": 4.5,
       "feasibility": 6.73,
       "overall": 5.5,
       "gated": null,
       "variant_ranks": [
-        39,
-        32,
         40,
-        39,
+        33,
+        40,
+        40,
         36,
         29,
         29,
         42,
         30,
-        42
+        43
       ],
       "scores": {
         "nuclear_distance": 2.03,
@@ -11269,273 +11536,6 @@
         18,
         20,
         17
-      ]
-    },
-    {
-      "id": "us-mn-arrowhead",
-      "name": "Arrowhead, Minnesota (Ely, Grand Marais)",
-      "country": "US",
-      "group": "nae",
-      "lat": 47.9,
-      "lon": -91.9,
-      "why_considered": "Lake Superior water, cited as a climate haven",
-      "rank": 40,
-      "resilience": 4.79,
-      "feasibility": 6.3,
-      "overall": 5.49,
-      "gated": null,
-      "variant_ranks": [
-        40,
-        35,
-        39,
-        41,
-        39,
-        24,
-        33,
-        39,
-        33,
-        43
-      ],
-      "scores": {
-        "nuclear_distance": 8.4,
-        "fallout_upwind": 0.72,
-        "city_distance": 10,
-        "isolation": 6.09,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 7,
-        "wildfire": 6,
-        "geomagnetic": 5.4,
-        "climate_2075": 6,
-        "nuclear_winter_food": 0.03,
-        "water": 6.21,
-        "growing": 4.88,
-        "hydro": 1.11,
-        "solar": 5,
-        "rule_of_law": 5.11,
-        "political_stability": 1,
-        "privacy": 4,
-        "island": 0,
-        "residency": 10,
-        "foreign_land": 9,
-        "land_cost": 5.16,
-        "building": 5,
-        "density_legal": 4,
-        "water_rights": 6,
-        "hydro_permit": 5,
-        "property_rights": 8.12,
-        "tax": 3,
-        "community": 6,
-        "healthcare": 4,
-        "resupply": 6,
-        "firearms": 5
-      },
-      "filled": [],
-      "facts": {
-        "id": "us-mn-arrowhead",
-        "country": "US",
-        "lat": 47.9,
-        "lon": -91.9,
-        "city_500k_km": 341,
-        "pop_within_200km": 503362,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 1517,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 56.5,
-        "relief_20km_m": 108,
-        "precip_mm": 698,
-        "gdd5": 1682,
-        "solar_kwh_m2_day": 3.5,
-        "wind_from_deg": 283,
-        "pop_density": 8.5,
-        "land_cost_usd_acre": 5188.5,
-        "researched": {
-          "soil": 3,
-          "wildfire": 6,
-          "flood_landslide": 7,
-          "tsunami": 10,
-          "water": 8,
-          "water_rights": 6,
-          "hydro_permit": 5,
-          "building": 5,
-          "density_legal": 4,
-          "tax": 3,
-          "firearms": 5,
-          "community": 6,
-          "resupply": 6,
-          "healthcare": 4,
-          "climate_2075": 6
-        },
-        "wjp_rule_of_law": 0.68,
-        "wgi_political_stability": -0.3,
-        "ipri_property_rights": 7.655,
-        "nuclear_winter_food_pct": -99.7,
-        "country_scores": {
-          "privacy": 4,
-          "residency": 10,
-          "foreign_land": 9
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "us-minneapolis-city",
-        "name": "Minneapolis (city)",
-        "km": 341
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Minneapolis",
-            "country": "United States of America",
-            "population": 2616000,
-            "km": 341
-          },
-          "city_500k": {
-            "name": "Minneapolis",
-            "country": "United States of America",
-            "population": 2616000,
-            "km": 341
-          },
-          "city_100k": {
-            "name": "St. Cloud",
-            "country": "United States of America",
-            "population": 112794,
-            "km": 312
-          },
-          "town_10k": {
-            "name": "Duluth",
-            "country": "United States of America",
-            "population": 84800,
-            "km": 125
-          },
-          "pop_within_100km": 16065,
-          "pop_within_200km": 143685,
-          "major_highway_km": 126,
-          "secondary_highway_km": 1,
-          "corridor_km": 1
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Dotsero",
-            "country": "United States",
-            "km": 1517,
-            "last_eruption": -2200,
-            "type": "Maar"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "St. Helens",
-            "km": 2287,
-            "last_eruption": 2008
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": null
-        },
-        "relief": {
-          "elevation_m": 406,
-          "relief_20km_m": 108,
-          "relief_sd_m": 19,
-          "land_fraction": 1,
-          "geomagnetic_lat": 56.5
-        },
-        "climate": {
-          "temp_mean_c": 3.7,
-          "temp_coldest_month_c": -14.7,
-          "temp_warmest_month_c": 19.9,
-          "temp_min_coldest_c": -44.4,
-          "temp_max_warmest_c": 37.4,
-          "precip_mm": 698,
-          "precip_driest_month_mm": 22,
-          "solar_kwh_m2_day": 3.5,
-          "solar_worst_month_kwh_m2_day": 0.95,
-          "gdd5": 1682,
-          "hdd18": 5321,
-          "temp_monthly_c": [
-            -14.7,
-            -13,
-            -4.4,
-            3.6,
-            10.6,
-            16.5,
-            19.9,
-            18.8,
-            13.9,
-            5.3,
-            -2.5,
-            -10.8
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 18126,
-          "pop_100km": 101694,
-          "pop_200km": 503362
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "us-minot-field",
-          "name": "Minot AFB Minuteman III field (91st Missile Wing)",
-          "km": 636,
-          "share": 2.276
-        },
-        {
-          "id": "us-malmstrom-field",
-          "name": "Malmstrom AFB Minuteman III field (341st Missile Wing)",
-          "km": 1252,
-          "share": 0.674
-        },
-        {
-          "id": "us-warren-field",
-          "name": "F. E. Warren AFB Minuteman III field (90th Missile Wing)",
-          "km": 1121,
-          "share": 0.504
-        },
-        {
-          "id": "us-minot-afb",
-          "name": "Minot AFB (B-52H bombers, 91st Missile Wing, weapons storage)",
-          "km": 702,
-          "share": 0.502
-        },
-        {
-          "id": "us-cavalier",
-          "name": "Cavalier SFS (PARCS radar)",
-          "km": 453,
-          "share": 0.411
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Very low density in Lake and Cook counties",
-        "Cheap inland land in St. Louis County",
-        "A small hospital in Ely",
-        "Lakes and wilderness all around",
-        "Quiet bedrock geology"
-      ],
-      "weaknesses": [
-        "Poor shield soils and a short season",
-        "Highest income tax in the group",
-        "Water permit expected for a village over 25 people",
-        "Full hospital 124 km away",
-        "Low hydro potential"
-      ],
-      "reaches": true,
-      "protection_rank": 18,
-      "protection_variant_ranks": [
-        18,
-        18,
-        18,
-        18,
-        15,
-        13,
-        14
       ]
     },
     {
@@ -11822,14 +11822,14 @@
       "gated": null,
       "variant_ranks": [
         42,
-        33,
+        34,
         43,
-        40,
+        41,
         35,
         34,
         38,
         37,
-        32,
+        33,
         45
       ],
       "scores": {
@@ -12924,7 +12924,7 @@
         46,
         46,
         46,
-        41
+        42
       ],
       "scores": {
         "nuclear_distance": 1.86,
@@ -14269,7 +14269,7 @@
         51,
         51,
         50,
-        38
+        39
       ],
       "scores": {
         "nuclear_distance": 10,

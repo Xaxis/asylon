@@ -408,7 +408,9 @@ and Cook counties have 2.0 and 1.5 people per km2 [@census2024popest] [@census20
 - **Building.** The building code "applies statewide". Small municipalities not required to enforce
   it "may choose to" [@mnstat2026buildingcode]. The state inspects electrical work everywhere
   [@mnstat2026electrical].
-- **Soils.** Thin soils over shield bedrock.
+- **Soils.** Thin soils over shield bedrock. NRCS soil surveys class none of Lake County as prime
+  farmland and 11% as of statewide importance, and 8% to 13% of the St. Louis County parts as prime or
+  statewide [@nrcs2026sdaeast].
 - **Wildfire.** Relatively Low in St. Louis County, with a national score of 81.7 [@fema2025nri].
 - **Hydro.** The lowest small hydro density in the group [@doe2006lowpowerhydro].
 - **Drought.** Minnesota's climate summary projects more intense droughts [@noaa2025mn], which
