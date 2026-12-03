@@ -1,10 +1,11 @@
 {
   "sources": {
     "volcanoes": "Global Volcanism Program, Smithsonian Institution, Volcanoes of the World (Holocene list), WFS https://webservices.volcano.si.edu/",
-    "earthquakes": "USGS ComCat via FDSN event web service, https://earthquake.usgs.gov/fdsnws/event/1/, events 1900-01-01 to 2026-11-01"
+    "earthquakes": "USGS ComCat via FDSN event web service, https://earthquake.usgs.gov/fdsnws/event/1/, events 1900-01-01 to 2026-11-01",
+    "coast": "Natural Earth 1:10m coastline v5.1.2, https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_coastline.geojson: straight-line km from the region's point to the nearest sea coast"
   },
   "computed_by": "scripts/geo-hazards.ts",
-  "fetched": "2026-11-30",
+  "fetched": "2026-12-03",
   "volcanoes": 1209,
   "regions": {
     "us-ak-lynn-canal": {
@@ -28,6 +29,11 @@
         "mag": 7.8,
         "place": "The 1958 Lituya Bay, Alaska Earthquake and Tsunami",
         "year": 1958
+      },
+      "coast": {
+        "km": 1,
+        "lat": 59.24,
+        "lon": -135.43
       }
     },
     "us-ak-matsu": {
@@ -51,6 +57,11 @@
         "mag": 9.2,
         "place": "The 1964 Prince William Sound, Alaska Earthquake",
         "year": 1964
+      },
+      "coast": {
+        "km": 13,
+        "lat": 61.5,
+        "lon": -149.25
       }
     },
     "us-ak-kenai": {
@@ -74,6 +85,11 @@
         "mag": 9.2,
         "place": "The 1964 Prince William Sound, Alaska Earthquake",
         "year": 1964
+      },
+      "coast": {
+        "km": 8,
+        "lat": 60.26,
+        "lon": -151.4
       }
     },
     "us-ak-tanana": {
@@ -97,6 +113,11 @@
         "mag": 7.9,
         "place": "2002 Denali Fault, Alaska Earthquake",
         "year": 2002
+      },
+      "coast": {
+        "km": 322,
+        "lat": 61.28,
+        "lon": -147.73
       }
     },
     "us-wa-northeast": {
@@ -120,6 +141,11 @@
         "mag": 5.99,
         "place": "3 km SW of Garrett, Washington",
         "year": 1936
+      },
+      "coast": {
+        "km": 321,
+        "lat": 48.03,
+        "lon": -122.19
       }
     },
     "us-wa-olympic": {
@@ -143,6 +169,11 @@
         "mag": 7.5,
         "place": "The 1946 Vancouver Island, Canada Earthquake",
         "year": 1946
+      },
+      "coast": {
+        "km": 5,
+        "lat": 48.12,
+        "lon": -123.25
       }
     },
     "us-or-umpqua": {
@@ -166,6 +197,11 @@
         "mag": 7.41,
         "place": "123 km W of Big Lagoon, California",
         "year": 1922
+      },
+      "coast": {
+        "km": 63,
+        "lat": 43.38,
+        "lon": -124.14
       }
     },
     "us-or-wallowa": {
@@ -189,6 +225,11 @@
         "mag": 6.5,
         "place": "Stanley, Idaho",
         "year": 2020
+      },
+      "coast": {
+        "km": 448,
+        "lat": 47.36,
+        "lon": -122.33
       }
     },
     "us-id-panhandle": {
@@ -212,6 +253,11 @@
         "mag": 5.5,
         "place": "Western Montana",
         "year": 1952
+      },
+      "coast": {
+        "km": 437,
+        "lat": 48.03,
+        "lon": -122.19
       }
     },
     "us-id-clearwater": {
@@ -235,6 +281,11 @@
         "mag": 6.9,
         "place": "The 1983 Borah Peak Earthquake, Idaho",
         "year": 1983
+      },
+      "coast": {
+        "km": 504,
+        "lat": 47.36,
+        "lon": -122.33
       }
     },
     "us-mt-northwest": {
@@ -258,6 +309,11 @@
         "mag": 5.8,
         "place": "11 km SE of Lincoln, Montana",
         "year": 2017
+      },
+      "coast": {
+        "km": 492,
+        "lat": 48.03,
+        "lon": -122.19
       }
     },
     "us-ca-klamath": {
@@ -281,6 +337,11 @@
         "mag": 7.41,
         "place": "123 km W of Big Lagoon, California",
         "year": 1922
+      },
+      "coast": {
+        "km": 49,
+        "lat": 40.84,
+        "lon": -124.08
       }
     },
     "us-co-north-fork": {
@@ -304,6 +365,11 @@
         "mag": 5.5,
         "place": "15 km E of Colona, Colorado",
         "year": 1960
+      },
+      "coast": {
+        "km": 973,
+        "lat": 31.56,
+        "lon": -113.77
       }
     },
     "ca-bc-kootenay": {
@@ -323,7 +389,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 369,
+        "lat": 48.74,
+        "lon": -122.5
+      }
     },
     "ca-bc-vancouver-island": {
       "volcano_nearest": {
@@ -346,6 +417,11 @@
         "mag": 7.5,
         "place": "The 1946 Vancouver Island, Canada Earthquake",
         "year": 1946
+      },
+      "coast": {
+        "km": 3,
+        "lat": 49.68,
+        "lon": -124.98
       }
     },
     "ca-bc-bulkley": {
@@ -365,7 +441,12 @@
       "volcanoes_within_300km": 5,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 124,
+        "lat": 54.03,
+        "lon": -128.6
+      }
     },
     "ca-yt-southern-lakes": {
       "volcano_nearest": {
@@ -388,6 +469,11 @@
         "mag": 7.8,
         "place": "The 1958 Lituya Bay, Alaska Earthquake and Tsunami",
         "year": 1958
+      },
+      "coast": {
+        "km": 140,
+        "lat": 59.47,
+        "lon": -135.35
       }
     },
     "us-vt-nek": {
@@ -411,6 +497,11 @@
         "mag": 5.74,
         "place": "The 1944 Massena, New York Earthquake",
         "year": 1944
+      },
+      "coast": {
+        "km": 148,
+        "lat": 45.43,
+        "lon": -73.52
       }
     },
     "us-nh-coos": {
@@ -434,6 +525,11 @@
         "mag": 5.74,
         "place": "The 1944 Massena, New York Earthquake",
         "year": 1944
+      },
+      "coast": {
+        "km": 129,
+        "lat": 43.76,
+        "lon": -70.18
       }
     },
     "us-me-north": {
@@ -457,6 +553,11 @@
         "mag": 6.3,
         "place": "7 km NW of Saint-Pacôme, Canada",
         "year": 1925
+      },
+      "coast": {
+        "km": 132,
+        "lat": 45.23,
+        "lon": -67.19
       }
     },
     "us-mi-up": {
@@ -476,7 +577,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 711,
+        "lat": 51.04,
+        "lon": -81.01
+      }
     },
     "us-mn-arrowhead": {
       "volcano_nearest": {
@@ -495,7 +601,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 883,
+        "lat": 51.04,
+        "lon": -81.01
+      }
     },
     "us-wv-highlands": {
       "volcano_nearest": {
@@ -518,6 +629,11 @@
         "mag": 5.8,
         "place": "11 km SSW of Mineral, Virginia",
         "year": 2011
+      },
+      "coast": {
+        "km": 240,
+        "lat": 38.43,
+        "lon": -77.36
       }
     },
     "us-tn-cumberland": {
@@ -537,7 +653,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 534,
+        "lat": 32.54,
+        "lon": -80.85
+      }
     },
     "us-mo-ozarks": {
       "volcano_nearest": {
@@ -556,7 +677,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 737,
+        "lat": 30.39,
+        "lon": -90.22
+      }
     },
     "us-nc-blue-ridge": {
       "volcano_nearest": {
@@ -575,7 +701,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 391,
+        "lat": 33.41,
+        "lon": -79.23
+      }
     },
     "ca-ns-annapolis": {
       "volcano_nearest": {
@@ -598,6 +729,11 @@
         "mag": 5.7,
         "place": "Passamaquoddy Bay area, Maine",
         "year": 1904
+      },
+      "coast": {
+        "km": 11,
+        "lat": 45.08,
+        "lon": -64.98
       }
     },
     "ca-on-north": {
@@ -621,6 +757,11 @@
         "mag": 6.17,
         "place": "2 km ESE of Notre-Dame-du-Lac, Canada",
         "year": 1935
+      },
+      "coast": {
+        "km": 360,
+        "lat": 50.73,
+        "lon": -79.33
       }
     },
     "nz-nelson-tasman": {
@@ -644,6 +785,11 @@
         "mag": 7.8,
         "place": "53 km NNE of Amberley, New Zealand",
         "year": 2016
+      },
+      "coast": {
+        "km": 12,
+        "lat": -41.11,
+        "lon": 173.04
       }
     },
     "nz-canterbury": {
@@ -667,6 +813,11 @@
         "mag": 7.8,
         "place": "53 km NNE of Amberley, New Zealand",
         "year": 2016
+      },
+      "coast": {
+        "km": 55,
+        "lat": -43.95,
+        "lon": 172.09
       }
     },
     "nz-otago-southland": {
@@ -690,6 +841,11 @@
         "mag": 7.8,
         "place": "97 km WSW of Te Anau, New Zealand",
         "year": 2009
+      },
+      "coast": {
+        "km": 110,
+        "lat": -45.71,
+        "lon": 170.63
       }
     },
     "nz-west-coast": {
@@ -713,6 +869,11 @@
         "mag": 7.8,
         "place": "53 km NNE of Amberley, New Zealand",
         "year": 2016
+      },
+      "coast": {
+        "km": 21,
+        "lat": -42.29,
+        "lon": 171.3
       }
     },
     "au-tas-northwest": {
@@ -732,7 +893,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 19,
+        "lat": -41.15,
+        "lon": 146.2
+      }
     },
     "au-tas-south": {
       "volcano_nearest": {
@@ -751,7 +917,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 12,
+        "lat": -43.11,
+        "lon": 147
+      }
     },
     "au-nsw-new-england": {
       "volcano_nearest": {
@@ -770,7 +941,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 126,
+        "lat": -30.73,
+        "lon": 152.99
+      }
     },
     "cl-los-lagos": {
       "volcano_nearest": {
@@ -793,6 +969,11 @@
         "mag": 7.6,
         "place": "41 km SW of Quellón, Chile",
         "year": 2016
+      },
+      "coast": {
+        "km": 32,
+        "lat": -41.48,
+        "lon": -72.96
       }
     },
     "cl-aysen": {
@@ -816,6 +997,11 @@
         "mag": 7.7,
         "place": "35 km S of Puerto Chacabuco, Chile",
         "year": 1960
+      },
+      "coast": {
+        "km": 62,
+        "lat": -45.42,
+        "lon": -72.83
       }
     },
     "ar-patagonia": {
@@ -839,6 +1025,11 @@
         "mag": 7.6,
         "place": "41 km SW of Quellón, Chile",
         "year": 2016
+      },
+      "coast": {
+        "km": 73,
+        "lat": -41.65,
+        "lon": -72.3
       }
     },
     "uy-sierras": {
@@ -858,7 +1049,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 50,
+        "lat": -34.8,
+        "lon": -55.38
+      }
     },
     "br-serra-gaucha": {
       "volcano_nearest": {
@@ -877,7 +1073,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 93,
+        "lat": -30,
+        "lon": -51.27
+      }
     },
     "jp-hokkaido": {
       "volcano_nearest": {
@@ -900,6 +1101,11 @@
         "mag": 8.2,
         "place": "1968 Tokachi-Oki Earthquake",
         "year": 1968
+      },
+      "coast": {
+        "km": 78,
+        "lat": 43.36,
+        "lon": 141.44
       }
     },
     "is-north": {
@@ -923,6 +1129,11 @@
         "mag": 6.98,
         "place": "79 km N of Norðurþing, Iceland",
         "year": 1910
+      },
+      "coast": {
+        "km": 0,
+        "lat": 65.68,
+        "lon": -18.1
       }
     },
     "no-vestland": {
@@ -946,6 +1157,11 @@
         "mag": 5.52,
         "place": "102 km W of Åkrehamn, Norway",
         "year": 1927
+      },
+      "coast": {
+        "km": 7,
+        "lat": 61.18,
+        "lon": 7.18
       }
     },
     "no-trondelag": {
@@ -969,6 +1185,11 @@
         "mag": 5.53,
         "place": "174 km NNW of Sistranda, Norway",
         "year": 1958
+      },
+      "coast": {
+        "km": 1,
+        "lat": 64.01,
+        "lon": 11.48
       }
     },
     "se-jamtland": {
@@ -988,7 +1209,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 155,
+        "lat": 62.99,
+        "lon": 17.69
+      }
     },
     "fi-savo": {
       "volcano_nearest": {
@@ -1007,7 +1233,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 242,
+        "lat": 64.25,
+        "lon": 23.94
+      }
     },
     "uk-sco-highlands": {
       "volcano_nearest": {
@@ -1026,7 +1257,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 12,
+        "lat": 57.91,
+        "lon": -4.39
+      }
     },
     "ie-west": {
       "volcano_nearest": {
@@ -1045,7 +1281,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 26,
+        "lat": 53.8,
+        "lon": -9.57
+      }
     },
     "fo-faroe": {
       "volcano_nearest": {
@@ -1064,7 +1305,12 @@
       "volcanoes_within_300km": 0,
       "quakes_m6_150km": 0,
       "quakes_m7_300km": 0,
-      "quake_largest_300km": null
+      "quake_largest_300km": null,
+      "coast": {
+        "km": 2,
+        "lat": 62.01,
+        "lon": -6.73
+      }
     },
     "ch-graubunden": {
       "volcano_nearest": {
@@ -1087,6 +1333,11 @@
         "mag": 6.15,
         "place": "2 km WNW of Kandersteg, Switzerland",
         "year": 1946
+      },
+      "coast": {
+        "km": 262,
+        "lat": 44.43,
+        "lon": 8.83
       }
     },
     "at-alps": {
@@ -1110,6 +1361,11 @@
         "mag": 6.5,
         "place": "3 km SW of Prato, Italy",
         "year": 1976
+      },
+      "coast": {
+        "km": 172,
+        "lat": 45.77,
+        "lon": 13.12
       }
     },
     "pt-centro": {
@@ -1133,6 +1389,11 @@
         "mag": 6,
         "place": "2 km SW of Alcochete, Portugal",
         "year": 1909
+      },
+      "coast": {
+        "km": 109,
+        "lat": 40.13,
+        "lon": -8.78
       }
     }
   }

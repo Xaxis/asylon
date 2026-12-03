@@ -205,7 +205,7 @@ const regionIds = new Set(
 // Every researched score or value should cite a source. Some older ones are judgments that cite
 // nothing; this many may remain, and the number may only fall. Lower it when a judgment gets its
 // source; a new score that cites nothing fails.
-const UNSOURCED_CEILING = 176;
+const UNSOURCED_CEILING = 144;
 const unsourced: string[] = [];
 function scores(where: string, node: Record<string, unknown>) {
   for (const [k, v] of Object.entries(node)) {

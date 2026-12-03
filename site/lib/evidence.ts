@@ -100,7 +100,14 @@ export function evidence(r: SiteRegion & { context: Any }): Record<string, Evide
           `${km(hazards.volcano_nearest.km)} to ${hazards.volcano_nearest.name}, the nearest Holocene volcano; ${fmt(hazards.volcanoes_within_100km)} within 100 km.${site.volcanic_note ? ` ${site.volcanic_note}` : ""}`,
         )
       : null,
-    tsunami: note(site.tsunami),
+    tsunami: hazards.coast
+      ? both(
+          computed(
+            `${hazards.coast.km < 1 ? "Under 1 km" : km(hazards.coast.km)} in a straight line to the nearest sea coast (lake shores not counted).`,
+          ),
+          note(site.tsunami),
+        )
+      : note(site.tsunami),
     flood_landslide: note(site.flood_landslide),
     wildfire: note(site.wildfire),
     island: computed(

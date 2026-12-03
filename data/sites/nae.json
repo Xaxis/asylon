@@ -64,8 +64,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low intraplate seismicity typical of northern New England; damaging earthquakes are rare. Qualitative only; the computed earthquake count is authoritative.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
@@ -260,8 +263,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low to moderate intraplate seismicity typical of northern New England; damaging earthquakes are rare. Qualitative only; the computed earthquake count is authoritative.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
@@ -449,8 +455,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low intraplate seismicity; damaging earthquakes are rare. Qualitative only; the computed earthquake count is authoritative.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
@@ -640,8 +649,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "No ocean exposure; a sensibly sited parcel is well above Lake Superior's shore.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the parcel sits well above Lake Superior's shore.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "On the stable Canadian Shield; among the quietest settings in North America. Qualitative only; the computed earthquake count is authoritative.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
@@ -826,8 +838,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "No ocean exposure; a sensibly sited parcel is well away from Lake Superior's shore.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the parcel sits well away from Lake Superior's shore.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "On the stable Canadian Shield; among the quietest settings in North America. Qualitative only; the computed earthquake count is authoritative.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
@@ -1015,8 +1030,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low seismicity in the Appalachian interior; moderate earthquakes are occasionally felt from zones in neighbouring Virginia. Qualitative only; the computed earthquake count is authoritative.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
@@ -1222,8 +1240,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "The East Tennessee seismic zone, one of the more active in the eastern US, lies to the east; the New Madrid zone is far to the west. Moderate shaking possible, rarely damaging. Qualitative only; the computed earthquake count is authoritative.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
@@ -1416,8 +1437,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low local seismicity; the New Madrid seismic zone lies well to the east in the Mississippi lowlands, and a large event there would be felt strongly here. The USGS 2023 National Seismic Hazard Model gives the region point, on rock, a peak ground acceleration of about 0.28 g with a 2% chance of being exceeded in 50 years (0.11 g at 10%), against about 0.80 g at Memphis and 0.14 g in the West Virginia highlands [@usgs2026nshmozarks]: moderate, not negligible. Qualitative only; the computed earthquake count is authoritative.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
@@ -1631,8 +1655,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low to moderate seismicity in the southern Appalachians; moderate earthquakes are felt occasionally. Qualitative only; the computed earthquake count is authoritative.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
@@ -2010,8 +2037,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Lies near the western Quebec seismic zone, which produces occasional moderate earthquakes around Lake Timiskaming. Qualitative only; the computed earthquake count is authoritative.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",

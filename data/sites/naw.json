@@ -723,8 +723,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Deep interior, hundreds of kilometres from the sea.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "water": {
       "score": 7,
@@ -932,8 +935,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland, far from any coast; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Moderate hazard, lower than western Washington: Ferry County builds to seismic design categories B and C [@ferry2026building], far from the Cascadia subduction zone, though DNR notes shallow faults cut across the state as far east as Walla Walla and that far eastern Washington is still part of the wide plate boundary [@dnr2026earthquakes]. No named active fault near Colville was found in the sources opened.",
     "volcanic_note": "No volcanoes in the region. The nearest of Washington's five high or very high threat volcanoes (Baker, Glacier Peak, Rainier, St. Helens, Adams) lie in the Cascades well to the west [@dnr2026volcanoes]; the 1980 St. Helens ashfall covered more than 22,000 square miles [@dnr2026volcanoes], and prevailing westerly winds mean a large Cascade eruption could drop ash here (assessment).",
@@ -1383,8 +1389,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Search areas are 80 km or more inland; Douglas County's coastal strip (Reedsport) is outside the target valleys.",
-      "sources": []
+      "note": "Douglas County's coastal strip (Reedsport) is outside the target valleys; inland, the 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Within the Cascadia subduction zone's strong-shaking footprint: a full-margin M9 would bring strong shaking to Roseburg and Grants Pass and long outages on I-5 and the coast. Crustal faults are minor by comparison (qualitative; no hazard map opened this session).",
     "volcanic_note": "Crater Lake (Mount Mazama, USGS rank 17) about 100 km east and Mount Shasta (rank 5) to the southeast are very high threat volcanoes; with prevailing westerlies the region is mostly upwind, but ashfall is possible in an eruption with easterly winds [@usgs2018nvta].",
@@ -1580,8 +1589,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland, about 400 km from the coast; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low to moderate hazard for the Pacific Northwest interior: distant from the Cascadia subduction zone, with scattered crustal faults along the Wallowa Mountains front; no major recent damaging earthquakes in the valley (qualitative, not from a hazard map opened this session).",
     "volcanic_note": "No volcano nearby. The closest USGS very high threat volcanoes are Mount Hood and Three Sisters in the Cascades (ranks 6 and 7), several hundred kilometres west, so the hazard is occasional ashfall only [@usgs2018nvta].",
@@ -1784,8 +1796,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "The Panhandle lies west of the Intermountain Seismic Belt, which runs from the Flathead Lake region to Yellowstone [@mtwest2024hmp]; shaking hazard is moderate and the computed figure is supplied separately. Regional hazard plans point to unreinforced chimneys as the common damage in moderate quakes [@idahoco2022mhmp], so wood-frame building with braced chimneys suits the area.",
     "volcanic_note": "No volcanoes in the region; the Cascade volcanoes far to the west are the only source, and the hazard is ash fall. The local soils are themselves ashy silt loams [@bonner2024naturalres], and the 1980 Mount St. Helens eruption led to a volcanic ash declaration as far east as Lake County, Montana [@mtwest2024hmp].",
@@ -2001,8 +2016,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Idaho County has several known faults, most running north to south; the 2014 M4.8 earthquake near Challis was felt only weakly (MMI II) in Kamiah, and the region's largest historic quakes (Borah Peak 6.9, Hebgen Lake 7.3) struck far to the southeast [@idahoco2022mhmp]. Moderate hazard; the computed figure is supplied separately.",
     "volcanic_note": "No volcanoes in the region; ash fall from Cascade eruptions is the only realistic volcanic hazard, as the 1980 Mount St. Helens ash reached as far as western Montana [@mtwest2024hmp].",
@@ -2216,8 +2234,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Montana is one of the most seismically active states; the Intermountain Seismic Belt runs from the Flathead Lake region to Yellowstone and the state has had five shocks of intensity VIII or more since 1925 [@mtwest2024hmp]. Libby lies west of the belt's Flathead end; the computed hazard figure is supplied separately.",
     "volcanic_note": "No volcanoes in the region; Cascade ash is the realistic hazard, and the 1980 Mount St. Helens eruption led to a state volcanic ash declaration for Lake County [@mtwest2024hmp].",
@@ -2433,8 +2454,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland Trinity County is not exposed; the Humboldt coast (Eureka, Arcata bottoms) is in Cascadia tsunami zones and should be avoided for the village site.",
-      "sources": []
+      "note": "Inland Trinity County lies far beyond the reach of a sea tsunami: the 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. The Humboldt coast does not, and is avoided for the village site.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "High hazard: the Mendocino Triple Junction and the southern Cascadia subduction zone lie offshore. Recent events include the M6.4 near Ferndale on 2022-12-20 [@usgs2022ferndale] and the M7.0 offshore Cape Mendocino on 2024-12-05 [@usgs2024capemendocino]; inland Trinity shakes less than the coast but roads and slopes fail.",
     "volcanic_note": "Mount Shasta (USGS rank 5) and Lassen (rank 11) are very high threat volcanoes 100 to 200 km to the east and northeast, with Medicine Lake further northeast [@usgs2018nvta]; prevailing westerly winds carry ash away from Trinity, so the direct hazard is low.",
@@ -2630,8 +2654,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland; no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low hazard: Colorado's western slope has few active faults and low published ground-motion hazard; no damaging historical earthquakes in the North Fork (qualitative).",
     "volcanic_note": "Dotsero, about 100 km to the northeast, is the only Holocene volcano in Colorado and is rated a moderate threat (USGS rank 82) [@usgs2018nvta]; the hazard is negligible for the valley.",
@@ -2830,8 +2857,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland, no ocean tsunami exposure; landslide waves on lakes matter only for shoreline parcels (qualitative).",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water; landslide waves on the lakes matter only for shoreline parcels.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Southern interior BC has low to moderate seismic hazard compared with the coast. No named active fault near the Slocan Valley was found in the sources opened, and the NRCan hazard pages returned HTTP 403, so the computed value should govern.",
     "volcanic_note": "No volcanoes in or near the region. The nearest Canadian volcanic belt is the Garibaldi belt in the Coast Mountains, where the Mount Meager massif produced Canada's largest eruption of the last 10,000 years about 2,400 years ago [@wikipedia2026meager]; distant ashfall is the only plausible effect.",
@@ -3255,8 +3285,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland, no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low seismic hazard: the valley is far inland from the Cascadia subduction zone and the large coastal faults, and no named active fault near Smithers was found in the sources opened. NRCan hazard pages could not be fetched, so the computed value should govern.",
     "volcanic_note": "The Tseax Cone in the Nass Ranges north of Terrace erupted around 1700 and as many as 2,000 deaths have been claimed for it [@wikipedia2026tseax]; it lies in the Coast Mountains west of the valley, and the Mount Edziza and Hoodoo Mountain complexes are far to the north. Ashfall is the main plausible effect (qualitative).",
@@ -3470,8 +3503,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland, no tsunami exposure.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Moderate: the Denali Fault arcs through southwestern Yukon (its 2002 M7.9 rupture was in Alaska) [@wikipedia2026denali], and on 2017-05-01 M6.2 and M6.3 earthquakes struck near the Yukon-Alaska border at about 59.8 N 136.7 W [@usgs2026yukon2017]. NRCan hazard maps could not be fetched.",
     "volcanic_note": "Mount Churchill in Alaska's Wrangell field, rated a high-threat volcano by the USGS, produced the White River Ash; Whitehorse lies within the 25 mm thickness area of its eastern lobe [@wikipedia2026churchill]. A repeat would bring ashfall and air-travel disruption rather than direct danger (qualitative).",

@@ -531,8 +531,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Very low seismicity. Qualitative only.",
     "volcanic_note": "No volcanoes.",
@@ -686,8 +689,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Very low seismicity. Qualitative only.",
     "volcanic_note": "No volcanoes.",
@@ -1286,8 +1292,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Moderate seismicity for Switzerland; the Engadin and Chur area see occasional felt earthquakes. Qualitative only.",
     "volcanic_note": "No volcanoes.",
@@ -1441,8 +1450,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low to moderate seismicity. Qualitative only.",
     "volcanic_note": "No volcanoes.",
@@ -1595,8 +1607,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland.",
-      "sources": []
+      "note": "The 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Low to moderate seismicity inland; the 1755 Lisbon earthquake source is offshore to the south-west. Qualitative only.",
     "volcanic_note": "No volcanoes.",

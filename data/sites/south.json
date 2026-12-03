@@ -271,8 +271,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "The foothills sit far inland from the Canterbury coast; negligible for a foothill parcel. (Inland position judged from the representative point; distances are computed by scripts.)",
-      "sources": []
+      "note": "The foothills sit far inland from the Canterbury coast; the 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Several active sources: the Alpine Fault (75% chance of rupture in 50 years, 4 in 5 chance of M8+) [@af82026alpinefault]; the 230 km Hope Fault system to the north, whose Hurunui segment from Harper Pass has an average recurrence of 310 to 490 years [@wikipedia2026hopefault]; the 1929 Arthur's Pass earthquake [@wikipedia2026alpinefault]; the 2010 Mw 7.1 Darfield earthquake on a previously unknown fault 40 km west of Christchurch [@wikipedia2026darfield2010]; and the 2016 Mw 7.8 Kaikoura earthquake to the north [@wikipedia2026kaikoura2016].",
     "volcanic_note": "None of the South Island's volcanoes are active [@wikipedia2026nzvolcanism]; only distal ash from a very large central North Island eruption is conceivable [@wikipedia2026oruanui].",
@@ -465,8 +468,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Central Otago basins are far inland; negligible. (Inland position judged from the representative point; distances are computed by scripts.)",
-      "sources": []
+      "note": "Central Otago's basins sit far inland; the 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "The Alpine Fault lies to the west (75% chance of rupture in 50 years, 4 in 5 chance of M8+) [@af82026alpinefault]; Central Otago range-front faults were not reviewed this session. Expect strong shaking and closure of passes (Haast, Lindis) after an Alpine Fault event.",
     "volcanic_note": "None of the South Island's volcanoes are active [@wikipedia2026nzvolcanism]; distal North Island ash is a remote possibility [@wikipedia2026oruanui].",
@@ -664,8 +670,11 @@
     },
     "tsunami": {
       "score": 9,
-      "note": "The Grey valley around Ahaura is about 30 km inland; coastal Greymouth and Westport are exposed. (Inland position judged from the representative point; distances are computed by scripts.)",
-      "sources": []
+      "note": "Coastal Greymouth and Westport are exposed; the Grey valley inland of them is not, since the 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "The highest exposure of the four NZ regions: the Alpine Fault runs along the West Coast (75% chance of rupture in 50 years, 4 in 5 chance of M8+) [@af82026alpinefault], last ruptured about 1717, and nearby off-fault quakes include 1929 Murchison and 1968 Inangahua [@wikipedia2026alpinefault]. Expect landslides, river avulsion and all passes (SH6, SH7, SH73) closed for an extended period.",
     "volcanic_note": "None of the South Island's volcanoes are active [@wikipedia2026nzvolcanism]; distal North Island ash is a remote possibility [@wikipedia2026oruanui].",
@@ -1922,8 +1931,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland Andean valley far from the sea; no tsunami exposure. (Distances computed by scripts.)",
-      "sources": []
+      "note": "An inland Andean valley; the 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "The INPRES seismic zoning tool returns zone 2 (moderate) for the representative point, with a coefficient of 0.15 [@inpres2026bolsonzona]; building must follow the INPRES-CIRSOC 103 code (2018 edition) [@inpres2026cirsoc]. No damaging local earthquake was found in the sources opened.",
     "volcanic_note": "Ash from Chilean volcanoes upwind is the volcanic hazard. Río Negro Civil Defence reported Calbuco (2015-04-23) ash 'afectando la localidad de El Bolsón' as fine suspended particles [@rionegrogov2015calbucobolson]. Puyehue-Cordón Caulle (2011) left 30 cm of ash in Villa La Angostura, closed Bariloche airport and led to an agricultural emergency in Neuquén, Río Negro and Chubut [@wikies2026puyehue2011]. Chaitén (2008) ash reached Chubut, with Esquel among the most affected towns, per Wikipedia whose source is a dead link [@wikies2026chaiten2008]. SEGEMAR's 2024 risk ranking covers only Argentine volcanoes, so the Chilean ones upwind are not ranked there [@segemar2024oavvranking].",
@@ -2159,8 +2171,11 @@
     },
     "tsunami": {
       "score": 10,
-      "note": "Inland hills tens of km from the Atlantic and Río de la Plata coasts; no exposure. (Distances computed by scripts.)",
-      "sources": []
+      "note": "Inland hills between the Atlantic and Río de la Plata coasts; the 2011 tsunami in Japan, from a magnitude 9.1 earthquake, reached almost five miles (8 km) inland. Tsunamis can also form in any large body of water, so the village avoids a lakeshore parcel.",
+      "sources": [
+        "tsunamigov2026faq",
+        "naturalearth2022coastline"
+      ]
     },
     "seismic_note": "Uruguay is intraplate with a low probability of significant earthquakes, according to the Observatorio Geofísico del Uruguay [@ogu2022raspberryshakeuy]; a small earthquake near Atlántida (Canelones) on 2023-07-12 was felt.",
     "volcanic_note": "No volcanoes in Uruguay; no official statement on volcanic hazard was found. Distances to Andean volcanoes are computed by scripts.",

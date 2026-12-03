@@ -123,6 +123,9 @@ counterforce exchange; 2 likely; 3 plausible. `radius_km` is the spread of a dis
 The fixed longlist, with a representative settlement point for each (a valley floor in the
 plausible settling area). Computed criteria (targets, cities, roads, volcanoes, earthquakes,
 climate, relief, geomagnetic latitude) come from `scripts/` using those points.
+`data/derived/hazards.json` also holds, per region, `coast`: `{ km, lat, lon }`, the straight-line
+distance from the point to the nearest sea coast in Natural Earth's 1:10m coastline (lake shores are
+not coastline) and the nearest coastal point.
 
 ## Region research: `data/sites/<group>.json`
 

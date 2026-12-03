@@ -2074,5 +2074,29 @@
   "type": "dataset",
   "accessed": "2026-11-30",
   "note": "Our calculation, 2019Q4 to 2022Q2: Idaho +69.7%, Montana +59.7%, Vermont +46.2%; state median +40.1%."
+ },
+ {
+  "key": "tsunamigov2026faq",
+  "title": "Tsunami frequently asked questions",
+  "authors": "U.S. Tsunami Warning Centers",
+  "publisher": "NOAA National Weather Service (tsunami.gov)",
+  "date": "2026",
+  "url": "https://www.tsunami.gov/?page=tsunamiFAQ",
+  "doi": null,
+  "type": "government",
+  "accessed": "2026-12-03",
+  "note": "Page undated. On 11 March 2011 a magnitude 9.1 earthquake off Honshu sent a tsunami up to 128 feet high and almost five miles inland along the coast of Japan; on 26 December 2004 off northern Sumatra waves reached up to 167 feet and as far as three miles inland. A large tsunami can flood low-lying coastal areas more than a mile inland. Tsunamis can be generated in all oceans, inland seas and any large body of water."
+ },
+ {
+  "key": "naturalearth2022coastline",
+  "title": "Natural Earth 1:10m Coastline, GeoJSON (ne_10m_coastline)",
+  "authors": "Natural Earth; Kelso, N. V.",
+  "publisher": "Natural Earth (GitHub nvkelso/natural-earth-vector)",
+  "date": "2022-05-13",
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_coastline.geojson",
+  "doi": null,
+  "type": "dataset",
+  "accessed": "2026-12-03",
+  "note": "Version 5.1.2, the file scripts/geo-hazards.ts caches to measure each region point's straight-line distance to the nearest sea coast (data/derived/hazards.json, coast). Sea coasts only: lake shores are a separate Natural Earth layer."
  }
 ]
