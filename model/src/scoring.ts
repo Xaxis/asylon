@@ -118,7 +118,7 @@ export const CRITERIA: Criterion[] = [
     label: "Water abundance",
     axis: "resilience",
     basis: "both",
-    rule: "Researched water score averaged with annual precipitation (0 at 300 mm, 10 at 1,200 mm).",
+    rule: "Researched water score averaged with annual precipitation (0 at 300 mm, 10 at 1,200 mm). The precipitation half scores the average year, not a dry one: no record fetched for every region gives its dry years, so drought counts only through the researched half.",
   },
   {
     id: "growing",
@@ -196,7 +196,7 @@ export const CRITERIA: Criterion[] = [
     label: "A village is legal here",
     axis: "feasibility",
     basis: "researched",
-    rule: "Researched score: can 10 to 100 people live on one holding.",
+    rule: "Researched score: can 10 to 100 people live on one holding. 5 a small number of homes as of right and a discretionary route for the rest; 4 a lawful route to the whole village that needs a council's discretionary decision; 3 or below no ordinary route, so the village must be capped, split across titles or wait on a change to the plan itself.",
   },
   {
     id: "water_rights",

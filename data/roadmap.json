@@ -41,6 +41,9 @@
         12
       ],
       "plan_size": null,
+      "forms": [
+        "uy-coop-agraria"
+      ],
       "months": [
         12,
         30
@@ -56,7 +59,7 @@
         "Test water, soil and title on each; confirm in writing which zoning, septic, water and building rules apply to the planned homes, and in Lavalleja get the Intendencia's written reading of each farm's land category and of recategorising the home sites as suburban, and a lawyer's written reading of how the village may supply its own drinking water",
         "Price the first homes and shared systems, and write the financing plan: what each household puts in, what the cooperative borrows and from whom, and what each household then pays a month",
         "Adopt the charter, reviewed by the lawyer, by consent of the founding circle, with the buy-in, the trial period, the buyout formula and how buyouts are paid written into it, before anyone pledges capital",
-        "Settle how each household will hold its home, secure while it is a member and never as an investment: in Uruguay a notarised right of use with no end date from a housing co-operative of users, once part of the land is suburban, with the first households in the farm housing the law allows until then; in New Zealand a licence to occupy tied to the household's share; in the United States an occupancy agreement with the cooperative, on the land trust's ground lease",
+        "Settle how each household will hold its home, secure while it is a member and never as an investment: in Uruguay a notarised right of use with no end date from a housing co-operative of users, once part of the land is suburban and at least {uy_housing_coop_min_members} member households have joined (the fewest the law allows if a couple's shared title counts once), with the first households in the farm housing the law allows until then; in New Zealand a licence to occupy tied to the household's share; in the United States an occupancy agreement with the cooperative, on the land trust's ground lease",
         "Pledge capital into per-member escrows: any two of the member, the cooperative and an independent escrow agent can release it under the escrow agreement, and the member alone can take it back after a set date if the purchase has not closed",
         "At closing, the body that will hold the land takes title, and in the United States the land trust signs the ground lease with the cooperative the same day"
       ],
@@ -185,6 +188,9 @@
       "people": "30, then up to 100 people",
       "plan_size": 30,
       "plan_size_full": 100,
+      "forms": [
+        "uy-coop-vivienda-usuarios"
+      ],
       "months": [
         48,
         120
@@ -192,6 +198,7 @@
       "goal": "A village large enough to have the hands and skills it needs, in household clusters of 10 to 25, with a written plan for a second village long before it reaches 150.",
       "checklist": [
         "Grow to 30 in clusters, with a trial period and published buy-in and refund rules",
+        "In Uruguay, form the housing co-operative of users for the homes once part of the land is suburban: it needs at least {uy_housing_coop_min_members} member households, which the first ten people do not make, so until then the homes stay farm housing under the agrarian co-operative",
         "Food: most calories grown on the land, with a year of stores",
         "Several income streams and a funded reserve; mutual aid on top",
         "A school that opens every door, and real roles for young adults",

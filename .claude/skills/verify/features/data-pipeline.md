@@ -22,7 +22,7 @@ The scripts that fetch public datasets (cached) and compute everything in `data/
 
 ## How to check it
 
-Static: `node scripts/check-data.ts` validates every data file against `data/SCHEMA.md` and every citation key; `pnpm check:text`.
+Static: `node scripts/check-data.ts` validates every data file against `data/SCHEMA.md` and every citation key, and fails a roadmap phase that `forms` an entity with fewer households than its `min_members` in `data/entities.json` (to prove it: put `uy-coop-vivienda-usuarios` in Phase 2's `forms`, see `forms uy-coop-vivienda-usuarios with 5 households, below its legal minimum of 10`, restore it); `pnpm check:text`.
 
 Runtime:
 

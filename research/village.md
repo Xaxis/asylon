@@ -63,9 +63,14 @@ supplies beyond protective gear; digging the root cellar below grade; and farm t
 year's seed, which the model cannot list until it plans crop by crop. Outside the United States it
 adds property tax, whose input is American law; legal costs, except where a country's own fees for
 the co-operative are priced and only lawyers' fees are left out; what the law asks of a shared
-drinking water supply once 15 connections or 25 people share it; and, where a region has no measured
-wells, drilling and casing the well. Each plan lists them all, so a reader knows exactly what a
-total does and does not include.
+drinking water supply once 15 connections or 25 people share it; where a region has no measured
+wells, drilling and casing the well, and where it has no measured yields, any wells beyond the
+first; and in Uruguay the paved roads, drains and street lighting that art. 38 of Ley 18.308 asks of
+a new urbanisation, if the village's cluster counts as one [@impo2008ley18308uy]. Each plan lists
+them all, so a reader knows exactly what a total does and does not include. One cost is priced but
+kept beside the totals, because it is due only if a legal reading goes against the village: the
+land art. 38 would have it cede to the Intendencia, at least a tenth of the sector it transforms
+[@impo2008ley18308uy].
 
 **What a review added, and what is still unsized.** A careful reviewer would expect four things the
 first version of the model left out, and it now counts all four. A safe room against tornadoes that
@@ -178,9 +183,16 @@ of 370 ft, half of them between 306 and 440, with about 84 ft of steel casing
 [@mdnr2026waterwells]. Water there stands a median 160 ft below the ground, so the hand pump, priced
 for a 50 ft water level [@simplepump2026deep], will cost more in that region.
 
-**At 10, 30 and 100.** Storage, filter area, garden water, solar pumps and the water line grow with
-the village. One well, one UV unit, one hand pump and one fire reserve serve any size here, and one
-chlorinator, at any size in Uruguay and from 15 connections or 25 people in the United States, where
+**At 10, 30 and 100.** Storage, filter area, garden water, solar pumps, the water line and the
+number of wells grow with the village. The wells are counted from the busiest day: together they
+must give its water in the hours a day the plan pumps, set at eight, the median a permitted
+Lavalleja well is allowed, at what a working well yields where the region has measured it. In
+Lavalleja that is a median 3.5 m3 an hour, and 26 of the 181 permitted wells give under 1
+[@dinagua2026pozosgs], so a small village needs one median well and a large one more, each drilled,
+cased and priced; the calculator shows the count, and the parcel checklist the yield a pumping test
+must show. A parcel whose wells test below the median needs more of them. Where no yield is
+measured, as in the Ozarks, one well is counted and any more are listed as unpriced. One UV unit,
+one hand pump and one fire reserve serve any size here, and one chlorinator, at any size in Uruguay and from 15 connections or 25 people in the United States, where
 one operator comes with it, so their cost per person falls. At 100
 people the houses will sit in several clusters, and each cluster will need its own fire reserve; the
 local fire authority sets that number [@rcofm2023tp23001].
@@ -768,4 +780,10 @@ to 0.7 percent above 10 million, and each tier has a minimum fee; the model read
 and takes the tier for the amount held. Outside the United States, where a country's own fees could
 be opened, the co-operative's formation and yearly upkeep are priced from them, as Uruguay's are
 from its notaries' and accountants' official fee schedules [@aeu2025arancel; @cceau2026arancel], and
-lawyers' fees are listed as unpriced; elsewhere all legal costs are.
+lawyers' fees are listed as unpriced; elsewhere all legal costs are. In Uruguay the agrarian
+co-operative that owns the land may form with five members, but the housing co-operative of users
+that would later hold the homes needs ten, and a couple who head a household hold one shared title
+(Ley 18.407 arts. 8, 119 and 127) [@impo2008ley18407uy]. Whether that title counts once or twice is
+open, so the plan counts ten households and shows at each size how many more the village needs
+before it can form one; the first ten people do not make ten households, so their homes stay farm
+housing under the agrarian co-operative until enough have joined.

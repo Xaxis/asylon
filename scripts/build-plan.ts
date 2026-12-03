@@ -174,6 +174,7 @@ await writeJson(join(DERIVED, "plan.json"), {
     "Each range is the central value with the inputs' one-at-a-time swings to their low and high combined by root-sum-square, assuming the inputs vary independently.",
     "A low or high that describes a different case rather than uncertainty does not swing; such inputs carry not_a_swing with the reason.",
     "Totals leave out what the inputs cannot price; each plan lists those under unpriced.",
+    "Totals also leave out what applies only if a condition the research has not settled holds; each plan lists those, priced, under conditional.",
     "Prices are US prices in USD as read in November 2026 unless an input says otherwise.",
   ],
   defaults: PLAN_DEFAULTS,

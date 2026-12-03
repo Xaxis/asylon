@@ -3,8 +3,8 @@
   "note": "Regions with terrain: every chosen region, and every region in the top five under any variant of either ranking rule. Each has <id>.json, <id>.bin and <id>.land.bin.",
   "regions": [
     "us-mo-ozarks",
-    "uy-sierras",
     "us-wv-highlands",
+    "uy-sierras",
     "nz-west-coast",
     "nz-nelson-tasman",
     "us-me-north",
@@ -16,6 +16,7 @@
     "jp-hokkaido",
     "us-id-panhandle",
     "us-nh-coos",
+    "us-vt-nek",
     "us-ca-klamath",
     "au-tas-northwest",
     "au-tas-south",

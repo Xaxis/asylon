@@ -527,6 +527,7 @@ export const HANDLERS: Handlers = {
         note: s.note,
       })),
       unpriced: p.unpriced,
+      conditional: p.conditional.map((x) => ({ ...x, usd: range(x.usd) })),
       drivers: p.drivers,
       regional_inputs_standing_in: regionalInputsFor(climate).filter((b) => !climate.regional?.[b]),
       link: `${c.origin}/village`,

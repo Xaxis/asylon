@@ -8,6 +8,10 @@
     "holds_land": true,
     "liability": "The statutes choose: members liable only up to the shares they subscribed, or also for a supplementary amount the statutes must state, which for an agrarian co-operative has no statutory cap.",
     "entry_exit": "At least five members to form. Admission by the board with appeal to the assembly; exclusion under the statutes. Each member must carry out the agrarian activity the statutes require. A leaving member is repaid their shares at nominal or adjusted value; the statutes may cap repayments at 5 percent of paid-in capital a year and suspend them for up to two years after losses.",
+    "min_members": {
+      "value": 5,
+      "counts": "members"
+    },
     "transfer_restrictions": "Reserves and other assets are never shared out among members, and what remains on liquidation goes to INACOOP, so a majority cannot cash the land out. Whether the statutes can also bar a sale of the land is for a notary.",
     "governance": "One vote per member; the charter is adopted into the statutes.",
     "tax": "Fully exempt from IRAE (corporate income tax) and half exempt from most other national taxes, but not IVA, health fund or employer pension contributions. A yearly INACOOP levy of 0.15 percent of income, waived while income stays at or under 500,000 UI.",
@@ -42,7 +46,12 @@
     ],
     "holds_land": "Only where housing is allowed: rural land is barred from residential subdivision, so part of the land must first become suburban",
     "liability": "As for any co-operative, the statutes choose: members liable only up to the shares they subscribed, or also for a stated supplement of no more than twenty times that.",
-    "entry_exit": "At least ten members. Each household holds a right of use of its home with no end date, by a document with notarial certification that lasts as long as both sides keep their obligations. A member who leaves within ten years of receiving a home gets the appraised value of their share less 10 percent if the board finds the reason justified, or less 25 percent if not; a leaving member vacates within 90 days and is repaid in stages. Before a home is allocated the board decides an exclusion, with appeals; after, it takes a court.",
+    "entry_exit": "At least ten members, six where an existing home is divided (art. 127). The two partners who head a household hold one shared title (art. 119), and whether that title counts once or twice toward the ten is not settled, so the plan counts ten households: more than the first ten people make, so the homes stay farm housing under the agrarian co-operative until enough households have joined. Each household holds a right of use of its home with no end date, by a document with notarial certification that lasts as long as both sides keep their obligations. A member who leaves within ten years of receiving a home gets the appraised value of their share less 10 percent if the board finds the reason justified, or less 25 percent if not; a leaving member vacates within 90 days and is repaid in stages. Before a home is allocated the board decides an exclusion, with appeals; after, it takes a court.",
+    "min_members": {
+      "value": 10,
+      "counts": "households",
+      "input": "uy_housing_coop_min_members"
+    },
     "transfer_restrictions": "The household must live in the home and may not rent or assign it. Homes are provided at cost, with no speculation of any kind, and surpluses are never shared out.",
     "governance": "One vote per member; where a home's two partners are joint members beside single members, a single member's vote counts double. At least two-thirds of members present to amend the statutes.",
     "tax": "Not reviewed.",

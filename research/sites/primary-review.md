@@ -282,6 +282,13 @@ Tasmania, the West Coast, southern Tasmania, Nelson-Tasman, New England in New S
 Canterbury: all because their residence routes are selective, and Tasmania and Canterbury also
 because their rural rules leave no ordinary route to a cluster.
 
+Since 2026-12-03 the record above has moved, though the choice has not. The red team's findings
+lowered Uruguay's researched water score from 6 to 4 (crystalline hills with little groundwater)
+and raised northern Vermont's density from 3 to 4 (a lawful route through an Act 250 permit), which
+brings Vermont through the gate. Uruguay still comes first under six of the seven weightings, but
+when local hazards count as severity 4 it now sits at the edge of the top five rather than second
+(data/derived/sites.json, `protection_variant_ranks`). The rule's own backups are unchanged.
+
 ### Why these backups, and not the next on the list
 
 Run mechanically, the published choosing rule over this list would give the West Virginia

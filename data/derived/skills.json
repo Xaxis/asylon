@@ -1,14 +1,15 @@
 {
   "computed_by": "scripts/build-skills.ts",
   "model": "model/src/skills.ts",
-  "built": "2026-12-02",
+  "built": "2026-12-03",
   "region": {
     "id": "uy-sierras",
     "name": "Uruguay interior hills (Lavalleja)",
-    "rank": 2,
+    "rank": 3,
     "chosen_by": "choice.primary",
     "measured": [
       "well_depth_ft",
+      "well_yield_m3_h",
       "build_cost_region_factor",
       "woodlot_cords_per_acre_year"
     ],

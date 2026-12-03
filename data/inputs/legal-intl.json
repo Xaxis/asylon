@@ -220,6 +220,32 @@
     "date": "2026-11"
   },
   {
+    "id": "uy_housing_coop_min_members",
+    "value": 10,
+    "low": null,
+    "high": null,
+    "unit": "households",
+    "kind": "spec",
+    "note": "Ley 18.407 art. 127: housing co-operatives are those 'constituidas por un mínimo de diez socios' (formed by at least ten members), six where an existing home is subdivided. Art. 119(3): the two people who head a household and live in its home as a married or de facto couple are 'simultáneamente socios titulares' (both members), 'constituyendo a todos los efectos, una titularidad compartida' (making, for all purposes, one shared title). Whether a shared title counts once or twice toward the ten is not settled by the text, so the plan takes the cautious reading: ten households, each at the plan's people per household (floor_cohousing_persons_per_unit). If each partner counts, five couples just reach it, and any departure leaves the co-operative below it. data/entities.json holds the same minimum for the users' housing co-operative, and check:data keeps the two equal.",
+    "sources": [
+      "impo2008ley18407uy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "uy_art38_cession_share",
+    "value": 0.1,
+    "low": 0.08,
+    "high": null,
+    "unit": "fraction of the sector transformed",
+    "kind": "spec",
+    "note": "Ley 18.308 art. 38: in residential and other developments the land kept for open space, facilities and other public uses, beside the roads, 'no podrán ser inferiores al 10% (diez por ciento) del sector a intervenir' (may not be less than 10 percent of the sector), which the department may lower 'hasta el 8% (ocho por ciento)' (to 8 percent); the land is 'cedido de pleno derecho' (ceded outright) to the Intendencia. Low is the 8 percent a department may allow. It applies only if a cluster on the holding counts as a new urbanisation, which needs a Uruguayan urbanist's reading, so the plan shows its cost beside the totals, not in them.",
+    "sources": [
+      "impo2008ley18308uy"
+    ],
+    "date": "2026-12"
+  },
+  {
     "id": "uy_permanent_residence_fee_ui",
     "value": 557.3,
     "low": null,

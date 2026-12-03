@@ -1518,11 +1518,12 @@
     },
     "density_legal": {
       "score": 3,
-      "note": "DL 3516 lets rural land be divided freely into lots of at least 0.5 ha, certified by SAG, but the lots may not change use, and any arrangement (communities, condominiums, leases) that puts rural land to urban or residential use is fined 200% of the assessed value and is void (arts. 1 to 3) [@bcn1980dl3516chile] [@sag2026subdivisionchile]. LGUC art. 55 does allow housing for the owner and the farm's workers, and IFC-approved rural equipment or tourism [@bcn2026lgucchile]. So a village is lawful as a working farm that houses its workers, as separate 0.5 ha parcels, or through an IFC project; a dense residential cluster is not. Bills to regulate rural residential zones (Boletín 17006-01) and to require water rights at subdivision (18450-01) were pending as of 2026-11 [@bcn1980dl3516chile]; SAG reissued its certification procedure in July 2024 (Res. Ex. 4.788) [@sag2024res4788chile].",
+      "note": "DL 3516 lets rural land be divided freely into lots of at least 0.5 ha, certified by SAG, but the lots keep the ban on change of use, and anyone who puts rural land to urban or residential use 'aun bajo la forma de comunidades, condominios, arrendamientos' (even through communities, condominiums or leases) is fined 200% of the assessed value; such acts are void (arts. 1 to 3) [@bcn1980dl3516chile] [@sag2026subdivisionchile]. LGUC art. 55 allows outside the urban limits only buildings for farming and 'las viviendas del propietario del mismo y sus trabajadores' (the homes of its owner and workers), with social or state-subsidisable housing of up to 1,000 UF; rural land may be subdivided and urbanised only to add housing to an industry, equip a rural sector, open a resort or tourist camp, or build such housing, and the regional housing office must see that rural building does not create 'nuevos núcleos urbanos al margen de la Planificación urbana intercomunal' (new urban centres outside the intercommunal plan) [@bcn2026lgucchile]. A private owner may propose a change to a plan 'solamente mediante presentaciones formales realizadas en ejercicio del derecho de petición' (only by formal submissions under the right of petition) (art. 28 nonies) [@bcn2026lgucchile]. So a village is lawful as a working farm that houses its workers or as separate 0.5 ha parcels; a residential cluster of members has no route but a petition. Scored 3 on the written rubric, against Uruguay's 4, where the owner can ask for a programme that transforms the land (Ley 18.308 arts. 21 and 21-BIS) [@impo2008ley18308uy]. Bills to regulate rural residential zones (Boletín 17006-01) and to require water rights at subdivision (18450-01) were pending as of 2026-11 [@bcn1980dl3516chile]; SAG reissued its certification procedure in July 2024 (Res. Ex. 4.788) [@sag2024res4788chile].",
       "sources": [
         "bcn1980dl3516chile",
         "sag2026subdivisionchile",
         "bcn2026lgucchile",
+        "impo2008ley18308uy",
         "sag2024res4788chile"
       ]
     },
@@ -1728,11 +1729,12 @@
     },
     "density_legal": {
       "score": 3,
-      "note": "DL 3516 lets rural land be divided freely into lots of at least 0.5 ha, certified by SAG, but the lots may not change use, and any arrangement (communities, condominiums, leases) that puts rural land to urban or residential use is fined 200% of the assessed value and is void (arts. 1 to 3) [@bcn1980dl3516chile] [@sag2026subdivisionchile]. LGUC art. 55 does allow housing for the owner and the farm's workers, and IFC-approved rural equipment or tourism [@bcn2026lgucchile]. So a village is lawful as a working farm that houses its workers, as separate 0.5 ha parcels, or through an IFC project; a dense residential cluster is not. Bills to regulate rural residential zones (Boletín 17006-01) and to require water rights at subdivision (18450-01) were pending as of 2026-11 [@bcn1980dl3516chile]; SAG reissued its certification procedure in July 2024 (Res. Ex. 4.788) [@sag2024res4788chile].",
+      "note": "DL 3516 lets rural land be divided freely into lots of at least 0.5 ha, certified by SAG, but the lots keep the ban on change of use, and anyone who puts rural land to urban or residential use 'aun bajo la forma de comunidades, condominios, arrendamientos' (even through communities, condominiums or leases) is fined 200% of the assessed value; such acts are void (arts. 1 to 3) [@bcn1980dl3516chile] [@sag2026subdivisionchile]. LGUC art. 55 allows outside the urban limits only buildings for farming and 'las viviendas del propietario del mismo y sus trabajadores' (the homes of its owner and workers), with social or state-subsidisable housing of up to 1,000 UF; rural land may be subdivided and urbanised only to add housing to an industry, equip a rural sector, open a resort or tourist camp, or build such housing, and the regional housing office must see that rural building does not create 'nuevos núcleos urbanos al margen de la Planificación urbana intercomunal' (new urban centres outside the intercommunal plan) [@bcn2026lgucchile]. A private owner may propose a change to a plan 'solamente mediante presentaciones formales realizadas en ejercicio del derecho de petición' (only by formal submissions under the right of petition) (art. 28 nonies) [@bcn2026lgucchile]. So a village is lawful as a working farm that houses its workers or as separate 0.5 ha parcels; a residential cluster of members has no route but a petition. Scored 3 on the written rubric, against Uruguay's 4, where the owner can ask for a programme that transforms the land (Ley 18.308 arts. 21 and 21-BIS) [@impo2008ley18308uy]. Bills to regulate rural residential zones (Boletín 17006-01) and to require water rights at subdivision (18450-01) were pending as of 2026-11 [@bcn1980dl3516chile]; SAG reissued its certification procedure in July 2024 (Res. Ex. 4.788) [@sag2024res4788chile].",
       "sources": [
         "bcn1980dl3516chile",
         "sag2026subdivisionchile",
         "bcn2026lgucchile",
+        "impo2008ley18308uy",
         "sag2024res4788chile"
       ]
     },
@@ -2145,16 +2147,22 @@
     "seismic_note": "Uruguay is intraplate with a low probability of significant earthquakes, according to the Observatorio Geofísico del Uruguay [@ogu2022raspberryshakeuy]; a small earthquake near Atlántida (Canelones) on 2023-07-12 was felt.",
     "volcanic_note": "No volcanoes in Uruguay; no official statement on volcanic hazard was found. Distances to Andean volcanoes are computed by scripts.",
     "water": {
-      "score": 6,
-      "note": "Lavalleja's Sierras de Minas hold the headwaters of the Santa Lucía, which supplies about 60% of Uruguayans (Wikipedia, uncited there) [@wikipedia2026riosantaluciauy]. The 2020 to 2023 meteorological drought lasted 28 of 45 months [@inumet2024finsequiauy] and forced a metropolitan water emergency from 2023-06-19 to 2023-08-23 [@impo2023dec177emergenciahidricauy] [@impo2023dec253finemergenciauy]. As of 2026-11 reservoirs are full but the Santa Lucía basin has been in deficit for over a year [@sinae2026situacionhidricanovuy]. Listings show springs, arroyos and wells of 10,000 L/h [@gallito2026villaserrana39hauy] [@gallito2026ruta12km306uy].",
+      "score": 4,
+      "note": "Rescored from 6 to 4 on 2026-12-03 on the rubric (10 abundant, reliable year-round surface and groundwater; 1 scarce or drought-prone), because the earlier note left out the rock under the hills; annual rain is scored in the criterion's other half. Uruguay's hydrogeological map finds 'Acuíferos prácticamente ausentes' (aquifers practically absent) in the Sierra de Animas, Sierra de los Ríos, Sierra Ballena and Lavalleja-Rocha units, and wells there 'no sobrepasan, generalmente, los 50 m' (generally go no deeper than 50 m), since deeper down there are no water-bearing fractures [@dinamige1986cartahidrouy]. OSE's wells in crystalline rock are 35% of its wells and give 19% of its groundwater [@ose2026aguasubterraneauy]. At Villa Serrana the department found 'productividad extremadamente baja del acuífero' (extremely low productivity of the aquifer), and OSE's wells there gave 'muy escaso caudal' (very little flow), so no drinking water network is viable [@idl2020villaserranauy]. Dinagua permits Lavalleja's wells a median 3.5 m3/h, with 26 of 181 under 1 m3/h, and its registers record no dry holes [@dinagua2026pozosgs]; the plan counts its wells from that median. The hills hold the headwaters of the Santa Lucía, which supplies about 60% of Uruguayans (Wikipedia, uncited there) [@wikipedia2026riosantaluciauy], and listings show springs, arroyos and wells of 10,000 L/h [@gallito2026villaserrana39hauy] [@gallito2026ruta12km306uy]. The 2020 to 2023 meteorological drought lasted 28 of 45 months [@inumet2024finsequiauy] and forced a metropolitan water emergency from 2023-06-19 to 2023-08-23 [@impo2023dec177emergenciahidricauy] [@impo2023dec253finemergenciauy]; at INIA Las Brujas, about 106 km away, the driest 12 months on record ended February 2023 at 479 mm, 40% of the station's mean [@inia2026lasbrujas]. As of 2026-11 reservoirs are full but the Santa Lucía basin has been in deficit for over a year [@sinae2026situacionhidricanovuy]. The rain half scores the average year, not such a dry one: NASA POWER's yearly series, the one record that reaches every region, puts 2023 at this point at 386 mm against 904 at Las Brujas, so it is not used for a dry year anywhere [@nasa2026powermonthlyminas] [@inia2026lasbrujas]. A parcel's own pumping test settles the water of the land itself.",
       "sources": [
+        "dinamige1986cartahidrouy",
+        "ose2026aguasubterraneauy",
+        "idl2020villaserranauy",
+        "dinagua2026pozosgs",
         "wikipedia2026riosantaluciauy",
+        "gallito2026villaserrana39hauy",
+        "gallito2026ruta12km306uy",
         "inumet2024finsequiauy",
         "impo2023dec177emergenciahidricauy",
         "impo2023dec253finemergenciauy",
+        "inia2026lasbrujas",
         "sinae2026situacionhidricanovuy",
-        "gallito2026villaserrana39hauy",
-        "gallito2026ruta12km306uy"
+        "nasa2026powermonthlyminas"
       ]
     },
     "water_rights": {
@@ -2192,7 +2200,7 @@
     },
     "density_legal": {
       "score": 4,
-      "note": "Ley 18.308 excludes rural land from urbanisation and residential subdivision (art. 31) and bars rural buildings that need urban infrastructure, while the producer's house, staff housing and farm buildings are allowed (art. 39) [@impo2008ley18308uy]. Rural lots under 5 ha are prohibited in Lavalleja (3 ha in Maldonado) [@impo1946ley10723uy]; in Lavalleja's protection zones the minimum is 10 ha on natural land [@lavalleja2023dec3854]. Rural land can be recategorised only to form a new centro poblado (arts. 17 to 20) [@lavalleja2019directricesdec3571]. A clustered village would need a recategorisation to suburban, where density is capped (4 dwellings per 10,000 m2) [@lavalleja2023dec3854], or a departmental plan.",
+      "note": "Ley 18.308 excludes rural land from urbanisation and residential subdivision (art. 31) and bars rural buildings that need urban infrastructure, while the producer's house, staff housing and farm buildings are allowed (art. 39) [@impo2008ley18308uy]. Rural lots under 5 ha are prohibited in Lavalleja (3 ha in Maldonado) [@impo1946ley10723uy]; in Lavalleja's protection zones the minimum is 10 ha on natural land [@lavalleja2023dec3854]. Rural land can be recategorised only to form a new centro poblado (arts. 17 to 20) [@lavalleja2019directricesdec3571]. A clustered village would need a recategorisation to suburban, where density is capped (4 dwellings per 10,000 m2) [@lavalleja2023dec3854], or a departmental plan. The route is a Programa de Actuación Integrada, which the Intendencia may authorise 'de oficio o a instancia de parte' (on its own motion or at a party's request) (art. 21) [@impo2008ley18308uy]. Since Ley 20.212 (2023), art. 21-BIS makes one on rural land without the attribute of potentially transformable a PAI Complementario, for which 'la transformación del suelo deberá ser declarada de interés departamental' (the transformation of the land must be declared of departmental interest) and which 'deberá cumplir con la totalidad de los procedimientos e instancias de participación previstas en esta ley' (must go through every procedure and public participation step in the law) [@impo2008ley18308uy]. Art. 38 then asks of the transformed sector at least 10% of its land, or 8% if the department allows, 'cedidos de pleno derecho a la Intendencia' (ceded outright to the Intendencia) beside the roads, and of new urbanisations that they 'ejecuten a su costo, la red vial y la conexión a la red vial general' (build at their own cost the roads and their link to the public network) with the services of art. 32 a): drinking water networks, stormwater drains, paved roads, sewage, electricity and street lighting, or guarantee their value [@impo2008ley18308uy]. The plan prices the cession beside its totals and lists the services it does not count; whether art. 38 reaches a cluster on one title is open. Scored 4 on the written rubric: a route the owner can start leads to a cluster, but only through the department's discretionary declaration, which Chile's rules do not offer a private owner.",
       "sources": [
         "impo2008ley18308uy",
         "impo1946ley10723uy",
@@ -2271,7 +2279,8 @@
     "weaknesses": [
       "Shallow, drought-prone sierra soils; good soil only in valleys",
       "Recurring droughts (2020 to 2023) and Santa Lucía basin deficit in 2026",
-      "Rural land is barred from residential subdivision; a cluster needs recategorisation",
+      "Little groundwater in the crystalline hills: each well is sited by a geologist and proved by a pumping test",
+      "Rural land is barred from residential subdivision; a cluster needs recategorisation, and once transformed may owe land and urban services",
       "No small hydro scheme found in Uruguay to learn from",
       "National homicide rate about 10 per 100,000, higher than Argentina's"
     ],

@@ -1157,6 +1157,45 @@
     "date": "2026-12"
   },
   {
+    "id": "well_yield_m3_h",
+    "value": null,
+    "low": null,
+    "high": null,
+    "unit": "m3/h",
+    "kind": "measured",
+    "note": "What a working well gives depends on the rock under each parcel, so there is no general figure. A region's measured yield stands in where the research has one (the Lavalleja hills, from Dinagua's register of permitted wells); elsewhere the plan counts one well and lists the wells a busiest day may need beyond it as unpriced, until the parcel's own pumping test says. Left null.",
+    "sources": [
+      "dinagua2026pozosgs"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "well_yield_m3_h_uy_sierras",
+    "value": 3.5,
+    "low": 1.4,
+    "high": 5,
+    "unit": "m3/h",
+    "kind": "measured",
+    "note": "The flow Dinagua permits a well to pump ('Caudal (m3/h)') across the 181 permitted wells (tipo POZO) in its register for Lavalleja department, read 2026-12-03: median 3.5 m3/h; low and high are the quartiles, 1.4 and 5.0 (the 46th and 136th of the 181 in order; 1.35 if the lower quartile is taken midway between the 45th and 46th). 26 of the 181 are permitted under 1 m3/h, 20 of them 0.5 m3/h or less. The 45 wells permitted for human consumption have a median of 1.7 m3/h; the 186 wells declared to the works inventory report a median pump capacity of 2.0 m3/h. The register records wells that worked, never dry holes, and the department's query leaves out the Maldonado side of the Aiguá area. A permit is a ceiling set from the well's test, so it is the nearest public figure to what a well yields. The plan uses it for the Lavalleja hills unless the parcel's own pumping test is given.",
+    "sources": [
+      "dinagua2026pozosgs"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "well_pumping_hours_per_day",
+    "value": 8,
+    "low": null,
+    "high": null,
+    "unit": "hours/day",
+    "kind": "design",
+    "note": "The hours a day the plan pumps each well on the busiest day. A design choice, set at the hours a permitted well in Lavalleja is typically allowed: the median across the 181 permitted wells in Dinagua's register ('Horas/Día', read 2026-12-03) is 8, with quartiles of 5 and 12. The wells are counted from it: the busiest day's water over these hours is the yield the wells must give together, so pumping longer would need fewer wells, and a well permitted for fewer hours would need more.",
+    "sources": [
+      "dinagua2026pozosgs"
+    ],
+    "date": "2026-12"
+  },
+  {
     "id": "well_casing_steel_usd_per_ft",
     "value": 81.5,
     "low": 33,

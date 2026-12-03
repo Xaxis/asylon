@@ -38,8 +38,8 @@
  * all (title insurance, legal costs outside the United States) are listed there too, so a reader
  * sees exactly what the totals leave out, and a filled input moves its cost into them.
  *
- * Regional inputs. Some inputs are measured for one region only (the depth and casing of its
- * domestic wells, its building prices against the national base, the smallest home site its law
+ * Regional inputs. Some inputs are measured for one region only (the depth, casing and yield of
+ * its domestic wells, its building prices against the national base, the smallest home site its law
  * allows a septic system). A climate carries those in `regional`, under the general input's id, and they
  * stand in for it in that region's plan, ranges included.
  */
@@ -109,6 +109,7 @@ export interface SiteClimate {
 export const REGIONAL_INPUTS = [
   "well_depth_ft",
   "well_casing_ft",
+  "well_yield_m3_h",
   "build_cost_region_factor",
   "woodlot_cords_per_acre_year",
   "septic_site_acres_min",
@@ -225,6 +226,17 @@ export interface Unpriced {
   what: string;
   why: string;
 }
+/**
+ * A cost the plan can price that applies only if a condition holds, which the research cannot yet
+ * settle: shown beside the totals, never in them.
+ */
+export interface Conditional {
+  system: System;
+  what: string;
+  /** The condition, in words. */
+  if: string;
+  usd: Range;
+}
 export interface Plan {
   people: number;
   diet: Diet;
@@ -246,6 +258,7 @@ export interface Plan {
   drivers: { id: string; swing_usd: number; direction: "low raises" | "high raises" }[]; // top 10 inputs by their swing on total capex
   inputs_used: string[];
   unpriced: Unpriced[];
+  conditional: Conditional[];
 }
 
 // Unit definitions, not model numbers.
@@ -259,6 +272,9 @@ const FT2_PER_ACRE = 43560;
 const FT_PER_M = 3.280839895;
 const L_PER_GAL = 3.785411784;
 const SHORT_TON_PER_T = 1.102311311;
+
+/** A figure written into a note, to one decimal place. */
+const oneDecimal = (x: number): string => String(Math.round(x * 10) / 10);
 
 /** The land trust and the cooperative (research/legal-governance.md): a structure, not a measurement. */
 const LEGAL_ENTITIES = 2;
@@ -440,6 +456,8 @@ interface Q {
   label: string;
   unit: string;
   value: number;
+  /** The least the quantity can be, whatever the inputs' swings (a village on wells has one). */
+  least?: number;
 }
 interface Part {
   quantities: Q[];
@@ -452,13 +470,15 @@ interface Core {
   parts: Record<System, Part>;
   land: Record<LandKey, number>;
   unpriced: Unpriced[];
+  conditional: (Omit<Conditional, "usd"> & { usd: number })[];
 }
 
-const q = (id: string, label: string, unit: string, value: number): Q => ({
+const q = (id: string, label: string, unit: string, value: number, least?: number): Q => ({
   id,
   label,
   unit,
   value,
+  ...(least === undefined ? {} : { least }),
 });
 const sum = (xs: number[]) => xs.reduce((s, x) => s + x, 0);
 
@@ -693,6 +713,7 @@ function sanitationPart(
 function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   const N = o.people;
   const unpriced: Unpriced[] = [];
+  const conditional: Core["conditional"] = [];
 
   // Shelter --------------------------------------------------------------------------------------
   // Private floor scales with people. Each shared room has a per-person size and a fixed minimum,
@@ -915,9 +936,23 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       casingM = ft === null ? null : Math.min(wellDepthM, ft / FT_PER_M);
     }
   }
+  // How many wells the busiest day needs: together they must give its water in the hours the plan
+  // pumps a day, each at what a working well yields in the region. Where no yield is measured, one
+  // well is counted and any more are listed as unpriced until the parcel's pumping test says.
+  const peakLd = domesticLd + livestockLd + gardenPeakLd;
+  const pumpHours = o.water_source === "well" ? get("well_pumping_hours_per_day") : 0;
+  const yieldNeededM3h = pumpHours > 0 ? peakLd / 1000 / pumpHours : 0;
+  const wellYieldM3h = o.water_source === "well" ? maybe("well_yield_m3_h") : null;
+  const wells =
+    o.water_source !== "well"
+      ? 0
+      : wellYieldM3h === null || wellYieldM3h <= 0
+        ? 1
+        : Math.max(1, Math.ceil(yieldNeededM3h / wellYieldM3h));
   const wellUsd =
-    (wellDepthM === null ? 0 : wellDepthM * get("well_drilled_usd_per_m")) +
-    (casingM === null ? 0 : casingM * FT_PER_M * get("well_casing_steel_usd_per_ft"));
+    wells *
+    ((wellDepthM === null ? 0 : wellDepthM * get("well_drilled_usd_per_m")) +
+      (casingM === null ? 0 : casingM * FT_PER_M * get("well_casing_steel_usd_per_ft")));
   // The water line: a branch to each home as long as the spacing between homes, which is a home's
   // width (a square of its private floor) plus the inner fire zone kept lean around each. The
   // contracted price includes the trench; members laying their own pay for the pipe.
@@ -927,10 +962,11 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     o.builder === "owner"
       ? lineM * get("pipe_hdpe_1_5in_usd_per_m")
       : lineM * FT_PER_M * get("water_line_installed_usd_per_ft");
-  // Solar well pumps, on their own panels, enough to lift the busiest summer day's water.
+  // Solar well pumps, on their own panels, enough to lift the busiest summer day's water, and at
+  // least one in every well.
   const solarPumps =
     o.water_source === "well"
-      ? Math.ceil((domesticLd + livestockLd + gardenPeakLd) / get("pump_solar_kit_l_per_day"))
+      ? Math.max(wells, Math.ceil(peakLd / get("pump_solar_kit_l_per_day")))
       : 0;
   // From 25 people or 15 homes on a shared supply, whichever comes first, United States law makes it
   // a public water system: a certified operator, the state's monitoring, and chlorine disinfection
@@ -972,6 +1008,20 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       q("roof_needed_m2", "Roof a rain-only supply would need", "m2", roofNeededM2),
       q("roof_m2", "Roof on the village's buildings (one storey)", "m2", floorM2),
       q("water_line_m", "Water line to the homes", "m", lineM),
+      ...(o.water_source === "well"
+        ? [
+            q(
+              "well_yield_needed_m3_h",
+              `Yield the wells must give together, pumping ${pumpHours} hours a day`,
+              "m3/h",
+              yieldNeededM3h,
+            ),
+            ...(wellYieldM3h === null
+              ? []
+              : [q("well_yield_m3_h", "What a median well here yields", "m3/h", wellYieldM3h)]),
+            q("wells", "Wells", "wells", wells, 1),
+          ]
+        : []),
       ...(wellDepthM === null ? [] : [q("well_depth_m", "Well depth", "m", wellDepthM)]),
       ...(casingM === null ? [] : [q("well_casing_m", "Well casing", "m", casingM)]),
       ...(solarPumps > 0 ? [q("solar_pumps", "Solar well pumps", "pumps", solarPumps)] : []),
@@ -990,10 +1040,17 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       (usPublicSystem ? get("pws_operator_usd_per_year") + get("pws_sampling_usd_per_year") : 0) +
       uyWaterTestsUsd,
     note:
-      `${o.water_source === "well" ? "A well with a solar pump and a hand pump, a week of treated storage" : "Roof rain only, storing the dry season"} ` +
+      `${o.water_source === "well" ? `${wells === 1 ? "A well" : `${wells} wells`} with solar pumps and a hand pump, a week of treated storage` : "Roof rain only, storing the dry season"} ` +
       `and a separate fire reserve, treated by slow sand filtration then ${usPublicSystem ? "chlorine, with UV as backup, as a public water system with a certified operator" : chlorinated ? "UV, with a chlorine residual carried to every tap" : "UV"}, ` +
       "piped to every home, with a ceramic filter in each as backup" +
-      (uyWaterTestsUsd > 0 ? ", and tested at OSE's laboratory every month." : "."),
+      (uyWaterTestsUsd > 0 ? ", and tested at OSE's laboratory every month." : ".") +
+      (o.water_source !== "well"
+        ? ""
+        : wellYieldM3h === null
+          ? ` One well is counted: it gives the busiest day only if the parcel's pumping test shows ${oneDecimal(yieldNeededM3h)} m3/h over ${pumpHours} hours a day.`
+          : wells > 1
+            ? ` The busiest day needs ${oneDecimal(yieldNeededM3h)} m3/h over ${pumpHours} hours a day, more than a median well here gives (${oneDecimal(wellYieldM3h)} m3/h), so ${wells} are drilled; one would do only if the parcel's pumping test shows ${oneDecimal(yieldNeededM3h)} m3/h.`
+            : ` One median well here (${oneDecimal(wellYieldM3h)} m3/h) gives the busiest day's ${oneDecimal(yieldNeededM3h)} m3/h over ${pumpHours} hours a day; a parcel whose pumping test shows less than that needs a second.`),
   };
   if (lawOf(c) === "UY")
     unpriced.push({
@@ -1012,6 +1069,12 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       system: "water",
       what: "Engineered plans for the state's approval of the water system",
       why: "The state must approve a public water system's plans, drawn by an engineer, before it is built (Missouri's rule); no source we could open prices that engineering.",
+    });
+  if (o.water_source === "well" && wellYieldM3h === null)
+    unpriced.push({
+      system: "water",
+      what: "Any wells beyond the first",
+      why: "This region has no measured well yields: one well is counted, and the busiest day needs more if the parcel's pumping test shows less than the yield the plan states.",
     });
   if (o.water_source === "well" && wellDepthM === null)
     unpriced.push({
@@ -1566,6 +1629,36 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       what: "Property tax",
       why: "Without a land price there is no value to tax.",
     });
+  // Ley 18.308 art. 38: if the home cluster counts as a new urbanisation once its ground is
+  // recategorised, at least a share of the sector is ceded outright to the Intendencia, beside the
+  // roads, and the urbanisation builds its own roads and urban services. The sector is taken as the
+  // ground the buildings stand on, and the village buys that much more land to keep it. Whether the
+  // article reaches a cluster on one title waits on a planning reading, so the cost stands beside
+  // the totals.
+  if (lawOf(c) === "UY") {
+    const share = get("uy_art38_cession_share");
+    const cededAcres = (builtAcres * share) / (1 - share);
+    landQs.push(
+      q(
+        "art38_ceded_acres",
+        "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
+        "acres",
+        cededAcres,
+      ),
+    );
+    if (landPrice !== null)
+      conditional.push({
+        system: "land",
+        what: "The ground ceded to the Intendencia, bought again at the land price",
+        if: "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which cedes at least a tenth of the sector (the department may allow 8 percent), here taken as the ground the buildings stand on; a wider sector cedes more.",
+        usd: cededAcres * landPrice,
+      });
+    unpriced.push({
+      system: "land",
+      what: "The urban services art. 38 would have the village build, if it applies",
+      why: "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay.",
+    });
+  }
   unpriced.push({
     system: "land",
     what: "Title insurance and closing costs",
@@ -1587,6 +1680,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   let legalYearUsd = 0;
   let entities = LEGAL_ENTITIES;
   let entitiesLabel = "Land trust and cooperative";
+  const uyLegalQs: Q[] = [];
   let legalNote =
     "A land trust that holds the land and a cooperative that holds the homes, bound by the charter (research/legal-governance.md): formed by an attorney, kept in good standing each year with filings, tax returns and liability cover, and an escrow agent holding the founding capital until the land closes.";
   const attorneyHours = law === "US" ? get("legal_formation_attorney_hours") : 0;
@@ -1611,8 +1705,30 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     legalYearUsd = get("uy_coop_annual_uyu") / uyuPerUsd;
     entities = 1;
     entitiesLabel = "Agrarian co-operative";
+    // The housing co-operative that would hold the homes needs at least ten members (Ley 18.407
+    // art. 127), and a couple who head a household hold one shared title (art. 119): read
+    // cautiously, ten households, which a small village may not yet have.
+    const coopMin = get("uy_housing_coop_min_members");
+    const coopShort = Math.max(0, coopMin - households);
+    uyLegalQs.push(
+      q(
+        "housing_coop_min_households",
+        "Households a housing co-operative needs to form, a couple's shared title counted once",
+        "households",
+        coopMin,
+      ),
+      q(
+        "housing_coop_short_households",
+        "Households still to come before it can",
+        "households",
+        coopShort,
+      ),
+    );
     legalNote =
-      "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes.";
+      "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes. " +
+      (coopShort > 0
+        ? `The homes' housing co-operative needs at least ${coopMin} member households and this village has ${households}, so until ${coopShort} more join, the homes stay with the agrarian co-operative as the farm housing the law allows.`
+        : `With ${households} households the village has the ${coopMin} a housing co-operative needs, even if a couple's shared title counts once.`);
     if (lawyerUyu === null)
       unpriced.push({
         system: "legal",
@@ -1622,7 +1738,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     unpriced.push({
       system: "legal",
       what: "The housing co-operative for the homes, once part of the land is rezoned",
-      why: "It is formed only if part of the land is rezoned suburban, which may take years or never come; the research priced only the agrarian co-operative.",
+      why: `It is formed only if part of the land is rezoned suburban, which may take years or never come, and only with at least ${coopMin} member households (Ley 18.407 art. 127, a couple's shared title counted once)${coopShort > 0 ? `, ${coopShort} more than this village has` : ""}; the research priced only the agrarian co-operative.`,
     });
   } else if (law === "NZ") {
     // A co-operative company owns the holding: incorporated and registered with the Companies
@@ -1675,6 +1791,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     legalQs.push(q("attorney_hours", "Attorney hours to form them", "hours", attorneyHours));
   if (landPrice !== null)
     legalQs.push(q("escrow_held_usd", "Founding capital held in escrow", "USD", purchaseUsd));
+  legalQs.push(...uyLegalQs);
   const legal: Part = {
     quantities: legalQs,
     capex: formationUsd + escrowUsd,
@@ -1765,6 +1882,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       total_acres: totalAcres,
     },
     unpriced,
+    conditional,
   };
 }
 
@@ -1812,6 +1930,7 @@ function flatten(core: Core): Map<string, number> {
     opex += p.opex;
   }
   for (const [k, v] of Object.entries(core.land)) out.set(`land.${k}`, v);
+  for (const x of core.conditional) out.set(`conditional.${x.what}`, x.usd);
   out.set("total.capex", capex);
   out.set("total.opex", opex);
   return out;
@@ -1885,6 +2004,9 @@ export function plan(general: InputMap, climate: SiteClimate, opts: PlanOptions)
     };
   };
   const inputsOf = (k: string) => [...(movedBy.get(k) ?? [])].sort();
+  // Root-sum-square swings know nothing of a count's floor; a quantity that has one keeps it.
+  const atLeast = (r: Range, least: number | undefined): Range =>
+    least === undefined ? r : { ...r, low: Math.max(least, r.low) };
 
   return {
     people: o.people,
@@ -1897,7 +2019,7 @@ export function plan(general: InputMap, climate: SiteClimate, opts: PlanOptions)
         quantities: p.quantities.map((x) => ({
           id: x.id,
           label: x.label,
-          value: range(`${s}.q.${x.id}`),
+          value: atLeast(range(`${s}.q.${x.id}`), x.least),
           unit: x.unit,
           inputs: inputsOf(`${s}.q.${x.id}`),
         })),
@@ -1922,6 +2044,12 @@ export function plan(general: InputMap, climate: SiteClimate, opts: PlanOptions)
     drivers: drivers.sort((a, b) => b.swing_usd - a.swing_usd).slice(0, 10),
     inputs_used: [...used].sort(),
     unpriced: central.unpriced,
+    conditional: central.conditional.map((x) => ({
+      system: x.system,
+      what: x.what,
+      if: x.if,
+      usd: range(`conditional.${x.what}`),
+    })),
   };
 }
 
