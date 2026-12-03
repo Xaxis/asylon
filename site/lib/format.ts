@@ -6,3 +6,12 @@ export const usd = (n: number) => {
   if (n >= 1e3) return `$${(n / 1e3).toFixed(1)}k`;
   return `$${Math.round(n).toLocaleString("en-US")}`;
 };
+
+/** An ISO day (YYYY-MM-DD) as "3 December 2026", the same in every time zone. */
+export const longDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });

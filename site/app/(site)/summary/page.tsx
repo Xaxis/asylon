@@ -5,8 +5,10 @@ import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { SettingsNotice } from "@/components/SettingsNotice";
 import { choice, headline } from "@/lib/choice";
-import { usd } from "@/lib/format";
+import { longDate, usd } from "@/lib/format";
 import { householdTotal, moneyPath, scf } from "@/lib/money";
+import { parcelChecklist } from "@/lib/parcel";
+import { parcelCandidates } from "@/lib/parcel-candidates";
 import { roadmap } from "@/lib/roadmap";
 import { CIRCLE } from "@/lib/settings";
 import { inSentence, listText, numberWord } from "@/lib/text";
@@ -31,6 +33,8 @@ export default async function SummaryPage() {
   const [primary, ...backups] = c.regions;
   if (!primary) throw new Error("data/site-choice.json names no primary region");
   const w = primary.writeUp;
+  const checklist = parcelChecklist(c);
+  const farms = checklist ? parcelCandidates(c, checklist.grown) : null;
   const firstAgainst = w?.against[0];
   const acres = primary.land ? Math.round(primary.land.plant.value).toLocaleString("en-US") : null;
   const m = moneyPath();
@@ -235,6 +239,25 @@ export default async function SummaryPage() {
                     <li key={step}>{step}</li>
                   ))}
                 </ol>
+                {farms ? (
+                  <>
+                    <p>Of the farms for sale on {longDate(farms.asOf)}, the two to visit first:</p>
+                    <ul>
+                      {[farms.target, farms.runnerUp].map((f) => (
+                        <li key={f.id}>
+                          <Link href={`/location/parcel#farm-${f.id}`}>{f.row.c.name}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <p>
+                      {farms.summary.text}
+                      <Cites keys={farms.summary.sources} />{" "}
+                      <Link href="/location/parcel#farms">
+                        The farms, measured, and what a visit checks
+                      </Link>
+                    </p>
+                  </>
+                ) : null}
               </>
             ) : (
               <p>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Cites } from "@/components/Cites";
 import { TableScroll } from "@/components/TableScroll";
 import type { CandidateRow, Candidates, Measured } from "@/lib/farms";
+import { longDate } from "@/lib/format";
 import { parcelValue } from "@/lib/parcel-format";
 import { inSentence, listText } from "@/lib/text";
 import styles from "./ParcelFarms.module.css";
@@ -10,14 +11,6 @@ import styles from "./ParcelFarms.module.css";
 const n0 = (n: number) => Math.round(n).toLocaleString("en-US");
 const n1 = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
 const usd = (n: number) => `USD ${n0(n)}`;
-const DATE = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-
 /** What MTOP's road network records of the road nearest a farm, in words. */
 const SEEN: Record<string, string> = {
   "SE VE CALZADA": "a built road shows on the imagery",
@@ -375,11 +368,11 @@ export function ParcelFarms({
         <Cites keys={f.search.sources} />
       </p>
       <p className="note">
-        Listings change by the week: these were read on {DATE(f.asOf)}, and a farm may since have
-        sold, changed its price or gone. Where a listing gives no padrón, the farm is known only to
-        lie near a place, and the ground, soil and distances are for the land around it. Nothing
-        here has been seen on the ground. How the farms were found and measured, and why these two,
-        is in <Link href={f.researchHref}>the parcel research</Link>.
+        Listings change by the week: these were read on {longDate(f.asOf)}, and a farm may since
+        have sold, changed its price or gone. Where a listing gives no padrón, the farm is known
+        only to lie near a place, and the ground, soil and distances are for the land around it.
+        Nothing here has been seen on the ground. How the farms were found and measured, and why
+        these two, is in <Link href={f.researchHref}>the parcel research</Link>.
       </p>
       <p className={styles.summary}>
         {f.summary.text}
