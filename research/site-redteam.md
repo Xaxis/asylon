@@ -3,7 +3,8 @@
 An independent attempt to break the site ranking. It assumes the ranking is wrong and looks for
 where. It covers the three regions ranked first under the default weights (the West Coast of New
 Zealand, Northwest Tasmania and Southern Tasmania), the best-placed United States region (the
-Missouri Ozarks), and the method. Everything is as of 2026-11-30 unless dated otherwise.
+Missouri Ozarks), and the method. Everything is as of 2026-11-30 unless dated otherwise. A later
+section, dated 2026-12-03, tests the primary chosen since then, Uruguay's Lavalleja hills.
 
 How it was tested: the ranking in `data/derived/sites.json` was reproduced exactly from each
 region's recorded facts with the model's own functions (`criterionScores`, `fillGaps`,
@@ -11,8 +12,9 @@ region's recorded facts with the model's own functions (`criterionScores`, `fill
 code was changed. Facts that carry weight were checked against primary sources; where a source
 could not be opened, this document says so and names the region file it relies on instead.
 
-**Read the numbers below as a record.** Every score, rank and weight in this document is the ranking
-as the red team found it on 2026-11-30, before the changes it led to. Because of it, the method
+**Read the numbers below as a record.** Every score, rank and weight in the 2026-11-30 review (from
+its Verdict to the end of the method, and code and data issues 1 to 6) is the ranking as the red
+team found it on 2026-11-30, before the changes it led to. Because of it, the method
 changed the same day: a threat with no probability is now a stated assumption with its own variants
 rather than a hidden weight; a local hazard is weighed as local; a legal barrier caps practicality
 instead of being averaged away; people nearby are counted from the GHS-POP 1 km population grid
@@ -38,6 +40,355 @@ meant to be as safe as practical. It recommends choosing by protection among the
 founding household can lawfully reach, which makes Uruguay's Lavalleja hills the primary, New
 Zealand's West Coast the backup for households that qualify there, and the Ozarks the fallback if
 Uruguay's law fails. It changed no ranking, weight or role: the choice is the owner's.
+
+**2026-12-03, the primary tested.** Since 2026-12-01 the published choice is Uruguay's Lavalleja
+hills, with the West Coast and the Ozarks as backups (`data/decisions/backups.json`). The next
+section tests that choice the same way, assuming it is wrong. The sections after it are the
+2026-11-30 review, kept as a record.
+
+## The 2026-12 primary: Uruguay, Lavalleja hills
+
+Tested 2026-12-03. The protection rule (`chooseSites` in `model/src/choose.ts`) keeps the regions
+whose residency and land access scores reach 6 and whose "a village is legal here" score reaches 4
+(`REACH_FLOORS`), ranks them on resilience under seven weightings (as published, severity step 3,
+severity step 30, unknown odds at 1% and at 5%, local hazards as severity 4, equal weights) and
+takes the region most often in the top five. Of 52 regions, 21 pass: Uruguay's Lavalleja hills,
+Portugal's Centro and 19 of the 22 US regions. Uruguay is first under six weightings and second
+under local hazards, where northern Maine leads. Its resilience is 6.33, against 5.80 for the West
+Virginia highlands in second place. The rule's own backups are the West Virginia highlands and
+Portugal's Centro.
+
+How it was tested: the published ranks were reproduced exactly from `data/derived/sites.json` with
+the model's own `chooseUnder` and `axisScore`, then rerun one assumption at a time (the script is
+below). Water needs are the plan's (`data/derived/plan.json`, plant diet). The law was read in
+IMPO's consolidated texts and Lavalleja's departmental directives, groundwater in Dinagua's public
+well registers, and rain in INIA's daily station records. No repository data or code was changed.
+
+### Verdict
+
+Uruguay stays the rule's choice under every single change to the weights I tried and under every
+single downgrade of its own scores that the evidence supports, so it remains a defensible primary
+for a village chosen by protection. But its place rests on a legal score that sits exactly on the
+rule's floor and on national rather than local advantages, and the two things most likely to stop a
+village there, groundwater in crystalline rock and a planning route that needs the Intendencia to
+declare the project of departmental interest, can only be settled on a named parcel before it is
+bought.
+
+- **The legal floor decides the choice, and Uruguay stands on it.** Raise the floor to 5, or score
+  Uruguay 3 as Chile's Los Lagos is scored, and the rule picks West Virginia. Since 2023 the law has
+  made Uruguay's route harder than its score's note records.
+- **Groundwater sets the village's size.** At 30 people a well of about 1 m3/h serves. At 100 the
+  busiest day needs about what the median permitted well in Lavalleja may pump in a day, and the
+  model has no way to see it.
+- **The housing co-operative cannot form at ten people** if a couple's shared title counts once, as
+  the project's own legal research reads it.
+- **The protection case mostly holds,** with two limits to state plainly: Uruguay's food in a
+  nuclear winter is safe in the model only if trade stops, and its land border with Brazil did not
+  close in 2020.
+
+### The case against
+
+**The lead comes from national factors, and the local ones point the other way.** Against the West
+Virginia highlands, Uruguay's lead of 0.53 resilience points is made of political stability
+(+0.31), food in a nuclear winter (+0.26), fallout (+0.18), flooding (+0.16) and distance from
+targets (+0.14), less the nearest large city (-0.32), water (-0.21) and micro-hydro (-0.13). These
+are points of ten: each criterion's score difference times its published weight, over the sum of
+the weights. The World Bank's 2025 political stability estimate is 1.30 for Uruguay and -0.30 for
+the United States [@worldbank2026wgi]. No parcel in West Virginia can buy those national
+advantages. They are also the ones a village can least check from the ground, while water, a
+city's reach and a stream's power are what it lives with every day. Montevideo is 105 km from the
+representative point, and 2.6 million people live within 200 km of it (`data/derived/sites.json`).
+Weigh the city criterion three times as heavily and the rule picks West Virginia.
+
+**The legal score sits exactly on the floor.** Uruguay's "a village is legal here" score is 4, and
+`REACH_FLOORS` asks for 4. At a floor of 5, or with Uruguay scored 3, the rule picks the West
+Virginia highlands. Chile's Los Lagos and Aysén are scored 3 on a comparable footing: rural land may
+not be put to residential use, and there is an approval route around it (`data/sites/south.json`).
+Score them 4 and Los Lagos becomes first on resilience, 6.45 against 6.33. The rule still picks
+Uruguay, but only because Los Lagos falls to 10th under local hazards, which leaves it in the top
+five under six weightings to Uruguay's seven. A one-point legal judgment, not a measurement, decides
+between Uruguay, Chile and West Virginia.
+
+The score's note says rural land is excluded from urbanisation and residential subdivision and that
+a cluster needs recategorisation to suburban land. The consolidated law, read 2026-12-03, makes that
+route harder than the note reads [@impo2008ley18308uy]:
+
+- **A declaration of departmental interest.** Since Ley 20.212 (2023), a Programa de Actuación
+  Integrada on rural land that the departmental plan has not marked potencialmente transformable is
+  a PAI Complementario: "la transformación del suelo deberá ser declarada de interés departamental"
+  (the transformation must be declared of departmental interest), and the programme goes through
+  every procedure and public participation step in the law. Only a PAI Abreviado, on land already
+  marked, is spared the strategic environmental assessment and the ministry's report of
+  correspondence. Whether any land in the four search areas carries the mark was not checked, and
+  the decree of 2026-06-04 that regulates the article was not read.
+- **Urban services at the developer's cost.** New urbanisations and subdivisions must, before final
+  approval and at their own cost, build the roads and the services of urban land (a drinking water
+  network, stormwater drains, paved roads, sewage, electricity and street lighting) or guarantee
+  their value, and cede at least 10 percent of the sector for open space and facilities (8 percent
+  where the department allows) (art. 38). Whether a cluster on one title held by one housing
+  co-operative counts as a new urbanisation is a question for a Uruguayan urbanist. If it does, none
+  of this is in the plan's costs.
+- **The farm housing exemption is small.** Lavalleja exempts the producer's and staff housing and
+  farm buildings from authorisation only "siempre y cuando el conjunto no exceda en su superficie
+  los 250 (doscientos cincuenta) metros cuadrados" (as long as together they do not exceed 250 m2)
+  (Decreto 3571 art. 22) [@lavalleja2019directricesdec3571]. The plan's roofs at 10 people cover
+  525 m2 (`data/derived/plan.json`), so even the first stage needs building permits, which
+  `research/legal-backups.md` already expects.
+
+Size: on the choice, decisive if the score should be 3. On the village, years and unpriced costs
+before a cluster is lawful.
+
+**The housing co-operative cannot form at ten people.** A users' housing co-operative needs "un
+mínimo de diez socios" (at least ten members) (Ley 18.407 art. 127). The two partners of a couple
+who head a household are both members, but they hold "a todos los efectos, una titularidad
+compartida" (for all purposes, one shared title) (art. 119) [@impo2008ley18407uy]. The plan's first
+stage is 10 people in 5 households (`data/derived/plan.json`). If a shared title counts once, as the
+legal research's source notes read it, the co-operative needs about ten households, some 23 people
+at the plan's household size, before it can exist. Until then every home is the agrarian
+co-operative's farm housing, under art. 39's bar on rural buildings that need urban services
+[@impo2008ley18308uy]. If each partner counts, five couples just reach the minimum, and any
+departure leaves the co-operative below it. A second question for the notary: Ley 18.092 lets
+"cooperativas agrarias comprendidas en el Decreto Ley Nº 15.645" own rural land, and Ley 18.407
+repealed that decree-law in 2008 [@impo2007ley18092uy] [@impo2008ley18407uy]. A co-operative under
+the current law is presumably meant, but the text does not say so. Size: it shapes the founding
+years, not the choice.
+
+**Groundwater in the hills is scarce, and the plan counts one well at any size.** Uruguay's
+hydrogeological map finds "acuíferos prácticamente ausentes" (aquifers practically absent) in the
+Sierra de Animas, Sierra de los Ríos, Sierra Ballena and Lavalleja-Rocha units and the late
+granitoids, and says wells rarely pass 50 m because no water-bearing fractures are found deeper
+[@dinamige1986cartahidrouy]. OSE's boreholes in crystalline rock are 35 percent of its boreholes and
+give 19 percent of its groundwater [@ose2026aguasubterraneauy]. Around Villa Serrana, one of the
+four search areas, the Intendencia's environmental report calls the aquifer's productivity
+"extremadamente baja" (extremely low) and OSE's wells there "de muy escaso caudal" (of very low
+flow) [@idl2020villaserranauy]. Dinagua's registers for the department give the size of an ordinary
+well [@dinagua2026pozosgs]:
+
+| Lavalleja wells, queried 2026-12-03 | Lower quartile | Median | Upper quartile | Under 1 m3/h |
+| --- | --- | --- | --- | --- |
+| Permitted flow, 181 permitted wells | 1.35 m3/h | 3.5 m3/h | 5.0 m3/h | 26 |
+| Pump capacity, 186 declared wells | 1.0 m3/h | 2.0 m3/h | 4.0 m3/h | 43 |
+
+The permitted wells may pump a median of 8 hours a day and 6,480 m3 a year. The 69 permitted wells
+within 15 km of Minas have a median of 4.0 m3/h; the 7 declared wells within 15 km of Villa Serrana
+have a median of 1.2 m3/h, and 3 of them give under 1 m3/h [@dinagua2026pozosgs]. Neither register
+counts dry holes, so these are the wells that worked. Against the plan:
+
+| People | Busiest day (house, animals, garden) | Year | Pumping at 3.5 m3/h | At 2.0 m3/h | At 1.0 m3/h |
+| --- | --- | --- | --- | --- | --- |
+| 10 | 3.0 m3 | 664 m3 | 0.8 hours | 1.5 hours | 3.0 hours |
+| 30 | 8.9 m3 | 1,993 m3 | 2.5 hours | 4.4 hours | 8.9 hours |
+| 100 | 29.6 m3 | 6,643 m3 | 8.5 hours | 14.8 hours | more than a day |
+
+At 10 people almost any working well serves, and at 30 a well of about 1 m3/h does, though 26 of
+the 181 permitted wells give less. At 100 the busiest day is about what the median
+permitted well may pump in its median 8 hours (28 m3), the year's water is about its yearly volume
+(6,480 m3), and a well at the declared median must pump for 15 hours, longer than solar pumps run.
+So "One well, one UV unit, one hand pump and one fire reserve serve any size here"
+(`research/village.md`) holds at 10 and 30 people and is doubtful at 100, where two or three wells,
+or a dam for the garden, are the likelier plan. The capacity model has no input for what a well
+yields, so it cannot see this. The region's water score (6) cites listings with wells of 10,000 L/h,
+about three times the median permitted flow, and none of the hydrogeology above
+(`data/sites/south.json`). Size: on the choice, none alone (researched water of 4, 3 or 2 leaves
+Uruguay first). On the village, it may set how many people a parcel can hold.
+
+**A drought like 2022 to 2023 halves the rain.** INUMET counts 28 months of drought in 45 between
+January 2020 and December 2023, and 17 in a row from April 2022 to September 2023
+[@inumet2024finsequiauy]. The INIA stations on either side of the hills, neither of them in the
+hills, show how deep it went [@inia2026lasbrujas] [@inia2026treintaytres]:
+
+| Station | From Minas | 1991 to 2020 mean | July 2022 to June 2023 | Driest 12 months on record |
+| --- | --- | --- | --- | --- |
+| Las Brujas | 106 km south west | 1,185 mm | 548 mm | 479 mm, to February 2023 |
+| Treinta y Tres | 157 km north east | 1,371 mm | 770 mm | 511 mm, to October 1989 (727 mm since 2000) |
+
+Las Brujas had 1 mm of rain in June 2022 and 4 mm in September 2022, so the plan's "at least 88 mm
+in every month" (`research/village.md`, from NASA POWER normals) describes the average month, not
+the dry one. With the plan's capture (95 percent runoff, 85 percent system efficiency) and its roofs
+(525, 1,465 and 4,880 m2 at 10, 30 and 100 people), the driest 12 months give 203, 566 and 1,887 m3
+at 479 mm, and 308, 860 and 2,865 m3 at 727 mm. The houses and animals need 515, 1,546 and
+5,153 m3: the roofs meet 37 to 39 percent of that at the drier station and 56 to 60 percent at the
+wetter. The well is the first source and the roof the second, so in a year like that the well
+carries the village. The water criterion cannot see this: it scores mean annual rain, which reaches
+10 at 1,200 mm, and would score July 2022 to June 2023 at 2.8 and 5.2 at the two stations. Size:
+none on the choice. On the village, more storage, more roof or a second source.
+
+**Food in a nuclear winter is safe only if trade stops.** The countries file records no starvation
+for Uruguay in the largest case modelled, and labels it as the case with trade cut off. With trade
+continuing, the same paper has 1.6 million of Uruguay's 3.4 million without food at 150 Tg when
+livestock is kept, 1.0 and 1.3 million in the other two livestock cases, and 0.6 million at 47 Tg
+[@xia2022si]. New Zealand is similar, at 2.0 million of 4.4 with trade continuing. Next door, Brazil
+has 77.2 million of 195.2 million without food with trade cut off and livestock kept [@xia2022si],
+across a land border of 985 km [@wikipedia2026brazilborderuy]. No criterion scores a famine next
+door. Size: none on the choice (scored by starvation, with trade cut off or continuing, Uruguay
+stays first). On the case, every claim that nobody in Uruguay goes hungry needs "with trade cut
+off" beside it, as the primary review already has it.
+
+**The land border did not close in 2020.** In March 2020 Uruguay closed its borders to foreigners
+except residents, transit passengers and the cities on the border with Brazil. President Lacalle Pou
+called closing that border "a little more complex" because it is a dry land border along which
+people live a "binational life", and in March 2021 the P.1 variant was confirmed in seven
+departments [@wikipedia2026covid19uruguay]. Uruguay's excess deaths to mid 2024 were 259 per
+100,000: about 40 percent below Brazil's and the United States' (434 each), and far above New
+Zealand's (19) [@owid2025excessdeaths]. The model already gives Uruguay 0 for an island, so this is
+a limit to state rather than a score to change: Uruguay can slow a pandemic, but it cannot close
+as an island can.
+
+**Fuel and parts are imported.** Uruguay imports all its crude oil (1,916.9 ktep in 2025), oil is
+about a third of its primary energy, and its refinery stopped in September 2025 when the oil buoy
+broke [@miem2026balancepreliminar2025uy]. Its electricity is almost all renewable, but in the
+drought year 2023 it imported 120.2 ktep of electricity, against 0.6 in 2024
+[@miem2026balancepreliminar2025uy]. I found no source on where Uruguay's solar panels, batteries,
+inverters or medicines come from, so that dependence is not measured here. Size: none on the score,
+because resupply is a practicality criterion. For the plan, it argues for stores of spares and
+medicines sized to a long interruption.
+
+**Practicality.** Spanish is the language of every law, register and report above. Land is cheap
+(US$1,658 an acre in `data/sites/south.json`). Permanent residence is for a foreigner who comes "con
+el ánimo de establecerse definitivamente" (intending to settle for good), and it can be cancelled
+after more than three years abroad (Ley 18.250 arts. 32 and 47) [@impo2008ley18250uy]. That matters
+for members who keep a home elsewhere.
+
+**What held up.** The nearest first or second tier target in the model's list is Miami, 7,190 km
+away, and the fallout sources are Montevideo (101 km) and Buenos Aires (291 km), both third tier
+(`data/derived/sites.json`); I found nothing to add. Ley 18.092 sets no nationality condition for a
+natural person owning rural land [@impo2007ley18092uy]. For wildfire (7) the region file finds no
+large fire in the Sierras de Minas, and I found nothing against it. Climate to 2075 (7) and
+firearms (5) were not re-examined: the reruns show climate matters only together with water, and
+firearms is a practicality score the protection rule does not read.
+
+### What would make the choice wrong
+
+- **A legal score of 3.** If no land in the search areas is marked potentially transformable and the
+  Intendencia will not declare a cluster of departmental interest, or if art. 38's urban services
+  apply to it, Uruguay's 4 should be 3, and the rule itself picks the West Virginia highlands.
+- **No parcel with water for the size intended.** A tested yield of about 1.1 m3/h meets 30 people's
+  busiest day in 8 hours of pumping; 100 people need about 3.7 m3/h, from one well or several. If
+  the search areas cannot offer that, Uruguay is a place for a village of 30, not 100.
+- **Two honest local downgrades together.** Researched water of 4 with climate of 5, or water of 3
+  with climate of 6, hand the rule to West Virginia, though Uruguay stays first under the published
+  weights.
+- **A change in the law.** A limit on foreign ownership of rural land, or on co-operatives with
+  foreign members, would bear on the land access score (9) that the rule requires to be 6. The
+  status of the 2020 bill could not be checked.
+
+### What a parcel would need
+
+- **Water proved before purchase.** A site chosen by a hydrogeologist away from the units the map
+  calls practically without aquifers; neighbouring wells checked in Dinagua's registers first; a
+  well drilled and pump-tested late in a dry summer, as a condition of the contract, yielding about
+  1.1 m3/h for 30 people or about 3.7 m3/h, from one well or several, for 100; and Dinagua's permit
+  for the volume.
+- **Rain counted at a dry year.** Roofs and tanks sized to 480 to 730 mm in 12 months, the range at
+  the two stations in 2022 to 2023, not to the 1,228 mm average.
+- **Planning settled first.** Land beside an existing centre, ideally already marked potentially
+  transformable so that a PAI Abreviado applies, with the Intendencia's written view on
+  departmental interest, on art. 38's services and cession, and on the timeline, before the contract
+  goes unconditional.
+- **Ten member titles, or a plan for the years before them.** Farm housing, with permits above
+  250 m2, until the housing co-operative can form.
+- **Room from plantations.** Defensible space from eucalyptus and pine, since grass and plantation
+  fires are common nationally (`data/sites/south.json`).
+
+### Robustness under reruns
+
+Saved as `rerun-uy.mjs` in the repository root and run with `node rerun-uy.mjs` (Node strips the
+model's TypeScript types itself):
+
+```js
+import { readdirSync, readFileSync } from "node:fs";
+import { chooseUnder } from "./model/src/choose.ts";
+
+const sites = JSON.parse(readFileSync("data/derived/sites.json", "utf8"));
+const threats = readdirSync("data/threats").flatMap((f) =>
+  JSON.parse(readFileSync(`data/threats/${f}`, "utf8")),
+);
+const fresh = () => sites.regions.map((r) => ({ id: r.id, country: r.country, scores: { ...r.scores } }));
+const set = (scores) => (rs) => {
+  for (const [id, s] of Object.entries(scores)) Object.assign(rs.find((r) => r.id === id).scores, s);
+};
+const byCountry = (food) => (rs) => {
+  for (const r of rs) if (r.country in food) r.scores.nuclear_winter_food = food[r.country];
+};
+const choose = (settings = {}, edit = () => {}) => {
+  const rs = fresh();
+  edit(rs);
+  return chooseUnder(rs, threats, settings);
+};
+const run = (label, settings, edit) => {
+  const o = choose(settings, edit);
+  const uy = o.ranked.find((r) => r.id === "uy-sierras");
+  const first = o.ranked.find((r) => r.protection_rank === 1).id;
+  const ranks = uy.protection_variant_ranks.join(" ") || "out";
+  console.log(`${label} | ${o.choice.primary} | ${first} | ${uy.resilience.toFixed(2)} | ${ranks}`);
+};
+run("As published");
+run("Cluster floor 5", { floors: { density_legal: 5 } });
+run("Uruguay cluster 3", {}, set({ "uy-sierras": { density_legal: 3 } }));
+run("Chile cluster 4", {}, set({ "cl-los-lagos": { density_legal: 4 }, "cl-aysen": { density_legal: 4 } }));
+// The water criterion is the mean of the researched score and a rain score of 10 here.
+for (const w of [4, 3, 2, 1]) run(`Uruguay water research ${w}`, {}, set({ "uy-sierras": { water: (w + 10) / 2 } }));
+run("Uruguay climate 5", {}, set({ "uy-sierras": { climate_2075: 5 } }));
+run("Uruguay wildfire 5", {}, set({ "uy-sierras": { wildfire: 5 } }));
+run("Uruguay water 4, climate 6", {}, set({ "uy-sierras": { water: 7, climate_2075: 6 } }));
+run("Uruguay water 4, climate 5", {}, set({ "uy-sierras": { water: 7, climate_2075: 5 } }));
+run("Uruguay water 3, climate 6", {}, set({ "uy-sierras": { water: 6.5, climate_2075: 6 } }));
+run("Food by starvation, trade cut off", {}, byCountry({ UY: 10, NZ: 10, AU: 10, IS: 10, US: 0.2 }));
+run("Food by starvation, trade continuing", {}, byCountry({ UY: 5.29, NZ: 5.45, AU: 10, IS: 10, US: 0.21 }));
+run("City distance weight x3", { scale: { city_distance: 3 } });
+const crit = sites.criteria.filter((c) => c.axis === "resilience").map((c) => c.id);
+for (const k of [0, 2, 3]) {
+  const moved = crit.filter((c) => choose({ scale: { [c]: k } }).choice.primary !== "uy-sierras");
+  console.log(`Any one resilience weight x${k} | changes the primary for: ${moved.join(", ") || "none"}`);
+}
+```
+
+| Change | Primary chosen | First on resilience | Uruguay's resilience | Uruguay's rank under the seven weightings |
+| --- | --- | --- | --- | --- |
+| As published | Uruguay | Uruguay | 6.33 | 1 1 1 1 1 2 1 |
+| Floor for "a village is legal here" at 5 | West Virginia highlands | West Virginia highlands | 6.33 | out |
+| Uruguay's legal score 3 | West Virginia highlands | West Virginia highlands | 6.33 | out |
+| Chile's legal scores 4 | Uruguay | Los Lagos | 6.33 | 2 1 2 2 2 2 1 |
+| Uruguay's researched water 4 | Uruguay | Uruguay | 6.14 | 1 1 1 1 1 4 1 |
+| Uruguay's researched water 3 | Uruguay | Uruguay | 6.05 | 1 1 1 1 3 4 1 |
+| Uruguay's researched water 2 | Uruguay | Uruguay | 5.96 | 1 1 1 1 3 5 1 |
+| Uruguay's researched water 1 | West Virginia highlands | Uruguay | 5.87 | 1 3 1 1 4 8 1 |
+| Uruguay's climate 5 | Uruguay | Uruguay | 6.19 | 1 1 1 1 1 4 1 |
+| Uruguay's wildfire 5 | Uruguay | Uruguay | 6.25 | 1 1 1 1 1 3 1 |
+| Water 4 and climate 6 | Uruguay | Uruguay | 6.07 | 1 1 1 1 3 4 1 |
+| Water 4 and climate 5 | West Virginia highlands | Uruguay | 6.00 | 1 1 1 1 3 6 1 |
+| Water 3 and climate 6 | West Virginia highlands | Uruguay | 5.98 | 1 1 1 1 3 6 1 |
+| Food scored by starvation, trade cut off | Uruguay | Uruguay | 6.76 | 1 1 1 1 1 2 1 |
+| Food scored by starvation, trade continuing | Uruguay | Uruguay | 6.43 | 1 1 1 1 1 2 1 |
+| City distance weight x3 | West Virginia highlands | Klamath, California | 5.90 | 4 6 6 7 10 2 1 |
+
+The seven ranks are in the order given at the top of this section. Food scored by starvation is
+10 x (1 - share without food) at 150 Tg with livestock kept: with trade cut off, Uruguay, New
+Zealand, Australia and Iceland score 10 and the United States 0.2; with trade continuing, Uruguay
+5.29, New Zealand 5.45 and the United States 0.21 [@xia2022si]. Setting any one resilience weight to
+zero, or doubling it, never changes the primary; tripling it does so only for the city criterion.
+
+Two things stand out. Uruguay survives each single downgrade the evidence supports, but not two
+together. And the rule counts top-five places, not first places: with water at 4 and climate at 5,
+Uruguay is still first under five of the seven weightings, yet the rule picks West Virginia, because
+Uruguay is sixth under local hazards while West Virginia is in the top five under all seven. That is
+the rule working as designed, rewarding a region no weighting pushes down. It also shows where
+Uruguay is weak: the local hazards weighting, where water, climate, fire and flood count most.
+
+### What I could not verify
+
+- Whether any land near Minas, Solís de Mataojo, Villa Serrana or Aiguá is marked potentially
+  transformable, and what the regulating decree of 2026-06-04 (Decreto 128/026) adds to art. 21-BIS.
+- Whether art. 38 applies to a cluster on one title, and whether art. 127 counts a couple's shared
+  title once or twice.
+- The status of the 2020 bill on foreign ownership of rural land, because parliament's site refused
+  automated requests; and Chile's DL 3516 itself, because Chile's law library refused them too, so
+  the comparison of the two legal scores rests on the region file's notes.
+- Fire history in the sierras: SINAE's open fire records were too few to judge by.
+- Where solar panels, batteries, inverters and medicines reach Uruguay from, and how long stocks
+  last.
+- Rain and well yields inside the search areas themselves: the INIA stations are 106 and 157 km
+  away, and Dinagua's query by department leaves out the Maldonado side of the Aiguá area.
 
 ## Verdict
 
@@ -475,7 +826,10 @@ The rule scores the percentage change in national production of four crops and m
 al. 2022, Table S2, 150 Tg). New Zealand falls 60.9% and scores 3.9, yet has zero starvation deaths
 in the same paper's Livestock case; Iceland falls 64.5% and also has zero; Algeria's figure at 47 Tg
 is +312.5%, which shows the measure's noise [@xia2022si]. Scoring 10 x (1 - share starving) in the
-Livestock case gives New Zealand, Australia, Iceland and Uruguay 10 and the US 0.2. That lifts the
+Livestock case gives New Zealand, Australia, Iceland and Uruguay 10 and the US 0.2. (Corrected
+2026-12-03: those are the paper's cases with trade cut off. With trade continuing, 2.0 million of
+New Zealand's 4.4 million and 1.6 million of Uruguay's 3.4 million starve in the Livestock case,
+which scores them 5.5 and 5.3 [@xia2022si]; see the Uruguay section.) That lifts the
 New Zealand regions slightly and leaves the top three unchanged; the larger problem is applying
 national figures to regions unlike their country's grain belt.
 
@@ -506,7 +860,8 @@ the Ozarks (6.31), Hokkaido, North Iceland, Nelson-Tasman and the New England Ta
 probabilities at 1% and the order becomes the Ozarks (6.62), the West Coast (6.55), Uruguay's
 interior hills, the West Virginia highlands and Hokkaido. Uruguay (14th as shipped) is the region
 the method buries most: no listed targets and an easy residency route (per its region files), zero
-modelled starvation in the largest nuclear-winter case [@xia2022si], and a low score mainly because
+modelled starvation in the largest nuclear-winter case if trade is cut off (1.6 million of 3.4
+million if it continues, a correction of 2026-12-03) [@xia2022si], and a low score mainly because
 it is not an island. The site should present the ranking as bands with the assumptions that move
 them, and show each region's rank under the variants above.
 
@@ -539,6 +894,47 @@ them, and show each region's rank under the variants above.
    an acre, the better central values.
 6. **One document, two keys.** `xia2022si` (threats-nuclear.json) and `xia2022supplement`
    (sites-naw.json) are the same supplementary PDF; one should be retired.
+
+Found 2026-12-03, testing the Uruguay primary:
+
+7. **No well yield in the capacity model.** `model/src/capacity.ts`, the water system: one well
+   (`well_depth_m`) at any size, and `solar_pumps` counted as the busiest day over
+   `pump_solar_kit_l_per_day`, with no input for what the well yields. For uy-sierras at 100 people
+   the busiest day is 29.6 m3, 8.5 hours of pumping at the median permitted Lavalleja well (3.5
+   m3/h) and 15 at the median declared one (2.0 m3/h). A regional well yield input with a low case,
+   and wells counted as the busiest day over yield times pumping hours, would show it; the sentence
+   in `research/village.md` that one well serves any size should follow. Source:
+   [@dinagua2026pozosgs].
+8. **The water criterion scores average rain, not a dry year.** `model/src/sites.ts`,
+   `criterionScores`, `water`: the mean of the researched score and a linear score of mean annual
+   rain from 300 to 1,200 mm, so uy-sierras (1,228 mm) gets 10 on that half. The nearest INIA
+   stations had 548 and 770 mm from July 2022 to June 2023, which the same rule scores 2.8 and 5.2.
+   A dry-year figure (the driest 12 months in 30 years, or a low percentile) would measure what a
+   village lives through. Sources: [@inia2026lasbrujas] [@inia2026treintaytres].
+9. **Uruguay's water note leaves out the hydrogeology.** `data/sites/south.json`, uy-sierras `water`
+   (6): it cites the Santa Lucía headwaters, the drought and listings with wells of 10,000 L/h, but
+   not the hydrogeological map's "acuíferos prácticamente ausentes" in the sierra units, OSE's 19
+   percent, the Villa Serrana report or Dinagua's median permitted flow of 3.5 m3/h, all of which
+   `research/village.md` already cites. On that evidence 4 fits better than 6 until a parcel's well
+   is tested; alone it does not change the choice. Sources: [@dinamige1986cartahidrouy]
+   [@ose2026aguasubterraneauy] [@idl2020villaserranauy] [@dinagua2026pozosgs].
+10. **The legal floor sits on Uruguay's score, and Chile is scored differently.** `model/src/choose.ts`,
+    `REACH_FLOORS.density_legal` (4) equals uy-sierras `density_legal` (4), while cl-los-lagos and
+    cl-aysen `density_legal` (3) in `data/sites/south.json` rest on a comparable situation: rural
+    land barred from residential use, with an approval route. Score both on one written rubric and
+    show the choice at floors of 3, 4 and 5. The uy-sierras note should also record Ley 18.308 art.
+    21-BIS (a PAI Complementario on rural land without the potentially transformable mark needs a
+    declaration of departmental interest and the full procedure) and art. 38 (urban services at the
+    developer's cost and at least 10 percent ceded). Source: [@impo2008ley18308uy].
+11. **Nuclear-winter starvation is recorded for trade cut off only.** `data/sites/countries-south.json`,
+    UY `nuclear_winter_food.starving_millions_150tg` holds the two cases with trade cut off (0.0 and
+    0.0). The cases with trade continuing (1.6, 1.0 and 1.3 million of 3.4) belong beside them, and
+    the same holds for NZ. Source: [@xia2022si].
+12. **The housing co-operative's minimum is not set against the plan.** `data/entities.json`
+    (housing co-operative, "At least ten members") and `data/derived/plan.json` (5 households at 10
+    people): under Ley 18.407 arts. 119 and 127 a couple's shared title may count once, so the
+    co-operative may need ten households. Nothing in the plan says when the village reaches ten
+    member titles. Source: [@impo2008ley18407uy].
 
 The transcribed values themselves check out: Xia et al. Table S2 gives New Zealand -60.9,
 Australia +24.2, the United States -99.7 and Iceland -64.5 at 150 Tg, and the World Bank's 2025
