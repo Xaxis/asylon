@@ -137,7 +137,15 @@ if [[ $check_only == 0 ]]; then
       fail "could not set $1: $(body "$r" | jq -r '.error.message // empty' | head -c 200)"
     echo "set $1 for production"
   }
-  for key in DATABASE_URL OWNER_EMAILS ADMIN_EMAIL MAIL_FROM RESEND_API_KEY OVERLOOK_SITE OVERLOOK_KEY; do
+  # orangecheck's keys go live only with a privacy notice that names orangecheck: /privacy shows the
+  # newest version, so the notice and what it describes ship in the same deploy, never later.
+  if [[ -n "$(from_env OC_CONNECT_KEY)$(from_env OC_PROJECT_KEY)" ]]; then
+    notice="$(find "$root/agreements/privacy" -name 'v*.md' | sort -V | tail -n 1)"
+    grep -q "orangecheck" "$notice" ||
+      fail "orangecheck keys are in .env, but the newest privacy notice ($(basename "$notice")) does not name orangecheck"
+  fi
+  for key in DATABASE_URL OWNER_EMAILS ADMIN_EMAIL MAIL_FROM RESEND_API_KEY OVERLOOK_SITE OVERLOOK_KEY \
+    OC_PROJECT_KEY OC_SIGNING_SECRET OC_CONNECT_KEY OC_DOMAIN_VERIFIED; do
     VALUE="$(from_env "$key")" set_env "$key"
   done
   VALUE="https://$apex" set_env PUBLIC_ORIGIN

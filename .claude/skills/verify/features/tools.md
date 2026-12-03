@@ -32,5 +32,6 @@ Proves it when: shots ends with `"ok":true` and writes PNGs to the out dir (look
 ## Gotchas
 
 - Commits must be authored by the owner (see CLAUDE.md), or Vercel's seat check blocks the deploy silently.
+- deploy.sh copies a fixed list of settings from `.env` to Vercel production, only those not already there. orangecheck's keys (`OC_PROJECT_KEY`, `OC_SIGNING_SECRET`, `OC_CONNECT_KEY`, `OC_DOMAIN_VERIFIED`) are in it, and the deploy fails while they are in `.env` but the newest `agreements/privacy/v*.md` does not name orangecheck.
 - shots on the whole sitemap takes over 10 minutes; run it under `heavy` and in the background.
 - Browsers stay on SwiftShader (`tools/lib/chromium.ts`), never Vulkan.
