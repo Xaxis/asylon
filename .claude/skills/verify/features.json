@@ -103,6 +103,7 @@
       "tests": [
         "site/test/crumbs.test.ts",
         "site/test/decisions.test.ts",
+        "site/test/farms.test.ts",
         "site/test/heartbeat.test.ts",
         "site/test/lab.test.ts",
         "site/test/pathway.test.ts",

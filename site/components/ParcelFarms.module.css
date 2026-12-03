@@ -1,0 +1,190 @@
+/* Farms for sale against the parcel thresholds: two cards for the farms to visit, then the table. */
+
+.farms {
+  display: grid;
+  gap: 1.5rem;
+  max-width: var(--wide);
+}
+.farms > :is(.lede, p) {
+  max-width: 46rem;
+  margin: 0;
+}
+.farms > h3 {
+  margin: 0.5rem 0 -0.6rem;
+  font-size: 1.2rem;
+}
+
+/* The plain answer: whether any farm is good enough, set off like a margin note on the plate. */
+.summary {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--accent);
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.tableHead {
+  margin: 0.4rem 0 -0.9rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.25rem;
+}
+.pick {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  min-width: 0;
+}
+.pick h3 {
+  margin: 0;
+}
+.pick h4 {
+  margin: 0.4rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.pick ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+.pick :global(.eyebrow) {
+  margin: 0;
+}
+
+.verdicts {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0.2rem 0;
+  padding: 0.9rem 0 0.2rem;
+  border-top: 1px solid var(--rule);
+}
+.facts dt {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.facts dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.facts dd.note,
+.where {
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+.where {
+  display: block;
+  font-weight: 400;
+}
+
+.quotes q {
+  font-style: italic;
+}
+.en {
+  color: var(--ink-2);
+}
+
+.verdict {
+  color: var(--ink);
+}
+.verdict::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.meets {
+  --tone: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
+}
+.central {
+  --tone: var(--earth);
+  border-color: color-mix(in srgb, var(--earth) 55%, var(--rule));
+}
+.short {
+  --tone: var(--signal);
+  border-color: color-mix(in srgb, var(--signal) 55%, var(--rule));
+}
+.unknown {
+  --tone: transparent;
+  border-style: dashed;
+}
+
+.visit {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+  max-width: 46rem;
+}
+
+/* Every column in view at the wide measure: prose cells keep a reading width, short values fit. */
+.farms .table :is(th, td) {
+  padding-inline: 0.6rem;
+}
+.table th[scope="row"] {
+  min-width: 12rem;
+  font-weight: 600;
+}
+.table td {
+  min-width: 8rem;
+}
+.table td:is(:global(.r), .fit) {
+  min-width: 0;
+}
+.table td:global(.r) {
+  white-space: nowrap;
+}
+
+.aside summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.aside ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  max-width: 46rem;
+}
+
+@media print {
+  .picks {
+    grid-template-columns: 1fr;
+  }
+  .pick {
+    break-inside: avoid;
+  }
+}

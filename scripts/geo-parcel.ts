@@ -23,6 +23,8 @@
  *   node scripts/geo-parcel.ts
  */
 import { join } from "node:path";
+import { CONEAT, type Padron, padrones } from "./lib/coneat.ts";
+import { flowGauges, type Station } from "./lib/dinagua.ts";
 import { cached, DERIVED, round, writeJson } from "./lib/repo.ts";
 
 // For each region with a parcel search (data/site-choice.json), what to read.
@@ -66,9 +68,6 @@ const REGIONS: Record<string, Region> = {
 const SDA = "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest";
 const STAT = "https://waterservices.usgs.gov/nwis/stat/";
 const SITE = "https://waterservices.usgs.gov/nwis/site/";
-const CONEAT =
-  "https://dgrn.mgap.gub.uy/arcgis/rest/services/CONEAT/IndicesConeat/MapServer/0/query";
-const DINAGUA = "https://www.ambiente.gub.uy/dinagua-gs/ows";
 const L_PER_CF = 28.316846592; // litres in a cubic foot, exact by definition of the foot
 const KM2_PER_MI2 = 2.589988110336;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -180,43 +179,6 @@ async function gauges(sites: string[]) {
   });
 }
 
-interface Padron {
-  PADRON: number;
-  IND_CONEAT: number | null;
-  AREAHA: number | null;
-  AREAMC: number | null;
-  SECCAT: number | null;
-}
-
-/** Every rural padrón of a department with its CONEAT index, section and cadastral area. */
-async function padrones(department: string): Promise<Padron[]> {
-  if (!/^[A-Z ]+$/.test(department)) throw new Error(`not a department name: ${department}`);
-  const out: Padron[] = [];
-  const page = 1000; // the service's maxRecordCount
-  for (let offset = 0; ; offset += page) {
-    const q = new URLSearchParams({
-      where: `DEPTO='${department}'`,
-      outFields: "PADRON,IND_CONEAT,AREAHA,AREAMC,SECCAT",
-      returnGeometry: "false",
-      orderByFields: "OBJECTID",
-      resultOffset: String(offset),
-      resultRecordCount: String(page),
-      f: "json",
-    });
-    const slug = department.toLowerCase().replace(/ /g, "-");
-    const text = await cached(`${CONEAT}?${q}`, `coneat/${slug}-${offset}.json`);
-    const body = JSON.parse(text) as {
-      features?: { attributes: Padron }[];
-      error?: unknown;
-      exceededTransferLimit?: boolean;
-    };
-    if (!body.features) throw new Error(`CONEAT service: ${JSON.stringify(body.error ?? body)}`);
-    out.push(...body.features.map((f) => f.attributes));
-    if (body.features.length < page) break;
-  }
-  return out;
-}
-
 /** The catastral section of the padrón under a point. */
 async function sectionAt(department: string, p: Place): Promise<number> {
   const q = new URLSearchParams({
@@ -267,35 +229,9 @@ function coneatSummary(area: string, name: string, ps: Padron[]) {
   };
 }
 
-interface Station {
-  "ID Estación": number;
-  Código: string;
-  Nombre: string;
-  Tipo: string | null;
-  Curso: string | null;
-  "Area (km2)": number | null;
-  Inicio: string | null;
-  Fin: string | null;
-  LAT: number;
-  LONG: number;
-}
-
 /** For each place, the nearest open Dinagua gauge that measures flow, from the station catalogue. */
 async function dinaguaGauges(places: Place[]) {
-  const q = new URLSearchParams({
-    service: "WFS",
-    version: "1.0.0",
-    request: "GetFeature",
-    typeName: "dinagua:V_Catalogo_publica",
-    outputFormat: "application/json",
-  });
-  const body = JSON.parse(await cached(`${DINAGUA}?${q}`, "dinagua/catalogo-estaciones.json")) as {
-    features: { properties: Station }[];
-  };
-  const flow = body.features
-    .map((f) => f.properties)
-    .filter((s) => s.Tipo?.startsWith("Hidrométrica") && !s.Fin && s["Area (km2)"]);
-  if (!flow.length) throw new Error("Dinagua's catalogue lists no open flow gauge");
+  const flow = await flowGauges();
   return places.map((place) => {
     const at = (s: Station) => km(place, { lat: s.LAT, lon: s.LONG });
     const s = flow.reduce((a, b) => (at(b) < at(a) ? b : a));

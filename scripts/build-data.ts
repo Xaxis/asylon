@@ -49,6 +49,7 @@ for (const [script, out] of [
   ["geo-climate.ts", "data/derived/climate.json"],
   ["geo-population.ts", "data/derived/population.json"],
   ["geo-parcel.ts", "data/derived/parcel-facts.json"],
+  ["geo-parcel-candidates.ts", "data/derived/parcel-candidates.json"],
   ["geo-terrain.ts", "site/public/terrain/index.json"],
 ] as const) {
   if (offline || (!refresh && existsSync(join(ROOT, out)))) continue;

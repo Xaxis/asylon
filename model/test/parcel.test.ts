@@ -9,7 +9,13 @@ import {
   plan,
   type SiteClimate,
 } from "../src/capacity.ts";
-import { type ParcelNeedId, parcelSpec } from "../src/parcel.ts";
+import {
+  checkParcel,
+  listedParcelFacts,
+  type ParcelNeed,
+  type ParcelNeedId,
+  parcelSpec,
+} from "../src/parcel.ts";
 
 const INPUTS: InputMap = {};
 const dir = join(import.meta.dirname, "..", "..", "data", "inputs");
@@ -101,6 +107,67 @@ test("land follows the plan, and pasture appears only where the diet grazes anim
   const meat = make({ diet: "meat" });
   assert.ok(need(meat, "pasture").value > 0);
   assert.equal(need(meat, "septic").value, qty(meat, "sanitation", "septic_tanks"));
+});
+
+test("a parcel meets a threshold at its high end, its central figure, or falls short", () => {
+  const n = (id: ParcelNeedId, low: number, value: number, high: number): ParcelNeed => ({
+    id,
+    label: id,
+    value: { low, value, high },
+    unit: "acres",
+  });
+  const needs = [
+    n("land", 10, 20, 30),
+    n("cropland", 10, 20, 30),
+    n("woodlot", 1, 2, 3),
+    n("well", 5, 10, 15),
+    n("stream", 1, 2, 3),
+    n("solar", 100, 200, 300),
+  ];
+  const verdicts = checkParcel(needs, {
+    land: { have: 30 },
+    cropland: { have: 29.9 },
+    woodlot: { have: 1.9 },
+    well: { at_most: 9 },
+    stream: { at_most: 10 },
+    solar: null,
+  }).map((c) => [c.need.id, c.verdict]);
+  assert.deepEqual(verdicts, [
+    ["land", "meets"],
+    ["cropland", "central"],
+    ["woodlot", "short"],
+    ["well", "short"],
+    ["stream", "unknown"],
+    ["solar", "unknown"],
+  ]);
+  // A threshold the facts do not mention is unknown, and the fact comes back with its check.
+  const [land] = checkParcel([n("land", 1, 2, 3)], {});
+  assert.equal(land?.verdict, "unknown");
+  assert.equal(land?.fact, null);
+});
+
+test("a listing's hectares are its land in acres and a ceiling on every part of it", () => {
+  const f = listedParcelFacts(10);
+  const acres = f.land && "have" in f.land ? f.land.have : Number.NaN;
+  assert.ok(Math.abs(acres - 24.710538) < 1e-6, "10 ha is 24.71 acres");
+  assert.deepEqual(f.cropland, { at_most: acres });
+  assert.deepEqual(f.woodlot, { at_most: acres });
+  assert.deepEqual(f.solar, { at_most: 100_000 });
+  assert.equal(f.well, undefined, "an area says nothing of a well");
+  // Against the real plan: a parcel just short of the plan's land falls short on land, one just
+  // short of its cropland falls short on cropland too, since no field is larger than the parcel;
+  // one with room enough leaves cropland to the soil survey and the well to a pumping test.
+  const spec = parcelSpec(make(), INPUTS);
+  const ha = (id: ParcelNeedId) =>
+    ((spec.find((x) => x.id === id)?.value.value ?? 0) * 4046.8564224) / 10_000;
+  const verdict = (h: number, id: ParcelNeedId) =>
+    checkParcel(spec, listedParcelFacts(h)).find((c) => c.need.id === id)?.verdict;
+  assert.equal(verdict(ha("land") * 0.99, "land"), "short");
+  assert.equal(verdict(ha("land") * 0.99, "cropland"), "unknown");
+  assert.equal(verdict(ha("cropland") * 0.99, "cropland"), "short");
+  assert.equal(verdict(ha("land") * 10, "land"), "meets");
+  assert.equal(verdict(ha("land") * 10, "cropland"), "unknown");
+  assert.equal(verdict(ha("land") * 10, "well"), "unknown");
 });
 
 test("every threshold is a finite, ordered range", () => {
