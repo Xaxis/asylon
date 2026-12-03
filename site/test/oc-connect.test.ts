@@ -51,6 +51,21 @@ test("the test stack is a configured host, and deleting posts the member id alon
   assert.deepEqual(JSON.parse(String(seen[0]?.init.body)), { user_id: "m_abc" });
 });
 
+test("whatever a caller hands in, Connect is sent the member id alone", async () => {
+  const seen = answer(200, { ok: true, did_oc: DID, is_new: false });
+  // The package would pass these on: this layer must not, even when a caller slips them past the types.
+  const smuggled = {
+    apiKey: KEY,
+    userId: "m_abc",
+    origin: LIVE_ORIGIN,
+    email: "someone@example.com",
+    emailVerified: true,
+    consent: true,
+  } as Parameters<typeof connectProvision>[0];
+  await connectProvision(smuggled);
+  assert.deepEqual(JSON.parse(String(seen[0]?.init.body)), { user_id: "m_abc" });
+});
+
 test("any host but the two allowed is refused before anything is sent", async () => {
   const seen = answer(200, { ok: true, did_oc: DID, is_new: true });
   for (const origin of ["https://ochk.io.evil.example", "http://ochk.io", "https://ochk.app", ""]) {
