@@ -472,6 +472,14 @@ the site (`authors`: "Gallito listing"), and its title has reference codes remov
   "research": "research/sites/uruguay-parcel.md",
   "search": { "text": "How the listings were gathered.", "sources": ["key"] },
   "counts": { "gallito": 95, "infocasas": 224, "candidates": 95, "copies": 36, "set_aside": {} },
+  "transformable": {
+    "department": "LAVALLEJA",
+    "rule": "Decreto 3571 art. 35",
+    "text": "What the mark means for rezoning.",
+    "sources": ["key"],
+    "whole": [1234],
+    "part": [5678]
+  },
   "candidates": [
     {
       "id": "minas-25-7ha-g29640200",
@@ -507,6 +515,9 @@ the site (`authors`: "Gallito listing"), and its title has reference codes remov
 - `padron` is set only when the listing itself states the number.
 - `at` is the place the listing names, geocoded in `osm2026parcelplacesuy`, and how far from it the
   land could lie.
+- `transformable` copies the padrón numbers a department's planning decree lists as rural land
+  potentially transformable to suburban (Lavalleja's Decreto 3571 art. 35), `whole` or `part` as
+  the decree marks them with "(p)". No padrón is in both lists.
 - `research` is the note under `research/` that explains the search and the choice; the parcel page
   links to it.
 - `choice.summary` says plainly whether any farm is good enough; `target` and `runner_up` are the
@@ -521,6 +532,8 @@ the site (`authors`: "Gallito listing"), and its title has reference codes remov
   within the radius plus 5 km; its number is not written) or `place`. Also `near`,
   `match_rejected`, `lat` and `lon` rounded to 0.01 degree, `radius_km` (0 for a padrón),
   `section` and `outline_ha`.
+- `transformable`: for a padrón in `transformable.department`, `whole`, `part` or `no` as the list
+  has it; null for a padrón elsewhere and for a farm known only by a place.
 - `coneat`: the padrón's index, or the area-weighted mean of the rural padrones within the radius.
 - `terrain`: elevation, slope and the share of ground facing each quarter, from IDE Uruguay's
   2.5 m model inside a padrón or Copernicus GLO-30 over the radius.

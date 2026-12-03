@@ -117,6 +117,17 @@ the nearest city of any tier in `data/targets.csv`. From a place, each can be of
 60 Lavalleja sales of 10 ha or more in the first half of 2025, USD 4,097 a hectare
 [@diea2025compraventas1semuy]. Asking prices are not sale prices.
 
+**Planning.** Lavalleja's departmental guidelines mark some rural land "Rural Productivo
+Potencialmente Transformable a Suburbano Turístico Residencial", drawn on its plan no. 23 of road
+bands, and list those padrones by number, whole or in part (art. 35); Decreto 3854 of 2023 did not
+amend the article [@lavalleja2019dec3571gubuy]. The mark decides the procedure for a cluster of
+homes. On marked land a Programa de Actuación Integrada of the abbreviated kind rezones it. On
+rural land without the mark the department must declare the change of departmental interest, and
+the programme must pass every procedure and public hearing the law sets (Ley 18.308 art. 21-BIS)
+[@impo2008ley18308uy]. Each farm whose padrón is known in Lavalleja is checked against the list,
+whole, in part or not at all; a farm known only by a place cannot be, and Maldonado's plan was not
+read. None of the farms checked is on the list.
+
 ## The farms whose land is known
 
 Nine farms have a known padrón: two state it, and seven have the one padrón in Lavalleja or
@@ -303,7 +314,9 @@ Uruguay. On these farms, in order:
    gauge on a water-filled hose [@nrcan2004microhydro].
 4. **The land and the law.** The padrón's survey plan from the seller, and from the Intendencia, in
    writing, the land's category and whether part of it could become suburban for a cluster of homes
-   [@lavalleja2019directricesdec3571] [@impo2008ley18308uy].
+   [@lavalleja2019directricesdec3571] [@impo2008ley18308uy]. Neither farm is on the land the
+   guidelines mark potentially transformable (below), so the change would take the law's full
+   procedure.
 5. **Septic ground.** A sanitary engineer's test of the soil, slope and wet-season water table where a
    shared filter would go, away from floodable ground and 50 m from a stream's flood plain
    [@impo2025dec226uy] [@jdl2019art65uy].
@@ -325,7 +338,8 @@ Uruguay. On these farms, in order:
   publish none.
 - **Any farm's well.** No register lists a dry hole, and no listing gives a pumping test.
 - **Planning.** Whether Lavalleja or Maldonado would let a co-operative cluster its homes on any of
-  these farms is the Intendencia's to say, in writing, before an offer.
+  these farms is the Intendencia's to say, in writing, before an offer. What the decree settles is
+  only which procedure applies. Maldonado's plan was not read.
 - **The listings themselves.** Areas, prices and claims are the sellers'. A title search and a survey
   are a notary's and a surveyor's work.
 - **Mapped roads.** A road whose surface OpenStreetMap does not record is not counted as paved, so a

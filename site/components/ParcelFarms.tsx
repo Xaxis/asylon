@@ -27,6 +27,20 @@ const SEEN_SHORT: Record<string, string> = {
   "NO HAY FAJA NI CALZADA NI HUELLA": "nothing on the ground",
 };
 
+/** Whether a farm's padrón lies on land the department's plan marks potentially transformable. */
+const PLANNING: Record<"whole" | "part" | "no", string> = {
+  whole:
+    "On land the department's plan marks potentially transformable, so the shorter rezoning applies",
+  part: "Partly on land the department's plan marks potentially transformable; the rest needs the full rezoning",
+  no: "Not on land the department's plan marks potentially transformable, so rezoning takes the full procedure",
+};
+/** The same, under a table's access cell. */
+const PLANNING_SHORT: Record<"whole" | "part" | "no", string> = {
+  whole: "marked transformable",
+  part: "partly marked transformable",
+  no: "not marked transformable",
+};
+
 const WORD: Record<ParcelVerdict, string> = {
   meets: "Room enough",
   central: "Room at the central figure",
@@ -129,7 +143,7 @@ function road(m: Measured, compact = false): string {
   return `${at} (${seen}); ${paved}`;
 }
 
-function Summary({ r }: { r: CandidateRow }) {
+function Summary({ r, planning }: { r: CandidateRow; planning: Candidates["transformable"] }) {
   const { c, m } = r;
   return (
     <dl className={styles.facts}>
@@ -173,6 +187,15 @@ function Summary({ r }: { r: CandidateRow }) {
         <dt>Access</dt>
         <dd>{road(m)}</dd>
       </div>
+      {m.transformable ? (
+        <div>
+          <dt>Planning</dt>
+          <dd>
+            {PLANNING[m.transformable]} ({planning.rule})
+            <Cites keys={planning.sources} />
+          </dd>
+        </div>
+      ) : null}
       <div>
         <dt>Distances</dt>
         <dd>
@@ -204,7 +227,7 @@ function Pick({ label, p, f }: { label: string; p: Candidates["target"]; f: Cand
         For {f.people}: <Verdict checks={p.row.now} /> To grow to {f.grown}:{" "}
         <Verdict checks={p.row.grown} />
       </p>
-      <Summary r={p.row} />
+      <Summary r={p.row} planning={f.transformable} />
       <h4>Why</h4>
       <ul>
         {p.why.map((x) => (
@@ -268,7 +291,7 @@ function FarmTable({
   onPadron,
 }: {
   title: string;
-  note: string;
+  note: React.ReactNode;
   rows: CandidateRow[];
   f: Candidates;
   onPadron: boolean;
@@ -296,7 +319,7 @@ function FarmTable({
               <th scope="col">{onPadron ? "Ground" : "Ground around it"}</th>
               <th scope="col">{onPadron ? "Water" : "Water the listing claims"}</th>
               <th scope="col">Soil</th>
-              {onPadron ? <th scope="col">Access</th> : null}
+              {onPadron ? <th scope="col">Access; planning</th> : null}
               <th scope="col" className="r">
                 Minas; hospital, km
               </th>
@@ -326,7 +349,14 @@ function FarmTable({
                 <td>{ground(r.m)}</td>
                 <td>{onPadron ? water(r, true) : claimed(r)}</td>
                 <td className={styles.fit}>{soil(r.m)}</td>
-                {onPadron ? <td>{road(r.m, true)}</td> : null}
+                {onPadron ? (
+                  <td>
+                    {road(r.m, true)}
+                    <span className={styles.where}>
+                      {r.m.transformable ? PLANNING_SHORT[r.m.transformable] : "planning not read"}
+                    </span>
+                  </td>
+                ) : null}
                 <td className="r">
                   {km(r.m.minas_km, r.m, "")}; {km(r.m.hospital.km, r.m, "")}
                 </td>
@@ -408,7 +438,12 @@ export function ParcelFarms({
       </p>
       <FarmTable
         title="Farms whose padrón is known"
-        note="Measured on the padrón itself."
+        note={
+          <>
+            Measured on the padrón itself. Planning: {f.transformable.text}
+            <Cites keys={f.transformable.sources} />
+          </>
+        }
         rows={f.rows.filter((r) => exact(r.m))}
         f={f}
         onPadron

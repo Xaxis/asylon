@@ -14,6 +14,8 @@
  *   ideuy2026mdt); over a radius, Copernicus GLO-30 (a 30 m surface model that includes trees,
  *   copernicus2026glo30). Elevation, slope by Horn's method, and the share of the ground facing each
  *   quarter of the compass, ground under FLAT_DEG counting as flat.
+ * - Planning: whether the padrón lies on land its department's plan marks potentially
+ *   transformable (Lavalleja's Decreto 3571 art. 35, listed in data/parcel-candidates.json).
  * - Soil: the padrón's CONEAT index; over a radius, the mean of the rural padrones within it,
  *   weighted by their whole cadastral areas.
  * - Streams on or beside a padrón (within NEAR_M): IDE Uruguay's consolidated hydrography
@@ -92,9 +94,23 @@ interface Candidate {
 }
 interface File {
   region: string;
+  /** The padrones a department's plan marks potentially transformable, whole or in part. */
+  transformable: { department: string; rule: string; whole: number[]; part: number[] };
   candidates: Candidate[];
 }
 const spec = JSON.parse(readFileSync(join(DATA, "parcel-candidates.json"), "utf8")) as File;
+
+/**
+ * Whether a padrón lies on the land its department's plan marks potentially transformable: all of
+ * it, part of it, or none. Null where the list is another department's, whose plan was not read.
+ */
+function transformable(department: string, padron: number): "whole" | "part" | "no" | null {
+  const t = spec.transformable;
+  if (department !== t.department) return null;
+  if (t.whole.includes(padron)) return "whole";
+  if (t.part.includes(padron)) return "part";
+  return "no";
+}
 
 // Geometry -----------------------------------------------------------------------------------------
 
@@ -743,6 +759,7 @@ for (const c of spec.candidates) {
         section: found.p.SECCAT,
         outline_ha: round(m2 / 10_000, 1),
       },
+      transformable: transformable(found.department, found.p.PADRON),
       coneat: coneat === null ? null : { index: coneat, basis: "padron" },
       terrain: { source: "ideuy2026mdt", ...terrain },
       streams,
@@ -781,6 +798,7 @@ for (const c of spec.candidates) {
         section: null,
         outline_ha: null,
       },
+      transformable: null,
       coneat: await coneatAround(p, r),
       terrain: { source: "copernicus2026glo30", ...terrain },
       streams: null,
@@ -833,6 +851,7 @@ await writeJson(join(DERIVED, "parcel-candidates.json"), {
   region: spec.region,
   sources: [
     "mgap2026coneatservice",
+    "lavalleja2019dec3571gubuy",
     "ideuy2026mdt",
     "ideuy2026licencia",
     "copernicus2026glo30",
@@ -855,6 +874,7 @@ await writeJson(join(DERIVED, "parcel-candidates.json"), {
   ],
   notes: [
     `location: basis padron-listed is the padrón the listing states; padron-area the one rural padrón in Lavalleja or Maldonado whose cadastral area equals the listing's to the square metre and whose centroid lies within radius plus ${MATCH_SLACK_KM} km of the place the listing names (its number is not written); place the place the listing names (near), geocoded, when neither holds, with match_rejected saying why an area match was refused. lat and lon are rounded to ${PLACES} decimals of a degree; radius_km is how far the land could be from that point (0 for a padrón, whose centroid it is). outline_ha is the padrón outline's own area, to check against the cadastral area; CONEAT's outlines are drawn from old cartography and can differ from it by a tenth or more.`,
+    `transformable: for a padrón in ${spec.transformable.department}, whether ${spec.transformable.rule} marks all of it (whole), part of it (part) or none of it (no) potentially transformable, from the list in data/parcel-candidates.json; null where the padrón is in another department, whose plan was not read, or is not known.`,
     `terrain: inside a padrón, every 2.5 m cell of the national terrain model; over a radius, every Copernicus GLO-30 cell (about 30 m, a surface model that includes trees) within it. Slope by Horn's method; facing_pct is the share of the ground facing each quarter of the compass (north is 315 to 45 degrees), ground under ${FLAT_DEG} degrees counting as flat.`,
     `streams: IDE Uruguay's consolidated hydrography (ideuy2026hidro). inside_m is the length of stream lines inside the padrón, most of them unnamed headwater courses that may run only after rain; fall_m the difference between the highest and lowest terrain heights along them there, the most fall a turbine on the padrón could use, though flow is least where the fall is most; named lists the named streams on it or within ${NEAR_M} m of it, m 0 where one crosses it. No flows are measured, and no map says which courses run all year.`,
     "road: the nearest way in MTOP's road network to the padrón (m 0 where one crosses it), its category and what the imagery shows of its surface (calzada); easement is true where MTOP records it as a servidumbre de paso. national_route is the nearest national route in the same network; paved the nearest road OpenStreetMap tags with a paved surface. Straight-line distances.",

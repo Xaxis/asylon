@@ -82,3 +82,42 @@ test("the target and the runner up are two of the measured farms", () => {
     /not a candidate/,
   );
 });
+
+test("a farm's planning mark is read from the department's list, and only for its padrón", () => {
+  const t = file.transformable;
+  const listed = file.candidates as (CandidatesFile["candidates"][number] & {
+    padron: { department: string; number: number } | null;
+  })[];
+  let checked = 0;
+  for (const c of listed) {
+    const m = measured.candidates[c.id];
+    assert.ok(m, `${c.id} is measured`);
+    if (m.location.basis === "place") {
+      assert.equal(m.transformable, null, `${c.id}: no padrón, no mark`);
+      continue;
+    }
+    assert.ok(
+      m.transformable === null || ["whole", "part", "no"].includes(m.transformable),
+      `${c.id}: ${String(m.transformable)}`,
+    );
+    // Where the listing states the padrón, the mark must be the list's word for that number.
+    if (c.padron) {
+      const n = c.padron.number;
+      const want =
+        c.padron.department !== t.department
+          ? null
+          : t.whole.includes(n)
+            ? "whole"
+            : t.part.includes(n)
+              ? "part"
+              : "no";
+      assert.equal(m.transformable, want, `${c.id}: padrón ${n}`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 0, "at least one listing states its padrón");
+  // The list itself: no padrón both whole and in part.
+  assert.ok(!t.whole.some((n) => t.part.includes(n)));
+  const f = run(file.region);
+  assert.deepEqual(f?.transformable.sources, t.sources);
+});

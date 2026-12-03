@@ -766,6 +766,14 @@ for (const t of money?.terms ?? [])
     region?: unknown;
     as_of?: unknown;
     research?: unknown;
+    transformable?: {
+      department?: unknown;
+      rule?: unknown;
+      text?: unknown;
+      sources?: unknown[];
+      whole?: unknown[];
+      part?: unknown[];
+    };
     candidates?: Record<string, unknown>[];
     choice?: {
       target?: { id?: unknown };
@@ -788,6 +796,19 @@ for (const t of money?.terms ?? [])
     !existsSync(join(ROOT, file.research))
   )
     fail(where, "research must name the note under research/ that explains the choice");
+  // The decree's list of potentially transformable padrones: whole numbers, none in both lists.
+  const tr = file.transformable;
+  if (!tr || typeof tr.department !== "string" || !text(tr.rule) || !text(tr.text))
+    fail(where, "transformable needs the department, the rule and what the mark means");
+  for (const k of tr?.sources ?? [])
+    if (!sources.has(String(k))) fail(where, `transformable source ${String(k)} is not a source`);
+  if (!tr?.sources?.length) fail(where, "transformable needs a source");
+  const whole = new Set(tr?.whole ?? []);
+  for (const n of [...(tr?.whole ?? []), ...(tr?.part ?? [])])
+    if (!(Number.isInteger(n) && (n as number) > 0))
+      fail(where, `transformable padrón ${String(n)} is not a number`);
+  for (const n of tr?.part ?? [])
+    if (whole.has(n)) fail(where, `transformable padrón ${String(n)} is both whole and in part`);
   const ids = new Set<string>();
   for (const c of file.candidates ?? []) {
     const at = `${where} ${String(c.id)}`;

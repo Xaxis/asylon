@@ -59,6 +59,8 @@ export interface CandidatesFile {
   research: string;
   search: Claim;
   counts: { gallito: number; infocasas: number; candidates: number; copies: number };
+  /** The padrones a department's plan marks potentially transformable, and what that means. */
+  transformable: Claim & { department: string; rule: string; whole: number[]; part: number[] };
   candidates: Candidate[];
   set_aside: (Claim & { what: string })[];
   choice: { summary: Claim; target: Pick; runner_up: Pick; visit: VisitCheck[] };
@@ -73,6 +75,8 @@ export interface Measured {
     section: number | null;
     outline_ha: number | null;
   };
+  /** Whether the padrón lies on land its department's plan marks potentially transformable. */
+  transformable: "whole" | "part" | "no" | null;
   coneat: { index: number; basis: "padron" | "around"; padrones?: number } | null;
   terrain: {
     source: string;
@@ -127,6 +131,8 @@ export interface Candidates {
   /** The land the plan buys on its central figures, plant diet, and what it costs at its price. */
   planLand: { now: { ha: number; usd: number }; grown: { ha: number; usd: number } };
   setAside: CandidatesFile["set_aside"];
+  /** What the planning mark on a farm means, and the rule that sets it. */
+  transformable: Claim & { rule: string };
   rows: CandidateRow[];
   target: Pick & { row: CandidateRow };
   runnerUp: Pick & { row: CandidateRow };
@@ -215,6 +221,11 @@ export function farms(a: {
     band,
     planLand,
     setAside: file.set_aside,
+    transformable: {
+      rule: file.transformable.rule,
+      text: file.transformable.text,
+      sources: file.transformable.sources,
+    },
     rows,
     target: { ...target, row: row(target.id) },
     runnerUp: { ...runner_up, row: row(runner_up.id) },
@@ -227,6 +238,7 @@ export function farms(a: {
       ...visit.flatMap((x) => x.sources),
       ...summary.sources,
       ...file.set_aside.flatMap((x) => x.sources),
+      ...file.transformable.sources,
       ...measured.sources,
     ],
     attribution: measured.attribution,
