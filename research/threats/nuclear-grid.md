@@ -305,27 +305,27 @@ production in year 2 and the share of people who would be starving with and with
 | Country | Production change, 5 Tg | Production change, 150 Tg | Starving at 150 Tg, no trade | Starving at 150 Tg, with trade |
 |---|---|---|---|---|
 | Australia | -7.7% | +24.2% | 0% | 0% |
-| New Zealand | -7.9% | -60.9% | 0% (68% if herds are slaughtered) | 16% |
+| New Zealand | -7.9% | -60.9% | 0% (68% if herds are slaughtered) | 45% |
 | Iceland | -9.0% | -64.5% | under 50,000 people | 0% |
-| Argentina | -2.5% | -73.9% | 3% | 45% |
-| Uruguay | -4.2% | -62.1% | 0% | 29% |
-| Chile | +16.3% | -63.7% | 65% | 49% |
-| Brazil | -5.8% | -67.1% | 40% | 43% |
+| Argentina | -2.5% | -73.9% | 3% | 52% |
+| Uruguay | -4.2% | -62.1% | 0% | 47% |
+| Chile | +16.3% | -63.7% | 65% | 57% |
+| Brazil | -5.8% | -67.1% | 40% | 54% |
 | United States | -13.8% | -99.7% | 98% | 98% |
 | Canada | -32.4% | -99.8% | 100% | 99% |
-| Ireland | +9.1% | -97.4% | 67% | 93% |
-| United Kingdom | +1.0% | -99.6% | 90% | 93% |
-| Norway | -24.0% | -74.7% | 96% | 98% |
+| Ireland | +9.1% | -97.4% | 67% | 87% |
+| United Kingdom | +1.0% | -99.6% | 90% | 87% |
+| Norway | -24.0% | -74.7% | 96% | 96% |
 | Sweden | -36.6% | -99.2% | 99% | 99% |
 | Finland | -48.2% | -98.5% | 98% | 98% |
 | Denmark (proxy for the Faroes) | +48.4% | -98.5% | 91% | 96% |
-| Japan | -7.3% | -93.4% | 98% | 97% |
-| Switzerland | -18.4% | -99.9% | 99% | 100% |
+| Japan | -7.3% | -93.4% | 98% | 96% |
+| Switzerland | -18.4% | -99.9% | 99% | 99% |
 | Austria | -33.9% | -100% | 100% | 100% |
-| Portugal | +4.3% | -96.5% | 87% | 89% |
+| Portugal | +4.3% | -96.5% | 87% | 83% |
 
-The starving columns use the paper's Livestock case (herds kept and fed as now). Three patterns
-stand out. Food exporters in the south (Australia, New Zealand, Argentina, Uruguay) come through a
+The starving columns use the paper's Livestock case (herds kept and fed as now): Table S4 without
+trade, Table S7 with it. Three patterns stand out. Food exporters in the south (Australia, New Zealand, Argentina, Uruguay) come through a
 regional war almost untouched and, without trade, even a global one. Continued trade hurts the
 exporters in the worst case because their food is shipped away. And the high northern latitudes
 fail almost completely in the large war. A separate study of island refuges using the same

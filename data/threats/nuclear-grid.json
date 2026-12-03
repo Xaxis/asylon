@@ -85,7 +85,7 @@
     "location_sensitivity": {
       "level": 2,
       "criteria": ["nuclear_distance", "fallout_upwind", "city_distance", "nuclear_winter_food"],
-      "note": "Being far from the likely theatres (Europe east of the Elbe, the Korean peninsula, South Asia) and from target sets removes direct harm; the country's food balance decides how a regional soot case lands. At 5 Tg Xia et al. show almost no starvation in Australia, New Zealand, Argentina, Uruguay, Brazil or the United States."
+      "note": "Being far from the likely theatres (Europe east of the Elbe, the Korean peninsula, South Asia) and from target sets removes direct harm; the country's food balance decides how a regional soot case lands. At 5 Tg Xia et al. show almost no starvation in Australia, New Zealand, Argentina, Uruguay, Brazil or the United States, whether trade continues or not."
     },
     "infrastructure": ["shelter", "food", "health", "economy", "comms"],
     "sources": ["karger2023xpt", "kristensen2025europe", "kristensen2025pakistan", "wikipedia2026indopak", "sciutto2024rigorously", "toon2019arsenals", "xia2022nuclearwinter", "xia2022si", "kristensen2024northkorea"]

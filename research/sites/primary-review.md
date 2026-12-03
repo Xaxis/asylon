@@ -155,6 +155,7 @@ the facts that would change it.
 | Nearest likely nuclear target (tier 1 or 2) | Whiteman AFB, 241 km | Miami, 7,190 km | Pine Gap, 4,035 km | Pine Gap, 4,101 km |
 | Targets upwind | F. E. Warren and Minot Minuteman III fields, Whiteman | Montevideo (about 100 km) and Buenos Aires (about 290 km), both tier 3: plausible only in the broadest exchanges | Australian cities 2,000 km away | the same, and Auckland (tier 3) |
 | Without food in year 2 of the 150 Tg nuclear-winter case, trade cut off | 305.9 of 312.2 million (livestock kept) | none of 3.4 million, livestock kept or not | none of 4.4 million with livestock kept; 3.0 million without | as West Coast |
+| The same, trade continuing | 305.6 of 312.2 million (livestock kept) | 1.6 of 3.4 million with livestock kept; 1.3 million without | 2.0 of 4.4 million with livestock kept; 1.2 million without | as West Coast |
 | Pandemic record: cumulative excess deaths per 100,000, 2020 to mid 2024 | 434 (United States) | 259 | 19 (New Zealand) | 19 |
 | Border | continental | land borders with Brazil and Argentina | sea only | sea only |
 | Political stability, WGI 2025 (scale about -2.5 to 2.5) | -0.30 | 1.30 | 1.18 | 1.18 |
@@ -181,10 +182,12 @@ What the rows say, threat by threat:
 - **Nuclear war and its winter.** This is where the Ozarks are weakest and no parcel helps. A
   shelter and stores can carry a village through fallout and a hungry first year, but not through
   a country where almost everyone around it is without food. Uruguay and New Zealand are both far
-  from every likely target and both stay fed in the models. Uruguay holds up even without
-  livestock, where New Zealand does not, but it shares a land border with Brazil, where 77.2 of
-  195.2 million would be without food in the same case [@xia2022si]: a real source of pressure
-  across a land border. New Zealand's weakness is fuel: it has refined none since 2022, and
+  from every likely target, and with trade cut off both stay fed in the models. Uruguay holds up
+  even without livestock, where New Zealand does not, but it shares a land border with Brazil,
+  where 77.2 of 195.2 million would be without food in the same case [@xia2022si]: a real source
+  of pressure across a land border. If trade continues, both fare worse: 1.6 of Uruguay's 3.4
+  million and 2.0 of New Zealand's 4.4 million go without food with livestock kept
+  [@xia2022si]. New Zealand's weakness is fuel: it has refined none since 2022, and
   onshore diesel would last about 28 days at normal use [@boyd2023islandrefuge] [@boyd2024nzfuel].
 - **Pandemics.** New Zealand is clearly the strongest: an island border its government closed early
   [@nzherald2020border], and the lowest excess deaths of the three countries by far
@@ -218,7 +221,9 @@ Where the model's protection gaps come from (published weights, points of the 0 
 
 The model's nuclear-winter rule scores the change in crop and fish production, which rates Uruguay
 and New Zealand alike and well below Australia; scored by the share of people left without food
-instead, as the red team proposed, both would score 10 and the United States almost nothing
+with trade cut off instead, as the red team proposed, both would score 10 and the United States
+almost nothing (with trade continuing, about half of each country goes without food in the same
+case [@xia2022si])
 (`research/site-redteam.md`, method point 6). That change would raise Uruguay and New Zealand
 alike and widen their lead over the Ozarks.
 

@@ -210,6 +210,11 @@ Score rubrics (10 best):
 }
 ```
 
+`nuclear_winter_food.starving_millions_150tg` (optional) holds Xia et al.'s people without food in
+Year 2 at 150 Tg, in millions: `population_2010_millions`, then `livestock_case_`,
+`partial_livestock_case_` and `no_livestock_case_`, each `no_trade` (Tables S4 to S6) and `trade`
+(Tables S7 to S9). Text that quotes one names its trade case.
+
 ## Model inputs: `data/inputs/<area>.json`
 
 Every number the capacity and cost model uses. An array:
