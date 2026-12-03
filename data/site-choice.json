@@ -49,6 +49,10 @@
           "sources": ["mgap2019pnaagrouy", "inumet2024finsequiauy"]
         },
         {
+          "text": "Groundwater is scarce in the hills' rock: the national hydrogeological map finds aquifers practically absent in the sierra units, and Dinagua permits Lavalleja's wells a median of 3.5 m3/h, with 26 of 181 under 1 m3/h and no record of the dry holes, so a large village may need more than one well.",
+          "sources": ["dinamige1986cartahidrouy", "dinagua2026pozosgs"]
+        },
+        {
           "text": "No small hydro scheme was found anywhere in Uruguay to learn from, and national hydro capacity has stood at 1,538 MW since 2015, so the village should not plan on hydro here.",
           "sources": ["miem2026balancepreliminar2025uy"]
         }
@@ -69,6 +73,10 @@
           {
             "text": "Valley soil for fields, and a well: an ordinary dug well on private land used only for drinking, hygiene and livestock needs no authorisation, but a drilled bore needs the Ministry's.",
             "sources": ["mgap2019pnaagrouy", "impo1978codigoaguasuy"]
+          },
+          {
+            "text": "A pumping test before purchase showing the parcel's wells together can give the busiest day's water at the village's planned size, since many wells in these rocks give little and the registers do not record the holes that found none.",
+            "sources": ["dinagua2026pozosgs", "dinamige1986cartahidrouy"]
           },
           {
             "text": "Nothing on floodable land, wetlands or floodplains, which the department's rules forbid anyway.",
