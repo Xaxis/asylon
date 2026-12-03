@@ -86,15 +86,17 @@
     },
     "water_rights": {
       "score": 6,
-      "note": "Under RMA s14(3)(b) an individual may take water for reasonable domestic needs and stock drinking without consent (described in [@ecan2025lwrp]); irrigation and larger takes need a water permit from Tasman District Council under the TRMP. Tasman's permitted-take volumes and allocation status for the Motueka and Takaka catchments were not verified (the council website blocked automated access).",
+      "note": "Under RMA s14(3)(b) fresh water may be taken without consent for an individual's reasonable domestic needs and animals' drinking water, if the take is not likely to harm the environment [@nzleg2024rmas14]; irrigation and larger takes need a water permit from Tasman District Council under the TRMP. Tasman's permitted-take volumes and allocation status for the Motueka and Takaka catchments were not verified (the council website blocked automated access).",
       "sources": [
-        "ecan2025lwrp"
+        "nzleg2024rmas14"
       ]
     },
     "hydro_permit": {
       "score": 5,
-      "note": "Small hydro needs a water permit to take, dam or divert plus bed-structure consents from the unitary council; the TRMP hydro rules were not verified. Precedent is good: the community-owned Onekaka scheme (0.94 MW, 2003) runs in Golden Bay and Cobb (34.3 MW) in the Takaka catchment [@wikipedia2026nzpowerstations].",
+      "note": "Unless a plan rule allows it, small hydro needs a water permit to take, dam or divert (RMA s14(2) and (3)(a)) [@nzleg2024rmas14] and a consent for an intake or weir in the stream bed (s13(1)(a)) [@nzleg2025rmas13], both from the unitary council; the TRMP hydro rules were not verified. Precedent is good: the community-owned Onekaka scheme (0.94 MW, 2003) runs in Golden Bay and Cobb (34.3 MW) in the Takaka catchment [@wikipedia2026nzpowerstations].",
       "sources": [
+        "nzleg2024rmas14",
+        "nzleg2025rmas13",
         "wikipedia2026nzpowerstations"
       ]
     },
@@ -474,11 +476,11 @@
     },
     "water_rights": {
       "score": 4,
-      "note": "Otago is still moving from historic deemed permits (mining rights) to RMA water permits under Chapter 10A of the Regional Plan: Water; new freshwater takes are limited to 6-year terms and short permits granted after 2020-03-18 were extended by 5 years by law in force 2025-08-21 [@orc2026waterplanfaq]. The draft Land and Water Regional Plan has no legal effect [@orc2026lwrpdraft]. RMA s14(3)(b) domestic and stock use still applies [@ecan2025lwrp].",
+      "note": "Otago is still moving from historic deemed permits (mining rights) to RMA water permits under Chapter 10A of the Regional Plan: Water; new freshwater takes are limited to 6-year terms and short permits granted after 2020-03-18 were extended by 5 years by law in force 2025-08-21 [@orc2026waterplanfaq]. The draft Land and Water Regional Plan has no legal effect [@orc2026lwrpdraft]. RMA s14(3)(b) still lets fresh water be taken without consent for an individual's reasonable domestic needs and animals' drinking water, if the take is not likely to harm the environment [@nzleg2024rmas14].",
       "sources": [
         "orc2026waterplanfaq",
         "orc2026lwrpdraft",
-        "ecan2025lwrp"
+        "nzleg2024rmas14"
       ]
     },
     "hydro_permit": {
@@ -669,16 +671,18 @@
     },
     "water_rights": {
       "score": 6,
-      "note": "RMA s14(3)(b) domestic and stock use applies (as described in [@ecan2025lwrp]); West Coast Regional Council plan volumes were not verified (council site blocked automated access). With abundant water, allocation pressure is low.",
+      "note": "RMA s14(3)(b) lets fresh water be taken without consent for an individual's reasonable domestic needs and animals' drinking water, if the take is not likely to harm the environment; the village's other takes need a regional plan rule or a water permit (s14(3)(a)) [@nzleg2024rmas14]. West Coast Regional Council plan volumes were not verified (the council site blocked automated access). With abundant water, allocation pressure is low.",
       "sources": [
-        "ecan2025lwrp"
+        "nzleg2024rmas14"
       ]
     },
     "hydro_permit": {
       "score": 6,
-      "note": "Small hydro is a West Coast tradition: Kaniere Forks (0.43 MW, 1911), Duffers (0.5 MW), Arnold (3.0 MW, 1932, Grey valley), Amethyst (7.6 MW, 2013), Matiri (5 MW, 2020) [@wikipedia2026nzpowerstations]. A water permit and bed-structure consent from the regional council is still needed; WCRC rule detail not verified.",
+      "note": "Small hydro is a West Coast tradition: Kaniere Forks (0.43 MW, 1911), Duffers (0.5 MW), Arnold (3.0 MW, 1932, Grey valley), Amethyst (7.6 MW, 2013), Matiri (5 MW, 2020) [@wikipedia2026nzpowerstations]. Unless a regional plan rule allows it, a scheme still needs a water permit to take or divert (RMA s14(2) and (3)(a)) [@nzleg2024rmas14] and a consent for an intake or weir in the stream bed (s13(1)(a)) [@nzleg2025rmas13]; the West Coast rules were not verified.",
       "sources": [
-        "wikipedia2026nzpowerstations"
+        "wikipedia2026nzpowerstations",
+        "nzleg2024rmas14",
+        "nzleg2025rmas13"
       ]
     },
     "building": {
@@ -2076,6 +2080,8 @@
         "presidencia2024hospitalminasuy",
         "osm2026lavallejanominatim",
         "camdel2026homeuy",
+        "asse2021ctiminasuy",
+        "camdel2026coberturauy",
         "asse2026hospitalmaldonadouy"
       ],
       "date": "2026-11"
@@ -2252,10 +2258,12 @@
     },
     "healthcare": {
       "score": 8,
-      "note": "ASSE's departmental hospital in Minas has a surgical block renovated in 2024 [@presidencia2024hospitalminasuy] and CAMDEL runs a private sanatorium with maternity and neonatal services [@camdel2026homeuy], both within 2 km. ICU capacity in Minas was not confirmed; Hospital de Maldonado is 65 km away [@asse2026hospitalmaldonadouy]. ASSE has a rural policlinic in Solís de Mataojo but none in Villa Serrana [@asse2025raplavallejauy].",
+      "note": "ASSE's departmental hospital in Minas has a surgical block renovated in 2024 [@presidencia2024hospitalminasuy] and an adult intensive care unit, enlarged in January 2021 from 8 beds to 12 [@asse2021ctiminasuy]; CAMDEL runs a private sanatorium with maternity and neonatal services [@camdel2026homeuy] and lists adult and paediatric intensive care as of 2026-04 [@camdel2026coberturauy], both within 2 km. Hospital de Maldonado is 65 km away [@asse2026hospitalmaldonadouy]. ASSE has a rural policlinic in Solís de Mataojo but none in Villa Serrana [@asse2025raplavallejauy].",
       "sources": [
         "presidencia2024hospitalminasuy",
+        "asse2021ctiminasuy",
         "camdel2026homeuy",
+        "camdel2026coberturauy",
         "asse2026hospitalmaldonadouy",
         "asse2025raplavallejauy"
       ]

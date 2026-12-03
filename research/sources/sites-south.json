@@ -6718,5 +6718,29 @@
     "type": "dataset",
     "accessed": "2026-12-03",
     "note": "API v2.10.1, source MERRA2, read 2026-12-03. Monthly mean mm a day times the days of each month gives yearly totals: 1991 to 2020 mean 1,195 mm, driest year of those 30 1996 at 880 mm; 2020 880, 2022 827, 2023 386, 2024 529, 2025 573. INIA Las Brujas, about 106 km away, recorded 904 mm in 2023, 1,081 in 2024 and 814 in 2025, so the recent yearly totals at this point are far below the nearest gauge. No script in the repository fetches this series; the site's climate uses the climatology endpoint, which has no years."
+  },
+  {
+    "key": "nzleg2024rmas14",
+    "title": "Resource Management Act 1991, section 14: Restrictions relating to water (version as at 3 September 2024)",
+    "authors": "New Zealand Parliament",
+    "publisher": "Parliamentary Counsel Office, New Zealand Legislation (via Wayback)",
+    "date": "2024-09-03",
+    "url": "https://web.archive.org/web/20240924180211/https://www.legislation.govt.nz/act/public/1991/0069/latest/DLM231974.html",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "s14(2): no person may take, use, dam or divert water other than open coastal water unless allowed by subsection (3). s14(3)(a): allowed if expressly allowed by a national environmental standard, a rule in a regional plan (and any proposed regional plan) or a resource consent. s14(3)(b): in the case of fresh water, if required for \"an individual’s reasonable domestic needs\" or \"the reasonable needs of a person’s animals for drinking water\", and the taking or use \"does not, or is not likely to, have an adverse effect on the environment\". The live site blocks automated access; this archived copy was read."
+  },
+  {
+    "key": "nzleg2025rmas13",
+    "title": "Resource Management Act 1991, section 13: Restriction on certain uses of beds of lakes and rivers (version as at 21 August 2025)",
+    "authors": "New Zealand Parliament",
+    "publisher": "Parliamentary Counsel Office, New Zealand Legislation (via Wayback)",
+    "date": "2025-08-21",
+    "url": "https://web.archive.org/web/20251003234825/https://legislation.govt.nz/act/public/1991/0069/latest/DLM231970.html",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "s13(1): no person may, in relation to the bed of any lake or river, (a) \"use, erect, reconstruct, place, alter, extend, remove, or demolish any structure or part of any structure in, on, under, or over the bed\" or (b) excavate, drill, tunnel or otherwise disturb the bed, unless expressly allowed by a national environmental standard, a rule in a regional plan or a resource consent. The live site blocks automated access; this archived copy was read."
   }
 ]
