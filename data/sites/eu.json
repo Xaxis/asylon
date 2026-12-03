@@ -955,14 +955,17 @@
       "date": "2024"
     },
     "hospital": {
-      "value": 20,
+      "value": 28.9,
       "unit": "km",
-      "note": "Mayo University Hospital, Castlebar [@wikipedia2026mayohospital]; University Hospital Galway further south [@wikipedia2026uhg]. Distance is an estimate.",
+      "note": "Median road distance from homes in Ballinrobe to the nearest HSE emergency department, 2026; 34.2 km from Tuam, 35.8 from the Erriff valley and 50.8 from Bundorragha by Doo Lough [@cso2026mdsi02]. The emergency departments of Mayo University Hospital in Castlebar [@wikipedia2026mayohospital] and University Hospital Galway [@wikipedia2026uhg] are open 24 hours every day [@hse2026edmayo][@hse2026edgalway].",
       "sources": [
+        "cso2026mdsi02",
         "wikipedia2026mayohospital",
-        "wikipedia2026uhg"
+        "wikipedia2026uhg",
+        "hse2026edmayo",
+        "hse2026edgalway"
       ],
-      "date": null
+      "date": "2026"
     },
     "land_cost": {
       "low": 6585,
@@ -983,46 +986,85 @@
       "date": null
     },
     "soil": {
-      "score": 5,
-      "note": "Wet grassland and peat in the west; better limestone soils in south Mayo and east Galway. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 6,
+      "note": "The Irish Soil Information System map shows fine loamy soil over limestone around Ballinrobe (the Ballincurra association) and fine loamy drift with limestones around Tuam (Faoldroim), but podzolic drift with siliceous stones in the Erriff valley (Glenary) and peat at Doo Lough and at the region's point [@teagasc2026isis]. The national synthesis puts acid and peat soils on the hills, mountains and western seaboard [@epa2014isisrr130]. Good ground in the lowland search areas, poor in the mountain valleys.",
+      "sources": [
+        "teagasc2026isis",
+        "epa2014isisrr130"
+      ]
     },
     "wildfire": {
       "score": 8,
-      "note": "Gorse and bog fires in dry springs; no large forest fire regime. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Gorse burns in every season, but the risk is greatest in dry spells from March to June [@dafm2026firemanagement]. In 2017 a very large fire burned at Cloosh in County Galway and a house was lost in County Mayo [@jrc2018fires2017]; in 2022 up to 400 ha of lowland raised bog burned at Curraghline outside Galway city [@jrc2023fires2022].",
+      "sources": [
+        "dafm2026firemanagement",
+        "jrc2018fires2017",
+        "jrc2023fires2022"
+      ]
     },
     "flood_landslide": {
-      "score": 6,
-      "note": "River and lake flooding around the Corrib and Moy systems; occasional bog slides. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 7,
+      "note": "The OPW's flood plan for the Corrib basin assessed Tuam and found no significant risk in a 1 percent a year flood; Ballinrobe was not among the communities needing assessment [@opw2018frmpcorrib]. Landslides belong to the mountains: Mayo holds 984 of the national database's 2,811 records, with 267 within 10 km of the Erriff valley and 324 of Doo Lough but none within 10 km of Ballinrobe [@gsi2026geohazardsrest], and over 40 slides struck Pollatomish in north-west Mayo in one night in September 2003 [@ilwg2006landslides]. Low risk for a lowland parcel; the mountain valleys carry real slide exposure.",
+      "sources": [
+        "opw2018frmpcorrib",
+        "gsi2026geohazardsrest",
+        "ilwg2006landslides"
+      ]
     },
     "tsunami": {
-      "score": 8,
-      "note": "Atlantic coast was reached by the 1755 Lisbon tsunami historically; inland sites are safe. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 9,
+      "note": "The Lisbon earthquakes of 1755 and 1761 sent tsunamis to Ireland, but the Geological Survey expects the likely worst case to resemble the coastal flooding of a storm surge [@gsi2026tsunami]; the modelled run-up for Galway Bay was about 3.4 m [@ucd2019tsunamiinundation]. The lowland search areas lie well inland; only the Killary end of the Erriff valley is near the sea.",
+      "sources": [
+        "gsi2026tsunami",
+        "ucd2019tsunamiinundation"
+      ]
     },
     "seismic_note": "Very low seismicity. Qualitative only.",
     "volcanic_note": "No volcanoes; Icelandic ash possible.",
     "water": {
-      "score": 10,
-      "note": "Very wet, with lakes and rivers. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 9,
+      "note": "Met Éireann's 1991 to 2020 grid gives about 1,343 mm of rain a year at Ballinrobe, 1,183 at Tuam and 2,881 in the Erriff valley [@met2023rainfallgrid9120]. Even the dry summer of 2018 left Claremorris with 71 percent of its usual June and July rain [@met2018summer]. Groundwater is less sure: Ballinrobe and Tuam sit on karstified limestone [@gsi2026geohazardsrest], where well yields vary and a high proportion are low [@gsi2026aquifercats], though 97 percent of the Corrib catchment's groundwater bodies are at good status [@epa2024corribc3]. Lakes and rivers make the surface supply reliable.",
+      "sources": [
+        "met2023rainfallgrid9120",
+        "met2018summer",
+        "gsi2026geohazardsrest",
+        "gsi2026aquifercats",
+        "epa2024corribc3"
+      ]
     },
     "water_rights": {
       "score": 8,
-      "note": "Small domestic and farm abstractions are light-touch (not verified this session). Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Under the 2022 abstractions act, taking 25 cubic metres a day or more must be registered with the EPA, and 2,000 or more needs a licence [@isb2022act48abstractions][@epa2026abstractionlicence]. A well serving a single dwelling is exempt, and collecting rainwater is not an abstraction [@isb2024si419]. Household use sits below registration; larger irrigation or a hydro diversion brings registration and an EPA assessment.",
+      "sources": [
+        "isb2022act48abstractions",
+        "isb2024si419",
+        "epa2026abstractionlicence"
+      ]
     },
     "hydro_permit": {
-      "score": 5,
-      "note": "Small hydro needs planning permission and environmental consent; low-head rivers dominate. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 4,
+      "note": "No exempted development class covers hydro (the microgeneration classes cover wind turbines, solar panels and heat pumps) [@isb2007si83], so a scheme needs planning permission [@isb2000pdas32]. Diverting a stream is an abstraction, registered from 25 cubic metres a day and licensed from 2,000, and the act lets only the ESB apply for a licence for a hydro-electric scheme, which may bar a private scheme above that threshold (a question for a solicitor) [@isb2022act48abstractions]. A dam on a salmon river must pass fish [@lrc2025fisheries1959]; fisheries guidelines recommend an environmental impact assessment for every new scheme and count spawning and nursery reaches as unsuitable [@crfb2005smallhydro]. The Erriff and Doo Lough waters are a special area of conservation for salmon and freshwater pearl mussel [@npws2021sy001932], so the valleys chosen for their head are the hardest to permit.",
+      "sources": [
+        "isb2007si83",
+        "isb2000pdas32",
+        "isb2022act48abstractions",
+        "lrc2025fisheries1959",
+        "crfb2005smallhydro",
+        "npws2021sy001932"
+      ]
     },
     "building": {
-      "score": 6,
-      "note": "Planning permission and building regulations; rural one-off houses are common. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 5,
+      "note": "Every new house needs planning permission [@isb2000pdas32]. Mayo presumes in favour of single rural houses outside the areas of strong urban influence around its larger towns (Ballinrobe is one), but on lakeshores, coasts and scenic routes asks for a long-standing link to the area [@mayo2025cdpvol1]; Galway asks applicants in Tuam's urban fringe to come from within 8 km [@galway2022cdpch4]. The building regulations need an assigned certifier, but a single new dwelling may opt out of statutory certification and an owner may act as builder [@isb2014si9][@isb2015si365]. A house may have its own well and treatment system [@epa2021dwwtscop]; a shared system discharging more than 5 cubic metres a day needs a council licence [@lrc2024lgwp1977].",
+      "sources": [
+        "isb2000pdas32",
+        "mayo2025cdpvol1",
+        "galway2022cdpch4",
+        "isb2014si9",
+        "isb2015si365",
+        "epa2021dwwtscop",
+        "lrc2024lgwp1977"
+      ]
     },
     "density_legal": {
       "score": 4,
@@ -1040,24 +1082,40 @@
     },
     "firearms": {
       "score": 2,
-      "note": "Strict licensing; self-defence not a reason. Legal context only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "A firearm certificate needs a good reason, and new certificates for short firearms are barred with narrow exceptions [@lrc2026firearms1925]. The Garda Commissioner's guidelines say there is no justification for a firearm for personal protection or protection of property [@garda2018firearmsguidelines]. Legal context only.",
+      "sources": [
+        "lrc2026firearms1925",
+        "garda2018firearmsguidelines"
+      ]
     },
     "community": {
       "score": 7,
-      "note": "English-speaking rural communities with a tradition of mutual help; welcoming to incomers. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Mayo had 137,970 people in 2022 [@cso2023f1004b] and 11,920 farms averaging 23.4 ha in 2020 [@cso2022ava], a working farm community. Meitheal is the old Irish word for neighbours coming together to save crops [@tusla2026meitheal], and Mayo's public participation network runs a weekly feature on community groups welcoming new communities [@mayoppn2026]. No source measures skills or welcome directly, so the score is a judgment on these facts.",
+      "sources": [
+        "cso2023f1004b",
+        "cso2022ava",
+        "tusla2026meitheal",
+        "mayoppn2026"
+      ]
     },
     "resupply": {
-      "score": 9,
-      "note": "Castlebar and Westport are towns with an international airport at Knock nearby; Galway city about an hour. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 10,
+      "note": "Castlebar had 13,054 people in 2022, Tuam 9,647 and Westport 6,872 [@cso2023f1015]; Tuam is itself a search area, and homes in Ballinrobe are a median 28.9 km by road from the nearest emergency department [@cso2026mdsi02]. Trains run from Castlebar and Westport to Dublin [@irishrail2025westport], and Ireland West Airport at Knock flies to Britain and continental Europe [@iwa2026destinations].",
+      "sources": [
+        "cso2023f1015",
+        "cso2026mdsi02",
+        "irishrail2025westport",
+        "iwa2026destinations"
+      ]
     },
     "healthcare": {
       "score": 8,
-      "note": "Acute hospital in Castlebar within about 30 minutes (estimate) [@wikipedia2026mayohospital].",
+      "note": "Mayo University Hospital's emergency department in Castlebar is open around the clock [@hse2026edmayo] [@wikipedia2026mayohospital], a median 28.9 km by road from Ballinrobe [@cso2026mdsi02]. University Hospital Galway is a Model 4 hospital with 24-hour acute surgery and critical care [@saolta2026uhg].",
       "sources": [
-        "wikipedia2026mayohospital"
+        "hse2026edmayo",
+        "wikipedia2026mayohospital",
+        "cso2026mdsi02",
+        "saolta2026uhg"
       ]
     },
     "climate_2075": {
@@ -1077,7 +1135,8 @@
     "weaknesses": [
       "Stamp 0 needs EUR 50,000 income per person and bars work [@irishimmigration2025retire]",
       "Rural housing policy resists clusters",
-      "High modelled famine exposure in the 150 Tg case [@xia2022si]"
+      "High modelled famine exposure in the 150 Tg case [@xia2022si]",
+      "Micro hydro needs planning permission and, above small flows, an abstraction licence; the Erriff and Doo Lough streams are a protected salmon and pearl mussel site [@npws2021sy001932]"
     ],
     "confidence": "medium",
     "search_areas": [

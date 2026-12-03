@@ -136,8 +136,12 @@ same: land follows people who live there and farm it.
 - **Scotland.** No nationality restriction. The Land Reform (Scotland) Act 2025 adds management
   obligations, prior notice and possible lotting only for holdings over 1,000 hectares
   [@lra2025scotland], far above any village holding.
-- **Ireland and Portugal.** No restriction on foreign buyers was found, but the statutes were not
-  opened this session, so this is a judgment to confirm.
+- **Ireland.** The Land Act 1965 once required the Land Commission's consent before anyone who was
+  not an Irish citizen or a resident of seven years could buy farmland [@isb1965landact]; the Land Act
+  2005 repealed that section [@isb2005landact]. Investment screening reaches only deals of EUR 2
+  million or more that touch security matters [@isb2023screening].
+- **Portugal.** No restriction on foreign buyers was found, but the statutes were not opened this
+  session, so this is a judgment to confirm.
 
 ### 1.3 Building a village on one holding
 
@@ -469,13 +473,31 @@ Mayo University Hospital in Castlebar [@wikipedia2026mayohospital] and Universit
 
 Land in the Northern and Western region cost EUR 14,851 per hectare for grassland in 2024 and EUR
 25,919 per hectare for arable land in 2023 [@eurostat2026landprices], about USD 6,585 and 11,493 per
-acre [@ecb2026fx]. No nationality restriction on buying was found (to confirm with a solicitor).
-Ireland is neutral, outside NATO [@wikipedia2026neutral], and has no major military targets.
+acre [@ecb2026fx]. The old consent rule for non-Irish buyers of farmland was repealed in 2005
+[@isb2005landact]. Ireland is neutral, outside NATO [@wikipedia2026neutral], and has no major military targets.
 
 Residency is possible for people of means through Stamp 0 [@irishimmigration2025retire], which
 suits retirees and remote-income households that do not need Irish jobs, but bars work. Planning is
-the harder problem: county development plans restrict new rural houses, often to people with local
-ties, so a cluster of new homes needs a special case. Cloughjordan's route, land next to an existing
+the harder problem. Mayo presumes in favour of single rural houses outside the areas of strong urban
+influence around its larger towns, Ballinrobe among them, but asks for a long-standing local link on
+lakeshores, coasts and scenic routes [@mayo2025cdpvol1]; Galway asks applicants in Tuam's urban
+fringe to come from within 8 km [@galway2022cdpch4]. Both policies are written for one house at a
+time, so a cluster of new homes needs a special case. Building control lets a single new dwelling
+opt out of statutory certification and its owner act as builder [@isb2015si365], and a house may
+have its own well and treatment system [@epa2021dwwtscop], but a shared system discharging more than
+5 cubic metres a day needs a licence [@lrc2024lgwp1977].
+
+Water is easy to hold and hard to use for power. A well for one dwelling is exempt, and abstractions
+under 25 cubic metres a day need neither registration nor licence [@isb2024si419]
+[@epa2026abstractionlicence]. Hydro is the opposite: no exempted development class covers it
+[@isb2007si83], diverting a stream is an abstraction under the 2022 act, whose section 87 lets only
+the ESB apply for a hydro-electric licence [@isb2022act48abstractions], and the Erriff and Doo Lough
+waters that give the best head are a special area of conservation for salmon and freshwater pearl
+mussel [@npws2021sy001932]. The ground splits the same way: fine loamy soils over limestone around
+Ballinrobe and Tuam, podzols and peat in the mountain valleys [@teagasc2026isis], and landslide
+records that cluster near Erriff and Doo Lough but not near Ballinrobe [@gsi2026geohazardsrest].
+Rain is reliable (about 1,343 mm a year at Ballinrobe) [@met2023rainfallgrid9120], but the limestone
+is karst, where well yields vary [@gsi2026aquifercats]. Cloughjordan's route, land next to an existing
 village developed under a plan, took four years [@wikipedia2026cloughjordan]. The climate is mild
 and likely to stay so, with the AMOC tail as the long-term risk that Ireland's weather service has
 already raised with the government [@reuters2025icelandamoc]. Ireland's modelled crop and fish
@@ -662,8 +684,9 @@ there.
   prices; quick-clay and avalanche maps for the search areas.
 - **Scotland:** hill and upland land prices; NPF4 and Highland rural housing policy for clustered
   homes; SEPA authorisation thresholds for small hydro.
-- **Ireland:** confirm that no restriction applies to foreign buyers; county development plan rules
-  for clustered rural housing in Mayo and Galway.
+- **Ireland:** whether section 87 of the 2022 abstractions act bars a private micro hydro licence;
+  which Galway rural housing zone covers the country around Tuam (Map 4.1 was not read); how Mayo
+  or Galway would treat a cluster of homes on one holding.
 - **Portugal:** regional land prices for the Centro interior; the agricultural and ecological reserve
   rules (RAN and REN) that limit rural building; confirmation of the D7 figures on the official visa
   site; the nationality period now in force.

@@ -420,14 +420,20 @@
       ]
     },
     "foreign_land": {
-      "score": 9,
-      "note": "No nationality restriction on rural land was found (judgment; the statute history was not checked this session). Planning, not ownership, is the constraint.",
-      "sources": []
+      "score": 10,
+      "note": "Section 45 of the Land Act 1965 required the Land Commission's consent before anyone who was not an Irish citizen or a resident of seven years could buy agricultural land [@isb1965landact]; the Land Act 2005 repealed it [@isb2005landact]. Screening of third-country investment applies only to deals of EUR 2 million or more that touch security matters [@isb2023screening]. Planning, not ownership, is the constraint.",
+      "sources": [
+        "isb1965landact",
+        "isb2005landact",
+        "isb2023screening"
+      ]
     },
     "privacy": {
       "score": 5,
-      "note": "GDPR lead regulator for many US tech firms; EU law applies (judgment, not researched this session).",
-      "sources": []
+      "note": "GDPR applies. Telecoms providers must keep subscriber data and internet source data for a year, and a judge may order every provider to keep traffic and location data for 12 months when the Minister shows a serious threat to state security [@lrc2025retention2011].",
+      "sources": [
+        "lrc2025retention2011"
+      ]
     },
     "healthcare_quality": {
       "value": 94.6,

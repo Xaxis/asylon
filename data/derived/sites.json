@@ -2071,7 +2071,7 @@
         11,
         2,
         7,
-        9,
+        10,
         7,
         8
       ],
@@ -3182,7 +3182,7 @@
       "variant_ranks": [
         10,
         6,
-        11,
+        12,
         9,
         7,
         12,
@@ -3449,6 +3449,276 @@
       ]
     },
     {
+      "id": "ie-west",
+      "name": "West of Ireland (Mayo and Galway)",
+      "country": "IE",
+      "group": "eu",
+      "lat": 53.7,
+      "lon": -9.2,
+      "why_considered": "Neutral country, maritime climate, no nuclear targets",
+      "rank": 11,
+      "resilience": 6.22,
+      "feasibility": 6.32,
+      "overall": 6.27,
+      "gated": null,
+      "variant_ranks": [
+        11,
+        12,
+        11,
+        13,
+        15,
+        10,
+        13,
+        9,
+        11,
+        14
+      ],
+      "scores": {
+        "nuclear_distance": 9.47,
+        "fallout_upwind": 9.59,
+        "city_distance": 5.92,
+        "isolation": 2.94,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 9,
+        "flood_landslide": 7,
+        "wildfire": 8,
+        "geomagnetic": 5.24,
+        "climate_2075": 7,
+        "nuclear_winter_food": 0.26,
+        "water": 9.5,
+        "growing": 6.53,
+        "hydro": 1.09,
+        "solar": 1.92,
+        "rule_of_law": 8.22,
+        "political_stability": 6.25,
+        "privacy": 5,
+        "island": 3,
+        "residency": 5,
+        "foreign_land": 10,
+        "land_cost": 3.53,
+        "building": 5,
+        "density_legal": 4,
+        "water_rights": 8,
+        "hydro_permit": 4,
+        "property_rights": 7.99,
+        "tax": 4,
+        "community": 7,
+        "healthcare": 8,
+        "resupply": 10,
+        "firearms": 2
+      },
+      "filled": [],
+      "facts": {
+        "id": "ie-west",
+        "country": "IE",
+        "lat": 53.7,
+        "lon": -9.2,
+        "city_500k_km": 198,
+        "pop_within_200km": 4321894,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 1165,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 56.9,
+        "relief_20km_m": 56,
+        "precip_mm": 1336,
+        "gdd5": 1729,
+        "solar_kwh_m2_day": 2.7,
+        "wind_from_deg": 267,
+        "pop_density": 37.2,
+        "land_cost_usd_acre": 9039,
+        "researched": {
+          "soil": 6,
+          "wildfire": 8,
+          "flood_landslide": 7,
+          "tsunami": 9,
+          "water": 9,
+          "water_rights": 8,
+          "hydro_permit": 4,
+          "building": 5,
+          "density_legal": 4,
+          "tax": 4,
+          "firearms": 2,
+          "community": 7,
+          "resupply": 10,
+          "healthcare": 8,
+          "climate_2075": 7
+        },
+        "wjp_rule_of_law": 0.82,
+        "wgi_political_stability": 0.75,
+        "ipri_property_rights": 7.594,
+        "nuclear_winter_food_pct": -97.4,
+        "country_scores": {
+          "privacy": 5,
+          "residency": 5,
+          "foreign_land": 10
+        },
+        "island": "linked_island"
+      },
+      "nearest_target": {
+        "id": "gb-coulport",
+        "name": "RNAD Coulport (Trident warhead storage)",
+        "km": 380
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Dublin",
+            "country": "Ireland",
+            "population": 1059000,
+            "km": 198
+          },
+          "city_500k": {
+            "name": "Dublin",
+            "country": "Ireland",
+            "population": 1059000,
+            "km": 198
+          },
+          "city_100k": {
+            "name": "Dublin",
+            "country": "Ireland",
+            "population": 1059000,
+            "km": 198
+          },
+          "town_10k": {
+            "name": "Galway",
+            "country": "Ireland",
+            "population": 75594,
+            "km": 49
+          },
+          "pop_within_100km": 100682,
+          "pop_within_200km": 1506967,
+          "major_highway_km": 47,
+          "secondary_highway_km": 14,
+          "corridor_km": 14
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "West Eifel Volcanic Field",
+            "country": "Germany",
+            "km": 1165,
+            "last_eruption": -8300,
+            "type": "Volcanic field"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Katla",
+            "km": 1240,
+            "last_eruption": 1918
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": null,
+          "coast": {
+            "km": 26,
+            "lat": 53.8,
+            "lon": -9.57
+          }
+        },
+        "relief": {
+          "elevation_m": 21,
+          "relief_20km_m": 56,
+          "relief_sd_m": 15,
+          "land_fraction": 1,
+          "geomagnetic_lat": 56.9
+        },
+        "climate": {
+          "temp_mean_c": 9.7,
+          "temp_coldest_month_c": 5.3,
+          "temp_warmest_month_c": 14.8,
+          "temp_min_coldest_c": -7.2,
+          "temp_max_warmest_c": 28.9,
+          "precip_mm": 1336,
+          "precip_driest_month_mm": 77,
+          "solar_kwh_m2_day": 2.7,
+          "solar_worst_month_kwh_m2_day": 0.5,
+          "gdd5": 1729,
+          "hdd18": 3019,
+          "temp_monthly_c": [
+            5.5,
+            5.3,
+            6.2,
+            8.4,
+            11.1,
+            13.6,
+            14.8,
+            14.6,
+            13.2,
+            10.4,
+            7.7,
+            5.9
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 296414,
+          "pop_100km": 696533,
+          "pop_200km": 4321894
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "fr-ile-longue",
+          "name": "Ile Longue SSBN base, Brest",
+          "km": 683,
+          "share": 0.017
+        },
+        {
+          "id": "is-keflavik",
+          "name": "Keflavik Air Base, Iceland",
+          "km": 1373,
+          "share": 0.012
+        },
+        {
+          "id": "gb-faslane",
+          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
+          "km": 384,
+          "share": 0.009
+        },
+        {
+          "id": "gb-coulport",
+          "name": "RNAD Coulport (Trident warhead storage)",
+          "km": 380,
+          "share": 0.004
+        },
+        {
+          "id": "fr-brest",
+          "name": "Brest naval base",
+          "km": 675,
+          "share": 0.004
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Neutral country with no major military targets",
+        "English-speaking, US-familiar culture",
+        "Open land market",
+        "Stamp 0 route for people with independent means [@irishimmigration2025retire]"
+      ],
+      "weaknesses": [
+        "Stamp 0 needs EUR 50,000 income per person and bars work [@irishimmigration2025retire]",
+        "Rural housing policy resists clusters",
+        "High modelled famine exposure in the 150 Tg case [@xia2022si]",
+        "Micro hydro needs planning permission and, above small flows, an abstraction licence; the Erriff and Doo Lough streams are a protected salmon and pearl mussel site [@npws2021sy001932]"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
       "id": "us-mi-up",
       "name": "Upper Peninsula, Michigan",
       "country": "US",
@@ -3456,13 +3726,13 @@
       "lat": 46.4,
       "lon": -87.4,
       "why_considered": "Great Lakes water, cited as a climate haven",
-      "rank": 11,
+      "rank": 12,
       "resilience": 5.4,
       "feasibility": 7.26,
       "overall": 6.26,
       "gated": null,
       "variant_ranks": [
-        11,
+        12,
         8,
         14,
         12,
@@ -3471,7 +3741,7 @@
         8,
         13,
         5,
-        14
+        15
       ],
       "scores": {
         "nuclear_distance": 9.32,
@@ -3728,13 +3998,13 @@
       "lat": 43.35,
       "lon": 142.4,
       "why_considered": "Food-producing island, foreigners may buy land",
-      "rank": 12,
+      "rank": 13,
       "resilience": 6.49,
       "feasibility": 6,
       "overall": 6.24,
       "gated": "residency",
       "variant_ranks": [
-        12,
+        13,
         14,
         10,
         10,
@@ -3997,275 +4267,6 @@
       ]
     },
     {
-      "id": "ie-west",
-      "name": "West of Ireland (Mayo and Galway)",
-      "country": "IE",
-      "group": "eu",
-      "lat": 53.7,
-      "lon": -9.2,
-      "why_considered": "Neutral country, maritime climate, no nuclear targets",
-      "rank": 13,
-      "resilience": 6.19,
-      "feasibility": 6.26,
-      "overall": 6.22,
-      "gated": null,
-      "variant_ranks": [
-        13,
-        13,
-        12,
-        14,
-        16,
-        11,
-        13,
-        10,
-        12,
-        16
-      ],
-      "scores": {
-        "nuclear_distance": 9.47,
-        "fallout_upwind": 9.59,
-        "city_distance": 5.92,
-        "isolation": 2.94,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 8,
-        "flood_landslide": 6,
-        "wildfire": 8,
-        "geomagnetic": 5.24,
-        "climate_2075": 7,
-        "nuclear_winter_food": 0.26,
-        "water": 10,
-        "growing": 6.03,
-        "hydro": 1.09,
-        "solar": 1.92,
-        "rule_of_law": 8.22,
-        "political_stability": 6.25,
-        "privacy": 5,
-        "island": 3,
-        "residency": 5,
-        "foreign_land": 9,
-        "land_cost": 3.53,
-        "building": 6,
-        "density_legal": 4,
-        "water_rights": 8,
-        "hydro_permit": 5,
-        "property_rights": 7.99,
-        "tax": 4,
-        "community": 7,
-        "healthcare": 8,
-        "resupply": 9,
-        "firearms": 2
-      },
-      "filled": [],
-      "facts": {
-        "id": "ie-west",
-        "country": "IE",
-        "lat": 53.7,
-        "lon": -9.2,
-        "city_500k_km": 198,
-        "pop_within_200km": 4321894,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 1165,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 56.9,
-        "relief_20km_m": 56,
-        "precip_mm": 1336,
-        "gdd5": 1729,
-        "solar_kwh_m2_day": 2.7,
-        "wind_from_deg": 267,
-        "pop_density": 37.2,
-        "land_cost_usd_acre": 9039,
-        "researched": {
-          "soil": 5,
-          "wildfire": 8,
-          "flood_landslide": 6,
-          "tsunami": 8,
-          "water": 10,
-          "water_rights": 8,
-          "hydro_permit": 5,
-          "building": 6,
-          "density_legal": 4,
-          "tax": 4,
-          "firearms": 2,
-          "community": 7,
-          "resupply": 9,
-          "healthcare": 8,
-          "climate_2075": 7
-        },
-        "wjp_rule_of_law": 0.82,
-        "wgi_political_stability": 0.75,
-        "ipri_property_rights": 7.594,
-        "nuclear_winter_food_pct": -97.4,
-        "country_scores": {
-          "privacy": 5,
-          "residency": 5,
-          "foreign_land": 9
-        },
-        "island": "linked_island"
-      },
-      "nearest_target": {
-        "id": "gb-coulport",
-        "name": "RNAD Coulport (Trident warhead storage)",
-        "km": 380
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Dublin",
-            "country": "Ireland",
-            "population": 1059000,
-            "km": 198
-          },
-          "city_500k": {
-            "name": "Dublin",
-            "country": "Ireland",
-            "population": 1059000,
-            "km": 198
-          },
-          "city_100k": {
-            "name": "Dublin",
-            "country": "Ireland",
-            "population": 1059000,
-            "km": 198
-          },
-          "town_10k": {
-            "name": "Galway",
-            "country": "Ireland",
-            "population": 75594,
-            "km": 49
-          },
-          "pop_within_100km": 100682,
-          "pop_within_200km": 1506967,
-          "major_highway_km": 47,
-          "secondary_highway_km": 14,
-          "corridor_km": 14
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "West Eifel Volcanic Field",
-            "country": "Germany",
-            "km": 1165,
-            "last_eruption": -8300,
-            "type": "Volcanic field"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Katla",
-            "km": 1240,
-            "last_eruption": 1918
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": null,
-          "coast": {
-            "km": 26,
-            "lat": 53.8,
-            "lon": -9.57
-          }
-        },
-        "relief": {
-          "elevation_m": 21,
-          "relief_20km_m": 56,
-          "relief_sd_m": 15,
-          "land_fraction": 1,
-          "geomagnetic_lat": 56.9
-        },
-        "climate": {
-          "temp_mean_c": 9.7,
-          "temp_coldest_month_c": 5.3,
-          "temp_warmest_month_c": 14.8,
-          "temp_min_coldest_c": -7.2,
-          "temp_max_warmest_c": 28.9,
-          "precip_mm": 1336,
-          "precip_driest_month_mm": 77,
-          "solar_kwh_m2_day": 2.7,
-          "solar_worst_month_kwh_m2_day": 0.5,
-          "gdd5": 1729,
-          "hdd18": 3019,
-          "temp_monthly_c": [
-            5.5,
-            5.3,
-            6.2,
-            8.4,
-            11.1,
-            13.6,
-            14.8,
-            14.6,
-            13.2,
-            10.4,
-            7.7,
-            5.9
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 296414,
-          "pop_100km": 696533,
-          "pop_200km": 4321894
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "fr-ile-longue",
-          "name": "Ile Longue SSBN base, Brest",
-          "km": 683,
-          "share": 0.017
-        },
-        {
-          "id": "is-keflavik",
-          "name": "Keflavik Air Base, Iceland",
-          "km": 1373,
-          "share": 0.012
-        },
-        {
-          "id": "gb-faslane",
-          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
-          "km": 384,
-          "share": 0.009
-        },
-        {
-          "id": "gb-coulport",
-          "name": "RNAD Coulport (Trident warhead storage)",
-          "km": 380,
-          "share": 0.004
-        },
-        {
-          "id": "fr-brest",
-          "name": "Brest naval base",
-          "km": 675,
-          "share": 0.004
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Neutral country with no major military targets",
-        "English-speaking, US-familiar culture",
-        "Open land market",
-        "Stamp 0 route for people with independent means [@irishimmigration2025retire]"
-      ],
-      "weaknesses": [
-        "Stamp 0 needs EUR 50,000 income per person and bars work [@irishimmigration2025retire]",
-        "Rural housing policy resists clusters",
-        "High modelled famine exposure in the 150 Tg case [@xia2022si]"
-      ],
-      "reaches": false,
-      "protection_rank": null,
-      "protection_variant_ranks": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    },
-    {
       "id": "cl-los-lagos",
       "name": "Los Lagos, Chile (Puerto Varas)",
       "country": "CL",
@@ -4288,7 +4289,7 @@
         17,
         8,
         26,
-        15
+        16
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -4558,7 +4559,7 @@
         15,
         9,
         15,
-        13,
+        14,
         14,
         9,
         10,
@@ -5114,7 +5115,7 @@
       "gated": null,
       "variant_ranks": [
         17,
-        12,
+        13,
         18,
         17,
         25,
@@ -5393,7 +5394,7 @@
         13,
         15,
         23,
-        11,
+        12,
         21
       ],
       "scores": {
@@ -6764,7 +6765,7 @@
         31,
         27,
         34,
-        10,
+        11,
         22,
         27,
         27,
@@ -8138,7 +8139,7 @@
         24,
         33,
         26,
-        15,
+        16,
         27,
         21,
         40,
