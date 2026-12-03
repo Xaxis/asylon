@@ -209,10 +209,14 @@ out.
 ### Canterbury foothills (`nz-canterbury`)
 
 The dearest of the four New Zealand regions: bare parcels asked NZ$26,261 to 66,982 per hectare,
-about US$5,800 to 14,900 per acre [@realestatenz2026rurallistings]. Selwyn's rural density is one
-dwelling per 20 ha in the Malvern Hills and Outer Plains, from the 2018 review
-[@selwyn2018ruraldensity]; a 100 ha block might hold five houses, and a cluster for 30 or more people
-would need discretionary consent. Water is the binding constraint. The Land and Water Regional Plan
+about US$5,800 to 14,900 per acre [@realestatenz2026rurallistings]. Selwyn's partially operative plan
+(November 2026) permits a home only where the site meets its density: 40 ha a home in the West
+Plains and Foothills, which take in the Malvern Hills, 20 ha on the East Plains and 4 ha on the
+Inner Plains, each home with one minor unit of up to 90 m2 beside it. A home beyond the density is
+restricted discretionary only with enough balance land to meet it, and otherwise non-complying
+[@selwyn2026districtplangruz]. So a 200 ha farm in the foothills holds five homes and five minor
+units, and a cluster for 30 or more people needs land in proportion or a non-complying consent.
+The 2018 review had proposed 20 ha in the Malvern Hills [@selwyn2018ruraldensity]. Water is the binding constraint. The Land and Water Regional Plan
 permits a small surface take scaled to the stream (2 m3 a day from a small stream) and groundwater
 of 10 m3 a day per property, but irrigation needs a consent and many catchments are
 over-allocated; a hydro take and return is restricted discretionary only if the intake and outfall
@@ -238,8 +242,13 @@ landscape (Teviot, Falls, Roaring Meg) [@wikipedia2026nzpowerstations]. The 2020
 the next basin burned 5,032 ha and 48 houses [@wikipedia2026lakeohau]. Dunstan Hospital in Clyde has
 no walk-in emergency department and sends surgery elsewhere [@dunstan2026hospitalservices]; the
 nearest surgical hospital is Dunedin, about 112 km away [@wikipedia2026sdhbhospitals]. Bare land
-asked about US$4,100 to 13,900 per acre [@realestatenz2026rurallistings]. District density rules
-could not be read, so the density score is provisional.
+asked about US$4,100 to 13,900 per acre [@realestatenz2026rurallistings]. Both districts allow one
+home on a rural title and a consent for more. Central Otago's Rural Resource Area caps homes at one
+a title unless more house people working the property, and a breach is a discretionary activity
+[@codc2026districtplanrural]. Southland's General Rural Zone permits one dwelling a title plus staff
+dwellings that grow with the farm, and more homes need a restricted discretionary consent judged
+only on the degree of non-compliance, financial contributions and natural hazards
+[@sdc2026districtplangruz]. Both plans were read as they stood in 2026.
 
 Search areas: the Teviot valley, the Manuherikia and Ida valleys, the Maniototo, northern
 Southland. What would end it: no secure irrigation water under short permits, and the drive to
@@ -503,7 +512,11 @@ in May, and landslides took bridges on BR-470 and damaged the BR-116 bridge to N
 [@wikipedia2026rscyclone2023br]. IPCC AR6 projects more mean and extreme precipitation here
 [@ipcc2021csafactsheetbr]. Environmental law shapes a site: 20% Legal Reserve, 30 m stream buffers,
 and an Atlantic Forest law that bars clearing advanced araucaria forest [@planalto2012lei12651br]
-[@planalto2006lei11428br].
+[@planalto2006lei11428br]. Caxias do Sul's plan lists no housing among the uses of its rural
+production zone, confines horizontal housing estates to urban land of at most 2 ha, and prohibits
+any unlisted use unless a neighbourhood impact study approves it [@caxias2019lc589br]: a written
+route at the city's discretion, untried for a village. The text read is current to 2022, and the
+other Serra municipalities' plans were not read.
 
 Search areas: Nova Petrópolis and Picada Café, the São Francisco de Paula and Cambará do Sul
 highlands, Caxias do Sul's rural districts, Antônio Prado. What would end it: members unable to
@@ -589,7 +602,7 @@ supported government planning for extreme risks [@kerr2025nzgcrattitudes].
 |---|---|---|---|---|---|---|---|---|---|
 | NZ Nelson-Tasman | 2,700 to 8,500 | 4 | 3 | 5 | 7 | 5 | 6 | 7 | 7 |
 | NZ Canterbury | 5,800 to 14,900 | 4 | 3 | 3 | 5 | 4 | 5 | 6 | 6 |
-| NZ Otago-Southland | 4,100 to 13,900 | 4 | 3 | 3 | 4 | 5 | 5 | 4 | 6 |
+| NZ Otago-Southland | 4,100 to 13,900 | 4 | 3 | 4 | 4 | 5 | 5 | 4 | 6 |
 | NZ West Coast | 2,800 to 5,000 | 4 | 3 | 5 | 10 | 6 | 9 | 7 | 7 |
 | Tasmania northwest | 5,700 to 17,300 | 3 | 6 | 2 | 8 | 7 | 6 | 6 | 8 |
 | Tasmania south | 2,350 to 15,000 | 3 | 6 | 2 | 6 | 7 | 4 | 8 | 7 |
@@ -598,7 +611,7 @@ supported government planning for extreme risks [@kerr2025nzgcrattitudes].
 | Chile Aysén | 1,580 to 2,910 | 8 | 9 | 3 | 8 | 5 | 7 | 7 | 8 |
 | Argentina El Bolsón | not found | 8 | 3 | 4 | 7 | 5 | 2 | 6 | 5 |
 | Uruguay Lavalleja | 1,658 to 5,221 | 9 | 9 | 4 | 6 | 5 | 7 | 8 | 7 |
-| Brazil Serra Gaúcha | 2,980 to 11,605 | 8 | 5 | 5 | 8 | 6 | 8 | 9 | 6 |
+| Brazil Serra Gaúcha | 2,980 to 11,605 | 8 | 5 | 4 | 8 | 6 | 8 | 9 | 6 |
 | Japan Hokkaido | 331 to 2,855 | 3 | 7 | 6 | 8 | 5 | 9 | 9 | 8 |
 
 **Strongest.** Chile's Los Lagos is the best balance of legal access and physical quality in the
@@ -643,14 +656,13 @@ council before ruling it in.
 ## Gaps
 
 Not verified in this round: Argentine land prices (every portal refused automated access); minimum
-rural lot sizes in the Comarca and whether it lies in the mapped border security zone; Central
-Otago and Southland density rules; the West Coast council's reading of GRUZ-R3 clause 3(i) and the
+rural lot sizes in the Comarca and whether it lies in the mapped border security zone; the West Coast council's reading of GRUZ-R3 clause 3(i) and the
 operative Grey District Plan rural density rule that applies alongside it while appeals run; West Coast and Tasman water-permit rules; Tasmanian
 owner-builder thresholds and surgical services at the northwest hospitals; whether Tenterfield's
 council would consent to a landsharing community today, whether the Koreelah scheme was approved, and
 whether the schedule changed after February 2026 (the live NSW legislation site refused automated
 requests); Chile's residence processing times and current visa fee table; the
-Serra municipal rural-zone rules and Rio Grande do Sul water thresholds; Uruguay's residence
+rural-zone rules of the Serra municipalities other than Caxias do Sul, and Rio Grande do Sul water thresholds; Uruguay's residence
 processing times (the 2025 yearbook counts applications and grants but not durations), and whether
 the 2020 bill on foreign land ownership has been revived; frost-free days everywhere (left to computed normals). Several land figures are
 asking prices from small samples (Aysén 13 listings, Tasmania under 10 sales per region). Every

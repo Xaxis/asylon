@@ -6742,5 +6742,53 @@
     "type": "law",
     "accessed": "2026-12-03",
     "note": "s13(1): no person may, in relation to the bed of any lake or river, (a) \"use, erect, reconstruct, place, alter, extend, remove, or demolish any structure or part of any structure in, on, under, or over the bed\" or (b) excavate, drill, tunnel or otherwise disturb the bed, unless expressly allowed by a national environmental standard, a rule in a regional plan or a resource consent. The live site blocks automated access; this archived copy was read."
+  },
+  {
+    "key": "codc2026districtplanrural",
+    "title": "Central Otago District Plan, Section 4: Rural Resource Area (ePlan revision 79, 22 September 2026, operative)",
+    "authors": "Central Otago District Council",
+    "publisher": "Central Otago District Council ePlan",
+    "date": "2026-09-22",
+    "url": "https://eplan.codc.govt.nz/eplan/api/l/r/19/0/false/22-Sep-2026/false",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "Read through the ePlan's data service (the council's own site refuses automated reads); the same text is in the archived Section 4 PDF operative 24 January 2024. Rule 4.7.3.vii: residential activity or a residential building platform 'not provided for in Rule 4.7.2.i, 4.7.2.ia, 4.7.2.ib and Rule 4.7.2.vii is a discretionary (restricted) activity'. Standard: 'There shall be no more than one residential activity on the relevant certificate of title unless additional residential activity is required to accommodate people working on the property and their families', with 'Breach: discretionary activity see Rule 4.7.4.i'. The plan-change register lists no rural plan change."
+  },
+  {
+    "key": "sdc2026districtplangruz",
+    "title": "Southland District Plan, General Rural Zone (ePlan revision 44, PC2 and PC3 operative, 29 May 2026)",
+    "authors": "Southland District Council",
+    "publisher": "Southland District Council ePlan",
+    "date": "2026-05-29",
+    "url": "https://eplan.southlanddc.govt.nz/eplan/api/l/r/44/0/false/29-May-2026/false",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "GRUZ-R1: 'Dwellings outside of Rural Settlement Areas are permitted provided that: Maximum number is one dwelling per Computer Freehold Register, with Additional Staff Dwellings as follows', one more on a property of 50 to 100 ha, two on 101 to 150 ha and three on 151 to 300 ha, and 150 m from any dwelling not in the same ownership. 'Activity Status when compliance with one performance standard is not achieved: RDIS Matters of Discretion: GRUZ-MAT1 Degree of Compliance GRUZ-MAT2 Financial Contributions GRUZ-MAT4 Natural Hazards Activity Status when compliance with two or more performance standard is not achieved: DIS'."
+  },
+  {
+    "key": "selwyn2026districtplangruz",
+    "title": "Partially Operative Selwyn District Plan (Appeals Version), General Rural Zone (ePlan revision 240, 24 November 2026)",
+    "authors": "Selwyn District Council",
+    "publisher": "Selwyn District Council ePlan",
+    "date": "2026-11-24",
+    "url": "https://eplan.selwyn.govt.nz/review/api/l/r/373/0/false/24-Nov-2026/false",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "GRUZ-R3.1: 'The establishment of a new ... residential unit, where the activity complies with GRUZ-SCHED2 - Residential Density - Specific Control Areas' is permitted. GRUZ-SCHED2, 'Minimum size of a site ( per residential unit )': Inner Plains 4ha, East Plains 20ha, 'West Plains and Foothills' 40ha, High Country 120ha. GRUZ-R6.1 permits one minor residential unit of up to 90 m2 for each principal unit, within 30 m of it. GRUZ-R5.5 makes a unit on an undersized site restricted discretionary only where 'Sufficient balance land is provided' to meet the density, and 'When compliance with any of GRUZ -R5.5 is not achieved: NC' (non-complying)."
+  },
+  {
+    "key": "caxias2019lc589br",
+    "title": "Lei Complementar nº 589, de 19 de novembro de 2019 (compilada, com a LC 638/2020): Plano Diretor de Caxias do Sul, with Anexo 02 (Tabela 02)",
+    "authors": "Município de Caxias do Sul",
+    "publisher": "Prefeitura de Caxias do Sul (via Wayback)",
+    "date": "2020-12-29",
+    "url": "http://web.archive.org/web/20220419171425id_/https://gcpstorage.caxias.rs.gov.br/documents/2021/01/e80e4916-6a53-47b5-8e2e-11d9510ff7dc.pdf",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "The city's servers refuse automated reads; this archived compiled text and its Anexo 02 (http://web.archive.org/web/20220117222355id_/https://gcpstorage.caxias.rs.gov.br/documents/2021/01/77bd1970-c902-49e3-a122-aa1efc87c05c.pdf) were read, current to 2022. Art. 59: the ZPR is 'destinada à promoção de atividades produtivas primárias, agroindustriais, residenciais e institucionais de atendimento às comunidades rurais'. Anexo 02, ZPR: permitted are community facilities, 'sedes campestres de associação', 'hotel fazenda e similares', agro-industry, agribusiness trade and services and 'atividades produtivas primárias e agropecuária'; no housing category is listed. Art. 76, parágrafo único: activities not listed are 'de uso proibido' unless they 'tenham aprovação por meio de Estudo de Impacto de Vizinhança e/ou Estudo de Impacto de Trânsito'. Art. 89 I: a 'Conjunto Residencial Horizontal' of at least 10 homes has an 'área máxima da gleba urbana: 20.000m²'."
   }
 ]

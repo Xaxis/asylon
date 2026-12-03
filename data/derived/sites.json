@@ -4218,7 +4218,7 @@
         18,
         9,
         16,
-        21,
+        22,
         23,
         17,
         8,
@@ -5302,7 +5302,7 @@
       "variant_ranks": [
         18,
         16,
-        24,
+        23,
         18,
         19,
         13,
@@ -5579,7 +5579,7 @@
       "variant_ranks": [
         19,
         17,
-        28,
+        29,
         21,
         32,
         7,
@@ -6126,10 +6126,10 @@
         26,
         23,
         29,
-        17,
+        16,
         24,
         21,
-        20,
+        19,
         25
       ],
       "scores": {
@@ -6389,11 +6389,11 @@
         19,
         27,
         20,
-        22,
-        18,
+        23,
+        17,
         23,
         22,
-        21,
+        20,
         26
       ],
       "scores": {
@@ -6651,7 +6651,7 @@
       "variant_ranks": [
         23,
         23,
-        30,
+        31,
         27,
         34,
         10,
@@ -6926,7 +6926,7 @@
         24,
         26,
         32,
-        26,
+        25,
         24,
         34,
         28
@@ -7182,275 +7182,6 @@
       ]
     },
     {
-      "id": "br-serra-gaucha",
-      "name": "Serra Gaucha, southern Brazil",
-      "country": "BR",
-      "group": "south",
-      "lat": -29.17,
-      "lon": -51.18,
-      "why_considered": "Temperate highland farming",
-      "rank": 25,
-      "resilience": 5.6,
-      "feasibility": 6.05,
-      "overall": 5.82,
-      "gated": null,
-      "variant_ranks": [
-        25,
-        26,
-        23,
-        30,
-        43,
-        16,
-        25,
-        26,
-        19,
-        29
-      ],
-      "scores": {
-        "nuclear_distance": 10,
-        "fallout_upwind": 9.19,
-        "city_distance": 0.4,
-        "isolation": 1.35,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 4,
-        "wildfire": 8,
-        "geomagnetic": 10,
-        "climate_2075": 6,
-        "nuclear_winter_food": 3.29,
-        "water": 9,
-        "growing": 8,
-        "hydro": 8,
-        "solar": 8.92,
-        "rule_of_law": 1.11,
-        "political_stability": 0.6,
-        "privacy": 5,
-        "island": 0,
-        "residency": 8,
-        "foreign_land": 5,
-        "land_cost": 4.16,
-        "building": 6,
-        "density_legal": 5,
-        "water_rights": 7,
-        "hydro_permit": 6,
-        "property_rights": 2.19,
-        "tax": 5,
-        "community": 7,
-        "healthcare": 9,
-        "resupply": 9,
-        "firearms": 4
-      },
-      "filled": [],
-      "facts": {
-        "id": "br-serra-gaucha",
-        "country": "BR",
-        "lat": -29.17,
-        "lon": -51.18,
-        "city_500k_km": 60,
-        "pop_within_200km": 8660118,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 1647,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": -20.6,
-        "relief_20km_m": 573,
-        "precip_mm": 1667,
-        "gdd5": 4431,
-        "solar_kwh_m2_day": 4.52,
-        "wind_from_deg": 269,
-        "pop_density": 100.5,
-        "land_cost_usd_acre": 7292.5,
-        "researched": {
-          "soil": 6,
-          "wildfire": 8,
-          "flood_landslide": 4,
-          "tsunami": 10,
-          "water": 8,
-          "water_rights": 7,
-          "hydro_permit": 6,
-          "building": 6,
-          "density_legal": 5,
-          "tax": 5,
-          "firearms": 4,
-          "community": 7,
-          "resupply": 9,
-          "healthcare": 9,
-          "climate_2075": 6
-        },
-        "wjp_rule_of_law": 0.5,
-        "wgi_political_stability": -0.38,
-        "ipri_property_rights": 4.984,
-        "nuclear_winter_food_pct": -67.1,
-        "country_scores": {
-          "privacy": 5,
-          "residency": 8,
-          "foreign_land": 5
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "us-miami-city",
-        "name": "Miami (city)",
-        "km": 6852
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Porto Alegre",
-            "country": "Brazil",
-            "population": 3917000,
-            "km": 98
-          },
-          "city_500k": {
-            "name": "Novo Hamburgo",
-            "country": "Brazil",
-            "population": 876990,
-            "km": 60
-          },
-          "city_100k": {
-            "name": "Caxias do Sul",
-            "country": "Brazil",
-            "population": 381270,
-            "km": 1
-          },
-          "town_10k": {
-            "name": "Caxias do Sul",
-            "country": "Brazil",
-            "population": 381270,
-            "km": 1
-          },
-          "pop_within_100km": 5987102,
-          "pop_within_200km": 6914501,
-          "major_highway_km": 88,
-          "secondary_highway_km": 13116,
-          "corridor_km": 88
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Blanco, Cerro",
-            "country": "Argentina",
-            "km": 1647,
-            "last_eruption": -2300,
-            "type": "Caldera"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Lascar",
-            "km": 1770,
-            "last_eruption": 2026
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": null
-        },
-        "relief": {
-          "elevation_m": 791,
-          "relief_20km_m": 573,
-          "relief_sd_m": 108,
-          "land_fraction": 1,
-          "geomagnetic_lat": -20.6
-        },
-        "climate": {
-          "temp_mean_c": 17.1,
-          "temp_coldest_month_c": 11.9,
-          "temp_warmest_month_c": 21.8,
-          "temp_min_coldest_c": -4.9,
-          "temp_max_warmest_c": 35.7,
-          "precip_mm": 1667,
-          "precip_driest_month_mm": 119,
-          "solar_kwh_m2_day": 4.52,
-          "solar_worst_month_kwh_m2_day": 2.45,
-          "gdd5": 4431,
-          "hdd18": 724,
-          "temp_monthly_c": [
-            21.8,
-            21.7,
-            20.3,
-            17.7,
-            14.1,
-            12.5,
-            11.9,
-            13.5,
-            15.1,
-            17.5,
-            18.9,
-            20.9
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 1090582,
-          "pop_100km": 5090843,
-          "pop_200km": 8660118
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "py-asuncion-city",
-          "name": "Asuncion (city)",
-          "km": 771,
-          "share": 0.033
-        },
-        {
-          "id": "br-porto-alegre-city",
-          "name": "Porto Alegre (city)",
-          "km": 98,
-          "share": 0.025
-        },
-        {
-          "id": "ar-rosario-city",
-          "name": "Rosario (city)",
-          "km": 996,
-          "share": 0.024
-        },
-        {
-          "id": "ar-buenos-aires-city",
-          "name": "Buenos Aires (city)",
-          "km": 910,
-          "share": 0.022
-        },
-        {
-          "id": "uy-montevideo-city",
-          "name": "Montevideo (city)",
-          "km": 788,
-          "share": 0.021
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Cool, wet highland plateau (700 to 1,000 m) with about 1,800 mm of rain spread through the year",
-        "Deep smallholder and cooperative culture (Sicredi founded at Nova Petropolis in 1902)",
-        "Resident foreigners may buy 30 to 45 ha per person without any authorisation; outside the 150 km border strip",
-        "Six surgical hospitals in Caxias do Sul; SUS open to residents",
-        "Steep gorges give excellent micro-hydro head; plants of 5 MW or less only notify ANEEL",
-        "Highland land from about US$3,000 to US$8,000 per acre asking (2026-11)"
-      ],
-      "weaknesses": [
-        "Extreme rainfall: 2023 cyclone and 2024 floods cut roads, bridges and a dam in the Serra",
-        "Land purchase needs residency first; foreign-controlled companies face the same caps (STF 2026)",
-        "Atlantic Forest and APP rules restrict clearing and stream-side works",
-        "Heavy consumption taxes and a 27.5% top income tax",
-        "Portuguese essential; firearm licensing discretionary",
-        "Colonial valleys near Gramado and Bento are expensive"
-      ],
-      "reaches": false,
-      "protection_rank": null,
-      "protection_variant_ranks": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    },
-    {
       "id": "nz-canterbury",
       "name": "Canterbury foothills, New Zealand",
       "country": "NZ",
@@ -7458,13 +7189,13 @@
       "lat": -43.5,
       "lon": 171.8,
       "why_considered": "Farmland, snowmelt rivers, east of the Alps",
-      "rank": 26,
+      "rank": 25,
       "resilience": 7.12,
       "feasibility": 4.68,
       "overall": 5.77,
       "gated": null,
       "variant_ranks": [
-        26,
+        25,
         34,
         17,
         22,
@@ -7473,7 +7204,7 @@
         37,
         17,
         31,
-        31
+        30
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -7706,6 +7437,275 @@
         "20 ha per dwelling in the foothills; clustering needs consent",
         "Several active faults (Alpine, Hope, Greendale) and nor'west fire weather",
         "Highest land prices of the four NZ regions (about US$5,800 to US$14,900 per acre asking)"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "br-serra-gaucha",
+      "name": "Serra Gaucha, southern Brazil",
+      "country": "BR",
+      "group": "south",
+      "lat": -29.17,
+      "lon": -51.18,
+      "why_considered": "Temperate highland farming",
+      "rank": 26,
+      "resilience": 5.6,
+      "feasibility": 5.92,
+      "overall": 5.76,
+      "gated": null,
+      "variant_ranks": [
+        26,
+        30,
+        25,
+        32,
+        43,
+        18,
+        27,
+        26,
+        22,
+        31
+      ],
+      "scores": {
+        "nuclear_distance": 10,
+        "fallout_upwind": 9.19,
+        "city_distance": 0.4,
+        "isolation": 1.35,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 4,
+        "wildfire": 8,
+        "geomagnetic": 10,
+        "climate_2075": 6,
+        "nuclear_winter_food": 3.29,
+        "water": 9,
+        "growing": 8,
+        "hydro": 8,
+        "solar": 8.92,
+        "rule_of_law": 1.11,
+        "political_stability": 0.6,
+        "privacy": 5,
+        "island": 0,
+        "residency": 8,
+        "foreign_land": 5,
+        "land_cost": 4.16,
+        "building": 6,
+        "density_legal": 4,
+        "water_rights": 7,
+        "hydro_permit": 6,
+        "property_rights": 2.19,
+        "tax": 5,
+        "community": 7,
+        "healthcare": 9,
+        "resupply": 9,
+        "firearms": 4
+      },
+      "filled": [],
+      "facts": {
+        "id": "br-serra-gaucha",
+        "country": "BR",
+        "lat": -29.17,
+        "lon": -51.18,
+        "city_500k_km": 60,
+        "pop_within_200km": 8660118,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 1647,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": -20.6,
+        "relief_20km_m": 573,
+        "precip_mm": 1667,
+        "gdd5": 4431,
+        "solar_kwh_m2_day": 4.52,
+        "wind_from_deg": 269,
+        "pop_density": 100.5,
+        "land_cost_usd_acre": 7292.5,
+        "researched": {
+          "soil": 6,
+          "wildfire": 8,
+          "flood_landslide": 4,
+          "tsunami": 10,
+          "water": 8,
+          "water_rights": 7,
+          "hydro_permit": 6,
+          "building": 6,
+          "density_legal": 4,
+          "tax": 5,
+          "firearms": 4,
+          "community": 7,
+          "resupply": 9,
+          "healthcare": 9,
+          "climate_2075": 6
+        },
+        "wjp_rule_of_law": 0.5,
+        "wgi_political_stability": -0.38,
+        "ipri_property_rights": 4.984,
+        "nuclear_winter_food_pct": -67.1,
+        "country_scores": {
+          "privacy": 5,
+          "residency": 8,
+          "foreign_land": 5
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "us-miami-city",
+        "name": "Miami (city)",
+        "km": 6852
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Porto Alegre",
+            "country": "Brazil",
+            "population": 3917000,
+            "km": 98
+          },
+          "city_500k": {
+            "name": "Novo Hamburgo",
+            "country": "Brazil",
+            "population": 876990,
+            "km": 60
+          },
+          "city_100k": {
+            "name": "Caxias do Sul",
+            "country": "Brazil",
+            "population": 381270,
+            "km": 1
+          },
+          "town_10k": {
+            "name": "Caxias do Sul",
+            "country": "Brazil",
+            "population": 381270,
+            "km": 1
+          },
+          "pop_within_100km": 5987102,
+          "pop_within_200km": 6914501,
+          "major_highway_km": 88,
+          "secondary_highway_km": 13116,
+          "corridor_km": 88
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Blanco, Cerro",
+            "country": "Argentina",
+            "km": 1647,
+            "last_eruption": -2300,
+            "type": "Caldera"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Lascar",
+            "km": 1770,
+            "last_eruption": 2026
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": null
+        },
+        "relief": {
+          "elevation_m": 791,
+          "relief_20km_m": 573,
+          "relief_sd_m": 108,
+          "land_fraction": 1,
+          "geomagnetic_lat": -20.6
+        },
+        "climate": {
+          "temp_mean_c": 17.1,
+          "temp_coldest_month_c": 11.9,
+          "temp_warmest_month_c": 21.8,
+          "temp_min_coldest_c": -4.9,
+          "temp_max_warmest_c": 35.7,
+          "precip_mm": 1667,
+          "precip_driest_month_mm": 119,
+          "solar_kwh_m2_day": 4.52,
+          "solar_worst_month_kwh_m2_day": 2.45,
+          "gdd5": 4431,
+          "hdd18": 724,
+          "temp_monthly_c": [
+            21.8,
+            21.7,
+            20.3,
+            17.7,
+            14.1,
+            12.5,
+            11.9,
+            13.5,
+            15.1,
+            17.5,
+            18.9,
+            20.9
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 1090582,
+          "pop_100km": 5090843,
+          "pop_200km": 8660118
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "py-asuncion-city",
+          "name": "Asuncion (city)",
+          "km": 771,
+          "share": 0.033
+        },
+        {
+          "id": "br-porto-alegre-city",
+          "name": "Porto Alegre (city)",
+          "km": 98,
+          "share": 0.025
+        },
+        {
+          "id": "ar-rosario-city",
+          "name": "Rosario (city)",
+          "km": 996,
+          "share": 0.024
+        },
+        {
+          "id": "ar-buenos-aires-city",
+          "name": "Buenos Aires (city)",
+          "km": 910,
+          "share": 0.022
+        },
+        {
+          "id": "uy-montevideo-city",
+          "name": "Montevideo (city)",
+          "km": 788,
+          "share": 0.021
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Cool, wet highland plateau (700 to 1,000 m) with about 1,800 mm of rain spread through the year",
+        "Deep smallholder and cooperative culture (Sicredi founded at Nova Petropolis in 1902)",
+        "Resident foreigners may buy 30 to 45 ha per person without any authorisation; outside the 150 km border strip",
+        "Six surgical hospitals in Caxias do Sul; SUS open to residents",
+        "Steep gorges give excellent micro-hydro head; plants of 5 MW or less only notify ANEEL",
+        "Highland land from about US$3,000 to US$8,000 per acre asking (2026-11)"
+      ],
+      "weaknesses": [
+        "Extreme rainfall: 2023 cyclone and 2024 floods cut roads, bridges and a dam in the Serra",
+        "Land purchase needs residency first; foreign-controlled companies face the same caps (STF 2026)",
+        "Atlantic Forest and APP rules restrict clearing and stream-side works",
+        "Heavy consumption taxes and a 27.5% top income tax",
+        "Portuguese essential; firearm licensing discretionary",
+        "Colonial valleys near Gramado and Bento are expensive"
       ],
       "reaches": false,
       "protection_rank": null,
@@ -8277,14 +8277,14 @@
       "variant_ranks": [
         29,
         36,
-        25,
+        24,
         28,
         30,
         39,
         28,
-        30,
+        31,
         29,
-        30
+        29
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -8548,8 +8548,8 @@
       "variant_ranks": [
         30,
         37,
-        29,
-        34,
+        30,
+        35,
         38,
         35,
         31,
@@ -8823,12 +8823,12 @@
       "variant_ranks": [
         31,
         31,
-        31,
+        32,
         29,
         27,
         33,
         36,
-        29,
+        30,
         42,
         33
       ],
@@ -9100,13 +9100,13 @@
       "gated": null,
       "variant_ranks": [
         32,
-        30,
+        29,
         34,
-        31,
+        30,
         28,
         37,
         34,
-        32,
+        33,
         24,
         34
       ],
@@ -9375,9 +9375,9 @@
       "gated": null,
       "variant_ranks": [
         33,
-        29,
+        28,
         35,
-        33,
+        34,
         31,
         26,
         32,
@@ -9650,7 +9650,7 @@
       "gated": null,
       "variant_ranks": [
         34,
-        28,
+        27,
         37,
         36,
         41,
@@ -9929,12 +9929,12 @@
         35,
         43,
         21,
-        32,
+        31,
         24,
         44,
-        43,
+        44,
         20,
-        36,
+        37,
         4
       ],
       "scores": {
@@ -10192,13 +10192,13 @@
       "gated": null,
       "variant_ranks": [
         36,
-        27,
+        26,
         41,
         37,
         40,
         25,
         39,
-        31,
+        32,
         39,
         37
       ],
@@ -10470,7 +10470,7 @@
         31,
         35,
         38,
-        22,
+        21,
         39
       ],
       "scores": {
@@ -10738,7 +10738,7 @@
         38,
         37,
         38,
-        27,
+        26,
         43,
         17,
         40
@@ -11538,6 +11538,275 @@
       ]
     },
     {
+      "id": "nz-otago-southland",
+      "name": "Central Otago and Southland, New Zealand",
+      "country": "NZ",
+      "group": "south",
+      "lat": -45.25,
+      "lon": 169.38,
+      "why_considered": "Orchards, hydro, low density",
+      "rank": 41,
+      "resilience": 6.58,
+      "feasibility": 4.55,
+      "overall": 5.47,
+      "gated": null,
+      "variant_ranks": [
+        41,
+        44,
+        28,
+        33,
+        21,
+        48,
+        42,
+        29,
+        36,
+        44
+      ],
+      "scores": {
+        "nuclear_distance": 10,
+        "fallout_upwind": 9.9,
+        "city_distance": 10,
+        "isolation": 7.59,
+        "seismic": 0.5,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 6,
+        "wildfire": 5,
+        "geomagnetic": 8.44,
+        "climate_2075": 6,
+        "nuclear_winter_food": 3.91,
+        "water": 5.62,
+        "growing": 3.79,
+        "hydro": 7.47,
+        "solar": 6,
+        "rule_of_law": 8.44,
+        "political_stability": 8.4,
+        "privacy": 5,
+        "island": 10,
+        "residency": 4,
+        "foreign_land": 3,
+        "land_cost": 3.54,
+        "building": 5,
+        "density_legal": 4,
+        "water_rights": 4,
+        "hydro_permit": 5,
+        "property_rights": 8.16,
+        "tax": 5,
+        "community": 6,
+        "healthcare": 4,
+        "resupply": 7,
+        "firearms": 2
+      },
+      "filled": [],
+      "facts": {
+        "id": "nz-otago-southland",
+        "country": "NZ",
+        "lat": -45.25,
+        "lon": 169.38,
+        "city_500k_km": 1037,
+        "pop_within_200km": 423448,
+        "quakes_m6_150km": 3,
+        "quakes_m7_300km": 5,
+        "volcano_nearest_km": 766,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": -48.9,
+        "relief_20km_m": 826,
+        "precip_mm": 951,
+        "gdd5": 1013,
+        "solar_kwh_m2_day": 3.76,
+        "wind_from_deg": 268,
+        "pop_density": 2.4,
+        "land_cost_usd_acre": 9000,
+        "researched": {
+          "soil": 5,
+          "wildfire": 5,
+          "flood_landslide": 6,
+          "tsunami": 10,
+          "water": 4,
+          "water_rights": 4,
+          "hydro_permit": 5,
+          "building": 5,
+          "density_legal": 4,
+          "tax": 5,
+          "firearms": 2,
+          "community": 6,
+          "resupply": 7,
+          "healthcare": 4,
+          "climate_2075": 6
+        },
+        "wjp_rule_of_law": 0.83,
+        "wgi_political_stability": 1.18,
+        "ipri_property_rights": 7.674,
+        "nuclear_winter_food_pct": -60.9,
+        "country_scores": {
+          "privacy": 5,
+          "residency": 4,
+          "foreign_land": 3
+        },
+        "island": "island_country"
+      },
+      "nearest_target": {
+        "id": "au-pine-gap",
+        "name": "Joint Defence Facility Pine Gap",
+        "km": 3991
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Auckland",
+            "country": "New Zealand",
+            "population": 1377200,
+            "km": 1037
+          },
+          "city_500k": {
+            "name": "Auckland",
+            "country": "New Zealand",
+            "population": 1377200,
+            "km": 1037
+          },
+          "city_100k": {
+            "name": "Dunedin",
+            "country": "New Zealand",
+            "population": 117700,
+            "km": 112
+          },
+          "town_10k": {
+            "name": "Queenstown",
+            "country": "New Zealand",
+            "population": 16600,
+            "km": 57
+          },
+          "pop_within_100km": 31387,
+          "pop_within_200km": 240344,
+          "major_highway_km": 617,
+          "secondary_highway_km": 1,
+          "corridor_km": 1
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Taranaki",
+            "country": "New Zealand",
+            "km": 766,
+            "last_eruption": 1800,
+            "type": "Stratovolcano"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Ruapehu",
+            "km": 836,
+            "last_eruption": 2007
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 3,
+          "quakes_m7_300km": 5,
+          "quake_largest_300km": {
+            "mag": 7.8,
+            "place": "97 km WSW of Te Anau, New Zealand",
+            "year": 2009
+          }
+        },
+        "relief": {
+          "elevation_m": 147,
+          "relief_20km_m": 826,
+          "relief_sd_m": 212,
+          "land_fraction": 1,
+          "geomagnetic_lat": -48.9
+        },
+        "climate": {
+          "temp_mean_c": 6.7,
+          "temp_coldest_month_c": 0.6,
+          "temp_warmest_month_c": 12.6,
+          "temp_min_coldest_c": -12.6,
+          "temp_max_warmest_c": 31.1,
+          "precip_mm": 951,
+          "precip_driest_month_mm": 66,
+          "solar_kwh_m2_day": 3.76,
+          "solar_worst_month_kwh_m2_day": 1.23,
+          "gdd5": 1013,
+          "hdd18": 4131,
+          "temp_monthly_c": [
+            12.6,
+            12.5,
+            10.5,
+            7.1,
+            4,
+            1.2,
+            0.6,
+            2.1,
+            4.2,
+            6.1,
+            8.6,
+            11.2
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 20327,
+          "pop_100km": 82272,
+          "pop_200km": 423448
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "au-canberra",
+          "name": "Canberra (national command)",
+          "km": 2035,
+          "share": 0.003
+        },
+        {
+          "id": "au-sydney-city",
+          "name": "Sydney (city)",
+          "km": 1997,
+          "share": 0.003
+        },
+        {
+          "id": "au-garden-island",
+          "name": "Fleet Base East, Garden Island, Sydney",
+          "km": 1998,
+          "share": 0.003
+        },
+        {
+          "id": "au-melbourne-city",
+          "name": "Melbourne (city)",
+          "km": 2183,
+          "share": 0.003
+        },
+        {
+          "id": "au-williamtown",
+          "name": "RAAF Base Williamtown",
+          "km": 2045,
+          "share": 0.003
+        }
+      ],
+      "confidence": "low",
+      "strengths": [
+        "Very low density (about 2.4 people/km2) and continental, sunny climate",
+        "Long small-hydro tradition and permitted small dams on tiny catchments",
+        "Stone-fruit and orchard skills; milder winters projected",
+        "Bare land from about US$4,100 to US$13,900 per acre (asking)"
+      ],
+      "weaknesses": [
+        "Semi-arid basins and an unsettled water-permit regime (6-year terms)",
+        "No surgical hospital within 110 km",
+        "Dry-country fire risk (Lake Ohau 2020)",
+        "District plan density rules not verified"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
       "id": "ca-bc-kootenay",
       "name": "West Kootenay, British Columbia (Nelson, Slocan)",
       "country": "CA",
@@ -11545,13 +11814,13 @@
       "lat": 49.61,
       "lon": -117.56,
       "why_considered": "Hydro-rich mountain valleys, strong back-to-the-land community",
-      "rank": 41,
+      "rank": 42,
       "resilience": 5.24,
       "feasibility": 5.7,
       "overall": 5.46,
       "gated": null,
       "variant_ranks": [
-        41,
+        42,
         33,
         43,
         40,
@@ -11560,7 +11829,7 @@
         38,
         37,
         32,
-        44
+        45
       ],
       "scores": {
         "nuclear_distance": 5.17,
@@ -11798,275 +12067,6 @@
         "Slow BC water licensing (about 344 days) and allocation notations on many streams",
         "Canadian firearms law and a 53.5% top income tax rate",
         "Trauma care is in Trail, over an hour away"
-      ],
-      "reaches": false,
-      "protection_rank": null,
-      "protection_variant_ranks": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "nz-otago-southland",
-      "name": "Central Otago and Southland, New Zealand",
-      "country": "NZ",
-      "group": "south",
-      "lat": -45.25,
-      "lon": 169.38,
-      "why_considered": "Orchards, hydro, low density",
-      "rank": 42,
-      "resilience": 6.58,
-      "feasibility": 4.42,
-      "overall": 5.39,
-      "gated": null,
-      "variant_ranks": [
-        42,
-        44,
-        32,
-        35,
-        23,
-        48,
-        45,
-        33,
-        37,
-        46
-      ],
-      "scores": {
-        "nuclear_distance": 10,
-        "fallout_upwind": 9.9,
-        "city_distance": 10,
-        "isolation": 7.59,
-        "seismic": 0.5,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 6,
-        "wildfire": 5,
-        "geomagnetic": 8.44,
-        "climate_2075": 6,
-        "nuclear_winter_food": 3.91,
-        "water": 5.62,
-        "growing": 3.79,
-        "hydro": 7.47,
-        "solar": 6,
-        "rule_of_law": 8.44,
-        "political_stability": 8.4,
-        "privacy": 5,
-        "island": 10,
-        "residency": 4,
-        "foreign_land": 3,
-        "land_cost": 3.54,
-        "building": 5,
-        "density_legal": 3,
-        "water_rights": 4,
-        "hydro_permit": 5,
-        "property_rights": 8.16,
-        "tax": 5,
-        "community": 6,
-        "healthcare": 4,
-        "resupply": 7,
-        "firearms": 2
-      },
-      "filled": [],
-      "facts": {
-        "id": "nz-otago-southland",
-        "country": "NZ",
-        "lat": -45.25,
-        "lon": 169.38,
-        "city_500k_km": 1037,
-        "pop_within_200km": 423448,
-        "quakes_m6_150km": 3,
-        "quakes_m7_300km": 5,
-        "volcano_nearest_km": 766,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": -48.9,
-        "relief_20km_m": 826,
-        "precip_mm": 951,
-        "gdd5": 1013,
-        "solar_kwh_m2_day": 3.76,
-        "wind_from_deg": 268,
-        "pop_density": 2.4,
-        "land_cost_usd_acre": 9000,
-        "researched": {
-          "soil": 5,
-          "wildfire": 5,
-          "flood_landslide": 6,
-          "tsunami": 10,
-          "water": 4,
-          "water_rights": 4,
-          "hydro_permit": 5,
-          "building": 5,
-          "density_legal": 3,
-          "tax": 5,
-          "firearms": 2,
-          "community": 6,
-          "resupply": 7,
-          "healthcare": 4,
-          "climate_2075": 6
-        },
-        "wjp_rule_of_law": 0.83,
-        "wgi_political_stability": 1.18,
-        "ipri_property_rights": 7.674,
-        "nuclear_winter_food_pct": -60.9,
-        "country_scores": {
-          "privacy": 5,
-          "residency": 4,
-          "foreign_land": 3
-        },
-        "island": "island_country"
-      },
-      "nearest_target": {
-        "id": "au-pine-gap",
-        "name": "Joint Defence Facility Pine Gap",
-        "km": 3991
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Auckland",
-            "country": "New Zealand",
-            "population": 1377200,
-            "km": 1037
-          },
-          "city_500k": {
-            "name": "Auckland",
-            "country": "New Zealand",
-            "population": 1377200,
-            "km": 1037
-          },
-          "city_100k": {
-            "name": "Dunedin",
-            "country": "New Zealand",
-            "population": 117700,
-            "km": 112
-          },
-          "town_10k": {
-            "name": "Queenstown",
-            "country": "New Zealand",
-            "population": 16600,
-            "km": 57
-          },
-          "pop_within_100km": 31387,
-          "pop_within_200km": 240344,
-          "major_highway_km": 617,
-          "secondary_highway_km": 1,
-          "corridor_km": 1
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Taranaki",
-            "country": "New Zealand",
-            "km": 766,
-            "last_eruption": 1800,
-            "type": "Stratovolcano"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Ruapehu",
-            "km": 836,
-            "last_eruption": 2007
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 3,
-          "quakes_m7_300km": 5,
-          "quake_largest_300km": {
-            "mag": 7.8,
-            "place": "97 km WSW of Te Anau, New Zealand",
-            "year": 2009
-          }
-        },
-        "relief": {
-          "elevation_m": 147,
-          "relief_20km_m": 826,
-          "relief_sd_m": 212,
-          "land_fraction": 1,
-          "geomagnetic_lat": -48.9
-        },
-        "climate": {
-          "temp_mean_c": 6.7,
-          "temp_coldest_month_c": 0.6,
-          "temp_warmest_month_c": 12.6,
-          "temp_min_coldest_c": -12.6,
-          "temp_max_warmest_c": 31.1,
-          "precip_mm": 951,
-          "precip_driest_month_mm": 66,
-          "solar_kwh_m2_day": 3.76,
-          "solar_worst_month_kwh_m2_day": 1.23,
-          "gdd5": 1013,
-          "hdd18": 4131,
-          "temp_monthly_c": [
-            12.6,
-            12.5,
-            10.5,
-            7.1,
-            4,
-            1.2,
-            0.6,
-            2.1,
-            4.2,
-            6.1,
-            8.6,
-            11.2
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 20327,
-          "pop_100km": 82272,
-          "pop_200km": 423448
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "au-canberra",
-          "name": "Canberra (national command)",
-          "km": 2035,
-          "share": 0.003
-        },
-        {
-          "id": "au-sydney-city",
-          "name": "Sydney (city)",
-          "km": 1997,
-          "share": 0.003
-        },
-        {
-          "id": "au-garden-island",
-          "name": "Fleet Base East, Garden Island, Sydney",
-          "km": 1998,
-          "share": 0.003
-        },
-        {
-          "id": "au-melbourne-city",
-          "name": "Melbourne (city)",
-          "km": 2183,
-          "share": 0.003
-        },
-        {
-          "id": "au-williamtown",
-          "name": "RAAF Base Williamtown",
-          "km": 2045,
-          "share": 0.003
-        }
-      ],
-      "confidence": "low",
-      "strengths": [
-        "Very low density (about 2.4 people/km2) and continental, sunny climate",
-        "Long small-hydro tradition and permitted small dams on tiny catchments",
-        "Stone-fruit and orchard skills; milder winters projected",
-        "Bare land from about US$4,100 to US$13,900 per acre (asking)"
-      ],
-      "weaknesses": [
-        "Semi-arid basins and an unsettled water-permit regime (6-year terms)",
-        "No surgical hospital within 110 km",
-        "Dry-country fire risk (Lake Ohau 2020)",
-        "District plan density rules not verified"
       ],
       "reaches": false,
       "protection_rank": null,
@@ -12374,7 +12374,7 @@
         44,
         42,
         36,
-        42,
+        43,
         41,
         43,
         48
@@ -12647,7 +12647,7 @@
         45,
         45,
         49,
-        44,
+        45,
         45,
         44,
         49
@@ -13462,7 +13462,7 @@
         48,
         48,
         49,
-        45
+        46
       ],
       "scores": {
         "nuclear_distance": 1.12,

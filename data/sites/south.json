@@ -306,9 +306,9 @@
     },
     "density_legal": {
       "score": 3,
-      "note": "Selwyn's operative rural density is one dwelling per 20 ha in the Outer Plains and Malvern Hills, 4 ha in the Inner Plains and 120 ha in the High Country, with clustering exceptions [@selwyn2018ruraldensity]; the 2018 page pre-dates the Proposed District Plan, whose final GRUZ figures were not verified. The source does not say which class of consent more dwellings than the density allows would need, so the score rests on the rubric's step 3, no verified ordinary route; the national 70 m2 granny flat adds one unit per property [@onenews2026grannyflats].",
+      "note": "Selwyn's partially operative plan permits a residential unit only where the site meets its density, 'Minimum size of a site (per residential unit)': 40 ha in the West Plains and Foothills, which takes in the Malvern Hills, 20 ha on the East Plains and 4 ha on the Inner Plains, each with one minor unit of up to 90 m2 beside it (GRUZ-R3, GRUZ-SCHED2, GRUZ-R6). Beyond the density a unit is restricted discretionary only with enough balance land to meet it, and otherwise non-complying (GRUZ-R5.5) [@selwyn2026districtplangruz]. So a 200 ha farm in the foothills holds five homes and five minor units and no more without a non-complying consent: the score rests on the rubric's step 3, a village capped by the land it buys. The national 70 m2 granny flat adds one unit per property [@onenews2026grannyflats].",
       "sources": [
-        "selwyn2018ruraldensity",
+        "selwyn2026districtplangruz",
         "onenews2026grannyflats"
       ]
     },
@@ -499,9 +499,11 @@
       ]
     },
     "density_legal": {
-      "score": 3,
-      "note": "Central Otago and Southland district plan rural density rules could not be verified (council plan documents blocked automated access). The national 70 m2 granny flat exemption adds one unit per property [@onenews2026grannyflats]; clustered housing beyond the zone density would need resource consent. Score is provisional.",
+      "score": 4,
+      "note": "Both districts allow one home as of right on a rural title and a discretionary route to more, so the score rests on the rubric's step 4. Central Otago's Rural Resource Area makes a residential building platform restricted discretionary (Rule 4.7.3.vii) and caps residential activity at one per title unless more is 'required to accommodate people working on the property and their families', a breach being a discretionary activity (Rule 4.7.4.i) [@codc2026districtplanrural]. Southland's General Rural Zone permits 'one dwelling per Computer Freehold Register' plus staff dwellings that grow with the farm's size, which the rubric does not count; more homes breach one performance standard and are restricted discretionary, judged only on the degree of non-compliance, financial contributions and natural hazards (GRUZ-R1) [@sdc2026districtplangruz]. The national 70 m2 granny flat adds one unit per property [@onenews2026grannyflats].",
       "sources": [
+        "codc2026districtplanrural",
+        "sdc2026districtplangruz",
         "onenews2026grannyflats"
       ]
     },
@@ -2426,12 +2428,12 @@
       ]
     },
     "density_legal": {
-      "score": 5,
-      "note": "No federal rule limits dwellings on one rural holding, but a holding cannot be divided below the fracao minima de parcelamento (Lei 5.868/1972 Art. 8) [@planalto1972lei5868br], 2 ha in Caxias, Bento, Flores da Cunha and Antonio Prado and 3 ha in Gramado, Nova Petropolis and the highlands [@incra2013indicesbasicosbr]. So a village is one undivided title (or a few) owned by an association, cooperative or company, with clustered houses permitted or not by the municipal plano diretor [@planalto2001lei10257br]; the Serra plans' rural-zone rules were not checked, so the score is provisional until they are.",
+      "score": 4,
+      "note": "No federal rule limits dwellings on one rural holding, but a holding cannot be divided below the fracao minima de parcelamento (Lei 5.868/1972 Art. 8) [@planalto1972lei5868br], 2 ha in Caxias, Bento, Flores da Cunha and Antonio Prado and 3 ha in Gramado, Nova Petropolis and the highlands [@incra2013indicesbasicosbr], so a village is one undivided title owned by an association, cooperative or company. Caxias do Sul's plan lists no housing among the uses of its rural production zone, confines horizontal housing estates to urban land of at most 2 ha (LC 589/2019 art. 89), and prohibits any unlisted use unless it is approved through a neighbourhood impact study (art. 76) [@caxias2019lc589br]. That study is a written route, at the city's discretion and untried for housing, so the score rests on the rubric's step 4. The text read is current to 2022, and the other Serra municipalities' plans were not read.",
       "sources": [
         "planalto1972lei5868br",
         "incra2013indicesbasicosbr",
-        "planalto2001lei10257br"
+        "caxias2019lc589br"
       ]
     },
     "tax": {
