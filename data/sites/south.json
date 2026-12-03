@@ -370,7 +370,7 @@
     ],
     "weaknesses": [
       "Many catchments over-allocated; irrigation water hard to obtain",
-      "20 ha per dwelling in the foothills; clustering needs consent",
+      "40 ha a home in the West Plains and Foothills (one minor unit each); beyond that, non-complying",
       "Several active faults (Alpine, Hope, Greendale) and nor'west fire weather",
       "Highest land prices of the four NZ regions (about US$5,800 to US$14,900 per acre asking)"
     ],
@@ -378,7 +378,7 @@
     "search_areas": [
       {
         "name": "Malvern Hills (Glentunnel, Coalgate, Whitecliffs, Hororata)",
-        "why": "Foothill terraces near the representative point with streams off the range and 20 ha density."
+        "why": "Foothill terraces near the representative point with streams off the range; homes at 40 ha each."
       },
       {
         "name": "Oxford and View Hill foothills (Waimakariri District)",
@@ -569,7 +569,7 @@
       "Semi-arid basins and an unsettled water-permit regime (6-year terms)",
       "No surgical hospital within 110 km",
       "Dry-country fire risk (Lake Ohau 2020)",
-      "District plan density rules not verified"
+      "One home a title as of right; more need a council consent (restricted discretionary in Southland, discretionary in Central Otago)"
     ],
     "confidence": "low",
     "search_areas": [
@@ -2501,7 +2501,8 @@
       "Atlantic Forest and APP rules restrict clearing and stream-side works",
       "Heavy consumption taxes and a 27.5% top income tax",
       "Portuguese essential; firearm licensing discretionary",
-      "Colonial valleys near Gramado and Bento are expensive"
+      "Colonial valleys near Gramado and Bento are expensive",
+      "Caxias do Sul's rural zone lists no housing; a cluster needs a neighbourhood impact study"
     ],
     "confidence": "medium",
     "search_areas": [
