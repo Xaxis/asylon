@@ -12,6 +12,7 @@ import { villageSizes } from "@/lib/parcel";
 import { roadmap } from "@/lib/roadmap";
 import { SITE } from "@/lib/site";
 import { ground } from "@/lib/terrain";
+import { countOf } from "@/lib/text";
 import { DEFENSIBILITY, threats } from "@/lib/threats";
 import { readSettings } from "@/server/settings";
 
@@ -137,7 +138,8 @@ export default async function Home() {
                       : plan.how === "pin"
                         ? `Chosen by ${plan.chooser}, from the ${plan.scored} regions scored`
                         : `The rule's pick under the founder's weighting, from the ${plan.scored} regions scored`}
-                    , with {backups.length} backups{abroad ? " in other countries" : ""}.{" "}
+                    , with {countOf(backups.length, "backup")}
+                    {abroad && backups.length ? " in other countries" : ""}.{" "}
                     <span className="answer-go">Why there</span>
                   </span>
                 </Link>
@@ -238,7 +240,7 @@ export default async function Home() {
               primary: primary?.id ?? plan.published.primary,
               backups: backups.map((b) => b.id),
             })}
-            label={`A globe of the ${data.regions.length} scored regions; the chosen region and its two backups are highlighted.`}
+            label={`A globe of the ${data.regions.length} scored regions; the chosen region and its ${countOf(backups.length, "backup")} are highlighted.`}
           />
           <div className="stack stack-5">
             <div className="prose">

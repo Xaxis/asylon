@@ -302,8 +302,9 @@ try {
   await admin.page.reload();
 
   // The ranking: leave the published primary out and weigh protection more. Under the published
-  // floors the regions every household can reach are then in too few countries for the rule, and
-  // the preview says so, with what to change, before any save; a lower residency floor opens more.
+  // floors the regions every household can reach are then all in one country, so the rule's pick
+  // has no backup from another, and the preview says so before any save; a lower residency floor
+  // opens regions in more countries, and the rule names two.
   const rank = form("location.ranking");
   const slider = rank.getByLabel("Protection or practicality");
   await hydrated(slider);
@@ -314,15 +315,18 @@ try {
   );
   await rank.getByText("Regions left out").click();
   await rank.getByLabel(name(PUBLISHED), { exact: true }).check();
-  const problem = rank.locator("[data-problem]");
-  await problem.waitFor();
-  check(
-    /the rule needs three.*lower a floor/.test((await problem.textContent()) ?? ""),
-    "with the research's primary left out, the preview says the rule cannot choose and what to change",
-  );
-  await rank.getByRole("combobox", { name: /^Residency/ }).selectOption("5");
   const preview = rank.locator("[data-pick=shown] dd");
-  await preview.getByText(/with backups/).waitFor();
+  await preview
+    .getByText(
+      /with no backup: every other region the rule may pick is in a country already chosen/,
+    )
+    .waitFor();
+  check(
+    (await rank.locator("[data-problem]").count()) === 0,
+    "with the research's primary left out, the preview shows the rule's pick with no backup, and refuses nothing",
+  );
+  await rank.getByRole("combobox", { name: /^Residency/ }).selectOption("4");
+  await preview.getByText(/with backups .+, the rule's next picks from other countries/).waitFor();
   const previewed = ((await preview.locator("strong").textContent()) ?? "").trim();
   check(
     previewed !== "" && previewed !== name(PUBLISHED),
@@ -349,7 +353,7 @@ try {
   check(
     rv?.value.balance === 0.6 &&
       JSON.stringify(rv.value.exclude) === JSON.stringify([PUBLISHED]) &&
-      JSON.stringify(rv.value.floors) === JSON.stringify({ residency: 5 }) &&
+      JSON.stringify(rv.value.floors) === JSON.stringify({ residency: 4 }) &&
       rv.set_by === admin.id &&
       rv.set_by_role === "admin",
     `the version row holds exactly what was changed, set by the admin (${JSON.stringify(rv?.value)}, ${rv?.set_by_role}, ${rv?.set_by === admin.id ? "the admin's id" : "another id"})`,
@@ -377,7 +381,7 @@ try {
     "/location",
     (t) =>
       t.includes(
-        "Ranked with the founder's weighting: residency at least 5 of 10, not 6; protection 60%, practicality 40%",
+        "Ranked with the founder's weighting: residency at least 4 of 10, not 6; protection 60%, practicality 40%",
       ) &&
       t.includes(`The research's own rule picks ${name(PUBLISHED)}.`) &&
       t.includes(`left out`) &&

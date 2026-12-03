@@ -287,12 +287,20 @@ lowered Uruguay's researched water score from 6 to 4 (crystalline hills with lit
 and raised northern Vermont's density from 3 to 4 (a lawful route through an Act 250 permit), which
 brings Vermont through the gate. Uruguay still comes first under six of the seven weightings, but
 when local hazards count as severity 4 it now sits at the edge of the top five rather than second
-(data/derived/sites.json, `protection_variant_ranks`). The rule's own backups are unchanged.
+(data/derived/sites.json, `protection_variant_ranks`).
+
+Later the same day, Portugal's Centro fell below the gate. Its municipal plans forbid subdividing
+rustic land, and Fundao allows one building with at most two homes on each plot, so a village there
+must be split across plots, rebuild a hamlet that already stood, or wait on a new plan; its "a
+village is legal here" score went from 4 to 3 [@fundao2023pdm] [@manteigas2023pdm] [@dre2025rjigt].
+The regions that pass are now Lavalleja and 20 of the 22 US regions, and since the rule takes each
+backup from another country, its own list holds only the West Virginia highlands.
 
 ### Why these backups, and not the next on the list
 
 Run mechanically, the published choosing rule over this list would give the West Virginia
-highlands and Portugal's Centro as backups. That answers the wrong question. A backup exists for
+highlands as its only backup (until 2026-12-03 it also gave Portugal's Centro). That answers the
+wrong question. A backup exists for
 the case where the primary fails, so each should cover a different failure:
 
 - **If Uruguay fails on law** (Lavalleja will not recategorise, or a law closes rural land to new

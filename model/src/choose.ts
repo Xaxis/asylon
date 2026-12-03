@@ -134,7 +134,10 @@ export function weightsUnder(
  * The ranking and the choice under the owner's settings. Each rule picks with chooseSites (the
  * region in the top five under the most of its variants, then backups from other countries), every
  * variant changing one assumption away from the owner's, not the published, starting point, and
- * excluded regions skipped. Both rules' picks are returned; `choice` is the one in force.
+ * excluded regions skipped. Both rules' picks are returned, each null when that rule has no region
+ * left to pick (high floors leave the protection rule none, though the balanced rule may be in
+ * force); `choice` is the one in force, and a rule in force with nothing to pick is an error the
+ * settings refuse first (site/lib/settings.ts rankingProblem).
  */
 export function chooseUnder(
   regions: RegionToRank[],
@@ -147,7 +150,7 @@ export function chooseUnder(
   weights: Record<string, number>;
   ranked: RankedUnder[];
   choice: Choice;
-  choices: Record<ChoiceRule, Choice>;
+  choices: Record<ChoiceRule, Choice | null>;
 } {
   const rule = s.rule ?? PUBLISHED_RULE;
   const floors = { ...REACH_FLOORS, ...(s.floors ?? {}) };
@@ -188,13 +191,13 @@ export function chooseUnder(
   }));
   const pick = (
     list: { id: string; rank: number | null; variant_ranks: (number | null)[] }[],
-  ): Choice =>
-    chooseSites(
-      list
-        .filter((r) => !excluded.has(r.id))
-        .map((r) => ({ ...r, country: country.get(r.id) ?? "" })),
-    );
-  const choices: Record<ChoiceRule, Choice> = {
+  ): Choice | null => {
+    const left = list.filter((r) => !excluded.has(r.id));
+    return left.length
+      ? chooseSites(left.map((r) => ({ ...r, country: country.get(r.id) ?? "" })))
+      : null;
+  };
+  const choices: Record<ChoiceRule, Choice | null> = {
     balanced: pick(out),
     protection: pick(
       out
@@ -206,13 +209,15 @@ export function chooseUnder(
         })),
     ),
   };
+  const choice = choices[rule];
+  if (!choice) throw new Error(`chooseUnder: the ${rule} rule has no region left to pick`);
   return {
     rule,
     floors,
     assumptions: base,
     weights: weightsUnder(threats, base, scale),
     ranked: out,
-    choice: choices[rule],
+    choice,
     choices,
   };
 }

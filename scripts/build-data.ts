@@ -262,7 +262,8 @@ const both = chooseUnder(
   built.map((b) => ({ id: b.region.id, country: b.region.country, scores: published(b.scores) })),
   threats,
 );
-if (both.choices.balanced.primary !== chooseSites(out.regions).primary)
+const balancedPick = both.choices.balanced;
+if (!balancedPick || balancedPick.primary !== chooseSites(out.regions).primary)
   throw new Error(
     "build-data: chooseUnder and the published ranking disagree on the balanced pick",
   );
@@ -283,7 +284,7 @@ const named = (
     regions: { id: string; role: "primary" | "backup" }[];
   }
 ).regions;
-const rulePrimary = both.choices[PUBLISHED_RULE].primary;
+const rulePrimary = both.choice.primary;
 const namedPrimary = named.find((r) => r.role === "primary")?.id;
 if (namedPrimary !== rulePrimary)
   throw new Error(
@@ -306,7 +307,7 @@ await writeJson(join(DERIVED, "sites.json"), {
   protection_variants: PROTECTION_VARIANTS.map(({ id, label, change }) => ({ id, label, change })),
   regions: regionsOut,
   choice,
-  choices: both.choices,
+  choices: { balanced: balancedPick, [PUBLISHED_RULE]: both.choice },
 });
 
 console.log(
@@ -314,7 +315,7 @@ console.log(
     (missing.length ? `; no research yet for ${missing.length}: ${missing.join(", ")}` : ""),
 );
 console.log(
-  `  chosen (${PUBLISHED_RULE} rule): ${choice.primary}; named backups ${choice.backups.join(", ")}; the rule's own ${both.choices[PUBLISHED_RULE].backups.join(", ")}; the balanced rule: ${both.choices.balanced.primary}`,
+  `  chosen (${PUBLISHED_RULE} rule): ${choice.primary}; named backups ${choice.backups.join(", ")}; the rule's own ${both.choice.backups.join(", ")}; the balanced rule: ${balancedPick.primary}`,
 );
 for (const r of out.regions.slice(0, 12))
   console.log(

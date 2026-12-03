@@ -14,7 +14,7 @@ repeated here. This write-up deals with what scripts cannot compute: law, land, 
 judgment, services and culture.
 
 Two warnings about the evidence. First, the web search budget for this track ran out partway
-through, so several facts that matter (Swiss residence rules for non-workers, Scottish hill land prices, planning law in Portugal, Ireland and Switzerland) are marked
+through, so several facts that matter (Swiss residence rules for non-workers, Scottish hill land prices, planning law in Ireland and Switzerland) are marked
 unverified rather than filled in from memory. Second, where a score in the data file rests on
 judgment instead of an opened source, its note says so. Treat those scores as a first pass for a
 lawyer and a site visit to confirm, not as findings. Descriptions of landscape, soils and geology in
@@ -605,6 +605,18 @@ national land prices, EUR 36,067 per hectare for grassland and EUR 76,556 for ar
 [@eurostat2026landprices], which overstate interior mountain land; the data file leaves the regional
 price null rather than mislead.
 
+Building is the hard part. Subdivision is forbidden on rustic land, Fundao allows one building with
+at most two homes on each plot [@fundao2023pdm], and Manteigas admits new rural homes only for people
+who farm [@manteigas2023pdm]. Making rustic land urban is exceptional and needs a detailed plan
+[@dre2025rjigt]. A new house needs a full licence and a registered builder [@dre2026rjue]
+[@dre2018lei41construcao], and high fire-hazard zones bar new building outside rural settlements
+[@dre2026sgifr]. Rebuilding an existing house needs neither licence nor notice [@dre2026rjue], so the
+lawful village here is a restored hamlet, capped by what stood before. Water from one's own spring or
+well needs only a notice with a small pump [@dre2023lei58agua] [@dre2023dl226a2007], while hydro needs
+a concession awarded by competition, and Manteigas forbids it in the park's highest protection level
+[@manteigas2023pdm]. The nearest medical-surgical emergency departments are in Covilha and Guarda
+[@sns2026urgencias].
+
 Fire is the reason this region is not the first choice. The Pedrogao Grande fires of June 2017 killed
 66 people [@wikipedia2017pedrogao]. In August 2025 the Piodao and Arganil fire burned 64,721 hectares,
 the Sabugal fire 27,387 hectares and a Covilha fire 1,022 hectares, and over 200,000 hectares, 2.3
@@ -710,8 +722,8 @@ there.
 - **Ireland:** whether section 87 of the 2022 abstractions act bars a private micro hydro licence;
   which Galway rural housing zone covers the country around Tuam (Map 4.1 was not read); how Mayo
   or Galway would treat a cluster of homes on one holding.
-- **Portugal:** regional land prices for the Centro interior; the agricultural and ecological reserve
-  rules (RAN and REN) that limit rural building; confirmation of the D7 figures on the official visa
+- **Portugal:** regional land prices for the Centro interior; which RAN, REN and fire-hazard zones
+  cover a given parcel, and whether Covilha's 2026 plan revision has been approved; confirmation of the D7 figures on the official visa
   site; the nationality period now in force.
 - **Iceland and the Faroes:** land prices, building and hydro rules; Faroese density and tax.
 - **All regions:** firearms and privacy entries are legal context and judgment, not researched in

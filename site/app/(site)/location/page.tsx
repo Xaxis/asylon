@@ -29,6 +29,7 @@ import { GROUPS, globeRegions, mapViews, siteData, weightThreats } from "@/lib/l
 import { SETTING_KEYS, SETTING_LABELS, valueWords } from "@/lib/settings";
 import {
   capitalise,
+  countOf,
   inSentence,
   listText,
   numberWord,
@@ -108,7 +109,7 @@ export default async function LocationPage() {
         aside={
           <GlobeCanvas
             regions={globeRegions(shown)}
-            label={`A globe of the ${data.regions.length} scored regions, each a spike as tall as its overall score; the chosen region and its ${numberWord(shown.backups.length)} backups are highlighted.`}
+            label={`A globe of the ${data.regions.length} scored regions, each a spike as tall as its overall score; the chosen region and its ${countOf(shown.backups.length, "backup")} are highlighted.`}
           />
         }
       />

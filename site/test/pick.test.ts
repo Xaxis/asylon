@@ -68,6 +68,16 @@ test("a ranking that moves the primary picks it and the rule's own backups", () 
   assert.equal(p.primary, p.under?.choice.primary);
   assert.deepEqual(p.backups, p.under?.choice.backups);
   assert.equal(p.backupsFrom, "rule");
+  // Each backup is from another country, so the rule names as many, up to two, as the countries
+  // left to it beside its first choice's allow: fewer when the regions that pass share countries.
+  const country = new Map(sites.regions.map((r) => [r.id, r.country]));
+  const left = new Set(
+    p.under?.ranked
+      .filter((r) => r.reaches && r.id !== published.primary)
+      .map((r) => country.get(r.id)),
+  );
+  assert.equal(p.backups.length, Math.min(2, left.size - 1));
+  assert.ok(p.backups.every((b) => country.get(b) !== country.get(p.primary)));
 
   const balanced = run({ "location.ranking": { rule: "balanced" } });
   assert.equal(balanced.primary, sites.choices.balanced.primary);

@@ -1689,9 +1689,11 @@
     "hospital": {
       "value": 30,
       "unit": "km",
-      "note": "Hospitals in Covilha, Guarda and Seia (not verified this session); distance is an estimate across mountain roads.",
-      "sources": [],
-      "date": null
+      "note": "The nearest medical-surgical emergency departments are at the hospitals of Covilha and Guarda, and Seia has a basic one; Fundao, Manteigas and Gouveia have none [@sns2026urgencias]. The 30 km is an estimate across the search areas: OpenStreetMap routing gives about 20 km by road from Fundao to Covilha and 40 km from Manteigas.",
+      "sources": [
+        "sns2026urgencias"
+      ],
+      "date": "2026"
     },
     "land_cost": {
       "low": null,
@@ -1745,23 +1747,45 @@
     },
     "water_rights": {
       "score": 6,
-      "note": "Water use titles are issued by the environment agency; small domestic wells are light-touch (not verified). Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Taking water from one's own spring or well needs an authorisation, reduced to a notice when the pump is 5 hp or less [@dre2023lei58agua] [@dre2023dl226a2007]. An authorisation counts as granted after 45 days without a decision, except for drinking water or in severe drought, and a private drinking-water system may run only where public supply cannot be reached [@dre2023dl226a2007]. A stream that rises on the holding becomes public once it leaves [@dre2023lei54titularidade], and a licence to take public water is advertised for 30 days so that others may apply.",
+      "sources": [
+        "dre2023lei58agua",
+        "dre2023dl226a2007",
+        "dre2023lei54titularidade"
+      ]
     },
     "hydro_permit": {
-      "score": 5,
-      "note": "Small hydro needs a water use title; many old mill sites exist (not verified). Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 4,
+      "note": "Taking water to make energy needs a concession [@dre2023lei58agua], awarded through a competitive procedure [@dre2023dl226a2007]. The electricity side is light: self-consumption up to 30 kW needs only a prior notice [@dre2026dl15sen]. Inside the Serra da Estrela park, Manteigas forbids hydro schemes in its highest protection level and requires fine-mesh screens on intakes for the Pyrenean desman [@manteigas2023pdm].",
+      "sources": [
+        "dre2023lei58agua",
+        "dre2023dl226a2007",
+        "dre2026dl15sen",
+        "manteigas2023pdm"
+      ]
     },
     "building": {
       "score": 4,
-      "note": "Agricultural and ecological reserves and municipal plans limit building on rustic land (not verified). Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "A new house needs a full licence, and the work must be done by a builder holding an IMPIC permit or registration; no exemption for owners building their own home was found [@dre2026rjue] [@dre2018lei41construcao]. Rebuilding an existing building needs neither licence nor notice [@dre2026rjue]. Off-grid is lawful, and in Fundao required: on rustic land access, water, sewage and power must be self-provided [@fundao2023pdm]. Protected farmland admits only a farmer's own home [@dre2023dl73ran], the ecological reserve bars new building [@dre2026dl166ren], and high fire-hazard zones bar building outside rural settlements, with a setback of at least 50 m near forest [@dre2026sgifr].",
+      "sources": [
+        "dre2026rjue",
+        "dre2018lei41construcao",
+        "fundao2023pdm",
+        "dre2023dl73ran",
+        "dre2026dl166ren",
+        "dre2026sgifr"
+      ]
     },
     "density_legal": {
-      "score": 4,
-      "note": "Clusters usually need rehabilitation of existing villages rather than new building; abandoned hamlets are common. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 3,
+      "note": "Subdivision is forbidden on rustic land in Fundao, except for tourist developments, and in Manteigas, and Fundao allows one building with at most two homes on each plot [@fundao2023pdm] [@manteigas2023pdm]. Manteigas and Covilha's draft revision admit new rural homes only for people who farm [@manteigas2023pdm] [@covilha2026pdmdraft]. Making rustic land urban is exceptional and needs a detailed plan or a mostly affordable-housing scheme next to a town [@dre2025rjigt]. So a village must be split across plots, rebuild an existing hamlet, which needs no licence [@dre2026rjue], or wait on a plan, which landowners may propose by a planning contract [@dre2025rjigt].",
+      "sources": [
+        "fundao2023pdm",
+        "manteigas2023pdm",
+        "covilha2026pdmdraft",
+        "dre2025rjigt",
+        "dre2026rjue"
+      ]
     },
     "tax": {
       "score": 4,
@@ -1787,8 +1811,9 @@
     },
     "healthcare": {
       "score": 6,
-      "note": "District hospitals within about 30 to 45 minutes (estimate, not verified); Portugal HAQ 85.7 in 2016 [@gbd2018haq].",
+      "note": "Medical-surgical emergency care at Covilha and Guarda and basic emergency care at Seia [@sns2026urgencias], about 20 to 40 km by road across the search areas (estimate). Portugal's HAQ was 85.7 in 2016 [@gbd2018haq].",
       "sources": [
+        "sns2026urgencias",
         "gbd2018haq"
       ]
     },

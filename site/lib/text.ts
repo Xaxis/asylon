@@ -44,6 +44,10 @@ export function numberWord(n: number): string {
   return n % 10 ? `${t}-${ONES[n % 10]}` : t;
 }
 
+/** "no backups", "one backup", "two backups": a count of a noun, in words. */
+export const countOf = (n: number, noun: string): string =>
+  `${n ? numberWord(n) : "no"} ${n === 1 ? noun : `${noun}s`}`;
+
 /** "twice", "three times": how many times as much, in words. */
 export const timesWord = (n: number): string =>
   n === 2 ? "twice" : n === 1 ? "once" : `${numberWord(n)} times`;

@@ -22,7 +22,7 @@ import {
   topCount,
   UNKNOWN_P_CHOICES,
 } from "@asylon/model";
-import { useId, useMemo, useState } from "react";
+import { type ReactNode, useId, useMemo, useState } from "react";
 import { TableScroll } from "@/components/TableScroll";
 import { underRanking } from "@/lib/pick";
 import {
@@ -69,6 +69,38 @@ const RULE_NAME: Record<ChoiceRule, string> = {
   protection: "The protection rule",
   balanced: "The balanced rule",
 };
+
+/** A rule's pick by rank, in words: its first choice and the backups it could name, if any. */
+function rulePick(
+  c: { primary: string; backups: string[] } | null,
+  name: (id: string) => string,
+): ReactNode {
+  if (!c) return "No region left to pick";
+  return (
+    <>
+      <strong>{name(c.primary)}</strong>
+      {c.backups.length
+        ? `, then ${listText(c.backups.map(name))} by rank`
+        : ", with no backup from another country"}
+    </>
+  );
+}
+
+/** The backups the site would show beside its first choice, and where they come from. */
+function shownBackups(
+  s: { backups: string[]; backupsFrom: string },
+  name: (id: string) => string,
+): string {
+  const names = listText(s.backups.map(name));
+  if (s.backupsFrom === "research")
+    return `, with backups ${names}, the backups the research names`;
+  if (s.backups.length > 1)
+    return `, with backups ${names}, the rule's next picks from other countries`;
+  const shared = "every other region the rule may pick is in a country already chosen";
+  return s.backups.length
+    ? `, with one backup, ${names}, the rule's next pick from another country: ${shared}`
+    : `, with no backup: ${shared}`;
+}
 
 export function RankingExplorer({
   regions,
@@ -378,11 +410,8 @@ export function RankingExplorer({
               <div data-pick="shown">
                 <dt>Shown under these settings</dt>
                 <dd>
-                  <strong>{name_(shown.primary)}</strong>, with backups{" "}
-                  {listText(shown.backups.map(name_))}
-                  {shown.backupsFrom === "research"
-                    ? ", the backups the research names"
-                    : ", the rule's next picks from other countries"}
+                  <strong>{name_(shown.primary)}</strong>
+                  {shownBackups(shown, name_)}
                 </dd>
               </div>
               <div data-pick="published">
@@ -398,10 +427,7 @@ export function RankingExplorer({
                     {RULE_NAME[r]}
                     {r === rule ? ", in force" : ""}
                   </dt>
-                  <dd>
-                    <strong>{name_(result.choices[r].primary)}</strong>, then{" "}
-                    {listText(result.choices[r].backups.map(name_))} by rank
-                  </dd>
+                  <dd>{rulePick(result.choices[r], name_)}</dd>
                 </div>
               ))}
             </dl>

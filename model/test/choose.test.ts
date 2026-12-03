@@ -67,12 +67,19 @@ test("the protection rule ranks only regions every household can reach, safest f
   // The best protected region of all fails a floor, so the rule cannot pick it.
   const safest = [...r.ranked].sort((a, b) => b.resilience - a.resilience)[0];
   assert.equal(safest?.reaches, false);
-  assert.notEqual(r.choices.protection.primary, safest?.id);
+  assert.notEqual(r.choices.protection?.primary, safest?.id);
 });
 
 test("choosing the balanced rule, or lowering a floor, changes the pick", () => {
   const balanced = chooseUnder(regions, threats, { rule: "balanced" });
   assert.equal(balanced.choice.primary, sites.choices.balanced.primary);
+  // Floors no region reaches leave the protection rule nothing to pick, which only matters when it
+  // is the rule in force.
+  const high = { residency: 10, foreign_land: 10, density_legal: 10 };
+  const free = chooseUnder(regions, threats, { rule: "balanced", floors: high });
+  assert.equal(free.choices.protection, null);
+  assert.equal(free.choice.primary, sites.choices.balanced.primary);
+  assert.throws(() => chooseUnder(regions, threats, { floors: high }), /no region left to pick/);
   assert.notEqual(balanced.choice.primary, sites.choices.protection.primary);
   const lower = chooseUnder(regions, threats, {
     floors: { residency: 0, foreign_land: 0, density_legal: 0 },

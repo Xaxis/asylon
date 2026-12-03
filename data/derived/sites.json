@@ -946,7 +946,7 @@
         7,
         8,
         9,
-        6
+        5
       ]
     },
     {
@@ -1498,7 +1498,7 @@
         2,
         4,
         4,
-        3
+        2
       ]
     },
     {
@@ -2323,7 +2323,7 @@
         4,
         5,
         1,
-        5
+        4
       ]
     },
     {
@@ -2597,15 +2597,15 @@
         "Cook Inlet volcanoes and subduction quakes [@wikipedia2026augustine]"
       ],
       "reaches": true,
-      "protection_rank": 16,
+      "protection_rank": 15,
       "protection_variant_ranks": [
-        16,
-        19,
-        13,
+        15,
+        18,
+        12,
         14,
         10,
-        19,
-        21
+        18,
+        20
       ]
     },
     {
@@ -2890,7 +2890,7 @@
         5,
         3,
         15,
-        18
+        17
       ]
     },
     {
@@ -3437,15 +3437,15 @@
         "Short season: by 1940 over half of the 1935 colonists had left [@wikipedia2026mvcolony]"
       ],
       "reaches": true,
-      "protection_rank": 18,
+      "protection_rank": 17,
       "protection_variant_ranks": [
-        18,
-        18,
-        18,
         17,
+        17,
+        17,
+        16,
         12,
-        18,
-        20
+        17,
+        19
       ]
     },
     {
@@ -3987,7 +3987,7 @@
         9,
         9,
         7,
-        4
+        3
       ]
     },
     {
@@ -4821,7 +4821,7 @@
         6,
         6,
         6,
-        7
+        6
       ]
     },
     {
@@ -5097,7 +5097,7 @@
         8,
         11,
         2,
-        8
+        7
       ]
     },
     {
@@ -5365,11 +5365,11 @@
       "protection_variant_ranks": [
         10,
         10,
-        12,
+        11,
         11,
         16,
         8,
-        11
+        10
       ]
     },
     {
@@ -5647,11 +5647,11 @@
       "protection_variant_ranks": [
         13,
         12,
-        15,
+        14,
         13,
         13,
         12,
-        10
+        9
       ]
     },
     {
@@ -5915,15 +5915,15 @@
         "Opt-out status of each county unverified"
       ],
       "reaches": true,
-      "protection_rank": 19,
+      "protection_rank": 18,
       "protection_variant_ranks": [
-        19,
-        16,
-        19,
-        19,
-        22,
+        18,
+        15,
+        18,
+        18,
+        21,
         10,
-        16
+        15
       ]
     },
     {
@@ -6205,7 +6205,7 @@
         10,
         7,
         14,
-        12
+        11
       ]
     },
     {
@@ -7015,11 +7015,11 @@
       "protection_variant_ranks": [
         11,
         9,
-        14,
+        13,
         12,
         15,
         3,
-        13
+        12
       ]
     },
     {
@@ -7041,7 +7041,7 @@
         22,
         24,
         26,
-        32,
+        31,
         25,
         24,
         34,
@@ -7299,7 +7299,7 @@
         3,
         2,
         16,
-        9
+        8
       ]
     },
     {
@@ -7322,7 +7322,7 @@
         23,
         13,
         41,
-        38,
+        37,
         17,
         32,
         30
@@ -7598,7 +7598,7 @@
         17,
         27,
         27,
-        22,
+        21,
         31
       ],
       "scores": {
@@ -7866,7 +7866,7 @@
       "gated": "density_legal",
       "variant_ranks": [
         27,
-        40,
+        39,
         16,
         25,
         20,
@@ -8392,15 +8392,15 @@
         "Fort Greely's missile-defense role makes the area a possible strategic target (see the computed nuclear-target distance) [@wikipedia2026fortgreely]"
       ],
       "reaches": true,
-      "protection_rank": 22,
+      "protection_rank": 21,
       "protection_variant_ranks": [
-        22,
-        22,
-        22,
-        22,
-        19,
         21,
-        22
+        21,
+        21,
+        21,
+        19,
+        20,
+        21
       ]
     },
     {
@@ -9254,8 +9254,8 @@
         32,
         29,
         27,
-        33,
-        37,
+        32,
+        36,
         31,
         42,
         34
@@ -10059,15 +10059,15 @@
         "Low hydro potential"
       ],
       "reaches": true,
-      "protection_rank": 17,
+      "protection_rank": 16,
       "protection_variant_ranks": [
+        16,
+        16,
+        16,
         17,
-        17,
-        17,
-        18,
         14,
         13,
-        14
+        13
       ]
     },
     {
@@ -10366,7 +10366,7 @@
       "variant_ranks": [
         36,
         28,
-        39,
+        38,
         38,
         41,
         21,
@@ -10621,15 +10621,15 @@
         "Access depends on US 101, cut by Lake Crescent slides, and on the Hood Canal floating bridge or ferries"
       ],
       "reaches": true,
-      "protection_rank": 15,
+      "protection_rank": 14,
       "protection_variant_ranks": [
-        15,
         14,
-        16,
-        16,
+        14,
+        15,
+        15,
         17,
         11,
-        19
+        18
       ]
     },
     {
@@ -10903,281 +10903,6 @@
       ]
     },
     {
-      "id": "pt-centro",
-      "name": "Central Portugal interior (Cova da Beira, below Serra da Estrela)",
-      "country": "PT",
-      "group": "eu",
-      "lat": 40.14,
-      "lon": -7.5,
-      "why_considered": "Easy residency, cheap land, mild climate",
-      "rank": 38,
-      "resilience": 5.03,
-      "feasibility": 6.03,
-      "overall": 5.51,
-      "gated": null,
-      "variant_ranks": [
-        38,
-        39,
-        38,
-        42,
-        44,
-        31,
-        36,
-        39,
-        21,
-        40
-      ],
-      "scores": {
-        "nuclear_distance": 10,
-        "fallout_upwind": 8.27,
-        "city_distance": 3.88,
-        "isolation": 2.7,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 7,
-        "wildfire": 1,
-        "geomagnetic": 10,
-        "climate_2075": 3,
-        "nuclear_winter_food": 0.35,
-        "water": 6.33,
-        "growing": 7,
-        "hydro": 6.96,
-        "solar": 9.19,
-        "rule_of_law": 4.89,
-        "political_stability": 6,
-        "privacy": 6,
-        "island": 0,
-        "residency": 8,
-        "foreign_land": 9,
-        "land_cost": 5.49,
-        "building": 4,
-        "density_legal": 4,
-        "water_rights": 6,
-        "hydro_permit": 5,
-        "property_rights": 6.89,
-        "tax": 4,
-        "community": 5,
-        "healthcare": 6,
-        "resupply": 7,
-        "firearms": 3
-      },
-      "filled": [
-        "land_cost"
-      ],
-      "facts": {
-        "id": "pt-centro",
-        "country": "PT",
-        "lat": 40.14,
-        "lon": -7.5,
-        "city_500k_km": 147,
-        "pop_within_200km": 7075914,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 330,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 43.4,
-        "relief_20km_m": 724,
-        "precip_mm": 899,
-        "gdd5": 3550,
-        "solar_kwh_m2_day": 4.59,
-        "wind_from_deg": 283,
-        "pop_density": 33.3,
-        "land_cost_usd_acre": null,
-        "researched": {
-          "soil": 4,
-          "wildfire": 1,
-          "flood_landslide": 7,
-          "tsunami": 10,
-          "water": 6,
-          "water_rights": 6,
-          "hydro_permit": 5,
-          "building": 4,
-          "density_legal": 4,
-          "tax": 4,
-          "firearms": 3,
-          "community": 5,
-          "resupply": 7,
-          "healthcare": 6,
-          "climate_2075": 3
-        },
-        "wjp_rule_of_law": 0.67,
-        "wgi_political_stability": 0.7,
-        "ipri_property_rights": 7.102,
-        "nuclear_winter_food_pct": -96.5,
-        "country_scores": {
-          "privacy": 6,
-          "residency": 8,
-          "foreign_land": 9
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "es-rota",
-        "name": "Naval Station Rota (US Aegis destroyers)",
-        "km": 404
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Porto",
-            "country": "Portugal",
-            "population": 1337000,
-            "km": 147
-          },
-          "city_500k": {
-            "name": "Porto",
-            "country": "Portugal",
-            "population": 1337000,
-            "km": 147
-          },
-          "city_100k": {
-            "name": "Coimbra",
-            "country": "Portugal",
-            "population": 106582,
-            "km": 78
-          },
-          "town_10k": {
-            "name": "Covilhã",
-            "country": "Portugal",
-            "population": 24828,
-            "km": 16
-          },
-          "pop_within_100km": 238945,
-          "pop_within_200km": 2993342,
-          "major_highway_km": 2,
-          "secondary_highway_km": 32,
-          "corridor_km": 2
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Calatrava Volcanic Field",
-            "country": "Spain",
-            "km": 330,
-            "last_eruption": -3600,
-            "type": "Volcanic field"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Tenerife",
-            "km": 1563,
-            "last_eruption": 1909
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": {
-            "mag": 6,
-            "place": "2 km SW of Alcochete, Portugal",
-            "year": 1909
-          },
-          "coast": {
-            "km": 109,
-            "lat": 40.13,
-            "lon": -8.78
-          }
-        },
-        "relief": {
-          "elevation_m": 481,
-          "relief_20km_m": 724,
-          "relief_sd_m": 139,
-          "land_fraction": 1,
-          "geomagnetic_lat": 43.4
-        },
-        "climate": {
-          "temp_mean_c": 14.7,
-          "temp_coldest_month_c": 6.3,
-          "temp_warmest_month_c": 25,
-          "temp_min_coldest_c": -5.4,
-          "temp_max_warmest_c": 43.2,
-          "precip_mm": 899,
-          "precip_driest_month_mm": 9,
-          "solar_kwh_m2_day": 4.59,
-          "solar_worst_month_kwh_m2_day": 1.81,
-          "gdd5": 3550,
-          "hdd18": 1819,
-          "temp_monthly_c": [
-            6.3,
-            7.1,
-            9.7,
-            12.5,
-            16.2,
-            21.1,
-            24.6,
-            25,
-            21.6,
-            15.8,
-            9.7,
-            6.6
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 232873,
-          "pop_100km": 1167419,
-          "pop_200km": 7075914
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "pt-porto-city",
-          "name": "Porto (city)",
-          "km": 147,
-          "share": 0.106
-        },
-        {
-          "id": "pt-lisbon-city",
-          "name": "Lisbon (city)",
-          "km": 212,
-          "share": 0.053
-        },
-        {
-          "id": "fr-ile-longue",
-          "name": "Ile Longue SSBN base, Brest",
-          "km": 939,
-          "share": 0.042
-        },
-        {
-          "id": "gb-faslane",
-          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
-          "km": 1782,
-          "share": 0.011
-        },
-        {
-          "id": "fr-brest",
-          "name": "Brest naval base",
-          "km": 948,
-          "share": 0.01
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "The easiest residency door in this group for ordinary Americans [@portugalist2026d7]",
-        "Open land market and abandoned villages to restore",
-        "Mild winters and long season"
-      ],
-      "weaknesses": [
-        "Extreme wildfire exposure [@wikipedia2025ptfires]",
-        "Drying climate [@ipcc2021spm]",
-        "Naturalisation moving to 10 years [@chambers2026ptnationality]",
-        "High modelled famine exposure at 150 Tg [@xia2022si]"
-      ],
-      "reaches": true,
-      "protection_rank": 14,
-      "protection_variant_ranks": [
-        14,
-        15,
-        11,
-        15,
-        20,
-        17,
-        2
-      ]
-    },
-    {
       "id": "us-co-north-fork",
       "name": "Western Colorado: North Fork Valley (Paonia)",
       "country": "US",
@@ -11185,22 +10910,22 @@
       "lat": 38.87,
       "lon": -107.59,
       "why_considered": "Orchards and organic farming, upwind of the Front Range",
-      "rank": 39,
+      "rank": 38,
       "resilience": 4.26,
       "feasibility": 7.12,
       "overall": 5.51,
       "gated": null,
       "variant_ranks": [
-        39,
         38,
-        40,
+        38,
+        39,
         39,
         39,
         38,
         26,
         43,
         17,
-        41
+        40
       ],
       "scores": {
         "nuclear_distance": 5.64,
@@ -11446,15 +11171,15 @@
         "Proposed mandatory site plan review may tighten the permissive code"
       ],
       "reaches": true,
-      "protection_rank": 21,
+      "protection_rank": 20,
       "protection_variant_ranks": [
+        20,
+        20,
+        20,
+        20,
+        20,
         21,
-        21,
-        21,
-        21,
-        21,
-        22,
-        15
+        14
       ]
     },
     {
@@ -11465,13 +11190,13 @@
       "lat": 48.55,
       "lon": -117.9,
       "why_considered": "Forested valleys, cheap land, no state income tax",
-      "rank": 40,
+      "rank": 39,
       "resilience": 4.5,
       "feasibility": 6.73,
       "overall": 5.5,
       "gated": null,
       "variant_ranks": [
-        40,
+        39,
         33,
         41,
         40,
@@ -11480,7 +11205,7 @@
         30,
         41,
         31,
-        43
+        42
       ],
       "scores": {
         "nuclear_distance": 2.03,
@@ -11728,15 +11453,15 @@
         "State building and energy code applies everywhere; dry cabins are not allowed"
       ],
       "reaches": true,
-      "protection_rank": 20,
+      "protection_rank": 19,
       "protection_variant_ranks": [
-        20,
-        20,
-        20,
-        20,
+        19,
+        19,
+        19,
+        19,
         18,
-        20,
-        17
+        19,
+        16
       ]
     },
     {
@@ -11747,13 +11472,13 @@
       "lat": -45.25,
       "lon": 169.38,
       "why_considered": "Orchards, hydro, low density",
-      "rank": 41,
+      "rank": 40,
       "resilience": 6.58,
       "feasibility": 4.55,
       "overall": 5.47,
       "gated": null,
       "variant_ranks": [
-        41,
+        40,
         44,
         27,
         34,
@@ -11762,7 +11487,7 @@
         42,
         30,
         37,
-        44
+        43
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -12021,22 +11746,22 @@
       "lat": 49.61,
       "lon": -117.56,
       "why_considered": "Hydro-rich mountain valleys, strong back-to-the-land community",
-      "rank": 42,
+      "rank": 41,
       "resilience": 5.24,
       "feasibility": 5.7,
       "overall": 5.46,
       "gated": null,
       "variant_ranks": [
-        42,
+        41,
         34,
         43,
         41,
         36,
-        34,
+        33,
         39,
         38,
         33,
-        45
+        44
       ],
       "scores": {
         "nuclear_distance": 5.17,
@@ -12293,6 +12018,281 @@
       ]
     },
     {
+      "id": "pt-centro",
+      "name": "Central Portugal interior (Cova da Beira, below Serra da Estrela)",
+      "country": "PT",
+      "group": "eu",
+      "lat": 40.14,
+      "lon": -7.5,
+      "why_considered": "Easy residency, cheap land, mild climate",
+      "rank": 42,
+      "resilience": 5.03,
+      "feasibility": 5.86,
+      "overall": 5.43,
+      "gated": null,
+      "variant_ranks": [
+        42,
+        40,
+        40,
+        43,
+        45,
+        34,
+        38,
+        39,
+        22,
+        46
+      ],
+      "scores": {
+        "nuclear_distance": 10,
+        "fallout_upwind": 8.27,
+        "city_distance": 3.88,
+        "isolation": 2.7,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 7,
+        "wildfire": 1,
+        "geomagnetic": 10,
+        "climate_2075": 3,
+        "nuclear_winter_food": 0.35,
+        "water": 6.33,
+        "growing": 7,
+        "hydro": 6.96,
+        "solar": 9.19,
+        "rule_of_law": 4.89,
+        "political_stability": 6,
+        "privacy": 6,
+        "island": 0,
+        "residency": 8,
+        "foreign_land": 9,
+        "land_cost": 5.49,
+        "building": 4,
+        "density_legal": 3,
+        "water_rights": 6,
+        "hydro_permit": 4,
+        "property_rights": 6.89,
+        "tax": 4,
+        "community": 5,
+        "healthcare": 6,
+        "resupply": 7,
+        "firearms": 3
+      },
+      "filled": [
+        "land_cost"
+      ],
+      "facts": {
+        "id": "pt-centro",
+        "country": "PT",
+        "lat": 40.14,
+        "lon": -7.5,
+        "city_500k_km": 147,
+        "pop_within_200km": 7075914,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 330,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 43.4,
+        "relief_20km_m": 724,
+        "precip_mm": 899,
+        "gdd5": 3550,
+        "solar_kwh_m2_day": 4.59,
+        "wind_from_deg": 283,
+        "pop_density": 33.3,
+        "land_cost_usd_acre": null,
+        "researched": {
+          "soil": 4,
+          "wildfire": 1,
+          "flood_landslide": 7,
+          "tsunami": 10,
+          "water": 6,
+          "water_rights": 6,
+          "hydro_permit": 4,
+          "building": 4,
+          "density_legal": 3,
+          "tax": 4,
+          "firearms": 3,
+          "community": 5,
+          "resupply": 7,
+          "healthcare": 6,
+          "climate_2075": 3
+        },
+        "wjp_rule_of_law": 0.67,
+        "wgi_political_stability": 0.7,
+        "ipri_property_rights": 7.102,
+        "nuclear_winter_food_pct": -96.5,
+        "country_scores": {
+          "privacy": 6,
+          "residency": 8,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "es-rota",
+        "name": "Naval Station Rota (US Aegis destroyers)",
+        "km": 404
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Porto",
+            "country": "Portugal",
+            "population": 1337000,
+            "km": 147
+          },
+          "city_500k": {
+            "name": "Porto",
+            "country": "Portugal",
+            "population": 1337000,
+            "km": 147
+          },
+          "city_100k": {
+            "name": "Coimbra",
+            "country": "Portugal",
+            "population": 106582,
+            "km": 78
+          },
+          "town_10k": {
+            "name": "Covilhã",
+            "country": "Portugal",
+            "population": 24828,
+            "km": 16
+          },
+          "pop_within_100km": 238945,
+          "pop_within_200km": 2993342,
+          "major_highway_km": 2,
+          "secondary_highway_km": 32,
+          "corridor_km": 2
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Calatrava Volcanic Field",
+            "country": "Spain",
+            "km": 330,
+            "last_eruption": -3600,
+            "type": "Volcanic field"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Tenerife",
+            "km": 1563,
+            "last_eruption": 1909
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": {
+            "mag": 6,
+            "place": "2 km SW of Alcochete, Portugal",
+            "year": 1909
+          },
+          "coast": {
+            "km": 109,
+            "lat": 40.13,
+            "lon": -8.78
+          }
+        },
+        "relief": {
+          "elevation_m": 481,
+          "relief_20km_m": 724,
+          "relief_sd_m": 139,
+          "land_fraction": 1,
+          "geomagnetic_lat": 43.4
+        },
+        "climate": {
+          "temp_mean_c": 14.7,
+          "temp_coldest_month_c": 6.3,
+          "temp_warmest_month_c": 25,
+          "temp_min_coldest_c": -5.4,
+          "temp_max_warmest_c": 43.2,
+          "precip_mm": 899,
+          "precip_driest_month_mm": 9,
+          "solar_kwh_m2_day": 4.59,
+          "solar_worst_month_kwh_m2_day": 1.81,
+          "gdd5": 3550,
+          "hdd18": 1819,
+          "temp_monthly_c": [
+            6.3,
+            7.1,
+            9.7,
+            12.5,
+            16.2,
+            21.1,
+            24.6,
+            25,
+            21.6,
+            15.8,
+            9.7,
+            6.6
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 232873,
+          "pop_100km": 1167419,
+          "pop_200km": 7075914
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "pt-porto-city",
+          "name": "Porto (city)",
+          "km": 147,
+          "share": 0.106
+        },
+        {
+          "id": "pt-lisbon-city",
+          "name": "Lisbon (city)",
+          "km": 212,
+          "share": 0.053
+        },
+        {
+          "id": "fr-ile-longue",
+          "name": "Ile Longue SSBN base, Brest",
+          "km": 939,
+          "share": 0.042
+        },
+        {
+          "id": "gb-faslane",
+          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
+          "km": 1782,
+          "share": 0.011
+        },
+        {
+          "id": "fr-brest",
+          "name": "Brest naval base",
+          "km": 948,
+          "share": 0.01
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "The easiest residency door in this group for ordinary Americans [@portugalist2026d7]",
+        "Open land market and abandoned villages to restore",
+        "Mild winters and long season"
+      ],
+      "weaknesses": [
+        "Extreme wildfire exposure [@wikipedia2025ptfires]",
+        "Drying climate [@ipcc2021spm]",
+        "Naturalisation moving to 10 years [@chambers2026ptnationality]",
+        "High modelled famine exposure at 150 Tg [@xia2022si]"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
       "id": "ca-yt-southern-lakes",
       "name": "Southern Lakes, Yukon (Whitehorse)",
       "country": "CA",
@@ -12309,7 +12309,7 @@
         43,
         42,
         44,
-        43,
+        42,
         33,
         47,
         40,
@@ -12867,7 +12867,7 @@
         46,
         42,
         45,
-        45,
+        44,
         49,
         44,
         45,
@@ -13150,7 +13150,7 @@
         46,
         46,
         46,
-        42
+        41
       ],
       "scores": {
         "nuclear_distance": 1.86,
@@ -13699,7 +13699,7 @@
         48,
         48,
         49,
-        46
+        45
       ],
       "scores": {
         "nuclear_distance": 1.12,
@@ -15122,8 +15122,7 @@
     "protection": {
       "primary": "uy-sierras",
       "backups": [
-        "us-wv-highlands",
-        "pt-centro"
+        "us-wv-highlands"
       ]
     }
   }

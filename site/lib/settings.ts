@@ -17,7 +17,7 @@ import {
   UNKNOWN_P_CHOICES,
 } from "@asylon/model";
 import { z } from "zod";
-import { capitalise, inSentence, listText, numberWord, percent, timesWord } from "./text.ts";
+import { capitalise, inSentence, listText, percent, timesWord } from "./text.ts";
 
 export const SETTING_KEYS = ["location.ranking", "location.pin", "plan.people"] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
@@ -137,11 +137,12 @@ export function normalRanking(s: LocationSettings): LocationSettings | undefined
 }
 
 /**
- * Why the rule could not choose under these settings, or null. It needs a first choice and two
- * backups, each from another country, among the regions it may pick: those not left out and, for
- * the protection rule, those that reach the floors. The regions every household can reach under
- * the published floors lie in only three countries, so leaving one of them out is refused here, and
- * in the explorer before a save, with what to change instead.
+ * Why the rule could not choose under these settings, or null: refused here, and in the explorer
+ * before a save, with what to change instead. The rule needs a region to pick: one not left out
+ * and, for the protection rule, one that reaches the floors. Its backups come from other countries,
+ * so when the regions it may pick lie in fewer than three it names fewer than two, and the site
+ * says so rather than refuse: the regions every household can reach under the published floors lie
+ * in two countries, so most weightings that move the first choice leave it one.
  */
 export function rankingProblem(s: LocationSettings, regions: Context["regions"]): string | null {
   const out = new Set(s.exclude ?? []);
@@ -150,11 +151,10 @@ export function rankingProblem(s: LocationSettings, regions: Context["regions"])
   const open = regions.filter(
     (r) => !out.has(r.id) && (!protection || !r.scores || reaches(r.scores, floors)),
   );
-  const countries = new Set(open.map((r) => r.country)).size;
-  if (countries >= 3) return null;
+  if (open.length) return null;
   return protection
-    ? `The regions every founding household can reach, less those left out, are in ${countries ? numberWord(countries) : "no"} ${countries === 1 ? "country" : "countries"}; the rule needs three, for a first choice and two backups in other countries. Leave fewer regions out, lower a floor, or use the balanced rule.`
-    : "Leave regions in at least three countries, or the rule cannot choose a first choice and two backups in other countries.";
+    ? "No region every founding household can reach is left for the rule to pick. Leave fewer regions out, lower a floor, or use the balanced rule."
+    : "No region is left for the rule to pick. Leave fewer regions out.";
 }
 
 /** The schema for each key's value, against the regions that exist. */

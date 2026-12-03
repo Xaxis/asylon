@@ -74,21 +74,20 @@ test("ranking values off the published choices or steps are refused", () => {
   assert.match(refused("location.ranking", { balance: 0.53 }), /steps of 0\.05/);
   assert.match(
     refused("location.ranking", { floors: { residency: 10, foreign_land: 10, density_legal: 10 } }),
-    /can reach, less those left out, are in no countries; .*lower a floor/,
+    /No region every founding household can reach is left for the rule to pick\. .*lower a floor/,
   );
-  // Under the published floors every household can reach regions in only three countries, one of
-  // them with a single region: leave that region out and the rule has two countries left.
-  const reachable = new Map<string, string[]>();
-  for (const r of sites.regions.filter((x) => x.reaches))
-    reachable.set(r.country, [...(reachable.get(r.country) ?? []), r.id]);
-  const alone = [...reachable.values()].find((ids) => ids.length === 1)?.[0];
-  if (reachable.size === 3 && alone) {
-    assert.match(
-      refused("location.ranking", { exclude: [alone] }),
-      /are in two countries; the rule needs three/,
-    );
-    assert.ok(accepted("location.ranking", { exclude: [alone], rule: "balanced" }));
-  }
+  // The rule picks whatever region is left to it, naming fewer backups when those left lie in
+  // fewer than three countries (the page then says so); with none left the ranking is refused.
+  const reach = sites.regions.filter((r) => r.reaches).map((r) => r.id);
+  assert.match(
+    refused("location.ranking", { exclude: reach }),
+    /^No region every founding household can reach is left for the rule to pick\./,
+  );
+  assert.deepEqual(accepted("location.ranking", { exclude: reach.slice(1) }), {
+    exclude: reach.slice(1).sort(),
+  });
+  // The balanced rule picks among every region.
+  assert.ok(accepted("location.ranking", { exclude: reach, rule: "balanced" }));
 });
 
 test("ranking values are kept only where they differ from the published ranking", () => {

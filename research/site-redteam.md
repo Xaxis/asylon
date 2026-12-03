@@ -58,6 +58,10 @@ under local hazards, where northern Maine leads. Its resilience is 6.33, against
 Virginia highlands in second place. The rule's own backups are the West Virginia highlands and
 Portugal's Centro.
 
+(Later on 2026-12-03 Portugal's Centro fell below the density floor, once its municipal plans were
+read: they forbid subdividing rustic land. The rule's own backup is now the West Virginia highlands
+alone; see `research/sites/primary-review.md`.)
+
 How it was tested: the published ranks were reproduced exactly from `data/derived/sites.json` with
 the model's own `chooseUnder` and `axisScore`, then rerun one assumption at a time (the script is
 below). Water needs are the plan's (`data/derived/plan.json`, plant diet). The law was read in

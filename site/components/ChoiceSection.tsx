@@ -234,7 +234,7 @@ function How({ ch }: { ch: Choice }) {
         {ch.notices.choice} The first choice below is what the{" "}
         {ch.rule === "balanced" ? "earlier balanced" : "published"} rule picks under that weighting
         {ch.backupsFrom === "rule"
-          ? ", and the backups are its next picks from other countries, not the research's."
+          ? ruleBackups(ch.regions.length - 1)
           : "; it is still the research's, so the backups are still the ones the research names for the ways it could fail."}{" "}
         {research} <a href="#settings">What is set, and why</a>.
       </p>
@@ -253,12 +253,34 @@ function How({ ch }: { ch: Choice }) {
         national reasons.
       </p>
       <p>
-        By rank alone, the rule&apos;s next two would be {listText(ch.rulePick.backups.map(name))}.
-        The earlier rule, which counted practicality equal to protection, picked{" "}
-        {name(ch.balancedPick.primary)}; the review sets out the case for it.
+        {rankAlone(ch.rulePick.backups.map(name))} The earlier rule, which counted practicality
+        equal to protection, picked {name(ch.balancedPick.primary)}; the review sets out the case
+        for it.
       </p>
     </>
   );
+}
+
+/** Where the backups of the rule's pick under the founder's weighting come from, ending a sentence. */
+function ruleBackups(n: number): string {
+  const shared = "every other region it may pick is in a country already chosen";
+  if (n > 1)
+    return ", and the backups are its next picks from other countries, not the research's.";
+  return n
+    ? `, and the one backup is its next pick from another country, not the research's: ${shared}.`
+    : `, with no backup: ${shared}.`;
+}
+
+/**
+ * What the rule would name by rank alone. It takes each backup from a country not yet chosen, so it
+ * names fewer than two when the regions that pass share too few countries.
+ */
+function rankAlone(backups: string[]): string {
+  const shared = "every other region that passes is in a country already chosen";
+  if (backups.length === 0) return `By rank alone, the rule would name no backup: ${shared}.`;
+  if (backups.length === 1)
+    return `By rank alone, the rule would name one backup, ${backups[0]}: ${shared}.`;
+  return `By rank alone, the rule's next ${numberWord(backups.length)} would be ${listText(backups)}.`;
 }
 
 /** The decision, with its reasons, its case against and its parcel conditions. */
