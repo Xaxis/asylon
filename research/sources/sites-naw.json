@@ -6058,5 +6058,17 @@
     "type": "government",
     "accessed": "2026-11-30",
     "note": "$30 non-refundable application fee; water use deposit; include a YESAA decision document with the application."
+  },
+  {
+    "key": "lii1999saenz",
+    "title": "Saenz v. Roe, 526 U.S. 489 (1999), opinion of the Court",
+    "authors": "Stevens, J. (for the Court)",
+    "publisher": "Supreme Court of the United States, via Legal Information Institute, Cornell Law School",
+    "date": "1999-05-17",
+    "url": "https://www.law.cornell.edu/supct/html/98-97.ZO.html",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "Part IV: the right to travel protects a citizen's right to enter and leave another State and, for those who elect to become permanent residents, the right to be treated like other citizens of that State."
   }
 ]

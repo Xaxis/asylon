@@ -44,8 +44,10 @@
     },
     "residency": {
       "score": 10,
-      "note": "The expected members are mostly US citizens, who may settle anywhere in the country with no immigration step.",
-      "sources": []
+      "note": "Residency here means a US citizen's path to live there long term, and a citizen may settle in any state with no immigration step: the Supreme Court holds that those who move to another state to live have the right to be treated like its other citizens [@lii1999saenz].",
+      "sources": [
+        "lii1999saenz"
+      ]
     },
     "foreign_land": {
       "score": 9,
