@@ -145,7 +145,7 @@ if [[ $check_only == 0 ]]; then
       fail "orangecheck keys are in .env, but the newest privacy notice ($(basename "$notice")) does not name orangecheck"
   fi
   for key in DATABASE_URL OWNER_EMAILS ADMIN_EMAIL MAIL_FROM RESEND_API_KEY OVERLOOK_SITE OVERLOOK_KEY \
-    OC_PROJECT_KEY OC_SIGNING_SECRET OC_CONNECT_KEY OC_DOMAIN_VERIFIED; do
+    OC_DOMAIN_VERIFY_TOKEN OC_PROJECT_KEY OC_SIGNING_SECRET OC_CONNECT_KEY OC_DOMAIN_VERIFIED; do
     VALUE="$(from_env "$key")" set_env "$key"
   done
   VALUE="https://$apex" set_env PUBLIC_ORIGIN
