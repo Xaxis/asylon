@@ -689,8 +689,13 @@
     },
     "density_legal": {
       "score": 4,
-      "note": "Township zoning governs rural density; the Marquette and Alger township ordinances were not checked this session. Judgment.",
-      "sources": []
+      "note": "It depends on the township. Mathias, Skandia and West Branch allow one principal structure or use a lot, put homes in the rural districts on 10 to 20 acres, and have no planned unit development route, which scores 3 [@mathias2019zoning][@skandia2018zoning][@westbranch2025zoning]. Rock River allows two-family dwellings and a planned unit development by conditional use in its RR-1 and RR-5 districts, where the Planning Commission may waive lot size and density after a public hearing, which scores 5 [@rockriver2019zoning]. The region's 4 holds only if the search narrows to Rock River.",
+      "sources": [
+        "mathias2019zoning",
+        "skandia2018zoning",
+        "westbranch2025zoning",
+        "rockriver2019zoning"
+      ]
     },
     "tax": {
       "score": 6,
@@ -878,9 +883,12 @@
       ]
     },
     "density_legal": {
-      "score": 4,
-      "note": "County and township zoning govern rural density; the St. Louis and Lake county ordinances were not checked this session. Judgment.",
-      "sources": []
+      "score": 5,
+      "note": "St. Louis County allows up to four detached homes on a lot with a land use permit, if the lot could later be divided into conforming lots, and a residential planned development of five or more units by conditional use permit [@stlouis2026zo62]. Lake County allows more dwellings on a parcel outside the shoreland by special permit, given the district's lot size for each (10 acres in forest-recreation districts) [@lakecounty2026luo12]. A few homes stand as of right and a discretionary route reaches the rest; towns with their own zoning were not checked.",
+      "sources": [
+        "stlouis2026zo62",
+        "lakecounty2026luo12"
+      ]
     },
     "tax": {
       "score": 3,
@@ -1258,8 +1266,11 @@
     },
     "water_rights": {
       "score": 8,
-      "note": "Riparian; the state's registration threshold was not verified this session. Judgment.",
-      "sources": []
+      "note": "A withdrawal averaging 10,000 gallons a day or more from surface or ground water must be registered with the state, a filing rather than a permit, and agricultural use, including irrigation and livestock, needs no registration [@tdec2012rule04004508]. The inter-basin transfer permit reaches only public water suppliers and bodies with eminent domain [@tdec2013rule04004013]. A village's household use would sit near the registration line.",
+      "sources": [
+        "tdec2012rule04004508",
+        "tdec2013rule04004013"
+      ]
     },
     "hydro_permit": {
       "score": 4,
@@ -1892,9 +1903,12 @@
       ]
     },
     "density_legal": {
-      "score": 4,
-      "note": "Municipal land-use bylaws govern clustered housing; Annapolis County's bylaw was not checked this session. Judgment.",
-      "sources": []
+      "score": 6,
+      "note": "Two main buildings stand on a lot as of right, and more may be approved by site plan approval against criteria in the planning strategy [@annapolis2025lub]. The development officer must approve a site plan that meets the by-law's criteria, with an appeal to council [@nsleg2026mga]. More than the rubric's 5, since the route is administrative, but short of 7, since neighbours can appeal.",
+      "sources": [
+        "annapolis2025lub",
+        "nsleg2026mga"
+      ]
     },
     "tax": {
       "score": 3,
@@ -2062,18 +2076,26 @@
     },
     "hydro_permit": {
       "score": 4,
-      "note": "Provincial dam and watercourse rules were not opened this session. Judgment: permitting is formal.",
-      "sources": []
+      "note": "Any dam that raises a water level or diverts flow needs the Minister's written approval, first for its location and then for its plans [@ontario1990lria]. No lighter route for micro hydro was found.",
+      "sources": [
+        "ontario1990lria"
+      ]
     },
     "building": {
       "score": 3,
-      "note": "Ontario's provincial building code and municipal permits were not opened this session. Judgment.",
-      "sources": []
+      "note": "No one may build without a permit from the municipality's chief building official [@ontario1992bca], under Ontario's Building Code, which adopts the National Building Code of Canada 2020 with provincial amendments. Whether an owner may build their own home, and whether a house may stand off the grid, were not verified.",
+      "sources": [
+        "ontario1992bca"
+      ]
     },
     "density_legal": {
-      "score": 4,
-      "note": "Municipal official plans and zoning govern clustered housing; not checked this session. Judgment.",
-      "sources": []
+      "score": 3,
+      "note": "Armstrong's rural zone allows at most 3 dwelling units a lot [@armstrong2026zbl], its official plan requires an amendment for any plan of subdivision or condominium and bars homes on a communal system [@armstrong2018op], and Harley's agricultural zone allows one dwelling a lot other than a farm lot [@harley2004zbl]. A village needs a change to the plan itself.",
+      "sources": [
+        "armstrong2026zbl",
+        "armstrong2018op",
+        "harley2004zbl"
+      ]
     },
     "tax": {
       "score": 3,

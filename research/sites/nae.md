@@ -364,7 +364,11 @@ wilderness" [@wiki2026up]. It was wrong about the minerals and only half wrong a
 - **Hydro.** Any structure on a stream bottom needs a permit [@mcl2026part301]. Michigan's feasible
   small hydro density is the second lowest in the group [@doe2006lowpowerhydro].
 - **Soils.** Sandy or rocky.
-- **Zoning.** Township zoning was not checked.
+- **Zoning.** It depends on the township. Mathias, Skandia and West Branch allow one principal
+  structure a lot and have no planned unit development route [@mathias2019zoning]
+  [@skandia2018zoning] [@westbranch2025zoning]. Rock River allows a planned unit development by
+  conditional use in its RR-1 and RR-5 districts, where the Planning Commission may waive lot size
+  and density after a public hearing [@rockriver2019zoning]. A village here means Rock River.
 - **Firearms.** Michigan requires a licence to purchase a pistol [@mcl2026firearms]. Legal factor
   only.
 - **Climate.** The climate-haven case is real but modest. Michigan warmed more than 3°F and is
@@ -409,6 +413,10 @@ and Cook counties have 2.0 and 1.5 people per km2 [@census2024popest] [@census20
 - **Building.** The building code "applies statewide". Small municipalities not required to enforce
   it "may choose to" [@mnstat2026buildingcode]. The state inspects electrical work everywhere
   [@mnstat2026electrical].
+- **Zoning.** St. Louis County allows up to four detached homes on a lot with a land use permit, and
+  a planned development of five or more units by conditional use permit [@stlouis2026zo62]. Lake
+  County allows more dwellings on a parcel outside the shoreland by special permit, with the
+  district's lot size for each [@lakecounty2026luo12]. Towns with their own zoning were not checked.
 - **Soils.** Thin soils over shield bedrock. NRCS soil surveys class none of Lake County as prime
   farmland and 11% as of statewide importance, and 8% to 13% of the St. Louis County parts as prime or
   statewide [@nrcs2026sdaeast].
@@ -524,6 +532,9 @@ Crossville (12,785 people) [@census2024citypop].
   - Cumberland County's effective property tax is 0.29% [@taxfoundation2026property].
   - The combined sales tax is 9.61%, the highest in the group [@taxfoundation2026sales].
 - **Firearms.** Permitless carry since July 2021 [@wiki2026tnguns].
+- **Water.** A withdrawal averaging 10,000 gallons a day or more must be registered, a filing rather
+  than a permit, and farm use needs no registration [@tdec2012rule04004508]. The inter-basin
+  transfer permit reaches only public suppliers [@tdec2013rule04004013].
 
 **The decisive fact: the opt-out has to be renewed.** Tennessee lets a county exempt itself, outside
 its towns, from the one- and two-family building standards. It takes a two-thirds vote of the county
@@ -817,6 +828,9 @@ small family farms. It is sheltered between North Mountain and South Mountain
   approval [@ns2026activities].
 - **Building code.** Every municipal council must enforce it and appoint building officials
   [@nsleg1989buildingcode].
+- **Several homes on one lot.** Two main buildings stand on a lot as of right, and more by site plan
+  approval [@annapolis2025lub], which the development officer must grant when the by-law's criteria
+  are met, subject to appeal to council [@nsleg2026mga].
 - **Residency.** Residency for US citizens belongs to the country track.
 
 **Hazards.**
@@ -862,8 +876,17 @@ makes this one of the few regions where climate change may help farming.
 - Temiskaming Shores is not a census agglomeration [@wiki2026calist], so the federal purchase ban
   does not reach it [@canada2023nonres].
 
-**What is unknown.** Land prices, building rules, zoning and hydro rules here were not verified.
-This region's scores are the least certain in the group.
+- No one may build without a municipal permit [@ontario1992bca].
+- Armstrong's rural zone allows at most 3 dwelling units a lot [@armstrong2026zbl], and its official
+  plan needs an amendment for any plan of subdivision or condominium and bars homes on a communal
+  system [@armstrong2018op]. Harley's agricultural zone allows one dwelling a lot other than a farm
+  lot [@harley2004zbl]. A village would need the plan itself changed.
+- A dam that raises a water level or diverts flow needs the Minister's approval of its location and
+  then its plans [@ontario1990lria].
+
+**What is unknown.** Land prices, whether an owner may build their own home, whether a house may
+stand off the grid, flood mapping (Armstrong's creek has none [@armstrong2018op]) and groundwater.
+This region's scores are among the least certain in the group.
 
 **Search areas.**
 
@@ -884,13 +907,13 @@ scores from the data file (10 best).
 | Coos NH | 4,960 to 12,321 | 6 | 5 | 6 | 7 | 5 | 5 |
 | Northern Maine | 1,333 to 3,395 | 7 | 5 | 8 | 4 | 3 | 4 |
 | Upper Peninsula | 1,612 to 2,720 | 3 | 4 | 8 | 6 | 9 | 5 |
-| Arrowhead MN | 1,686 to 8,691 | 5 | 4 | 7 | 3 | 4 | 5 |
+| Arrowhead MN | 1,686 to 8,691 | 5 | 5 | 7 | 3 | 4 | 5 |
 | Allegheny WV | 2,583 to 4,958 | 8 | 7 | 4 | 8 | 4 | 6 |
 | Cumberland TN | 5,250 to 11,521 | 6 | 6 | 7 | 8 | 9 | 4 |
 | Missouri Ozarks | 3,535 to 5,294 | 9 | 8 | 6 | 8 | 6 | 7 |
 | Blue Ridge NC | 7,034 to 17,175 | 3 | 7 | 3 | 8 | 7 | 6 |
-| Annapolis NS | about 3,229 to 8,310 | 3 | 4 | 7 | 3 | 7 | 4 |
-| Temiskaming ON | unknown | 3 | 4 | 7 | 3 | 5 | 4 |
+| Annapolis NS | about 3,229 to 8,310 | 3 | 6 | 7 | 3 | 7 | 4 |
+| Temiskaming ON | unknown | 3 | 3 | 7 | 3 | 5 | 4 |
 
 ### 3.2 Ranking on the researched criteria
 
@@ -958,19 +981,18 @@ climate normals will move it.
   rule. What permits East Wind holds for its water and sewage. The drilling area map for a chosen
   parcel.
 - **Tennessee.** The current list of counties exempt from one- and two-family building standards.
-  Cumberland, Fentress and Bledsoe county zoning, the state water registration threshold, and state
-  stream permits.
+  Cumberland, Fentress and Bledsoe county zoning, and state stream permits.
 - **West Virginia.** The Pocahontas County clerk's written confirmation that no building code,
   zoning or subdivision ordinance applies. The state public water system rule for a shared well. The
   state water withdrawal threshold, and state dam and stream rules (the state code site refused
   connections).
-- **County and town zoning.** Unchecked in the Northeast Kingdom, Coos, Marquette and Alger, St.
-  Louis and Lake, Yancey and Mitchell. North Carolina county building code enforcement was not
+- **County and town zoning.** Unchecked in the Northeast Kingdom, Coos, Yancey and Mitchell, and in
+  the Arrowhead towns that zone for themselves. North Carolina county building code enforcement was not
   opened.
 - **Canada.**
   - Land prices in Timiskaming.
-  - Ontario building, planning and dam rules.
-  - Annapolis County's land-use bylaw.
+  - Ontario's owner-builder and off-grid rules.
+  - Which Annapolis County zone each search area falls in.
   - Hospital services at Soldiers' Memorial and Temiskaming Hospital.
   - Canadian income tax and firearms licensing (scored by judgment and labelled).
 - **Wildfire Risk to Communities.** It could not be read; FEMA's National Risk Index is used

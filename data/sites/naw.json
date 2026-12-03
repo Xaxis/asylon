@@ -3280,8 +3280,12 @@
     },
     "flood_landslide": {
       "score": 7,
-      "note": "No recent flood or landslide disaster in the valley was found in the sources opened. Keep off the Bulkley River floodplain and creek fans below Hudson Bay Mountain (qualitative); Highway 16 is the single road link east and west and can be cut by slides or washouts (estimate).",
-      "sources": []
+      "note": "The valley floor floods: in June 2007 about 125 homes were evacuated and 1,100 more put on alert along the Skeena and Bulkley near Terrace and Smithers [@cdd2007smithersflood]. The floodplain between Smithers and Telkwa has been mapped since 1984 [@bcecocat1984bulkleyfloodplain], and new provincial maps in 2026 cover the Bulkley from Houston past Terrace [@bcgov2026floodplainmaps], so a parcel can be sited above it. The federal disaster database lists no landslide in the valley [@cdd2007smithersflood]. Highway 16 is the single road link east and west and can be cut by slides or washouts (estimate).",
+      "sources": [
+        "cdd2007smithersflood",
+        "bcecocat1984bulkleyfloodplain",
+        "bcgov2026floodplainmaps"
+      ]
     },
     "tsunami": {
       "score": 10,

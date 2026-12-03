@@ -4009,7 +4009,7 @@
         10,
         10,
         5,
-        22,
+        23,
         16,
         7,
         25,
@@ -4285,7 +4285,7 @@
         9,
         16,
         22,
-        23,
+        24,
         17,
         8,
         26,
@@ -5675,7 +5675,7 @@
         32,
         7,
         14,
-        28,
+        29,
         15,
         23
       ],
@@ -6764,10 +6764,10 @@
         23,
         31,
         27,
-        34,
+        35,
         11,
         22,
-        27,
+        28,
         27,
         27
       ],
@@ -7037,7 +7037,7 @@
       "gated": null,
       "variant_ranks": [
         24,
-        25,
+        26,
         22,
         24,
         26,
@@ -7322,9 +7322,9 @@
         22,
         13,
         41,
-        37,
+        38,
         17,
-        31,
+        32,
         30
       ],
       "scores": {
@@ -7591,13 +7591,13 @@
       "gated": null,
       "variant_ranks": [
         26,
-        30,
+        31,
         25,
-        32,
+        33,
         43,
         18,
         27,
-        26,
+        27,
         22,
         31
       ],
@@ -8136,14 +8136,14 @@
       "gated": null,
       "variant_ranks": [
         28,
-        24,
+        25,
         33,
         26,
         16,
         27,
         21,
         40,
-        38,
+        39,
         32
       ],
       "scores": {
@@ -8424,8 +8424,8 @@
         30,
         39,
         28,
-        31,
-        29,
+        32,
+        30,
         29
       ],
       "scores": {
@@ -8680,6 +8680,282 @@
       ]
     },
     {
+      "id": "ca-ns-annapolis",
+      "name": "Nova Scotia (Annapolis Valley)",
+      "country": "CA",
+      "group": "nae",
+      "lat": 45,
+      "lon": -64.9,
+      "why_considered": "Farming valley, maritime climate",
+      "rank": 30,
+      "resilience": 5.96,
+      "feasibility": 5.44,
+      "overall": 5.69,
+      "gated": null,
+      "variant_ranks": [
+        30,
+        24,
+        37,
+        31,
+        34,
+        22,
+        34,
+        26,
+        36,
+        33
+      ],
+      "scores": {
+        "nuclear_distance": 2.18,
+        "fallout_upwind": 2.01,
+        "city_distance": 10,
+        "isolation": 5.56,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 9,
+        "flood_landslide": 7,
+        "wildfire": 7,
+        "geomagnetic": 6.36,
+        "climate_2075": 6,
+        "nuclear_winter_food": 0.02,
+        "water": 8.82,
+        "growing": 7.14,
+        "hydro": 4.22,
+        "solar": 4.96,
+        "rule_of_law": 7.56,
+        "political_stability": 6.55,
+        "privacy": 5,
+        "island": 0,
+        "residency": 3,
+        "foreign_land": 7,
+        "land_cost": 4.85,
+        "building": 3,
+        "density_legal": 6,
+        "water_rights": 5,
+        "hydro_permit": 4,
+        "property_rights": 8.35,
+        "tax": 3,
+        "community": 7,
+        "healthcare": 7,
+        "resupply": 8,
+        "firearms": 3
+      },
+      "filled": [],
+      "facts": {
+        "id": "ca-ns-annapolis",
+        "country": "CA",
+        "lat": 45,
+        "lon": -64.9,
+        "city_500k_km": 532,
+        "pop_within_200km": 1494781,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 2314,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 54.1,
+        "relief_20km_m": 203,
+        "precip_mm": 1168,
+        "gdd5": 1605,
+        "solar_kwh_m2_day": 3.49,
+        "wind_from_deg": 264,
+        "pop_density": 6.7,
+        "land_cost_usd_acre": 5769.5,
+        "researched": {
+          "soil": 8,
+          "wildfire": 7,
+          "flood_landslide": 7,
+          "tsunami": 9,
+          "water": 8,
+          "water_rights": 5,
+          "hydro_permit": 4,
+          "building": 3,
+          "density_legal": 6,
+          "tax": 3,
+          "firearms": 3,
+          "community": 7,
+          "resupply": 8,
+          "healthcare": 7,
+          "climate_2075": 6
+        },
+        "wjp_rule_of_law": 0.79,
+        "wgi_political_stability": 0.81,
+        "ipri_property_rights": 7.756,
+        "nuclear_winter_food_pct": -99.8,
+        "country_scores": {
+          "privacy": 5,
+          "residency": 3,
+          "foreign_land": 7
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "ca-halifax",
+        "name": "CFB Halifax (Atlantic fleet)",
+        "km": 111
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Boston",
+            "country": "United States of America",
+            "population": 4467000,
+            "km": 578
+          },
+          "city_500k": {
+            "name": "Québec",
+            "country": "Canada",
+            "population": 624177,
+            "km": 532
+          },
+          "city_100k": {
+            "name": "Halifax",
+            "country": "Canada",
+            "population": 359111,
+            "km": 110
+          },
+          "town_10k": {
+            "name": "Saint John",
+            "country": "Canada",
+            "population": 87857,
+            "km": 97
+          },
+          "pop_within_100km": 95670,
+          "pop_within_200km": 688117,
+          "major_highway_km": 92,
+          "secondary_highway_km": 1,
+          "corridor_km": 1
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Pico Fracture Zone",
+            "country": "Undersea Features",
+            "km": 2314,
+            "last_eruption": 1865,
+            "type": "Fissure vent"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Fayal",
+            "km": 3057,
+            "last_eruption": 1958
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": {
+            "mag": 5.7,
+            "place": "Passamaquoddy Bay area, Maine",
+            "year": 1904
+          },
+          "coast": {
+            "km": 11,
+            "lat": 45.08,
+            "lon": -64.98
+          }
+        },
+        "relief": {
+          "elevation_m": 27,
+          "relief_20km_m": 203,
+          "relief_sd_m": 68,
+          "land_fraction": 0.96,
+          "geomagnetic_lat": 54.1
+        },
+        "climate": {
+          "temp_mean_c": 6.6,
+          "temp_coldest_month_c": -4.9,
+          "temp_warmest_month_c": 17.7,
+          "temp_min_coldest_c": -22.4,
+          "temp_max_warmest_c": 28.8,
+          "precip_mm": 1168,
+          "precip_driest_month_mm": 79,
+          "solar_kwh_m2_day": 3.49,
+          "solar_worst_month_kwh_m2_day": 1.11,
+          "gdd5": 1605,
+          "hdd18": 4166,
+          "temp_monthly_c": [
+            -4.9,
+            -4.5,
+            -1.2,
+            3.9,
+            9.1,
+            13.8,
+            17.7,
+            17.6,
+            14.6,
+            9.6,
+            4,
+            -1.2
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 79418,
+          "pop_100km": 383205,
+          "pop_200km": 1494781
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "us-cutler",
+          "name": "VLF transmitter Cutler, Maine (submarine communications)",
+          "km": 192,
+          "share": 0.341
+        },
+        {
+          "id": "us-cape-cod",
+          "name": "Cape Cod SFS (UEWR early-warning radar)",
+          "km": 581,
+          "share": 0.254
+        },
+        {
+          "id": "us-portsmouth-nsy",
+          "name": "Portsmouth Naval Shipyard, Kittery",
+          "km": 512,
+          "share": 0.171
+        },
+        {
+          "id": "us-boston-city",
+          "name": "Boston (city)",
+          "km": 578,
+          "share": 0.142
+        },
+        {
+          "id": "us-providence-city",
+          "name": "Providence (city)",
+          "km": 634,
+          "share": 0.123
+        }
+      ],
+      "confidence": "low",
+      "strengths": [
+        "The best soils in the group",
+        "A sheltered valley microclimate and an established farm economy",
+        "Referral hospital with surgery within about 35 km",
+        "Outside census agglomerations, so the federal non-Canadian purchase ban does not apply",
+        "Maritime moderation of heat"
+      ],
+      "weaknesses": [
+        "Residency for US citizens (country track)",
+        "10% non-resident deed transfer tax unless the buyer moves in within 12 months",
+        "Crown ownership of water; approval for withdrawals over 23,000 L/day and any dam",
+        "Building code enforced in every municipality",
+        "Record fires and floods in 2023"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
       "id": "us-or-umpqua",
       "name": "Southwest Oregon (Umpqua and Rogue)",
       "country": "US",
@@ -8687,19 +8963,19 @@
       "lat": 43.2,
       "lon": -123.4,
       "why_considered": "Long season, mild winters, upwind of the interior targets",
-      "rank": 30,
+      "rank": 31,
       "resilience": 5.3,
       "feasibility": 6,
       "overall": 5.64,
       "gated": "density_legal",
       "variant_ranks": [
-        30,
+        31,
         37,
         30,
+        36,
+        40,
         35,
-        38,
-        35,
-        31,
+        32,
         34,
         40,
         22
@@ -8967,22 +9243,22 @@
       "lat": 49.7,
       "lon": -125,
       "why_considered": "Maritime, farming, forestry",
-      "rank": 31,
+      "rank": 32,
       "resilience": 5.8,
       "feasibility": 5.47,
       "overall": 5.63,
       "gated": null,
       "variant_ranks": [
-        31,
-        31,
+        32,
+        32,
         32,
         29,
         27,
         33,
-        36,
-        30,
+        37,
+        31,
         42,
-        33
+        34
       ],
       "scores": {
         "nuclear_distance": 4.1,
@@ -9250,22 +9526,22 @@
       "lat": 54.78,
       "lon": -127.17,
       "why_considered": "Northern farming valley, far from targets",
-      "rank": 32,
+      "rank": 33,
       "resilience": 5.57,
       "feasibility": 5.67,
       "overall": 5.62,
       "gated": null,
       "variant_ranks": [
-        32,
-        29,
+        33,
+        30,
         34,
         30,
         28,
-        37,
-        34,
+        36,
+        35,
         33,
         24,
-        34
+        35
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -9523,6 +9799,278 @@
       ]
     },
     {
+      "id": "us-mn-arrowhead",
+      "name": "Arrowhead, Minnesota (Ely, Grand Marais)",
+      "country": "US",
+      "group": "nae",
+      "lat": 47.9,
+      "lon": -91.9,
+      "why_considered": "Lake Superior water, cited as a climate haven",
+      "rank": 34,
+      "resilience": 4.87,
+      "feasibility": 6.43,
+      "overall": 5.59,
+      "gated": null,
+      "variant_ranks": [
+        34,
+        27,
+        36,
+        37,
+        37,
+        25,
+        29,
+        37,
+        29,
+        36
+      ],
+      "scores": {
+        "nuclear_distance": 8.4,
+        "fallout_upwind": 0.72,
+        "city_distance": 10,
+        "isolation": 6.09,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 7,
+        "wildfire": 6,
+        "geomagnetic": 5.4,
+        "climate_2075": 6,
+        "nuclear_winter_food": 0.03,
+        "water": 6.21,
+        "growing": 5.38,
+        "hydro": 1.11,
+        "solar": 5,
+        "rule_of_law": 5.11,
+        "political_stability": 1,
+        "privacy": 4,
+        "island": 0,
+        "residency": 10,
+        "foreign_land": 9,
+        "land_cost": 5.16,
+        "building": 5,
+        "density_legal": 5,
+        "water_rights": 6,
+        "hydro_permit": 5,
+        "property_rights": 8.12,
+        "tax": 3,
+        "community": 6,
+        "healthcare": 4,
+        "resupply": 6,
+        "firearms": 5
+      },
+      "filled": [],
+      "facts": {
+        "id": "us-mn-arrowhead",
+        "country": "US",
+        "lat": 47.9,
+        "lon": -91.9,
+        "city_500k_km": 341,
+        "pop_within_200km": 503362,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 1517,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 56.5,
+        "relief_20km_m": 108,
+        "precip_mm": 698,
+        "gdd5": 1682,
+        "solar_kwh_m2_day": 3.5,
+        "wind_from_deg": 283,
+        "pop_density": 8.5,
+        "land_cost_usd_acre": 5188.5,
+        "researched": {
+          "soil": 4,
+          "wildfire": 6,
+          "flood_landslide": 7,
+          "tsunami": 10,
+          "water": 8,
+          "water_rights": 6,
+          "hydro_permit": 5,
+          "building": 5,
+          "density_legal": 5,
+          "tax": 3,
+          "firearms": 5,
+          "community": 6,
+          "resupply": 6,
+          "healthcare": 4,
+          "climate_2075": 6
+        },
+        "wjp_rule_of_law": 0.68,
+        "wgi_political_stability": -0.3,
+        "ipri_property_rights": 7.655,
+        "nuclear_winter_food_pct": -99.7,
+        "country_scores": {
+          "privacy": 4,
+          "residency": 10,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "us-minneapolis-city",
+        "name": "Minneapolis (city)",
+        "km": 341
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Minneapolis",
+            "country": "United States of America",
+            "population": 2616000,
+            "km": 341
+          },
+          "city_500k": {
+            "name": "Minneapolis",
+            "country": "United States of America",
+            "population": 2616000,
+            "km": 341
+          },
+          "city_100k": {
+            "name": "St. Cloud",
+            "country": "United States of America",
+            "population": 112794,
+            "km": 312
+          },
+          "town_10k": {
+            "name": "Duluth",
+            "country": "United States of America",
+            "population": 84800,
+            "km": 125
+          },
+          "pop_within_100km": 16065,
+          "pop_within_200km": 143685,
+          "major_highway_km": 126,
+          "secondary_highway_km": 1,
+          "corridor_km": 1
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Dotsero",
+            "country": "United States",
+            "km": 1517,
+            "last_eruption": -2200,
+            "type": "Maar"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "St. Helens",
+            "km": 2287,
+            "last_eruption": 2008
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": null,
+          "coast": {
+            "km": 883,
+            "lat": 51.04,
+            "lon": -81.01
+          }
+        },
+        "relief": {
+          "elevation_m": 406,
+          "relief_20km_m": 108,
+          "relief_sd_m": 19,
+          "land_fraction": 1,
+          "geomagnetic_lat": 56.5
+        },
+        "climate": {
+          "temp_mean_c": 3.7,
+          "temp_coldest_month_c": -14.7,
+          "temp_warmest_month_c": 19.9,
+          "temp_min_coldest_c": -44.4,
+          "temp_max_warmest_c": 37.4,
+          "precip_mm": 698,
+          "precip_driest_month_mm": 22,
+          "solar_kwh_m2_day": 3.5,
+          "solar_worst_month_kwh_m2_day": 0.95,
+          "gdd5": 1682,
+          "hdd18": 5321,
+          "temp_monthly_c": [
+            -14.7,
+            -13,
+            -4.4,
+            3.6,
+            10.6,
+            16.5,
+            19.9,
+            18.8,
+            13.9,
+            5.3,
+            -2.5,
+            -10.8
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 18126,
+          "pop_100km": 101694,
+          "pop_200km": 503362
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "us-minot-field",
+          "name": "Minot AFB Minuteman III field (91st Missile Wing)",
+          "km": 636,
+          "share": 2.276
+        },
+        {
+          "id": "us-malmstrom-field",
+          "name": "Malmstrom AFB Minuteman III field (341st Missile Wing)",
+          "km": 1252,
+          "share": 0.674
+        },
+        {
+          "id": "us-warren-field",
+          "name": "F. E. Warren AFB Minuteman III field (90th Missile Wing)",
+          "km": 1121,
+          "share": 0.504
+        },
+        {
+          "id": "us-minot-afb",
+          "name": "Minot AFB (B-52H bombers, 91st Missile Wing, weapons storage)",
+          "km": 702,
+          "share": 0.502
+        },
+        {
+          "id": "us-cavalier",
+          "name": "Cavalier SFS (PARCS radar)",
+          "km": 453,
+          "share": 0.411
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Very low density in Lake and Cook counties",
+        "Cheap inland land in St. Louis County",
+        "A small hospital in Ely",
+        "Lakes and wilderness all around",
+        "Quiet bedrock geology"
+      ],
+      "weaknesses": [
+        "Poor shield soils and a short season",
+        "Highest income tax in the group",
+        "Water permit expected for a village over 25 people",
+        "Full hospital 124 km away",
+        "Low hydro potential"
+      ],
+      "reaches": true,
+      "protection_rank": 17,
+      "protection_variant_ranks": [
+        17,
+        17,
+        17,
+        18,
+        14,
+        13,
+        14
+      ]
+    },
+    {
       "id": "us-or-wallowa",
       "name": "Wallowa County, Oregon",
       "country": "US",
@@ -9530,22 +10078,22 @@
       "lat": 45.43,
       "lon": -117.28,
       "why_considered": "Remote ranching valley, snowmelt water",
-      "rank": 33,
+      "rank": 35,
       "resilience": 5.22,
       "feasibility": 5.98,
       "overall": 5.59,
       "gated": null,
       "variant_ranks": [
-        33,
-        28,
         35,
-        34,
+        29,
+        35,
+        35,
         31,
         26,
         33,
         35,
         28,
-        35
+        37
       ],
       "scores": {
         "nuclear_distance": 5.82,
@@ -9810,22 +10358,22 @@
       "lat": 48.07,
       "lon": -123.25,
       "why_considered": "Wet maritime climate, water, isolation",
-      "rank": 34,
+      "rank": 36,
       "resilience": 4.98,
       "feasibility": 6.27,
       "overall": 5.59,
       "gated": null,
       "variant_ranks": [
-        34,
-        27,
-        37,
-        37,
+        36,
+        28,
+        39,
+        38,
         41,
         21,
-        30,
+        31,
         36,
-        45,
-        36
+        44,
+        38
       ],
       "scores": {
         "nuclear_distance": 0.33,
@@ -10092,21 +10640,21 @@
       "lat": -43,
       "lon": 147,
       "why_considered": "Orchards, water, island state",
-      "rank": 35,
+      "rank": 37,
       "resilience": 7.75,
       "feasibility": 4,
       "overall": 5.57,
       "gated": "density_legal",
       "variant_ranks": [
-        35,
+        37,
         43,
         21,
-        31,
+        32,
         24,
         44,
-        44,
+        43,
         20,
-        37,
+        38,
         5
       ],
       "scores": {
@@ -10355,554 +10903,6 @@
       ]
     },
     {
-      "id": "ca-ns-annapolis",
-      "name": "Nova Scotia (Annapolis Valley)",
-      "country": "CA",
-      "group": "nae",
-      "lat": 45,
-      "lon": -64.9,
-      "why_considered": "Farming valley, maritime climate",
-      "rank": 36,
-      "resilience": 5.96,
-      "feasibility": 5.18,
-      "overall": 5.55,
-      "gated": null,
-      "variant_ranks": [
-        36,
-        26,
-        41,
-        38,
-        40,
-        25,
-        39,
-        32,
-        39,
-        37
-      ],
-      "scores": {
-        "nuclear_distance": 2.18,
-        "fallout_upwind": 2.01,
-        "city_distance": 10,
-        "isolation": 5.56,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 9,
-        "flood_landslide": 7,
-        "wildfire": 7,
-        "geomagnetic": 6.36,
-        "climate_2075": 6,
-        "nuclear_winter_food": 0.02,
-        "water": 8.82,
-        "growing": 7.14,
-        "hydro": 4.22,
-        "solar": 4.96,
-        "rule_of_law": 7.56,
-        "political_stability": 6.55,
-        "privacy": 5,
-        "island": 0,
-        "residency": 3,
-        "foreign_land": 7,
-        "land_cost": 4.85,
-        "building": 3,
-        "density_legal": 4,
-        "water_rights": 5,
-        "hydro_permit": 4,
-        "property_rights": 8.35,
-        "tax": 3,
-        "community": 7,
-        "healthcare": 7,
-        "resupply": 8,
-        "firearms": 3
-      },
-      "filled": [],
-      "facts": {
-        "id": "ca-ns-annapolis",
-        "country": "CA",
-        "lat": 45,
-        "lon": -64.9,
-        "city_500k_km": 532,
-        "pop_within_200km": 1494781,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 2314,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 54.1,
-        "relief_20km_m": 203,
-        "precip_mm": 1168,
-        "gdd5": 1605,
-        "solar_kwh_m2_day": 3.49,
-        "wind_from_deg": 264,
-        "pop_density": 6.7,
-        "land_cost_usd_acre": 5769.5,
-        "researched": {
-          "soil": 8,
-          "wildfire": 7,
-          "flood_landslide": 7,
-          "tsunami": 9,
-          "water": 8,
-          "water_rights": 5,
-          "hydro_permit": 4,
-          "building": 3,
-          "density_legal": 4,
-          "tax": 3,
-          "firearms": 3,
-          "community": 7,
-          "resupply": 8,
-          "healthcare": 7,
-          "climate_2075": 6
-        },
-        "wjp_rule_of_law": 0.79,
-        "wgi_political_stability": 0.81,
-        "ipri_property_rights": 7.756,
-        "nuclear_winter_food_pct": -99.8,
-        "country_scores": {
-          "privacy": 5,
-          "residency": 3,
-          "foreign_land": 7
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "ca-halifax",
-        "name": "CFB Halifax (Atlantic fleet)",
-        "km": 111
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Boston",
-            "country": "United States of America",
-            "population": 4467000,
-            "km": 578
-          },
-          "city_500k": {
-            "name": "Québec",
-            "country": "Canada",
-            "population": 624177,
-            "km": 532
-          },
-          "city_100k": {
-            "name": "Halifax",
-            "country": "Canada",
-            "population": 359111,
-            "km": 110
-          },
-          "town_10k": {
-            "name": "Saint John",
-            "country": "Canada",
-            "population": 87857,
-            "km": 97
-          },
-          "pop_within_100km": 95670,
-          "pop_within_200km": 688117,
-          "major_highway_km": 92,
-          "secondary_highway_km": 1,
-          "corridor_km": 1
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Pico Fracture Zone",
-            "country": "Undersea Features",
-            "km": 2314,
-            "last_eruption": 1865,
-            "type": "Fissure vent"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Fayal",
-            "km": 3057,
-            "last_eruption": 1958
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": {
-            "mag": 5.7,
-            "place": "Passamaquoddy Bay area, Maine",
-            "year": 1904
-          },
-          "coast": {
-            "km": 11,
-            "lat": 45.08,
-            "lon": -64.98
-          }
-        },
-        "relief": {
-          "elevation_m": 27,
-          "relief_20km_m": 203,
-          "relief_sd_m": 68,
-          "land_fraction": 0.96,
-          "geomagnetic_lat": 54.1
-        },
-        "climate": {
-          "temp_mean_c": 6.6,
-          "temp_coldest_month_c": -4.9,
-          "temp_warmest_month_c": 17.7,
-          "temp_min_coldest_c": -22.4,
-          "temp_max_warmest_c": 28.8,
-          "precip_mm": 1168,
-          "precip_driest_month_mm": 79,
-          "solar_kwh_m2_day": 3.49,
-          "solar_worst_month_kwh_m2_day": 1.11,
-          "gdd5": 1605,
-          "hdd18": 4166,
-          "temp_monthly_c": [
-            -4.9,
-            -4.5,
-            -1.2,
-            3.9,
-            9.1,
-            13.8,
-            17.7,
-            17.6,
-            14.6,
-            9.6,
-            4,
-            -1.2
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 79418,
-          "pop_100km": 383205,
-          "pop_200km": 1494781
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "us-cutler",
-          "name": "VLF transmitter Cutler, Maine (submarine communications)",
-          "km": 192,
-          "share": 0.341
-        },
-        {
-          "id": "us-cape-cod",
-          "name": "Cape Cod SFS (UEWR early-warning radar)",
-          "km": 581,
-          "share": 0.254
-        },
-        {
-          "id": "us-portsmouth-nsy",
-          "name": "Portsmouth Naval Shipyard, Kittery",
-          "km": 512,
-          "share": 0.171
-        },
-        {
-          "id": "us-boston-city",
-          "name": "Boston (city)",
-          "km": 578,
-          "share": 0.142
-        },
-        {
-          "id": "us-providence-city",
-          "name": "Providence (city)",
-          "km": 634,
-          "share": 0.123
-        }
-      ],
-      "confidence": "low",
-      "strengths": [
-        "The best soils in the group",
-        "A sheltered valley microclimate and an established farm economy",
-        "Referral hospital with surgery within about 35 km",
-        "Outside census agglomerations, so the federal non-Canadian purchase ban does not apply",
-        "Maritime moderation of heat"
-      ],
-      "weaknesses": [
-        "Residency for US citizens (country track)",
-        "10% non-resident deed transfer tax unless the buyer moves in within 12 months",
-        "Crown ownership of water; approval for withdrawals over 23,000 L/day and any dam",
-        "Building code enforced in every municipality",
-        "Record fires and floods in 2023"
-      ],
-      "reaches": false,
-      "protection_rank": null,
-      "protection_variant_ranks": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "us-mn-arrowhead",
-      "name": "Arrowhead, Minnesota (Ely, Grand Marais)",
-      "country": "US",
-      "group": "nae",
-      "lat": 47.9,
-      "lon": -91.9,
-      "why_considered": "Lake Superior water, cited as a climate haven",
-      "rank": 37,
-      "resilience": 4.87,
-      "feasibility": 6.3,
-      "overall": 5.54,
-      "gated": null,
-      "variant_ranks": [
-        37,
-        32,
-        38,
-        36,
-        39,
-        24,
-        32,
-        39,
-        32,
-        38
-      ],
-      "scores": {
-        "nuclear_distance": 8.4,
-        "fallout_upwind": 0.72,
-        "city_distance": 10,
-        "isolation": 6.09,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 7,
-        "wildfire": 6,
-        "geomagnetic": 5.4,
-        "climate_2075": 6,
-        "nuclear_winter_food": 0.03,
-        "water": 6.21,
-        "growing": 5.38,
-        "hydro": 1.11,
-        "solar": 5,
-        "rule_of_law": 5.11,
-        "political_stability": 1,
-        "privacy": 4,
-        "island": 0,
-        "residency": 10,
-        "foreign_land": 9,
-        "land_cost": 5.16,
-        "building": 5,
-        "density_legal": 4,
-        "water_rights": 6,
-        "hydro_permit": 5,
-        "property_rights": 8.12,
-        "tax": 3,
-        "community": 6,
-        "healthcare": 4,
-        "resupply": 6,
-        "firearms": 5
-      },
-      "filled": [],
-      "facts": {
-        "id": "us-mn-arrowhead",
-        "country": "US",
-        "lat": 47.9,
-        "lon": -91.9,
-        "city_500k_km": 341,
-        "pop_within_200km": 503362,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 1517,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 56.5,
-        "relief_20km_m": 108,
-        "precip_mm": 698,
-        "gdd5": 1682,
-        "solar_kwh_m2_day": 3.5,
-        "wind_from_deg": 283,
-        "pop_density": 8.5,
-        "land_cost_usd_acre": 5188.5,
-        "researched": {
-          "soil": 4,
-          "wildfire": 6,
-          "flood_landslide": 7,
-          "tsunami": 10,
-          "water": 8,
-          "water_rights": 6,
-          "hydro_permit": 5,
-          "building": 5,
-          "density_legal": 4,
-          "tax": 3,
-          "firearms": 5,
-          "community": 6,
-          "resupply": 6,
-          "healthcare": 4,
-          "climate_2075": 6
-        },
-        "wjp_rule_of_law": 0.68,
-        "wgi_political_stability": -0.3,
-        "ipri_property_rights": 7.655,
-        "nuclear_winter_food_pct": -99.7,
-        "country_scores": {
-          "privacy": 4,
-          "residency": 10,
-          "foreign_land": 9
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "us-minneapolis-city",
-        "name": "Minneapolis (city)",
-        "km": 341
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Minneapolis",
-            "country": "United States of America",
-            "population": 2616000,
-            "km": 341
-          },
-          "city_500k": {
-            "name": "Minneapolis",
-            "country": "United States of America",
-            "population": 2616000,
-            "km": 341
-          },
-          "city_100k": {
-            "name": "St. Cloud",
-            "country": "United States of America",
-            "population": 112794,
-            "km": 312
-          },
-          "town_10k": {
-            "name": "Duluth",
-            "country": "United States of America",
-            "population": 84800,
-            "km": 125
-          },
-          "pop_within_100km": 16065,
-          "pop_within_200km": 143685,
-          "major_highway_km": 126,
-          "secondary_highway_km": 1,
-          "corridor_km": 1
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Dotsero",
-            "country": "United States",
-            "km": 1517,
-            "last_eruption": -2200,
-            "type": "Maar"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "St. Helens",
-            "km": 2287,
-            "last_eruption": 2008
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": null,
-          "coast": {
-            "km": 883,
-            "lat": 51.04,
-            "lon": -81.01
-          }
-        },
-        "relief": {
-          "elevation_m": 406,
-          "relief_20km_m": 108,
-          "relief_sd_m": 19,
-          "land_fraction": 1,
-          "geomagnetic_lat": 56.5
-        },
-        "climate": {
-          "temp_mean_c": 3.7,
-          "temp_coldest_month_c": -14.7,
-          "temp_warmest_month_c": 19.9,
-          "temp_min_coldest_c": -44.4,
-          "temp_max_warmest_c": 37.4,
-          "precip_mm": 698,
-          "precip_driest_month_mm": 22,
-          "solar_kwh_m2_day": 3.5,
-          "solar_worst_month_kwh_m2_day": 0.95,
-          "gdd5": 1682,
-          "hdd18": 5321,
-          "temp_monthly_c": [
-            -14.7,
-            -13,
-            -4.4,
-            3.6,
-            10.6,
-            16.5,
-            19.9,
-            18.8,
-            13.9,
-            5.3,
-            -2.5,
-            -10.8
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 18126,
-          "pop_100km": 101694,
-          "pop_200km": 503362
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "us-minot-field",
-          "name": "Minot AFB Minuteman III field (91st Missile Wing)",
-          "km": 636,
-          "share": 2.276
-        },
-        {
-          "id": "us-malmstrom-field",
-          "name": "Malmstrom AFB Minuteman III field (341st Missile Wing)",
-          "km": 1252,
-          "share": 0.674
-        },
-        {
-          "id": "us-warren-field",
-          "name": "F. E. Warren AFB Minuteman III field (90th Missile Wing)",
-          "km": 1121,
-          "share": 0.504
-        },
-        {
-          "id": "us-minot-afb",
-          "name": "Minot AFB (B-52H bombers, 91st Missile Wing, weapons storage)",
-          "km": 702,
-          "share": 0.502
-        },
-        {
-          "id": "us-cavalier",
-          "name": "Cavalier SFS (PARCS radar)",
-          "km": 453,
-          "share": 0.411
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Very low density in Lake and Cook counties",
-        "Cheap inland land in St. Louis County",
-        "A small hospital in Ely",
-        "Lakes and wilderness all around",
-        "Quiet bedrock geology"
-      ],
-      "weaknesses": [
-        "Poor shield soils and a short season",
-        "Highest income tax in the group",
-        "Water permit expected for a village over 25 people",
-        "Full hospital 124 km away",
-        "Low hydro potential"
-      ],
-      "reaches": true,
-      "protection_rank": 17,
-      "protection_variant_ranks": [
-        17,
-        17,
-        17,
-        18,
-        14,
-        13,
-        14
-      ]
-    },
-    {
       "id": "pt-centro",
       "name": "Central Portugal interior (Cova da Beira, below Serra da Estrela)",
       "country": "PT",
@@ -10918,12 +10918,12 @@
       "variant_ranks": [
         38,
         39,
-        36,
+        38,
         42,
         44,
         31,
-        35,
-        38,
+        36,
+        39,
         21,
         40
       ],
@@ -11193,9 +11193,9 @@
       "variant_ranks": [
         39,
         38,
+        40,
         39,
         39,
-        37,
         38,
         26,
         43,
@@ -11473,13 +11473,13 @@
       "variant_ranks": [
         40,
         33,
+        41,
         40,
-        40,
-        36,
+        38,
         29,
-        29,
-        42,
         30,
+        41,
+        31,
         43
       ],
       "scores": {
@@ -11756,12 +11756,12 @@
         41,
         44,
         28,
-        33,
+        34,
         21,
         48,
         42,
-        29,
-        36,
+        30,
+        37,
         44
       ],
       "scores": {
@@ -12031,10 +12031,10 @@
         34,
         43,
         41,
-        35,
+        36,
         34,
+        39,
         38,
-        37,
         33,
         45
       ],
@@ -12581,8 +12581,8 @@
       "why_considered": "Clay belt farmland, lakes, very low density",
       "rank": 44,
       "resilience": 5.46,
-      "feasibility": 5.13,
-      "overall": 5.29,
+      "feasibility": 5,
+      "overall": 5.22,
       "gated": null,
       "variant_ranks": [
         44,
@@ -12590,10 +12590,10 @@
         45,
         44,
         42,
-        36,
-        43,
-        41,
-        43,
+        37,
+        45,
+        42,
+        45,
         48
       ],
       "scores": {
@@ -12621,7 +12621,7 @@
         "foreign_land": 7,
         "land_cost": 5.49,
         "building": 3,
-        "density_legal": 4,
+        "density_legal": 3,
         "water_rights": 6,
         "hydro_permit": 4,
         "property_rights": 8.35,
@@ -12662,7 +12662,7 @@
           "water_rights": 6,
           "hydro_permit": 4,
           "building": 3,
-          "density_legal": 4,
+          "density_legal": 3,
           "tax": 3,
           "firearms": 3,
           "community": 6,
@@ -12869,9 +12869,9 @@
         45,
         45,
         49,
-        45,
-        45,
         44,
+        45,
+        43,
         49
       ],
       "scores": {

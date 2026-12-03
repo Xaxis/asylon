@@ -6070,5 +6070,41 @@
     "type": "law",
     "accessed": "2026-12-03",
     "note": "Part IV: the right to travel protects a citizen's right to enter and leave another State and, for those who elect to become permanent residents, the right to be treated like other citizens of that State."
+  },
+  {
+    "key": "cdd2007smithersflood",
+    "title": "Canadian Disaster Database: flood, Terrace, Smithers and Mount Currie, June 5, 2007 (event 435)",
+    "authors": "Public Safety Canada",
+    "publisher": "Government of Canada",
+    "date": "2007-06-05",
+    "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27%2c%27LS%27&normalizedCostYear=1&dynamic=false&eventId=435",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "About 125 homes evacuated and about 1,100 more on evacuation alert along the swollen Skeena and Bulkley rivers near Terrace and Smithers; 375 people evacuated in all; the database lists no landslide in the Bulkley Valley."
+  },
+  {
+    "key": "bcecocat1984bulkleyfloodplain",
+    "title": "Bulkley and Telkwa Rivers (Smithers to Telkwa) Floodplain Mapping (EcoCat report 2723)",
+    "authors": "British Columbia Ministry of Environment",
+    "publisher": "Government of British Columbia (EcoCat)",
+    "date": "1984-12",
+    "url": "https://a100.gov.bc.ca/pub/acat/public/viewReport.do?reportId=2723",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-03",
+    "note": "Designated floodplain mapsheets 84-68-1 to 84-68-8 for the Bulkley and Telkwa rivers between Smithers and Telkwa; a 1992 Telkwa River survey sheet notes channel banks overtopped."
+  },
+  {
+    "key": "bcgov2026floodplainmaps",
+    "title": "New floodplain maps support flood preparedness (news release 2026WLRS0029-000715)",
+    "authors": "Ministry of Water, Land and Resource Stewardship",
+    "publisher": "Government of British Columbia",
+    "date": "2026-06-17",
+    "url": "https://news.gov.bc.ca/releases/2026WLRS0029-000715",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-03",
+    "note": "New floodplain maps cover the Bulkley and Skeena rivers from Houston to downstream of Terrace."
   }
 ]

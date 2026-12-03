@@ -396,7 +396,7 @@ The Bulkley Valley is ranching and farming country under Hudson Bay Mountain, wi
 
 ### Strengths
 
-The RDBN's Rural Resource zone allows up to four dwellings and cabins per parcel, plus a non-commercial educational or religious Rural Retreat with up to 10 sleeping units or sites per hectare [@rdbn2020zoningbylaw]. Building permits apply only inside mapped inspection areas [@rdbn2026permits]. Large parcels in the wider district listed at about CAD 1,200 to 5,700 per acre in November 2026 [@landquest2026bulkley]. Fire history is moderate, about 10,200 ha within 50 km since 2015 [@databc2026fires], and seismic hazard is low. Smithers has an airport, VIA Rail, and a highway to Prince Rupert, a port that stayed open through the 2021 floods [@wikipedia2026smithers][@wikipedia2026pnwfloods].
+The RDBN's Rural Resource zone allows up to four dwellings and cabins per parcel, plus a non-commercial educational or religious Rural Retreat with up to 10 sleeping units or sites per hectare [@rdbn2020zoningbylaw]. Building permits apply only inside mapped inspection areas [@rdbn2026permits]. Large parcels in the wider district listed at about CAD 1,200 to 5,700 per acre in November 2026 [@landquest2026bulkley]. Fire history is moderate, about 10,200 ha within 50 km since 2015 [@databc2026fires], and seismic hazard is low. The valley floor floods: in June 2007 about 125 homes were evacuated along the Skeena and Bulkley near Terrace and Smithers [@cdd2007smithersflood], and the floodplain between Smithers and Telkwa is mapped [@bcecocat1984bulkleyfloodplain]. Smithers has an airport, VIA Rail, and a highway to Prince Rupert, a port that stayed open through the 2021 floods [@wikipedia2026smithers][@wikipedia2026pnwfloods].
 
 ### Weaknesses
 
