@@ -678,17 +678,19 @@
       ]
     },
     "water_rights": {
-      "score": 6,
-      "note": "RMA s14(3)(b) lets fresh water be taken without consent for an individual's reasonable domestic needs and animals' drinking water, if the take is not likely to harm the environment; the village's other takes need a regional plan rule or a water permit (s14(3)(a)) [@nzleg2024rmas14]. West Coast Regional Council plan volumes were not verified (the council site blocked automated access). With abundant water, allocation pressure is low.",
+      "score": 8,
+      "note": "RMA s14(3)(b) lets fresh water be taken without consent for an individual's reasonable domestic needs and animals' drinking water [@nzleg2024rmas14]. On top of that the West Coast plan permits, per landholding and with a fish screen and notice to the council, 25,000 L a day from a stream (Rule 40), up to 1,500,000 L a day from the listed main stems of the Grey and Buller (Rule 39) and 50,000 L a day of groundwater (Rule 44), none of it held to a minimum flow (Policy 7.3.5). Larger takes are restricted discretionary and need not be notified (Rule 55), and the plan lists no fully allocated catchment; only the rivers the Buller and Grey water conservation orders keep natural are closed [@wcrc2025rlwp]. Irrigation at scale still needs a consent.",
       "sources": [
-        "nzleg2024rmas14"
+        "nzleg2024rmas14",
+        "wcrc2025rlwp"
       ]
     },
     "hydro_permit": {
-      "score": 6,
-      "note": "Small hydro is a West Coast tradition: Kaniere Forks (0.43 MW, 1911), Duffers (0.5 MW), Arnold (3.0 MW, 1932, Grey valley), Amethyst (7.6 MW, 2013), Matiri (5 MW, 2020) [@wikipedia2026nzpowerstations]. Unless a regional plan rule allows it, a scheme still needs a water permit to take or divert (RMA s14(2) and (3)(a)) [@nzleg2024rmas14] and a consent for an intake or weir in the stream bed (s13(1)(a)) [@nzleg2025rmas13]; the West Coast rules were not verified.",
+      "score": 7,
+      "note": "Small hydro is a West Coast tradition: Kaniere Forks (0.43 MW, 1911), Duffers (0.5 MW), Arnold (3.0 MW, 1932, Grey valley), Amethyst (7.6 MW, 2013), Matiri (5 MW, 2020) [@wikipedia2026nzpowerstations]. The regional plan permits the take and diversion for small scale hydro up to 200 L/s and a quarter of the stream's flow, with a fish screen and notice (Rule 41), an intake structure with a base up to 2 m2 (Rule 25) and the clean return flow (Rule 67). A dam is permitted only on a catchment of 50 ha or less (Rule 50), so a weir on any stream steady enough to power the village is a discretionary consent (Rule 60), and the conservation-order rivers are closed [@wcrc2025rlwp]. Without a plan rule the RMA would require a permit for each step (s14, s13) [@nzleg2024rmas14] [@nzleg2025rmas13].",
       "sources": [
         "wikipedia2026nzpowerstations",
+        "wcrc2025rlwp",
         "nzleg2024rmas14",
         "nzleg2025rmas13"
       ]

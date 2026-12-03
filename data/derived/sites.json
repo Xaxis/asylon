@@ -693,7 +693,7 @@
         1,
         1,
         4,
-        1,
+        2,
         4,
         1,
         1,
@@ -945,6 +945,275 @@
       ]
     },
     {
+      "id": "nz-west-coast",
+      "name": "West Coast, New Zealand (Grey Valley)",
+      "country": "NZ",
+      "group": "south",
+      "lat": -42.35,
+      "lon": 171.55,
+      "why_considered": "Very wet, very low density, cheap land",
+      "rank": 2,
+      "resilience": 7.99,
+      "feasibility": 5.5,
+      "overall": 6.63,
+      "gated": null,
+      "variant_ranks": [
+        2,
+        5,
+        1,
+        1,
+        1,
+        19,
+        9,
+        1,
+        6,
+        2
+      ],
+      "scores": {
+        "nuclear_distance": 10,
+        "fallout_upwind": 9.89,
+        "city_distance": 10,
+        "isolation": 6.61,
+        "seismic": 0.04,
+        "volcanic": 10,
+        "tsunami": 9,
+        "flood_landslide": 3,
+        "wildfire": 9,
+        "geomagnetic": 9.72,
+        "climate_2075": 7,
+        "nuclear_winter_food": 3.91,
+        "water": 10,
+        "growing": 7,
+        "hydro": 9.35,
+        "solar": 5.38,
+        "rule_of_law": 8.44,
+        "political_stability": 8.4,
+        "privacy": 5,
+        "island": 10,
+        "residency": 4,
+        "foreign_land": 3,
+        "land_cost": 6,
+        "building": 5,
+        "density_legal": 5,
+        "water_rights": 8,
+        "hydro_permit": 7,
+        "property_rights": 8.16,
+        "tax": 5,
+        "community": 6,
+        "healthcare": 7,
+        "resupply": 7,
+        "firearms": 2
+      },
+      "filled": [],
+      "facts": {
+        "id": "nz-west-coast",
+        "country": "NZ",
+        "lat": -42.35,
+        "lon": 171.55,
+        "city_500k_km": 671,
+        "pop_within_200km": 760618,
+        "quakes_m6_150km": 18,
+        "quakes_m7_300km": 5,
+        "volcano_nearest_km": 400,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": -45.7,
+        "relief_20km_m": 811,
+        "precip_mm": 1943,
+        "gdd5": 2219,
+        "solar_kwh_m2_day": 3.6,
+        "wind_from_deg": 266,
+        "pop_density": 4,
+        "land_cost_usd_acre": 3900,
+        "researched": {
+          "soil": 4,
+          "wildfire": 9,
+          "flood_landslide": 3,
+          "tsunami": 9,
+          "water": 10,
+          "water_rights": 8,
+          "hydro_permit": 7,
+          "building": 5,
+          "density_legal": 5,
+          "tax": 5,
+          "firearms": 2,
+          "community": 6,
+          "resupply": 7,
+          "healthcare": 7,
+          "climate_2075": 7
+        },
+        "wjp_rule_of_law": 0.83,
+        "wgi_political_stability": 1.18,
+        "ipri_property_rights": 7.674,
+        "nuclear_winter_food_pct": -60.9,
+        "country_scores": {
+          "privacy": 5,
+          "residency": 4,
+          "foreign_land": 3
+        },
+        "island": "island_country"
+      },
+      "nearest_target": {
+        "id": "au-pine-gap",
+        "name": "Joint Defence Facility Pine Gap",
+        "km": 4035
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Auckland",
+            "country": "New Zealand",
+            "population": 1377200,
+            "km": 671
+          },
+          "city_500k": {
+            "name": "Auckland",
+            "country": "New Zealand",
+            "population": 1377200,
+            "km": 671
+          },
+          "city_100k": {
+            "name": "Christchurch",
+            "country": "New Zealand",
+            "population": 363200,
+            "km": 158
+          },
+          "town_10k": {
+            "name": "Greymouth",
+            "country": "New Zealand",
+            "population": 10100,
+            "km": 30
+          },
+          "pop_within_100km": 17078,
+          "pop_within_200km": 471150,
+          "major_highway_km": 296,
+          "secondary_highway_km": 1,
+          "corridor_km": 1
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Taranaki",
+            "country": "New Zealand",
+            "km": 400,
+            "last_eruption": 1800,
+            "type": "Stratovolcano"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Ruapehu",
+            "km": 480,
+            "last_eruption": 2007
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 18,
+          "quakes_m7_300km": 5,
+          "quake_largest_300km": {
+            "mag": 7.8,
+            "place": "53 km NNE of Amberley, New Zealand",
+            "year": 2016
+          }
+        },
+        "relief": {
+          "elevation_m": 70,
+          "relief_20km_m": 811,
+          "relief_sd_m": 140,
+          "land_fraction": 1,
+          "geomagnetic_lat": -45.7
+        },
+        "climate": {
+          "temp_mean_c": 11.1,
+          "temp_coldest_month_c": 7.1,
+          "temp_warmest_month_c": 15.1,
+          "temp_min_coldest_c": -1.4,
+          "temp_max_warmest_c": 24.5,
+          "precip_mm": 1943,
+          "precip_driest_month_mm": 123,
+          "solar_kwh_m2_day": 3.6,
+          "solar_worst_month_kwh_m2_day": 1.34,
+          "gdd5": 2219,
+          "hdd18": 2529,
+          "temp_monthly_c": [
+            14.8,
+            15.1,
+            14,
+            11.9,
+            10.1,
+            8.1,
+            7.1,
+            7.9,
+            9,
+            10,
+            11.6,
+            13.6
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 17726,
+          "pop_100km": 35320,
+          "pop_200km": 760618
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "au-sydney-city",
+          "name": "Sydney (city)",
+          "km": 2006,
+          "share": 0.003
+        },
+        {
+          "id": "au-garden-island",
+          "name": "Fleet Base East, Garden Island, Sydney",
+          "km": 2006,
+          "share": 0.003
+        },
+        {
+          "id": "au-canberra",
+          "name": "Canberra (national command)",
+          "km": 2087,
+          "share": 0.003
+        },
+        {
+          "id": "au-williamtown",
+          "name": "RAAF Base Williamtown",
+          "km": 2029,
+          "share": 0.003
+        },
+        {
+          "id": "au-melbourne-city",
+          "name": "Melbourne (city)",
+          "km": 2307,
+          "share": 0.002
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Abundant water and the best micro-hydro terrain of the four regions",
+        "Planning that permits a clustered household as of right: one house plus up to 3 minor units per 10 ha (TTPP GRUZ-R3), possibly one house per 4 ha, discretionary beyond",
+        "Cheapest land (about US$2,800 to US$5,000 per acre asking)",
+        "Very low wildfire risk; surgical hospital at Greymouth"
+      ],
+      "weaknesses": [
+        "Directly on the Alpine Fault: the most likely major earthquake in NZ",
+        "Severe floods (2021, 2022) and insurer retreat in Westport",
+        "Leached, wet soils; gardens need building",
+        "Passes to Canterbury vulnerable to closure for weeks or months"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
       "id": "us-wv-highlands",
       "name": "Allegheny Highlands, West Virginia (Pocahontas)",
       "country": "US",
@@ -952,13 +1221,13 @@
       "lat": 38.22,
       "lon": -80.09,
       "why_considered": "National Radio Quiet Zone, low density, water",
-      "rank": 2,
+      "rank": 3,
       "resilience": 5.8,
       "feasibility": 7.46,
       "overall": 6.58,
       "gated": null,
       "variant_ranks": [
-        2,
+        3,
         2,
         6,
         3,
@@ -967,7 +1236,7 @@
         2,
         6,
         3,
-        3
+        4
       ],
       "scores": {
         "nuclear_distance": 4.92,
@@ -1225,13 +1494,13 @@
       "lat": -34.37,
       "lon": -55.24,
       "why_considered": "Stable democracy, easy residency, food exporter, no targets",
-      "rank": 3,
+      "rank": 4,
       "resilience": 6.14,
       "feasibility": 6.98,
       "overall": 6.55,
       "gated": null,
       "variant_ranks": [
-        3,
+        4,
         3,
         5,
         4,
@@ -1240,7 +1509,7 @@
         5,
         4,
         1,
-        5
+        6
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -1483,275 +1752,6 @@
         1,
         5,
         1
-      ]
-    },
-    {
-      "id": "nz-west-coast",
-      "name": "West Coast, New Zealand (Grey Valley)",
-      "country": "NZ",
-      "group": "south",
-      "lat": -42.35,
-      "lon": 171.55,
-      "why_considered": "Very wet, very low density, cheap land",
-      "rank": 4,
-      "resilience": 7.99,
-      "feasibility": 5.29,
-      "overall": 6.5,
-      "gated": null,
-      "variant_ranks": [
-        4,
-        10,
-        1,
-        2,
-        1,
-        20,
-        12,
-        1,
-        8,
-        6
-      ],
-      "scores": {
-        "nuclear_distance": 10,
-        "fallout_upwind": 9.89,
-        "city_distance": 10,
-        "isolation": 6.61,
-        "seismic": 0.04,
-        "volcanic": 10,
-        "tsunami": 9,
-        "flood_landslide": 3,
-        "wildfire": 9,
-        "geomagnetic": 9.72,
-        "climate_2075": 7,
-        "nuclear_winter_food": 3.91,
-        "water": 10,
-        "growing": 7,
-        "hydro": 9.35,
-        "solar": 5.38,
-        "rule_of_law": 8.44,
-        "political_stability": 8.4,
-        "privacy": 5,
-        "island": 10,
-        "residency": 4,
-        "foreign_land": 3,
-        "land_cost": 6,
-        "building": 5,
-        "density_legal": 5,
-        "water_rights": 6,
-        "hydro_permit": 6,
-        "property_rights": 8.16,
-        "tax": 5,
-        "community": 6,
-        "healthcare": 7,
-        "resupply": 7,
-        "firearms": 2
-      },
-      "filled": [],
-      "facts": {
-        "id": "nz-west-coast",
-        "country": "NZ",
-        "lat": -42.35,
-        "lon": 171.55,
-        "city_500k_km": 671,
-        "pop_within_200km": 760618,
-        "quakes_m6_150km": 18,
-        "quakes_m7_300km": 5,
-        "volcano_nearest_km": 400,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": -45.7,
-        "relief_20km_m": 811,
-        "precip_mm": 1943,
-        "gdd5": 2219,
-        "solar_kwh_m2_day": 3.6,
-        "wind_from_deg": 266,
-        "pop_density": 4,
-        "land_cost_usd_acre": 3900,
-        "researched": {
-          "soil": 4,
-          "wildfire": 9,
-          "flood_landslide": 3,
-          "tsunami": 9,
-          "water": 10,
-          "water_rights": 6,
-          "hydro_permit": 6,
-          "building": 5,
-          "density_legal": 5,
-          "tax": 5,
-          "firearms": 2,
-          "community": 6,
-          "resupply": 7,
-          "healthcare": 7,
-          "climate_2075": 7
-        },
-        "wjp_rule_of_law": 0.83,
-        "wgi_political_stability": 1.18,
-        "ipri_property_rights": 7.674,
-        "nuclear_winter_food_pct": -60.9,
-        "country_scores": {
-          "privacy": 5,
-          "residency": 4,
-          "foreign_land": 3
-        },
-        "island": "island_country"
-      },
-      "nearest_target": {
-        "id": "au-pine-gap",
-        "name": "Joint Defence Facility Pine Gap",
-        "km": 4035
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Auckland",
-            "country": "New Zealand",
-            "population": 1377200,
-            "km": 671
-          },
-          "city_500k": {
-            "name": "Auckland",
-            "country": "New Zealand",
-            "population": 1377200,
-            "km": 671
-          },
-          "city_100k": {
-            "name": "Christchurch",
-            "country": "New Zealand",
-            "population": 363200,
-            "km": 158
-          },
-          "town_10k": {
-            "name": "Greymouth",
-            "country": "New Zealand",
-            "population": 10100,
-            "km": 30
-          },
-          "pop_within_100km": 17078,
-          "pop_within_200km": 471150,
-          "major_highway_km": 296,
-          "secondary_highway_km": 1,
-          "corridor_km": 1
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Taranaki",
-            "country": "New Zealand",
-            "km": 400,
-            "last_eruption": 1800,
-            "type": "Stratovolcano"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Ruapehu",
-            "km": 480,
-            "last_eruption": 2007
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 18,
-          "quakes_m7_300km": 5,
-          "quake_largest_300km": {
-            "mag": 7.8,
-            "place": "53 km NNE of Amberley, New Zealand",
-            "year": 2016
-          }
-        },
-        "relief": {
-          "elevation_m": 70,
-          "relief_20km_m": 811,
-          "relief_sd_m": 140,
-          "land_fraction": 1,
-          "geomagnetic_lat": -45.7
-        },
-        "climate": {
-          "temp_mean_c": 11.1,
-          "temp_coldest_month_c": 7.1,
-          "temp_warmest_month_c": 15.1,
-          "temp_min_coldest_c": -1.4,
-          "temp_max_warmest_c": 24.5,
-          "precip_mm": 1943,
-          "precip_driest_month_mm": 123,
-          "solar_kwh_m2_day": 3.6,
-          "solar_worst_month_kwh_m2_day": 1.34,
-          "gdd5": 2219,
-          "hdd18": 2529,
-          "temp_monthly_c": [
-            14.8,
-            15.1,
-            14,
-            11.9,
-            10.1,
-            8.1,
-            7.1,
-            7.9,
-            9,
-            10,
-            11.6,
-            13.6
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 17726,
-          "pop_100km": 35320,
-          "pop_200km": 760618
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "au-sydney-city",
-          "name": "Sydney (city)",
-          "km": 2006,
-          "share": 0.003
-        },
-        {
-          "id": "au-garden-island",
-          "name": "Fleet Base East, Garden Island, Sydney",
-          "km": 2006,
-          "share": 0.003
-        },
-        {
-          "id": "au-canberra",
-          "name": "Canberra (national command)",
-          "km": 2087,
-          "share": 0.003
-        },
-        {
-          "id": "au-williamtown",
-          "name": "RAAF Base Williamtown",
-          "km": 2029,
-          "share": 0.003
-        },
-        {
-          "id": "au-melbourne-city",
-          "name": "Melbourne (city)",
-          "km": 2307,
-          "share": 0.002
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Abundant water and the best micro-hydro terrain of the four regions",
-        "Planning that permits a clustered household as of right: one house plus up to 3 minor units per 10 ha (TTPP GRUZ-R3), possibly one house per 4 ha, discretionary beyond",
-        "Cheapest land (about US$2,800 to US$5,000 per acre asking)",
-        "Very low wildfire risk; surgical hospital at Greymouth"
-      ],
-      "weaknesses": [
-        "Directly on the Alpine Fault: the most likely major earthquake in NZ",
-        "Severe floods (2021, 2022) and insurer retreat in Westport",
-        "Leached, wet soils; gardens need building",
-        "Passes to Canterbury vulnerable to closure for weeks or months"
-      ],
-      "reaches": false,
-      "protection_rank": null,
-      "protection_variant_ranks": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
       ]
     },
     {
@@ -2047,7 +2047,7 @@
         2,
         7,
         9,
-        6,
+        7,
         8
       ],
       "scores": {
@@ -2311,7 +2311,7 @@
       "gated": null,
       "variant_ranks": [
         7,
-        9,
+        10,
         8,
         8,
         8,
@@ -3136,7 +3136,7 @@
       "gated": null,
       "variant_ranks": [
         10,
-        5,
+        6,
         11,
         9,
         7,
@@ -3413,7 +3413,7 @@
       "gated": null,
       "variant_ranks": [
         11,
-        7,
+        8,
         14,
         12,
         12,
@@ -4486,14 +4486,14 @@
       "gated": null,
       "variant_ranks": [
         15,
-        8,
+        9,
         15,
         13,
         14,
         9,
-        9,
+        10,
         14,
-        7,
+        8,
         17
       ],
       "scores": {
@@ -4763,12 +4763,12 @@
       "gated": null,
       "variant_ranks": [
         16,
-        6,
+        7,
         19,
         15,
         18,
         4,
-        10,
+        11,
         15,
         10,
         18
@@ -5039,7 +5039,7 @@
         17,
         25,
         8,
-        11,
+        12,
         19,
         9,
         19
@@ -5849,7 +5849,7 @@
         20,
         19,
         17,
-        19,
+        20,
         20,
         25,
         16,
@@ -7743,7 +7743,7 @@
         41,
         11,
         35,
-        2
+        3
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -9936,7 +9936,7 @@
         44,
         20,
         37,
-        4
+        5
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -14854,8 +14854,8 @@
     "balanced": {
       "primary": "us-mo-ozarks",
       "backups": [
-        "uy-sierras",
-        "nz-west-coast"
+        "nz-west-coast",
+        "uy-sierras"
       ]
     },
     "protection": {

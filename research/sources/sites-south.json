@@ -6814,5 +6814,17 @@
     "type": "web",
     "accessed": "2026-12-03",
     "note": "'If you want to carry out restricted building work on your home (or holiday home), you can apply to the council for an owner-builder exemption. With an approved owner-builder exemption, you won't need an LBP to do or supervise restricted building work.' Restricted building work is residential work that 'requires a building consent, or is a small standalone dwelling built using the granny flats exemption' and involves the primary structure, weathertightness or certain fire safety design."
+  },
+  {
+    "key": "wcrc2025rlwp",
+    "title": "Regional Land and Water Plan (operative May 2014, with Plan Change 1 of 22 October 2020 and the NPSFM changes of 26 February 2025)",
+    "authors": "West Coast Regional Council",
+    "publisher": "West Coast Regional Council",
+    "date": "2025-02-26",
+    "url": "https://www.wcrc.govt.nz/repository/libraries/id:2459ikxj617q9ser65rr/hierarchy/Documents/Publications/Regional%20Plans/Regional%20Land%20and%20Water%20Plan/Latest%20version%20of%20L%26WP%20with%20updated%20NPSFM%202024%20changes%20%20200225.docx",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "Read through a headless browser (the council's site answers automated clients with an empty bot check); the chapter PDFs of September 2023 give the same rules. Rule 40: taking surface water is permitted if 'The total take per landholding does not exceed 2 litres per second, up to a maximum volume of 25,000 litres per day', no other lawful take is affected, the intake has a fish screen and the council is told first. Rule 39, for listed main stems including the 'Buller River downstream of Te Kuha' and the 'Grey River downstream of the Clarke River confluence': up to 50 L/s and 'a maximum volume of 1,500,000 litres per day'. Rule 44, groundwater: 'does not exceed two litres per second, up to a maximum volume of 50,000 litres per day'. Policy 7.3.5: 'Permitted activity takes are not restricted by any minimum flows.' Rule 55 makes larger takes restricted discretionary within 20% of mean annual low flow and 'does not need to be notified'. Rule 41: 'The take, use or diversion of surface water for small scale hydro electricity generation is a permitted activity' if 'The total rate of take does not exceed 200 litres per second' and 'does not exceed 25% of the instantaneous river flow at the point of take', with a fish screen and notice; Rule 67 permits the clean return flow. Rule 25 permits an intake structure in the bed whose base 'does not exceed 2m2'. Rule 50 permits a dam only where 'the catchment upstream of the dam does not exceed 50 hectares', 3 m deep and 20,000 m3; Rule 60 ('Other hydroelectric activities') makes other hydro damming, taking and diversion discretionary. The plan lists no fully allocated catchment. The Buller and Grey water conservation orders (Schedules 5 and 6) keep named rivers 'in their natural state' and Rule 62 prohibits damming the Ahaura Gorge."
   }
 ]

@@ -279,7 +279,12 @@ scores 5 on density, level with Tasman. Water is abundant: the Grey District ave
 3,800 mm of rain a year, mountains included, rising 3% to 5% by 2100, with almost no
 evapotranspiration deficit [@mfe2025nzclimateprojections]; NASA's gridded climate record gives the
 Grey Valley point about 1,900 mm [@nasa2026powergreyvalley]. Small hydro has run here for a century (Kaniere Forks 1911,
-Arnold 1932) [@wikipedia2026nzpowerstations]. Wildfire is rare.
+Arnold 1932) [@wikipedia2026nzpowerstations]. The regional plan is generous with both: it permits each landholding 25,000 L a day from a stream, far more from the Grey
+and Buller main stems, and 50,000 L a day from a bore, none of it tied to a minimum flow, and it
+permits a small hydro take of up to 200 L/s and a quarter of the flow, its intake and its return.
+A weir is permitted only on a catchment of 50 ha or less, so a weir on a stream that could power
+the village needs a discretionary consent, and the rivers under the Buller and Grey conservation
+orders are closed [@wcrc2025rlwp]. Wildfire is rare.
 
 The cost is the ground itself. The Alpine Fault runs along this coast, with a 75% chance of rupture
 in the next 50 years and a 4 in 5 chance that the quake is magnitude 8 or more
@@ -606,7 +611,7 @@ supported government planning for extreme risks [@kerr2025nzgcrattitudes].
 | NZ Nelson-Tasman | 2,700 to 8,500 | 4 | 3 | 5 | 7 | 5 | 6 | 7 | 7 |
 | NZ Canterbury | 5,800 to 14,900 | 4 | 3 | 3 | 5 | 4 | 5 | 6 | 6 |
 | NZ Otago-Southland | 4,100 to 13,900 | 4 | 3 | 4 | 4 | 5 | 5 | 4 | 6 |
-| NZ West Coast | 2,800 to 5,000 | 4 | 3 | 5 | 10 | 6 | 9 | 7 | 7 |
+| NZ West Coast | 2,800 to 5,000 | 4 | 3 | 5 | 10 | 7 | 9 | 7 | 7 |
 | Tasmania northwest | 5,700 to 17,300 | 3 | 6 | 2 | 8 | 7 | 6 | 6 | 8 |
 | Tasmania south | 2,350 to 15,000 | 3 | 6 | 2 | 6 | 7 | 4 | 8 | 7 |
 | NSW New England | 2,100 to 8,700 | 3 | 6 | 5 | 5 | 4 | 4 | 6 | 5 |
@@ -660,7 +665,7 @@ council before ruling it in.
 
 Not verified in this round: Argentine land prices (every portal refused automated access); minimum
 rural lot sizes in the Comarca and whether it lies in the mapped border security zone; the West Coast council's reading of GRUZ-R3 clause 3(i) and the
-operative Grey District Plan rural density rule that applies alongside it while appeals run; West Coast and Tasman water-permit rules; Tasmanian
+operative Grey District Plan rural density rule that applies alongside it while appeals run; Tasman water-permit rules; Tasmanian
 owner-builder thresholds and surgical services at the northwest hospitals; whether Tenterfield's
 council would consent to a landsharing community today, whether the Koreelah scheme was approved, and
 whether the schedule changed after February 2026 (the live NSW legislation site refused automated
