@@ -102,10 +102,12 @@
     },
     "building": {
       "score": 5,
-      "note": "National Building Code applies everywhere; restricted building work needs licensed building practitioners. Since 2026-01-15 a simple granny flat up to 70 m2 needs no building or resource consent if built or supervised by licensed professionals and notified to council, one per existing property [@onenews2026grannyflats]. Off-grid dwellings are common in rural NZ but the specific off-grid rules and the owner-builder exemption were not verified this session (building.govt.nz blocked automated access). Tasman requires a home sprinkler or a firefighting water supply (at least 23,000 L stored) for new rural dwellings without a hydrant (TRMP 17.6.3.1(r)) [@tasman2023trmpzonerules].",
+      "note": "National Building Code applies everywhere; restricted building work needs licensed building practitioners. Since 2026-01-15 a simple granny flat up to 70 m2 needs no building or resource consent if built or supervised by licensed professionals and notified to council, one per existing property [@onenews2026grannyflats]. An owner-builder may do the restricted work on a home they live in, with unpaid family and friends, once in three years, without a licensed practitioner, but still needs a building consent and the usual inspections, and plumbing, drainage, gas and electrical work stay with qualified trades [@mbie2016ownerbuilder] [@mbie2026restrictedbuildingwork]. In a village each household may build its own home this way, helped unpaid by the others. Off-grid supply rules were not verified (building.govt.nz refuses automated reads). Tasman requires a home sprinkler or a firefighting water supply (at least 23,000 L stored) for new rural dwellings without a hydrant (TRMP 17.6.3.1(r)) [@tasman2023trmpzonerules].",
       "sources": [
         "onenews2026grannyflats",
-        "tasman2023trmpzonerules"
+        "tasman2023trmpzonerules",
+        "mbie2016ownerbuilder",
+        "mbie2026restrictedbuildingwork"
       ]
     },
     "density_legal": {
@@ -299,9 +301,11 @@
     },
     "building": {
       "score": 5,
-      "note": "National Building Code applies everywhere; restricted building work needs licensed building practitioners. Since 2026-01-15 a simple granny flat up to 70 m2 needs no building or resource consent if built or supervised by licensed professionals and notified to council, one per existing property [@onenews2026grannyflats]. Off-grid dwellings are common in rural NZ but the specific off-grid rules and the owner-builder exemption were not verified this session (building.govt.nz blocked automated access).",
+      "note": "National Building Code applies everywhere; restricted building work needs licensed building practitioners. Since 2026-01-15 a simple granny flat up to 70 m2 needs no building or resource consent if built or supervised by licensed professionals and notified to council, one per existing property [@onenews2026grannyflats]. An owner-builder may do the restricted work on a home they live in, with unpaid family and friends, once in three years, without a licensed practitioner, but still needs a building consent and the usual inspections, and plumbing, drainage, gas and electrical work stay with qualified trades [@mbie2016ownerbuilder] [@mbie2026restrictedbuildingwork]. In a village each household may build its own home this way, helped unpaid by the others. Off-grid supply rules were not verified (building.govt.nz refuses automated reads).",
       "sources": [
-        "onenews2026grannyflats"
+        "onenews2026grannyflats",
+        "mbie2016ownerbuilder",
+        "mbie2026restrictedbuildingwork"
       ]
     },
     "density_legal": {
@@ -493,9 +497,11 @@
     },
     "building": {
       "score": 5,
-      "note": "National Building Code applies everywhere; restricted building work needs licensed building practitioners. Since 2026-01-15 a simple granny flat up to 70 m2 needs no building or resource consent if built or supervised by licensed professionals and notified to council, one per existing property [@onenews2026grannyflats]. Off-grid dwellings are common in rural NZ but the specific off-grid rules and the owner-builder exemption were not verified this session (building.govt.nz blocked automated access).",
+      "note": "National Building Code applies everywhere; restricted building work needs licensed building practitioners. Since 2026-01-15 a simple granny flat up to 70 m2 needs no building or resource consent if built or supervised by licensed professionals and notified to council, one per existing property [@onenews2026grannyflats]. An owner-builder may do the restricted work on a home they live in, with unpaid family and friends, once in three years, without a licensed practitioner, but still needs a building consent and the usual inspections, and plumbing, drainage, gas and electrical work stay with qualified trades [@mbie2016ownerbuilder] [@mbie2026restrictedbuildingwork]. In a village each household may build its own home this way, helped unpaid by the others. Off-grid supply rules were not verified (building.govt.nz refuses automated reads).",
       "sources": [
-        "onenews2026grannyflats"
+        "onenews2026grannyflats",
+        "mbie2016ownerbuilder",
+        "mbie2026restrictedbuildingwork"
       ]
     },
     "density_legal": {
@@ -689,9 +695,11 @@
     },
     "building": {
       "score": 5,
-      "note": "National Building Code applies everywhere; restricted building work needs licensed building practitioners. Since 2026-01-15 a simple granny flat up to 70 m2 needs no building or resource consent if built or supervised by licensed professionals and notified to council, one per existing property [@onenews2026grannyflats]. Off-grid dwellings are common in rural NZ but the specific off-grid rules and the owner-builder exemption were not verified this session (building.govt.nz blocked automated access).",
+      "note": "National Building Code applies everywhere; restricted building work needs licensed building practitioners. Since 2026-01-15 a simple granny flat up to 70 m2 needs no building or resource consent if built or supervised by licensed professionals and notified to council, one per existing property [@onenews2026grannyflats]. An owner-builder may do the restricted work on a home they live in, with unpaid family and friends, once in three years, without a licensed practitioner, but still needs a building consent and the usual inspections, and plumbing, drainage, gas and electrical work stay with qualified trades [@mbie2016ownerbuilder] [@mbie2026restrictedbuildingwork]. In a village each household may build its own home this way, helped unpaid by the others. Off-grid supply rules were not verified (building.govt.nz refuses automated reads).",
       "sources": [
-        "onenews2026grannyflats"
+        "onenews2026grannyflats",
+        "mbie2016ownerbuilder",
+        "mbie2026restrictedbuildingwork"
       ]
     },
     "density_legal": {

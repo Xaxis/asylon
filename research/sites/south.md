@@ -76,7 +76,10 @@ more than 183 days there is not an overseas person [@linz2026ordinarilyresident]
 transition: the Planning Act 2026 and Natural Environment Act 2026 replaced the Resource Management
 Act at the end of September 2026 [@rnz2026rmapassed], with the new system running by about 2029
 [@rnz2025rmareplacement]. Since 2026-01-15 one granny flat of up to 70 m2 per property needs no
-building or resource consent [@onenews2026grannyflats].
+building or resource consent [@onenews2026grannyflats]. An owner-builder may build their own home,
+helped by unpaid family and friends, without a licensed building practitioner, once in three years,
+but still needs a building consent and the usual inspections, and plumbing, drainage, gas and
+electrical work stay with qualified trades [@mbie2016ownerbuilder] [@mbie2026restrictedbuildingwork].
 
 **Australia.** No retiree or investor visa remains: the investor program closed on 2024-07-31
 [@homeaffairs2026biip] and the 405 and 410 retirement visas take no new applicants
