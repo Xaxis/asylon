@@ -337,19 +337,25 @@ a second-wave or partner settlement led by people who can earn Icelandic residen
 ### 3.2 Western Norway (Sogn), `no-vestland`
 
 Inner Sogn is a landscape of deep fjords, glacier rivers and narrow farm valleys with orchards on
-south-facing slopes. Water is effectively unlimited, and Norway licenses small hydro routinely: the
+south-facing slopes. Water is plentiful but not unlimited: precipitation below 300 m averages 626 mm a
+year at Laerdal and 1,517 mm at Sogndal (1991 to 2020), by the climate service's municipal profiles,
+still a test version [@kss2026klimaprofiler]. Norway licenses small hydro routinely: the
 water authority decides whether a scheme could appreciably harm public interests and, if not, it is
 handled under the planning act; withdrawals that cut flow below ordinary low flow always need a
 licence, and groundwater use above 100 cubic metres a day must be reported
 [@nve2026konsesjonsplikt]. Few places in Europe are better for micro hydro.
 
 The costs are slope hazards and distance. Rockfall, debris flows and avalanches threaten steep
-slopes and the roads along the fjord, and the main acute hospital for the old Sogn og Fjordane
+slopes and the roads along the fjord: falling rock killed a person in a car on road 55 in 2007 and
+again in 2013, and a slush avalanche destroyed a house at Flesje in 2011, killing two
+[@nve2026skredhendelser]. The mapped rockslide wave zones lie at Flam and around the lake
+Veitastrondsvatnet in Luster, and Sogndal lies in none [@nve2026fjellskred] [@kartverket2026stedsnavn].
+The main acute hospital for the old Sogn og Fjordane
 county is at Forde [@wikipedia2026forde], which from Sogndal is roughly one and a half to two hours by
 road (estimate). Statistics Norway reports an average price of NOK 3,080,000 for farm properties
 sold on the open market in Vestland in 2025, about USD 316,000 per property at the ECB rate of
 2026-11-27, with no area recorded [@ssb2026farmprices] [@ecb2026fx]. Climate change should lengthen
-the season and increase heavy rain. Western Norway is the place van Westen's collapse experiment
+the season and increase heavy rain [@kss2026klimaprofiler]. Western Norway is the place van Westen's collapse experiment
 singles out, with February in Bergen cooling about 3.5 C per decade during a collapse
 [@vanwesten2024amoc].
 
@@ -368,14 +374,20 @@ Europe to build a village.
 ### 3.3 Inner Trondelag, `no-trondelag`
 
 The farmland around the inner Trondheimsfjord (Steinkjer, Inderoy, Verdal, Levanger, Snasa) is
-some of Norway's best, on marine clays. Trondelag has 12.3 people per square kilometre (2024)
+some of Norway's best, on marine clays: of the farmland NIBIO has soil-mapped, 86 percent in
+Steinkjer and 87 in Inderoy is rated very good or good, though most of Steinkjer's does not drain
+naturally [@nibio2026jordsmonn]. Trondelag has 12.3 people per square kilometre (2024)
 [@eurostat2026density]. Levanger Hospital serves the area [@wikipedia2026levanger], and the E6,
-the railway and Trondheim airport make resupply easy. Farm properties sold in Trondelag in 2025
+the railway and Trondheim airport make resupply easy: Steinkjer has 13,146 people
+[@ssb2026urbansettlements], and the train from there to the airport takes 89 minutes
+[@entur2026trondelag]. Farm properties sold in Trondelag in 2025
 averaged NOK 3,340,000, about USD 343,000 per property, again with no area recorded
 [@ssb2026farmprices] [@ecb2026fx].
 
 The marine clays carry quick clay, which can liquefy and slide without warning; any parcel must be
-checked against the national quick-clay maps before purchase. The region also has two plausible
+checked against the national quick-clay maps before purchase. NVE has mapped 143 quick-clay hazard
+zones in Steinkjer and 77 in Verdal [@nve2026kvikkleire], where the slide of May 1893 killed 116
+people [@nve2026skredhendelser]. The region also has two plausible
 wartime targets: Orland air base at the mouth of the fjord [@wikipedia2026orland] and the US Marine
 Corps prepositioning sites around Vaernes [@wikipedia2026vaernes]. Snasa, inland and quieter, is
 the better search area for that reason.
@@ -462,9 +474,23 @@ and a residence path open only to workers and entrepreneurs.
 Sutherland is among the emptiest places in western Europe; the statistical region that contains it
 has 7.4 people per square kilometre (2018), and Sutherland itself far fewer [@eurostat2026density].
 It is English-speaking, rainy, and full of burns falling off the moors, ideal for small hydro.
-Soils are mostly peat and thin acidic ground, the season is short, and the nearest full acute
-hospital is Raigmore in Inverness [@wikipedia2026raigmore], roughly an hour to an hour and a half
-from Lairg (estimate). Moorland fires in dry springs are a real hazard.
+None of the land around Lairg, Rosehall and Bonar Bridge is prime: the best is class 3.2 near Ardgay
+and class 4 in places, fit mainly for grass with short arable breaks, and most is improved grassland
+or rough grazing [@hutton2026lcasoil] [@soils2024lcanational]. The season is short, and the nearest
+full acute hospital is Raigmore in Inverness [@wikipedia2026raigmore], roughly an hour to an hour
+and a half from Lairg (estimate). Moorland fires in dry springs are a real hazard: from 2009 to 2020
+the Highland council area had more wildfires than any other in Scotland, and 43 percent of its
+larger ones came in April [@govscot2022wildfireirs].
+
+The rivers are large, the Oykel's lowest daily flow in 48 years still about 27,000 m3 a day, but
+the rock holds little groundwater [@nrfa2026sutherland] [@bgs2026hydrogeology]. Taking under
+10 m3 of water a day needs no application and up to 50 m3 only a registration [@easr2018sch9]
+[@sepa2026easrsc043], but a hydro scheme needs a full SEPA permit, which stops abstraction below a
+hands-off flow, and planning permission [@sepa2026hydropermit] [@sepa2025watg043] [@tcpsa1997s28].
+Homes need a building warrant before work and a completion certificate after it [@bsa2003s8]
+[@bsa2003s17]. Alness and Dingwall, each over 5,000 people in mid-2020 [@nrs2022settlements], are
+under an hour from Lairg on routing estimates, though the direct road, the B9176, had a landslide
+at its North Struie junction in 2023 [@osrm2026sutherland] [@bgs2026landslides].
 
 Land is open to anyone; the 2025 land reform touches only holdings over 1,000 hectares
 [@lra2025scotland]. Crofting, with its shared grazings and residence duty within 32 km
@@ -716,9 +742,12 @@ there.
 - **Sweden:** police practice on protection permits under the 2026 weapons act; landslide maps for
   the Storsjon plain.
 - **Norway:** the income test for self-employed permits (regulation section 6-18); per-hectare farm
-  prices; quick-clay and avalanche maps for the search areas.
+  prices; quick-clay and avalanche maps for the search areas (only zone counts per municipality were
+  read); soil quality in inner Sogn, where too little farmland is mapped for NIBIO to report it; and a
+  direct measure of how newcomers are welcomed, for which only volunteering figures were found.
 - **Scotland:** hill and upland land prices; NPF4 and Highland rural housing policy for clustered
-  homes; SEPA authorisation thresholds for small hydro.
+  homes; whether ground near Lairg lies in a Loch Shin reservoir inundation area; winter drive times
+  over the Struie and rail times from Lairg.
 - **Ireland:** whether section 87 of the 2022 abstractions act bars a private micro hydro licence;
   which Galway rural housing zone covers the country around Tuam (Map 4.1 was not read); how Mayo
   or Galway would treat a cluster of homes on one holding.
@@ -726,6 +755,7 @@ there.
   cover a given parcel, and whether Covilha's 2026 plan revision has been approved; confirmation of the D7 figures on the official visa
   site; the nationality period now in force.
 - **Iceland and the Faroes:** land prices, building and hydro rules; Faroese density and tax.
-- **All regions:** firearms and privacy entries are legal context and judgment, not researched in
-  depth; hospital distances are estimates and two hospitals (Chur, Torshavn) were not
-  verified from an opened source.
+- **All regions:** a firearms or privacy entry that cites no source is legal context and judgment,
+  not researched in depth (the data check lists every score that still cites nothing); hospital
+  distances are estimates, and two hospitals (Chur, Torshavn) were not verified from an opened
+  source.

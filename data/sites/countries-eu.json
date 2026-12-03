@@ -131,9 +131,13 @@
       ]
     },
     "privacy": {
-      "score": 6,
-      "note": "GDPR via EEA; a digital border-surveillance law was adopted in recent years (not verified this session, judgment).",
-      "sources": []
+      "score": 5,
+      "note": "The GDPR applies as Norwegian law through the EEA Agreement and prevails over other law in a conflict [@lovdata2022personopplysningsloven]. Since 2022 the intelligence service may collect communications crossing the border: providers must mirror selected traffic to it, it may keep bulk metadata for up to 18 months after filtering that seeks to exclude traffic between two people in Norway, and searching that store or collecting content needs a ruling from Oslo district court [@lovdata2025etjenesteloven]. Providers must keep the data that identifies a subscriber from a public IP address for twelve months, for police use in serious crime [@lovdata2026ekomloven].",
+      "sources": [
+        "lovdata2022personopplysningsloven",
+        "lovdata2025etjenesteloven",
+        "lovdata2026ekomloven"
+      ]
     },
     "healthcare_quality": {
       "value": 96.6,
@@ -363,8 +367,18 @@
     },
     "privacy": {
       "score": 3,
-      "note": "Five Eyes member with bulk-interception powers under the Investigatory Powers Act (judgment, not researched this session).",
-      "sources": []
+      "note": "The Investigatory Powers Act 2016 provides bulk interception warrants aimed at overseas-related communications, which also authorise intercepting communications the warrant does not describe [@ipa2016s136]; bulk acquisition warrants for communications data [@ipa2016s158]; retention notices that can require operators to keep communications data for up to 12 months [@ipa2016s87]; bulk personal datasets in which most people are of no interest to the agencies [@ipa2016s199]; and technical capability notices, approved by a Judicial Commissioner, that can oblige an operator to remove electronic protection it applied [@ipa2016s253]. A 2024 amending act added rules for datasets with low or no reasonable expectation of privacy and for notifying proposed changes to telecommunications services [@ipaa2024]. The UK GDPR and the Data Protection Act 2018 govern most processing of personal data [@dpa2018s1]. Apple says it can no longer offer Advanced Data Protection to new UK users, so ten iCloud categories, backups and photos among them, cannot be end-to-end encrypted for them; its page gives no reason [@apple2025adpuk]. The UK is one of the Five Eyes, with Australia, Canada, New Zealand and the US [@govuk2019fiveeyes].",
+      "sources": [
+        "ipa2016s136",
+        "ipa2016s158",
+        "ipa2016s87",
+        "ipa2016s199",
+        "ipa2016s253",
+        "ipaa2024",
+        "dpa2018s1",
+        "apple2025adpuk",
+        "govuk2019fiveeyes"
+      ]
     },
     "healthcare_quality": {
       "value": 90.5,

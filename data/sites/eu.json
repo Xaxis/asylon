@@ -196,30 +196,51 @@
     },
     "soil": {
       "score": 5,
-      "note": "Narrow alluvial and moraine valley floors; the inner Sogn fjord is a known fruit-growing district. Good but scarce flat land. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Flat farmland is scarce: fully cultivated land is 1.64 percent of the land area in Sogndal and Vik, 0.95 in Luster, 0.74 in Laerdal and 0.32 in Aurland, against 2.90 for Norway [@nibio2025ar5]. Soil quality is largely unmapped: NIBIO has soil-mapped only 10 percent of Sogndal's farmland and 7 percent of Luster's, too little to publish statistics [@nibio2026jordsmonn]. Few farms ripen grain: one of Sogndal's 267 holdings in 2025, five in Laerdal and none in Luster, Vik or Aurland [@ssb2026farmholdings]. The growing season above 5 C is 25 to 27 weeks below 300 m, by the climate service's municipal profiles, still a test version [@kss2026klimaprofiler]. The score is a judgment on the scarcity of flat land, not on measured soil.",
+      "sources": [
+        "nibio2025ar5",
+        "nibio2026jordsmonn",
+        "ssb2026farmholdings",
+        "kss2026klimaprofiler"
+      ]
     },
     "wildfire": {
       "score": 8,
-      "note": "Wet coastal climate; drought-year fires in pine and heath are possible. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "From 2016 to 2025 fire services were called to 37 forest or outfield fires in Sogndal, Luster, Vik, Aurland and Laerdal, 18 of them in Sogndal [@dsb2026brannstatistikk]. The worst recent fire was not a forest fire: in January 2014, after an unusually dry winter and in strong offshore wind, a house fire in Laerdal spread to destroy 40 buildings, 17 of them homes [@dsb2014brannene]. The climate service's municipal profiles, still a test version, expect summer droughts to last longer [@kss2026klimaprofiler].",
+      "sources": [
+        "dsb2026brannstatistikk",
+        "dsb2014brannene",
+        "kss2026klimaprofiler"
+      ]
     },
     "flood_landslide": {
       "score": 3,
-      "note": "Rockfall, debris flow and snow avalanches threaten steep slopes, and roads run along the fjord and through tunnels; whole-valley exposure. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "The national slide register records falling rock killing a person in a car on road 55 at Fatlaberget in 2007, on a stretch where rockfall is frequent, and again at Aroy in 2013, and a slush avalanche that took a house at Flesje in 2011, killing two [@nve2026skredhendelser]. The climate service's municipal profiles, still a test version, expect more debris slides and slush avalanches as rain increases [@kss2026klimaprofiler]. Building rules require buildings in slide areas to be sited or protected so the yearly chance of a slide stays within 1 in 100, 1,000 or 5,000, by consequence [@lovdata2026tek17], so a parcel can be made safe while the valleys and the roads to them stay exposed.",
+      "sources": [
+        "nve2026skredhendelser",
+        "kss2026klimaprofiler",
+        "lovdata2026tek17"
+      ]
     },
     "tsunami": {
-      "score": 6,
-      "note": "Rockslide-generated waves are a known fjord hazard in Norway; Sogn-specific mapping was not checked. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 7,
+      "note": "NVE and NGU have mapped 11 unstable rock slopes in and around inner Sogn; only Stampa and Stiksmoen near Flam are rated high risk and watched continuously [@nve2026fjellskred]. A slide from Stiksmoen, put at about 1 in 300 a year, could send a wave into central Flam [@nve2022stiksmoen], and modelled waves from Joasetbergi run 2 to 4 m up the shore at Flam and up to 2.5 m at Aurlandsvangen [@nve2016joasetbergi]. The only other mapped wave zone, about 18 km2 below Trollanakkane in Luster [@nve2026fjellskred], is centred near the lake Veitastrondsvatnet [@kartverket2026stedsnavn]; Sogndal lies in no zone [@nve2026fjellskred]. Fjord shores and roads stay exposed: the rockslide at Nese in the Arnafjord, which raised a wave, killed 45 people in 1811 [@nve2026skredhendelser].",
+      "sources": [
+        "nve2026fjellskred",
+        "nve2022stiksmoen",
+        "nve2016joasetbergi",
+        "kartverket2026stedsnavn",
+        "nve2026skredhendelser"
+      ]
     },
     "seismic_note": "Low to moderate intraplate seismicity in western Norway; earthquakes are rarely damaging. Qualitative only.",
     "volcanic_note": "No volcanoes. Ash from a large Icelandic eruption can reach Norway with westerly winds.",
     "water": {
-      "score": 10,
-      "note": "Among the wettest districts in Europe, with glacier-fed rivers and countless streams. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 9,
+      "note": "Precipitation below 300 m averaged 1,517 mm a year at Sogndal, 1,363 at Vik, 1,297 at Luster, 908 at Aurland and 626 at Laerdal in 1991 to 2020, by the climate service's municipal profiles, still a test version [@kss2026klimaprofiler]. Water is ample, but the same profiles expect summer droughts to lengthen except where glacier melt feeds the rivers, and Jostedalsbreen to lose about 65 percent of its area by 2071 to 2100, against 1991 to 2020, under high emissions [@kss2026klimaprofiler]. Groundwater yields were not checked.",
+      "sources": [
+        "kss2026klimaprofiler"
+      ]
     },
     "water_rights": {
       "score": 7,
@@ -236,9 +257,13 @@
       ]
     },
     "building": {
-      "score": 4,
-      "note": "National building code with municipal approval; self-build is possible but inspected. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 5,
+      "note": "Building work needs an application and the municipality's permit before it starts [@lovdata2026pbl], and the national building code applies [@lovdata2026tek17]. A person may be approved as self-builder of their own home, as applicant, designer and builder in the simplest class of works, but new homes need independent control of wet-room moisture proofing and airtightness, except a detached one-storey home of up to 30 m2 [@lovdata2026sak10]. A building must join a public water line or sewer only where one runs over the property or nearby land, and the act sets no duty to join the power grid [@lovdata2026pbl]; the code exempts buildings not connected to the grid from its car-charging rule [@lovdata2026tek17].",
+      "sources": [
+        "lovdata2026pbl",
+        "lovdata2026tek17",
+        "lovdata2026sak10"
+      ]
     },
     "density_legal": {
       "score": 2,
@@ -258,18 +283,32 @@
     },
     "firearms": {
       "score": 3,
-      "note": "Licensed hunting and sport firearms; self-defence is not an accepted reason. Legal context only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Licences may be granted for hunting, sport shooting and collecting, and for other purposes on a documented need or reasonable ground, such as keepsakes, museums or business [@lovdata2026vapenlova]. The police guidelines say the old rule letting private persons with an urgent need get a gun for self-defence was not carried into the new regulation [@politidirektoratet2025vapenrundskriv], which accepts protection for private persons only against polar bears [@lovdata2026vapenforskrifta]. Legal context only.",
+      "sources": [
+        "lovdata2026vapenlova",
+        "politidirektoratet2025vapenrundskriv",
+        "lovdata2026vapenforskrifta"
+      ]
     },
     "community": {
       "score": 7,
-      "note": "Strong cooperative and volunteer tradition (dugnad), farm and fruit culture, Norwegian language expected. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "No source measures how newcomers are welcomed, so this score rests on proxies and judgment. In 2025, 41.6 percent of people aged 16 and over in Vestland took part in dugnad (communal work) or collections, against 37.3 percent nationally, from 631 respondents [@ssb2025volunteering]. Registered voluntary organisations per 1,000 people run from 17.7 in Sogndal to 28.4 in Vik, against 13.0 for Norway [@brreg2026frivillighetsregisteret] [@ssb2026population]. Immigrants are 11.8 percent of the population in Luster and 23.3 in Aurland, against 17.5 nationally [@ssb2026immigrants], a sign that newcomers settle here, not a measure of welcome.",
+      "sources": [
+        "ssb2025volunteering",
+        "brreg2026frivillighetsregisteret",
+        "ssb2026population",
+        "ssb2026immigrants"
+      ]
     },
     "resupply": {
       "score": 7,
-      "note": "Sogndal is a small regional centre with a regional airport; larger cities are 3 to 5 hours away by road. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Sogndalsfjora, the largest town, had 4,488 people in 2026, just under 5,000, and Forde had 11,184 [@ssb2026urbansettlements]; Forde is about 102 minutes from Sogndal by road, an estimate from OSRM routing on OpenStreetMap data with winter closures not checked [@osrm2026norway]. Sogndal airport is about 20 minutes from the town by airport bus [@avinor2026sogndal] and had 13 departures in the 48 hours from 4 December 2026, most to Oslo and Bergen [@avinor2026flightssog].",
+      "sources": [
+        "ssb2026urbansettlements",
+        "osrm2026norway",
+        "avinor2026sogndal",
+        "avinor2026flightssog"
+      ]
     },
     "healthcare": {
       "score": 4,
@@ -357,30 +396,47 @@
     },
     "soil": {
       "score": 7,
-      "note": "Marine clay lowlands around the Trondheimsfjord are among Norway's best grain and dairy land. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Of the farmland NIBIO has soil-mapped, 86 percent in Steinkjer, 87 in Inderoy, 79 in Verdal and 75 in Snasa is rated very good or good, a ranking that leaves climate out [@nibio2026jordsmonn]. Wet ground is the common limit: 58 percent of Steinkjer's mapped farmland does not drain naturally, and waterlogging is its most limiting property on 47 percent [@nibio2026jordsmonn], so drainage is the usual amendment. Fully cultivated land covers 15.5 percent of Inderoy and 8.5 percent of Steinkjer [@nibio2025ar5]. The growing season above 5 C is 23 to 24 weeks below 300 m, by the climate service's municipal profiles, still a test version [@kss2026klimaprofiler].",
+      "sources": [
+        "nibio2026jordsmonn",
+        "nibio2025ar5",
+        "kss2026klimaprofiler"
+      ]
     },
     "wildfire": {
       "score": 8,
-      "note": "Moist boreal climate; forest fires are occasional. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "From 2016 to 2025 fire services were called to 49 forest or outfield fires in Steinkjer, Levanger, Verdal, Snasa and Inderoy [@dsb2026brannstatistikk]. In January 2014, after an unusually dry winter, sparks from a power line lit dry grass on the Sornesset peninsula in Flatanger, outside the region, and 64 buildings, 23 of them homes or holiday homes, were lost [@dsb2014brannene]. The climate service's municipal profiles, still a test version, expect no significant change in the length of summer droughts [@kss2026klimaprofiler].",
+      "sources": [
+        "dsb2026brannstatistikk",
+        "dsb2014brannene",
+        "kss2026klimaprofiler"
+      ]
     },
     "flood_landslide": {
       "score": 5,
-      "note": "Marine clays include quick clay that can fail suddenly; sites must be checked against NVE quick-clay maps. River floods along the valley floors. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "NVE has mapped quick-clay hazard zones across the region: 143 in Steinkjer (4 of high hazard), 83 in Levanger (10 high), 77 in Verdal, 53 in Snasa (10 high) and 23 in Inderoy, against at most 4 in any inner Sogn municipality [@nve2026kvikkleire]. The Verdal slide of May 1893 killed 116 people, in a valley whose clay deposits reach 200 m above sea level [@nve2026skredhendelser]. Building rules require the same level of safety in quick-clay areas as on other slide ground [@lovdata2026tek17]. The best farmland is this clay, so every parcel must be checked against the maps.",
+      "sources": [
+        "nve2026kvikkleire",
+        "nve2026skredhendelser",
+        "lovdata2026tek17"
+      ]
     },
     "tsunami": {
       "score": 9,
-      "note": "Inland of the fjord; only shoreline sites face slide-generated waves. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "NVE's maps show no unstable rock slopes and no rockslide wave zones in inner Trondelag [@nve2026fjellskred]. Clay slides into water have made waves: a quick-clay slide at Bursbukta on Ytteroy killed 7 in 1870, a whole smallholding at Holem slid into Snasavatnet in 1874, and a submarine clay slide at Hylla in 1981 sent waves ashore [@nve2026skredhendelser]. Only shoreline sites are exposed.",
+      "sources": [
+        "nve2026fjellskred",
+        "nve2026skredhendelser"
+      ]
     },
     "seismic_note": "Low seismicity. Qualitative only.",
     "volcanic_note": "No volcanoes; distant Icelandic ash is the only volcanic hazard.",
     "water": {
       "score": 9,
-      "note": "Rivers, lakes and reliable rainfall. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Precipitation below 300 m averaged 1,059 mm a year at Verdal to 1,167 at Inderoy in 1991 to 2020, 245 to 299 mm of it in summer, and no significant change in the length of summer droughts is expected, by the climate service's municipal profiles, still a test version [@kss2026klimaprofiler]. Groundwater yields were not checked.",
+      "sources": [
+        "kss2026klimaprofiler"
+      ]
     },
     "water_rights": {
       "score": 7,
@@ -397,9 +453,13 @@
       ]
     },
     "building": {
-      "score": 4,
-      "note": "National building code with municipal approval. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 5,
+      "note": "Building work needs an application and the municipality's permit before it starts [@lovdata2026pbl], and the national building code applies [@lovdata2026tek17]. A person may be approved as self-builder of their own home, as applicant, designer and builder in the simplest class of works, but new homes need independent control of wet-room moisture proofing and airtightness, except a detached one-storey home of up to 30 m2 [@lovdata2026sak10]. A building must join a public water line or sewer only where one runs over the property or nearby land, and the act sets no duty to join the power grid [@lovdata2026pbl]; the code exempts buildings not connected to the grid from its car-charging rule [@lovdata2026tek17].",
+      "sources": [
+        "lovdata2026pbl",
+        "lovdata2026tek17",
+        "lovdata2026sak10"
+      ]
     },
     "density_legal": {
       "score": 2,
@@ -419,18 +479,32 @@
     },
     "firearms": {
       "score": 3,
-      "note": "Licensed hunting firearms common; no self-defence reason. Legal context only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Licences may be granted for hunting, sport shooting and collecting, and for other purposes on a documented need or reasonable ground, such as keepsakes, museums or business [@lovdata2026vapenlova]. The police guidelines say the old rule letting private persons with an urgent need get a gun for self-defence was not carried into the new regulation [@politidirektoratet2025vapenrundskriv], which accepts protection for private persons only against polar bears [@lovdata2026vapenforskrifta]. Legal context only.",
+      "sources": [
+        "lovdata2026vapenlova",
+        "politidirektoratet2025vapenrundskriv",
+        "lovdata2026vapenforskrifta"
+      ]
     },
     "community": {
       "score": 7,
-      "note": "Farming district with cooperative traditions; Norwegian language expected. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "No source measures how newcomers are welcomed, so this score rests on proxies and judgment. In 2025, 38.1 percent of people aged 16 and over in Trondelag took part in dugnad (communal work) or collections, against 37.3 percent nationally, from 436 respondents [@ssb2025volunteering]. Registered voluntary organisations per 1,000 people run from 14.8 in Levanger to 24.2 in Inderoy, against 13.0 for Norway [@brreg2026frivillighetsregisteret] [@ssb2026population]. Immigrants are 8.6 to 11.7 percent of the population, against 17.5 nationally [@ssb2026immigrants]. Farming skills are local: 267 holdings in Steinkjer and 154 in Verdal grew grain to ripeness in 2025 [@ssb2026farmholdings].",
+      "sources": [
+        "ssb2025volunteering",
+        "brreg2026frivillighetsregisteret",
+        "ssb2026population",
+        "ssb2026immigrants",
+        "ssb2026farmholdings"
+      ]
     },
     "resupply": {
-      "score": 9,
-      "note": "Steinkjer and Levanger are towns on the E6 and the railway; Trondheim airport at Vaernes is about an hour away. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 10,
+      "note": "Steinkjer had 13,146 people in 2026, Levanger 11,037 and Verdalsora 8,998 [@ssb2026urbansettlements]. Trains run from Steinkjer to Trondheim Airport in 89 minutes and from Snasa to Steinkjer in 38 to 40 [@entur2026trondelag], and the airport had 91 departures in the 48 hours from 4 December 2026, including Copenhagen, Amsterdam and Stockholm [@avinor2026flightstrd].",
+      "sources": [
+        "ssb2026urbansettlements",
+        "entur2026trondelag",
+        "avinor2026flightstrd"
+      ]
     },
     "healthcare": {
       "score": 7,
@@ -890,46 +964,87 @@
       "date": null
     },
     "soil": {
-      "score": 3,
-      "note": "Peat and thin acidic soils over much of Sutherland; crofts improve small in-bye fields. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 4,
+      "note": "Of 97 land points in a 100-point grid over about 20 by 21 km around Lairg, Rosehall and Bonar Bridge, none is prime land (classes 1 to 3.1) on the 1:250,000 land capability map. One is class 3.2, 21 class 4 (a narrow range of crops, mainly grass with short arable breaks), 47 class 5 (improved grassland) and 28 class 6 (rough grazing) [@hutton2026lcasoil] [@soils2024lcanational]. The partial 1:50,000 map puts Ardgay at class 3.2, and the soil map shows humus-iron podzols with some brown forest soils and gleys at Lairg, Rosehall, the Oykel and Ardgay [@hutton2026lcasoil]. Gardens will need building up (judgment).",
+      "sources": [
+        "hutton2026lcasoil",
+        "soils2024lcanational"
+      ]
     },
     "wildfire": {
-      "score": 6,
-      "note": "Moorland and heather fires are frequent in dry springs; recent Highland fires were large. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 5,
+      "note": "From 2009 to 2020 the Highland council area had more wildfires than any other in Scotland, 1,852, and 656 of the 1,325 that damaged more than 1,000 m2; 43 percent of those larger Highland fires came in April [@govscot2022wildfireirs]. One fire in the Highlands in March 2018 burned 6,275 ha, and the report maps burnt areas around Strathnaver [@govscot2022wildfireirs]. In May 2019 a fire burned for six days in the Flow Country [@sfrs2025springwildfires]. Wildfires near Dava, by Grantown-on-Spey, affected Highland and Moray from 28 June 2025 [@sfrs2025highlandmoray], and one in the Cairngorms from July 2026 affected about 25 km2, with Nethy Bridge evacuated as a precaution [@sfrs2026cairngorms].",
+      "sources": [
+        "govscot2022wildfireirs",
+        "sfrs2025springwildfires",
+        "sfrs2025highlandmoray",
+        "sfrs2026cairngorms"
+      ]
     },
     "flood_landslide": {
       "score": 7,
-      "note": "River floods in straths; few slope hazards on gentle ground. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "SEPA's 2025 flood risk assessment names no potentially vulnerable area around Lairg, Rosehall, Bonar Bridge or Ardgay; a wider search returns Golspie, Dornoch, Alness and Invergordon among others [@sepa2025nfrapva]. The strath floors flood: the Oykel's median annual flood is 347 m3/s against a mean flow of 16.1 [@nrfa2026sutherland], so a parcel belongs above the floodplain. The exposure is on the access: BGS records a landslide at the B9176 junction at North Struie, on the direct road to Alness [@osrm2026sutherland], first known on 20 October 2023, during Storm Babet, and one on the railway between Lairg and Rogart on 2 January 2025 [@bgs2026landslides] [@sfrs2023stormbabet]. Little Loch Shin, a reservoir at Lairg, is in SEPA's reservoir flood maps [@sepa2026reservoirregister]; its inundation area was not read.",
+      "sources": [
+        "sepa2025nfrapva",
+        "nrfa2026sutherland",
+        "osrm2026sutherland",
+        "bgs2026landslides",
+        "sfrs2023stormbabet",
+        "sepa2026reservoirregister"
+      ]
     },
     "tsunami": {
       "score": 9,
-      "note": "Inland strath sites are safe; coasts face distant North Atlantic events only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "BGS describes a submarine landslide off Norway 8,200 years ago whose tsunami was up to 30 m high when it flooded northern Great Britain, best recorded in Shetland [@bgs2026tsunamis]. The strath floors lie low: the Cassley gauge at Rosehall stands 3.3 m above Ordnance Datum and the Oykel gauge 15.6 m [@nrfa2026sutherland] [@nrfa2026apidoc], so a parcel belongs on the higher ground above them.",
+      "sources": [
+        "bgs2026tsunamis",
+        "nrfa2026sutherland",
+        "nrfa2026apidoc"
+      ]
     },
     "seismic_note": "Low seismicity. Qualitative only.",
     "volcanic_note": "No volcanoes; Icelandic ash can reach Scotland.",
     "water": {
-      "score": 10,
-      "note": "High rainfall, lochs and rivers. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 9,
+      "note": "The Oykel above Easter Turnaig drains 331 km2 with 1,887 mm of rain a year (1991 to 2020) and a mean flow of 16.1 m3/s; its lowest daily flow in 48 years of record, 0.316 m3/s on 22 May 2025, was still about 27,000 m3 a day (computed) [@nrfa2026sutherland]. The catchment is very responsive, with a baseflow index of 0.22, and the rock is a low productivity aquifer with small amounts of groundwater near the surface [@nrfa2026sutherland] [@bgs2026hydrogeology]. In SEPA's weekly reports from May to October 2026, the Shin area, which includes Lairg and Oykel Bridge, rose no higher than Early Warning while other areas reached Significant Scarcity [@sepa2026waterscarcity] [@sepa2026scarcityareas].",
+      "sources": [
+        "nrfa2026sutherland",
+        "bgs2026hydrogeology",
+        "sepa2026waterscarcity",
+        "sepa2026scarcityareas"
+      ]
     },
     "water_rights": {
       "score": 7,
-      "note": "SEPA regulates abstraction under a tiered authorisation system; small domestic use is light-touch (not verified this session). Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "The Environmental Authorisations (Scotland) Regulations replaced the Controlled Activities Regulations in November 2025, and earlier authorisations carry over [@sepa2026reservoirs]. Taking under 10 m3 a day needs no application, under a general binding rule that keeps the abstraction at least 50 m from any well, spring or borehole used for a supply [@easr2018sch9]; 10 to 50 m3 a day needs a registration, fee GBP 198.55 [@sepa2026easrsc043], and more a permit, GBP 913.33 for irrigation [@sepa2026abstractionpermit]. Hydro needs a permit too [@sepa2026hydropermit]. A supply of 10 m3 a day or more serving 50 or more people falls under the private water supply quality rules [@pws2017scotland]. Fees as read in December 2026.",
+      "sources": [
+        "sepa2026reservoirs",
+        "easr2018sch9",
+        "sepa2026easrsc043",
+        "sepa2026abstractionpermit",
+        "sepa2026hydropermit",
+        "pws2017scotland"
+      ]
     },
     "hydro_permit": {
       "score": 5,
-      "note": "Small hydro needs SEPA authorisation and planning permission; many Highland schemes exist. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Any hydro scheme taking more than 50 m3 a day, about 0.6 litres a second (computed), needs a SEPA permit: GBP 1,827.71 to apply below 0.1 MW, and an annual fee normally applies [@sepa2026hydropermit]. The permit stops abstraction whenever the river above the intake falls below a hands-off flow, at least Qn90 where salmon or sea trout live or the catchment above the tailrace is under 10 km2, and Qn95 elsewhere [@sepa2025watg043]. Planning permission is needed as well [@tcpsa1997s28]; the permitted development classes for domestic microgeneration cover solar, heat pumps, wind turbines and biomass and combined heat and power flues, and no class covers hydro (own reading) [@gpdo1992scotsch1]. Fees as read in December 2026.",
+      "sources": [
+        "sepa2026hydropermit",
+        "sepa2025watg043",
+        "tcpsa1997s28",
+        "gpdo1992scotsch1"
+      ]
     },
     "building": {
-      "score": 6,
-      "note": "Scottish building warrants and planning permission; remote self-build is common in the Highlands. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 5,
+      "note": "Building work needs a building warrant first, and working without one is an offence [@bsa2003s8]; at the end a completion certificate must certify that the building complies with the building regulations [@bsa2003s17]. Since 1 April 2024 a new building may not be heated by a direct emission system, but since 1 January 2025 that rule does not apply to bioenergy or peat heating or to secondary heating, so wood heat remains lawful [@bsr2004sch5]. Off the public sewer a discharge needs SEPA authorisation: registration for up to 10 homes or 50 population equivalent, a permit beyond that [@sepa2026privatesewage]. Nothing here bars an off-grid home, but every building goes through the warrant process.",
+      "sources": [
+        "bsa2003s8",
+        "bsa2003s17",
+        "bsr2004sch5",
+        "sepa2026privatesewage"
+      ]
     },
     "density_legal": {
       "score": 4,
@@ -947,8 +1062,12 @@
     },
     "firearms": {
       "score": 2,
-      "note": "UK certificates for sporting use only; self-defence is not a reason. Legal context only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "A firearm certificate needs a good reason for having the firearm, and a shotgun certificate counts sporting or competition use and shooting vermin as good reasons [@fa1968s27] [@fa1968s28]. The Home Office guide of September 2026 says applications for the applicant's or another's protection, or that of premises, should be refused because firearms are not an acceptable means of protection in Great Britain [@homeoffice2026firearmsguide]. Legal context only.",
+      "sources": [
+        "fa1968s27",
+        "fa1968s28",
+        "homeoffice2026firearmsguide"
+      ]
     },
     "community": {
       "score": 6,
@@ -958,9 +1077,13 @@
       ]
     },
     "resupply": {
-      "score": 5,
-      "note": "Lairg is a village; towns of 5,000 or more (Inverness) are well over an hour away. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 8,
+      "note": "In mid-2020 Alness had 5,950 people, Dingwall 5,360 and Inverness and Culloden 63,730; Lairg and Bonar Bridge are not listed, as settlements must round to 500 people or more [@nrs2022settlements]. On OSRM's free-flow estimates over OpenStreetMap, with no traffic or weather, Lairg is 42 minutes from Alness, 51 from Dingwall and 65 from Inverness, and Bonar Bridge 51 from Inverness [@osrm2026sutherland]. The direct road to Alness is the B9176, where BGS records a landslide at the North Struie junction in October 2023 [@bgs2026landslides]; the A9 route by Tain is estimated at 59 minutes [@osrm2026sutherland]. Strathnaver is farther out: Thurso, with 7,390 people [@nrs2022settlements], is about 68 minutes from Syre [@osrm2026sutherland].",
+      "sources": [
+        "nrs2022settlements",
+        "osrm2026sutherland",
+        "bgs2026landslides"
+      ]
     },
     "healthcare": {
       "score": 4,
