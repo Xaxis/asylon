@@ -1905,8 +1905,11 @@
     },
     "firearms": {
       "score": 3,
-      "note": "Legal factor only. Canada licenses all firearm owners federally; not researched in this track. Judgment.",
-      "sources": []
+      "note": "Federal law: a Possession and Acquisition Licence is required, and self-defence is lawful but tightly limited by Criminal Code ss.34-35 [@wikipedia2026firearms]. About 1,500 models were prohibited in 2020 and over 300 more on 2024-12-01; Public Safety Canada (page modified 2026-08-20) says the 2020, 2024 and 2025 amnesty orders expire 90 days after the Supreme Court of Canada rules on the 2020 ban, while a January 2026 announcement named October 31, 2026 as the last amnesty extension [@ps2026firearms][@wikipedia2026firearms]. Legal context only.",
+      "sources": [
+        "ps2026firearms",
+        "wikipedia2026firearms"
+      ]
     },
     "community": {
       "score": 7,
@@ -2081,8 +2084,11 @@
     },
     "firearms": {
       "score": 3,
-      "note": "Legal factor only. Canada licenses all firearm owners federally; not researched in this track. Judgment.",
-      "sources": []
+      "note": "Federal law: a Possession and Acquisition Licence is required, and self-defence is lawful but tightly limited by Criminal Code ss.34-35 [@wikipedia2026firearms]. About 1,500 models were prohibited in 2020 and over 300 more on 2024-12-01; Public Safety Canada (page modified 2026-08-20) says the 2020, 2024 and 2025 amnesty orders expire 90 days after the Supreme Court of Canada rules on the 2020 ban, while a January 2026 announcement named October 31, 2026 as the last amnesty extension [@ps2026firearms][@wikipedia2026firearms]. Legal context only.",
+      "sources": [
+        "ps2026firearms",
+        "wikipedia2026firearms"
+      ]
     },
     "community": {
       "score": 6,
