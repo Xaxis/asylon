@@ -1030,13 +1030,17 @@
     },
     "water_rights": {
       "score": 8,
-      "note": "Riparian state; the state withdrawal registration threshold was not verified this session (the code site was unreachable). Judgment.",
-      "sources": []
+      "note": "West Virginia claims its waters as public resources held for its citizens but leaves common-law rights as they were [@wvcode2026s22263]. No permit is needed to withdraw water: only a large-quantity user, one who takes over 300,000 gallons in 30 days (about 38 m3 a day), must register and report, and farm use is excluded [@wvcode2026s22262] [@wvcode2026s22263]. A village's household and garden use stays well under that.",
+      "sources": [
+        "wvcode2026s22263",
+        "wvcode2026s22262"
+      ]
     },
     "hydro_permit": {
       "score": 6,
-      "note": "State dam-safety and stream-crossing thresholds were not verified this session. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705].",
+      "note": "The state's Dam Safety Act covers only a barrier 25 feet high impounding 15 acre-feet or more, or 6 feet high impounding 50 acre-feet or more [@wvcode2026s22143], so a small run-of-river weir needs no dam certificate. Federally, a small dam on a non-navigable stream needs a Declaration of Intention to FERC, and if FERC finds no effect on interstate commerce and no public lands, 'permission is granted ... upon compliance with State laws' [@lii2026fpa817]; larger projects can use the 10,000 kW case-by-case exemption [@lii2026purpa2705]. Permits for work in the stream bed itself were not checked.",
       "sources": [
+        "wvcode2026s22143",
         "lii2026fpa817",
         "lii2026purpa2705"
       ]

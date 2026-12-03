@@ -92,6 +92,7 @@ The state layer is what differs:
 | Minnesota | Any change to public waters needs a permit [@mnstat2026publicwaters]. |
 | Tennessee | TVA must approve any obstruction on a Tennessee River tributary [@lii2026tva26a]. |
 | Missouri | Dam safety law does not apply below 35 feet [@morev2026dams]. |
+| West Virginia | Dam safety starts at 25 feet and 15 acre-feet, or 6 feet and 50 acre-feet [@wvcode2026s22143]. |
 | North Carolina | Dams under 25 feet or 50 acre-feet are exempt unless failure could cost lives [@ncgs2026dams]. |
 | Nova Scotia | Any dam and any watercourse alteration needs approval, on water owned by the Crown [@ns2026activities] [@nsleg1995environment]. |
 
@@ -472,7 +473,11 @@ buildings used wholly as dwelling houses for no more than two families" or to ag
   USD an acre). With Greenbrier County the middle half ran 2,583 to 4,958, median 3,584
   [@redfin2026alleghenies].
 - **Small hydro.** The resource density is second in the group [@doe2006lowpowerhydro], and steep
-  perennial headwater streams are everywhere.
+  perennial headwater streams are everywhere. The state's dam safety law starts at 25 feet and 15
+  acre-feet, or 6 feet and 50 acre-feet, so a small weir needs no dam certificate
+  [@wvcode2026s22143].
+- **Water.** No permit is needed to take water. Only a user of over 300,000 gallons in 30 days
+  must register, and farm use is excluded [@wvcode2026s22262] [@wvcode2026s22263].
 
 **The National Radio Quiet Zone.** This is the local fact no other region has.
 

@@ -1990,5 +1990,41 @@
     "type": "dataset",
     "accessed": "2026-12-03",
     "note": "Queried 2026-12-03: SUM(mapunit.muacres) by farmlndcl for each survey area. Shares of mapped acres (prime in all areas; prime if drained or irrigated; statewide importance; local importance): WV075 Pocahontas 4.0, 0, 4.3, 4.5; WV025 Greenbrier 5.6, 0, 11.6, 9.6; NH607 Coos County Area 2.3, 0, 1.4, 11.1; NC199 Yancey 1.5, 0.9, 5.0, 13.5; NC121 Mitchell 1.8, 1.5, 4.1, 34.8; NC115 Madison 1.0, 1.1, 3.6, 16.3; MN075 Lake 0, 0, 11.3, 0; MN617 St. Louis County Embarrass Part 1.3, 0, 6.7, 0; MN613 St. Louis County Crane Lake Part 3.4, 1.6, 8.4, 0; for comparison MO153 Ozark 6.1, 0.1, 1.5, 0 and MO067 Douglas 4.8, 0, 1.8, 0. The rest is not prime farmland. A map unit's class describes its dominant soils."
+  },
+  {
+    "key": "wvcode2026s22262",
+    "title": "W. Va. Code §22-26-2: Definitions (Water Resources Protection and Management Act)",
+    "authors": "West Virginia Legislature",
+    "publisher": "West Virginia Code",
+    "date": null,
+    "url": "https://code.wvlegislature.gov/22-26-2/",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "'\"Large-quantity user\" means any person who withdraws over three hundred thousand gallons of water in any thirty-day period from the state's waters and any person who bottles water for resale regardless of quantity withdrawn. \"Large-quantity user\" excludes farm use, including watering livestock or poultry on a farm'."
+  },
+  {
+    "key": "wvcode2026s22263",
+    "title": "W. Va. Code §22-26-3: Waters claimed by state; water resources protection survey; registration requirements",
+    "authors": "West Virginia Legislature",
+    "publisher": "West Virginia Code",
+    "date": null,
+    "url": "https://code.wvlegislature.gov/22-26-3/",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "'(a) The waters of the State of West Virginia are claimed as valuable public natural resources held by the state for the use and benefit of its citizens', provided 'no provisions of this article may be construed to amend or limit any other rights and remedies created by statute or common law'. '(c) Large-quantity users ... shall register with the department and provide all requested survey information regarding withdrawals'; 'Water withdrawals for self-supplied farm use and private households will be estimated.'"
+  },
+  {
+    "key": "wvcode2026s22143",
+    "title": "W. Va. Code §22-14-3: Definition of terms used in article (Dam Safety Act)",
+    "authors": "West Virginia Legislature",
+    "publisher": "West Virginia Code",
+    "date": null,
+    "url": "https://code.wvlegislature.gov/22-14-3/",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "'\"Dam\" means an artificial barrier ... so that it does or will impound or divert water and: (A) Is or will be twenty-five feet or more in height from the natural bed of the stream ... and which does or can impound fifteen acre-feet or more of water; or (B) Is or will be six feet or more in height ... and which does or can impound fifty acre-feet or more of water'. '\"Dam\" does not mean ... (C) Farm ponds constructed and used primarily for agricultural purposes ... that have no potential to cause loss of human life'."
   }
 ]
