@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cites } from "@/components/Cites";
 import { PageHead } from "@/components/PageHead";
+import { ParcelFarms } from "@/components/ParcelFarms";
 import { PrintButton } from "@/components/PrintButton";
 import { SettingsNotice } from "@/components/SettingsNotice";
 import { SourceList } from "@/components/SourceList";
@@ -10,6 +11,7 @@ import { TableScroll } from "@/components/TableScroll";
 import { choice } from "@/lib/choice";
 import { trails } from "@/lib/crumbs";
 import { type ParcelChecklist, type ParcelRow, parcelChecklist } from "@/lib/parcel";
+import { parcelCandidates } from "@/lib/parcel-candidates";
 import { hydroExamples, parcelNumber, parcelRange, parcelValue } from "@/lib/parcel-format";
 import { SITE } from "@/lib/site";
 import { inSentence, listText } from "@/lib/text";
@@ -252,7 +254,7 @@ function Need({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
   const { need, grown } = row;
   const examples = hydroExamples(need);
   return (
-    <li className="parcel-need">
+    <li className="parcel-need" id={`need-${need.id}`}>
       <span className="box" aria-hidden="true" />
       <div className="parcel-body">
         <h3>{need.label}</h3>
@@ -313,6 +315,7 @@ export default async function ParcelPage() {
   const ch = choice(await readSettings());
   const p = parcelChecklist(ch);
   if (!p) notFound();
+  const farms = parcelCandidates(ch, p.grown);
   const r = p.region;
   const w = r.writeUp;
   const keys = [
@@ -320,6 +323,7 @@ export default async function ParcelPage() {
     ...p.rows.flatMap((x) => x.sources),
     ...(p.facts?.sources ?? []),
     ...(w?.parcel.conditions.flatMap((x) => x.sources) ?? []),
+    ...(farms?.sources ?? []),
   ];
   return (
     <>
@@ -427,6 +431,17 @@ export default async function ParcelPage() {
           </p>
         </div>
       </section>
+      {farms ? (
+        <section className="section" aria-labelledby="farms">
+          <div className="wrap">
+            <h2 id="farms">Farms for sale, measured</h2>
+            <ParcelFarms
+              f={farms}
+              labels={Object.fromEntries(p.rows.map((x) => [x.need.id, x.need.label]))}
+            />
+          </div>
+        </section>
+      ) : null}
       <section className="section">
         <div className="wrap">
           <SourceList keys={keys} />

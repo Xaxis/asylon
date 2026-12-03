@@ -265,8 +265,8 @@ export interface Plan {
 const DAYS_PER_YEAR = 365;
 const MONTHS_PER_YEAR = 12;
 const HOURS_PER_YEAR = DAYS_PER_YEAR * 24;
-const M2_PER_ACRE = 4046.8564224;
-const M2_PER_HA = 10000;
+export const M2_PER_ACRE = 4046.8564224;
+export const M2_PER_HA = 10000;
 const FT2_PER_M2 = 10.763910417;
 const FT2_PER_ACRE = 43560;
 const FT_PER_M = 3.280839895;

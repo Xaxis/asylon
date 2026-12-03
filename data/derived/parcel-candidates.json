@@ -1,0 +1,8322 @@
+{
+  "computed_by": "scripts/geo-parcel-candidates.ts",
+  "region": "uy-sierras",
+  "sources": [
+    "mgap2026coneatservice",
+    "ideuy2026mdt",
+    "ideuy2026licencia",
+    "copernicus2026glo30",
+    "ideuy2026hidro",
+    "mtop2026camineria",
+    "osm2026overpassparcel",
+    "dinagua2026catalogo",
+    "dinagua2026pozosgs",
+    "dinagua2026pozosmaldonado",
+    "osm2026parcelplacesuy"
+  ],
+  "attribution": [
+    "Modelo Digital de Terreno, cobertura nacional, sheets E26C6, E27A3, F26C1, F26D6, F27B1, F27B4, G27B3, G27C3, G27C6, G27D1, G27D4, G28A4, H27D2, H27D3, H27D5, H27D6, from Infraestructura de Datos Espaciales de Uruguay under the Licencia de Datos Abiertos Uruguay, read at 2.5 m inside each padrón for elevation, slope and aspect",
+    "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "road and service data © OpenStreetMap contributors, ODbL"
+  ],
+  "notes": [
+    "location: basis padron-listed is the padrón the listing states; padron-area the one rural padrón in Lavalleja or Maldonado whose cadastral area equals the listing's to the square metre and whose centroid lies within radius plus 5 km of the place the listing names (its number is not written); place the place the listing names (near), geocoded, when neither holds, with match_rejected saying why an area match was refused. lat and lon are rounded to 2 decimals of a degree; radius_km is how far the land could be from that point (0 for a padrón, whose centroid it is). outline_ha is the padrón outline's own area, to check against the cadastral area; CONEAT's outlines are drawn from old cartography and can differ from it by a tenth or more.",
+    "terrain: inside a padrón, every 2.5 m cell of the national terrain model; over a radius, every Copernicus GLO-30 cell (about 30 m, a surface model that includes trees) within it. Slope by Horn's method; facing_pct is the share of the ground facing each quarter of the compass (north is 315 to 45 degrees), ground under 2 degrees counting as flat.",
+    "streams: IDE Uruguay's consolidated hydrography (ideuy2026hidro). inside_m is the length of stream lines inside the padrón, most of them unnamed headwater courses that may run only after rain; fall_m the difference between the highest and lowest terrain heights along them there, the most fall a turbine on the padrón could use, though flow is least where the fall is most; named lists the named streams on it or within 500 m of it, m 0 where one crosses it. No flows are measured, and no map says which courses run all year.",
+    "road: the nearest way in MTOP's road network to the padrón (m 0 where one crosses it), its category and what the imagery shows of its surface (calzada); easement is true where MTOP records it as a servidumbre de paso. national_route is the nearest national route in the same network; paved the nearest road OpenStreetMap tags with a paved surface. Straight-line distances.",
+    "distances: straight lines from the padrón's centroid, or from the point when the land is only known to lie within radius_km of it, so those figures can be off by that much. hospital is the nearest OpenStreetMap hospital tagged with an emergency department; target the nearest tier 1 or 2 target in data/targets.csv less its radius (model/src/sites.ts nearestTarget); nearest_listed the nearest row of any tier.",
+    "gauge: the nearest open Dinagua gauge that measures flow, as on the parcel checklist. wells: the wells (tipo_pozo POZO) Dinagua has registered in Lavalleja and Maldonado within 5 km of the centroid or point, and their permitted flow in m3 an hour; the registers record no dry holes."
+  ],
+  "candidates": {
+    "carape-98-3ha-g22908286": {
+      "location": {
+        "basis": "place",
+        "near": "the Sierra de Carapé",
+        "match_rejected": null,
+        "lat": -34.41,
+        "lon": -54.82,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 51,
+        "basis": "around",
+        "padrones": 1426
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 65,
+          "median": 222,
+          "max": 512
+        },
+        "slope_deg": {
+          "median": 6.2,
+          "p90": 12.1
+        },
+        "facing_pct": {
+          "flat": 5.1,
+          "north": 21.5,
+          "east": 26.4,
+          "south": 20.3,
+          "west": 26.8
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1.2,
+        "route": 39,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 1.2,
+        "ref": "39",
+        "name": "Ruta 39",
+        "surface": "asphalt"
+      },
+      "minas_km": 38,
+      "montevideo_km": 137,
+      "carrasco_km": 120,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 37
+      },
+      "fire_station": {
+        "name": null,
+        "km": 39
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7210
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 133
+      },
+      "gauge": {
+        "station": 1740,
+        "name": "Maldonado Pte. R-9",
+        "river": "Ao. Maldonado",
+        "drainage_km2": 364,
+        "from_year": 2011,
+        "km": 40
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "solis-de-mataojo-10-7ha-g22910004": {
+      "location": {
+        "basis": "padron-area",
+        "near": "Solís de Mataojo",
+        "match_rejected": null,
+        "lat": -34.62,
+        "lon": -55.4,
+        "radius_km": 0,
+        "section": 2,
+        "outline_ha": 10
+      },
+      "coneat": {
+        "index": 100,
+        "basis": "padron"
+      },
+      "terrain": {
+        "source": "ideuy2026mdt",
+        "elevation_m": {
+          "min": 57,
+          "median": 71,
+          "max": 75
+        },
+        "slope_deg": {
+          "median": 1.4,
+          "p90": 3.2
+        },
+        "facing_pct": {
+          "flat": 74.2,
+          "north": 0.1,
+          "east": 12.3,
+          "south": 8.3,
+          "west": 5
+        }
+      },
+      "streams": {
+        "inside_m": 340,
+        "fall_m": 13.1,
+        "named": [
+          {
+            "name": "CAÑADA VILLALBA",
+            "m": 0
+          }
+        ]
+      },
+      "road": {
+        "m": 4,
+        "category": "CAMINERÍA DEPARTAMENTAL",
+        "seen": "SE VE CALZADA",
+        "route": null,
+        "easement": false
+      },
+      "national_route": {
+        "km": 6.6,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 4.8,
+        "ref": null,
+        "name": null,
+        "surface": "asphalt"
+      },
+      "minas_km": 30,
+      "montevideo_km": 79,
+      "carrasco_km": 62,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 30
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 22
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7209
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 76
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 24
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "aigua-8ha-g23846822": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 10,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 77,
+        "basis": "around",
+        "padrones": 717
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 70,
+          "median": 120,
+          "max": 311
+        },
+        "slope_deg": {
+          "median": 3.9,
+          "p90": 9.8
+        },
+        "facing_pct": {
+          "flat": 24.5,
+          "north": 19.7,
+          "east": 21.8,
+          "south": 13.7,
+          "west": 20.3
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "aigua-62ha-g24460809": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 14,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 68,
+        "basis": "around",
+        "padrones": 1332
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 134,
+          "max": 397
+        },
+        "slope_deg": {
+          "median": 4.5,
+          "p90": 10.3
+        },
+        "facing_pct": {
+          "flat": 20.8,
+          "north": 21.4,
+          "east": 21,
+          "south": 14.4,
+          "west": 22.5
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "aigua-38-9ha-i192874323": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 93,
+        "basis": "around",
+        "padrones": 291
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 76,
+          "median": 102,
+          "max": 245
+        },
+        "slope_deg": {
+          "median": 2.6,
+          "p90": 7.5
+        },
+        "facing_pct": {
+          "flat": 37.3,
+          "north": 15.4,
+          "east": 20.4,
+          "south": 12.5,
+          "west": 14.4
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "aigua-39ha-i192119249": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 65,
+        "basis": "around",
+        "padrones": 1512
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 67,
+          "median": 137,
+          "max": 426
+        },
+        "slope_deg": {
+          "median": 4.6,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 19.9,
+          "north": 21.7,
+          "east": 21.1,
+          "south": 14.7,
+          "west": 22.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "minas-10ha-g24988094": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 71,
+        "basis": "around",
+        "padrones": 1776
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 165,
+          "max": 387
+        },
+        "slope_deg": {
+          "median": 4.3,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 21.8,
+          "north": 21.5,
+          "east": 18.4,
+          "south": 15.5,
+          "west": 22.8
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "aigua-11ha-g24995695": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 65,
+        "basis": "around",
+        "padrones": 1512
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 67,
+          "median": 137,
+          "max": 426
+        },
+        "slope_deg": {
+          "median": 4.6,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 19.9,
+          "north": 21.7,
+          "east": 21.1,
+          "south": 14.7,
+          "west": 22.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "aigua-93ha-g25035636": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 30,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 66,
+        "basis": "around",
+        "padrones": 4805
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 50,
+          "median": 175,
+          "max": 512
+        },
+        "slope_deg": {
+          "median": 5,
+          "p90": 10.9
+        },
+        "facing_pct": {
+          "flat": 17.6,
+          "north": 21.7,
+          "east": 22.1,
+          "south": 17,
+          "west": 21.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "solis-de-mataojo-168ha-g25035905": {
+      "location": {
+        "basis": "place",
+        "near": "Solís de Mataojo",
+        "match_rejected": null,
+        "lat": -34.6,
+        "lon": -55.47,
+        "radius_km": 10,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 86,
+        "basis": "around",
+        "padrones": 1548
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 3,
+          "median": 47,
+          "max": 238
+        },
+        "slope_deg": {
+          "median": 2,
+          "p90": 4.2
+        },
+        "facing_pct": {
+          "flat": 49,
+          "north": 11.8,
+          "east": 11.9,
+          "south": 13.1,
+          "west": 14.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "8",
+        "name": "Eduardo Fabini",
+        "surface": "asphalt"
+      },
+      "minas_km": 32,
+      "montevideo_km": 74,
+      "carrasco_km": 57,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 21
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7204
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 71
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "arequita-11ha-g25036680": {
+      "location": {
+        "basis": "place",
+        "near": "Cerro Arequita",
+        "match_rejected": null,
+        "lat": -34.29,
+        "lon": -55.27,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 109,
+        "basis": "around",
+        "padrones": 305
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 99,
+          "median": 124,
+          "max": 263
+        },
+        "slope_deg": {
+          "median": 2.2,
+          "p90": 6.2
+        },
+        "facing_pct": {
+          "flat": 45.9,
+          "north": 12.5,
+          "east": 12.6,
+          "south": 14,
+          "west": 15
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 8.4,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.9,
+        "ref": null,
+        "name": "Camino Valeriano Magri",
+        "surface": "asphalt"
+      },
+      "minas_km": 10,
+      "montevideo_km": 109,
+      "carrasco_km": 92,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 9
+      },
+      "fire_station": {
+        "name": null,
+        "km": 10
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7181
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 104
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 18
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 6,
+        "with_flow": 6,
+        "median_m3_h": 3.7,
+        "min_m3_h": 1,
+        "max_m3_h": 5.5
+      }
+    },
+    "sauce-de-aigua-54-9ha-g25037895": {
+      "location": {
+        "basis": "place",
+        "near": "Sauce de Aiguá",
+        "match_rejected": null,
+        "lat": -34.26,
+        "lon": -54.73,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 65,
+        "basis": "around",
+        "padrones": 281
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 92,
+          "median": 161,
+          "max": 304
+        },
+        "slope_deg": {
+          "median": 5.2,
+          "p90": 10
+        },
+        "facing_pct": {
+          "flat": 9,
+          "north": 25.9,
+          "east": 21.1,
+          "south": 14.6,
+          "west": 29.3
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 4.5,
+        "route": 39,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 4.5,
+        "ref": "39",
+        "name": "Ruta 39",
+        "surface": "asphalt"
+      },
+      "minas_km": 49,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital de Rocha",
+        "km": 43
+      },
+      "fire_station": {
+        "name": "Cuartel de Bomberos",
+        "km": 44
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 761,
+        "name": "Paso de la Estiba",
+        "river": "Ao. De Rocha",
+        "drainage_km2": 436,
+        "from_year": 1998,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "minas-20ha-g25155647": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 71,
+        "basis": "around",
+        "padrones": 1776
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 165,
+          "max": 387
+        },
+        "slope_deg": {
+          "median": 4.3,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 21.8,
+          "north": 21.5,
+          "east": 18.4,
+          "south": 15.5,
+          "west": 22.8
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "minas-79-8ha-g25306876": {
+      "location": {
+        "basis": "padron-area",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.32,
+        "lon": -55.06,
+        "radius_km": 0,
+        "section": 1,
+        "outline_ha": 65.4
+      },
+      "coneat": {
+        "index": 52,
+        "basis": "padron"
+      },
+      "terrain": {
+        "source": "ideuy2026mdt",
+        "elevation_m": {
+          "min": 153,
+          "median": 251,
+          "max": 293
+        },
+        "slope_deg": {
+          "median": 7.8,
+          "p90": 15.1
+        },
+        "facing_pct": {
+          "flat": 10.1,
+          "north": 11.9,
+          "east": 18.1,
+          "south": 51.3,
+          "west": 8.5
+        }
+      },
+      "streams": {
+        "inside_m": 1000,
+        "fall_m": 104.6,
+        "named": [
+          {
+            "name": "ARROYO TALAS GRANDE",
+            "m": 0
+          }
+        ]
+      },
+      "road": {
+        "m": 43,
+        "category": "CORREDOR INTERNACIONAL",
+        "seen": "SE VE CALZADA",
+        "route": 8,
+        "easement": false
+      },
+      "national_route": {
+        "km": 0,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "8",
+        "name": "Ruta 8 Brigadier General Juan Antonio Lavalleja",
+        "surface": "asphalt"
+      },
+      "minas_km": 18,
+      "montevideo_km": 122,
+      "carrasco_km": 105,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 16
+      },
+      "fire_station": {
+        "name": null,
+        "km": 18
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 118
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 36
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 30,
+        "min_m3_h": 30,
+        "max_m3_h": 30
+      }
+    },
+    "cerro-catedral-23-1ha-g25338110": {
+      "location": {
+        "basis": "padron-area",
+        "near": "Cerro Catedral",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -54.6,
+        "radius_km": 0,
+        "section": 9,
+        "outline_ha": 23
+      },
+      "coneat": {
+        "index": 54,
+        "basis": "padron"
+      },
+      "terrain": {
+        "source": "ideuy2026mdt",
+        "elevation_m": {
+          "min": 208,
+          "median": 228,
+          "max": 283
+        },
+        "slope_deg": {
+          "median": 8.9,
+          "p90": 16.6
+        },
+        "facing_pct": {
+          "flat": 2.2,
+          "north": 36.1,
+          "east": 15.2,
+          "south": 8.7,
+          "west": 37.9
+        }
+      },
+      "streams": {
+        "inside_m": 2665,
+        "fall_m": 67.3,
+        "named": [
+          {
+            "name": "CAÑADA ROCHA",
+            "m": 0
+          }
+        ]
+      },
+      "road": {
+        "m": 0,
+        "category": "CAMINERÍA DEPARTAMENTAL",
+        "seen": "SE VE HUELLA",
+        "route": null,
+        "easement": false
+      },
+      "national_route": {
+        "km": 17.8,
+        "route": 39,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 16.9,
+        "ref": "109",
+        "name": "Ruta 109",
+        "surface": "asphalt"
+      },
+      "minas_km": 59,
+      "montevideo_km": 157,
+      "carrasco_km": 140,
+      "hospital": {
+        "name": "Hospital de Rocha",
+        "km": 26
+      },
+      "fire_station": {
+        "name": "Cuartel de Bomberos",
+        "km": 27
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7216
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 154
+      },
+      "gauge": {
+        "station": 761,
+        "name": "Paso de la Estiba",
+        "river": "Ao. De Rocha",
+        "drainage_km2": 436,
+        "from_year": 1998,
+        "km": 26
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "minas-15ha-g25934817": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 20,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 72,
+        "basis": "around",
+        "padrones": 3103
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 57,
+          "median": 174,
+          "max": 395
+        },
+        "slope_deg": {
+          "median": 4.3,
+          "p90": 11.2
+        },
+        "facing_pct": {
+          "flat": 21.5,
+          "north": 20.6,
+          "east": 18.1,
+          "south": 16.9,
+          "west": 22.9
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "aigua-103ha-i193522222": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 65,
+        "basis": "around",
+        "padrones": 1512
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 67,
+          "median": 137,
+          "max": 426
+        },
+        "slope_deg": {
+          "median": 4.6,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 19.9,
+          "north": 21.7,
+          "east": 21.1,
+          "south": 14.7,
+          "west": 22.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "aigua-102ha-g26177633": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 65,
+        "basis": "around",
+        "padrones": 1512
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 67,
+          "median": 137,
+          "max": 426
+        },
+        "slope_deg": {
+          "median": 4.6,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 19.9,
+          "north": 21.7,
+          "east": 21.1,
+          "south": 14.7,
+          "west": 22.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "aigua-103ha-g27522395": {
+      "location": {
+        "basis": "padron-area",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.36,
+        "lon": -54.75,
+        "radius_km": 0,
+        "section": 9,
+        "outline_ha": 97.6
+      },
+      "coneat": {
+        "index": 46,
+        "basis": "padron"
+      },
+      "terrain": {
+        "source": "ideuy2026mdt",
+        "elevation_m": {
+          "min": 192,
+          "median": 249,
+          "max": 309
+        },
+        "slope_deg": {
+          "median": 8.7,
+          "p90": 16.1
+        },
+        "facing_pct": {
+          "flat": 2,
+          "north": 31.4,
+          "east": 24.4,
+          "south": 4.5,
+          "west": 37.7
+        }
+      },
+      "streams": {
+        "inside_m": 4505,
+        "fall_m": 85,
+        "named": [
+          {
+            "name": "ARROYO DE LA CORONILLA",
+            "m": 0
+          },
+          {
+            "name": "ARROYO DEL SAUCE",
+            "m": 4
+          }
+        ]
+      },
+      "road": {
+        "m": 870,
+        "category": "CAMINERÍA DEPARTAMENTAL",
+        "seen": "SE VE HUELLA",
+        "route": null,
+        "easement": false
+      },
+      "national_route": {
+        "km": 3.5,
+        "route": 39,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 3.5,
+        "ref": "39",
+        "name": "Ruta 39",
+        "surface": "asphalt"
+      },
+      "minas_km": 45,
+      "montevideo_km": 146,
+      "carrasco_km": 129,
+      "hospital": {
+        "name": "Hospital de Rocha",
+        "km": 40
+      },
+      "fire_station": {
+        "name": "Cuartel de Bomberos",
+        "km": 41
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7208
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 142
+      },
+      "gauge": {
+        "station": 761,
+        "name": "Paso de la Estiba",
+        "river": "Ao. De Rocha",
+        "drainage_km2": 436,
+        "from_year": 1998,
+        "km": 40
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "minas-78ha-i194195672": {
+      "location": {
+        "basis": "padron-area",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.49,
+        "lon": -55.24,
+        "radius_km": 0,
+        "section": 1,
+        "outline_ha": 82.9
+      },
+      "coneat": {
+        "index": 65,
+        "basis": "padron"
+      },
+      "terrain": {
+        "source": "ideuy2026mdt",
+        "elevation_m": {
+          "min": 306,
+          "median": 336,
+          "max": 362
+        },
+        "slope_deg": {
+          "median": 5.5,
+          "p90": 9.2
+        },
+        "facing_pct": {
+          "flat": 5.2,
+          "north": 17.4,
+          "east": 45.4,
+          "south": 7.3,
+          "west": 24.7
+        }
+      },
+      "streams": {
+        "inside_m": 9070,
+        "fall_m": 44.6,
+        "named": [
+          {
+            "name": "ARROYO LA PLATA",
+            "m": 496
+          }
+        ]
+      },
+      "road": {
+        "m": 1372,
+        "category": "CAMINERÍA DEPARTAMENTAL",
+        "seen": "SE VE CALZADA",
+        "route": null,
+        "easement": false
+      },
+      "national_route": {
+        "km": 1.8,
+        "route": 60,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 1.8,
+        "ref": "60",
+        "name": "Ruta 60",
+        "surface": "asphalt"
+      },
+      "minas_km": 12,
+      "montevideo_km": 99,
+      "carrasco_km": 81,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 12
+      },
+      "fire_station": {
+        "name": null,
+        "km": 12
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7202
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 95
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 31
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 2,
+        "with_flow": 2,
+        "median_m3_h": 4.5,
+        "min_m3_h": 1,
+        "max_m3_h": 8
+      }
+    },
+    "solis-de-mataojo-46ha-g26633033": {
+      "location": {
+        "basis": "place",
+        "near": "Solís de Mataojo",
+        "match_rejected": null,
+        "lat": -34.6,
+        "lon": -55.47,
+        "radius_km": 6,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 91,
+        "basis": "around",
+        "padrones": 708
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 8,
+          "median": 39,
+          "max": 78
+        },
+        "slope_deg": {
+          "median": 2,
+          "p90": 4.1
+        },
+        "facing_pct": {
+          "flat": 50.6,
+          "north": 10.4,
+          "east": 12.4,
+          "south": 13.1,
+          "west": 13.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "8",
+        "name": "Eduardo Fabini",
+        "surface": "asphalt"
+      },
+      "minas_km": 32,
+      "montevideo_km": 74,
+      "carrasco_km": 57,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 21
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7204
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 71
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "grutas-de-salamanca-95ha-g27865975": {
+      "location": {
+        "basis": "place",
+        "near": "Grutas de Salamanca",
+        "match_rejected": null,
+        "lat": -34.08,
+        "lon": -54.61,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 88,
+        "basis": "around",
+        "padrones": 199
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 55,
+          "median": 68,
+          "max": 242
+        },
+        "slope_deg": {
+          "median": 1.5,
+          "p90": 8.4
+        },
+        "facing_pct": {
+          "flat": 59.6,
+          "north": 14.4,
+          "east": 8.7,
+          "south": 9.7,
+          "west": 7.7
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.2,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 6.2,
+        "ref": "13",
+        "name": "Ruta 13 Bartolomé Hidalgo",
+        "surface": "asphalt"
+      },
+      "minas_km": 67,
+      "montevideo_km": 172,
+      "carrasco_km": 155,
+      "hospital": {
+        "name": "Hospital de Rocha",
+        "km": 51
+      },
+      "fire_station": {
+        "name": "Cuartel de Bomberos",
+        "km": 52
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7185
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 168
+      },
+      "gauge": {
+        "station": 1280,
+        "name": "Paso del Avestruz",
+        "river": "Ao. Del Aiguá",
+        "drainage_km2": 2749,
+        "from_year": 1966,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 3,
+        "min_m3_h": 3,
+        "max_m3_h": 3
+      }
+    },
+    "arequita-8ha-g28130067": {
+      "location": {
+        "basis": "place",
+        "near": "Cerro Arequita",
+        "match_rejected": null,
+        "lat": -34.29,
+        "lon": -55.27,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 109,
+        "basis": "around",
+        "padrones": 305
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 99,
+          "median": 124,
+          "max": 263
+        },
+        "slope_deg": {
+          "median": 2.2,
+          "p90": 6.2
+        },
+        "facing_pct": {
+          "flat": 45.9,
+          "north": 12.5,
+          "east": 12.6,
+          "south": 14,
+          "west": 15
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 8.4,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.9,
+        "ref": null,
+        "name": "Camino Valeriano Magri",
+        "surface": "asphalt"
+      },
+      "minas_km": 10,
+      "montevideo_km": 109,
+      "carrasco_km": 92,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 9
+      },
+      "fire_station": {
+        "name": null,
+        "km": 10
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7181
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 104
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 18
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 6,
+        "with_flow": 6,
+        "median_m3_h": 3.7,
+        "min_m3_h": 1,
+        "max_m3_h": 5.5
+      }
+    },
+    "aguas-blancas-16ha-g28240808": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aigua-93ha-g28830730": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 13,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 1169
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 129,
+          "max": 385
+        },
+        "slope_deg": {
+          "median": 4.4,
+          "p90": 10.2
+        },
+        "facing_pct": {
+          "flat": 21.7,
+          "north": 21.1,
+          "east": 21.2,
+          "south": 14,
+          "west": 22
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "aigua-110ha-g28953986": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 65,
+        "basis": "around",
+        "padrones": 1512
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 67,
+          "median": 137,
+          "max": 426
+        },
+        "slope_deg": {
+          "median": 4.6,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 19.9,
+          "north": 21.7,
+          "east": 21.1,
+          "south": 14.7,
+          "west": 22.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "estacion-solis-53ha-g29170564": {
+      "location": {
+        "basis": "place",
+        "near": "Estación Solís",
+        "match_rejected": null,
+        "lat": -34.37,
+        "lon": -55.45,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 92,
+        "basis": "around",
+        "padrones": 500
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 48,
+          "median": 82,
+          "max": 146
+        },
+        "slope_deg": {
+          "median": 2.1,
+          "p90": 4.8
+        },
+        "facing_pct": {
+          "flat": 47.3,
+          "north": 11,
+          "east": 11.7,
+          "south": 14.2,
+          "west": 15.8
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 5.1,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 5.1,
+        "ref": "12",
+        "name": "Ruta 12 Doctor Luis Alberto de Herrera",
+        "surface": "asphalt"
+      },
+      "minas_km": 19,
+      "montevideo_km": 90,
+      "carrasco_km": 74,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 19
+      },
+      "fire_station": {
+        "name": null,
+        "km": 19
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7182
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 86
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 11
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 8,
+        "with_flow": 8,
+        "median_m3_h": 2,
+        "min_m3_h": 0.4,
+        "max_m3_h": 5
+      }
+    },
+    "minas-80ha-g29205829": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 30,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 74,
+        "basis": "around",
+        "padrones": 7526
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 22,
+          "median": 169,
+          "max": 409
+        },
+        "slope_deg": {
+          "median": 4.1,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 24.8,
+          "north": 18.6,
+          "east": 18.3,
+          "south": 17.1,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "minas-21ha-g29267598": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 71,
+        "basis": "around",
+        "padrones": 1776
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 165,
+          "max": 387
+        },
+        "slope_deg": {
+          "median": 4.3,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 21.8,
+          "north": 21.5,
+          "east": 18.4,
+          "south": 15.5,
+          "west": 22.8
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "minas-60-9ha-g29431217": {
+      "location": {
+        "basis": "padron-area",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.52,
+        "lon": -55.26,
+        "radius_km": 0,
+        "section": 2,
+        "outline_ha": 71.4
+      },
+      "coneat": {
+        "index": 24,
+        "basis": "padron"
+      },
+      "terrain": {
+        "source": "ideuy2026mdt",
+        "elevation_m": {
+          "min": 227,
+          "median": 275,
+          "max": 323
+        },
+        "slope_deg": {
+          "median": 10.5,
+          "p90": 18.4
+        },
+        "facing_pct": {
+          "flat": 2.5,
+          "north": 6,
+          "east": 35.9,
+          "south": 27.1,
+          "west": 28.6
+        }
+      },
+      "streams": {
+        "inside_m": 4980,
+        "fall_m": 81.6,
+        "named": []
+      },
+      "road": {
+        "m": 559,
+        "category": "CAMINERÍA DEPARTAMENTAL",
+        "seen": "SE VE CALZADA",
+        "route": null,
+        "easement": false
+      },
+      "national_route": {
+        "km": 2.6,
+        "route": 60,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 2.6,
+        "ref": "60",
+        "name": "Ruta 60",
+        "surface": "asphalt"
+      },
+      "minas_km": 16,
+      "montevideo_km": 95,
+      "carrasco_km": 78,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 16
+      },
+      "fire_station": {
+        "name": null,
+        "km": 16
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7204
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 91
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 2,
+        "min_m3_h": 1.5,
+        "max_m3_h": 4
+      }
+    },
+    "minas-50ha-g29718680": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 71,
+        "basis": "around",
+        "padrones": 1776
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 165,
+          "max": 387
+        },
+        "slope_deg": {
+          "median": 4.3,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 21.8,
+          "north": 21.5,
+          "east": 18.4,
+          "south": 15.5,
+          "west": 22.8
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "villa-serrana-38-7ha-g30055137": {
+      "location": {
+        "basis": "place",
+        "near": "Villa Serrana",
+        "match_rejected": null,
+        "lat": -34.32,
+        "lon": -54.99,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 85,
+        "basis": "around",
+        "padrones": 124
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 162,
+          "median": 240,
+          "max": 383
+        },
+        "slope_deg": {
+          "median": 5.2,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 13.2,
+          "north": 29.5,
+          "east": 19.9,
+          "south": 12.5,
+          "west": 25
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 2.3,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": "Arquitecto Julio Villamajó",
+        "surface": "asphalt"
+      },
+      "minas_km": 24,
+      "montevideo_km": 128,
+      "carrasco_km": 111,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 22
+      },
+      "fire_station": {
+        "name": null,
+        "km": 24
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7195
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 124
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 0.4,
+        "min_m3_h": 0.2,
+        "max_m3_h": 30
+      }
+    },
+    "villa-serrana-80ha-g29570694": {
+      "location": {
+        "basis": "place",
+        "near": "Villa Serrana",
+        "match_rejected": null,
+        "lat": -34.32,
+        "lon": -54.99,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 85,
+        "basis": "around",
+        "padrones": 124
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 162,
+          "median": 240,
+          "max": 383
+        },
+        "slope_deg": {
+          "median": 5.2,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 13.2,
+          "north": 29.5,
+          "east": 19.9,
+          "south": 12.5,
+          "west": 25
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 2.3,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": "Arquitecto Julio Villamajó",
+        "surface": "asphalt"
+      },
+      "minas_km": 24,
+      "montevideo_km": 128,
+      "carrasco_km": 111,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 22
+      },
+      "fire_station": {
+        "name": null,
+        "km": 24
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7195
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 124
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 0.4,
+        "min_m3_h": 0.2,
+        "max_m3_h": 30
+      }
+    },
+    "minas-25-7ha-g29640200": {
+      "location": {
+        "basis": "padron-listed",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.42,
+        "lon": -55.11,
+        "radius_km": 0,
+        "section": 1,
+        "outline_ha": 26.3
+      },
+      "coneat": {
+        "index": 76,
+        "basis": "padron"
+      },
+      "terrain": {
+        "source": "ideuy2026mdt",
+        "elevation_m": {
+          "min": 158,
+          "median": 170,
+          "max": 198
+        },
+        "slope_deg": {
+          "median": 4.1,
+          "p90": 8
+        },
+        "facing_pct": {
+          "flat": 16,
+          "north": 28.1,
+          "east": 44,
+          "south": 4.1,
+          "west": 7.8
+        }
+      },
+      "streams": {
+        "inside_m": 2675,
+        "fall_m": 15.7,
+        "named": [
+          {
+            "name": "ARROYO CAMPANERO GRANDE",
+            "m": 234
+          }
+        ]
+      },
+      "road": {
+        "m": 0,
+        "category": "CAMINERÍA DEPARTAMENTAL",
+        "seen": "SE VE CALZADA",
+        "route": null,
+        "easement": false
+      },
+      "national_route": {
+        "km": 7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 4.7,
+        "ref": null,
+        "name": null,
+        "surface": "asphalt"
+      },
+      "minas_km": 13,
+      "montevideo_km": 113,
+      "carrasco_km": 96,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 12
+      },
+      "fire_station": {
+        "name": null,
+        "km": 14
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7200
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 109
+      },
+      "gauge": {
+        "station": 1210,
+        "name": "Ao. Del Sauce (Ruta 9 Vieja)",
+        "river": "Ao. Del Sauce",
+        "drainage_km2": 95,
+        "from_year": 2013,
+        "km": 36
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "aguas-blancas-73ha-g29676044": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 74,
+        "basis": "around",
+        "padrones": 2519
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 12,
+          "median": 104,
+          "max": 400
+        },
+        "slope_deg": {
+          "median": 3.3,
+          "p90": 11.8
+        },
+        "facing_pct": {
+          "flat": 30.4,
+          "north": 17.1,
+          "east": 15.1,
+          "south": 16,
+          "west": 21.4
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aguas-blancas-15ha-g29718668": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "minas-16ha-i194384613": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 20,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 72,
+        "basis": "around",
+        "padrones": 3103
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 57,
+          "median": 174,
+          "max": 395
+        },
+        "slope_deg": {
+          "median": 4.3,
+          "p90": 11.2
+        },
+        "facing_pct": {
+          "flat": 21.5,
+          "north": 20.6,
+          "east": 18.1,
+          "south": 16.9,
+          "west": 22.9
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "aguas-blancas-15ha-g29930550": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "la-coronilla-8ha-g3000001277": {
+      "location": {
+        "basis": "place",
+        "near": "La Coronilla",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -54.79,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 56,
+        "basis": "around",
+        "padrones": 220
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 126,
+          "median": 232,
+          "max": 358
+        },
+        "slope_deg": {
+          "median": 5.3,
+          "p90": 9.6
+        },
+        "facing_pct": {
+          "flat": 5.7,
+          "north": 22.2,
+          "east": 22.9,
+          "south": 16.2,
+          "west": 33
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.1,
+        "route": 39,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "39",
+        "name": "Ruta 39",
+        "surface": "asphalt"
+      },
+      "minas_km": 41,
+      "montevideo_km": 141,
+      "carrasco_km": 124,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 40
+      },
+      "fire_station": {
+        "name": null,
+        "km": 42
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7208
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 137
+      },
+      "gauge": {
+        "station": 761,
+        "name": "Paso de la Estiba",
+        "river": "Ao. De Rocha",
+        "drainage_km2": 436,
+        "from_year": 1998,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "penitente-52ha-g30057873": {
+      "location": {
+        "basis": "place",
+        "near": "Salto del Penitente",
+        "match_rejected": null,
+        "lat": -34.37,
+        "lon": -55.05,
+        "radius_km": 3,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 58,
+        "basis": "around",
+        "padrones": 61
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 159,
+          "median": 280,
+          "max": 367
+        },
+        "slope_deg": {
+          "median": 5.8,
+          "p90": 11.7
+        },
+        "facing_pct": {
+          "flat": 5.2,
+          "north": 32.4,
+          "east": 18.1,
+          "south": 18.1,
+          "west": 26.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 4.7,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": null,
+        "surface": "asphalt"
+      },
+      "minas_km": 17,
+      "montevideo_km": 120,
+      "carrasco_km": 103,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 16
+      },
+      "fire_station": {
+        "name": null,
+        "km": 18
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7197
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 116
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 39
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 6,
+        "min_m3_h": 6,
+        "max_m3_h": 6
+      }
+    },
+    "penitente-32ha-i194670706": {
+      "location": {
+        "basis": "place",
+        "near": "Salto del Penitente",
+        "match_rejected": null,
+        "lat": -34.37,
+        "lon": -55.05,
+        "radius_km": 3,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 58,
+        "basis": "around",
+        "padrones": 61
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 159,
+          "median": 280,
+          "max": 367
+        },
+        "slope_deg": {
+          "median": 5.8,
+          "p90": 11.7
+        },
+        "facing_pct": {
+          "flat": 5.2,
+          "north": 32.4,
+          "east": 18.1,
+          "south": 18.1,
+          "west": 26.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 4.7,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": null,
+        "surface": "asphalt"
+      },
+      "minas_km": 17,
+      "montevideo_km": 120,
+      "carrasco_km": 103,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 16
+      },
+      "fire_station": {
+        "name": null,
+        "km": 18
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7197
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 116
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 39
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 6,
+        "min_m3_h": 6,
+        "max_m3_h": 6
+      }
+    },
+    "penitente-62ha-i194676400": {
+      "location": {
+        "basis": "place",
+        "near": "Salto del Penitente",
+        "match_rejected": null,
+        "lat": -34.37,
+        "lon": -55.05,
+        "radius_km": 3,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 58,
+        "basis": "around",
+        "padrones": 61
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 159,
+          "median": 280,
+          "max": 367
+        },
+        "slope_deg": {
+          "median": 5.8,
+          "p90": 11.7
+        },
+        "facing_pct": {
+          "flat": 5.2,
+          "north": 32.4,
+          "east": 18.1,
+          "south": 18.1,
+          "west": 26.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 4.7,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": null,
+        "surface": "asphalt"
+      },
+      "minas_km": 17,
+      "montevideo_km": 120,
+      "carrasco_km": 103,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 16
+      },
+      "fire_station": {
+        "name": null,
+        "km": 18
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7197
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 116
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 39
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 6,
+        "min_m3_h": 6,
+        "max_m3_h": 6
+      }
+    },
+    "cerro-catedral-80ha-g30179659": {
+      "location": {
+        "basis": "place",
+        "near": "Cerro Catedral",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -54.67,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 41,
+        "basis": "around",
+        "padrones": 104
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 127,
+          "median": 343,
+          "max": 512
+        },
+        "slope_deg": {
+          "median": 7.2,
+          "p90": 14.9
+        },
+        "facing_pct": {
+          "flat": 3.8,
+          "north": 24.7,
+          "east": 23.7,
+          "south": 22.7,
+          "west": 25.1
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 10.9,
+        "route": 39,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 10.9,
+        "ref": "39",
+        "name": "Ruta 39",
+        "surface": "asphalt"
+      },
+      "minas_km": 52,
+      "montevideo_km": 150,
+      "carrasco_km": 133,
+      "hospital": {
+        "name": "Hospital de Rocha",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Cuartel de Bomberos",
+        "km": 33
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7213
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 147
+      },
+      "gauge": {
+        "station": 761,
+        "name": "Paso de la Estiba",
+        "river": "Ao. De Rocha",
+        "drainage_km2": 436,
+        "from_year": 1998,
+        "km": 32
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1,
+        "min_m3_h": 1,
+        "max_m3_h": 1
+      }
+    },
+    "aguas-blancas-15ha-i190216140": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aguas-blancas-14ha-i191068811": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aguas-blancas-16ha-i189546145": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aguas-blancas-16ha-i190588716": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aguas-blancas-15ha-i194351147": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aguas-blancas-15ha-i194351148": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aguas-blancas-23ha-i194628767": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aguas-blancas-15ha-i194629670": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aguas-blancas-20ha-i194624368": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "aguas-blancas-20ha-i189618899": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 702
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 32,
+          "median": 99,
+          "max": 381
+        },
+        "slope_deg": {
+          "median": 3.1,
+          "p90": 14.4
+        },
+        "facing_pct": {
+          "flat": 31,
+          "north": 17.6,
+          "east": 11.9,
+          "south": 18.4,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "villa-serrana-34ha-i194051781": {
+      "location": {
+        "basis": "padron-listed",
+        "near": "Villa Serrana",
+        "match_rejected": null,
+        "lat": -34.42,
+        "lon": -54.89,
+        "radius_km": 0,
+        "section": 7,
+        "outline_ha": 45.2
+      },
+      "coneat": {
+        "index": 30,
+        "basis": "padron"
+      },
+      "terrain": {
+        "source": "ideuy2026mdt",
+        "elevation_m": {
+          "min": 264,
+          "median": 301,
+          "max": 338
+        },
+        "slope_deg": {
+          "median": 9.2,
+          "p90": 15.5
+        },
+        "facing_pct": {
+          "flat": 1.4,
+          "north": 1,
+          "east": 15.2,
+          "south": 29.4,
+          "west": 53
+        }
+      },
+      "streams": {
+        "inside_m": 5085,
+        "fall_m": 63.2,
+        "named": []
+      },
+      "road": {
+        "m": 0,
+        "category": "CAMINERÍA DEPARTAMENTAL",
+        "seen": "SE VE HUELLA",
+        "route": null,
+        "easement": false
+      },
+      "national_route": {
+        "km": 6,
+        "route": 39,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 6,
+        "ref": "39",
+        "name": "Ruta 39",
+        "surface": "asphalt"
+      },
+      "minas_km": 32,
+      "montevideo_km": 130,
+      "carrasco_km": 113,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 31
+      },
+      "fire_station": {
+        "name": null,
+        "km": 33
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7209
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 126
+      },
+      "gauge": {
+        "station": 1740,
+        "name": "Maldonado Pte. R-9",
+        "river": "Ao. Maldonado",
+        "drainage_km2": 364,
+        "from_year": 2011,
+        "km": 36
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "la-coronilla-96ha-i190938698": {
+      "location": {
+        "basis": "place",
+        "near": "La Coronilla",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -54.79,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 56,
+        "basis": "around",
+        "padrones": 220
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 126,
+          "median": 232,
+          "max": 358
+        },
+        "slope_deg": {
+          "median": 5.3,
+          "p90": 9.6
+        },
+        "facing_pct": {
+          "flat": 5.7,
+          "north": 22.2,
+          "east": 22.9,
+          "south": 16.2,
+          "west": 33
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.1,
+        "route": 39,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "39",
+        "name": "Ruta 39",
+        "surface": "asphalt"
+      },
+      "minas_km": 41,
+      "montevideo_km": 141,
+      "carrasco_km": 124,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 40
+      },
+      "fire_station": {
+        "name": null,
+        "km": 42
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7208
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 137
+      },
+      "gauge": {
+        "station": 761,
+        "name": "Paso de la Estiba",
+        "river": "Ao. De Rocha",
+        "drainage_km2": 436,
+        "from_year": 1998,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "aigua-45ha-i192163121": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 65,
+        "basis": "around",
+        "padrones": 1512
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 67,
+          "median": 137,
+          "max": 426
+        },
+        "slope_deg": {
+          "median": 4.6,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 19.9,
+          "north": 21.7,
+          "east": 21.1,
+          "south": 14.7,
+          "west": 22.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "aigua-8ha-i193699166": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 20,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 66,
+        "basis": "around",
+        "padrones": 2551
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 60,
+          "median": 157,
+          "max": 472
+        },
+        "slope_deg": {
+          "median": 4.8,
+          "p90": 11
+        },
+        "facing_pct": {
+          "flat": 19.6,
+          "north": 21.8,
+          "east": 21.5,
+          "south": 15.7,
+          "west": 21.5
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "aigua-12ha-i193853960": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 20,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 66,
+        "basis": "around",
+        "padrones": 2551
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 60,
+          "median": 157,
+          "max": 472
+        },
+        "slope_deg": {
+          "median": 4.8,
+          "p90": 11
+        },
+        "facing_pct": {
+          "flat": 19.6,
+          "north": 21.8,
+          "east": 21.5,
+          "south": 15.7,
+          "west": 21.5
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "cerro-catedral-12-6ha-i193675483": {
+      "location": {
+        "basis": "place",
+        "near": "Cerro Catedral",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -54.67,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 41,
+        "basis": "around",
+        "padrones": 104
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 127,
+          "median": 343,
+          "max": 512
+        },
+        "slope_deg": {
+          "median": 7.2,
+          "p90": 14.9
+        },
+        "facing_pct": {
+          "flat": 3.8,
+          "north": 24.7,
+          "east": 23.7,
+          "south": 22.7,
+          "west": 25.1
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 10.9,
+        "route": 39,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 10.9,
+        "ref": "39",
+        "name": "Ruta 39",
+        "surface": "asphalt"
+      },
+      "minas_km": 52,
+      "montevideo_km": 150,
+      "carrasco_km": 133,
+      "hospital": {
+        "name": "Hospital de Rocha",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Cuartel de Bomberos",
+        "km": 33
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7213
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 147
+      },
+      "gauge": {
+        "station": 761,
+        "name": "Paso de la Estiba",
+        "river": "Ao. De Rocha",
+        "drainage_km2": 436,
+        "from_year": 1998,
+        "km": 32
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1,
+        "min_m3_h": 1,
+        "max_m3_h": 1
+      }
+    },
+    "aigua-60ha-i190509129": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 65,
+        "basis": "around",
+        "padrones": 1512
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 67,
+          "median": 137,
+          "max": 426
+        },
+        "slope_deg": {
+          "median": 4.6,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 19.9,
+          "north": 21.7,
+          "east": 21.1,
+          "south": 14.7,
+          "west": 22.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "paraje-alferez-60ha-i193367083": {
+      "location": {
+        "basis": "place",
+        "near": "Paraje Alférez",
+        "match_rejected": null,
+        "lat": -34.33,
+        "lon": -54.49,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 68,
+        "basis": "around",
+        "padrones": 181
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 83,
+          "median": 162,
+          "max": 281
+        },
+        "slope_deg": {
+          "median": 6.5,
+          "p90": 13.2
+        },
+        "facing_pct": {
+          "flat": 6.8,
+          "north": 24.1,
+          "east": 25.1,
+          "south": 15.5,
+          "west": 28.5
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 18.3,
+        "route": 15,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 11.5,
+        "ref": "109",
+        "name": "Ruta 109",
+        "surface": "asphalt"
+      },
+      "minas_km": 69,
+      "montevideo_km": 168,
+      "carrasco_km": 151,
+      "hospital": {
+        "name": "Hospital de Rocha",
+        "km": 21
+      },
+      "fire_station": {
+        "name": "Cuartel de Bomberos",
+        "km": 22
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7215
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 164
+      },
+      "gauge": {
+        "station": 761,
+        "name": "Paso de la Estiba",
+        "river": "Ao. De Rocha",
+        "drainage_km2": 436,
+        "from_year": 1998,
+        "km": 21
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.2,
+        "min_m3_h": 1.2,
+        "max_m3_h": 1.2
+      }
+    },
+    "la-coronilla-61ha-i193843753": {
+      "location": {
+        "basis": "place",
+        "near": "La Coronilla",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -54.79,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 56,
+        "basis": "around",
+        "padrones": 220
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 126,
+          "median": 232,
+          "max": 358
+        },
+        "slope_deg": {
+          "median": 5.3,
+          "p90": 9.6
+        },
+        "facing_pct": {
+          "flat": 5.7,
+          "north": 22.2,
+          "east": 22.9,
+          "south": 16.2,
+          "west": 33
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.1,
+        "route": 39,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "39",
+        "name": "Ruta 39",
+        "surface": "asphalt"
+      },
+      "minas_km": 41,
+      "montevideo_km": 141,
+      "carrasco_km": 124,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 40
+      },
+      "fire_station": {
+        "name": null,
+        "km": 42
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7208
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 137
+      },
+      "gauge": {
+        "station": 761,
+        "name": "Paso de la Estiba",
+        "river": "Ao. De Rocha",
+        "drainage_km2": 436,
+        "from_year": 1998,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "aigua-68ha-i192368151": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 20,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 66,
+        "basis": "around",
+        "padrones": 2551
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 60,
+          "median": 157,
+          "max": 472
+        },
+        "slope_deg": {
+          "median": 4.8,
+          "p90": 11
+        },
+        "facing_pct": {
+          "flat": 19.6,
+          "north": 21.8,
+          "east": 21.5,
+          "south": 15.7,
+          "west": 21.5
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "aigua-14ha-i193864004": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 83,
+        "basis": "around",
+        "padrones": 526
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 73,
+          "median": 115,
+          "max": 278
+        },
+        "slope_deg": {
+          "median": 3.5,
+          "p90": 9.4
+        },
+        "facing_pct": {
+          "flat": 26.6,
+          "north": 19.2,
+          "east": 21.8,
+          "south": 14,
+          "west": 18.5
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "minas-12ha-i193619606": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 12,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 1255
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 161,
+          "max": 368
+        },
+        "slope_deg": {
+          "median": 4.2,
+          "p90": 11.3
+        },
+        "facing_pct": {
+          "flat": 21.9,
+          "north": 22.3,
+          "east": 19,
+          "south": 15.1,
+          "west": 21.7
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "aigua-20ha-i192570323": {
+      "location": {
+        "basis": "place",
+        "near": "Aiguá",
+        "match_rejected": null,
+        "lat": -34.2,
+        "lon": -54.77,
+        "radius_km": 10,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 77,
+        "basis": "around",
+        "padrones": 717
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 70,
+          "median": 120,
+          "max": 311
+        },
+        "slope_deg": {
+          "median": 3.9,
+          "p90": 9.8
+        },
+        "facing_pct": {
+          "flat": 24.5,
+          "north": 19.7,
+          "east": 21.8,
+          "south": 13.7,
+          "west": 20.3
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 13,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": "109",
+        "name": "General Artigas",
+        "surface": "asphalt"
+      },
+      "minas_km": 47,
+      "montevideo_km": 152,
+      "carrasco_km": 135,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 46
+      },
+      "fire_station": {
+        "name": null,
+        "km": 48
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 148
+      },
+      "gauge": {
+        "station": 140,
+        "name": "Picada de Corbo",
+        "river": "Río Cebollatí",
+        "drainage_km2": 2898,
+        "from_year": 1936,
+        "km": 41
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "minas-147ha-i194548707": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 29,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 74,
+        "basis": "around",
+        "padrones": 7052
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 26,
+          "median": 172,
+          "max": 409
+        },
+        "slope_deg": {
+          "median": 4.1,
+          "p90": 10.6
+        },
+        "facing_pct": {
+          "flat": 24.4,
+          "north": 18.7,
+          "east": 18.1,
+          "south": 17.2,
+          "west": 21.5
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "solis-de-mataojo-32ha-i194351016": {
+      "location": {
+        "basis": "place",
+        "near": "Solís de Mataojo",
+        "match_rejected": null,
+        "lat": -34.6,
+        "lon": -55.47,
+        "radius_km": 10,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 86,
+        "basis": "around",
+        "padrones": 1548
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 3,
+          "median": 47,
+          "max": 238
+        },
+        "slope_deg": {
+          "median": 2,
+          "p90": 4.2
+        },
+        "facing_pct": {
+          "flat": 49,
+          "north": 11.8,
+          "east": 11.9,
+          "south": 13.1,
+          "west": 14.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "8",
+        "name": "Eduardo Fabini",
+        "surface": "asphalt"
+      },
+      "minas_km": 32,
+      "montevideo_km": 74,
+      "carrasco_km": 57,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 21
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7204
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 71
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "aguas-blancas-32-5ha-i192676289": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 3,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 85,
+        "basis": "around",
+        "padrones": 191
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 57,
+          "median": 89,
+          "max": 251
+        },
+        "slope_deg": {
+          "median": 1.9,
+          "p90": 5.2
+        },
+        "facing_pct": {
+          "flat": 53.9,
+          "north": 13.7,
+          "east": 3.9,
+          "south": 11.7,
+          "west": 16.8
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "villa-serrana-153ha-i193853980": {
+      "location": {
+        "basis": "place",
+        "near": "Villa Serrana",
+        "match_rejected": null,
+        "lat": -34.32,
+        "lon": -54.99,
+        "radius_km": 10,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 85,
+        "basis": "around",
+        "padrones": 483
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 142,
+          "median": 226,
+          "max": 402
+        },
+        "slope_deg": {
+          "median": 4.7,
+          "p90": 10.2
+        },
+        "facing_pct": {
+          "flat": 16.5,
+          "north": 25,
+          "east": 20.9,
+          "south": 16.7,
+          "west": 20.9
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 2.3,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": "Arquitecto Julio Villamajó",
+        "surface": "asphalt"
+      },
+      "minas_km": 24,
+      "montevideo_km": 128,
+      "carrasco_km": 111,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 22
+      },
+      "fire_station": {
+        "name": null,
+        "km": 24
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7195
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 124
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 0.4,
+        "min_m3_h": 0.2,
+        "max_m3_h": 30
+      }
+    },
+    "solis-de-mataojo-38ha-i191091764": {
+      "location": {
+        "basis": "place",
+        "near": "Solís de Mataojo",
+        "match_rejected": null,
+        "lat": -34.6,
+        "lon": -55.47,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 83,
+        "basis": "around",
+        "padrones": 3135
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 1,
+          "median": 57,
+          "max": 469
+        },
+        "slope_deg": {
+          "median": 2.3,
+          "p90": 7.6
+        },
+        "facing_pct": {
+          "flat": 42.3,
+          "north": 13.9,
+          "east": 13.1,
+          "south": 14.7,
+          "west": 16
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "8",
+        "name": "Eduardo Fabini",
+        "surface": "asphalt"
+      },
+      "minas_km": 32,
+      "montevideo_km": 74,
+      "carrasco_km": 57,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 21
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7204
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 71
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "solis-de-mataojo-35ha-i194262296": {
+      "location": {
+        "basis": "place",
+        "near": "Solís de Mataojo",
+        "match_rejected": null,
+        "lat": -34.6,
+        "lon": -55.47,
+        "radius_km": 10,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 86,
+        "basis": "around",
+        "padrones": 1548
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 3,
+          "median": 47,
+          "max": 238
+        },
+        "slope_deg": {
+          "median": 2,
+          "p90": 4.2
+        },
+        "facing_pct": {
+          "flat": 49,
+          "north": 11.8,
+          "east": 11.9,
+          "south": 13.1,
+          "west": 14.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "8",
+        "name": "Eduardo Fabini",
+        "surface": "asphalt"
+      },
+      "minas_km": 32,
+      "montevideo_km": 74,
+      "carrasco_km": 57,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 21
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7204
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 71
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "villa-serrana-116ha-i190939145": {
+      "location": {
+        "basis": "place",
+        "near": "Villa Serrana",
+        "match_rejected": null,
+        "lat": -34.32,
+        "lon": -54.99,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 85,
+        "basis": "around",
+        "padrones": 124
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 162,
+          "median": 240,
+          "max": 383
+        },
+        "slope_deg": {
+          "median": 5.2,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 13.2,
+          "north": 29.5,
+          "east": 19.9,
+          "south": 12.5,
+          "west": 25
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 2.3,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": "Arquitecto Julio Villamajó",
+        "surface": "asphalt"
+      },
+      "minas_km": 24,
+      "montevideo_km": 128,
+      "carrasco_km": 111,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 22
+      },
+      "fire_station": {
+        "name": null,
+        "km": 24
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7195
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 124
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 0.4,
+        "min_m3_h": 0.2,
+        "max_m3_h": 30
+      }
+    },
+    "villa-serrana-32ha-i193162486": {
+      "location": {
+        "basis": "place",
+        "near": "Villa Serrana",
+        "match_rejected": null,
+        "lat": -34.32,
+        "lon": -54.99,
+        "radius_km": 3,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 76,
+        "basis": "around",
+        "padrones": 46
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 171,
+          "median": 253,
+          "max": 368
+        },
+        "slope_deg": {
+          "median": 6,
+          "p90": 11.5
+        },
+        "facing_pct": {
+          "flat": 7.1,
+          "north": 33.4,
+          "east": 19.6,
+          "south": 13.1,
+          "west": 26.7
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 2.3,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": "Arquitecto Julio Villamajó",
+        "surface": "asphalt"
+      },
+      "minas_km": 24,
+      "montevideo_km": 128,
+      "carrasco_km": 111,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 22
+      },
+      "fire_station": {
+        "name": null,
+        "km": 24
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7195
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 124
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 0.4,
+        "min_m3_h": 0.2,
+        "max_m3_h": 30
+      }
+    },
+    "san-francisco-de-las-sierras-167ha-i193496825": {
+      "location": {
+        "basis": "place",
+        "near": "San Francisco de las Sierras",
+        "match_rejected": null,
+        "lat": -34.42,
+        "lon": -55.2,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 53,
+        "basis": "around",
+        "padrones": 173
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 116,
+          "median": 186,
+          "max": 368
+        },
+        "slope_deg": {
+          "median": 5.7,
+          "p90": 12.8
+        },
+        "facing_pct": {
+          "flat": 9.3,
+          "north": 26.7,
+          "east": 22.7,
+          "south": 16.6,
+          "west": 24.7
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1.9,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 1.9,
+        "ref": "12",
+        "name": "Ruta 12 Doctor Luis Alberto de Herrera",
+        "surface": "asphalt"
+      },
+      "minas_km": 6,
+      "montevideo_km": 106,
+      "carrasco_km": 89,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 6
+      },
+      "fire_station": {
+        "name": null,
+        "km": 6
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7196
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 102
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 16,
+        "with_flow": 16,
+        "median_m3_h": 2.8,
+        "min_m3_h": 0.4,
+        "max_m3_h": 11
+      }
+    },
+    "minas-15-5ha-i194345294": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 65,
+        "basis": "around",
+        "padrones": 68
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 145,
+          "max": 326
+        },
+        "slope_deg": {
+          "median": 3.5,
+          "p90": 9.6
+        },
+        "facing_pct": {
+          "flat": 25,
+          "north": 21.4,
+          "east": 21.7,
+          "south": 13.1,
+          "west": 18.9
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "pueblo-eden-95-2ha-i193038700": {
+      "location": {
+        "basis": "place",
+        "near": "Pueblo Edén",
+        "match_rejected": "the one padrón with this area lies 17 km from Pueblo Edén",
+        "lat": -34.63,
+        "lon": -55.06,
+        "radius_km": 10,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 67,
+        "basis": "around",
+        "padrones": 1176
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 25,
+          "median": 106,
+          "max": 347
+        },
+        "slope_deg": {
+          "median": 4.9,
+          "p90": 10.1
+        },
+        "facing_pct": {
+          "flat": 14.3,
+          "north": 17.7,
+          "east": 24.4,
+          "south": 20.7,
+          "west": 22.9
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.5,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.5,
+        "ref": "12",
+        "name": "Ruta 12 Doctor Luis Alberto de Herrera",
+        "surface": "paved"
+      },
+      "minas_km": 33,
+      "montevideo_km": 108,
+      "carrasco_km": 91,
+      "hospital": {
+        "name": "Hospital de San Carlos",
+        "km": 22
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 22
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7223
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 105
+      },
+      "gauge": {
+        "station": 1210,
+        "name": "Ao. Del Sauce (Ruta 9 Vieja)",
+        "river": "Ao. Del Sauce",
+        "drainage_km2": 95,
+        "from_year": 2013,
+        "km": 12
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 1,
+        "with_flow": 1,
+        "median_m3_h": 1.5,
+        "min_m3_h": 1.5,
+        "max_m3_h": 1.5
+      }
+    },
+    "solis-de-mataojo-173ha-i194313874": {
+      "location": {
+        "basis": "place",
+        "near": "Solís de Mataojo",
+        "match_rejected": null,
+        "lat": -34.6,
+        "lon": -55.47,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 83,
+        "basis": "around",
+        "padrones": 3135
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 1,
+          "median": 57,
+          "max": 469
+        },
+        "slope_deg": {
+          "median": 2.3,
+          "p90": 7.6
+        },
+        "facing_pct": {
+          "flat": 42.3,
+          "north": 13.9,
+          "east": 13.1,
+          "south": 14.7,
+          "west": 16
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "8",
+        "name": "Eduardo Fabini",
+        "surface": "asphalt"
+      },
+      "minas_km": 32,
+      "montevideo_km": 74,
+      "carrasco_km": 57,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 21
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7204
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 71
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "minas-16ha-i193952251": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 71,
+        "basis": "around",
+        "padrones": 1776
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 165,
+          "max": 387
+        },
+        "slope_deg": {
+          "median": 4.3,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 21.8,
+          "north": 21.5,
+          "east": 18.4,
+          "south": 15.5,
+          "west": 22.8
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "minas-20-7ha-i193039645": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 30,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 74,
+        "basis": "around",
+        "padrones": 7526
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 22,
+          "median": 169,
+          "max": 409
+        },
+        "slope_deg": {
+          "median": 4.1,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 24.8,
+          "north": 18.6,
+          "east": 18.3,
+          "south": 17.1,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "parque-salus-64ha-i190603547": {
+      "location": {
+        "basis": "place",
+        "near": "Parque Salus",
+        "match_rejected": null,
+        "lat": -34.42,
+        "lon": -55.32,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 50,
+        "basis": "around",
+        "padrones": 165
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 84,
+          "median": 188,
+          "max": 358
+        },
+        "slope_deg": {
+          "median": 5.9,
+          "p90": 14.1
+        },
+        "facing_pct": {
+          "flat": 10,
+          "north": 26.4,
+          "east": 21.3,
+          "south": 14.5,
+          "west": 27.8
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 3.1,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 4.7,
+        "ref": null,
+        "name": "Camino al Verdún",
+        "surface": "concrete"
+      },
+      "minas_km": 9,
+      "montevideo_km": 96,
+      "carrasco_km": 79,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 8
+      },
+      "fire_station": {
+        "name": null,
+        "km": 8
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7192
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 92
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 21
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 6,
+        "min_m3_h": 0.5,
+        "max_m3_h": 22
+      }
+    },
+    "minas-91ha-i193956862": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 30,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 74,
+        "basis": "around",
+        "padrones": 7526
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 22,
+          "median": 169,
+          "max": 409
+        },
+        "slope_deg": {
+          "median": 4.1,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 24.8,
+          "north": 18.6,
+          "east": 18.3,
+          "south": 17.1,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "minas-23ha-i194568176": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 9,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 67,
+        "basis": "around",
+        "padrones": 688
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 155,
+          "max": 368
+        },
+        "slope_deg": {
+          "median": 3.9,
+          "p90": 11.1
+        },
+        "facing_pct": {
+          "flat": 21.9,
+          "north": 21.4,
+          "east": 20.2,
+          "south": 14.8,
+          "west": 21.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "solis-de-mataojo-22-5ha-i193956736": {
+      "location": {
+        "basis": "place",
+        "near": "Solís de Mataojo",
+        "match_rejected": null,
+        "lat": -34.6,
+        "lon": -55.47,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 88,
+        "basis": "around",
+        "padrones": 523
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 10,
+          "median": 37,
+          "max": 72
+        },
+        "slope_deg": {
+          "median": 2,
+          "p90": 4.1
+        },
+        "facing_pct": {
+          "flat": 50.4,
+          "north": 10.7,
+          "east": 12.7,
+          "south": 12.6,
+          "west": 13.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "8",
+        "name": "Eduardo Fabini",
+        "surface": "asphalt"
+      },
+      "minas_km": 32,
+      "montevideo_km": 74,
+      "carrasco_km": 57,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 21
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7204
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 71
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "solis-de-mataojo-103ha-i193539916": {
+      "location": {
+        "basis": "place",
+        "near": "Solís de Mataojo",
+        "match_rejected": null,
+        "lat": -34.6,
+        "lon": -55.47,
+        "radius_km": 10,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 86,
+        "basis": "around",
+        "padrones": 1548
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 3,
+          "median": 47,
+          "max": 238
+        },
+        "slope_deg": {
+          "median": 2,
+          "p90": 4.2
+        },
+        "facing_pct": {
+          "flat": 49,
+          "north": 11.8,
+          "east": 11.9,
+          "south": 13.1,
+          "west": 14.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "8",
+        "name": "Eduardo Fabini",
+        "surface": "asphalt"
+      },
+      "minas_km": 32,
+      "montevideo_km": 74,
+      "carrasco_km": 57,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 21
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7204
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 71
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "minas-24ha-i186586928": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 15,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 71,
+        "basis": "around",
+        "padrones": 1776
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 165,
+          "max": 387
+        },
+        "slope_deg": {
+          "median": 4.3,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 21.8,
+          "north": 21.5,
+          "east": 18.4,
+          "south": 15.5,
+          "west": 22.8
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "villa-serrana-55ha-i193853735": {
+      "location": {
+        "basis": "place",
+        "near": "Villa Serrana",
+        "match_rejected": null,
+        "lat": -34.32,
+        "lon": -54.99,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 85,
+        "basis": "around",
+        "padrones": 124
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 162,
+          "median": 240,
+          "max": 383
+        },
+        "slope_deg": {
+          "median": 5.2,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 13.2,
+          "north": 29.5,
+          "east": 19.9,
+          "south": 12.5,
+          "west": 25
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 2.3,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": "Arquitecto Julio Villamajó",
+        "surface": "asphalt"
+      },
+      "minas_km": 24,
+      "montevideo_km": 128,
+      "carrasco_km": 111,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 22
+      },
+      "fire_station": {
+        "name": null,
+        "km": 24
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7195
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 124
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 0.4,
+        "min_m3_h": 0.2,
+        "max_m3_h": 30
+      }
+    },
+    "minas-10ha-i193105811": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 12,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 70,
+        "basis": "around",
+        "padrones": 1255
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 161,
+          "max": 368
+        },
+        "slope_deg": {
+          "median": 4.2,
+          "p90": 11.3
+        },
+        "facing_pct": {
+          "flat": 21.9,
+          "north": 22.3,
+          "east": 19,
+          "south": 15.1,
+          "west": 21.7
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "minas-14ha-i194057476": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 30,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 74,
+        "basis": "around",
+        "padrones": 7526
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 22,
+          "median": 169,
+          "max": 409
+        },
+        "slope_deg": {
+          "median": 4.1,
+          "p90": 10.5
+        },
+        "facing_pct": {
+          "flat": 24.8,
+          "north": 18.6,
+          "east": 18.3,
+          "south": 17.1,
+          "west": 21.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "montes-15-7ha-i193815391": {
+      "location": {
+        "basis": "padron-area",
+        "near": "Montes",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.5,
+        "radius_km": 0,
+        "section": 2,
+        "outline_ha": 14.7
+      },
+      "coneat": {
+        "index": 62,
+        "basis": "padron"
+      },
+      "terrain": {
+        "source": "ideuy2026mdt",
+        "elevation_m": {
+          "min": 26,
+          "median": 30,
+          "max": 47
+        },
+        "slope_deg": {
+          "median": 2.1,
+          "p90": 6.3
+        },
+        "facing_pct": {
+          "flat": 48.3,
+          "north": 2.5,
+          "east": 4.1,
+          "south": 15.1,
+          "west": 30
+        }
+      },
+      "streams": {
+        "inside_m": 1185,
+        "fall_m": 16.4,
+        "named": [
+          {
+            "name": "ARROYO DE LOS CHANCHOS",
+            "m": 0
+          }
+        ]
+      },
+      "road": {
+        "m": 262,
+        "category": "CAMINERÍA DEPARTAMENTAL",
+        "seen": "SE VE CALZADA",
+        "route": null,
+        "easement": false
+      },
+      "national_route": {
+        "km": 4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 4.4,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 29,
+      "montevideo_km": 77,
+      "carrasco_km": 59,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 28
+      },
+      "fire_station": {
+        "name": null,
+        "km": 28
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7194
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 72
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 2,
+        "with_flow": 2,
+        "median_m3_h": 2.2,
+        "min_m3_h": 2,
+        "max_m3_h": 2.3
+      }
+    },
+    "villa-serrana-56ha-i194628296": {
+      "location": {
+        "basis": "place",
+        "near": "Villa Serrana",
+        "match_rejected": null,
+        "lat": -34.32,
+        "lon": -54.99,
+        "radius_km": 8,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 90,
+        "basis": "around",
+        "padrones": 298
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 142,
+          "median": 237,
+          "max": 402
+        },
+        "slope_deg": {
+          "median": 4.7,
+          "p90": 10.4
+        },
+        "facing_pct": {
+          "flat": 16.6,
+          "north": 26,
+          "east": 18.5,
+          "south": 17.4,
+          "west": 21.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 2.3,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": "Arquitecto Julio Villamajó",
+        "surface": "asphalt"
+      },
+      "minas_km": 24,
+      "montevideo_km": 128,
+      "carrasco_km": 111,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 22
+      },
+      "fire_station": {
+        "name": null,
+        "km": 24
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7195
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 124
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 0.4,
+        "min_m3_h": 0.2,
+        "max_m3_h": 30
+      }
+    },
+    "aguas-blancas-173ha-i194106258": {
+      "location": {
+        "basis": "place",
+        "near": "Aguas Blancas",
+        "match_rejected": null,
+        "lat": -34.51,
+        "lon": -55.39,
+        "radius_km": 5,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 82,
+        "basis": "around",
+        "padrones": 323
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 45,
+          "median": 91,
+          "max": 362
+        },
+        "slope_deg": {
+          "median": 2.4,
+          "p90": 11.4
+        },
+        "facing_pct": {
+          "flat": 40.5,
+          "north": 15.6,
+          "east": 6.8,
+          "south": 16.6,
+          "west": 20.6
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 6.4,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "81",
+        "name": "Ruta 81",
+        "surface": "asphalt"
+      },
+      "minas_km": 20,
+      "montevideo_km": 86,
+      "carrasco_km": 69,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 20
+      },
+      "fire_station": {
+        "name": null,
+        "km": 20
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7199
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 82
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 28
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 3.6,
+        "min_m3_h": 3.6,
+        "max_m3_h": 6
+      }
+    },
+    "minas-14-8ha-i190370199": {
+      "location": {
+        "basis": "place",
+        "near": "Minas",
+        "match_rejected": null,
+        "lat": -34.38,
+        "lon": -55.24,
+        "radius_km": 10,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 67,
+        "basis": "around",
+        "padrones": 865
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 68,
+          "median": 157,
+          "max": 368
+        },
+        "slope_deg": {
+          "median": 4.1,
+          "p90": 11.1
+        },
+        "facing_pct": {
+          "flat": 21.2,
+          "north": 22.1,
+          "east": 20.2,
+          "south": 15.1,
+          "west": 21.3
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 0.7,
+        "route": 12,
+        "category": "RUTA SECUNDARIA"
+      },
+      "paved": {
+        "km": 0.2,
+        "ref": "12",
+        "name": "Lavalleja",
+        "surface": "concrete"
+      },
+      "minas_km": 0,
+      "montevideo_km": 105,
+      "carrasco_km": 88,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 1
+      },
+      "fire_station": {
+        "name": null,
+        "km": 1
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7191
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 101
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 23
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 17,
+        "with_flow": 17,
+        "median_m3_h": 4,
+        "min_m3_h": 2,
+        "max_m3_h": 20
+      }
+    },
+    "solis-de-mataojo-37-9ha-i190979368": {
+      "location": {
+        "basis": "place",
+        "near": "Solís de Mataojo",
+        "match_rejected": null,
+        "lat": -34.6,
+        "lon": -55.47,
+        "radius_km": 10,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 86,
+        "basis": "around",
+        "padrones": 1548
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 3,
+          "median": 47,
+          "max": 238
+        },
+        "slope_deg": {
+          "median": 2,
+          "p90": 4.2
+        },
+        "facing_pct": {
+          "flat": 49,
+          "north": 11.8,
+          "east": 11.9,
+          "south": 13.1,
+          "west": 14.2
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 1,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0,
+        "ref": "8",
+        "name": "Eduardo Fabini",
+        "surface": "asphalt"
+      },
+      "minas_km": 32,
+      "montevideo_km": 74,
+      "carrasco_km": 57,
+      "hospital": {
+        "name": "Sanatorio CAMDEL",
+        "km": 32
+      },
+      "fire_station": {
+        "name": "Bomberos",
+        "km": 21
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7204
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 71
+      },
+      "gauge": {
+        "station": 710,
+        "name": "Pan de Azucar Pte. R-9",
+        "river": "Ao. Pan De Azúcar",
+        "drainage_km2": 318,
+        "from_year": 1956,
+        "km": 29
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 0,
+        "with_flow": 0,
+        "median_m3_h": null,
+        "min_m3_h": null,
+        "max_m3_h": null
+      }
+    },
+    "villa-serrana-8ha-i190545595": {
+      "location": {
+        "basis": "place",
+        "near": "Villa Serrana",
+        "match_rejected": null,
+        "lat": -34.32,
+        "lon": -54.99,
+        "radius_km": 3,
+        "section": null,
+        "outline_ha": null
+      },
+      "coneat": {
+        "index": 76,
+        "basis": "around",
+        "padrones": 46
+      },
+      "terrain": {
+        "source": "copernicus2026glo30",
+        "elevation_m": {
+          "min": 171,
+          "median": 253,
+          "max": 368
+        },
+        "slope_deg": {
+          "median": 6,
+          "p90": 11.5
+        },
+        "facing_pct": {
+          "flat": 7.1,
+          "north": 33.4,
+          "east": 19.6,
+          "south": 13.1,
+          "west": 26.7
+        }
+      },
+      "streams": null,
+      "road": null,
+      "national_route": {
+        "km": 2.3,
+        "route": 8,
+        "category": "CORREDOR INTERNACIONAL"
+      },
+      "paved": {
+        "km": 0.1,
+        "ref": null,
+        "name": "Arquitecto Julio Villamajó",
+        "surface": "asphalt"
+      },
+      "minas_km": 24,
+      "montevideo_km": 128,
+      "carrasco_km": 111,
+      "hospital": {
+        "name": "Hospital Vidal y Fuentes",
+        "km": 22
+      },
+      "fire_station": {
+        "name": null,
+        "km": 24
+      },
+      "target": {
+        "name": "Miami (city)",
+        "tier": 2,
+        "km": 7195
+      },
+      "nearest_listed": {
+        "name": "Montevideo (city)",
+        "tier": 3,
+        "km": 124
+      },
+      "gauge": {
+        "station": 1170,
+        "name": "Paso Roldán",
+        "river": "Río Santa Lucía",
+        "drainage_km2": 1078,
+        "from_year": 1969,
+        "km": 43
+      },
+      "wells": {
+        "within_km": 5,
+        "wells": 3,
+        "with_flow": 3,
+        "median_m3_h": 0.4,
+        "min_m3_h": 0.2,
+        "max_m3_h": 30
+      }
+    }
+  }
+}

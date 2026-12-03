@@ -1,0 +1,6013 @@
+{
+  "kind": "research",
+  "region": "uy-sierras",
+  "as_of": "2026-12-03",
+  "note": "Farms for sale in the primary region, read in full from the two listing sites curl can read (MercadoLibre answers with a captcha) on the date given. Listings change by the week. Areas, prices and claims are the listings' own; where they are measured is scripts/geo-parcel-candidates.ts, and how they stand against the plan is scripts/build-parcel-checks.ts. No seller's or agent's name, phone or address is recorded.",
+  "search": {
+    "text": "Every farm and chacra listed for sale in Lavalleja and around Aiguá on Gallito and InfoCasas was read in full on 3 December 2026: around Solís de Mataojo and Estación Solís, Minas, Villa Serrana, Aiguá, Ruta 12 near Minas and the valleys between. MercadoLibre could not be read.",
+    "sources": [
+      "gallito2026camposlavallejadec",
+      "gallito2026camposaiguadec",
+      "infocasas2026chacraslavalleja",
+      "infocasas2026chacrasaigua"
+    ]
+  },
+  "counts": {
+    "gallito": 95,
+    "infocasas": 224,
+    "candidates": 95,
+    "copies": 36,
+    "set_aside": {
+      "larger than 177 ha": 38,
+      "smaller than 7.3 ha": 90,
+      "no area stated": 14,
+      "removed": 2,
+      "duplicate": 29,
+      "outside the search areas": 12,
+      "no price stated": 3
+    }
+  },
+  "candidates": [
+    {
+      "id": "carape-98-3ha-g22908286",
+      "name": "98.3 ha, Carapé, Maldonado",
+      "place": "Carapé, Maldonado (Sierras de Carapé, south of Aiguá)",
+      "area_ha": 98.2891,
+      "cadastral": {
+        "ha": 98,
+        "m2": 2891
+      },
+      "padron": null,
+      "at": {
+        "near": "the Sierra de Carapé",
+        "lat": -34.4054,
+        "lon": -54.824,
+        "radius_km": 15
+      },
+      "price_usd": 715400,
+      "flags": [
+        "access by easement"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing22908286",
+          "site": "Gallito",
+          "price_usd": 715400,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        },
+        {
+          "source": "gallito2026listing30179482",
+          "site": "Gallito",
+          "price_usd": 715400,
+          "first_seen": "2026-11-19",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de sierra 98 has 2891 m2 en Carape",
+          "en": "Hill farm of 98 ha 2,891 m2 in Carapé",
+          "source": "gallito2026listing22908286"
+        },
+        {
+          "about": "place",
+          "es": "en Carape",
+          "en": "in Carapé",
+          "source": "gallito2026listing22908286"
+        },
+        {
+          "about": "water",
+          "es": "cuenta con costa de arroyo",
+          "en": "has a stream frontage",
+          "source": "gallito2026listing22908286"
+        },
+        {
+          "about": "access by easement",
+          "es": "Para acceder al campo se entra por servidumbre de paso",
+          "en": "To reach the land you enter by a right-of-way easement",
+          "source": "gallito2026listing22908286"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "solis-de-mataojo-10-7ha-g22910004",
+      "name": "10.7 ha, Lavalleja near the Maldonado border, 6 km off Ruta 8 toward the hills",
+      "place": "Lavalleja near the Maldonado border, 6 km off Ruta 8 toward the hills (listed under Solís de Mataojo)",
+      "area_ha": 10.6799,
+      "cadastral": {
+        "ha": 10,
+        "m2": 6799
+      },
+      "padron": null,
+      "at": {
+        "near": "Solís de Mataojo",
+        "lat": -34.5992,
+        "lon": -55.4666,
+        "radius_km": 12
+      },
+      "price_usd": 168000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing22910004",
+          "site": "Gallito",
+          "price_usd": 168000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        },
+        {
+          "source": "gallito2026listing30179674",
+          "site": "Gallito",
+          "price_usd": 255000,
+          "first_seen": "2026-11-19",
+          "updated": null
+        },
+        {
+          "source": "infocasas2026listing194061800",
+          "site": "InfoCasas",
+          "price_usd": 168000,
+          "first_seen": "2026-08-01",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo 10 has con 6799 m2 cerca de ruta 8",
+          "en": "Farm of 10 ha with 6,799 m2 near Ruta 8",
+          "source": "gallito2026listing22910004"
+        },
+        {
+          "about": "place",
+          "es": "se ubica cerca del limite del departamento de maldonado",
+          "en": "lies near the border of Maldonado department",
+          "source": "gallito2026listing22910004"
+        },
+        {
+          "about": "place",
+          "es": "Esta a 6 km de la ruta 8 hacia las sierras",
+          "en": "It is 6 km from Ruta 8 toward the hills",
+          "source": "gallito2026listing22910004"
+        },
+        {
+          "about": "water",
+          "es": "Cuenta con cañada",
+          "en": "Has a small stream",
+          "source": "gallito2026listing22910004"
+        },
+        {
+          "about": "water",
+          "es": "cuenta cachimba vieja",
+          "en": "has an old hand-dug well",
+          "source": "gallito2026listing22910004"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-8ha-g23846822",
+      "name": "8 ha, El Romerillo subdivision on Ruta 109, about 10 km from Aiguá, Maldonado",
+      "place": "El Romerillo subdivision on Ruta 109, about 10 km from Aiguá, Maldonado",
+      "area_ha": 8,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 10
+      },
+      "price_usd": 63200,
+      "flags": [
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing23846822",
+          "site": "Gallito",
+          "price_usd": 63200,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Son 14 lotes de 5 a 8 hectáreas",
+          "en": "There are 14 lots of 5 to 8 hectares",
+          "source": "gallito2026listing23846822"
+        },
+        {
+          "about": "place",
+          "es": "Chacras en Aigua, Ruta 109",
+          "en": "Small farms in Aiguá, Ruta 109",
+          "source": "gallito2026listing23846822"
+        },
+        {
+          "about": "place",
+          "es": "Distancias Aiguá: 10km",
+          "en": "Distances: Aiguá 10 km",
+          "source": "gallito2026listing23846822"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "Fraccionamiento de El Romerillo. Son 14 lotes de 5 a 8 hectáreas",
+          "en": "El Romerillo subdivision. There are 14 lots of 5 to 8 hectares",
+          "source": "gallito2026listing23846822"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-62ha-g24460809",
+      "name": "62 ha, 14 km from Aiguá by gravel road, Maldonado",
+      "place": "14 km from Aiguá by gravel road, Maldonado",
+      "area_ha": 62,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 14
+      },
+      "price_usd": 403000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026aigua62hauy",
+          "site": "Gallito",
+          "price_usd": 403000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "62 Hectáreas",
+          "en": "62 hectares",
+          "source": "gallito2026aigua62hauy"
+        },
+        {
+          "about": "place",
+          "es": "Campo en Aigua , Maldonado",
+          "en": "Farm in Aiguá, Maldonado",
+          "source": "gallito2026aigua62hauy"
+        },
+        {
+          "about": "place",
+          "es": "A 14 kilómetros de Aigua todo por camino de balastro",
+          "en": "14 km from Aiguá, all by gravel road",
+          "source": "gallito2026aigua62hauy"
+        },
+        {
+          "about": "water",
+          "es": "agua permanente del arroyo Sauce",
+          "en": "permanent water from Arroyo Sauce",
+          "source": "gallito2026aigua62hauy"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-38-9ha-i192874323",
+      "name": "38.9 ha, On Ruta 13, 5 km from Aiguá",
+      "place": "On Ruta 13, 5 km from Aiguá (InfoCasas files it under Lavalleja, Minas)",
+      "area_ha": 38.896,
+      "cadastral": {
+        "ha": 38,
+        "m2": 8960
+      },
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 5
+      },
+      "price_usd": 250000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing192874323",
+          "site": "InfoCasas",
+          "price_usd": 250000,
+          "first_seen": "2025-09-15",
+          "updated": "2026-03-30"
+        },
+        {
+          "source": "gallito2026aigua39hauy",
+          "site": "Gallito",
+          "price_usd": 230000,
+          "first_seen": "2026-06-27",
+          "updated": null
+        },
+        {
+          "source": "infocasas2026listing193496763",
+          "site": "InfoCasas",
+          "price_usd": 220000,
+          "first_seen": "2026-03-12",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 38 hectáreas 8960 m², sobre Ruta 13",
+          "en": "Farm of 38 ha 8,960 m2, on Ruta 13",
+          "source": "infocasas2026listing192874323"
+        },
+        {
+          "about": "place",
+          "es": "sobre Ruta 13",
+          "en": "on Ruta 13",
+          "source": "infocasas2026listing192874323"
+        },
+        {
+          "about": "place",
+          "es": "Distando solo 5 Km del pueblo de Aiguá, 45 Km de la ciudad de Minas",
+          "en": "Only 5 km from the town of Aiguá, 45 km from the city of Minas",
+          "source": "infocasas2026listing192874323"
+        },
+        {
+          "about": "padron",
+          "es": "Se trata de un solo padrón de forma irregular",
+          "en": "It is a single cadastral parcel of irregular shape",
+          "source": "infocasas2026listing192874323"
+        },
+        {
+          "about": "soil",
+          "es": "índice coneat promedio 54",
+          "en": "average CONEAT index 54",
+          "source": "infocasas2026listing192874323"
+        },
+        {
+          "about": "water",
+          "es": "Posee montes y cañadas",
+          "en": "Has woodland and small streams",
+          "source": "infocasas2026listing192874323"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-39ha-i192119249",
+      "name": "39 ha, Near Aiguá, Maldonado",
+      "place": "Near Aiguá, Maldonado (no distance given)",
+      "area_ha": 39,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 15
+      },
+      "price_usd": 223000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing192119249",
+          "site": "InfoCasas",
+          "price_usd": 223000,
+          "first_seen": "2025-03-10",
+          "updated": "2026-10-21"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo 39 has",
+          "en": "Farm of 39 ha",
+          "source": "infocasas2026listing192119249"
+        },
+        {
+          "about": "place",
+          "es": "próximo a Aiguá",
+          "en": "near Aiguá",
+          "source": "infocasas2026listing192119249"
+        },
+        {
+          "about": "water",
+          "es": "Cañadas , monte nativo",
+          "en": "Small streams, native woodland",
+          "source": "infocasas2026listing192119249"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-10ha-g24988094",
+      "name": "10 ha, On an unnamed road 15 minutes from Minas, Lavalleja",
+      "place": "On an unnamed road 15 minutes from Minas, Lavalleja",
+      "area_ha": 10,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 15
+      },
+      "price_usd": 180000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026minas10hauy",
+          "site": "Gallito",
+          "price_usd": 180000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "SE VENDE CHACRA DE 10HAS",
+          "en": "10 ha small farm for sale",
+          "source": "gallito2026minas10hauy"
+        },
+        {
+          "about": "place",
+          "es": "SE ENCUENTRA SOBRE LA RUTA, A 15MINUTOS DE MINAS CIUDAD",
+          "en": "It is on the main road, 15 minutes from the city of Minas",
+          "source": "gallito2026minas10hauy"
+        },
+        {
+          "about": "place",
+          "es": "A 15MINUTOS DE MINAS CIUDAD",
+          "en": "15 minutes from the city of Minas",
+          "source": "gallito2026minas10hauy"
+        },
+        {
+          "about": "padron",
+          "es": "SON DOS PADRONES LINDEROS",
+          "en": "They are two adjoining cadastral parcels",
+          "source": "gallito2026minas10hauy"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-11ha-g24995695",
+      "name": "11 ha, Aiguá area, Maldonado",
+      "place": "Aiguá area, Maldonado (city field only; the title is cut off at 'Proximo a')",
+      "area_ha": 11,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 15
+      },
+      "price_usd": 231000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing24995695",
+          "site": "Gallito",
+          "price_usd": 231000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Espectacular chacra de 11 has",
+          "en": "Spectacular small farm of 11 ha",
+          "source": "gallito2026listing24995695"
+        },
+        {
+          "about": "water",
+          "es": "Mas de 100 metros de costa a Arroyo del Sauce",
+          "en": "More than 100 metres of frontage on Arroyo del Sauce",
+          "source": "gallito2026listing24995695"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-93ha-g25035636",
+      "name": "93 ha, On Ruta 39 toward Aiguá, Maldonado",
+      "place": "On Ruta 39 toward Aiguá, Maldonado",
+      "area_ha": 93,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 30
+      },
+      "price_usd": 425000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing25035636",
+          "site": "Gallito",
+          "price_usd": 425000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "93 Has. Ruta 39 rumbo a Aigua",
+          "en": "93 ha. Ruta 39 heading to Aiguá",
+          "source": "gallito2026listing25035636"
+        },
+        {
+          "about": "place",
+          "es": "Ruta 39 rumbo a Aigua",
+          "en": "Ruta 39 heading to Aiguá",
+          "source": "gallito2026listing25035636"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "solis-de-mataojo-168ha-g25035905",
+      "name": "168 ha, Solís de Mataojo, Lavalleja, 33 km from Minas",
+      "place": "Solís de Mataojo, Lavalleja, 33 km from Minas",
+      "area_ha": 168,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Solís de Mataojo",
+        "lat": -34.5992,
+        "lon": -55.4666,
+        "radius_km": 10
+      },
+      "price_usd": 1000000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing25035905",
+          "site": "Gallito",
+          "price_usd": 1000000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Gran oportunidad de campo de 168 Hectáreas",
+          "en": "Great opportunity, a farm of 168 hectares",
+          "source": "gallito2026listing25035905"
+        },
+        {
+          "about": "place",
+          "es": "Campo en Lavalleja",
+          "en": "Farm in Lavalleja",
+          "source": "gallito2026listing25035905"
+        },
+        {
+          "about": "place",
+          "es": "a 33 km de Minas a 80 km de Montevideo",
+          "en": "33 km from Minas, 80 km from Montevideo",
+          "source": "gallito2026listing25035905"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "arequita-11ha-g25036680",
+      "name": "11 ha, Near Arequita, north of Minas, Lavalleja",
+      "place": "Near Arequita, north of Minas, Lavalleja",
+      "area_ha": 11,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Cerro Arequita",
+        "lat": -34.2906,
+        "lon": -55.2658,
+        "radius_km": 5
+      },
+      "price_usd": 580000,
+      "flags": [
+        "tourism business"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing25036680",
+          "site": "Gallito",
+          "price_usd": 580000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 11 Hectáreas ubicado cerca de Arequita",
+          "en": "Farm of 11 hectares located near Arequita",
+          "source": "gallito2026listing25036680"
+        },
+        {
+          "about": "place",
+          "es": "ubicado cerca de Arequita, minas",
+          "en": "located near Arequita, Minas",
+          "source": "gallito2026listing25036680"
+        },
+        {
+          "about": "water",
+          "es": "2 tajamares",
+          "en": "2 farm ponds",
+          "source": "gallito2026listing25036680"
+        },
+        {
+          "about": "tourism business",
+          "es": "4 cabañas disponibles cada una de 55 m2 con parrillero exclusivo. 2 Piscinas",
+          "en": "4 cabins available, each 55 m2 with its own barbecue. 2 pools",
+          "source": "gallito2026listing25036680"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "sauce-de-aigua-54-9ha-g25037895",
+      "name": "54.9 ha, Sauce de Aiguá, Maldonado, on Ruta 109 near Aiguá",
+      "place": "Sauce de Aiguá, Maldonado, on Ruta 109 near Aiguá",
+      "area_ha": 54.9,
+      "cadastral": {
+        "ha": 54,
+        "m2": 9000
+      },
+      "padron": null,
+      "at": {
+        "near": "Sauce de Aiguá",
+        "lat": -34.265,
+        "lon": -54.7279,
+        "radius_km": 5
+      },
+      "price_usd": 300000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing25037895",
+          "site": "Gallito",
+          "price_usd": 300000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 54 has con 9.000 m2.",
+          "en": "Farm of 54 ha with 9,000 m2.",
+          "source": "gallito2026listing25037895"
+        },
+        {
+          "about": "place",
+          "es": "Campo de 54 has en venta en Sauce de Aigua.",
+          "en": "54 ha farm for sale in Sauce de Aiguá.",
+          "source": "gallito2026listing25037895"
+        },
+        {
+          "about": "place",
+          "es": "Sobre Ruta 109 a solo 5 km de Ruta 39 y proximo a Aigua.",
+          "en": "On Ruta 109, only 5 km from Ruta 39 and close to Aiguá.",
+          "source": "gallito2026listing25037895"
+        },
+        {
+          "about": "water",
+          "es": "Aguada.",
+          "en": "A watering place for stock.",
+          "source": "gallito2026listing25037895"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-20ha-g25155647",
+      "name": "20 ha, Minas, Lavalleja, on Ruta 12",
+      "place": "Minas, Lavalleja, on Ruta 12",
+      "area_ha": 20.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 15
+      },
+      "price_usd": 320000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing25155647",
+          "site": "Gallito",
+          "price_usd": 320000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "20 hectareas 3 tajamares",
+          "en": "20 hectares, 3 ponds",
+          "source": "gallito2026listing25155647"
+        },
+        {
+          "about": "place",
+          "es": "20 Has con Casa, sobre Ruta 12.",
+          "en": "20 ha with a house, on Ruta 12.",
+          "source": "gallito2026listing25155647"
+        },
+        {
+          "about": "water",
+          "es": "3 tajamares 1 cañada con tajamar y vertientes",
+          "en": "3 ponds, 1 creek with a pond, and springs",
+          "source": "gallito2026listing25155647"
+        },
+        {
+          "about": "water",
+          "es": "1 cañada con tajamar",
+          "en": "1 creek with a pond",
+          "source": "gallito2026listing25155647"
+        },
+        {
+          "about": "water",
+          "es": "cañada con tajamar y vertientes",
+          "en": "creek with a pond and springs",
+          "source": "gallito2026listing25155647"
+        },
+        {
+          "about": "water",
+          "es": "Pozo semisurgente 45 mtrs",
+          "en": "Semi-artesian well, 45 m",
+          "source": "gallito2026listing25155647"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-79-8ha-g25306876",
+      "name": "79.8 ha, Near Minas, Lavalleja",
+      "place": "Near Minas, Lavalleja (the text names only the department; Minas is the site's city field)",
+      "area_ha": 79.8432,
+      "cadastral": {
+        "ha": 79,
+        "m2": 8432
+      },
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 30
+      },
+      "price_usd": 510000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing25306876",
+          "site": "Gallito",
+          "price_usd": 510000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        },
+        {
+          "source": "infocasas2026listing190939574",
+          "site": "InfoCasas",
+          "price_usd": 510000,
+          "first_seen": "2024-04-05",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo en Lavalleja - 79 has con 8432 m2",
+          "en": "Farm in Lavalleja, 79 ha with 8,432 m2",
+          "source": "gallito2026listing25306876"
+        },
+        {
+          "about": "place",
+          "es": "Muy lindo campo de sierra",
+          "en": "A very pretty hill farm",
+          "source": "gallito2026listing25306876"
+        },
+        {
+          "about": "water",
+          "es": "Muy lindo campo de sierra con vertiente",
+          "en": "A very pretty hill farm with a spring",
+          "source": "gallito2026listing25306876"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "cerro-catedral-23-1ha-g25338110",
+      "name": "23.1 ha, Cerro Catedral area, near Aiguá, Maldonado",
+      "place": "Cerro Catedral area, near Aiguá, Maldonado",
+      "area_ha": 23.0933,
+      "cadastral": {
+        "ha": 23,
+        "m2": 933
+      },
+      "padron": null,
+      "at": {
+        "near": "Cerro Catedral",
+        "lat": -34.3829,
+        "lon": -54.6741,
+        "radius_km": 5
+      },
+      "price_usd": 790000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing25338110",
+          "site": "Gallito",
+          "price_usd": 790000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        },
+        {
+          "source": "gallito2026listing26950746",
+          "site": "Gallito",
+          "price_usd": 790000,
+          "first_seen": "2026-06-27",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Tiene una superficie de 23 hectáreas con 933 metros",
+          "en": "It has an area of 23 hectares and 933 m2",
+          "source": "gallito2026listing25338110"
+        },
+        {
+          "about": "place",
+          "es": "Excelente campo en la zona del cerro Catedral",
+          "en": "Excellent farm in the Cerro Catedral area",
+          "source": "gallito2026listing25338110"
+        },
+        {
+          "about": "water",
+          "es": "tajamares profundos",
+          "en": "deep ponds",
+          "source": "gallito2026listing25338110"
+        },
+        {
+          "about": "water",
+          "es": "causes de agua naturales con agua permanente",
+          "en": "natural watercourses with permanent water",
+          "source": "gallito2026listing25338110"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-15ha-g25934817",
+      "name": "15 ha, Ruta 12, Lavalleja, about 20 minutes from Minas",
+      "place": "Ruta 12, Lavalleja, about 20 minutes from Minas",
+      "area_ha": 15.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 20
+      },
+      "price_usd": 220000,
+      "flags": [
+        "forestry lease or plantation"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing25934817",
+          "site": "Gallito",
+          "price_usd": 220000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-11-17"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Se vende chacra de 15 hectáreas con casa a estrenar",
+          "en": "15 hectare smallholding for sale with a brand new house",
+          "source": "gallito2026listing25934817"
+        },
+        {
+          "about": "place",
+          "es": "CHACRA EN VENTA 15ha, ruta 12 Lavalleja",
+          "en": "Smallholding for sale, 15 ha, Ruta 12, Lavalleja",
+          "source": "gallito2026listing25934817"
+        },
+        {
+          "about": "place",
+          "es": "a tan solo a 20 minutos de la ciudad de Minas y 5 minutos de Villa del Rosario",
+          "en": "only 20 minutes from the city of Minas and 5 minutes from Villa del Rosario",
+          "source": "gallito2026listing25934817"
+        },
+        {
+          "about": "water",
+          "es": "pasaje del arroyo Pajas Blancas en parte posterior",
+          "en": "the Pajas Blancas stream crosses the back of the land",
+          "source": "gallito2026listing25934817"
+        },
+        {
+          "about": "water",
+          "es": "pozo de agua con bomba automática y tanque elevado",
+          "en": "water well with an automatic pump and a raised tank",
+          "source": "gallito2026listing25934817"
+        },
+        {
+          "about": "forestry lease or plantation",
+          "es": "El predio tiene bosque forestal de eucaliptus y próximo a un nuevo corte",
+          "en": "The land has a eucalyptus plantation close to its next felling",
+          "source": "gallito2026listing25934817"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-103ha-i193522222",
+      "name": "103 ha, Near Aiguá, Maldonado, off Ruta 109",
+      "place": "Near Aiguá, Maldonado, off Ruta 109",
+      "area_ha": 103.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 15
+      },
+      "price_usd": 432600,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193522222",
+          "site": "InfoCasas",
+          "price_usd": 432600,
+          "first_seen": "2026-03-17",
+          "updated": "2026-10-07"
+        },
+        {
+          "source": "gallito2026listing26046659",
+          "site": "Gallito",
+          "price_usd": 448050,
+          "first_seen": "2026-06-27",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 103 hectáreas en venta Maldonado Aigua con arroyo Ruta 109",
+          "en": "103 hectare farm for sale, Aiguá, Maldonado, with a stream, Ruta 109",
+          "source": "infocasas2026listing193522222"
+        },
+        {
+          "about": "place",
+          "es": "En las inmediaciones de la Ruta 109",
+          "en": "In the vicinity of Ruta 109",
+          "source": "infocasas2026listing193522222"
+        },
+        {
+          "about": "place",
+          "es": "Ubicado a pocos minutos de Aiguá, tan solo 12.5km",
+          "en": "Located a few minutes from Aiguá, only 12.5 km",
+          "source": "infocasas2026listing193522222"
+        },
+        {
+          "about": "water",
+          "es": "Costa al arroyo Sauce de casi 800 metros",
+          "en": "Almost 800 m of frontage on the Sauce stream",
+          "source": "infocasas2026listing193522222"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-102ha-g26177633",
+      "name": "102 ha, Near Aiguá, Maldonado, on the Arroyo del Sauce",
+      "place": "Near Aiguá, Maldonado, on the Arroyo del Sauce",
+      "area_ha": 102.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 15
+      },
+      "price_usd": 499800,
+      "flags": [
+        "access by easement"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing26177633",
+          "site": "Gallito",
+          "price_usd": 499800,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "102 Has en las sierras, buen campo criador",
+          "en": "102 ha in the hills, a good breeding farm",
+          "source": "gallito2026listing26177633"
+        },
+        {
+          "about": "place",
+          "es": "Muy linda fracción de campo criador, muy cerca de Aigua.",
+          "en": "A very nice breeding-farm parcel, very close to Aiguá.",
+          "source": "gallito2026listing26177633"
+        },
+        {
+          "about": "water",
+          "es": "Arroyo del Sauce.",
+          "en": "Sauce stream.",
+          "source": "gallito2026listing26177633"
+        },
+        {
+          "about": "access by easement",
+          "es": "Acceso bueno hasta el ultimo km por paso de servidumbre",
+          "en": "Good access up to the last km, by right-of-way easement",
+          "source": "gallito2026listing26177633"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-103ha-g27522395",
+      "name": "103 ha, Aiguá, Maldonado",
+      "place": "Aiguá, Maldonado (no closer place given)",
+      "area_ha": 102.9775,
+      "cadastral": {
+        "ha": 102,
+        "m2": 9775
+      },
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 20
+      },
+      "price_usd": 550000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing27522395",
+          "site": "Gallito",
+          "price_usd": 550000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Cuenta con 102HA 9775m de terreno",
+          "en": "It has 102 ha 9,775 m2 of land",
+          "source": "gallito2026listing27522395"
+        },
+        {
+          "about": "place",
+          "es": "Bienvenido a esta chacra en Aiguá!",
+          "en": "Welcome to this smallholding in Aiguá!",
+          "source": "gallito2026listing27522395"
+        },
+        {
+          "about": "water",
+          "es": "un gran tajamar",
+          "en": "a large pond",
+          "source": "gallito2026listing27522395"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-78ha-i194195672",
+      "name": "78 ha, Ruta 60 km 43, Lavalleja, about 20 km from Minas",
+      "place": "Ruta 60 km 43, Lavalleja, about 20 km from Minas",
+      "area_ha": 78.0,
+      "cadastral": {
+        "ha": 78,
+        "m2": 5517
+      },
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 20
+      },
+      "price_usd": 663000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing194195672",
+          "site": "InfoCasas",
+          "price_usd": 663000,
+          "first_seen": "2026-09-01",
+          "updated": "2026-11-05"
+        },
+        {
+          "source": "gallito2026listing26076730",
+          "site": "Gallito",
+          "price_usd": 663000,
+          "first_seen": "2026-06-27",
+          "updated": null
+        },
+        {
+          "source": "infocasas2026listing191461480",
+          "site": "InfoCasas",
+          "price_usd": 663000,
+          "first_seen": "2024-09-23",
+          "updated": null
+        },
+        {
+          "source": "infocasas2026listing193350762",
+          "site": "InfoCasas",
+          "price_usd": 650000,
+          "first_seen": "2026-02-02",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "desarrollado sobre 78 hectáreas. 5517m",
+          "en": "laid out over 78 hectares and 5,517 m2",
+          "source": "gallito2026listing26076730"
+        },
+        {
+          "about": "area",
+          "es": "SUPERFICIE: 78 HAS.",
+          "en": "Area: 78 ha.",
+          "source": "infocasas2026listing194195672"
+        },
+        {
+          "about": "place",
+          "es": "SE ENCUENTRA EN KM 43 DE LA RUTA 60",
+          "en": "It is at km 43 of Ruta 60",
+          "source": "infocasas2026listing194195672"
+        },
+        {
+          "about": "place",
+          "es": "A 20 KM DE MINAS, A 45 DE PUNTA DEL ESTE Y A 132 KM DE MONTEVIDEO",
+          "en": "20 km from Minas, 45 from Punta del Este and 132 km from Montevideo",
+          "source": "infocasas2026listing194195672"
+        },
+        {
+          "about": "soil",
+          "es": "INDICE CONEAT PROMEDIO: 65",
+          "en": "Average CONEAT index: 65",
+          "source": "infocasas2026listing194195672"
+        },
+        {
+          "about": "water",
+          "es": "Posee manantiales y cañada.",
+          "en": "It has springs and a creek.",
+          "source": "gallito2026listing26076730"
+        },
+        {
+          "about": "water",
+          "es": "Tiene vertiente permanente",
+          "en": "It has a permanent spring",
+          "source": "infocasas2026listing193350762"
+        },
+        {
+          "about": "water",
+          "es": "Tiene una parte arbolada con sombra y bañado",
+          "en": "Part of it is wooded with shade, and a wetland",
+          "source": "infocasas2026listing193350762"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "solis-de-mataojo-46ha-g26633033",
+      "name": "46 ha, 6 km from Solís de Mataojo, Lavalleja, by Camino Cerro de las Caperuzas",
+      "place": "6 km from Solís de Mataojo, Lavalleja, by Camino Cerro de las Caperuzas",
+      "area_ha": 46.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Solís de Mataojo",
+        "lat": -34.5992,
+        "lon": -55.4666,
+        "radius_km": 6
+      },
+      "price_usd": 690000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026solis46hauy",
+          "site": "Gallito",
+          "price_usd": 690000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        },
+        {
+          "source": "infocasas2026listing191860691",
+          "site": "InfoCasas",
+          "price_usd": 690000,
+          "first_seen": "2025-01-09",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Chacra de 46 hectáreas ubicada a 6 km de Solís de Mataojo.",
+          "en": "A 46 hectare smallholding 6 km from Solís de Mataojo.",
+          "source": "gallito2026solis46hauy"
+        },
+        {
+          "about": "place",
+          "es": "Camino Cerro de las Caperuzas Camino que termina en arroyo Sauce Chico",
+          "en": "Camino Cerro de las Caperuzas, a road that ends at the Sauce Chico stream",
+          "source": "gallito2026solis46hauy"
+        },
+        {
+          "about": "place",
+          "es": "ubicada a 6 km de Solís de Mataojo",
+          "en": "located 6 km from Solís de Mataojo",
+          "source": "gallito2026solis46hauy"
+        },
+        {
+          "about": "soil",
+          "es": "80% de suelos 10.8a. ... IC: 96.",
+          "en": "80% soils of group 10.8a. ... CONEAT index: 96.",
+          "source": "gallito2026solis46hauy"
+        },
+        {
+          "about": "water",
+          "es": "Con costa a arroyo.",
+          "en": "With stream frontage.",
+          "source": "gallito2026solis46hauy"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "grutas-de-salamanca-95ha-g27865975",
+      "name": "95 ha, Paraje Grutas de Salamanca, about 2 km from Ruta 13, Aiguá area, Maldonado",
+      "place": "Paraje Grutas de Salamanca, about 2 km from Ruta 13, Aiguá area, Maldonado",
+      "area_ha": 95,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Grutas de Salamanca",
+        "lat": -34.0787,
+        "lon": -54.6066,
+        "radius_km": 5
+      },
+      "price_usd": 618000,
+      "flags": [
+        "forestry lease or plantation"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing27865975",
+          "site": "Gallito",
+          "price_usd": 618000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-24"
+        },
+        {
+          "source": "infocasas2026listing192841687",
+          "site": "InfoCasas",
+          "price_usd": 618000,
+          "first_seen": "2025-09-06",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 95 hás.",
+          "en": "Farm of 95 ha.",
+          "source": "gallito2026listing27865975"
+        },
+        {
+          "about": "place",
+          "es": "Paraje Grutas de Salamanca",
+          "en": "Grutas de Salamanca locality",
+          "source": "gallito2026listing27865975"
+        },
+        {
+          "about": "place",
+          "es": "ubicado a 2 km aprox. de Ruta 13",
+          "en": "located about 2 km from Ruta 13",
+          "source": "gallito2026listing27865975"
+        },
+        {
+          "about": "soil",
+          "es": "Indice 2.21 coneat 105 Indice 10.7 coneat 131",
+          "en": "Soil group 2.21 with CONEAT index 105; soil group 10.7 with CONEAT index 131 (no overall index or share of each group given)",
+          "source": "gallito2026listing27865975"
+        },
+        {
+          "about": "water",
+          "es": "cañada",
+          "en": "a seasonal stream (cañada)",
+          "source": "gallito2026listing27865975"
+        },
+        {
+          "about": "forestry lease or plantation",
+          "es": "Campo con monte nativo y de Eucalíptus",
+          "en": "Farm with native woodland and eucalyptus woodland",
+          "source": "gallito2026listing27865975"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "arequita-8ha-g28130067",
+      "name": "8 ha, Near Cerro Arequita, north of Minas, Lavalleja",
+      "place": "Near Cerro Arequita, north of Minas, Lavalleja",
+      "area_ha": 8,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Cerro Arequita",
+        "lat": -34.2906,
+        "lon": -55.2658,
+        "radius_km": 5
+      },
+      "price_usd": 445000,
+      "flags": [
+        "tourism business"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing28130067",
+          "site": "Gallito",
+          "price_usd": 445000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        },
+        {
+          "source": "infocasas2026listing194552595",
+          "site": "InfoCasas",
+          "price_usd": 445000,
+          "first_seen": "2026-11-12",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Se trata de un predio de un poco más de 8ha",
+          "en": "It is a plot of a little more than 8 ha",
+          "source": "gallito2026listing28130067"
+        },
+        {
+          "about": "place",
+          "es": "En un entorno natural con mágicas vistas al cerro Arequita",
+          "en": "In a natural setting with magical views of Cerro Arequita",
+          "source": "gallito2026listing28130067"
+        },
+        {
+          "about": "water",
+          "es": "2ha de campo natural y una cañada",
+          "en": "2 ha of natural pasture and a seasonal stream",
+          "source": "gallito2026listing28130067"
+        },
+        {
+          "about": "water",
+          "es": "un POZO DE AGUA de excelente calidad, ratificadas con pruebas, con capacidad de 7000 litros/hora",
+          "en": "a WATER WELL of excellent quality, confirmed by tests, with a capacity of 7,000 litres per hour",
+          "source": "gallito2026listing28130067"
+        },
+        {
+          "about": "tourism business",
+          "es": "Salón2: 16m * 8 m, pisos de cerámica. Capacidad para 19 camas.",
+          "en": "Hall 2: 16 m x 8 m, ceramic floors. Room for 19 beds.",
+          "source": "gallito2026listing28130067"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-16ha-g28240808",
+      "name": "16 ha, Chacras de Las Sierras, km 82.5 of Ruta 8, Solís de Mataojo, Lavalleja",
+      "place": "Chacras de Las Sierras, km 82.5 of Ruta 8, Solís de Mataojo, Lavalleja",
+      "area_ha": 16,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 200000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing28240808",
+          "site": "Gallito",
+          "price_usd": 200000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        },
+        {
+          "source": "infocasas2026listing193132201",
+          "site": "InfoCasas",
+          "price_usd": 200000,
+          "first_seen": "2025-11-24",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "cada chacra de aprox. 16 hectáreas",
+          "en": "each farm of about 16 hectares",
+          "source": "gallito2026listing28240808"
+        },
+        {
+          "about": "place",
+          "es": "Chacras de Las Sierras se encuentra en Solís de Mataojo, en el km 82.5 de la ruta 8.",
+          "en": "Chacras de Las Sierras is in Solís de Mataojo, at km 82.5 of Ruta 8.",
+          "source": "gallito2026listing28240808"
+        },
+        {
+          "about": "place",
+          "es": "Está a 45 minutos de Punta del Este y 1 hora de Montevideo.",
+          "en": "It is 45 minutes from Punta del Este and 1 hour from Montevideo.",
+          "source": "gallito2026listing28240808"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "solamente se puede cercar y construir dentro del 30% (5 hectáreas aprox) dejando el otro 70% para libre circulación",
+          "en": "you may fence and build only within 30% (about 5 hectares), leaving the other 70% open for free movement",
+          "source": "gallito2026listing28240808"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "un campo de 1100 hectáreas que está fraccionado en 61 padrones individuales compartiendo áreas comunes",
+          "en": "a 1,100 hectare property divided into 61 individual parcels sharing common areas",
+          "source": "gallito2026listing28240808"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-93ha-g28830730",
+      "name": "93 ha, Salamanca",
+      "place": "Salamanca (Grutas de Salamanca area), 13 km from Aiguá, Maldonado",
+      "area_ha": 93,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 13
+      },
+      "price_usd": 698000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing28830730",
+          "site": "Gallito",
+          "price_usd": 698000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "VENTA 93 HECTÁREAS MALDONADO",
+          "en": "SALE 93 HECTARES MALDONADO",
+          "source": "gallito2026listing28830730"
+        },
+        {
+          "about": "place",
+          "es": "Campo Ganadero en Salamanca",
+          "en": "Cattle farm in Salamanca",
+          "source": "gallito2026listing28830730"
+        },
+        {
+          "about": "place",
+          "es": "Ubicado a tan solo 13 km de Aigua y a 103 km de la vibrante Punta del Este",
+          "en": "Located only 13 km from Aiguá and 103 km from Punta del Este",
+          "source": "gallito2026listing28830730"
+        },
+        {
+          "about": "soil",
+          "es": "Con un índice CONEAT de 114",
+          "en": "With a CONEAT index of 114",
+          "source": "gallito2026listing28830730"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-110ha-g28953986",
+      "name": "110 ha, On Ruta 13, Aiguá, Maldonado, with views to Grutas de Salamanca and Cerro Catedral",
+      "place": "On Ruta 13, Aiguá, Maldonado, with views to Grutas de Salamanca and Cerro Catedral",
+      "area_ha": 110,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 15
+      },
+      "price_usd": 1650000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing28953986",
+          "site": "Gallito",
+          "price_usd": 1650000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        },
+        {
+          "source": "infocasas2026listing193541253",
+          "site": "InfoCasas",
+          "price_usd": 1650000,
+          "first_seen": "2026-03-19",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "110 hectáreas productivas en 4 padrones",
+          "en": "110 productive hectares in 4 cadastral parcels",
+          "source": "gallito2026listing28953986"
+        },
+        {
+          "about": "place",
+          "es": "Una parte sobre Ruta 13",
+          "en": "One part on Ruta 13",
+          "source": "gallito2026listing28953986"
+        },
+        {
+          "about": "soil",
+          "es": "Índice CONEAT 135",
+          "en": "CONEAT index 135",
+          "source": "gallito2026listing28953986"
+        },
+        {
+          "about": "water",
+          "es": "Tajamar + 3 aguadas + bebederos naturales por desnivel",
+          "en": "A farm pond, 3 watering points and natural drinking spots fed by the slope",
+          "source": "gallito2026listing28953986"
+        },
+        {
+          "about": "water",
+          "es": "agua permanente",
+          "en": "permanent water (valley farm)",
+          "source": "gallito2026listing28953986"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "estacion-solis-53ha-g29170564",
+      "name": "53 ha, Estación Solís, Lavalleja, 20 km from Minas",
+      "place": "Estación Solís, Lavalleja, 20 km from Minas",
+      "area_ha": 53,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Estación Solís",
+        "lat": -34.3687,
+        "lon": -55.4494,
+        "radius_km": 5
+      },
+      "price_usd": 376300,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026estsolis53hauy",
+          "site": "Gallito",
+          "price_usd": 376300,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        },
+        {
+          "source": "infocasas2026listing193618204",
+          "site": "InfoCasas",
+          "price_usd": 376300,
+          "first_seen": "2026-04-11",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "53 hectáreas divido en 7 fracciones",
+          "en": "53 hectares divided into 7 parcels",
+          "source": "gallito2026estsolis53hauy"
+        },
+        {
+          "about": "place",
+          "es": "CAMPO EN ESTACIÓN SOLÍS SON 53 HECTAREAS MINAS LAVALLEJA",
+          "en": "FARM IN ESTACIÓN SOLÍS, 53 HECTARES, MINAS, LAVALLEJA",
+          "source": "gallito2026estsolis53hauy"
+        },
+        {
+          "about": "place",
+          "es": "Se encuentra a 10 km ruta 8 y A 8 Km ruta 12. A 20 KM DE MINAS",
+          "en": "It is 10 km from Ruta 8 and 8 km from Ruta 12. 20 KM FROM MINAS",
+          "source": "gallito2026estsolis53hauy"
+        },
+        {
+          "about": "soil",
+          "es": "Con un coneat de 120 promedio",
+          "en": "With an average CONEAT of 120",
+          "source": "gallito2026estsolis53hauy"
+        },
+        {
+          "about": "water",
+          "es": "2km de costa Arroyo Solís Grande",
+          "en": "2 km of frontage on the Arroyo Solís Grande",
+          "source": "gallito2026estsolis53hauy"
+        },
+        {
+          "about": "water",
+          "es": "pozos de manantial",
+          "en": "spring wells",
+          "source": "gallito2026estsolis53hauy"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-80ha-g29205829",
+      "name": "80 ha, On Ruta 60, Lavalleja",
+      "place": "On Ruta 60, Lavalleja (sierras near Minas)",
+      "area_ha": 80,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 30
+      },
+      "price_usd": 640000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing29205829",
+          "site": "Gallito",
+          "price_usd": 640000,
+          "first_seen": "2026-06-27",
+          "updated": "2026-07-15"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "se ofrece este campo de 80 hectáreas",
+          "en": "this 80 hectare farm is offered",
+          "source": "gallito2026listing29205829"
+        },
+        {
+          "about": "place",
+          "es": "Ubicado sobre la Ruta 60, reconocida por sus espectaculares paisajes serranos",
+          "en": "Located on Ruta 60, known for its spectacular hill scenery",
+          "source": "gallito2026listing29205829"
+        },
+        {
+          "about": "water",
+          "es": "extracción de agua mineral",
+          "en": "mineral water extraction (listed only as a possible use; no source named)",
+          "source": "gallito2026listing29205829"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-21ha-g29267598",
+      "name": "21 ha, A chacra at Minas, Lavalleja; no road or distance given",
+      "place": "A chacra at Minas, Lavalleja; no road or distance given",
+      "area_ha": 21,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 15
+      },
+      "price_usd": 480000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing29267598",
+          "site": "Gallito",
+          "price_usd": 480000,
+          "first_seen": "2026-07-09",
+          "updated": "2026-07-24"
+        },
+        {
+          "source": "infocasas2026listing193875808",
+          "site": "InfoCasas",
+          "price_usd": 480000,
+          "first_seen": "2026-06-14",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "Ubicada en la hermosa ciudad de Minas, esta chacra",
+          "en": "Located in the lovely city of Minas, this smallholding",
+          "source": "gallito2026listing29267598"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-60-9ha-g29431217",
+      "name": "60.9 ha, Near Ruta 60 and Ruta 12, Minas, Lavalleja; a duplicate names San Francisco de las Sierras",
+      "place": "Near Ruta 60 and Ruta 12, Minas, Lavalleja; a duplicate names San Francisco de las Sierras",
+      "area_ha": 60.9472,
+      "cadastral": {
+        "ha": 60,
+        "m2": 9472
+      },
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 25
+      },
+      "price_usd": 480000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026minas61hauy",
+          "site": "Gallito",
+          "price_usd": 480000,
+          "first_seen": "2026-07-24",
+          "updated": "2026-07-24"
+        },
+        {
+          "source": "infocasas2026listing193990757",
+          "site": "InfoCasas",
+          "price_usd": 480000,
+          "first_seen": "2026-07-14",
+          "updated": null
+        },
+        {
+          "source": "gallito2026listing29718679",
+          "site": "Gallito",
+          "price_usd": 650000,
+          "first_seen": "2026-09-07",
+          "updated": null
+        },
+        {
+          "source": "infocasas2026listing194245599",
+          "site": "InfoCasas",
+          "price_usd": 650000,
+          "first_seen": "2026-09-12",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Superficie de 60 hás 9472 m²",
+          "en": "Area of 60 ha 9,472 m2",
+          "source": "gallito2026minas61hauy"
+        },
+        {
+          "about": "place",
+          "es": "Próximo a Ruta 60 y Ruta 12.",
+          "en": "Near Ruta 60 and Ruta 12.",
+          "source": "gallito2026minas61hauy"
+        },
+        {
+          "about": "place",
+          "es": "próximo a ruta 60, a pocos kilómetros de la ciudad de Minas",
+          "en": "near Ruta 60, a few kilometres from the city of Minas",
+          "source": "gallito2026listing29718679"
+        },
+        {
+          "about": "soil",
+          "es": "Índice Coneat 24.",
+          "en": "CONEAT index 24.",
+          "source": "gallito2026minas61hauy"
+        },
+        {
+          "about": "water",
+          "es": "Cañada con muy linda cascada.",
+          "en": "Seasonal stream with a very pretty waterfall.",
+          "source": "gallito2026minas61hauy"
+        },
+        {
+          "about": "water",
+          "es": "Pozo de agua de 42 mts",
+          "en": "Water well 42 m deep",
+          "source": "infocasas2026listing194245599"
+        },
+        {
+          "about": "water",
+          "es": "Tajamar, cañada y montes nativos.",
+          "en": "Farm pond, seasonal stream and native woods.",
+          "source": "gallito2026listing29718679"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-50ha-g29718680",
+      "name": "50 ha, Near Ruta 60, a few km from Minas; address names San Francisco de las Sierras, Lavalleja",
+      "place": "Near Ruta 60, a few km from Minas; address names San Francisco de las Sierras, Lavalleja",
+      "area_ha": 50,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 15
+      },
+      "price_usd": 450000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing29718680",
+          "site": "Gallito",
+          "price_usd": 450000,
+          "first_seen": "2026-09-07",
+          "updated": "2026-09-07"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Venta campo de 50 hectáreas, próximo a ruta 60",
+          "en": "Sale of a 50 hectare farm near Ruta 60",
+          "source": "gallito2026listing29718680"
+        },
+        {
+          "about": "place",
+          "es": "San Francisco De Las Sierras",
+          "en": "San Francisco de las Sierras",
+          "source": "gallito2026listing29718680"
+        },
+        {
+          "about": "place",
+          "es": "a pocos kilómetros de la ciudad de Minas",
+          "en": "a few kilometres from the city of Minas",
+          "source": "gallito2026listing29718680"
+        },
+        {
+          "about": "water",
+          "es": "con tajamar, cañada y montes nativos",
+          "en": "with a farm pond, seasonal stream and native woods",
+          "source": "gallito2026listing29718680"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "villa-serrana-38-7ha-g30055137",
+      "name": "38.7 ha, Villa Serrana, Lavalleja, next to the reserve land of the Villa Serrana dam",
+      "place": "Villa Serrana, Lavalleja, next to the reserve land of the Villa Serrana dam",
+      "area_ha": 38.71,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Villa Serrana",
+        "lat": -34.3224,
+        "lon": -54.9894,
+        "radius_km": 5
+      },
+      "price_usd": 500000,
+      "flags": [
+        "protected area"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing30055137",
+          "site": "Gallito",
+          "price_usd": 500000,
+          "first_seen": "2026-10-30",
+          "updated": "2026-10-30"
+        },
+        {
+          "source": "infocasas2026listing194680304",
+          "site": "InfoCasas",
+          "price_usd": 500000,
+          "first_seen": "2026-11-29",
+          "updated": null
+        },
+        {
+          "source": "gallito2026villaserrana39hauy",
+          "site": "Gallito",
+          "price_usd": 510000,
+          "first_seen": "2026-08-10",
+          "updated": null
+        },
+        {
+          "source": "infocasas2026listing193312355",
+          "site": "InfoCasas",
+          "price_usd": 510000,
+          "first_seen": "2026-01-23",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 38,71 has",
+          "en": "Farm of 38.71 ha",
+          "source": "gallito2026listing30055137"
+        },
+        {
+          "about": "place",
+          "es": "Campo de 38,71 has pegado al predio reserva de la represa",
+          "en": "38.71 ha farm next to the reserve land of the dam",
+          "source": "gallito2026listing30055137"
+        },
+        {
+          "about": "place",
+          "es": "a 145 Km de Montevideo",
+          "en": "145 km from Montevideo",
+          "source": "gallito2026villaserrana39hauy"
+        },
+        {
+          "about": "water",
+          "es": "varias vertientes hay en distintos lugares del campo ,lo cual tiene un relevante valor debido a la gran problematica de agua existente en toda la zona",
+          "en": "there are several springs in different places on the farm, which is valuable given the serious water problem across the whole area",
+          "source": "gallito2026listing30055137"
+        },
+        {
+          "about": "water",
+          "es": "pegado al predio reserva de la represa",
+          "en": "next to the reserve land of the dam (the reservoir is a neighbour, not on the farm)",
+          "source": "gallito2026listing30055137"
+        },
+        {
+          "about": "water",
+          "es": "entre el campo y el arroyo de los chanchos o miraflores es un area protegida",
+          "en": "between the farm and the Los Chanchos or Miraflores stream is a protected area",
+          "source": "gallito2026listing30055137"
+        },
+        {
+          "about": "water",
+          "es": "además de los manantiales naturales del predio",
+          "en": "besides the plot's natural springs",
+          "source": "gallito2026villaserrana39hauy"
+        },
+        {
+          "about": "protected area",
+          "es": "entre el campo y el arroyo de los chanchos o miraflores es un area protegida",
+          "en": "between the farm and the Los Chanchos or Miraflores stream is a protected area",
+          "source": "gallito2026listing30055137"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "villa-serrana-80ha-g29570694",
+      "name": "80 ha, Villa Serrana, on Ruta 8",
+      "place": "Villa Serrana, on Ruta 8 (Lavalleja)",
+      "area_ha": 80.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Villa Serrana",
+        "lat": -34.3224,
+        "lon": -54.9894,
+        "radius_km": 5
+      },
+      "price_usd": 510000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing29570694",
+          "site": "Gallito",
+          "price_usd": 510000,
+          "first_seen": "2026-08-10",
+          "updated": "2026-11-18"
+        },
+        {
+          "source": "infocasas2026listing193864272",
+          "site": "InfoCasas",
+          "price_usd": 510000,
+          "first_seen": "2026-06-11",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "Campo en venta en Villa Serrana, sobre Ruta 8",
+          "en": "Farm for sale in Villa Serrana, on Ruta 8",
+          "source": "gallito2026listing29570694"
+        },
+        {
+          "about": "water",
+          "es": "con Agua Natural",
+          "en": "with natural water (the source is not named)",
+          "source": "gallito2026listing29570694"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-25-7ha-g29640200",
+      "name": "25.7 ha, Camino Paso Espiga, Minas",
+      "place": "Camino Paso Espiga, Minas (Lavalleja)",
+      "area_ha": 25.7117,
+      "cadastral": {
+        "ha": 25,
+        "m2": 7117
+      },
+      "padron": {
+        "department": "LAVALLEJA",
+        "number": 17111
+      },
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 20
+      },
+      "price_usd": 190000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing29640200",
+          "site": "Gallito",
+          "price_usd": 190000,
+          "first_seen": "2026-08-22",
+          "updated": "2026-08-22"
+        },
+        {
+          "source": "infocasas2026listing194633685",
+          "site": "InfoCasas",
+          "price_usd": 190000,
+          "first_seen": "2026-11-20",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "cuenta con una superficie total de 25 hectáreas y 7.117 m²",
+          "en": "has a total area of 25 hectares and 7,117 m²",
+          "source": "gallito2026listing29640200"
+        },
+        {
+          "about": "place",
+          "es": "Cno. Paso Espiga S/N",
+          "en": "Paso Espiga road, no street number",
+          "source": "gallito2026listing29640200"
+        },
+        {
+          "about": "padron",
+          "es": "identificado con el número de padrón rural N.º 17.111",
+          "en": "identified by rural cadastral parcel number 17,111",
+          "source": "gallito2026listing29640200"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-73ha-g29676044",
+      "name": "73 ha, Aguas Blancas area",
+      "place": "Aguas Blancas area (Lavalleja), reached from Ruta 8",
+      "area_ha": 73.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 15
+      },
+      "price_usd": 640000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026aguasblancas73hauy",
+          "site": "Gallito",
+          "price_usd": 640000,
+          "first_seen": "2026-08-29",
+          "updated": "2026-11-17"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "73 Hác. en un solo padrón",
+          "en": "73 ha in a single cadastral parcel",
+          "source": "gallito2026aguasblancas73hauy"
+        },
+        {
+          "about": "place",
+          "es": "a tan solo 55 km de Punta Del Este y 75 del Centro de Mdeo",
+          "en": "only 55 km from Punta del Este and 75 from central Montevideo",
+          "source": "gallito2026aguasblancas73hauy"
+        },
+        {
+          "about": "water",
+          "es": "arroyo que cruza todo el campo",
+          "en": "a stream that crosses the whole farm",
+          "source": "gallito2026aguasblancas73hauy"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-15ha-g29718668",
+      "name": "15 ha, Chacras de Las Sierras development, Aguas Blancas area",
+      "place": "Chacras de Las Sierras development, Aguas Blancas area (Lavalleja)",
+      "area_ha": 15.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 220000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing29718668",
+          "site": "Gallito",
+          "price_usd": 220000,
+          "first_seen": "2026-09-07",
+          "updated": "2026-09-07"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "son 15 hás (Las Sierras son 1100 hás.)",
+          "en": "it is 15 ha (Las Sierras is 1,100 ha)",
+          "source": "gallito2026listing29718668"
+        },
+        {
+          "about": "water",
+          "es": "con aguadas naturales (tajamar)",
+          "en": "with natural watering points (a farm pond)",
+          "source": "gallito2026listing29718668"
+        },
+        {
+          "about": "water",
+          "es": "cascada con piscina natural",
+          "en": "a waterfall with a natural pool (in the common area)",
+          "source": "gallito2026listing29718668"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "Ultimas chacras a la venta con buena ubicación y orientación",
+          "en": "Last plots for sale with good location and orientation",
+          "source": "gallito2026listing29718668"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "seguridad (personal y cámaras)",
+          "en": "security (guards and cameras); the text quotes no building rules",
+          "source": "gallito2026listing29718668"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-16ha-i194384613",
+      "name": "16 ha, South of Minas",
+      "place": "South of Minas (Lavalleja)",
+      "area_ha": 16.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 20
+      },
+      "price_usd": 160000,
+      "flags": [
+        "forestry lease or plantation"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing194384613",
+          "site": "InfoCasas",
+          "price_usd": 160000,
+          "first_seen": "2026-10-09",
+          "updated": "2026-11-19"
+        },
+        {
+          "source": "gallito2026listing29922360",
+          "site": "Gallito",
+          "price_usd": 160000,
+          "first_seen": "2026-10-10",
+          "updated": null
+        },
+        {
+          "source": "gallito2026listing30137766",
+          "site": "Gallito",
+          "price_usd": 160000,
+          "first_seen": "2026-11-14",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "ofrecemos esta fracción de 16 hectáreas",
+          "en": "we offer this 16 hectare parcel",
+          "source": "infocasas2026listing194384613"
+        },
+        {
+          "about": "place",
+          "es": "Minas, Lavalleja",
+          "en": "Minas, Lavalleja",
+          "source": "infocasas2026listing194384613"
+        },
+        {
+          "about": "place",
+          "es": "A solo 13 minutos de la ciudad de Minas, hacia el sur",
+          "en": "Only 13 minutes south of the city of Minas",
+          "source": "infocasas2026listing194384613"
+        },
+        {
+          "about": "water",
+          "es": "Cañada con agua todo el año: el agua corre de forma permanente, incluso en verano",
+          "en": "A stream with water all year: the water runs permanently, even in summer",
+          "source": "infocasas2026listing194384613"
+        },
+        {
+          "about": "water",
+          "es": "Piscinas naturales escondidas entre el monte",
+          "en": "Natural pools hidden in the woods",
+          "source": "infocasas2026listing194384613"
+        },
+        {
+          "about": "forestry lease or plantation",
+          "es": "Parte importante del valor del campo está en su monte forestal, que puede cosecharse y comercializarse en ciclos aproximados de 8 años",
+          "en": "An important part of the farm's value is its timber plantation, which can be harvested and sold in cycles of about 8 years",
+          "source": "infocasas2026listing194384613"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-15ha-g29930550",
+      "name": "15 ha, Chacras de las Sierras development, Aguas Blancas stream road",
+      "place": "Chacras de las Sierras development, Aguas Blancas stream road (Lavalleja, between Solís de Mataojo and Minas)",
+      "area_ha": 15.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 155000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing29930550",
+          "site": "Gallito",
+          "price_usd": 155000,
+          "first_seen": "2026-10-12",
+          "updated": "2026-10-12"
+        },
+        {
+          "source": "infocasas2026listing194633729",
+          "site": "InfoCasas",
+          "price_usd": 155000,
+          "first_seen": "2026-11-20",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "VENTA DE CHACRAS DE 15 HECTAREAS EN LAVALLEJA",
+          "en": "SALE OF 15 HECTARE CHACRAS IN LAVALLEJA",
+          "source": "gallito2026listing29930550"
+        },
+        {
+          "about": "place",
+          "es": "Cno. Por Arroyo Aguas Blancas",
+          "en": "road along the Aguas Blancas stream",
+          "source": "gallito2026listing29930550"
+        },
+        {
+          "about": "place",
+          "es": "El complejo está ubicado a 1 hora de Montevideo y a 45 minutos de Punta del Este",
+          "en": "The complex is 1 hour from Montevideo and 45 minutes from Punta del Este",
+          "source": "gallito2026listing29930550"
+        },
+        {
+          "about": "water",
+          "es": "rodeado de sierras, montes, cañadas y vegetación autóctona",
+          "en": "surrounded by hills, woods, streams and native vegetation",
+          "source": "gallito2026listing29930550"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "Un desarrollo residencial de chacras integrado al paisaje natural",
+          "en": "A residential development of chacras set into the natural landscape",
+          "source": "gallito2026listing29930550"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "El desarrollo cuenta con amenities y espacios comunes",
+          "en": "The development has amenities and common spaces; the text quotes no building rules",
+          "source": "gallito2026listing29930550"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "la-coronilla-8ha-g3000001277",
+      "name": "8 ha, La Coronilla, Aiguá area",
+      "place": "La Coronilla, Aiguá area (Maldonado)",
+      "area_ha": 8.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "La Coronilla",
+        "lat": -34.3786,
+        "lon": -54.7921,
+        "radius_km": 5
+      },
+      "price_usd": 84000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing3000001277",
+          "site": "Gallito",
+          "price_usd": 84000,
+          "first_seen": "2026-11-11",
+          "updated": "2026-11-11"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Venta de chacra en la coronilla, zona Aigua, 8 Hectareas",
+          "en": "Chacra for sale in La Coronilla, Aiguá area, 8 hectares",
+          "source": "gallito2026listing3000001277"
+        },
+        {
+          "about": "place",
+          "es": "en la coronilla, zona Aigua",
+          "en": "in La Coronilla, Aiguá area",
+          "source": "gallito2026listing3000001277"
+        },
+        {
+          "about": "water",
+          "es": "con agua y arbolada",
+          "en": "with water and trees (the source is not named)",
+          "source": "gallito2026listing3000001277"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "penitente-52ha-g30057873",
+      "name": "52 ha, Estación Penitente, on the panoramic road to Salto del Penitente, Sierras de Minas",
+      "place": "Estación Penitente, on the panoramic road to Salto del Penitente, Sierras de Minas (Lavalleja)",
+      "area_ha": 52.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Salto del Penitente",
+        "lat": -34.372,
+        "lon": -55.0528,
+        "radius_km": 3
+      },
+      "price_usd": 3200000,
+      "flags": [
+        "tourism business"
+      ],
+      "listings": [
+        {
+          "source": "gallito2026listing30057873",
+          "site": "Gallito",
+          "price_usd": 3200000,
+          "first_seen": "2026-10-31",
+          "updated": "2026-10-31"
+        },
+        {
+          "source": "infocasas2026listing194670627",
+          "site": "InfoCasas",
+          "price_usd": 3200000,
+          "first_seen": "2026-11-27",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "este campo de 52 hectáreas alberga un emprendimiento turístico de primer nivel",
+          "en": "this 52 hectare farm holds a first-class tourism business",
+          "source": "gallito2026listing30057873"
+        },
+        {
+          "about": "place",
+          "es": "Ubicado en lo alto de las Sierras de Minas, sobre la Ruta Panorámica al Salto del Penitente",
+          "en": "Located high in the Sierras de Minas, on the Panoramic Road to the Salto del Penitente",
+          "source": "gallito2026listing30057873"
+        },
+        {
+          "about": "place",
+          "es": "A 20 km de la ciudad de Minas",
+          "en": "20 km from the city of Minas",
+          "source": "gallito2026listing30057873"
+        },
+        {
+          "about": "water",
+          "es": "Represa y agua de manantial, con abastecimiento en todo el predio",
+          "en": "Dam and spring water, supplied across the whole property",
+          "source": "gallito2026listing30057873"
+        },
+        {
+          "about": "water",
+          "es": "Senderos, quebradas, cerros",
+          "en": "Trails, ravines, hills",
+          "source": "gallito2026listing30057873"
+        },
+        {
+          "about": "water",
+          "es": "Sistema de recolección de agua",
+          "en": "Water collection system",
+          "source": "gallito2026listing30057873"
+        },
+        {
+          "about": "tourism business",
+          "es": "El restaurante y el alojamiento se encuentran en pleno funcionamiento",
+          "en": "The restaurant and the lodging are fully operating",
+          "source": "gallito2026listing30057873"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "penitente-32ha-i194670706",
+      "name": "32 ha, Estación Penitente, on the panoramic road to Salto del Penitente, Sierras de Minas",
+      "place": "Estación Penitente, on the panoramic road to Salto del Penitente, Sierras de Minas (Lavalleja)",
+      "area_ha": 32.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Salto del Penitente",
+        "lat": -34.372,
+        "lon": -55.0528,
+        "radius_km": 3
+      },
+      "price_usd": 2100000,
+      "flags": [
+        "tourism business"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing194670706",
+          "site": "InfoCasas",
+          "price_usd": 2100000,
+          "first_seen": "2026-11-27",
+          "updated": "2026-11-27"
+        },
+        {
+          "source": "infocasas2026listing190877975",
+          "site": "InfoCasas",
+          "price_usd": 2500000,
+          "first_seen": "2024-02-09",
+          "updated": null
+        },
+        {
+          "source": "infocasas2026listing190674363",
+          "site": "InfoCasas",
+          "price_usd": null,
+          "first_seen": "2023-11-04",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "se encuentra este campo de 32 ha.",
+          "en": "lies this 32 ha farm",
+          "source": "infocasas2026listing194670706"
+        },
+        {
+          "about": "place",
+          "es": "sobre la ruta Panorámica al Salto del Penitente",
+          "en": "on the Panoramic road to the Salto del Penitente",
+          "source": "infocasas2026listing194670706"
+        },
+        {
+          "about": "place",
+          "es": "Se ubica a 100 km de Punta del Este, 140 km de Montevideo y 20 km de Minas",
+          "en": "It is 100 km from Punta del Este, 140 km from Montevideo and 20 km from Minas",
+          "source": "infocasas2026listing194670706"
+        },
+        {
+          "about": "water",
+          "es": "Represa, agua de manantial lo que genera agua en todo el predio",
+          "en": "Dam, spring water, which gives water across the whole property",
+          "source": "infocasas2026listing194670706"
+        },
+        {
+          "about": "water",
+          "es": "Senderos, quebradas, cerros",
+          "en": "Trails, ravines, hills",
+          "source": "infocasas2026listing194670706"
+        },
+        {
+          "about": "water",
+          "es": "Senderos, quebradas, arroyo, manantiales",
+          "en": "Trails, ravines, stream, springs",
+          "source": "infocasas2026listing190877975"
+        },
+        {
+          "about": "water",
+          "es": "Pozo de agua con autorización para industrialización",
+          "en": "Water well with authorisation for industrial use",
+          "source": "infocasas2026listing190674363"
+        },
+        {
+          "about": "water",
+          "es": "sistema de recolección de aguas",
+          "en": "rainwater collection system",
+          "source": "infocasas2026listing194670706"
+        },
+        {
+          "about": "tourism business",
+          "es": "El restaurante y la hoteleria, están funcionado muy bien",
+          "en": "The restaurant and the lodging are running very well",
+          "source": "infocasas2026listing194670706"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "penitente-62ha-i194676400",
+      "name": "62 ha, Estación Penitente, Salto del Penitente",
+      "place": "Estación Penitente, Salto del Penitente (Lavalleja)",
+      "area_ha": 62.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Salto del Penitente",
+        "lat": -34.372,
+        "lon": -55.0528,
+        "radius_km": 3
+      },
+      "price_usd": 4000000,
+      "flags": [
+        "tourism business"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing194676400",
+          "site": "InfoCasas",
+          "price_usd": 4000000,
+          "first_seen": "2026-11-27",
+          "updated": "2026-11-27"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "32 hectáreas con restaurante, viñedo, parque natural, senderos, pozo de agua y 3 EcoSuites ... 20 hectáreas con casa de aproximadamente 500 m², lago y viñedo ... 2 chacras independientes de 5 hectáreas",
+          "en": "32 hectares with restaurant, vineyard, natural park, trails, water well and 3 EcoSuites ... 20 hectares with a house of about 500 m², lake and vineyard ... 2 independent 5 hectare chacras",
+          "source": "infocasas2026listing194676400"
+        },
+        {
+          "about": "place",
+          "es": "Salto del Penitente, Lavalleja, Uruguay",
+          "en": "Salto del Penitente, Lavalleja, Uruguay",
+          "source": "infocasas2026listing194676400"
+        },
+        {
+          "about": "water",
+          "es": "pozo de agua",
+          "en": "water well",
+          "source": "infocasas2026listing194676400"
+        },
+        {
+          "about": "water",
+          "es": "lago y viñedo",
+          "en": "lake and vineyard",
+          "source": "infocasas2026listing194676400"
+        },
+        {
+          "about": "tourism business",
+          "es": "32 hectáreas con restaurante, viñedo, parque natural, senderos, pozo de agua y 3 EcoSuites",
+          "en": "32 hectares with restaurant, vineyard, natural park, trails, water well and 3 EcoSuites",
+          "source": "infocasas2026listing194676400"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "cerro-catedral-80ha-g30179659",
+      "name": "80 ha, Cerro Catedral area, on Ruta 109 and the road to Cerro Catedral",
+      "place": "Cerro Catedral area, on Ruta 109 and the road to Cerro Catedral (Maldonado, north of Aiguá)",
+      "area_ha": 80.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Cerro Catedral",
+        "lat": -34.3829,
+        "lon": -54.6741,
+        "radius_km": 5
+      },
+      "price_usd": 560000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "gallito2026listing30179659",
+          "site": "Gallito",
+          "price_usd": 560000,
+          "first_seen": "2026-11-19",
+          "updated": "2026-11-19"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de casi 80 hectáreas en la zona del Cerro Catedral, Maldonado",
+          "en": "Farm of almost 80 hectares in the Cerro Catedral area, Maldonado",
+          "source": "gallito2026listing30179659"
+        },
+        {
+          "about": "place",
+          "es": "sobre ruta 109 y camino al Cerro Catedral, con fácil acceso",
+          "en": "on Ruta 109 and the road to Cerro Catedral, with easy access",
+          "source": "gallito2026listing30179659"
+        },
+        {
+          "about": "place",
+          "es": "A 20 km de Aiguá",
+          "en": "20 km from Aiguá",
+          "source": "gallito2026listing30179659"
+        },
+        {
+          "about": "water",
+          "es": "Dispone de manantiales, cañadas y otros cursos de agua",
+          "en": "It has springs, streams and other watercourses",
+          "source": "gallito2026listing30179659"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-15ha-i190216140",
+      "name": "15 ha, Chacras de Las Sierras development, Aguas Blancas stream road",
+      "place": "Chacras de Las Sierras development, Aguas Blancas stream road (Lavalleja, between Solís de Mataojo and Minas)",
+      "area_ha": 15.0,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 190000,
+      "flags": [
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing190216140",
+          "site": "InfoCasas",
+          "price_usd": 190000,
+          "first_seen": "2023-03-16",
+          "updated": "2026-07-25"
+        },
+        {
+          "source": "gallito2026listing23475742",
+          "site": "Gallito",
+          "price_usd": 190000,
+          "first_seen": "2026-06-27",
+          "updated": null
+        },
+        {
+          "source": "gallito2026listing29623833",
+          "site": "Gallito",
+          "price_usd": 190000,
+          "first_seen": "2026-08-19",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Estupenda chacra de más de 15 hectáreas en venta",
+          "en": "Superb chacra of more than 15 hectares for sale",
+          "source": "infocasas2026listing190216140"
+        },
+        {
+          "about": "place",
+          "es": "Camino Arroyo aguas blancas",
+          "en": "Aguas Blancas stream road",
+          "source": "infocasas2026listing190216140"
+        },
+        {
+          "about": "place",
+          "es": "A una hora del Aeropuerto Internacional de Carrasco y tan solo a 45 minutos de Punta del Este",
+          "en": "One hour from Carrasco International Airport and only 45 minutes from Punta del Este",
+          "source": "infocasas2026listing190216140"
+        },
+        {
+          "about": "water",
+          "es": "La misma ya cuenta con acceso a electricidad y agua",
+          "en": "It already has access to electricity and water",
+          "source": "infocasas2026listing190216140"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "El campo está fraccionado en 60 chacras",
+          "en": "The land is divided into 60 chacras",
+          "source": "infocasas2026listing190216140"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-14ha-i191068811",
+      "name": "14 ha, Chacras de las Sierras, Sierra de Aguas Blancas, Lavalleja",
+      "place": "Chacras de las Sierras, Sierra de Aguas Blancas, Lavalleja (north east of Solis de Mataojo)",
+      "area_ha": 14,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 220000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing191068811",
+          "site": "InfoCasas",
+          "price_usd": 220000,
+          "first_seen": "2024-06-25",
+          "updated": "2024-06-25"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Espectacular chacra de 14 hectareas a la venta",
+          "en": "Spectacular 14 hectare chacra for sale",
+          "source": "infocasas2026listing191068811"
+        },
+        {
+          "about": "place",
+          "es": "En lo alto de la Sierra de Aguas Blancas a 400 metros sobre el nivel del mar",
+          "en": "High on the Sierra de Aguas Blancas at 400 metres above sea level",
+          "source": "infocasas2026listing191068811"
+        },
+        {
+          "about": "place",
+          "es": "A una hora del Aeropuerto Internacional de Carrasco y tan solo a 45 minutos de Punta del Este",
+          "en": "One hour from Carrasco International Airport and only 45 minutes from Punta del Este",
+          "source": "infocasas2026listing191068811"
+        },
+        {
+          "about": "water",
+          "es": "De tanto en tanto el agua emerge para dar testimonio de la riqueza de estas tierras",
+          "en": "Now and then water emerges, bearing witness to the richness of this land (said of the whole development, not this lot)",
+          "source": "infocasas2026listing191068811"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "a la venta en el exclusivo emprendimiento Chacras de Las Sierras",
+          "en": "for sale in the exclusive Chacras de Las Sierras development",
+          "source": "infocasas2026listing191068811"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "El campo está fraccionado en 60 chacras",
+          "en": "The land is divided into 60 chacras",
+          "source": "infocasas2026listing191068811"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-16ha-i189546145",
+      "name": "16 ha, Chacras de las Sierras, Lavalleja",
+      "place": "Chacras de las Sierras, Lavalleja (the text says 'las sierras de minas')",
+      "area_ha": 16,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 240000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing189546145",
+          "site": "InfoCasas",
+          "price_usd": 240000,
+          "first_seen": "2022-08-13",
+          "updated": "2026-11-13"
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "Un lugar soñado en las sierras de minas.",
+          "en": "A dream place in the hills of Minas.",
+          "source": "infocasas2026listing189546145"
+        },
+        {
+          "about": "place",
+          "es": "A una hora del Aeropuerto Internacional de Carrasco y tan solo a 45 minutos de Punta del Este",
+          "en": "One hour from Carrasco International Airport and only 45 minutes from Punta del Este",
+          "source": "infocasas2026listing189546145"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "Algunos servicios: Personal y encargados residentes Vigilancia 24 hs",
+          "en": "Some services: resident staff and caretakers, 24 hour security",
+          "source": "infocasas2026listing189546145"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "El campo está fraccionado en 60 chacras",
+          "en": "The land is divided into 60 chacras",
+          "source": "infocasas2026listing189546145"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-16ha-i190588716",
+      "name": "16 ha, Chacras de las Sierras, Sierra de las Animas, north east of Solis de Mataojo, Lavalleja",
+      "place": "Chacras de las Sierras, Sierra de las Animas, north east of Solis de Mataojo, Lavalleja",
+      "area_ha": 16,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 250000,
+      "flags": [
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing190588716",
+          "site": "InfoCasas",
+          "price_usd": 250000,
+          "first_seen": "2023-09-25",
+          "updated": "2026-10-01"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "CHACRA EN VENTA de 16 hectáreas con la mejor orientación noroeste",
+          "en": "CHACRA FOR SALE of 16 hectares with the best north west aspect",
+          "source": "infocasas2026listing190588716"
+        },
+        {
+          "about": "place",
+          "es": "RECORRIENDO EL CAMINO DE LAS SIERRAS AL NORESTE DE LA LOCALIDAD DE SOLÍS DE MATAOJO",
+          "en": "TRAVELLING THE SIERRAS ROAD NORTH EAST OF THE TOWN OF SOLIS DE MATAOJO",
+          "source": "infocasas2026listing190588716"
+        },
+        {
+          "about": "place",
+          "es": "a tan solo 1 hora de Montevideo",
+          "en": "only 1 hour from Montevideo",
+          "source": "infocasas2026listing190588716"
+        },
+        {
+          "about": "water",
+          "es": "De tanto en tanto el agua emerge para dar testimonio de la riqueza de estas tierras",
+          "en": "Now and then water emerges, bearing witness to the richness of this land (said of the whole development, not this lot)",
+          "source": "infocasas2026listing190588716"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "El campo está fraccionado en 60 chacras",
+          "en": "The land is divided into 60 chacras",
+          "source": "infocasas2026listing190588716"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-15ha-i194351147",
+      "name": "15 ha, Chacras de las Sierras, Lavalleja",
+      "place": "Chacras de las Sierras, Lavalleja (Solis de Mataojo area)",
+      "area_ha": 15,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 210000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing194351147",
+          "site": "InfoCasas",
+          "price_usd": 210000,
+          "first_seen": "2026-10-02",
+          "updated": "2026-11-26"
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "Chacra ubicada en el exclusivo complejo Chacras de las Sierras, en un espectacular entorno serrano",
+          "en": "Chacra located in the exclusive Chacras de las Sierras complex, in spectacular hill country",
+          "source": "infocasas2026listing194351147"
+        },
+        {
+          "about": "place",
+          "es": "a solo 1 hora de Montevideo y Punta del Este",
+          "en": "only 1 hour from Montevideo and Punta del Este",
+          "source": "infocasas2026listing194351147"
+        },
+        {
+          "about": "water",
+          "es": "Cuenta con tajamar",
+          "en": "It has a farm dam",
+          "source": "infocasas2026listing194351147"
+        },
+        {
+          "about": "water",
+          "es": "cascadas, cursos de agua",
+          "en": "waterfalls, watercourses (in the common areas)",
+          "source": "infocasas2026listing194351147"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "rodeada por más de 100 hectáreas de áreas comunes",
+          "en": "surrounded by more than 100 hectares of common areas",
+          "source": "infocasas2026listing194351147"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "Chacra ubicada en el exclusivo complejo Chacras de las Sierras",
+          "en": "Chacra located in the exclusive Chacras de las Sierras complex",
+          "source": "infocasas2026listing194351147"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-15ha-i194351148",
+      "name": "15 ha, Chacras de las Sierras, Lavalleja",
+      "place": "Chacras de las Sierras, Lavalleja (Solis de Mataojo area)",
+      "area_ha": 15,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 210000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing194351148",
+          "site": "InfoCasas",
+          "price_usd": 210000,
+          "first_seen": "2026-10-02",
+          "updated": "2026-11-26"
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "Ubicada en espectacular entorno serrano",
+          "en": "Located in spectacular hill country",
+          "source": "infocasas2026listing194351148"
+        },
+        {
+          "about": "place",
+          "es": "A solo 1 hora de Montevideo y Punta del Este",
+          "en": "Only 1 hour from Montevideo and Punta del Este",
+          "source": "infocasas2026listing194351148"
+        },
+        {
+          "about": "water",
+          "es": "cascadas, cursos de agua",
+          "en": "waterfalls, watercourses (in the common areas)",
+          "source": "infocasas2026listing194351148"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "más de 100 ha comunes de parques",
+          "en": "more than 100 ha of common parkland",
+          "source": "infocasas2026listing194351148"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "Chacra ubicada en el complejo",
+          "en": "Chacra located in the complex",
+          "source": "infocasas2026listing194351148"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-23ha-i194628767",
+      "name": "23 ha, Chacras de las Sierras, Lavalleja, 25 km from Solis de Mataojo",
+      "place": "Chacras de las Sierras, Lavalleja, 25 km from Solis de Mataojo",
+      "area_ha": 23,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 205000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing194628767",
+          "site": "InfoCasas",
+          "price_usd": 205000,
+          "first_seen": "2026-11-19",
+          "updated": "2026-11-19"
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "LOTE EN CHACRAS DE LAS SIERRAS",
+          "en": "LOT IN CHACRAS DE LAS SIERRAS",
+          "source": "infocasas2026listing194628767"
+        },
+        {
+          "about": "place",
+          "es": "Montevideo: 103km Punta del Este: 110km Solis de Mataojo: 25km",
+          "en": "Montevideo 103 km, Punta del Este 110 km, Solis de Mataojo 25 km",
+          "source": "infocasas2026listing194628767"
+        },
+        {
+          "about": "water",
+          "es": "Tapera, pozo de agua y laguna.",
+          "en": "A ruined dwelling, a water well and a pond.",
+          "source": "infocasas2026listing194628767"
+        },
+        {
+          "about": "water",
+          "es": "laguna",
+          "en": "pond",
+          "source": "infocasas2026listing194628767"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "Chacra de las Sierras cuenta con Club House, cancha y escuela de Polo, producción de vinos, vigilancia 24 horas",
+          "en": "Chacra de las Sierras has a club house, a polo field and school, wine making, 24 hour security",
+          "source": "infocasas2026listing194628767"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "LOTE EN CHACRAS DE LAS SIERRAS",
+          "en": "LOT IN CHACRAS DE LAS SIERRAS",
+          "source": "infocasas2026listing194628767"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-15ha-i194629670",
+      "name": "15 ha, Chacras de las Sierras, Lavalleja, 18 km from Solis de Mataojo",
+      "place": "Chacras de las Sierras, Lavalleja, 18 km from Solis de Mataojo",
+      "area_ha": 15,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 180000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing194629670",
+          "site": "InfoCasas",
+          "price_usd": 180000,
+          "first_seen": "2026-11-19",
+          "updated": "2026-11-19"
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "Lindo lote en Chacras de las Sierras.",
+          "en": "Nice lot in Chacras de las Sierras.",
+          "source": "infocasas2026listing194629670"
+        },
+        {
+          "about": "place",
+          "es": "Montevideo: 100km Punta del Este: 80km Solis de Mataojo: 18km",
+          "en": "Montevideo 100 km, Punta del Este 80 km, Solis de Mataojo 18 km",
+          "source": "infocasas2026listing194629670"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "vigilancia 24 horas",
+          "en": "24 hour security",
+          "source": "infocasas2026listing194629670"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "Lindo lote en Chacras de las Sierras.",
+          "en": "Nice lot in Chacras de las Sierras.",
+          "source": "infocasas2026listing194629670"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-20ha-i194624368",
+      "name": "20 ha, Chacras de las Sierras, Sierra de las Animas, Lavalleja",
+      "place": "Chacras de las Sierras, Sierra de las Animas, Lavalleja",
+      "area_ha": 20,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 240000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing194624368",
+          "site": "InfoCasas",
+          "price_usd": 240000,
+          "first_seen": "2026-11-18",
+          "updated": "2026-11-18"
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "Chacras de Las Sierras se sitúa en el corazón de las Sierras de las Ánimas.",
+          "en": "Chacras de Las Sierras lies in the heart of the Sierras de las Animas.",
+          "source": "infocasas2026listing194624368"
+        },
+        {
+          "about": "place",
+          "es": "A solo una hora de Montevideo y 45 minutos de Punta del Este.",
+          "en": "Only an hour from Montevideo and 45 minutes from Punta del Este.",
+          "source": "infocasas2026listing194624368"
+        },
+        {
+          "about": "water",
+          "es": "Parque con cascadas para campings y paseos.",
+          "en": "Park with waterfalls for camping and walks (common area).",
+          "source": "infocasas2026listing194624368"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "acceso a más de 100 hectáreas de áreas comunes",
+          "en": "access to more than 100 hectares of common areas",
+          "source": "infocasas2026listing194624368"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "60 chacras de hasta 20 hectáreas cada una, dentro de un predio de más de 1.100 hectáreas",
+          "en": "60 chacras of up to 20 hectares each, within an estate of more than 1,100 hectares",
+          "source": "infocasas2026listing194624368"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-20ha-i189618899",
+      "name": "20 ha, Chacras de las Sierras, Lavalleja",
+      "place": "Chacras de las Sierras, Lavalleja (listed under Solis de Mataojo)",
+      "area_ha": 20,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 8
+      },
+      "price_usd": 720000,
+      "flags": [
+        "gated development with building rules",
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing189618899",
+          "site": "InfoCasas",
+          "price_usd": 720000,
+          "first_seen": "2022-09-12",
+          "updated": "2026-11-13"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Espectacular chacra de 20 hectareas en Chacra de las Sierras.",
+          "en": "Spectacular 20 hectare chacra in Chacra de las Sierras.",
+          "source": "infocasas2026listing189618899"
+        },
+        {
+          "about": "place",
+          "es": "en Chacra de las Sierras",
+          "en": "in Chacra de las Sierras",
+          "source": "infocasas2026listing189618899"
+        },
+        {
+          "about": "water",
+          "es": "Agua de pozo",
+          "en": "Well water",
+          "source": "infocasas2026listing189618899"
+        },
+        {
+          "about": "gated development with building rules",
+          "es": "Emprendimiento privado con viñedo, club house, caballos, cancha de polo, seguridad.",
+          "en": "Private development with vineyard, club house, horses, polo field, security.",
+          "source": "infocasas2026listing189618899"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "Espectacular chacra de 20 hectareas en Chacra de las Sierras.",
+          "en": "Spectacular 20 hectare chacra in Chacra de las Sierras.",
+          "source": "infocasas2026listing189618899"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "villa-serrana-34ha-i194051781",
+      "name": "34 ha, Molles de Aiguá, Lavalleja",
+      "place": "Molles de Aiguá, Lavalleja (Aiguá sierras; title says Villa Serrana)",
+      "area_ha": 34,
+      "cadastral": null,
+      "padron": {
+        "department": "LAVALLEJA",
+        "number": 5734
+      },
+      "at": {
+        "near": "Villa Serrana",
+        "lat": -34.3224,
+        "lon": -54.9894,
+        "radius_km": 10
+      },
+      "price_usd": 221000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing194051781",
+          "site": "InfoCasas",
+          "price_usd": 221000,
+          "first_seen": "2026-07-29",
+          "updated": "2026-11-30"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Se ofrecen en venta 34 hectáreas pertenecientes al padrón 5734, cuya superficie total es de aproximadamente 44 hectáreas.",
+          "en": "34 hectares are offered for sale, belonging to padron 5734, whose total area is about 44 hectares.",
+          "source": "infocasas2026listing194051781"
+        },
+        {
+          "about": "place",
+          "es": "Excelente oportunidad en Molles de Aiguá, Lavalleja, en plena zona serrana",
+          "en": "Excellent opportunity in Molles de Aiguá, Lavalleja, in the heart of the hill country",
+          "source": "infocasas2026listing194051781"
+        },
+        {
+          "about": "padron",
+          "es": "pertenecientes al padrón 5734",
+          "en": "belonging to padron 5734",
+          "source": "infocasas2026listing194051781"
+        },
+        {
+          "about": "soil",
+          "es": "Cuenta con Índice CONEAT 30. El padrón está compuesto mayormente por suelo CONEAT 2.11b, ... y en una menor proporción por suelo 2.12",
+          "en": "It has a CONEAT index of 30. The padron is mostly CONEAT soil 2.11b ... and to a lesser extent soil 2.12",
+          "source": "infocasas2026listing194051781"
+        },
+        {
+          "about": "water",
+          "es": "En las imágenes también se aprecia presencia de ganado y un tajamar",
+          "en": "The photos also show cattle and a farm dam",
+          "source": "infocasas2026listing194051781"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "la-coronilla-96ha-i190938698",
+      "name": "96 ha, La Coronilla, off Ruta 39, Maldonado",
+      "place": "La Coronilla, off Ruta 39, Maldonado (Aiguá sierras)",
+      "area_ha": 96,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "La Coronilla",
+        "lat": -34.3786,
+        "lon": -54.7921,
+        "radius_km": 5
+      },
+      "price_usd": 336000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing190938698",
+          "site": "InfoCasas",
+          "price_usd": 336000,
+          "first_seen": "2024-04-05",
+          "updated": "2026-11-25"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo ganadero forestal de 96 has",
+          "en": "Livestock and forestry farm of 96 ha",
+          "source": "infocasas2026listing190938698"
+        },
+        {
+          "about": "place",
+          "es": "Ruta 39 y 15 kms de camino vecinal",
+          "en": "Ruta 39 and 15 km of local road",
+          "source": "infocasas2026listing190938698"
+        },
+        {
+          "about": "place",
+          "es": "ubicado a 80kms de Punta del Este",
+          "en": "located 80 km from Punta del Este",
+          "source": "infocasas2026listing190938698"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-45ha-i192163121",
+      "name": "45 ha, Aiguá, Ruta 39, Maldonado",
+      "place": "Aiguá, Ruta 39, Maldonado",
+      "area_ha": 45,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 15
+      },
+      "price_usd": 245000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing192163121",
+          "site": "InfoCasas",
+          "price_usd": 245000,
+          "first_seen": "2025-03-18",
+          "updated": "2026-07-25"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Superficie total: 45 hectáreas",
+          "en": "Total area: 45 hectares",
+          "source": "infocasas2026listing192163121"
+        },
+        {
+          "about": "place",
+          "es": "Ubicada en la hermosa zona de Aiguá",
+          "en": "Located in the beautiful Aiguá area",
+          "source": "infocasas2026listing192163121"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-8ha-i193699166",
+      "name": "8 ha, Ruta 39 south of Aiguá, Maldonado",
+      "place": "Ruta 39 south of Aiguá, Maldonado",
+      "area_ha": 8,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 20
+      },
+      "price_usd": 85000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193699166",
+          "site": "InfoCasas",
+          "price_usd": 85000,
+          "first_seen": "2026-05-02",
+          "updated": "2026-05-02"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "8 hectáreas listas para tu proyecto",
+          "en": "8 hectares ready for your project",
+          "source": "infocasas2026listing193699166"
+        },
+        {
+          "about": "place",
+          "es": "Chacra en ruta 39 antes de Aigua",
+          "en": "Chacra on Ruta 39 before Aiguá",
+          "source": "infocasas2026listing193699166"
+        },
+        {
+          "about": "water",
+          "es": "Con manantiales naturales",
+          "en": "With natural springs",
+          "source": "infocasas2026listing193699166"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-12ha-i193853960",
+      "name": "12 ha, Off Ruta 39, 20 km from Aiguá, Maldonado",
+      "place": "Off Ruta 39, 20 km from Aiguá, Maldonado",
+      "area_ha": 12,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 20
+      },
+      "price_usd": 260000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193853960",
+          "site": "InfoCasas",
+          "price_usd": 260000,
+          "first_seen": "2026-06-09",
+          "updated": "2026-08-11"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "esta encantadora chacra de 12 hectáreas",
+          "en": "this charming 12 hectare chacra",
+          "source": "infocasas2026listing193853960"
+        },
+        {
+          "about": "place",
+          "es": "Ubicada a tan solo 600 metros de la Ruta 39, sobre camino vecinal de buen acceso",
+          "en": "Located only 600 metres from Ruta 39, on a local road with good access",
+          "source": "infocasas2026listing193853960"
+        },
+        {
+          "about": "place",
+          "es": "Se encuentra a solo 20 km de Aiguá y 70 km de Punta del Este",
+          "en": "It is only 20 km from Aiguá and 70 km from Punta del Este",
+          "source": "infocasas2026listing193853960"
+        },
+        {
+          "about": "water",
+          "es": "Cañada natural que atraviesa el predio.",
+          "en": "A natural stream crosses the property.",
+          "source": "infocasas2026listing193853960"
+        },
+        {
+          "about": "water",
+          "es": "Piscinas naturales que embellecen el paisaje",
+          "en": "Natural pools that grace the landscape",
+          "source": "infocasas2026listing193853960"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "cerro-catedral-12-6ha-i193675483",
+      "name": "12.6 ha, Cerro Catedral area, Ruta 109, 10 minutes from Aiguá, Maldonado",
+      "place": "Cerro Catedral area, Ruta 109, 10 minutes from Aiguá, Maldonado",
+      "area_ha": 12.6,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Cerro Catedral",
+        "lat": -34.3829,
+        "lon": -54.6741,
+        "radius_km": 5
+      },
+      "price_usd": 96000,
+      "flags": [
+        "subdivision lot"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing193675483",
+          "site": "InfoCasas",
+          "price_usd": 96000,
+          "first_seen": "2026-04-25",
+          "updated": "2026-12-01"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Chacra de 12,6 Has Cerro Catedral",
+          "en": "12.6 ha chacra, Cerro Catedral",
+          "source": "infocasas2026listing193675483"
+        },
+        {
+          "about": "place",
+          "es": "Ruta 109 a 10 minutos de Aiguá",
+          "en": "Ruta 109, 10 minutes from Aiguá",
+          "source": "infocasas2026listing193675483"
+        },
+        {
+          "about": "place",
+          "es": "2 minutos de la escuela rural N°33 Sauce de Aiguá",
+          "en": "2 minutes from rural school No. 33, Sauce de Aiguá",
+          "source": "infocasas2026listing193675483"
+        },
+        {
+          "about": "water",
+          "es": "las cañadas cristalinas",
+          "en": "the crystal clear streams (said of the whole subdivision)",
+          "source": "infocasas2026listing193675483"
+        },
+        {
+          "about": "subdivision lot",
+          "es": "emerge un fraccionamiento de chacras único",
+          "en": "a unique subdivision of chacras arises",
+          "source": "infocasas2026listing193675483"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-60ha-i190509129",
+      "name": "60 ha, Valle de Aiguá, on a national route, Maldonado",
+      "place": "Valle de Aiguá, on a national route, Maldonado",
+      "area_ha": 60,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 15
+      },
+      "price_usd": 400000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing190509129",
+          "site": "InfoCasas",
+          "price_usd": 400000,
+          "first_seen": "2023-08-25",
+          "updated": "2026-02-06"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Hermoso campo de 60 hectáreas en el prestigioso Valle de Aiguá.",
+          "en": "Beautiful 60 hectare farm in the prestigious Aiguá valley.",
+          "source": "infocasas2026listing190509129"
+        },
+        {
+          "about": "place",
+          "es": "en el prestigioso Valle de Aiguá",
+          "en": "in the prestigious Aiguá valley",
+          "source": "infocasas2026listing190509129"
+        },
+        {
+          "about": "water",
+          "es": "monte, cañada, abrigo y agua permanente",
+          "en": "woodland, stream, shelter and permanent water",
+          "source": "infocasas2026listing190509129"
+        },
+        {
+          "about": "water",
+          "es": "agua permanente",
+          "en": "permanent water",
+          "source": "infocasas2026listing190509129"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "paraje-alferez-60ha-i193367083",
+      "name": "60 ha, Paraje Alférez, Maldonado, 30 km from Aiguá by Ruta 109",
+      "place": "Paraje Alférez, Maldonado, 30 km from Aiguá by Ruta 109",
+      "area_ha": 60,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Paraje Alférez",
+        "lat": -34.3343,
+        "lon": -54.4927,
+        "radius_km": 5
+      },
+      "price_usd": 228000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193367083",
+          "site": "InfoCasas",
+          "price_usd": 228000,
+          "first_seen": "2026-02-06",
+          "updated": "2026-08-26"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Superficie total: 60 ha",
+          "en": "Total area: 60 ha",
+          "source": "infocasas2026listing193367083"
+        },
+        {
+          "about": "place",
+          "es": "Campo de 60 hectáreas ubicado en Paraje Alférez, departamento de Maldonado.",
+          "en": "60 hectare farm located in Paraje Alférez, department of Maldonado.",
+          "source": "infocasas2026listing193367083"
+        },
+        {
+          "about": "place",
+          "es": "Se encuentra a solo 30km de Aiguá por Ruta 109 y a 45 km de la ciudad de Rocha.",
+          "en": "It is only 30 km from Aiguá by Ruta 109 and 45 km from the city of Rocha.",
+          "source": "infocasas2026listing193367083"
+        },
+        {
+          "about": "soil",
+          "es": "CONEAT: 60",
+          "en": "CONEAT: 60",
+          "source": "infocasas2026listing193367083"
+        },
+        {
+          "about": "water",
+          "es": "Cuenta con cañada de agua permanente",
+          "en": "It has a stream with permanent water",
+          "source": "infocasas2026listing193367083"
+        },
+        {
+          "about": "water",
+          "es": "vertientes naturales",
+          "en": "natural springs",
+          "source": "infocasas2026listing193367083"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "la-coronilla-61ha-i193843753",
+      "name": "61 ha, La Coronilla",
+      "place": "La Coronilla ('las coronillas'), Aiguá area, Maldonado",
+      "area_ha": 61,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "La Coronilla",
+        "lat": -34.3786,
+        "lon": -54.7921,
+        "radius_km": 5
+      },
+      "price_usd": 481900,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193843753",
+          "site": "InfoCasas",
+          "price_usd": 481900,
+          "first_seen": "2026-06-05",
+          "updated": "2026-11-03"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Venta de campo zona de Aigua,61 hectareas en las coronillas",
+          "en": "Farm for sale, Aiguá area, 61 hectares in las coronillas",
+          "source": "infocasas2026listing193843753"
+        },
+        {
+          "about": "place",
+          "es": "zona de Aigua,61 hectareas en las coronillas",
+          "en": "Aiguá area, 61 hectares in las coronillas",
+          "source": "infocasas2026listing193843753"
+        },
+        {
+          "about": "water",
+          "es": "aguadas",
+          "en": "watering places",
+          "source": "infocasas2026listing193843753"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-68ha-i192368151",
+      "name": "68 ha, Aiguá area, Maldonado, on a national route",
+      "place": "Aiguá area, Maldonado, on a national route (title says Ruta 39, text and address say Ruta 8)",
+      "area_ha": 68,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 20
+      },
+      "price_usd": 591600,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing192368151",
+          "site": "InfoCasas",
+          "price_usd": 591600,
+          "first_seen": "2025-05-09",
+          "updated": "2026-06-09"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Muy interesante campo de 68ha con costa de arroyo",
+          "en": "Very interesting 68 ha farm with stream frontage",
+          "source": "infocasas2026listing192368151"
+        },
+        {
+          "about": "place",
+          "es": "inmejorable acceso sobre ruta nacional N8",
+          "en": "unbeatable access on national route 8",
+          "source": "infocasas2026listing192368151"
+        },
+        {
+          "about": "soil",
+          "es": "cuenta con suelos de buen índice coneat como 2.21 10.7 y 3.54 promediando valores de 100 de productividad",
+          "en": "has soils of good CONEAT index such as 2.21, 10.7 and 3.54, averaging productivity values of 100",
+          "source": "infocasas2026listing192368151"
+        },
+        {
+          "about": "water",
+          "es": "buena distribución de agua permanente con costa de arroyo",
+          "en": "good distribution of permanent water with stream frontage",
+          "source": "infocasas2026listing192368151"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-14ha-i193864004",
+      "name": "14 ha, Ruta 13, 8 km from Aiguá, Maldonado",
+      "place": "Ruta 13, 8 km from Aiguá, Maldonado",
+      "area_ha": 14,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 8
+      },
+      "price_usd": 198000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193864004",
+          "site": "InfoCasas",
+          "price_usd": 198000,
+          "first_seen": "2026-06-11",
+          "updated": "2026-08-11"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Excelente chacra de 14 hectáreas",
+          "en": "Excellent 14 hectare chacra",
+          "source": "infocasas2026listing193864004"
+        },
+        {
+          "about": "place",
+          "es": "ubicada sobre Ruta 13, a tan solo 8 kilómetros de la ciudad de Aiguá",
+          "en": "located on Ruta 13, only 8 kilometres from the town of Aiguá",
+          "source": "infocasas2026listing193864004"
+        },
+        {
+          "about": "place",
+          "es": "a tan solo 8 kilómetros de la ciudad de Aiguá",
+          "en": "only 8 kilometres from the town of Aiguá",
+          "source": "infocasas2026listing193864004"
+        },
+        {
+          "about": "water",
+          "es": "La propiedad cuenta además con costa de arroyo",
+          "en": "The property also has stream frontage",
+          "source": "infocasas2026listing193864004"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-12ha-i193619606",
+      "name": "12 ha, Cumbres de Ramallo, Ruta 60 km 46.3, 12 km from Minas, Lavalleja",
+      "place": "Cumbres de Ramallo, Ruta 60 km 46.3, 12 km from Minas, Lavalleja",
+      "area_ha": 12,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 12
+      },
+      "price_usd": 550000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193619606",
+          "site": "InfoCasas",
+          "price_usd": 550000,
+          "first_seen": "2026-04-11",
+          "updated": "2026-11-19"
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "Casa de Campo en Cumbres de Ramallo",
+          "en": "Country house in Cumbres de Ramallo",
+          "source": "infocasas2026listing193619606"
+        },
+        {
+          "about": "place",
+          "es": "Acceso desde la ruta nacional Nº 60 a la altura del km 46.300, a 12 km de la ciudad de Minas",
+          "en": "Access from national route 60 at km 46.300, 12 km from the city of Minas",
+          "source": "infocasas2026listing193619606"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aigua-20ha-i192570323",
+      "name": "20 ha, Villa Serrana per the location field; the text names 'Agua' 7 km away",
+      "place": "Villa Serrana per the location field; the text names 'Agua' 7 km away (probably Aiguá)",
+      "area_ha": 20,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aiguá",
+        "lat": -34.202,
+        "lon": -54.7672,
+        "radius_km": 10
+      },
+      "price_usd": 1200000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing192570323",
+          "site": "InfoCasas",
+          "price_usd": 1200000,
+          "first_seen": "2025-06-26",
+          "updated": "2026-11-18"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "20 hectáreas en la zona ecológica de Uruguay.",
+          "en": "20 hectares in Uruguay's ecological zone.",
+          "source": "infocasas2026listing192570323"
+        },
+        {
+          "about": "place",
+          "es": "La ciudad mas cercana es Agua (7 km).",
+          "en": "The nearest town is Agua (7 km).",
+          "source": "infocasas2026listing192570323"
+        },
+        {
+          "about": "place",
+          "es": "A 80 kilómetros de la costa del mar",
+          "en": "80 kilometres from the sea coast",
+          "source": "infocasas2026listing192570323"
+        },
+        {
+          "about": "water",
+          "es": "Hay propio pozo.",
+          "en": "It has its own well.",
+          "source": "infocasas2026listing192570323"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-147ha-i194548707",
+      "name": "147 ha, Aiguá area, Lavalleja side, 29 km from Minas",
+      "place": "Aiguá area, Lavalleja side, 29 km from Minas",
+      "area_ha": 147,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 29
+      },
+      "price_usd": 900000,
+      "flags": [
+        "forestry lease or plantation"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing194548707",
+          "site": "InfoCasas",
+          "price_usd": 900000,
+          "first_seen": "2026-11-12",
+          "updated": "2026-11-25"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo en Lavalleja, 147 hectáreas ganadero forestal",
+          "en": "Farm in Lavalleja, 147 hectares, livestock and forestry",
+          "source": "infocasas2026listing194548707"
+        },
+        {
+          "about": "place",
+          "es": "Campo ganadero-forestal en Aiguá, Lavalleja.",
+          "en": "Livestock and forestry farm in Aiguá, Lavalleja.",
+          "source": "infocasas2026listing194548707"
+        },
+        {
+          "about": "place",
+          "es": "Montevideo: 150 km Minas: 29 km",
+          "en": "Montevideo 150 km, Minas 29 km",
+          "source": "infocasas2026listing194548707"
+        },
+        {
+          "about": "soil",
+          "es": "IC: 32",
+          "en": "CONEAT index: 32",
+          "source": "infocasas2026listing194548707"
+        },
+        {
+          "about": "water",
+          "es": "Aguadas naturales (cañadas)",
+          "en": "Natural watering places (streams)",
+          "source": "infocasas2026listing194548707"
+        },
+        {
+          "about": "forestry lease or plantation",
+          "es": "70 hectáreas efectivas de forestación de Eucalyptus Globulus, plantadas en 2020",
+          "en": "70 effective hectares of Eucalyptus globulus forestry, planted in 2020",
+          "source": "infocasas2026listing194548707"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "solis-de-mataojo-32ha-i194351016",
+      "name": "32 ha, Near Solis de Mataojo, Lavalleja, on the Arroyo Solis Grande",
+      "place": "Near Solis de Mataojo, Lavalleja, on the Arroyo Solis Grande",
+      "area_ha": 32,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Solís de Mataojo",
+        "lat": -34.5992,
+        "lon": -55.4666,
+        "radius_km": 10
+      },
+      "price_usd": 272000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing194351016",
+          "site": "InfoCasas",
+          "price_usd": 272000,
+          "first_seen": "2026-10-02",
+          "updated": "2026-11-16"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "32 ha IC 67",
+          "en": "32 ha, CONEAT index 67",
+          "source": "infocasas2026listing194351016"
+        },
+        {
+          "about": "place",
+          "es": "Chacra en Lavalleja próxima a Solís de Mataojo.",
+          "en": "Chacra in Lavalleja near Solis de Mataojo.",
+          "source": "infocasas2026listing194351016"
+        },
+        {
+          "about": "soil",
+          "es": "32 ha IC 67",
+          "en": "32 ha, CONEAT index 67",
+          "source": "infocasas2026listing194351016"
+        },
+        {
+          "about": "water",
+          "es": "Aguadas naturales (costa sobre Arroyo Solis Grande)",
+          "en": "Natural watering places (frontage on the Arroyo Solis Grande)",
+          "source": "infocasas2026listing194351016"
+        },
+        {
+          "about": "water",
+          "es": "Tajamares (4)",
+          "en": "Farm dams (4)",
+          "source": "infocasas2026listing194351016"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-32-5ha-i192676289",
+      "name": "32.5 ha, Ruta 8, 2 km from Aguas Blancas",
+      "place": "Ruta 8, 2 km from Aguas Blancas (near the Buddhist temple), Lavalleja",
+      "area_ha": 32.5,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 3
+      },
+      "price_usd": 480000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing192676289",
+          "site": "InfoCasas",
+          "price_usd": 480000,
+          "first_seen": "2025-07-24",
+          "updated": "2026-06-22"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "se encuentran estas 32 hectáreas y media que poseen 200 metros sobre la ruta",
+          "en": "lie these 32 and a half hectares, with 200 metres of road frontage",
+          "source": "infocasas2026listing192676289"
+        },
+        {
+          "about": "place",
+          "es": "Sobre ruta 8 a 2 kms de Aguas Blancas (zona del templo budista)",
+          "en": "On Ruta 8, 2 km from Aguas Blancas (the Buddhist temple area)",
+          "source": "infocasas2026listing192676289"
+        },
+        {
+          "about": "water",
+          "es": "Buen campo con 2 tajamares",
+          "en": "Good land with 2 farm dams",
+          "source": "infocasas2026listing192676289"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "villa-serrana-153ha-i193853980",
+      "name": "153 ha, Villa Serrana area, Lavalleja",
+      "place": "Villa Serrana area, Lavalleja (address field: Ruta 12 and a local road)",
+      "area_ha": 153,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Villa Serrana",
+        "lat": -34.3224,
+        "lon": -54.9894,
+        "radius_km": 10
+      },
+      "price_usd": 535500,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193853980",
+          "site": "InfoCasas",
+          "price_usd": 535500,
+          "first_seen": "2026-06-09",
+          "updated": "2026-06-09"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 153 hectáreas en Villa Serrana, Lavalleja",
+          "en": "A 153 hectare farm in Villa Serrana, Lavalleja",
+          "source": "infocasas2026listing193853980"
+        },
+        {
+          "about": "place",
+          "es": "ruta 12 y camino vecinal",
+          "en": "Ruta 12 and a local road (address field)",
+          "source": "infocasas2026listing193853980"
+        },
+        {
+          "about": "place",
+          "es": "a solo 35 km de la ciudad de Minas y 70 km de Punta del Este",
+          "en": "only 35 km from the city of Minas and 70 km from Punta del Este",
+          "source": "infocasas2026listing193853980"
+        },
+        {
+          "about": "water",
+          "es": "Tajamar y cañada, que garantizan buena disponibilidad de agua",
+          "en": "A farm pond and a small stream, which ensure good water availability",
+          "source": "infocasas2026listing193853980"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "solis-de-mataojo-38ha-i191091764",
+      "name": "38 ha, Solís de Mataojo per the title; the description says only Maldonado",
+      "place": "Solís de Mataojo per the title; the description says only Maldonado",
+      "area_ha": 38,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Solís de Mataojo",
+        "lat": -34.5992,
+        "lon": -55.4666,
+        "radius_km": 15
+      },
+      "price_usd": 501600,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing191091764",
+          "site": "InfoCasas",
+          "price_usd": 501600,
+          "first_seen": "2024-07-05",
+          "updated": "2026-06-09"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 38 ha en Solis de Mataojo",
+          "en": "38 ha farm in Solís de Mataojo",
+          "source": "infocasas2026listing191091764"
+        },
+        {
+          "about": "place",
+          "es": "Campo, Maldonado",
+          "en": "Farm, Maldonado",
+          "source": "infocasas2026listing191091764"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "solis-de-mataojo-35ha-i194262296",
+      "name": "35 ha, Solís de Mataojo, across the Maldonado and Lavalleja line",
+      "place": "Solís de Mataojo, across the Maldonado and Lavalleja line",
+      "area_ha": 35,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Solís de Mataojo",
+        "lat": -34.5992,
+        "lon": -55.4666,
+        "radius_km": 10
+      },
+      "price_usd": 350000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing194262296",
+          "site": "InfoCasas",
+          "price_usd": 350000,
+          "first_seen": "2026-09-15",
+          "updated": "2026-10-21"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "una propiedad rural de 35 hectáreas, conformada por 4 padrones: 2 ubicados en Maldonado y 2 en Lavalleja",
+          "en": "a 35 hectare rural property made up of 4 cadastral parcels: 2 in Maldonado and 2 in Lavalleja",
+          "source": "infocasas2026listing194262296"
+        },
+        {
+          "about": "place",
+          "es": "Venta Campo 35 hectáreas Solís de Mataojo",
+          "en": "Farm for sale, 35 hectares, Solís de Mataojo",
+          "source": "infocasas2026listing194262296"
+        },
+        {
+          "about": "padron",
+          "es": "conformada por 4 padrones",
+          "en": "made up of 4 cadastral parcels",
+          "source": "infocasas2026listing194262296"
+        },
+        {
+          "about": "soil",
+          "es": "un índice CONEAT de entre 85 y 90",
+          "en": "a CONEAT index between 85 and 90",
+          "source": "infocasas2026listing194262296"
+        },
+        {
+          "about": "water",
+          "es": "presencia de curso de agua",
+          "en": "presence of a watercourse",
+          "source": "infocasas2026listing194262296"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "villa-serrana-116ha-i190939145",
+      "name": "116 ha, Villa Serrana, fronting Ruta 8",
+      "place": "Villa Serrana, fronting Ruta 8",
+      "area_ha": 116,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Villa Serrana",
+        "lat": -34.3224,
+        "lon": -54.9894,
+        "radius_km": 5
+      },
+      "price_usd": 1740000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing190939145",
+          "site": "InfoCasas",
+          "price_usd": 1740000,
+          "first_seen": "2024-04-05",
+          "updated": "2026-08-21"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 116ha en Villa Serrana con frente a ruta 8",
+          "en": "116 ha farm in Villa Serrana fronting Ruta 8",
+          "source": "infocasas2026listing190939145"
+        },
+        {
+          "about": "place",
+          "es": "Campo de 116ha en Villa Serrana con frente a ruta 8",
+          "en": "116 ha farm in Villa Serrana fronting Ruta 8",
+          "source": "infocasas2026listing190939145"
+        },
+        {
+          "about": "place",
+          "es": "a 34 km de Minas, 113km de Punta del Este y a 150 km de Montevideo",
+          "en": "34 km from Minas, 113 km from Punta del Este and 150 km from Montevideo",
+          "source": "infocasas2026listing190939145"
+        },
+        {
+          "about": "water",
+          "es": "la costa de una importante cañada que cuenta con estanques naturales y saltos de agua muy atractivos",
+          "en": "the bank of a large stream with natural pools and very attractive waterfalls",
+          "source": "infocasas2026listing190939145"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "villa-serrana-32ha-i193162486",
+      "name": "32 ha, Molles de Aiguá, Ruta 8 km 147.5, 2 km from the Villa Serrana turn-off, near the Maldonado line",
+      "place": "Molles de Aiguá, Ruta 8 km 147.5, 2 km from the Villa Serrana turn-off, near the Maldonado line",
+      "area_ha": 32,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Villa Serrana",
+        "lat": -34.3224,
+        "lon": -54.9894,
+        "radius_km": 3
+      },
+      "price_usd": 250000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193162486",
+          "site": "InfoCasas",
+          "price_usd": 250000,
+          "first_seen": "2025-12-02",
+          "updated": "2026-10-15"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Chacra de 32 H con casa equipada a 2km de Villa Serrana",
+          "en": "32 ha chacra with a furnished house 2 km from Villa Serrana",
+          "source": "infocasas2026listing193162486"
+        },
+        {
+          "about": "place",
+          "es": "En la tranquila y hermosa localidad de Molles De Aigua, a 2km de la entrada a Villa Serrana y casi en el limite con Maldonado",
+          "en": "In the quiet, beautiful locality of Molles de Aiguá, 2 km from the entrance to Villa Serrana and almost on the Maldonado line",
+          "source": "infocasas2026listing193162486"
+        },
+        {
+          "about": "place",
+          "es": "a la altura de Ruta 8 km km 147.500",
+          "en": "at Ruta 8 km 147.5",
+          "source": "infocasas2026listing193162486"
+        },
+        {
+          "about": "soil",
+          "es": "Ind. Productividad: 18",
+          "en": "Productivity index: 18",
+          "source": "infocasas2026listing193162486"
+        },
+        {
+          "about": "water",
+          "es": "Rodeada de cañadas y monte nativo",
+          "en": "Surrounded by small streams and native forest",
+          "source": "infocasas2026listing193162486"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "san-francisco-de-las-sierras-167ha-i193496825",
+      "name": "167 ha, San Francisco de las Sierras, Lavalleja",
+      "place": "San Francisco de las Sierras, Lavalleja",
+      "area_ha": 167,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "San Francisco de las Sierras",
+        "lat": -34.4155,
+        "lon": -55.1978,
+        "radius_km": 5
+      },
+      "price_usd": 1336000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193496825",
+          "site": "InfoCasas",
+          "price_usd": 1336000,
+          "first_seen": "2026-03-12",
+          "updated": "2026-07-25"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Espectacular campo de 167 has ubicado en San Francisco de la Sierras",
+          "en": "Spectacular 167 ha farm in San Francisco de las Sierras",
+          "source": "infocasas2026listing193496825"
+        },
+        {
+          "about": "place",
+          "es": "ubicado en San Francisco de la Sierras",
+          "en": "located in San Francisco de las Sierras",
+          "source": "infocasas2026listing193496825"
+        },
+        {
+          "about": "water",
+          "es": "cuenta con arroyo, cerro y llanuras",
+          "en": "has a stream, a hill and flat land",
+          "source": "infocasas2026listing193496825"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-15-5ha-i194345294",
+      "name": "15.5 ha, Cerro Pelado, on the edge of Minas",
+      "place": "Cerro Pelado, on the edge of Minas",
+      "area_ha": 15.5,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 5
+      },
+      "price_usd": 125000,
+      "flags": [
+        "forestry lease or plantation"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing194345294",
+          "site": "InfoCasas",
+          "price_usd": 125000,
+          "first_seen": "2026-10-01",
+          "updated": "2026-11-12"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Venta Chacra 15,5 hectáreas Minas con casco antiguo",
+          "en": "Chacra for sale, 15.5 hectares, Minas, with an old farmhouse",
+          "source": "infocasas2026listing194345294"
+        },
+        {
+          "about": "place",
+          "es": "ubicada en el corazón de Minas, Cerro Pelado",
+          "en": "located in the heart of Minas, Cerro Pelado",
+          "source": "infocasas2026listing194345294"
+        },
+        {
+          "about": "soil",
+          "es": "un índice de productividad de 70",
+          "en": "a productivity index of 70",
+          "source": "infocasas2026listing194345294"
+        },
+        {
+          "about": "water",
+          "es": "galpón y pozo de agua",
+          "en": "shed and a water well",
+          "source": "infocasas2026listing194345294"
+        },
+        {
+          "about": "water",
+          "es": "cuenta con Tajamares",
+          "en": "has farm ponds",
+          "source": "infocasas2026listing194345294"
+        },
+        {
+          "about": "forestry lease or plantation",
+          "es": "Cuenta con 7 hectáreas forestadas con plantación a cortar en 5 años aproximadamente.",
+          "en": "It has 7 forested hectares with a plantation to be cut in about 5 years.",
+          "source": "infocasas2026listing194345294"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "pueblo-eden-95-2ha-i193038700",
+      "name": "95.2 ha, Maldonado near Pueblo Edén and Ruta 60",
+      "place": "Maldonado near Pueblo Edén and Ruta 60 (the title says Lavalleja)",
+      "area_ha": 95.2474,
+      "cadastral": {
+        "ha": 95,
+        "m2": 2474
+      },
+      "padron": null,
+      "at": {
+        "near": "Pueblo Edén",
+        "lat": -34.6312,
+        "lon": -55.0578,
+        "radius_km": 10
+      },
+      "price_usd": 665000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193038700",
+          "site": "InfoCasas",
+          "price_usd": 665000,
+          "first_seen": "2025-10-28",
+          "updated": "2026-09-21"
+        },
+        {
+          "source": "infocasas2026listing191752164",
+          "site": "InfoCasas",
+          "price_usd": 665000,
+          "first_seen": "2024-12-03",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Consta de 95 hectáreas con 2.474 m²",
+          "en": "It has 95 hectares and 2,474 m2",
+          "source": "infocasas2026listing193038700"
+        },
+        {
+          "about": "place",
+          "es": "Excelente chacra ubicada en el Departamento de Maldonado, próxima a Pueblo Edén y a la Ruta 60",
+          "en": "Excellent chacra in Maldonado department, near Pueblo Edén and Ruta 60",
+          "source": "infocasas2026listing193038700"
+        },
+        {
+          "about": "place",
+          "es": "A 50 minutos de Punta del Este y 40 minutos de Piriápolis",
+          "en": "50 minutes from Punta del Este and 40 minutes from Piriápolis",
+          "source": "infocasas2026listing193038700"
+        },
+        {
+          "about": "water",
+          "es": "con cañada, manantiales de buen caudal",
+          "en": "with a stream and springs with good flow",
+          "source": "infocasas2026listing193038700"
+        },
+        {
+          "about": "water",
+          "es": "Cuenta con cañadas naturales y diversas vertientes en toda su extensión",
+          "en": "It has natural streams and several springs across the whole property",
+          "source": "infocasas2026listing191752164"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "solis-de-mataojo-173ha-i194313874",
+      "name": "173 ha, near Solís de Mataojo",
+      "place": "near Solís de Mataojo",
+      "area_ha": 173,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Solís de Mataojo",
+        "lat": -34.5992,
+        "lon": -55.4666,
+        "radius_km": 15
+      },
+      "price_usd": 1200000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing194313874",
+          "site": "InfoCasas",
+          "price_usd": 1200000,
+          "first_seen": "2026-09-24",
+          "updated": "2026-09-24"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Fracción de campo de 173 Hás en importante zona turística",
+          "en": "A 173 ha parcel of farmland in an important tourist area",
+          "source": "infocasas2026listing194313874"
+        },
+        {
+          "about": "place",
+          "es": "próximo a Solís de Mataojo, y Punta del Este",
+          "en": "near Solís de Mataojo, and Punta del Este",
+          "source": "infocasas2026listing194313874"
+        },
+        {
+          "about": "place",
+          "es": "a 1 hora de Montevideo",
+          "en": "1 hour from Montevideo",
+          "source": "infocasas2026listing194313874"
+        },
+        {
+          "about": "water",
+          "es": "cuenta con aguadas permanentes",
+          "en": "has permanent watering places",
+          "source": "infocasas2026listing194313874"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-16ha-i193952251",
+      "name": "16 ha, Minas area, off Ruta 8",
+      "place": "Minas area, off Ruta 8",
+      "area_ha": 16,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 15
+      },
+      "price_usd": 150000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193952251",
+          "site": "InfoCasas",
+          "price_usd": 150000,
+          "first_seen": "2026-07-04",
+          "updated": "2026-10-22"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Con una superficie de 16 hectáreas",
+          "en": "With an area of 16 hectares",
+          "source": "infocasas2026listing193952251"
+        },
+        {
+          "about": "place",
+          "es": "ubicada en la tranquila y pintoresca zona de Minas",
+          "en": "located in the quiet, picturesque Minas area",
+          "source": "infocasas2026listing193952251"
+        },
+        {
+          "about": "place",
+          "es": "a tan solo 11km de la ruta 8 y 15km de la Ciudad",
+          "en": "only 11 km from Ruta 8 and 15 km from the city",
+          "source": "infocasas2026listing193952251"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-20-7ha-i193039645",
+      "name": "20.7 ha, on Ruta 60, Lavalleja",
+      "place": "on Ruta 60, Lavalleja",
+      "area_ha": 20.6991,
+      "cadastral": {
+        "ha": 20,
+        "m2": 6991
+      },
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 30
+      },
+      "price_usd": 510000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193039645",
+          "site": "InfoCasas",
+          "price_usd": 510000,
+          "first_seen": "2025-10-29",
+          "updated": "2026-03-26"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Con 20 hectáreas 6991m2",
+          "en": "With 20 hectares 6,991 m2",
+          "source": "infocasas2026listing193039645"
+        },
+        {
+          "about": "place",
+          "es": "Venta chacra con casa sobre ruta 60 de 20há, Lavalleja.",
+          "en": "Chacra with house for sale on Ruta 60, 20 ha, Lavalleja.",
+          "source": "infocasas2026listing193039645"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "parque-salus-64ha-i190603547",
+      "name": "64 ha, near Parque Salus and Ruta 8 km 108, west of Minas",
+      "place": "near Parque Salus and Ruta 8 km 108, west of Minas",
+      "area_ha": 64,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Parque Salus",
+        "lat": -34.4225,
+        "lon": -55.3153,
+        "radius_km": 5
+      },
+      "price_usd": 680000,
+      "flags": [
+        "forestry lease or plantation"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing190603547",
+          "site": "InfoCasas",
+          "price_usd": 680000,
+          "first_seen": "2023-10-02",
+          "updated": "2026-01-09"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Superficie de más de 64 hectáreas, con casi 62 hectáreas y media plantadas efectivas",
+          "en": "Area of more than 64 hectares, almost 62.5 hectares effectively planted",
+          "source": "infocasas2026listing190603547"
+        },
+        {
+          "about": "place",
+          "es": "cercano a Parque Salus y Ruta 8, Kilómetro 108, a pocos minutos de la ciudad de Minas",
+          "en": "near Parque Salus and Ruta 8, km 108, a few minutes from the city of Minas",
+          "source": "infocasas2026listing190603547"
+        },
+        {
+          "about": "forestry lease or plantation",
+          "es": "Superficie de más de 64 hectáreas, con casi 62 hectáreas y media plantadas efectivas",
+          "en": "More than 64 hectares, almost 62.5 hectares effectively planted",
+          "source": "infocasas2026listing190603547"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-91ha-i193956862",
+      "name": "91 ha, on Ruta 12",
+      "place": "on Ruta 12 (the stretch is not stated)",
+      "area_ha": 91,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 30
+      },
+      "price_usd": 2200000,
+      "flags": [
+        "access by easement"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing193956862",
+          "site": "InfoCasas",
+          "price_usd": 2200000,
+          "first_seen": "2026-07-06",
+          "updated": "2026-10-09"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 91 hectáreas , ubicado sobre Ruta 12",
+          "en": "91 hectare farm on Ruta 12",
+          "source": "infocasas2026listing193956862"
+        },
+        {
+          "about": "place",
+          "es": "Campo 91 ha con casa, arroyo y vistas serranas | Ruta 12",
+          "en": "91 ha farm with house, stream and hill views, Ruta 12",
+          "source": "infocasas2026listing193956862"
+        },
+        {
+          "about": "place",
+          "es": "a aproximadamente una hora de Punta del Este",
+          "en": "about an hour from Punta del Este",
+          "source": "infocasas2026listing193956862"
+        },
+        {
+          "about": "water",
+          "es": "un arroyo que cruza el predio",
+          "en": "a stream that crosses the property",
+          "source": "infocasas2026listing193956862"
+        },
+        {
+          "about": "water",
+          "es": "Pozo semisurgente.",
+          "en": "Semi-artesian well.",
+          "source": "infocasas2026listing193956862"
+        },
+        {
+          "about": "access by easement",
+          "es": "El acceso es mediante senda de paso desde Ruta 12",
+          "en": "Access is by a right-of-way path from Ruta 12",
+          "source": "infocasas2026listing193956862"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-23ha-i194568176",
+      "name": "23 ha, 9 km from Minas",
+      "place": "9 km from Minas",
+      "area_ha": 23,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 9
+      },
+      "price_usd": 230000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing194568176",
+          "site": "InfoCasas",
+          "price_usd": 230000,
+          "first_seen": "2026-11-17",
+          "updated": "2026-11-25"
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "Buenos accesos a 9 km de Minas",
+          "en": "Good access, 9 km from Minas",
+          "source": "infocasas2026listing194568176"
+        },
+        {
+          "about": "water",
+          "es": "Hermoso entorno con grandes cursos de agua",
+          "en": "Beautiful setting with large watercourses",
+          "source": "infocasas2026listing194568176"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "solis-de-mataojo-22-5ha-i193956736",
+      "name": "22.5 ha, 5 km from Solís de Mataojo, 1 km off Ruta 8",
+      "place": "5 km from Solís de Mataojo, 1 km off Ruta 8",
+      "area_ha": 22.5,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Solís de Mataojo",
+        "lat": -34.5992,
+        "lon": -55.4666,
+        "radius_km": 5
+      },
+      "price_usd": 160000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193956736",
+          "site": "InfoCasas",
+          "price_usd": 160000,
+          "first_seen": "2026-07-06",
+          "updated": "2026-08-26"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Superficie: 22,5 hectáreas",
+          "en": "Area: 22.5 hectares",
+          "source": "infocasas2026listing193956736"
+        },
+        {
+          "about": "place",
+          "es": "A solo 5 km de Solís de Mataojo, departamento de Lavalleja. Acceso a 1 km de Ruta 8",
+          "en": "Only 5 km from Solís de Mataojo, Lavalleja. Access 1 km from Ruta 8",
+          "source": "infocasas2026listing193956736"
+        },
+        {
+          "about": "soil",
+          "es": "Índice Coneat promedio: 99",
+          "en": "Average CONEAT index: 99",
+          "source": "infocasas2026listing193956736"
+        },
+        {
+          "about": "water",
+          "es": "Cañada permanente con agua todo el año",
+          "en": "Permanent stream with water all year",
+          "source": "infocasas2026listing193956736"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "solis-de-mataojo-103ha-i193539916",
+      "name": "103 ha, Solís de Mataojo, by Ruta 8",
+      "place": "Solís de Mataojo, by Ruta 8",
+      "area_ha": 103,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Solís de Mataojo",
+        "lat": -34.5992,
+        "lon": -55.4666,
+        "radius_km": 10
+      },
+      "price_usd": 890000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193539916",
+          "site": "InfoCasas",
+          "price_usd": 890000,
+          "first_seen": "2026-03-19",
+          "updated": "2026-10-02"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 103 hectáreas en venta, ubicado en Solís de Mataojo",
+          "en": "103 hectare farm for sale in Solís de Mataojo",
+          "source": "infocasas2026listing193539916"
+        },
+        {
+          "about": "place",
+          "es": "ubicado en Solís de Mataojo, departamento de Lavalleja",
+          "en": "located in Solís de Mataojo, Lavalleja",
+          "source": "infocasas2026listing193539916"
+        },
+        {
+          "about": "place",
+          "es": "con excelente acceso por Ruta 8, aproximadamente a 20 km de Minas",
+          "en": "with excellent access by Ruta 8, about 20 km from Minas",
+          "source": "infocasas2026listing193539916"
+        },
+        {
+          "about": "soil",
+          "es": "cuenta con suelos 10.8, con un promedio de Índice CONEAT de 120",
+          "en": "has 10.8 soils, with an average CONEAT index of 120",
+          "source": "infocasas2026listing193539916"
+        },
+        {
+          "about": "water",
+          "es": "El campo es cruzado por el Arroyo de los Chachos, de caudal moderado pero permanente",
+          "en": "The farm is crossed by the Arroyo de los Chachos, of moderate but permanent flow",
+          "source": "infocasas2026listing193539916"
+        },
+        {
+          "about": "water",
+          "es": "varios tajamares, manantiales",
+          "en": "several farm ponds, springs",
+          "source": "infocasas2026listing193539916"
+        },
+        {
+          "about": "water",
+          "es": "agua de pozo",
+          "en": "well water",
+          "source": "infocasas2026listing193539916"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-24ha-i186586928",
+      "name": "24 ha, near Minas, 800 m from Ruta 8",
+      "place": "near Minas, 800 m from Ruta 8",
+      "area_ha": 24,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 15
+      },
+      "price_usd": 830000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing186586928",
+          "site": "InfoCasas",
+          "price_usd": 830000,
+          "first_seen": "2020-08-01",
+          "updated": "2024-08-20"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "se encuentran estas 24 hectáreas con mucho potencial para desarrollar",
+          "en": "lie these 24 hectares with much potential for development",
+          "source": "infocasas2026listing186586928"
+        },
+        {
+          "about": "place",
+          "es": "Próximo a Minas y con salida rápida por ruta nacional",
+          "en": "Close to Minas with quick exit by a national road",
+          "source": "infocasas2026listing186586928"
+        },
+        {
+          "about": "place",
+          "es": "A escasos 800 metros de Ruta 8",
+          "en": "Barely 800 metres from Ruta 8",
+          "source": "infocasas2026listing186586928"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "villa-serrana-55ha-i193853735",
+      "name": "55 ha, on Ruta 8 next to Villa Serrana",
+      "place": "on Ruta 8 next to Villa Serrana",
+      "area_ha": 55,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Villa Serrana",
+        "lat": -34.3224,
+        "lon": -54.9894,
+        "radius_km": 5
+      },
+      "price_usd": 825000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing193853735",
+          "site": "InfoCasas",
+          "price_usd": 825000,
+          "first_seen": "2026-06-09",
+          "updated": "2026-06-09"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo de 55ha en Lavalleja, sobre ruta 8 pegado a Villa Serrana",
+          "en": "55 ha farm in Lavalleja, on Ruta 8 next to Villa Serrana",
+          "source": "infocasas2026listing193853735"
+        },
+        {
+          "about": "place",
+          "es": "sobre ruta 8 pegado a Villa Serrana",
+          "en": "on Ruta 8 next to Villa Serrana",
+          "source": "infocasas2026listing193853735"
+        },
+        {
+          "about": "place",
+          "es": "a 100km de Punta del Este, 30km de Minas",
+          "en": "100 km from Punta del Este, 30 km from Minas",
+          "source": "infocasas2026listing193853735"
+        },
+        {
+          "about": "soil",
+          "es": "cuenta con un índice coneat de 135, con suelos 12.13 y 2.22 entre otros",
+          "en": "has a CONEAT index of 135, with soils 12.13 and 2.22 among others",
+          "source": "infocasas2026listing193853735"
+        },
+        {
+          "about": "water",
+          "es": "cuenta con arroyo de gran caudal",
+          "en": "has a stream with a large flow",
+          "source": "infocasas2026listing193853735"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-10ha-i193105811",
+      "name": "10 ha, Vejigas, 12 km from Minas, facing Cerro Arequita",
+      "place": "Vejigas, 12 km from Minas, facing Cerro Arequita",
+      "area_ha": 10,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 12
+      },
+      "price_usd": 540000,
+      "flags": [
+        "tourism business"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing193105811",
+          "site": "InfoCasas",
+          "price_usd": 540000,
+          "first_seen": "2025-11-17",
+          "updated": "2026-08-26"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Venta establecimiento turístico 10ha Lavalleja.",
+          "en": "Tourist establishment for sale, 10 ha, Lavalleja.",
+          "source": "infocasas2026listing193105811"
+        },
+        {
+          "about": "place",
+          "es": "Vejigas Departamento de Lavalleja, Uruguay",
+          "en": "Vejigas, Lavalleja (address field)",
+          "source": "infocasas2026listing193105811"
+        },
+        {
+          "about": "place",
+          "es": "Ubicación a 12 km de la ciudad de Minas",
+          "en": "Located 12 km from the city of Minas",
+          "source": "infocasas2026listing193105811"
+        },
+        {
+          "about": "soil",
+          "es": "Campo con excelente Índice Coneat Productividad 186",
+          "en": "Land with an excellent CONEAT productivity index of 186",
+          "source": "infocasas2026listing193105811"
+        },
+        {
+          "about": "water",
+          "es": "Cañada de 200 mts en límite vecinal",
+          "en": "A 200 m stream on the neighbouring boundary",
+          "source": "infocasas2026listing193105811"
+        },
+        {
+          "about": "water",
+          "es": "Pozo de agua potable de 35 mts",
+          "en": "A 35 m drinking water well",
+          "source": "infocasas2026listing193105811"
+        },
+        {
+          "about": "tourism business",
+          "es": "Venta establecimiento turístico 10ha Lavalleja.",
+          "en": "Tourist establishment for sale, 10 ha, Lavalleja.",
+          "source": "infocasas2026listing193105811"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-14ha-i194057476",
+      "name": "14 ha, on Ruta 12; the text says Maldonado, the title Lavalleja",
+      "place": "on Ruta 12; the text says Maldonado, the title Lavalleja",
+      "area_ha": 14,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 30
+      },
+      "price_usd": 190000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing194057476",
+          "site": "InfoCasas",
+          "price_usd": 190000,
+          "first_seen": "2026-07-31",
+          "updated": "2026-07-31"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Espectacular chacra de 14 has sobre ruta 12 y camino nacional",
+          "en": "Spectacular 14 ha chacra on Ruta 12 and a national road",
+          "source": "infocasas2026listing194057476"
+        },
+        {
+          "about": "place",
+          "es": "Venta de Chacra en Maldonado, Uruguay",
+          "en": "Chacra for sale in Maldonado, Uruguay",
+          "source": "infocasas2026listing194057476"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "montes-15-7ha-i193815391",
+      "name": "15.7 ha, Lavalleja, about 3 km from Ruta 81 and Montes, 17 km from Solís de Mataojo",
+      "place": "Lavalleja, about 3 km from Ruta 81 and Montes, 17 km from Solís de Mataojo",
+      "area_ha": 15.709,
+      "cadastral": {
+        "ha": 15,
+        "m2": 7090
+      },
+      "padron": null,
+      "at": {
+        "near": "Montes",
+        "lat": -34.4927,
+        "lon": -55.5618,
+        "radius_km": 10
+      },
+      "price_usd": 140000,
+      "flags": [
+        "access by easement"
+      ],
+      "listings": [
+        {
+          "source": "infocasas2026listing193815391",
+          "site": "InfoCasas",
+          "price_usd": 140000,
+          "first_seen": "2026-05-29",
+          "updated": "2026-11-19"
+        },
+        {
+          "source": "infocasas2026listing194629560",
+          "site": "InfoCasas",
+          "price_usd": 140000,
+          "first_seen": "2026-11-19",
+          "updated": null
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Chacra con una superficie de 15 hás 7.090 m²",
+          "en": "Chacra with an area of 15 ha 7,090 m2",
+          "source": "infocasas2026listing193815391"
+        },
+        {
+          "about": "place",
+          "es": "ubicada en el departamento de Lavalleja",
+          "en": "located in Lavalleja department",
+          "source": "infocasas2026listing193815391"
+        },
+        {
+          "about": "place",
+          "es": "a aproximadamente 3 km de Ruta 81 y de Montes, y a 17 km de Solís de Mataojo",
+          "en": "about 3 km from Ruta 81 and Montes, and 17 km from Solís de Mataojo",
+          "source": "infocasas2026listing193815391"
+        },
+        {
+          "about": "water",
+          "es": "Tajamar",
+          "en": "Farm pond",
+          "source": "infocasas2026listing193815391"
+        },
+        {
+          "about": "water",
+          "es": "límite natural con el Arroyo Los Chanchos",
+          "en": "natural boundary with the Arroyo Los Chanchos",
+          "source": "infocasas2026listing193815391"
+        },
+        {
+          "about": "water",
+          "es": "ojo de agua",
+          "en": "a spring",
+          "source": "infocasas2026listing194629560"
+        },
+        {
+          "about": "access by easement",
+          "es": "El acceso se realiza mediante dos pasos de servidumbre en muy buen estado",
+          "en": "Access is by two easement passages in very good condition",
+          "source": "infocasas2026listing193815391"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "villa-serrana-56ha-i194628296",
+      "name": "56 ha, on Ruta 8 in the Villa Serrana zone",
+      "place": "on Ruta 8 in the Villa Serrana zone",
+      "area_ha": 56,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Villa Serrana",
+        "lat": -34.3224,
+        "lon": -54.9894,
+        "radius_km": 8
+      },
+      "price_usd": 672000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing194628296",
+          "site": "InfoCasas",
+          "price_usd": 672000,
+          "first_seen": "2026-11-19",
+          "updated": "2026-11-19"
+        }
+      ],
+      "stated": [
+        {
+          "about": "place",
+          "es": "Excelente ubicación sobre Ruta 8 en zona de Villa Serrana",
+          "en": "Excellent location on Ruta 8 in the Villa Serrana zone",
+          "source": "infocasas2026listing194628296"
+        },
+        {
+          "about": "place",
+          "es": "Minas: 23km Villa Serrana: 6km",
+          "en": "Minas: 23 km, Villa Serrana: 6 km",
+          "source": "infocasas2026listing194628296"
+        },
+        {
+          "about": "water",
+          "es": "Buenas aguadas naturales (Arroyo de los Chanchos y cañadas)",
+          "en": "Good natural water (Arroyo de los Chanchos and small streams)",
+          "source": "infocasas2026listing194628296"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "aguas-blancas-173ha-i194106258",
+      "name": "173 ha, Aguas Blancas, Lavalleja sierras, 500 m from Ruta 81",
+      "place": "Aguas Blancas, Lavalleja sierras, 500 m from Ruta 81",
+      "area_ha": 173,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Aguas Blancas",
+        "lat": -34.512,
+        "lon": -55.3852,
+        "radius_km": 5
+      },
+      "price_usd": 1211000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing194106258",
+          "site": "InfoCasas",
+          "price_usd": 1211000,
+          "first_seen": "2026-08-12",
+          "updated": "2026-08-12"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Campo serrano, panorámico de 173 hectáreas, ubicado en las sierras de Lavalleja (Aguas Blancas)",
+          "en": "Panoramic hill farm of 173 hectares in the Lavalleja sierras (Aguas Blancas)",
+          "source": "infocasas2026listing194106258"
+        },
+        {
+          "about": "place",
+          "es": "Campo en venta 173 ha en Aguas Blancas",
+          "en": "173 ha farm for sale in Aguas Blancas",
+          "source": "infocasas2026listing194106258"
+        },
+        {
+          "about": "place",
+          "es": "ubicado a 500 metros de la ruta 81",
+          "en": "located 500 metres from Ruta 81",
+          "source": "infocasas2026listing194106258"
+        },
+        {
+          "about": "water",
+          "es": "pequeños cursos de agua natural corriendo permanentemente",
+          "en": "small natural watercourses running permanently",
+          "source": "infocasas2026listing194106258"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "minas-14-8ha-i190370199",
+      "name": "14.8 ha, Grutas del Perdido, a few km from Minas",
+      "place": "Grutas del Perdido, a few km from Minas",
+      "area_ha": 14.75,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Minas",
+        "lat": -34.3774,
+        "lon": -55.2382,
+        "radius_km": 10
+      },
+      "price_usd": 120000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing190370199",
+          "site": "InfoCasas",
+          "price_usd": 120000,
+          "first_seen": "2023-06-16",
+          "updated": "2026-11-24"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "La chacra tiene 14,75 hectáreas",
+          "en": "The chacra has 14.75 hectares",
+          "source": "infocasas2026listing190370199"
+        },
+        {
+          "about": "place",
+          "es": "Chacra a la venta en \"Grutas del Perdido\", a pocos kilómetros de la ciudad de Minas",
+          "en": "Chacra for sale in 'Grutas del Perdido', a few kilometres from the city of Minas",
+          "source": "infocasas2026listing190370199"
+        },
+        {
+          "about": "water",
+          "es": "El predio tiene dos tajamares.",
+          "en": "The property has two farm ponds.",
+          "source": "infocasas2026listing190370199"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "solis-de-mataojo-37-9ha-i190979368",
+      "name": "37.9 ha, between Solís de Mataojo and Solís Grande",
+      "place": "between Solís de Mataojo and Solís Grande",
+      "area_ha": 37.9,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Solís de Mataojo",
+        "lat": -34.5992,
+        "lon": -55.4666,
+        "radius_km": 10
+      },
+      "price_usd": 460000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing190979368",
+          "site": "InfoCasas",
+          "price_usd": 460000,
+          "first_seen": "2024-04-27",
+          "updated": "2026-10-09"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "Chacra de 37,9 hectareas con costa al arroyo Sauce.",
+          "en": "37.9 hectare chacra with frontage on the Arroyo Sauce.",
+          "source": "infocasas2026listing190979368"
+        },
+        {
+          "about": "place",
+          "es": "Ubicada entre Solis de Mataojo y Solis Grande.",
+          "en": "Located between Solís de Mataojo and Solís Grande.",
+          "source": "infocasas2026listing190979368"
+        },
+        {
+          "about": "place",
+          "es": "A 85 km. de Montevideo, a 70 km de Punta del Este y muy cerca de Solis de Mataojo.",
+          "en": "85 km from Montevideo, 70 km from Punta del Este and very close to Solís de Mataojo.",
+          "source": "infocasas2026listing190979368"
+        },
+        {
+          "about": "water",
+          "es": "con costa al arroyo Sauce",
+          "en": "with frontage on the Arroyo Sauce",
+          "source": "infocasas2026listing190979368"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    },
+    {
+      "id": "villa-serrana-8ha-i190545595",
+      "name": "8 ha, Villa Serrana, on one of its highest points",
+      "place": "Villa Serrana, on one of its highest points",
+      "area_ha": 8,
+      "cadastral": null,
+      "padron": null,
+      "at": {
+        "near": "Villa Serrana",
+        "lat": -34.3224,
+        "lon": -54.9894,
+        "radius_km": 3
+      },
+      "price_usd": 375000,
+      "flags": [],
+      "listings": [
+        {
+          "source": "infocasas2026listing190545595",
+          "site": "InfoCasas",
+          "price_usd": 375000,
+          "first_seen": "2023-09-06",
+          "updated": "2026-11-13"
+        }
+      ],
+      "stated": [
+        {
+          "about": "area",
+          "es": "un terreno de mas de 8 hectáreas",
+          "en": "a plot of more than 8 hectares",
+          "source": "infocasas2026listing190545595"
+        },
+        {
+          "about": "place",
+          "es": "en uno de los puntos mas altos de Villa Serrana, con vistas panorámicas y alejada de la zona más poblada",
+          "en": "on one of the highest points of Villa Serrana, with panoramic views, away from the most built-up part",
+          "source": "infocasas2026listing190545595"
+        }
+      ],
+      "sources": [
+        "osm2026parcelplacesuy"
+      ]
+    }
+  ],
+  "set_aside": [
+    {
+      "what": "Too small",
+      "text": "90 listings smaller than the land the first village needs on the plan's central figures, most of them lots of 1 to 5 ha.",
+      "sources": [
+        "gallito2026camposlavallejadec",
+        "gallito2026camposaiguadec",
+        "infocasas2026chacraslavalleja",
+        "infocasas2026chacrasaigua"
+      ]
+    },
+    {
+      "what": "Too large",
+      "text": "38 listings larger than the high end of the land for 100 people eating more meat: whole ranches whose price buys land the village would not use.",
+      "sources": [
+        "gallito2026camposlavallejadec",
+        "gallito2026camposaiguadec",
+        "infocasas2026chacraslavalleja",
+        "infocasas2026chacrasaigua"
+      ]
+    },
+    {
+      "what": "No area",
+      "text": "14 listings that state no area anywhere in their text or fields.",
+      "sources": [
+        "gallito2026camposlavallejadec",
+        "gallito2026camposaiguadec",
+        "infocasas2026chacraslavalleja",
+        "infocasas2026chacrasaigua"
+      ]
+    },
+    {
+      "what": "No price",
+      "text": "3 listings with no asking price.",
+      "sources": [
+        "gallito2026camposlavallejadec",
+        "gallito2026camposaiguadec",
+        "infocasas2026chacraslavalleja",
+        "infocasas2026chacrasaigua"
+      ]
+    },
+    {
+      "what": "Outside the search areas",
+      "text": "12 listings whose text puts the land outside the hills between Solís de Mataojo, Minas, Villa Serrana and Aiguá, such as the coast or the north of Lavalleja.",
+      "sources": [
+        "gallito2026camposlavallejadec",
+        "gallito2026camposaiguadec",
+        "infocasas2026chacraslavalleja",
+        "infocasas2026chacrasaigua"
+      ]
+    },
+    {
+      "what": "Gone or repeated",
+      "text": "2 listings removed before they could be read, and 29 copies of listings set aside for another reason.",
+      "sources": [
+        "gallito2026camposlavallejadec",
+        "gallito2026camposaiguadec",
+        "infocasas2026chacraslavalleja",
+        "infocasas2026chacrasaigua"
+      ]
+    }
+  ],
+  "choice": {
+    "summary": {
+      "text": "No farm here can be called good enough from listings and maps alone: none proves its water, the first thing a parcel must have, and none has been walked. Only a farm whose padrón is known can be measured on its own land, so the two named are the best to visit first of those. Neither should be bought without a pumping test, a dry-season stream measurement and the Intendencia's view in writing.",
+      "sources": [
+        "mgap2026coneatservice",
+        "dinagua2026pozosgs",
+        "impo2004dec86pozosuy"
+      ]
+    },
+    "target": {
+      "id": "minas-78ha-i194195672",
+      "why": [
+        {
+          "text": "Its padrón is all but certain. One copy of the listing gives its area to the square metre, one rural padrón in Lavalleja has exactly that area, near Ruta 60 as the listing says, and that padrón's CONEAT index is the 65 another copy states.",
+          "sources": [
+            "gallito2026listing26076730",
+            "infocasas2026listing194195672",
+            "mgap2026coneatservice"
+          ]
+        },
+        {
+          "text": "It shows the most signs of water of the farms whose land is known: its listings claim springs, a creek, a permanent spring and a wetland, the national hydrography maps more stream line inside it than inside any other of them, and Dinagua has permitted wells within 5 km of it.",
+          "sources": [
+            "gallito2026listing26076730",
+            "infocasas2026listing193350762",
+            "ideuy2026hidro",
+            "dinagua2026pozosgs"
+          ]
+        },
+        {
+          "text": "It lies high in the hills on gentle ground, with room for the full village on the plan's central figures, and its fences are said to be in good order.",
+          "sources": [
+            "ideuy2026mdt",
+            "infocasas2026listing194195672"
+          ]
+        },
+        {
+          "text": "It is among the nearest of the farms whose land is known to Minas and to a hospital with an emergency department, and a paved route passes close by.",
+          "sources": [
+            "osm2026overpassparcel"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "text": "It asks more a hectare than the plan's land price, and its whole price is many times what the plan sets aside for the land of 30 people, or of 100.",
+          "sources": [
+            "infocasas2026listing194195672",
+            "diea2025compraventas1semuy"
+          ]
+        },
+        {
+          "text": "The listing puts it at km 43 of Ruta 60 with excellent access, but the padrón its area points to lies off the route, and MTOP's network shows no public road reaching it. The way in may cross a neighbour's land.",
+          "sources": [
+            "infocasas2026listing194195672",
+            "mtop2026camineria"
+          ]
+        },
+        {
+          "text": "Most of its slopes face east or west. The panels and gardens would take its north-facing and flat ground.",
+          "sources": [
+            "ideuy2026mdt"
+          ]
+        },
+        {
+          "text": "Its only building is an old ruined farmhouse, and no listing mentions power.",
+          "sources": [
+            "infocasas2026listing194195672"
+          ]
+        }
+      ]
+    },
+    "runner_up": {
+      "id": "minas-79-8ha-g25306876",
+      "why": [
+        {
+          "text": "The Arroyo Talas Grande crosses it with the most fall along a mapped stream of any farm whose land is known: the best prospect for a turbine, if the creek runs in the dry season.",
+          "sources": [
+            "ideuy2026hidro",
+            "ideuy2026mdt"
+          ]
+        },
+        {
+          "text": "The listing claims a spring, and the one registered well within 5 km is permitted far more water than Lavalleja's median well.",
+          "sources": [
+            "gallito2026listing25306876",
+            "dinagua2026pozosgs"
+          ]
+        },
+        {
+          "text": "Ruta 8, paved, runs along it. It asks less a hectare than the farm to visit first, has room for the full village on the plan's central figures, and the listing says it carries 60 to 70 head of cattle today.",
+          "sources": [
+            "mtop2026camineria",
+            "osm2026overpassparcel",
+            "gallito2026listing25306876"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "text": "Half of it faces south, away from the sun, so the panels and gardens must go on the little ground that faces north or lies flat.",
+          "sources": [
+            "ideuy2026mdt"
+          ]
+        },
+        {
+          "text": "Its padrón is found by area alone, and that padrón's mapped outline is nearly a fifth smaller than the listed area. Which land is for sale needs the seller's padrón number and survey plan.",
+          "sources": [
+            "mgap2026coneatservice",
+            "gallito2026listing25306876"
+          ]
+        },
+        {
+          "text": "Its soil rates well below the national mean for grazing, as hill soils do, and its native forest may be cut only for the farm's own use.",
+          "sources": [
+            "mgap2026coneatuy",
+            "gallito2026listing25306876",
+            "impo1987ley15939uy"
+          ]
+        },
+        {
+          "text": "Ruta 8 is an international corridor in MTOP's network: the farm is easy to reach, and easy to see.",
+          "sources": [
+            "mtop2026camineria"
+          ]
+        }
+      ]
+    },
+    "visit": [
+      {
+        "check": "well",
+        "text": "Ask for the DINAGUA record and the driller's report of any well on the farm, and make a pumping test of at least 12 hours, by a firm registered with DINAGUA and late in a dry summer, a condition of the offer. Lavalleja's registered wells are permitted a median 3.5 m3 an hour and a quarter of them under 1.35, and no register counts the dry holes. At 30 people a well of about 1 m3 an hour serves; at 100 the busiest day needs about what the median permitted well may pump in its median 8 hours, so plan on two or three wells or a dam for the garden.",
+        "sources": [
+          "impo2004dec86pozosuy",
+          "dinagua2026pozosgs",
+          "dinamige1986cartahidrouy"
+        ]
+      },
+      {
+        "check": "stream",
+        "text": "Measure each creek and spring at the lowest water of the year, several times over more than a week, by timing how long the whole flow takes to fill a drum of known size. The national hydrography maps where streams run, not whether they run in a dry summer, and the nearest flow gauges publish only levels. Water is public: piping or pumping a creek for the village needs DINAGUA's approval and a permit that leaves the stream its environmental flow, and a frontage gives no right to it.",
+        "sources": [
+          "nrcan2004microhydro",
+          "dinagua2026catalogo",
+          "impo2018dec368uy",
+          "dinagua2025instructivo",
+          "impo1967constitucionuy"
+        ]
+      },
+      {
+        "check": "hydro",
+        "text": "Where a creek runs in the dry season, measure the fall from the highest practical intake to a turbine site with a pressure gauge on a water-filled hose, each metre of fall reading 9.8 kPa, and the flow at the same time. The fall the map gives along a farm's streams is the most there could be, not what an intake can use, and the intake needs the same permit as any other take.",
+        "sources": [
+          "nrcan2004microhydro",
+          "ideuy2026hidro",
+          "impo2018dec368uy"
+        ]
+      },
+      {
+        "check": "land",
+        "text": "Ask the seller for the padrón's survey plan, and ask the Intendencia, in writing, the land's category under Lavalleja's departmental guidelines and whether part of it could become suburban for a cluster of homes. Rural land is kept out of any subdivision for homes, and without recategorisation only the farmer's and the workers' houses, up to 250 m2 in all, go up without authorisation. Count only usable ground: steep slopes, flood ground and setbacks.",
+        "sources": [
+          "lavalleja2019directricesdec3571",
+          "impo2008ley18308uy"
+        ]
+      },
+      {
+        "check": "septic",
+        "text": "Have a sanitary engineer test the soil, the slope and the wet-season water table where a shared filter and the plot of trees it feeds would go: ground falling from the homes to the filter, off floodable ground and at least 50 m from a stream's flood plain. A group of homes off a public sewer needs the environment ministry's discharge authorisation.",
+        "sources": [
+          "jdl2019art65uy",
+          "impo2025dec226uy"
+        ]
+      },
+      {
+        "check": "cropland",
+        "text": "Dig test holes where the gardens and fields would go, and read the padrón's soil groups on the ministry's map. The CONEAT index rates grazing for beef, mutton and wool, not crops, and sierra soils are shallow and dry out fast; look for deeper valley ground.",
+        "sources": [
+          "mgap2026coneatuy",
+          "mgap2026suelosconeat"
+        ]
+      },
+      {
+        "check": "solar",
+        "text": "Walk the north-facing ground for open, unshaded room for the array, and look at the shade it gets in June, the darkest month, when the panels are sized.",
+        "sources": [
+          "nasa2026powerminas"
+        ]
+      },
+      {
+        "check": "woodlot",
+        "text": "Walk the woods. Native forest may be cut only for the farm's own use and fences, or with the forestry directorate's authorisation, so plan the firewood on planted eucalyptus, whose rotation in the southeast runs about 11 years.",
+        "sources": [
+          "impo1987ley15939uy",
+          "balmelli2023eucalyptussureste"
+        ]
+      },
+      {
+        "check": null,
+        "text": "Drive the way in after rain. Check that the road reaching the padrón is public and not a right of way over a neighbour, and have a notary search the title and any easements before an offer.",
+        "sources": [
+          "mtop2026camineria"
+        ]
+      }
+    ]
+  },
+  "research": "research/sites/uruguay-parcel.md"
+}

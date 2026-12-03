@@ -1,0 +1,6233 @@
+{
+  "computed_by": "scripts/build-parcel-checks.ts",
+  "model": "model/src/parcel.ts",
+  "region": "uy-sierras",
+  "land_price": {
+    "usd_acre": 1658,
+    "usd_ha": 4097,
+    "from": "the region's land_cost in data/sites, the plan's land price input"
+  },
+  "notes": [
+    "checks: each threshold of parcelSpec for the plan at that size and diet, set against what the listing's area alone says (listedParcelFacts): the land itself, and a ceiling on the ground for crops, pasture, wood and panels. meets: the area reaches the threshold's high end; central: its central figure; short: below it; unknown: an area cannot settle it (wells, streams, fall and flow, septic ground, and any part the area could hold).",
+    "price_usd_ha is the asking price over the listed area; price_vs_plan divides it by the plan's land price per hectare, so 2 means twice what the plan pays."
+  ],
+  "sizes": [
+    30,
+    100
+  ],
+  "needs": [
+    {
+      "people": 30,
+      "diet": "plant",
+      "land_ha": {
+        "low": 5.4,
+        "value": 7.3,
+        "high": 10.8
+      }
+    },
+    {
+      "people": 30,
+      "diet": "meat",
+      "land_ha": {
+        "low": 32,
+        "value": 44.9,
+        "high": 53.1
+      }
+    },
+    {
+      "people": 100,
+      "diet": "plant",
+      "land_ha": {
+        "low": 17.9,
+        "value": 24.2,
+        "high": 36.1
+      }
+    },
+    {
+      "people": 100,
+      "diet": "meat",
+      "land_ha": {
+        "low": 106.8,
+        "value": 149.6,
+        "high": 177
+      }
+    }
+  ],
+  "candidates": {
+    "carape-98-3ha-g22908286": {
+      "area_acres": 242.9,
+      "price_usd_ha": 7279,
+      "price_vs_plan": 1.78,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "solis-de-mataojo-10-7ha-g22910004": {
+      "area_acres": 26.4,
+      "price_usd_ha": 15730,
+      "price_vs_plan": 3.84,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-8ha-g23846822": {
+      "area_acres": 19.8,
+      "price_usd_ha": 7900,
+      "price_vs_plan": 1.93,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-62ha-g24460809": {
+      "area_acres": 153.2,
+      "price_usd_ha": 6500,
+      "price_vs_plan": 1.59,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-38-9ha-i192874323": {
+      "area_acres": 96.1,
+      "price_usd_ha": 6427,
+      "price_vs_plan": 1.57,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-39ha-i192119249": {
+      "area_acres": 96.4,
+      "price_usd_ha": 5718,
+      "price_vs_plan": 1.4,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-10ha-g24988094": {
+      "area_acres": 24.7,
+      "price_usd_ha": 18000,
+      "price_vs_plan": 4.39,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-11ha-g24995695": {
+      "area_acres": 27.2,
+      "price_usd_ha": 21000,
+      "price_vs_plan": 5.13,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-93ha-g25035636": {
+      "area_acres": 229.8,
+      "price_usd_ha": 4570,
+      "price_vs_plan": 1.12,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "solis-de-mataojo-168ha-g25035905": {
+      "area_acres": 415.1,
+      "price_usd_ha": 5952,
+      "price_vs_plan": 1.45,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "arequita-11ha-g25036680": {
+      "area_acres": 27.2,
+      "price_usd_ha": 52727,
+      "price_vs_plan": 12.87,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "sauce-de-aigua-54-9ha-g25037895": {
+      "area_acres": 135.7,
+      "price_usd_ha": 5464,
+      "price_vs_plan": 1.33,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-20ha-g25155647": {
+      "area_acres": 49.4,
+      "price_usd_ha": 16000,
+      "price_vs_plan": 3.91,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-79-8ha-g25306876": {
+      "area_acres": 197.3,
+      "price_usd_ha": 6388,
+      "price_vs_plan": 1.56,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "cerro-catedral-23-1ha-g25338110": {
+      "area_acres": 57.1,
+      "price_usd_ha": 34209,
+      "price_vs_plan": 8.35,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-15ha-g25934817": {
+      "area_acres": 37.1,
+      "price_usd_ha": 14667,
+      "price_vs_plan": 3.58,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-103ha-i193522222": {
+      "area_acres": 254.5,
+      "price_usd_ha": 4200,
+      "price_vs_plan": 1.03,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-102ha-g26177633": {
+      "area_acres": 252,
+      "price_usd_ha": 4900,
+      "price_vs_plan": 1.2,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-103ha-g27522395": {
+      "area_acres": 254.5,
+      "price_usd_ha": 5341,
+      "price_vs_plan": 1.3,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-78ha-i194195672": {
+      "area_acres": 192.7,
+      "price_usd_ha": 8500,
+      "price_vs_plan": 2.07,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "solis-de-mataojo-46ha-g26633033": {
+      "area_acres": 113.7,
+      "price_usd_ha": 15000,
+      "price_vs_plan": 3.66,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "grutas-de-salamanca-95ha-g27865975": {
+      "area_acres": 234.8,
+      "price_usd_ha": 6505,
+      "price_vs_plan": 1.59,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "arequita-8ha-g28130067": {
+      "area_acres": 19.8,
+      "price_usd_ha": 55625,
+      "price_vs_plan": 13.58,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-16ha-g28240808": {
+      "area_acres": 39.5,
+      "price_usd_ha": 12500,
+      "price_vs_plan": 3.05,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-93ha-g28830730": {
+      "area_acres": 229.8,
+      "price_usd_ha": 7505,
+      "price_vs_plan": 1.83,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-110ha-g28953986": {
+      "area_acres": 271.8,
+      "price_usd_ha": 15000,
+      "price_vs_plan": 3.66,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "estacion-solis-53ha-g29170564": {
+      "area_acres": 131,
+      "price_usd_ha": 7100,
+      "price_vs_plan": 1.73,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-80ha-g29205829": {
+      "area_acres": 197.7,
+      "price_usd_ha": 8000,
+      "price_vs_plan": 1.95,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-21ha-g29267598": {
+      "area_acres": 51.9,
+      "price_usd_ha": 22857,
+      "price_vs_plan": 5.58,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-60-9ha-g29431217": {
+      "area_acres": 150.6,
+      "price_usd_ha": 7876,
+      "price_vs_plan": 1.92,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-50ha-g29718680": {
+      "area_acres": 123.6,
+      "price_usd_ha": 9000,
+      "price_vs_plan": 2.2,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "villa-serrana-38-7ha-g30055137": {
+      "area_acres": 95.7,
+      "price_usd_ha": 12917,
+      "price_vs_plan": 3.15,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "villa-serrana-80ha-g29570694": {
+      "area_acres": 197.7,
+      "price_usd_ha": 6375,
+      "price_vs_plan": 1.56,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-25-7ha-g29640200": {
+      "area_acres": 63.5,
+      "price_usd_ha": 7390,
+      "price_vs_plan": 1.8,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-73ha-g29676044": {
+      "area_acres": 180.4,
+      "price_usd_ha": 8767,
+      "price_vs_plan": 2.14,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-15ha-g29718668": {
+      "area_acres": 37.1,
+      "price_usd_ha": 14667,
+      "price_vs_plan": 3.58,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-16ha-i194384613": {
+      "area_acres": 39.5,
+      "price_usd_ha": 10000,
+      "price_vs_plan": 2.44,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-15ha-g29930550": {
+      "area_acres": 37.1,
+      "price_usd_ha": 10333,
+      "price_vs_plan": 2.52,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "la-coronilla-8ha-g3000001277": {
+      "area_acres": 19.8,
+      "price_usd_ha": 10500,
+      "price_vs_plan": 2.56,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "penitente-52ha-g30057873": {
+      "area_acres": 128.5,
+      "price_usd_ha": 61538,
+      "price_vs_plan": 15.02,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "penitente-32ha-i194670706": {
+      "area_acres": 79.1,
+      "price_usd_ha": 65625,
+      "price_vs_plan": 16.02,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "penitente-62ha-i194676400": {
+      "area_acres": 153.2,
+      "price_usd_ha": 64516,
+      "price_vs_plan": 15.75,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "cerro-catedral-80ha-g30179659": {
+      "area_acres": 197.7,
+      "price_usd_ha": 7000,
+      "price_vs_plan": 1.71,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-15ha-i190216140": {
+      "area_acres": 37.1,
+      "price_usd_ha": 12667,
+      "price_vs_plan": 3.09,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-14ha-i191068811": {
+      "area_acres": 34.6,
+      "price_usd_ha": 15714,
+      "price_vs_plan": 3.84,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-16ha-i189546145": {
+      "area_acres": 39.5,
+      "price_usd_ha": 15000,
+      "price_vs_plan": 3.66,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-16ha-i190588716": {
+      "area_acres": 39.5,
+      "price_usd_ha": 15625,
+      "price_vs_plan": 3.81,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-15ha-i194351147": {
+      "area_acres": 37.1,
+      "price_usd_ha": 14000,
+      "price_vs_plan": 3.42,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-15ha-i194351148": {
+      "area_acres": 37.1,
+      "price_usd_ha": 14000,
+      "price_vs_plan": 3.42,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-23ha-i194628767": {
+      "area_acres": 56.8,
+      "price_usd_ha": 8913,
+      "price_vs_plan": 2.18,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-15ha-i194629670": {
+      "area_acres": 37.1,
+      "price_usd_ha": 12000,
+      "price_vs_plan": 2.93,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-20ha-i194624368": {
+      "area_acres": 49.4,
+      "price_usd_ha": 12000,
+      "price_vs_plan": 2.93,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-20ha-i189618899": {
+      "area_acres": 49.4,
+      "price_usd_ha": 36000,
+      "price_vs_plan": 8.79,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "villa-serrana-34ha-i194051781": {
+      "area_acres": 84,
+      "price_usd_ha": 6500,
+      "price_vs_plan": 1.59,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "la-coronilla-96ha-i190938698": {
+      "area_acres": 237.2,
+      "price_usd_ha": 3500,
+      "price_vs_plan": 0.85,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-45ha-i192163121": {
+      "area_acres": 111.2,
+      "price_usd_ha": 5444,
+      "price_vs_plan": 1.33,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-8ha-i193699166": {
+      "area_acres": 19.8,
+      "price_usd_ha": 10625,
+      "price_vs_plan": 2.59,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-12ha-i193853960": {
+      "area_acres": 29.7,
+      "price_usd_ha": 21667,
+      "price_vs_plan": 5.29,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "cerro-catedral-12-6ha-i193675483": {
+      "area_acres": 31.1,
+      "price_usd_ha": 7619,
+      "price_vs_plan": 1.86,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-60ha-i190509129": {
+      "area_acres": 148.3,
+      "price_usd_ha": 6667,
+      "price_vs_plan": 1.63,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "paraje-alferez-60ha-i193367083": {
+      "area_acres": 148.3,
+      "price_usd_ha": 3800,
+      "price_vs_plan": 0.93,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "la-coronilla-61ha-i193843753": {
+      "area_acres": 150.7,
+      "price_usd_ha": 7900,
+      "price_vs_plan": 1.93,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-68ha-i192368151": {
+      "area_acres": 168,
+      "price_usd_ha": 8700,
+      "price_vs_plan": 2.12,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-14ha-i193864004": {
+      "area_acres": 34.6,
+      "price_usd_ha": 14143,
+      "price_vs_plan": 3.45,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-12ha-i193619606": {
+      "area_acres": 29.7,
+      "price_usd_ha": 45833,
+      "price_vs_plan": 11.19,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aigua-20ha-i192570323": {
+      "area_acres": 49.4,
+      "price_usd_ha": 60000,
+      "price_vs_plan": 14.64,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-147ha-i194548707": {
+      "area_acres": 363.2,
+      "price_usd_ha": 6122,
+      "price_vs_plan": 1.49,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "solis-de-mataojo-32ha-i194351016": {
+      "area_acres": 79.1,
+      "price_usd_ha": 8500,
+      "price_vs_plan": 2.07,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-32-5ha-i192676289": {
+      "area_acres": 80.3,
+      "price_usd_ha": 14769,
+      "price_vs_plan": 3.6,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "villa-serrana-153ha-i193853980": {
+      "area_acres": 378.1,
+      "price_usd_ha": 3500,
+      "price_vs_plan": 0.85,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "solis-de-mataojo-38ha-i191091764": {
+      "area_acres": 93.9,
+      "price_usd_ha": 13200,
+      "price_vs_plan": 3.22,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "solis-de-mataojo-35ha-i194262296": {
+      "area_acres": 86.5,
+      "price_usd_ha": 10000,
+      "price_vs_plan": 2.44,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "villa-serrana-116ha-i190939145": {
+      "area_acres": 286.6,
+      "price_usd_ha": 15000,
+      "price_vs_plan": 3.66,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "villa-serrana-32ha-i193162486": {
+      "area_acres": 79.1,
+      "price_usd_ha": 7813,
+      "price_vs_plan": 1.91,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "san-francisco-de-las-sierras-167ha-i193496825": {
+      "area_acres": 412.7,
+      "price_usd_ha": 8000,
+      "price_vs_plan": 1.95,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-15-5ha-i194345294": {
+      "area_acres": 38.3,
+      "price_usd_ha": 8065,
+      "price_vs_plan": 1.97,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "pueblo-eden-95-2ha-i193038700": {
+      "area_acres": 235.4,
+      "price_usd_ha": 6982,
+      "price_vs_plan": 1.7,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "solis-de-mataojo-173ha-i194313874": {
+      "area_acres": 427.5,
+      "price_usd_ha": 6936,
+      "price_vs_plan": 1.69,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-16ha-i193952251": {
+      "area_acres": 39.5,
+      "price_usd_ha": 9375,
+      "price_vs_plan": 2.29,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-20-7ha-i193039645": {
+      "area_acres": 51.1,
+      "price_usd_ha": 24639,
+      "price_vs_plan": 6.01,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "parque-salus-64ha-i190603547": {
+      "area_acres": 158.1,
+      "price_usd_ha": 10625,
+      "price_vs_plan": 2.59,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-91ha-i193956862": {
+      "area_acres": 224.9,
+      "price_usd_ha": 24176,
+      "price_vs_plan": 5.9,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-23ha-i194568176": {
+      "area_acres": 56.8,
+      "price_usd_ha": 10000,
+      "price_vs_plan": 2.44,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "solis-de-mataojo-22-5ha-i193956736": {
+      "area_acres": 55.6,
+      "price_usd_ha": 7111,
+      "price_vs_plan": 1.74,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "solis-de-mataojo-103ha-i193539916": {
+      "area_acres": 254.5,
+      "price_usd_ha": 8641,
+      "price_vs_plan": 2.11,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-24ha-i186586928": {
+      "area_acres": 59.3,
+      "price_usd_ha": 34583,
+      "price_vs_plan": 8.44,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "villa-serrana-55ha-i193853735": {
+      "area_acres": 135.9,
+      "price_usd_ha": 15000,
+      "price_vs_plan": 3.66,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-10ha-i193105811": {
+      "area_acres": 24.7,
+      "price_usd_ha": 54000,
+      "price_vs_plan": 13.18,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-14ha-i194057476": {
+      "area_acres": 34.6,
+      "price_usd_ha": 13571,
+      "price_vs_plan": 3.31,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "montes-15-7ha-i193815391": {
+      "area_acres": 38.8,
+      "price_usd_ha": 8912,
+      "price_vs_plan": 2.18,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "villa-serrana-56ha-i194628296": {
+      "area_acres": 138.4,
+      "price_usd_ha": 12000,
+      "price_vs_plan": 2.93,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "aguas-blancas-173ha-i194106258": {
+      "area_acres": 427.5,
+      "price_usd_ha": 7000,
+      "price_vs_plan": 1.71,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "minas-14-8ha-i190370199": {
+      "area_acres": 36.4,
+      "price_usd_ha": 8136,
+      "price_vs_plan": 1.99,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "solis-de-mataojo-37-9ha-i190979368": {
+      "area_acres": 93.7,
+      "price_usd_ha": 12137,
+      "price_vs_plan": 2.96,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "unknown",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "meets",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    },
+    "villa-serrana-8ha-i190545595": {
+      "area_acres": 19.8,
+      "price_usd_ha": 46875,
+      "price_vs_plan": 11.44,
+      "checks": [
+        {
+          "people": 30,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "unknown",
+            "woodlot": "unknown",
+            "land": "central",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 30,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "unknown",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "plant",
+          "verdicts": {
+            "cropland": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        },
+        {
+          "people": 100,
+          "diet": "meat",
+          "verdicts": {
+            "cropland": "short",
+            "pasture": "short",
+            "woodlot": "unknown",
+            "land": "short",
+            "well": "unknown",
+            "stream": "unknown",
+            "hydro": "unknown",
+            "solar": "unknown",
+            "septic": "unknown"
+          }
+        }
+      ]
+    }
+  }
+}

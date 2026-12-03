@@ -754,6 +754,94 @@ for (const t of money?.terms ?? [])
   for (const id of PARCEL_NEED_IDS) if (!seen.has(id)) fail(where, `no check for ${id}`);
 }
 
+// Parcel candidates -------------------------------------------------------------------------------
+// data/parcel-candidates.json: farms for sale in the primary region, each with a unique id, a
+// listing that is a source, an area and where it lies; the target and the runner up are two of
+// them; each visit check names a parcel threshold or none. Every farm is measured in
+// data/derived/parcel-candidates.json and checked in data/derived/parcel-checks.json, and no farm
+// is measured that the file does not name (data/SCHEMA.md).
+{
+  const where = "data/parcel-candidates.json";
+  const file = (readJson(join(ROOT, where)) ?? {}) as {
+    region?: unknown;
+    as_of?: unknown;
+    research?: unknown;
+    candidates?: Record<string, unknown>[];
+    choice?: {
+      target?: { id?: unknown };
+      runner_up?: { id?: unknown };
+      visit?: { check?: unknown }[];
+    };
+  };
+  const regionIds = new Set(
+    readFileSync(join(ROOT, "data/regions.csv"), "utf8")
+      .split("\n")
+      .slice(1)
+      .map((line) => line.split(",")[0]),
+  );
+  if (!regionIds.has(String(file.region))) fail(where, "region is not in data/regions.csv");
+  if (typeof file.as_of !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(file.as_of))
+    fail(where, "as_of must be the date the listings were read");
+  if (
+    typeof file.research !== "string" ||
+    !/^research\/.+\.md$/.test(file.research) ||
+    !existsSync(join(ROOT, file.research))
+  )
+    fail(where, "research must name the note under research/ that explains the choice");
+  const ids = new Set<string>();
+  for (const c of file.candidates ?? []) {
+    const at = `${where} ${String(c.id)}`;
+    if (typeof c.id !== "string" || !/^[a-z0-9-]+$/.test(c.id)) fail(at, "id must be a slug");
+    if (ids.has(String(c.id))) fail(at, "duplicate id");
+    ids.add(String(c.id));
+    if (!(typeof c.area_ha === "number" && c.area_ha > 0)) fail(at, "area_ha must be positive");
+    const listings = c.listings as { source?: unknown; first_seen?: unknown }[] | undefined;
+    if (!Array.isArray(listings) || !listings.length) fail(at, "needs a listing");
+    for (const l of listings ?? []) {
+      if (!sources.has(String(l.source))) fail(at, `listing ${String(l.source)} is not a source`);
+      if (typeof l.first_seen !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(l.first_seen))
+        fail(at, "a listing needs the date it was first seen");
+    }
+    for (const s of (c.stated ?? []) as { source?: unknown; es?: unknown; en?: unknown }[]) {
+      if (!sources.has(String(s.source))) fail(at, `stated source ${String(s.source)} unknown`);
+      if (!text(s.es) || !text(s.en)) fail(at, "a stated claim needs the Spanish and its English");
+    }
+    const padron = c.padron !== null && c.padron !== undefined;
+    const area = c.cadastral as { m2?: unknown } | null | undefined;
+    const point = c.at as { radius_km?: unknown } | null | undefined;
+    if (!padron && !area && !point) fail(at, "needs a padrón, a cadastral area or a point");
+    if (point && !(typeof point.radius_km === "number" && point.radius_km > 0))
+      fail(at, "a point needs the radius the land could lie within");
+  }
+  if (!ids.size) fail(where, "lists no candidates");
+  const target = String(file.choice?.target?.id);
+  const runnerUp = String(file.choice?.runner_up?.id);
+  if (!ids.has(target)) fail(where, `the target ${target} is not a candidate`);
+  if (!ids.has(runnerUp)) fail(where, `the runner up ${runnerUp} is not a candidate`);
+  if (target === runnerUp) fail(where, "the target and the runner up are the same farm");
+  for (const v of file.choice?.visit ?? [])
+    if (v.check !== null && !(PARCEL_NEED_IDS as readonly string[]).includes(String(v.check)))
+      fail(where, `visit check ${String(v.check)} is not a ParcelNeedId`);
+  // The measured and checked files hold exactly these farms, so neither can go stale unnoticed.
+  for (const [name, rerun] of [
+    ["parcel-candidates.json", "node scripts/geo-parcel-candidates.ts"],
+    ["parcel-checks.json", "node scripts/build-parcel-checks.ts"],
+  ] as const) {
+    const at = `data/derived/${name}`;
+    const derived = readJson(join(ROOT, at)) as
+      | { region?: unknown; sources?: unknown[]; candidates?: Record<string, unknown> }
+      | undefined;
+    if (!derived) continue;
+    const got = new Set(Object.keys(derived.candidates ?? {}));
+    const missing = [...ids].filter((id) => !got.has(id));
+    const extra = [...got].filter((id) => !ids.has(id));
+    if (derived.region !== file.region || missing.length || extra.length)
+      fail(at, `does not match ${where} (${[...missing, ...extra].join(", ")}); run ${rerun}`);
+    for (const s of derived.sources ?? [])
+      if (!sources.has(String(s))) fail(at, `source ${String(s)} is not in research/sources`);
+  }
+}
+
 // Terrain -----------------------------------------------------------------------------------------
 // Every region that is chosen or could be (top five under any variant of either ranking rule) has
 // its ground for the 3D village and the page heads, each file names its dataset, and a Copernicus or

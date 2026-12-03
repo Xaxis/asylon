@@ -290,6 +290,10 @@ firearms is a practicality score the protection rule does not read.
 - **Room from plantations.** Defensible space from eucalyptus and pine, since grass and plantation
   fires are common nationally (`data/sites/south.json`).
 
+[A target parcel in the Lavalleja hills](sites/uruguay-parcel.md) sets the farms for sale on
+2026-12-03 against these needs and the plan's thresholds, and names one to visit first and a runner
+up. Neither meets the first need yet: no listing proves a well or a stream's dry-season flow.
+
 ### Robustness under reruns
 
 Saved as `rerun-uy.mjs` in the repository root and run with `node rerun-uy.mjs` (Node strips the

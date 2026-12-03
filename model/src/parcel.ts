@@ -1,7 +1,8 @@
 // What a parcel must have for a planned village: the land, water and energy the capacity model
 // sizes, turned into thresholds a buyer can measure on a site visit. Pure: it reads a plan and the
-// inputs, and asks the parcel nothing.
-import type { InputMap, Plan, Range } from "./capacity.ts";
+// inputs, and asks the parcel nothing. `checkParcel` then sets what is known of a real parcel
+// against those thresholds.
+import { type InputMap, M2_PER_ACRE, M2_PER_HA, type Plan, type Range } from "./capacity.ts";
 
 /** Every threshold a parcel is checked against; data/parcel.json has one check for each. */
 export const PARCEL_NEED_IDS = [
@@ -161,4 +162,60 @@ export function parcelSpec(p: Plan, inputs: InputMap): ParcelNeed[] {
     },
   );
   return needs;
+}
+
+/**
+ * What is known of a real parcel against one threshold, in the threshold's unit: an amount
+ * measured or stated (`have`), only a ceiling on it (`at_most`: no part of a parcel is larger than
+ * the parcel), or nothing (null).
+ */
+export type ParcelFact = { have: number } | { at_most: number } | null;
+
+/**
+ * meets: the amount reaches the threshold's high end. central: it reaches the central figure but
+ * not the high end. short: it is below the central figure, or its ceiling is. unknown: nothing
+ * measured settles it either way.
+ */
+export type ParcelVerdict = "meets" | "central" | "short" | "unknown";
+
+export interface ParcelCheck {
+  need: ParcelNeed;
+  fact: ParcelFact;
+  verdict: ParcelVerdict;
+}
+
+/** Each threshold of a spec set against what is known of a parcel. */
+export function checkParcel(
+  needs: ParcelNeed[],
+  facts: Partial<Record<ParcelNeedId, ParcelFact>>,
+): ParcelCheck[] {
+  return needs.map((need) => {
+    const fact = facts[need.id] ?? null;
+    let verdict: ParcelVerdict = "unknown";
+    if (fact && "have" in fact)
+      verdict =
+        fact.have >= need.value.high
+          ? "meets"
+          : fact.have >= need.value.value
+            ? "central"
+            : "short";
+    else if (fact && fact.at_most < need.value.value) verdict = "short";
+    return { need, fact, verdict };
+  });
+}
+
+/**
+ * What a listing's area alone says of a parcel: its land, and that no ground on it for crops,
+ * pasture, wood or panels can be larger than the whole. Water, fall, flow and septic ground stay
+ * unknown, since an area says nothing of them.
+ */
+export function listedParcelFacts(areaHa: number): Partial<Record<ParcelNeedId, ParcelFact>> {
+  const acres = (areaHa * M2_PER_HA) / M2_PER_ACRE;
+  return {
+    land: { have: acres },
+    cropland: { at_most: acres },
+    pasture: { at_most: acres },
+    woodlot: { at_most: acres },
+    solar: { at_most: areaHa * M2_PER_HA },
+  };
 }

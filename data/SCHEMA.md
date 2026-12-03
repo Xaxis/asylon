@@ -457,6 +457,107 @@ nearest open flow gauge to each search place: station, river, drainage, first ye
 flows, which are not published openly). The parcel checklist compares the model's thresholds with
 them.
 
+## Parcel candidates: `data/parcel-candidates.json`, `data/derived/parcel-candidates.json`, `data/derived/parcel-checks.json`
+
+Farms for sale in the primary region, read from listing sites on `as_of`, measured from public data
+and set against the parcel thresholds. Listings change by the week; the date says when these were
+true. No seller's or agent's name, phone or address is ever recorded: a listing's source names only
+the site (`authors`: "Gallito listing"), and its title has reference codes removed.
+
+```json
+{
+  "kind": "research",
+  "region": "uy-sierras",
+  "as_of": "2026-12-03",
+  "research": "research/sites/uruguay-parcel.md",
+  "search": { "text": "How the listings were gathered.", "sources": ["key"] },
+  "counts": { "gallito": 95, "infocasas": 224, "candidates": 95, "copies": 36, "set_aside": {} },
+  "candidates": [
+    {
+      "id": "minas-25-7ha-g29640200",
+      "name": "25.7 ha, Camino Paso Espiga, Minas",
+      "place": "the place in words",
+      "area_ha": 25.7117,
+      "cadastral": { "ha": 25, "m2": 7117 },
+      "padron": { "department": "LAVALLEJA", "number": 17111 },
+      "at": { "near": "Minas", "lat": -34.3774, "lon": -55.2382, "radius_km": 20 },
+      "price_usd": 190000,
+      "flags": ["gated development"],
+      "listings": [
+        { "source": "key", "site": "Gallito", "price_usd": 190000, "first_seen": "2026-08-22", "updated": "2026-08-22" }
+      ],
+      "stated": [{ "about": "water", "es": "the listing's words", "en": "in English", "source": "key" }],
+      "sources": ["osm2026parcelplacesuy"]
+    }
+  ],
+  "set_aside": [{ "what": "Smaller than the first village needs", "text": "...", "sources": ["key"] }],
+  "choice": {
+    "summary": { "text": "Whether any farm is good enough, and how the two were chosen.", "sources": [] },
+    "target": { "id": "candidate id", "why": [{ "text": "...", "sources": [] }], "gaps": [] },
+    "runner_up": { "id": "candidate id", "why": [], "gaps": [] },
+    "visit": [{ "check": "well", "text": "What to check on this farm.", "sources": [] }]
+  }
+}
+```
+
+- `listings` holds every copy of the same land, on either site, with its own price and dates.
+- `stated` quotes the listing in Spanish with its English, for its claims of area, place, padrón,
+  soil, water and flags.
+- `cadastral` is the area to the square metre when the listing gives one.
+- `padron` is set only when the listing itself states the number.
+- `at` is the place the listing names, geocoded in `osm2026parcelplacesuy`, and how far from it the
+  land could lie.
+- `research` is the note under `research/` that explains the search and the choice; the parcel page
+  links to it.
+- `choice.summary` says plainly whether any farm is good enough; `target` and `runner_up` are the
+  two to visit, each with why and what it fails or leaves open. Each `visit` check names the
+  `ParcelNeedId` whose method in `data/parcel.json` it applies, or null.
+
+`scripts/geo-parcel-candidates.ts` measures each farm and writes
+`data/derived/parcel-candidates.json`: `candidates.<id>` with:
+
+- `location`: `basis` is `padron-listed`, `padron-area` (the one rural padrón in Lavalleja or
+  Maldonado whose cadastral area equals the listing's to the square metre, whose centroid lies
+  within the radius plus 5 km; its number is not written) or `place`. Also `near`,
+  `match_rejected`, `lat` and `lon` rounded to 0.01 degree, `radius_km` (0 for a padrón),
+  `section` and `outline_ha`.
+- `coneat`: the padrón's index, or the area-weighted mean of the rural padrones within the radius.
+- `terrain`: elevation, slope and the share of ground facing each quarter, from IDE Uruguay's
+  2.5 m model inside a padrón or Copernicus GLO-30 over the radius.
+- `streams`: a padrón only. The length of mapped stream lines inside it, the fall along them, and
+  the named streams on or within 500 m of it.
+- `road` (a padrón only, from MTOP's network), `national_route` and `paved` (OpenStreetMap).
+- Straight-line distances: `minas_km`, `montevideo_km`, `carrasco_km`, `hospital` (tagged with an
+  emergency department), `fire_station`, `target` (the nearest tier 1 or 2 row of
+  `data/targets.csv` less its radius) and `nearest_listed` (any tier).
+- `gauge`: the nearest open Dinagua flow gauge.
+- `wells`: the Dinagua-registered wells within 5 km and their permitted flow. Owners' names are
+  never read out.
+
+`scripts/build-parcel-checks.ts` runs after `build-plan.ts` and writes
+`data/derived/parcel-checks.json`:
+
+- each farm's area against `parcelSpec()` at `plan_people` and at 100, on both diets, through
+  `checkParcel()` and `listedParcelFacts()` in `model/src/parcel.ts`;
+- the threshold verdicts: `meets` (the high end), `central`, `short` or `unknown`;
+- the asking price per hectare and its ratio to the plan's land price.
+
+The parcel page computes the same checks live at the size in force. It shows the farms only while
+the primary in force is `region`.
+
+`check:data` fails on:
+
+- a region not in `data/regions.csv`;
+- a missing `as_of`, or a `research` note that does not exist;
+- a duplicate or malformed id;
+- a farm without area, listing, first-seen date, or a padrón, cadastral area or point with a radius;
+- a listing or quote whose source does not exist (every `sources` list is checked with the other
+  data files);
+- a quote without both languages;
+- a target or runner up that is not a candidate, or the same farm as the other;
+- a visit check that is not a `ParcelNeedId`;
+- either derived file holding other farms than the data file, or citing an unknown source.
+
 ## Terrain: `site/public/terrain/<region id>.{bin,land.bin,json}` and `index.json`
 
 Written by `scripts/geo-terrain.ts` for every chosen region and every region in the top five under

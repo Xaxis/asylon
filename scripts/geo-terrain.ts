@@ -32,6 +32,21 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { join } from "node:path";
 import { fromArrayBuffer, fromUrl } from "geotiff";
+import {
+  type Bbox,
+  COP,
+  copTile,
+  extent,
+  type Image,
+  ideDeliveries,
+  ideSheet,
+  ideSheetImage,
+  type Tm,
+  tm,
+  UTM21S,
+  type Window,
+  windowOf,
+} from "./lib/dem.ts";
 import { CACHE, DERIVED, download, ROOT, regions, writeJson } from "./lib/repo.ts";
 
 const N = 256; // cells a side
@@ -40,7 +55,6 @@ const CELL_M = SIDE_M / N;
 const M_PER_DEG_LAT = 111_320;
 const EXPORT =
   "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage";
-const COP = "https://copernicus-dem-30m.s3.amazonaws.com";
 // The bench: a square the size of the village at 30 (about 27 acres, 330 m a side), on a ridge or
 // bench at least this far above the nearest creek, out of the floodplain (data/site-choice.json
 // asks for "a ridge or bench above the hollow floors").
@@ -70,15 +84,11 @@ const WC_CLASSES = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100];
 // Servers in Uruguay answer slower than the default 250 ms a connection attempt is given.
 setDefaultAutoSelectFamilyAttemptTimeout(5000);
 
-// Uruguay's national terrain model (research/sources/parcel.json, ideuy2026mdt). The licence asks
-// that every use name the provider, the licence and the dataset, and say what was changed
-// (ideuy2026licencia).
-const IDE = "https://visualizador.ide.uy/descargas/datos";
-const IDE_DELIVERIES = 12;
+// Uruguay's national terrain model's licence asks that every use name the provider, the licence
+// and the dataset, and say what was changed (ideuy2026licencia).
 const ideNotice = (sheets: string[]) =>
   `Modelo Digital de Terreno, cobertura nacional, sheets ${sheets.join(" and ")}, from Infraestructura de Datos Espaciales de Uruguay under the Licencia de Datos Abiertos Uruguay, averaged from 2.5 m to ${CELL_M.toFixed(1)} m cells`;
 
-type Bbox = [number, number, number, number]; // west, south, east, north
 type Dem = { heights: Float32Array; source: string };
 
 /**
@@ -102,101 +112,8 @@ async function usgs(bbox: Bbox, name: string, n = N): Promise<Dem> {
   return { heights: Float32Array.from(raster), source: "usgs2026_3dep" };
 }
 
-/** A Copernicus GLO-30 tile's name: the 1 degree square whose south-west corner holds the point. */
-function copTile(lat: number, lon: number): string {
-  const la = Math.floor(lat);
-  const lo = Math.floor(lon);
-  const ns = `${la < 0 ? "S" : "N"}${String(Math.abs(la)).padStart(2, "0")}_00`;
-  const ew = `${lo < 0 ? "W" : "E"}${String(Math.abs(lo)).padStart(3, "0")}_00`;
-  return `Copernicus_DSM_COG_10_${ns}_${ew}_DEM`;
-}
-
-/** A transverse Mercator grid: the ellipsoid's flattening, central meridian and false origin. */
-type Tm = { f: number; lon0: number; fe: number; fn: number };
-/** Uruguay's: SIRGAS-ROU98 / UTM zone 21 south (WGS84's ellipsoid). */
-const UTM21S: Tm = { f: 1 / 298.257223563, lon0: -57, fe: 500000, fn: 10000000 };
 /** New Zealand's: NZGD2000 / New Zealand Transverse Mercator 2000 (GRS80). */
 const NZTM: Tm = { f: 1 / 298.257222101, lon0: 173, fe: 1600000, fn: 10000000 };
-
-/** Latitude and longitude to easting and northing on a transverse Mercator grid (Kruger series). */
-function tm(lat: number, lon: number, p: Tm): [number, number] {
-  const a = 6378137;
-  const k0 = 0.9996;
-  const n = p.f / (2 - p.f);
-  const A = (a / (1 + n)) * (1 + (n * n) / 4 + n ** 4 / 64);
-  const alpha = [
-    n / 2 - (2 * n * n) / 3 + (5 * n ** 3) / 16,
-    (13 * n * n) / 48 - (3 * n ** 3) / 5,
-    (61 * n ** 3) / 240,
-  ];
-  const e = Math.sqrt(p.f * (2 - p.f));
-  const phi = (lat * Math.PI) / 180;
-  const lam = ((lon - p.lon0) * Math.PI) / 180;
-  const t = Math.sinh(Math.atanh(Math.sin(phi)) - e * Math.atanh(e * Math.sin(phi)));
-  const xi = Math.atan(t / Math.cos(lam));
-  const eta = Math.atanh(Math.sin(lam) / Math.sqrt(1 + t * t));
-  let E = eta;
-  let N = xi;
-  alpha.forEach((al, j) => {
-    E += al * Math.cos(2 * (j + 1) * xi) * Math.sinh(2 * (j + 1) * eta);
-    N += al * Math.sin(2 * (j + 1) * xi) * Math.cosh(2 * (j + 1) * eta);
-  });
-  return [p.fe + k0 * A * E, p.fn + k0 * A * N];
-}
-
-/** A block of a projected raster: its pixels, its north-west corner and pixel size, in metres. */
-type Window = {
-  label: string;
-  data: Float32Array;
-  e0: number;
-  n1: number;
-  w: number;
-  h: number;
-  res: number;
-  nodata: number | null;
-};
-type Extent = { e0: number; e1: number; n0: number; n1: number };
-type Image = Awaited<ReturnType<Awaited<ReturnType<typeof fromArrayBuffer>>["getImage"]>>;
-
-/** The corners of `bbox` on grid `p`: the projected extent to read. */
-function extent(bbox: Bbox, p: Tm): Extent {
-  const [west, south, east, north] = bbox;
-  const xy = [tm(north, west, p), tm(north, east, p), tm(south, west, p), tm(south, east, p)];
-  return {
-    e0: Math.min(...xy.map((u) => u[0])),
-    e1: Math.max(...xy.map((u) => u[0])),
-    n0: Math.min(...xy.map((u) => u[1])),
-    n1: Math.max(...xy.map((u) => u[1])),
-  };
-}
-
-/** The part of a projected GeoTIFF that covers an extent, with a small margin; null if none. */
-async function windowOf(image: Image, x: Extent, label: string): Promise<Window | null> {
-  const [bx0, , , by1] = image.getBoundingBox();
-  const [res] = image.getResolution();
-  if (bx0 === undefined || by1 === undefined || !res)
-    throw new Error(`${label}: no georeferencing`);
-  const [W, H] = [image.getWidth(), image.getHeight()];
-  const x0 = Math.max(0, Math.floor((x.e0 - bx0) / res) - 4);
-  const x1 = Math.min(W, Math.ceil((x.e1 - bx0) / res) + 4);
-  const y0 = Math.max(0, Math.floor((by1 - x.n1) / res) - 4);
-  const y1 = Math.min(H, Math.ceil((by1 - x.n0) / res) + 4);
-  if (x1 <= x0 || y1 <= y0) return null;
-  const [data] = (await image.readRasters({
-    window: [x0, y0, x1, y1],
-  })) as unknown as Float32Array[];
-  if (!data) throw new Error(`${label}: no raster`);
-  return {
-    label,
-    data,
-    e0: bx0 + x0 * res,
-    n1: by1 - y0 * res,
-    w: x1 - x0,
-    h: y1 - y0,
-    res,
-    nodata: image.getGDALNoData(),
-  };
-}
 
 /** The mean of a window's pixels whose centres lie within the cell around (E, N); NaN if none. */
 function cellMean(w: Window, E: number, Nn: number): number {
@@ -259,43 +176,6 @@ async function cachedGrid(file: string): Promise<Float32Array | null> {
 }
 
 /**
- * The national terrain model's sheet holding a point. Sheets are 0.36 degrees of longitude by 0.18
- * of latitude, lettered from F (55.08 to 54.72 W) one letter a sheet westward and numbered from 28
- * (34.56 to 34.74 S) one a sheet southward; each has quadrants A to D (north-west, north-east,
- * south-west, south-east), each of six sheets, 1 to 3 across the north half and 4 to 6 below.
- * Worked out from the bounds of the sheets around Minas and Solís de Mataojo, 2026-12-01.
- */
-function ideSheet(lat: number, lon: number): string {
-  const k = Math.floor((-54.72 - lon) / 0.36);
-  const row = 28 + Math.floor((-34.56 - lat) / 0.18);
-  const fx = (lon - (-54.72 - (k + 1) * 0.36)) / 0.36;
-  const fy = (-34.56 - (row - 28) * 0.18 - lat) / 0.18;
-  const quadrant = "ABCD"[(fy < 0.5 ? 0 : 2) + (fx < 0.5 ? 0 : 1)];
-  const qx = ((fx % 0.5) / 0.5) * 3;
-  const qy = ((fy % 0.5) / 0.5) * 2;
-  return `${String.fromCharCode(70 + k)}${row}${quadrant}${Math.floor(qy) * 3 + Math.floor(qx) + 1}`;
-}
-
-/** Which delivery (remesa) holds each sheet, from the download directories. Cached. */
-async function ideDeliveries(): Promise<Map<string, string>> {
-  const file = join(CACHE, "ideuy-mdt-sheets.json");
-  if (existsSync(file)) return new Map(JSON.parse(await readFile(file, "utf8")));
-  const out = new Map<string, string>();
-  for (let d = 1; d <= IDE_DELIVERIES; d++) {
-    const r = String(d).padStart(2, "0");
-    const html = await download(
-      `${IDE}/CN_Remesa_${r}/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/`,
-      (res) => res.text(),
-    );
-    for (const m of html.matchAll(/href="([A-Z]\d+[A-D][1-6])_MDT_Remesa_\d+\.tif"/g))
-      out.set(m[1] as string, r);
-  }
-  await mkdir(CACHE, { recursive: true });
-  await writeFile(file, JSON.stringify([...out]));
-  return out;
-}
-
-/**
  * Uruguay's national terrain model over `bbox`, its 2.5 m pixels averaged into each cell. Whole
  * sheets are downloaded and cached (about 20 MB each), since the server resets the many range reads
  * a window needs; the grid is cached too.
@@ -317,22 +197,7 @@ async function ideuy(bbox: Bbox, name: string): Promise<Dem & { notice: string }
   const x = extent(bbox, UTM21S);
   const windows: Window[] = [];
   for (const sheet of sheets) {
-    const r = where.get(sheet);
-    if (!r) throw new Error(`IDE Uruguay has no terrain sheet ${sheet}`);
-    const sheetFile = join(CACHE, `ideuy-${sheet}.tif`);
-    if (!existsSync(sheetFile)) {
-      const buf = await download(
-        `${IDE}/CN_Remesa_${r}/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/${sheet}_MDT_Remesa_${r}.tif`,
-        (res) => res.arrayBuffer(),
-      );
-      await mkdir(CACHE, { recursive: true });
-      await writeFile(sheetFile, Buffer.from(buf));
-    }
-    const raw = await readFile(sheetFile);
-    const tiff = await fromArrayBuffer(
-      raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer,
-    );
-    const w = await windowOf(await tiff.getImage(), x, sheet);
+    const w = await windowOf(await ideSheetImage(sheet, where), x, sheet);
     if (w) windows.push(w);
   }
   const heights = cellMeans(bbox, windows, UTM21S, ideSheet);
