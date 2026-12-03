@@ -429,7 +429,7 @@
     "doi": null,
     "type": "law",
     "accessed": "2026-11-30",
-    "note": "Consolidated text read through the BCN Ley Chile JSON service (nuevo.leychile.cl/servicios/Navegar/get_norma_json) on 2026-11-30. Art. 55: outside urban limits only buildings for farming and dwellings of the owner and workers (plus subsidised housing); rural subdivision for industry, equipment, tourism or housing needs a SEREMI MINVU favourable report; industrial, equipment, tourism buildings need SEREMI MINVU and SAG reports. Art. 116: every urban or rural construction needs a DOM permit, with exceptions set by the Ordenanza General."
+    "note": "Consolidated text read through the BCN Ley Chile JSON service (nuevo.leychile.cl/servicios/Navegar/get_norma_json) on 2026-11-30. Art. 55: outside urban limits only buildings for farming and dwellings of the owner and workers (plus subsidised housing); rural subdivision for industry, equipment, tourism or housing needs a SEREMI MINVU favourable report; industrial, equipment, tourism buildings need SEREMI MINVU and SAG reports. Art. 116: every urban or rural construction needs a DOM permit, with exceptions set by the Ordenanza General. Re-read 2026-12-03 through the same service. Art. 55: outside the urban limits 'no será permitido abrir calles, subdividir para formar poblaciones, ni levantar construcciones' (no streets may be opened, no land divided to form settlements, no buildings raised) save those for farming, the owner's and workers' homes, and social or state-subsidisable housing of up to 1,000 UF; the regional housing office must see that rural subdivisions and buildings for non-farm ends 'no originen nuevos núcleos urbanos al margen de la Planificación urbana intercomunal' (do not create new urban centres outside the intercommunal plan); subdividing and urbanising rural land is authorised only to add housing to an industry, equip a rural sector, open a resort or tourist camp, or build such housing. Art. 28 nonies (Ley 21.078, amended by Ley 21.807 of 2026-02-16): private parties 'podrán proponer nuevos instrumentos de planificación territorial o modificaciones de los existentes solamente mediante presentaciones formales realizadas en ejercicio del derecho de petición' (may propose new planning instruments or changes to existing ones only by formal submissions under the right of petition)."
   },
   {
     "key": "bcra2025a8226ar",
@@ -6706,5 +6706,17 @@
     "type": "dataset",
     "accessed": "2026-12-01",
     "note": "The 25-year climatology (January 2001 to December 2025) at the West Coast region's representative point in data/regions.csv: an annual mean of 5.32 mm a day, about 1,943 mm a year, with monthly means from 4.36 mm a day (February) to 6.15 (December). The same request scripts/geo-climate.ts makes for data/derived/climate.json. POWER's grid is about half a degree, so it smooths valley and mountain differences; the Grey District mean of about 3,800 mm in mfe2025nzclimateprojections includes the mountains."
+  },
+  {
+    "key": "nasa2026powermonthlyminas",
+    "title": "NASA POWER monthly and annual API, corrected precipitation at 34.37 S, 55.24 W (Minas, Lavalleja), 1981 to 2025",
+    "authors": "NASA Langley Research Center",
+    "publisher": "NASA POWER",
+    "date": "2026",
+    "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=PRECTOTCORR&community=AG&longitude=-55.24&latitude=-34.37&start=1981&end=2025&format=JSON",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "API v2.10.1, source MERRA2, read 2026-12-03. Monthly mean mm a day times the days of each month gives yearly totals: 1991 to 2020 mean 1,195 mm, driest year of those 30 1996 at 880 mm; 2020 880, 2022 827, 2023 386, 2024 529, 2025 573. INIA Las Brujas, about 106 km away, recorded 904 mm in 2023, 1,081 in 2024 and 814 in 2025, so the recent yearly totals at this point are far below the nearest gauge. No script in the repository fetches this series; the site's climate uses the climatology endpoint, which has no years."
   }
 ]

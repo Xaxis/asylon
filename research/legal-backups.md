@@ -28,14 +28,23 @@ users for the cluster once the land is recategorised.**
 1. **A cooperativa agraria** under Ley 18.407 holds the land. Co-operatives may not discriminate by
    nationality, give one vote per member and keep their reserves out of members' hands for good
    [@impo2008ley18407uy]. The law expressly lets an agrarian co-operative buy and lease land for
-   common use [@impo2008ley18407uy], it is a permitted owner of rural land under Ley 18.092
-   [@impo2007ley18092uy], and it pays no IRAE (corporate income tax) [@impo2008ley18407uy].
+   common use [@impo2008ley18407uy], and it pays no IRAE (corporate income tax)
+   [@impo2008ley18407uy]. Ley 18.092 names agrarian co-operatives among the permitted owners of
+   rural land, but by the decree-law Ley 18.407 repealed, so a notary must confirm that one formed
+   under the 2008 law counts [@impo2007ley18092uy] [@impo2008ley18407uy].
 2. **Housing in two stages.** On rural land the law allows the producer's house and staff housing,
    and Lavalleja exempts them from authorisation only up to 250 m2 in total
    [@impo2008ley18308uy] [@lavalleja2019directricesdec3571]. A real cluster needs part of the land
    recategorised as suburban through a Programa de Actuación Integrada, with 5 percent of the new
-   buildability going to the Intendencia [@impo2008ley18308uy].
-3. **A cooperativa de vivienda de usuarios** (at least 10 members) then builds and holds the homes;
+   buildability going to the Intendencia [@impo2008ley18308uy]. Since Ley 20.212, a programme on
+   rural land without the attribute of potentially transformable must be declared of departmental
+   interest and go through every procedure of the law (art. 21-BIS), and a new urbanisation cedes at
+   least 10 percent of the sector, or 8 if the department allows, and builds its own roads and
+   urban services or guarantees them (art. 38); whether art. 38 reaches a cluster on one title is
+   open [@impo2008ley18308uy].
+3. **A cooperativa de vivienda de usuarios** (at least 10 members, and a couple who head a
+   household hold one shared title, so if that title counts once, ten households) then builds and
+   holds the homes;
    each household gets a notarised right of use with no end date, must live there and cannot rent it
    out [@impo2008ley18407uy]. That is the closest statutory match in either backup country to the
    right to live, not invest, that `legal-governance.md` builds on.
@@ -138,6 +147,12 @@ members individually [@impo2008ley18407uy].
   member the use of a home "sin limitación de tiempo" (art. 129), by a documento de uso y goce made
   with notarial certification and lasting as long as both sides keep their obligations (art. 135)
   [@impo2008ley18407uy]. Homes are provided at cost; surpluses are not distributed (art. 119).
+- **Who counts:** at least ten members (art. 127), six where an existing home is divided. The two
+  partners who head a household and live in its home are both members, but hold "a todos los
+  efectos, una titularidad compartida" (for all purposes, one shared title) (art. 119)
+  [@impo2008ley18407uy]. Whether that title counts once or twice toward the ten is not settled, so
+  the plan counts ten households, which the first ten people do not make: until then their homes
+  stay farm housing under the agrarian co-operative.
 - **Duties:** the household must live in the home and cannot rent or assign it (art. 136)
   [@impo2008ley18407uy]. A users' co-operative builds its homes; it can buy finished ones only in
   narrow cases (art. 131).
@@ -904,6 +919,10 @@ What a lawyer must answer, and what could stop the plan.
    in Lavalleja for a rural cluster [@lavalleja2023dec3854]?
 5. Is an escrow agent under a 2-of-3 multisig a virtual asset service provider under the Central
    Bank's rules [@impo2024ley20345uy]?
+   Two more for Uruguay: does a couple's shared title (art. 119) count once or twice toward a
+   housing co-operative's ten members (art. 127) [@impo2008ley18407uy]; and does art. 38 of Ley
+   18.308, with its cession and urban services, reach a co-operative's cluster of homes on one title
+   [@impo2008ley18308uy]?
 6. In New Zealand, does supplying members with house sites, shared land and village services count
    as a co-operative activity, and does a licence that depends on co-operative shares stay outside
    the tenancy Act when the member has also paid for the house [@nzleg1996cca] [@nzleg1986rta]?

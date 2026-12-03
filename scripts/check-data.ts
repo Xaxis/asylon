@@ -547,6 +547,54 @@ for (const p of roadmap?.phases ?? []) {
   }
 }
 
+// A body's legal minimum (`min_members` in data/entities.json) agrees with the model input that
+// carries it, and no phase forms a body with fewer households than its law requires.
+{
+  type Minimum = { value?: unknown; counts?: unknown; input?: unknown };
+  const minimum = new Map<string, number>();
+  for (const e of (readJson(join(ROOT, "data/entities.json")) ?? []) as {
+    id: string;
+    min_members?: Minimum;
+  }[]) {
+    const m = e.min_members;
+    if (m === undefined) continue;
+    const where = `data/entities.json ${e.id} min_members`;
+    if (!(typeof m.value === "number" && Number.isInteger(m.value) && m.value > 0))
+      fail(where, "value must be a whole number above zero");
+    else minimum.set(e.id, m.value);
+    if (m.counts !== "members" && m.counts !== "households")
+      fail(where, 'counts must be "members" or "households"');
+    if (m.input !== undefined && inputValue.get(String(m.input)) !== m.value)
+      fail(where, `must equal the input ${String(m.input)}`);
+  }
+  const perHousehold = inputValue.get("floor_cohousing_persons_per_unit");
+  for (const p of roadmap?.phases ?? []) {
+    if (p.forms === undefined) continue;
+    const where = `data/roadmap.json phase ${String(p.id)}`;
+    if (!Array.isArray(p.forms)) {
+      fail(where, "forms must be a list of entity ids");
+      continue;
+    }
+    // The model's households: people over people per household, rounded up.
+    const fewest = Array.isArray(p.households)
+      ? Number(p.households[0])
+      : typeof p.plan_size === "number" && typeof perHousehold === "number"
+        ? Math.ceil(p.plan_size / perHousehold)
+        : null;
+    for (const id of p.forms as unknown[]) {
+      const min = minimum.get(String(id));
+      if (min === undefined) fail(where, `forms ${String(id)}, which has no min_members`);
+      else if (fewest === null)
+        fail(where, `forms ${String(id)} but has no households or plan_size`);
+      else if (fewest < min)
+        fail(
+          where,
+          `forms ${String(id)} with ${fewest} households, below its legal minimum of ${min}`,
+        );
+    }
+  }
+}
+
 // The Phase 0 target /join puts in words: whole days, the goal longer than the start.
 const target = (readJson(join(ROOT, "data/phase0.json")) as { target?: Record<string, unknown> })
   ?.target;

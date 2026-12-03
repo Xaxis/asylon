@@ -41,7 +41,7 @@ curl -s $B/location | sed 's/<!-- -->//g' | grep -o 'Every region, ranked\|The c
 curl -s -o /dev/null -w "%{http_code}\n" $B/location/us-mo-ozarks
 node scripts/build-data.ts --offline | grep chosen
 node tools/site/shots.ts --url $B --only /location,/location/us-mo-ozarks,/location/parcel
-curl -s $B/location/parcel | sed 's/<!-- -->//g' | grep -o 'What a parcel must have\|Well yield, pumped around the clock\|Catastral section 2 (Solís de Mataojo)\|Paso Roldán\|roof facing north\|is not written yet' | sort -u
+curl -s $B/location/parcel | sed 's/<!-- -->//g' | grep -o 'What a parcel must have\|Well yield, all wells together\|Catastral section 2 (Solís de Mataojo)\|Paso Roldán\|roof facing north\|is not written yet' | sort -u
 curl -s $B/globe/land | python3 -c "import json,sys; d=json.load(sys.stdin); print(len(d)//2, 'land points')"
 node .claude/skills/verify/scripts/scene.mjs $B/location ".globe.ready" /tmp/globe.png dark
 ```

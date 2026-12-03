@@ -103,10 +103,11 @@
       ]
     },
     "density_legal": {
-      "score": 3,
-      "note": "Act 250 review is triggered by housing of '10 or more units' built by one person within five miles in five years, by commercial use of more than 10 acres in towns without zoning, and by any development above 2,500 feet [@vtleg2026act250]. A village of 10 to 100 is legal but means a full Act 250 permit.",
+      "score": 4,
+      "note": "Act 250 review is triggered by housing of '10 or more units' built by one person within five miles in five years, by commercial use of more than 10 acres in towns without zoning, and by any development above 2,500 feet [@vtleg2026act250]. A village of 10 to 100 is lawful with a full Act 250 permit, which the District Commission grants only on its findings against stated criteria, among them water, erosion, municipal services, scenic beauty and conformance with any local or regional plan [@vtleg2026act250criteria]. Rescored from 3 to 4 on 2026-12-03 on the written rubric: a lawful route to the whole village exists but needs a discretionary decision, as Uruguay's recategorisation does. The towns' own zoning was not checked.",
       "sources": [
-        "vtleg2026act250"
+        "vtleg2026act250",
+        "vtleg2026act250criteria"
       ]
     },
     "tax": {

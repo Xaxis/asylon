@@ -10,6 +10,7 @@ import { listText } from "./text";
 const PLAIN: Record<(typeof REGIONAL_INPUTS)[number], string> = {
   well_depth_ft: "well depth",
   well_casing_ft: "well casing",
+  well_yield_m3_h: "well yield",
   build_cost_region_factor: "building price",
   woodlot_cords_per_acre_year: "firewood a woodlot grows",
   septic_site_acres_min: "septic rules",

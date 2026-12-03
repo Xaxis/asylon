@@ -1966,5 +1966,17 @@
     "type": "dataset",
     "accessed": "2026-11-30",
     "note": "Queried 2026-11-30 by scripts/geo-parcel.ts (sum of mapunit.muacres by mapunit.farmlndcl). Ozark County: 6.1 percent of acres prime farmland, 1.5 percent of statewide importance, 92.3 percent not prime. Douglas County: 4.8, 1.8 and 93.4 percent. Howell County: 30.3, 14.5 and 54.1 percent."
+  },
+  {
+    "key": "vtleg2026act250criteria",
+    "title": "10 V.S.A. § 6086: Issuance of permit; conditions and criteria",
+    "authors": "Vermont General Assembly",
+    "publisher": "Vermont Legislature",
+    "date": "2026",
+    "url": "https://legislature.vermont.gov/statutes/section/10/151/06086",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "Read 2026-12-03: 'Before granting a permit, the District Commission shall find that the subdivision or development' meets each criterion in turn: no undue water or air pollution (1), sufficient water (2), no unreasonable burden on an existing supply (3), no unreasonable soil erosion (4), no unreasonable burden on schools (6) or municipal services (7), no undue adverse effect on scenic or natural beauty (8), and conformance with the state's capability and development plan (9) and with any duly adopted local or regional plan (10). A permit is granted on those findings; it is a decision on stated criteria, not a right."
   }
 ]

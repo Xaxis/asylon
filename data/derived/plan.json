@@ -1,14 +1,15 @@
 {
   "computed_by": "scripts/build-plan.ts",
   "model": "model/src/capacity.ts",
-  "built": "2026-12-02",
+  "built": "2026-12-03",
   "region": {
     "id": "uy-sierras",
     "name": "Uruguay interior hills (Lavalleja)",
-    "rank": 2,
+    "rank": 3,
     "chosen_by": "choice.primary",
     "measured": [
       "well_depth_ft",
+      "well_yield_m3_h",
       "build_cost_region_factor",
       "woodlot_cords_per_acre_year"
     ],
@@ -20,6 +21,7 @@
     "Each range is the central value with the inputs' one-at-a-time swings to their low and high combined by root-sum-square, assuming the inputs vary independently.",
     "A low or high that describes a different case rather than uncertainty does not swing; such inputs carry not_a_swing with the reason.",
     "Totals leave out what the inputs cannot price; each plan lists those under unpriced.",
+    "Totals also leave out what applies only if a condition the research has not settled holds; each plan lists those, priced, under conditional.",
     "Prices are US prices in USD as read in November 2026 unless an input says otherwise."
   ],
   "defaults": {
@@ -248,6 +250,38 @@
               "unit": "km",
               "inputs": [
                 "road_km_default"
+              ]
+            },
+            {
+              "id": "art38_ceded_acres",
+              "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
+              "value": {
+                "low": 0.01239,
+                "value": 0.04248,
+                "high": 0.06557
+              },
+              "unit": "acres",
+              "inputs": [
+                "firewood_kwh_per_mbtu",
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_min",
+                "floor_m2_common_house_min",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_min",
+                "floor_school_age_fraction",
+                "heat_wh_per_m2_hdd_passive",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_art38_cession_share",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             }
           ],
@@ -492,6 +526,62 @@
               ]
             },
             {
+              "id": "well_yield_needed_m3_h",
+              "label": "Yield the wells must give together, pumping 8 hours a day",
+              "value": {
+                "low": 0.1968,
+                "value": 0.3695,
+                "high": 0.6113
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "diet_share_dairy_plant_dairy_eggs",
+                "diet_share_eggs_plant_dairy_eggs",
+                "diet_share_potatoes_roots_plant_dairy_eggs",
+                "diet_share_vegetables_plant_dairy_eggs",
+                "kcal_per_person_day",
+                "live_goat_kcal_per_year",
+                "live_hen_kcal_per_year",
+                "live_water_dairy_goat_l_per_day",
+                "live_water_laying_hen_l_per_day",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "nutr_cabbage_kcal_per_kg",
+                "nutr_carrot_kcal_per_kg",
+                "nutr_potato_kcal_per_kg",
+                "water_domestic_l_per_person_day",
+                "water_irrigation_mm_per_week",
+                "well_pumping_hours_per_day",
+                "yield_intensive_cabbage_kg_m2",
+                "yield_intensive_carrot_kg_m2",
+                "yield_intensive_potato_kg_m2"
+              ]
+            },
+            {
+              "id": "well_yield_m3_h",
+              "label": "What a median well here yields",
+              "value": {
+                "low": 1.4,
+                "value": 3.5,
+                "high": 5
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "well_yield_m3_h"
+              ]
+            },
+            {
+              "id": "wells",
+              "label": "Wells",
+              "value": {
+                "low": 1,
+                "value": 1,
+                "high": 1
+              },
+              "unit": "wells",
+              "inputs": []
+            },
+            {
               "id": "well_depth_m",
               "label": "Well depth",
               "value": {
@@ -526,7 +616,7 @@
             "value": 1307,
             "high": 1884
           },
-          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month."
+          "note": "A well with solar pumps and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month. One median well here (3.5 m3/h) gives the busiest day's 0.4 m3/h over 8 hours a day; a parcel whose pumping test shows less than that needs a second."
         },
         {
           "system": "sanitation",
@@ -2266,6 +2356,32 @@
                 "ww_n_g_per_person_day",
                 "ww_n_removed_fraction"
               ]
+            },
+            {
+              "id": "housing_coop_min_households",
+              "label": "Households a housing co-operative needs to form, a couple's shared title counted once",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "households",
+              "inputs": [
+                "uy_housing_coop_min_members"
+              ]
+            },
+            {
+              "id": "housing_coop_short_households",
+              "label": "Households still to come before it can",
+              "value": {
+                "low": 5,
+                "value": 5,
+                "high": 5
+              },
+              "unit": "households",
+              "inputs": [
+                "uy_housing_coop_min_members"
+              ]
             }
           ],
           "capex": {
@@ -2278,7 +2394,7 @@
             "value": 1987,
             "high": 5299
           },
-          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes."
+          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes. The homes' housing co-operative needs at least 10 member households and this village has 5, so until 5 more join, the homes stay with the agrarian co-operative as the farm housing the law allows."
         }
       ],
       "land": {
@@ -2632,8 +2748,10 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_art38_cession_share",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_housing_coop_min_members",
         "uy_lawyer_fees_uyu",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -2659,6 +2777,8 @@
         "well_casing_ft",
         "well_depth_ft",
         "well_drilled_usd_per_m",
+        "well_pumping_hours_per_day",
+        "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -2738,6 +2858,11 @@
         },
         {
           "system": "land",
+          "what": "The urban services art. 38 would have the village build, if it applies",
+          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
+        },
+        {
+          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -2749,7 +2874,19 @@
         {
           "system": "legal",
           "what": "The housing co-operative for the homes, once part of the land is rezoned",
-          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come; the research priced only the agrarian co-operative."
+          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come, and only with at least 10 member households (Ley 18.407 art. 127, a couple's shared title counted once), 5 more than this village has; the research priced only the agrarian co-operative."
+        }
+      ],
+      "conditional": [
+        {
+          "system": "land",
+          "what": "The ground ceded to the Intendencia, bought again at the land price",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which cedes at least a tenth of the sector (the department may allow 8 percent), here taken as the ground the buildings stand on; a wider sector cedes more.",
+          "usd": {
+            "low": 20.54,
+            "value": 70.43,
+            "high": 108.7
+          }
         }
       ]
     },
@@ -2929,6 +3066,39 @@
               "unit": "km",
               "inputs": [
                 "road_km_default"
+              ]
+            },
+            {
+              "id": "art38_ceded_acres",
+              "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
+              "value": {
+                "low": 0.04457,
+                "value": 0.1339,
+                "high": 0.2023
+              },
+              "unit": "acres",
+              "inputs": [
+                "firewood_kwh_per_mbtu",
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_min",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "heat_wh_per_m2_hdd_passive",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_art38_cession_share",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             }
           ],
@@ -3173,6 +3343,62 @@
               ]
             },
             {
+              "id": "well_yield_needed_m3_h",
+              "label": "Yield the wells must give together, pumping 8 hours a day",
+              "value": {
+                "low": 0.5905,
+                "value": 1.109,
+                "high": 1.834
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "diet_share_dairy_plant_dairy_eggs",
+                "diet_share_eggs_plant_dairy_eggs",
+                "diet_share_potatoes_roots_plant_dairy_eggs",
+                "diet_share_vegetables_plant_dairy_eggs",
+                "kcal_per_person_day",
+                "live_goat_kcal_per_year",
+                "live_hen_kcal_per_year",
+                "live_water_dairy_goat_l_per_day",
+                "live_water_laying_hen_l_per_day",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "nutr_cabbage_kcal_per_kg",
+                "nutr_carrot_kcal_per_kg",
+                "nutr_potato_kcal_per_kg",
+                "water_domestic_l_per_person_day",
+                "water_irrigation_mm_per_week",
+                "well_pumping_hours_per_day",
+                "yield_intensive_cabbage_kg_m2",
+                "yield_intensive_carrot_kg_m2",
+                "yield_intensive_potato_kg_m2"
+              ]
+            },
+            {
+              "id": "well_yield_m3_h",
+              "label": "What a median well here yields",
+              "value": {
+                "low": 1.4,
+                "value": 3.5,
+                "high": 5
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "well_yield_m3_h"
+              ]
+            },
+            {
+              "id": "wells",
+              "label": "Wells",
+              "value": {
+                "low": 1,
+                "value": 1,
+                "high": 1
+              },
+              "unit": "wells",
+              "inputs": []
+            },
+            {
               "id": "well_depth_m",
               "label": "Well depth",
               "value": {
@@ -3210,7 +3436,7 @@
             "value": 1307,
             "high": 1884
           },
-          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month."
+          "note": "A well with solar pumps and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month. One median well here (3.5 m3/h) gives the busiest day's 1.1 m3/h over 8 hours a day; a parcel whose pumping test shows less than that needs a second."
         },
         {
           "system": "sanitation",
@@ -4997,6 +5223,30 @@
                 "ww_n_g_per_person_day",
                 "ww_n_removed_fraction"
               ]
+            },
+            {
+              "id": "housing_coop_min_households",
+              "label": "Households a housing co-operative needs to form, a couple's shared title counted once",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "households",
+              "inputs": [
+                "uy_housing_coop_min_members"
+              ]
+            },
+            {
+              "id": "housing_coop_short_households",
+              "label": "Households still to come before it can",
+              "value": {
+                "low": 0,
+                "value": 0,
+                "high": 0
+              },
+              "unit": "households",
+              "inputs": []
             }
           ],
           "capex": {
@@ -5009,7 +5259,7 @@
             "value": 1987,
             "high": 5299
           },
-          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes."
+          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes. With 13 households the village has the 10 a housing co-operative needs, even if a couple's shared title counts once."
         }
       ],
       "land": {
@@ -5363,8 +5613,10 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_art38_cession_share",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_housing_coop_min_members",
         "uy_lawyer_fees_uyu",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -5390,6 +5642,8 @@
         "well_casing_ft",
         "well_depth_ft",
         "well_drilled_usd_per_m",
+        "well_pumping_hours_per_day",
+        "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -5469,6 +5723,11 @@
         },
         {
           "system": "land",
+          "what": "The urban services art. 38 would have the village build, if it applies",
+          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
+        },
+        {
+          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -5480,7 +5739,19 @@
         {
           "system": "legal",
           "what": "The housing co-operative for the homes, once part of the land is rezoned",
-          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come; the research priced only the agrarian co-operative."
+          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come, and only with at least 10 member households (Ley 18.407 art. 127, a couple's shared title counted once); the research priced only the agrarian co-operative."
+        }
+      ],
+      "conditional": [
+        {
+          "system": "land",
+          "what": "The ground ceded to the Intendencia, bought again at the land price",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which cedes at least a tenth of the sector (the department may allow 8 percent), here taken as the ground the buildings stand on; a wider sector cedes more.",
+          "usd": {
+            "low": 73.89,
+            "value": 222,
+            "high": 335.4
+          }
         }
       ]
     },
@@ -5657,6 +5928,38 @@
               "unit": "km",
               "inputs": [
                 "road_km_default"
+              ]
+            },
+            {
+              "id": "art38_ceded_acres",
+              "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
+              "value": {
+                "low": 0.1492,
+                "value": 0.4469,
+                "high": 0.675
+              },
+              "unit": "acres",
+              "inputs": [
+                "firewood_kwh_per_mbtu",
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "heat_wh_per_m2_hdd_passive",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_art38_cession_share",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             }
           ],
@@ -5900,6 +6203,71 @@
               ]
             },
             {
+              "id": "well_yield_needed_m3_h",
+              "label": "Yield the wells must give together, pumping 8 hours a day",
+              "value": {
+                "low": 1.968,
+                "value": 3.695,
+                "high": 6.113
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "diet_share_dairy_plant_dairy_eggs",
+                "diet_share_eggs_plant_dairy_eggs",
+                "diet_share_potatoes_roots_plant_dairy_eggs",
+                "diet_share_vegetables_plant_dairy_eggs",
+                "kcal_per_person_day",
+                "live_goat_kcal_per_year",
+                "live_hen_kcal_per_year",
+                "live_water_dairy_goat_l_per_day",
+                "live_water_laying_hen_l_per_day",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "nutr_cabbage_kcal_per_kg",
+                "nutr_carrot_kcal_per_kg",
+                "nutr_potato_kcal_per_kg",
+                "water_domestic_l_per_person_day",
+                "water_irrigation_mm_per_week",
+                "well_pumping_hours_per_day",
+                "yield_intensive_cabbage_kg_m2",
+                "yield_intensive_carrot_kg_m2",
+                "yield_intensive_potato_kg_m2"
+              ]
+            },
+            {
+              "id": "well_yield_m3_h",
+              "label": "What a median well here yields",
+              "value": {
+                "low": 1.4,
+                "value": 3.5,
+                "high": 5
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "well_yield_m3_h"
+              ]
+            },
+            {
+              "id": "wells",
+              "label": "Wells",
+              "value": {
+                "low": 1,
+                "value": 2,
+                "high": 3
+              },
+              "unit": "wells",
+              "inputs": [
+                "diet_share_potatoes_roots_plant_dairy_eggs",
+                "diet_share_vegetables_plant_dairy_eggs",
+                "kcal_per_person_day",
+                "loss_planting_margin_fraction",
+                "water_irrigation_mm_per_week",
+                "well_yield_m3_h",
+                "yield_intensive_cabbage_kg_m2",
+                "yield_intensive_carrot_kg_m2"
+              ]
+            },
+            {
               "id": "well_depth_m",
               "label": "Well depth",
               "value": {
@@ -5935,16 +6303,16 @@
             }
           ],
           "capex": {
-            "low": 278500,
-            "value": 476500,
-            "high": 680700
+            "low": 284000,
+            "value": 483200,
+            "high": 687600
           },
           "opex_year": {
             "low": 1291,
             "value": 1307,
             "high": 1884
           },
-          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month."
+          "note": "2 wells with solar pumps and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month. The busiest day needs 3.7 m3/h over 8 hours a day, more than a median well here gives (3.5 m3/h), so 2 are drilled; one would do only if the parcel's pumping test shows 3.7 m3/h."
         },
         {
           "system": "sanitation",
@@ -7697,6 +8065,30 @@
                 "ww_n_g_per_person_day",
                 "ww_n_removed_fraction"
               ]
+            },
+            {
+              "id": "housing_coop_min_households",
+              "label": "Households a housing co-operative needs to form, a couple's shared title counted once",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "households",
+              "inputs": [
+                "uy_housing_coop_min_members"
+              ]
+            },
+            {
+              "id": "housing_coop_short_households",
+              "label": "Households still to come before it can",
+              "value": {
+                "low": 0,
+                "value": 0,
+                "high": 0
+              },
+              "unit": "households",
+              "inputs": []
             }
           ],
           "capex": {
@@ -7709,7 +8101,7 @@
             "value": 1987,
             "high": 5299
           },
-          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes."
+          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes. With 44 households the village has the 10 a housing co-operative needs, even if a couple's shared title counts once."
         }
       ],
       "land": {
@@ -7741,9 +8133,9 @@
       },
       "totals": {
         "capex": {
-          "low": 10430000,
+          "low": 10440000,
           "value": 13040000,
-          "high": 18310000
+          "high": 18320000
         },
         "opex_year": {
           "low": 281500,
@@ -7751,9 +8143,9 @@
           "high": 568800
         },
         "capex_per_person": {
-          "low": 104300,
+          "low": 104400,
           "value": 130400,
-          "high": 183100
+          "high": 183200
         },
         "opex_per_person_year": {
           "low": 2815,
@@ -8063,8 +8455,10 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_art38_cession_share",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_housing_coop_min_members",
         "uy_lawyer_fees_uyu",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -8090,6 +8484,8 @@
         "well_casing_ft",
         "well_depth_ft",
         "well_drilled_usd_per_m",
+        "well_pumping_hours_per_day",
+        "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -8169,6 +8565,11 @@
         },
         {
           "system": "land",
+          "what": "The urban services art. 38 would have the village build, if it applies",
+          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
+        },
+        {
+          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -8180,7 +8581,19 @@
         {
           "system": "legal",
           "what": "The housing co-operative for the homes, once part of the land is rezoned",
-          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come; the research priced only the agrarian co-operative."
+          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come, and only with at least 10 member households (Ley 18.407 art. 127, a couple's shared title counted once); the research priced only the agrarian co-operative."
+        }
+      ],
+      "conditional": [
+        {
+          "system": "land",
+          "what": "The ground ceded to the Intendencia, bought again at the land price",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which cedes at least a tenth of the sector (the department may allow 8 percent), here taken as the ground the buildings stand on; a wider sector cedes more.",
+          "usd": {
+            "low": 247.4,
+            "value": 741,
+            "high": 1119
+          }
         }
       ]
     },
@@ -8366,6 +8779,38 @@
               "unit": "km",
               "inputs": [
                 "road_km_default"
+              ]
+            },
+            {
+              "id": "art38_ceded_acres",
+              "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
+              "value": {
+                "low": 0.01239,
+                "value": 0.04248,
+                "high": 0.06557
+              },
+              "unit": "acres",
+              "inputs": [
+                "firewood_kwh_per_mbtu",
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_min",
+                "floor_m2_common_house_min",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_min",
+                "floor_school_age_fraction",
+                "heat_wh_per_m2_hdd_passive",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_art38_cession_share",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             }
           ],
@@ -8610,6 +9055,62 @@
               ]
             },
             {
+              "id": "well_yield_needed_m3_h",
+              "label": "Yield the wells must give together, pumping 8 hours a day",
+              "value": {
+                "low": 0.1966,
+                "value": 0.301,
+                "high": 0.4211
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "diet_share_dairy_more_meat",
+                "diet_share_eggs_more_meat",
+                "diet_share_potatoes_roots_more_meat",
+                "diet_share_vegetables_more_meat",
+                "kcal_per_person_day",
+                "live_goat_kcal_per_year",
+                "live_hen_kcal_per_year",
+                "live_water_dairy_goat_l_per_day",
+                "live_water_laying_hen_l_per_day",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "nutr_cabbage_kcal_per_kg",
+                "nutr_carrot_kcal_per_kg",
+                "nutr_potato_kcal_per_kg",
+                "water_domestic_l_per_person_day",
+                "water_irrigation_mm_per_week",
+                "well_pumping_hours_per_day",
+                "yield_intensive_cabbage_kg_m2",
+                "yield_intensive_carrot_kg_m2",
+                "yield_intensive_potato_kg_m2"
+              ]
+            },
+            {
+              "id": "well_yield_m3_h",
+              "label": "What a median well here yields",
+              "value": {
+                "low": 1.4,
+                "value": 3.5,
+                "high": 5
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "well_yield_m3_h"
+              ]
+            },
+            {
+              "id": "wells",
+              "label": "Wells",
+              "value": {
+                "low": 1,
+                "value": 1,
+                "high": 1
+              },
+              "unit": "wells",
+              "inputs": []
+            },
+            {
               "id": "well_depth_m",
               "label": "Well depth",
               "value": {
@@ -8644,7 +9145,7 @@
             "value": 1307,
             "high": 1884
           },
-          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month."
+          "note": "A well with solar pumps and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month. One median well here (3.5 m3/h) gives the busiest day's 0.3 m3/h over 8 hours a day; a parcel whose pumping test shows less than that needs a second."
         },
         {
           "system": "sanitation",
@@ -10393,6 +10894,32 @@
                 "ww_n_g_per_person_day",
                 "ww_n_removed_fraction"
               ]
+            },
+            {
+              "id": "housing_coop_min_households",
+              "label": "Households a housing co-operative needs to form, a couple's shared title counted once",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "households",
+              "inputs": [
+                "uy_housing_coop_min_members"
+              ]
+            },
+            {
+              "id": "housing_coop_short_households",
+              "label": "Households still to come before it can",
+              "value": {
+                "low": 5,
+                "value": 5,
+                "high": 5
+              },
+              "unit": "households",
+              "inputs": [
+                "uy_housing_coop_min_members"
+              ]
             }
           ],
           "capex": {
@@ -10405,7 +10932,7 @@
             "value": 1987,
             "high": 5299
           },
-          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes."
+          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes. The homes' housing co-operative needs at least 10 member households and this village has 5, so until 5 more join, the homes stay with the agrarian co-operative as the farm housing the law allows."
         }
       ],
       "land": {
@@ -10760,8 +11287,10 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_art38_cession_share",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_housing_coop_min_members",
         "uy_lawyer_fees_uyu",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -10787,6 +11316,8 @@
         "well_casing_ft",
         "well_depth_ft",
         "well_drilled_usd_per_m",
+        "well_pumping_hours_per_day",
+        "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -10866,6 +11397,11 @@
         },
         {
           "system": "land",
+          "what": "The urban services art. 38 would have the village build, if it applies",
+          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
+        },
+        {
+          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -10877,7 +11413,19 @@
         {
           "system": "legal",
           "what": "The housing co-operative for the homes, once part of the land is rezoned",
-          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come; the research priced only the agrarian co-operative."
+          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come, and only with at least 10 member households (Ley 18.407 art. 127, a couple's shared title counted once), 5 more than this village has; the research priced only the agrarian co-operative."
+        }
+      ],
+      "conditional": [
+        {
+          "system": "land",
+          "what": "The ground ceded to the Intendencia, bought again at the land price",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which cedes at least a tenth of the sector (the department may allow 8 percent), here taken as the ground the buildings stand on; a wider sector cedes more.",
+          "usd": {
+            "low": 20.54,
+            "value": 70.43,
+            "high": 108.7
+          }
         }
       ]
     },
@@ -11067,6 +11615,39 @@
               "unit": "km",
               "inputs": [
                 "road_km_default"
+              ]
+            },
+            {
+              "id": "art38_ceded_acres",
+              "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
+              "value": {
+                "low": 0.04457,
+                "value": 0.1339,
+                "high": 0.2023
+              },
+              "unit": "acres",
+              "inputs": [
+                "firewood_kwh_per_mbtu",
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_min",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "heat_wh_per_m2_hdd_passive",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_art38_cession_share",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             }
           ],
@@ -11311,6 +11892,62 @@
               ]
             },
             {
+              "id": "well_yield_needed_m3_h",
+              "label": "Yield the wells must give together, pumping 8 hours a day",
+              "value": {
+                "low": 0.5897,
+                "value": 0.9029,
+                "high": 1.263
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "diet_share_dairy_more_meat",
+                "diet_share_eggs_more_meat",
+                "diet_share_potatoes_roots_more_meat",
+                "diet_share_vegetables_more_meat",
+                "kcal_per_person_day",
+                "live_goat_kcal_per_year",
+                "live_hen_kcal_per_year",
+                "live_water_dairy_goat_l_per_day",
+                "live_water_laying_hen_l_per_day",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "nutr_cabbage_kcal_per_kg",
+                "nutr_carrot_kcal_per_kg",
+                "nutr_potato_kcal_per_kg",
+                "water_domestic_l_per_person_day",
+                "water_irrigation_mm_per_week",
+                "well_pumping_hours_per_day",
+                "yield_intensive_cabbage_kg_m2",
+                "yield_intensive_carrot_kg_m2",
+                "yield_intensive_potato_kg_m2"
+              ]
+            },
+            {
+              "id": "well_yield_m3_h",
+              "label": "What a median well here yields",
+              "value": {
+                "low": 1.4,
+                "value": 3.5,
+                "high": 5
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "well_yield_m3_h"
+              ]
+            },
+            {
+              "id": "wells",
+              "label": "Wells",
+              "value": {
+                "low": 1,
+                "value": 1,
+                "high": 1
+              },
+              "unit": "wells",
+              "inputs": []
+            },
+            {
               "id": "well_depth_m",
               "label": "Well depth",
               "value": {
@@ -11347,7 +11984,7 @@
             "value": 1307,
             "high": 1884
           },
-          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month."
+          "note": "A well with solar pumps and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month. One median well here (3.5 m3/h) gives the busiest day's 0.9 m3/h over 8 hours a day; a parcel whose pumping test shows less than that needs a second."
         },
         {
           "system": "sanitation",
@@ -13137,6 +13774,30 @@
                 "ww_n_g_per_person_day",
                 "ww_n_removed_fraction"
               ]
+            },
+            {
+              "id": "housing_coop_min_households",
+              "label": "Households a housing co-operative needs to form, a couple's shared title counted once",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "households",
+              "inputs": [
+                "uy_housing_coop_min_members"
+              ]
+            },
+            {
+              "id": "housing_coop_short_households",
+              "label": "Households still to come before it can",
+              "value": {
+                "low": 0,
+                "value": 0,
+                "high": 0
+              },
+              "unit": "households",
+              "inputs": []
             }
           ],
           "capex": {
@@ -13149,7 +13810,7 @@
             "value": 1987,
             "high": 5299
           },
-          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes."
+          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes. With 13 households the village has the 10 a housing co-operative needs, even if a couple's shared title counts once."
         }
       ],
       "land": {
@@ -13504,8 +14165,10 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_art38_cession_share",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_housing_coop_min_members",
         "uy_lawyer_fees_uyu",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -13531,6 +14194,8 @@
         "well_casing_ft",
         "well_depth_ft",
         "well_drilled_usd_per_m",
+        "well_pumping_hours_per_day",
+        "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -13610,6 +14275,11 @@
         },
         {
           "system": "land",
+          "what": "The urban services art. 38 would have the village build, if it applies",
+          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
+        },
+        {
+          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -13621,7 +14291,19 @@
         {
           "system": "legal",
           "what": "The housing co-operative for the homes, once part of the land is rezoned",
-          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come; the research priced only the agrarian co-operative."
+          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come, and only with at least 10 member households (Ley 18.407 art. 127, a couple's shared title counted once); the research priced only the agrarian co-operative."
+        }
+      ],
+      "conditional": [
+        {
+          "system": "land",
+          "what": "The ground ceded to the Intendencia, bought again at the land price",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which cedes at least a tenth of the sector (the department may allow 8 percent), here taken as the ground the buildings stand on; a wider sector cedes more.",
+          "usd": {
+            "low": 73.89,
+            "value": 222,
+            "high": 335.4
+          }
         }
       ]
     },
@@ -13806,6 +14488,38 @@
               "unit": "km",
               "inputs": [
                 "road_km_default"
+              ]
+            },
+            {
+              "id": "art38_ceded_acres",
+              "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
+              "value": {
+                "low": 0.1492,
+                "value": 0.4469,
+                "high": 0.675
+              },
+              "unit": "acres",
+              "inputs": [
+                "firewood_kwh_per_mbtu",
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "heat_wh_per_m2_hdd_passive",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_art38_cession_share",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             }
           ],
@@ -14049,6 +14763,65 @@
               ]
             },
             {
+              "id": "well_yield_needed_m3_h",
+              "label": "Yield the wells must give together, pumping 8 hours a day",
+              "value": {
+                "low": 1.966,
+                "value": 3.01,
+                "high": 4.211
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "diet_share_dairy_more_meat",
+                "diet_share_eggs_more_meat",
+                "diet_share_potatoes_roots_more_meat",
+                "diet_share_vegetables_more_meat",
+                "kcal_per_person_day",
+                "live_goat_kcal_per_year",
+                "live_hen_kcal_per_year",
+                "live_water_dairy_goat_l_per_day",
+                "live_water_laying_hen_l_per_day",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "nutr_cabbage_kcal_per_kg",
+                "nutr_carrot_kcal_per_kg",
+                "nutr_potato_kcal_per_kg",
+                "water_domestic_l_per_person_day",
+                "water_irrigation_mm_per_week",
+                "well_pumping_hours_per_day",
+                "yield_intensive_cabbage_kg_m2",
+                "yield_intensive_carrot_kg_m2",
+                "yield_intensive_potato_kg_m2"
+              ]
+            },
+            {
+              "id": "well_yield_m3_h",
+              "label": "What a median well here yields",
+              "value": {
+                "low": 1.4,
+                "value": 3.5,
+                "high": 5
+              },
+              "unit": "m3/h",
+              "inputs": [
+                "well_yield_m3_h"
+              ]
+            },
+            {
+              "id": "wells",
+              "label": "Wells",
+              "value": {
+                "low": 1,
+                "value": 1,
+                "high": 3.236
+              },
+              "unit": "wells",
+              "inputs": [
+                "water_irrigation_mm_per_week",
+                "well_yield_m3_h"
+              ]
+            },
+            {
               "id": "well_depth_m",
               "label": "Well depth",
               "value": {
@@ -14086,14 +14859,14 @@
           "capex": {
             "low": 274000,
             "value": 472000,
-            "high": 675500
+            "high": 676300
           },
           "opex_year": {
             "low": 1291,
             "value": 1307,
             "high": 1884
           },
-          "note": "A well with a solar pump and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month."
+          "note": "A well with solar pumps and a hand pump, a week of treated storage and a separate fire reserve, treated by slow sand filtration then UV, with a chlorine residual carried to every tap, piped to every home, with a ceramic filter in each as backup, and tested at OSE's laboratory every month. One median well here (3.5 m3/h) gives the busiest day's 3 m3/h over 8 hours a day; a parcel whose pumping test shows less than that needs a second."
         },
         {
           "system": "sanitation",
@@ -15851,6 +16624,30 @@
                 "ww_n_g_per_person_day",
                 "ww_n_removed_fraction"
               ]
+            },
+            {
+              "id": "housing_coop_min_households",
+              "label": "Households a housing co-operative needs to form, a couple's shared title counted once",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "households",
+              "inputs": [
+                "uy_housing_coop_min_members"
+              ]
+            },
+            {
+              "id": "housing_coop_short_households",
+              "label": "Households still to come before it can",
+              "value": {
+                "low": 0,
+                "value": 0,
+                "high": 0
+              },
+              "unit": "households",
+              "inputs": []
             }
           ],
           "capex": {
@@ -15863,7 +16660,7 @@
             "value": 1987,
             "high": 5299
           },
-          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes."
+          "note": "An agrarian co-operative that owns the holding, bound by the charter (research/legal-backups.md): its statutes drafted, approved and registered at Uruguay's official notarial tariff, its accounts kept by an accountant each year, and an escrow agent holding the founding capital until the land closes. With 44 households the village has the 10 a housing co-operative needs, even if a couple's shared title counts once."
         }
       ],
       "land": {
@@ -16218,8 +17015,10 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_art38_cession_share",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_housing_coop_min_members",
         "uy_lawyer_fees_uyu",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -16245,6 +17044,8 @@
         "well_casing_ft",
         "well_depth_ft",
         "well_drilled_usd_per_m",
+        "well_pumping_hours_per_day",
+        "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
         "wifi_outdoor_ap_power_w",
         "wifi_outdoor_ap_usd",
@@ -16324,6 +17125,11 @@
         },
         {
           "system": "land",
+          "what": "The urban services art. 38 would have the village build, if it applies",
+          "why": "A new urbanisation builds at its own cost, or guarantees, its roads and their link to the public road network, with paved roads, stormwater drains and street lighting (Ley 18.308 arts. 38 and 32). The plan counts a gravel road, the water line, the sewer and its own power; no source we could open prices paving, drains or lighting in Uruguay."
+        },
+        {
+          "system": "land",
           "what": "Title insurance and closing costs",
           "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
         },
@@ -16335,7 +17141,19 @@
         {
           "system": "legal",
           "what": "The housing co-operative for the homes, once part of the land is rezoned",
-          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come; the research priced only the agrarian co-operative."
+          "why": "It is formed only if part of the land is rezoned suburban, which may take years or never come, and only with at least 10 member households (Ley 18.407 art. 127, a couple's shared title counted once); the research priced only the agrarian co-operative."
+        }
+      ],
+      "conditional": [
+        {
+          "system": "land",
+          "what": "The ground ceded to the Intendencia, bought again at the land price",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which cedes at least a tenth of the sector (the department may allow 8 percent), here taken as the ground the buildings stand on; a wider sector cedes more.",
+          "usd": {
+            "low": 247.4,
+            "value": 741,
+            "high": 1119
+          }
         }
       ]
     }
@@ -16405,6 +17223,39 @@
       }
     },
     {
+      "id": "us-wv-highlands",
+      "country": "US",
+      "gdd5": 2508,
+      "precip_mm": 1138,
+      "solar_kwh_m2_day": 3.89,
+      "solar_worst_month_kwh_m2_day": 1.59,
+      "temp_mean_c": 10.3,
+      "hdd18": 3062,
+      "temp_monthly_c": [
+        -2.1,
+        -0.7,
+        4,
+        10.2,
+        15.3,
+        19.4,
+        21.6,
+        21.3,
+        18,
+        11.2,
+        4.9,
+        0.2
+      ],
+      "land_cost_usd_acre": 3770.5,
+      "regional": {
+        "build_cost_region_factor": {
+          "value": 0.8837,
+          "low": null,
+          "high": null,
+          "unit": "ratio"
+        }
+      }
+    },
+    {
       "id": "uy-sierras",
       "country": "UY",
       "gdd5": 3891,
@@ -16435,6 +17286,12 @@
           "high": 190,
           "unit": "ft"
         },
+        "well_yield_m3_h": {
+          "value": 3.5,
+          "low": 1.4,
+          "high": 5,
+          "unit": "m3/h"
+        },
         "build_cost_region_factor": {
           "value": 1.0289,
           "low": null,
@@ -16446,39 +17303,6 @@
           "low": 1.51,
           "high": 3.22,
           "unit": "cords/acre/yr"
-        }
-      }
-    },
-    {
-      "id": "us-wv-highlands",
-      "country": "US",
-      "gdd5": 2508,
-      "precip_mm": 1138,
-      "solar_kwh_m2_day": 3.89,
-      "solar_worst_month_kwh_m2_day": 1.59,
-      "temp_mean_c": 10.3,
-      "hdd18": 3062,
-      "temp_monthly_c": [
-        -2.1,
-        -0.7,
-        4,
-        10.2,
-        15.3,
-        19.4,
-        21.6,
-        21.3,
-        18,
-        11.2,
-        4.9,
-        0.2
-      ],
-      "land_cost_usd_acre": 3770.5,
-      "regional": {
-        "build_cost_region_factor": {
-          "value": 0.8837,
-          "low": null,
-          "high": null,
-          "unit": "ratio"
         }
       }
     },
@@ -16998,6 +17822,31 @@
       "land_cost_usd_acre": 2431
     },
     {
+      "id": "us-vt-nek",
+      "country": "US",
+      "gdd5": 1624,
+      "precip_mm": 1164,
+      "solar_kwh_m2_day": 3.51,
+      "solar_worst_month_kwh_m2_day": 1.13,
+      "temp_mean_c": 4.8,
+      "hdd18": 4847,
+      "temp_monthly_c": [
+        -10.2,
+        -9.2,
+        -4.2,
+        3.5,
+        10.7,
+        15.7,
+        18.6,
+        17.6,
+        13.8,
+        6.7,
+        0,
+        -6.3
+      ],
+      "land_cost_usd_acre": 4439
+    },
+    {
       "id": "us-ca-klamath",
       "country": "US",
       "gdd5": 2331,
@@ -17221,31 +18070,6 @@
         -11.9
       ],
       "land_cost_usd_acre": 3450
-    },
-    {
-      "id": "us-vt-nek",
-      "country": "US",
-      "gdd5": 1624,
-      "precip_mm": 1164,
-      "solar_kwh_m2_day": 3.51,
-      "solar_worst_month_kwh_m2_day": 1.13,
-      "temp_mean_c": 4.8,
-      "hdd18": 4847,
-      "temp_monthly_c": [
-        -10.2,
-        -9.2,
-        -4.2,
-        3.5,
-        10.7,
-        15.7,
-        18.6,
-        17.6,
-        13.8,
-        6.7,
-        0,
-        -6.3
-      ],
-      "land_cost_usd_acre": 4439
     },
     {
       "id": "us-or-wallowa",
@@ -21522,6 +22346,17 @@
       ]
     },
     {
+      "id": "uy_art38_cession_share",
+      "value": 0.1,
+      "low": 0.08,
+      "high": null,
+      "unit": "fraction of the sector transformed",
+      "kind": "spec",
+      "sources": [
+        "impo2008ley18308uy"
+      ]
+    },
+    {
       "id": "uy_coop_annual_uyu",
       "value": 80730,
       "low": 43056,
@@ -21550,6 +22385,17 @@
         "inacoop2026pasosformalizar",
         "bcu2026cotizaciones",
         "gubuy2025inscripcioncoop"
+      ]
+    },
+    {
+      "id": "uy_housing_coop_min_members",
+      "value": 10,
+      "low": null,
+      "high": null,
+      "unit": "households",
+      "kind": "spec",
+      "sources": [
+        "impo2008ley18407uy"
       ]
     },
     {
@@ -21897,6 +22743,28 @@
       "sources": [
         "oldani2025driller",
         "maday2023bobvila"
+      ]
+    },
+    {
+      "id": "well_pumping_hours_per_day",
+      "value": 8,
+      "low": null,
+      "high": null,
+      "unit": "hours/day",
+      "kind": "design",
+      "sources": [
+        "dinagua2026pozosgs"
+      ]
+    },
+    {
+      "id": "well_yield_m3_h",
+      "value": null,
+      "low": null,
+      "high": null,
+      "unit": "m3/h",
+      "kind": "measured",
+      "sources": [
+        "dinagua2026pozosgs"
       ]
     },
     {

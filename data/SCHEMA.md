@@ -171,6 +171,13 @@ Score rubrics (10 best):
 - **flood_landslide**, **tsunami**: 10 negligible for a sensibly sited parcel; lower where even
   good siting leaves real exposure (whole valleys, access roads).
 - **water**: 10 abundant, reliable year-round surface and groundwater; 1 scarce or drought-prone.
+  The criterion averages this with a score of mean annual precipitation (`model/src/sites.ts`),
+  which measures the average year, not a dry one. A dry-year measure was not adopted: the site's
+  climate comes from NASA POWER's climatology (monthly means, no years) and Open-Meteo's climate
+  model runs (simulated years, not observed ones), and POWER's yearly series, which no script
+  fetches, disagrees with the nearest gauge in recent years (386 mm at the Lavalleja point in 2023
+  against 904 at INIA Las Brujas). So drought counts only through this researched score, which
+  should name a region's droughts and what its ground holds in them.
 - **water_rights**: 10 a landowner can readily secure domestic, irrigation and non-consumptive
   hydro use; 1 rights are fully appropriated or legally unobtainable.
 - **hydro_permit**: 10 small run-of-river on one's own stream is simple to permit; 1 effectively
@@ -178,7 +185,12 @@ Score rubrics (10 best):
 - **building**: 10 owner-builders may build without a code or with light inspection, off-grid
   permitted; 1 strict codes, off-grid effectively barred.
 - **density_legal**: 10 rules readily allow 10 to 100 people in clustered dwellings on one
-  holding; 1 rural zoning makes it effectively impossible.
+  holding; 7 to 9 they allow it with technical permits only; 5 a small number of homes stands as of
+  right and a discretionary route reaches the rest; 4 a lawful route to the whole village exists
+  but needs a council's discretionary decision (Uruguay's recategorisation); 3 or below no ordinary
+  route, so the village must be capped, split across titles or wait on a change to the plan itself;
+  1 rural zoning makes it effectively impossible. Housing tied to farm work (a producer's and
+  workers' homes) is not counted as homes as of right. The note says which step the score rests on.
 - **tax**: 10 low overall burden (income, property, sales) for a village and its members.
 - **firearms**: 10 lawful ownership for self-defense is straightforward. Recorded as a legal
   factor only.
@@ -210,6 +222,11 @@ Score rubrics (10 best):
 }
 ```
 
+`nuclear_winter_food.starving_millions_150tg` (optional) holds Xia et al.'s people without food in
+Year 2 at 150 Tg, in millions: `population_2010_millions`, then `livestock_case_`,
+`partial_livestock_case_` and `no_livestock_case_`, each `no_trade` (Tables S4 to S6) and `trade`
+(Tables S7 to S9). Text that quotes one names its trade case.
+
 ## Model inputs: `data/inputs/<area>.json`
 
 Every number the capacity and cost model uses. An array:
@@ -236,6 +253,13 @@ choice the plan makes about the world), design (a choice the plan makes about it
 signer priced from three signers' listings: `{"value": "<id>", "range": ["<id>", ...]}`. Its value
 must equal the named input's value, its low the least low (or value) across `range`, and its high
 the most high (or value). `check:data` fails when they part.
+
+A regional input is the general input's id with the region's id after it, dashes as
+underscores (`well_yield_m3_h_uy_sierras`), for the ids in `REGIONAL_INPUTS`
+(`model/src/capacity.ts`). The well inputs work together: the busiest day's water over
+`well_pumping_hours_per_day` is the yield the wells must give, and `well_yield_m3_h` (a region's
+measured yield, null in general) sets how many wells that takes. Where no yield is measured the plan
+counts one well and lists the rest as unpriced.
 
 ## Phase 0: `data/phase0.json`
 
@@ -359,6 +383,9 @@ beside them.
 `data/derived/plan.json` is costed for `choice.primary`. Its `region` says which, and lists the
 regional inputs (`REGIONAL_INPUTS` in `model/src/capacity.ts`) the region has `measured` for itself
 and those where the general value is `standing_in`; pages that show a cost say which stand in.
+Each plan lists `unpriced` (needed, no price, left out of the totals) and `conditional` (priced, but
+due only if a reading the research has not settled goes against the village, also left out of the
+totals), each with the system, what it is and why or when.
 
 ## The founder's settings: `asylon.settings_versions`
 
@@ -576,6 +603,10 @@ The phases, in order, each with its goal, checklist and gates (`text`, `basis`, 
 - `households` (Phase 1 only) is the founding circle's size, `[fewest, most]`; `people` must read
   "6 to 12 households" to match, and the gate that opens Phase 1 names the same numbers in words.
 - `plan_size` (and `plan_size_full`) is the village size the capacity model prices for the phase.
+- `forms` (optional) lists the bodies in `data/entities.json` with a legal minimum (`min_members`)
+  that the phase forms. `check:data` fails unless the phase's fewest households (`households`, else
+  `plan_size` over `floor_cohousing_persons_per_unit`, rounded up as the model rounds) reach each
+  minimum, so a stage cannot found a body below the size its law requires.
 - Text may name a model input as `{input_id}` (for example `{pws_people_threshold}`); the site
   writes in the input's value, so a threshold the model uses is typed once. `check:data` fails on a
   name with no numeric input.
@@ -584,6 +615,18 @@ The phases, in order, each with its goal, checklist and gates (`text`, `basis`, 
   conditions: `check:data` splits the gate's text (after its first colon, if it has one) at commas,
   semicolons and "and", and fails unless every piece appears in the agreement's latest version. A
   published version never changes, so rewording such a gate means a new version of the agreement.
+
+## Legal entities: `data/entities.json`
+
+The forms a village could take, one object each: `id`, `name`, `jurisdictions`, then a sentence or
+two for each question the charter asks (`holds_land`, `liability`, `entry_exit`,
+`transfer_restrictions`, `governance`, `tax`, `securities_risk`, `financing`, `bitcoin`,
+`onchain_recognition`, `cost_to_form`, `annual_cost`, `examples`), a `verdict` and `sources`.
+`min_members` (optional) is the fewest members the law lets it form with: `{ "value", "counts":
+"members" | "households", "input"? }`. `counts` says what a member is for the plan (a housing
+co-operative where a couple holds one title counts households). Where `input` names a model input,
+`check:data` fails unless the two values agree, and a roadmap phase that `forms` the entity must
+have at least that many households.
 
 ## Phase 0 target: `target` in `data/phase0.json`
 

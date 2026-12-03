@@ -379,6 +379,23 @@ export function VillageCalculator({
           </ul>
         </div>
       ) : null}
+      {p.conditional?.length ? (
+        <div className="limit calc-unpriced">
+          <h3>Only if the law reaches it</h3>
+          <p className="muted">
+            These are priced, but each applies only if a reading the research has not settled goes
+            against the village, so they are not in the totals either.
+          </p>
+          <ul>
+            {p.conditional.map((x) => (
+              <li key={`${x.system}-${x.what}`}>
+                <strong>{x.what}</strong> ({SYSTEM_LABEL[x.system] ?? x.system}),{" "}
+                {range(x.usd, usd)}: {x.if}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </div>
   );
 }

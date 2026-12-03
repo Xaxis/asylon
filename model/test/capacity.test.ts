@@ -576,6 +576,83 @@ test("Uruguayan, New Zealand and New South Wales law are priced from their own i
   assert.ok(tas.unpriced.some((u) => /land trust/i.test(u.what)));
 });
 
+test("in Uruguay the plan counts the households the housing co-operative needs against its own", () => {
+  const UY = site({ id: "uy-test", country: "UY" });
+  const min = v("uy_housing_coop_min_members");
+  assert.ok(min > 0, "fixture: a minimum");
+  for (const people of [10, 21, 30, 100]) {
+    const p = plan(INPUTS, UY, opts({ people }));
+    const households = qty(p, "shelter", "households");
+    assert.equal(qty(p, "legal", "housing_coop_min_households"), min);
+    assert.equal(qty(p, "legal", "housing_coop_short_households"), Math.max(0, min - households));
+    const coop = p.unpriced.find((u) => /housing co-operative/.test(u.what));
+    assert.ok(coop?.why.includes(`${min} member households`));
+    if (coop && households < min) {
+      assert.match(sys(p, "legal").note, new RegExp(`until ${min - households} more join`));
+      assert.ok(coop.why.includes(`${min - households} more than this village has`));
+    } else assert.doesNotMatch(sys(p, "legal").note, /more join/);
+  }
+  // The first ten people are short of it; a village of 30 is not.
+  assert.ok(
+    qty(plan(INPUTS, UY, opts({ people: 10 })), "legal", "housing_coop_short_households") > 0,
+  );
+  assert.equal(
+    qty(plan(INPUTS, UY, opts({ people: 30 })), "legal", "housing_coop_short_households"),
+    0,
+  );
+  // The minimum is the input's: a lower one leaves the small village short of fewer.
+  const six = plan(withValue(INPUTS, "uy_housing_coop_min_members", 6), UY, opts({ people: 10 }));
+  assert.equal(
+    qty(six, "legal", "housing_coop_short_households"),
+    Math.max(0, 6 - qty(six, "shelter", "households")),
+  );
+  // Elsewhere no housing co-operative under Uruguayan law is counted.
+  for (const where of [SITE, site({ id: "nz-test", country: "NZ" })])
+    assert.ok(
+      !sys(plan(INPUTS, where, opts()), "legal").quantities.some((x) =>
+        x.id.startsWith("housing_coop"),
+      ),
+    );
+});
+
+test("in Uruguay art. 38's cession is priced beside the totals, never in them, and its services listed", () => {
+  const UY = site({ id: "uy-test", country: "UY" });
+  const p = plan(INPUTS, UY, opts({ people: 100 }));
+  const share = v("uy_art38_cession_share");
+  const ceded = (p.land.built_acres.value * share) / (1 - share);
+  near(qty(p, "land", "art38_ceded_acres"), ceded, 1e-9, "the ceded ground");
+  assert.equal(p.conditional.length, 1);
+  const [cession] = p.conditional;
+  assert.equal(cession?.system, "land");
+  near(cession?.usd.value ?? 0, ceded * 5000, 1e-9, "the ceded ground at the land price");
+  assert.match(cession?.if ?? "", /art\. 38/);
+  // The department's 8 percent is the low.
+  assert.ok((cession?.usd.low ?? 0) < (cession?.usd.value ?? 0));
+  // Not in the totals: doubling the share moves the conditional cost and nothing the plan sums.
+  const wider = plan(
+    withValue(INPUTS, "uy_art38_cession_share", 2 * share),
+    UY,
+    opts({ people: 100 }),
+  );
+  assert.ok((wider.conditional[0]?.usd.value ?? 0) > (cession?.usd.value ?? 0));
+  assert.equal(wider.totals.capex.value, p.totals.capex.value);
+  assert.equal(sys(wider, "land").capex.value, sys(p, "land").capex.value);
+  assert.ok(p.unpriced.some((u) => /urban services art\. 38/.test(u.what)));
+  // Without a land price the cession is not priced.
+  const noPrice = plan(
+    INPUTS,
+    site({ id: "uy-test", country: "UY", land_cost_usd_acre: null }),
+    opts(),
+  );
+  assert.equal(noPrice.conditional.length, 0);
+  // Elsewhere there is nothing conditional and no art. 38.
+  for (const where of [SITE, ELSEWHERE, site({ id: "nz-test", country: "NZ" })]) {
+    const x = plan(INPUTS, where, opts());
+    assert.deepEqual(x.conditional, []);
+    assert.ok(!x.unpriced.some((u) => /art\. 38/.test(u.what)));
+  }
+});
+
 test("property tax is a share of the land price and the buildings' cost", () => {
   const value = base.land.total_acres.value * 5000 + sys(base, "shelter").capex.value;
   near(
@@ -659,7 +736,9 @@ test("a null input is listed as unpriced until it is filled, and then priced", (
     1e-9,
     "100 ft of steel casing",
   );
-  assert.ok(!cased.unpriced.some((u) => /well/i.test(u.what)));
+  assert.ok(!cased.unpriced.some((u) => /drilling|casing/i.test(u.what)));
+  // With no measured yield, wells beyond the first stay unpriced however deep the one is.
+  assert.ok(cased.unpriced.some((u) => u.what === "Any wells beyond the first"));
 
   const { well_depth_ft: _, ...absent } = INPUTS;
   assert.throws(() => plan(absent, SITE, opts()), /well_depth_ft/);
@@ -683,7 +762,7 @@ test("a region's measured inputs stand in for the general ones, ranges and all",
     1e-9,
     "drilling and casing at the region's depths",
   );
-  assert.ok(!p.unpriced.some((u) => /well/i.test(u.what)));
+  assert.ok(!p.unpriced.some((u) => /drilling|casing/i.test(u.what)));
   const depth = sys(p, "water").quantities.find((x) => x.id === "well_depth_m");
   assert.deepEqual(depth?.value, { low: 306 / ft, value: 370 / ft, high: 446 / ft });
   // The parcel's own depth still wins; the casing stays the region's.
@@ -710,6 +789,7 @@ test("a region's measured inputs stand in for the general ones, ranges and all",
     [
       "well_depth_ft",
       "well_casing_ft",
+      "well_yield_m3_h",
       "build_cost_region_factor",
       "woodlot_cords_per_acre_year",
       "septic_site_acres_min",
@@ -721,6 +801,86 @@ test("a region's measured inputs stand in for the general ones, ranges and all",
       plan(INPUTS, site({ regional: { land_cost_usd_acre: { value: 1, unit: "USD" } } }), opts()),
     /not a regional input/,
   );
+});
+
+test("wells are counted from the busiest day over the pumping hours at the region's yield, and each is priced", () => {
+  const ft = 3.280839895;
+  const hours = v("well_pumping_hours_per_day");
+  const hills = (yieldM3h: InputMap[string]) =>
+    site({
+      id: "wells-test",
+      regional: {
+        well_depth_ft: { value: 148, unit: "ft" },
+        well_casing_ft: { value: 40, unit: "ft" },
+        well_yield_m3_h: yieldM3h,
+      },
+    });
+  const at = (people: number, yieldM3h: number, inputs: InputMap = INPUTS) =>
+    plan(inputs, hills({ value: yieldM3h, unit: "m3/h" }), opts({ people }));
+  const peakOf = (p: Plan) =>
+    qty(p, "water", "domestic_l_day") +
+    qty(p, "water", "livestock_l_day") +
+    qty(p, "water", "garden_peak_l_day");
+
+  for (const people of [10, 30, 100])
+    for (const y of [0.5, 1.4, 3.5, 5]) {
+      const p = at(people, y);
+      const need = peakOf(p) / 1000 / hours;
+      near(qty(p, "water", "well_yield_needed_m3_h"), need, 1e-9, `need at ${people}`);
+      assert.equal(qty(p, "water", "wells"), Math.max(1, Math.ceil(need / y)), `${people} at ${y}`);
+      assert.ok(qty(p, "water", "solar_pumps") >= qty(p, "water", "wells"), "a pump in every well");
+      assert.ok(!p.unpriced.some((u) => u.what === "Any wells beyond the first"));
+    }
+
+  // At 100 people the busiest day needs more than one well of 3.5 m3/h over the pumping hours;
+  // each added well is drilled and cased at the region's depths.
+  const big = at(100, 3.5);
+  const poorer = at(100, 1.4);
+  const added = qty(poorer, "water", "wells") - qty(big, "water", "wells");
+  assert.ok(qty(big, "water", "wells") > 1 && added > 0);
+  const oneWell = (148 / ft) * v("well_drilled_usd_per_m") + 40 * v("well_casing_steel_usd_per_ft");
+  const morePumps = qty(poorer, "water", "solar_pumps") - qty(big, "water", "solar_pumps");
+  near(
+    sys(poorer, "water").capex.value - sys(big, "water").capex.value,
+    added * oneWell + morePumps * v("pump_solar_kit_usd"),
+    1e-9,
+    "each added well and its pump",
+  );
+  // The plan names when the parcel's own test must beat a median well, and when it need not.
+  assert.match(sys(big, "water").note, /more than a median well here gives/);
+  assert.doesNotMatch(sys(at(10, 3.5), "water").note, /more than a median well/);
+  assert.match(sys(at(10, 3.5), "water").note, /One median well here/);
+
+  // The yield's range carries into the count of wells: a poorer well needs more of them.
+  const ranged = plan(
+    noRanges(),
+    hills({ value: 3.5, low: 1.4, high: 5, unit: "m3/h" }),
+    opts({ people: 100 }),
+  );
+  const wells = sys(ranged, "water").quantities.find((x) => x.id === "wells");
+  assert.equal(wells?.value.value, qty(big, "water", "wells"));
+  assert.equal(wells?.value.high, qty(poorer, "water", "wells"));
+  assert.ok((wells?.value.low ?? 0) <= (wells?.value.value ?? 0));
+  assert.ok(sys(ranged, "water").capex.high > sys(ranged, "water").capex.value);
+  // Whatever every input's swing, a village on wells has at least one.
+  const swung = plan(
+    INPUTS,
+    hills({ value: 3.5, low: 1.4, high: 5, unit: "m3/h" }),
+    opts({ people: 100 }),
+  );
+  const swungWells = sys(swung, "water").quantities.find((x) => x.id === "wells");
+  assert.ok((swungWells?.value.low ?? 0) >= 1, `wells low ${swungWells?.value.low}`);
+
+  // Where the yield is unknown one well is counted and the rest are listed, not assumed.
+  assert.equal(INPUTS.well_yield_m3_h?.value, null, "fixture: no general well yield");
+  const unknown = plan(INPUTS, SITE, opts({ people: 100 }));
+  assert.equal(qty(unknown, "water", "wells"), 1);
+  assert.ok(unknown.unpriced.some((u) => u.what === "Any wells beyond the first"));
+  assert.match(sys(unknown, "water").note, /only if the parcel's pumping test shows/);
+  // A village on rain alone drills nothing.
+  const rain = plan(INPUTS, SITE, opts({ water_source: "rain" }));
+  assert.ok(!sys(rain, "water").quantities.some((x) => x.id === "wells"));
+  assert.ok(!rain.unpriced.some((u) => u.what === "Any wells beyond the first"));
 });
 
 test("where a state sets a smallest septic home site, the home sites are bought from its number of sites up", () => {

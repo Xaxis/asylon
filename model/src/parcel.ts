@@ -31,6 +31,7 @@ export const PARCEL_INPUT_IDS = [
   "hydro_efficiency_pelton",
   "hydro_capacity_factor",
   "pv_module_w_per_m2",
+  "well_pumping_hours_per_day",
 ] as const;
 
 const MINUTES_PER_DAY = 24 * 60;
@@ -96,11 +97,14 @@ export function parcelSpec(p: Plan, inputs: InputMap): ParcelNeed[] {
     quantity(p, "water", "livestock_l_day"),
     quantity(p, "water", "garden_peak_l_day"),
   );
+  // The wells pump only part of the day, so together they must give the busiest day in those
+  // hours; the plan counts how many wells that takes at the region's yield.
+  const pumpHours = input(inputs, "well_pumping_hours_per_day").value;
   needs.push(
     {
       id: "well",
-      label: "Well yield, pumped around the clock",
-      value: scale(peakDay, 1 / MINUTES_PER_DAY),
+      label: `Well yield, all wells together, pumping ${pumpHours} hours a day`,
+      value: scale(peakDay, 1 / (pumpHours * 60)),
       unit: "L/min",
     },
     {

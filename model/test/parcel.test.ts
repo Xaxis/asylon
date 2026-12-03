@@ -60,13 +60,22 @@ test("a stream with the stated fall times flow carries the whole load, and less 
   assert.equal(need(enough, "solar").value, 0);
 });
 
-test("the well and the stream must give the busiest day's water", () => {
+test("the wells give the busiest day in their pumping hours, the stream around the clock", () => {
   const p = make();
   const peak =
     qty(p, "water", "domestic_l_day") +
     qty(p, "water", "livestock_l_day") +
     qty(p, "water", "garden_peak_l_day");
-  assert.ok(Math.abs(need(p, "well").value - peak / 1440) < 1e-9);
+  const hours = INPUTS.well_pumping_hours_per_day?.value ?? 0;
+  assert.ok(hours > 0 && hours < 24, "fixture: the wells pump part of the day");
+  assert.ok(Math.abs(need(p, "well").value - peak / (hours * 60)) < 1e-9);
+  // The same need the plan counts its wells from, in L/min.
+  assert.ok(
+    Math.abs(need(p, "well").value - (qty(p, "water", "well_yield_needed_m3_h") * 1000) / 60) <
+      1e-9,
+  );
+  const label = parcelSpec(p, INPUTS).find((x) => x.id === "well")?.label ?? "";
+  assert.ok(label.includes(`${hours} hours a day`), label);
   assert.ok(Math.abs(need(p, "stream").value - peak / 86400) < 1e-9);
   // A bigger village asks more of the same water.
   assert.ok(
