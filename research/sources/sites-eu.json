@@ -5050,5 +5050,17 @@
     "type": "dataset",
     "accessed": "2026-12-03",
     "note": "Island table embedded in the area page, last updated 24 April 2020. Sandoy 111.24 km2 with 11.0 people per km2; Skúgvoy 3.0, Stóra Dímun 3.8."
+  },
+  {
+    "key": "ssb2026t11342",
+    "title": "11342: Population and area, by region, contents and year",
+    "authors": "Statistics Norway",
+    "publisher": "Statistics Norway",
+    "date": "2026-02-27",
+    "url": "https://data.ssb.no/api/v0/en/table/11342",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Queried for 2026 (population on 1 January, land area, population per km2 of land). Vestland county: 658,342 people on 31,967 km2 of land, 21 per km2. Sogndal 10, Ardal 6, Laerdal 2, Luster 2, Aurland 1."
   }
 ]

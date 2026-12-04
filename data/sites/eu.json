@@ -200,11 +200,13 @@
     "admin_area": "Sogndal, Luster, Aurland and Vik municipalities, Vestland county",
     "towns": "Sogndal, Leikanger, Gaupne, Laerdal",
     "pop_density": {
-      "value": null,
+      "value": 21,
       "unit": "people/km2",
-      "note": "Vestland county was not returned by the Eurostat query; the inner Sogn valleys are sparsely settled. Unknown here.",
-      "sources": [],
-      "date": null
+      "note": "Vestland county as a whole, per km2 of land on 1 January 2026, which Bergen raises; the inner Sogn municipalities are far emptier: Sogndal 10, Ardal 6, Laerdal 2, Luster 2 and Aurland 1.",
+      "sources": [
+        "ssb2026t11342"
+      ],
+      "date": "2026"
     },
     "hospital": {
       "value": 100,
