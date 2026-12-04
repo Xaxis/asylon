@@ -9,11 +9,11 @@
 // a ledger batch through the cron route, checks a receipt independently, and deletes both test
 // accounts. Every page visited is checked with axe and photographed at phone and desk widths.
 import { spawnSync } from "node:child_process";
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
-import { addressFromPrivateKey, signMessage } from "@orangecheck/bip322";
+import { addressFromPrivateKey, signMessage, verifySignature } from "@orangecheck/bip322";
 import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
 import { verifyReceipt } from "../../model/src/merkle.ts";
 import { parseDetachedFile } from "../../model/src/ots.ts";
@@ -170,27 +170,116 @@ try {
   await page.getByLabel(/I have read/).check();
   await submit(page, "Sign", /now a correspondent/);
 
-  // A Bitcoin key, generated here, proven by BIP-322.
+  // A Bitcoin key, generated here, proven as an OC Attest attestation the server writes and keeps.
   const key = randomBytes(32);
   const address = addressFromPrivateKey(key, "p2wpkh");
+  const memberRow = await db.query("select id from asylon.members where email = $1", [member]);
+  const memberId: string = memberRow.rows[0].id;
+  const pending = async () =>
+    Number(
+      (
+        await db.query(
+          "select count(*)::int as n from asylon.key_attestations where member_id = $1",
+          [memberId],
+        )
+      ).rows[0].n,
+    );
+  const pageErrors: string[] = [];
+  page.on("pageerror", (e) => pageErrors.push(String(e)));
+  page.on("console", (m) => {
+    if (m.type() === "error") pageErrors.push(m.text());
+  });
   await page.goto("/members/keys");
-  // Only a single-key native segwit address can be an identity key, however well it is signed.
+  check(
+    !(await page.getByRole("button", { name: "Prove this key", exact: true }).isEnabled()),
+    "nothing can be proven before the server writes a message",
+  );
+  // Only a single-key native segwit address can be an identity key.
   const taproot = addressFromPrivateKey(key, "p2tr");
   await page.getByLabel("A Bitcoin address you control").fill(taproot);
-  const taprootChallenge = (await page.locator("pre.statement").textContent()) ?? "";
-  await page
+  await submit(page, "Get the message", /native segwit/);
+  check((await pending()) === 0, "a refused address leaves no message behind");
+  const shown = page.locator("pre.statement");
+  const getMessage = async () => {
+    const before = (await shown.count()) ? await shown.textContent() : null;
+    const input = page.getByLabel("A Bitcoin address you control");
+    await input.fill(address);
+    await page.getByRole("button", { name: "Get the message", exact: true }).click();
+    for (let i = 0; i < 80; i++) {
+      const now = (await shown.count()) ? await shown.textContent() : null;
+      if (now && now !== before) return now;
+      await page.waitForTimeout(250);
+    }
+    const alerts = await page.locator("[role=alert]").allTextContents();
+    await page.screenshot({ path: join(SHOTS, "keys-no-message.png"), fullPage: true });
+    console.log(await page.locator("ol.steps").evaluate((el) => el.outerHTML));
+    console.log(`page errors: ${JSON.stringify(pageErrors)}`);
+    throw new Error(
+      `no message appeared (alerts ${JSON.stringify(alerts)}, address field "${await input.inputValue()}")`,
+    );
+  };
+  const first = await getMessage();
+  const challenge = await getMessage();
+  check(first !== challenge && (await pending()) === 1, "asking again replaces the message");
+  check(
+    challenge.startsWith("orangecheck\nidentities: \n") &&
+      challenge.includes(`\naddress: ${address}\n`) &&
+      challenge.includes(`\naud: ${ORIGIN}\n`) &&
+      /\nscope: asylon key proof [0-9a-f]{24}\n$/.test(challenge),
+    "the message is an OC Attest attestation naming the address, this site and a random reference",
+  );
+  check(!challenge.includes(memberId), "the attestation names no member number");
+  // The stored row is the only tie between the text and the member, so another member can neither
+  // displace this member's message by asking for the same address nor use it from their session.
+  const steward = await signIn(browser, STEWARD);
+  await steward.page.goto("/members/keys");
+  await steward.page.getByLabel("A Bitcoin address you control").fill(address);
+  await steward.page.getByRole("button", { name: "Get the message", exact: true }).click();
+  await steward.page.locator("pre.statement").waitFor({ timeout: 20_000 });
+  check(
+    (await pending()) === 1,
+    "another member asking for the same address leaves this member's message in place",
+  );
+  const mine = (
+    await db.query("select id from asylon.key_attestations where member_id = $1", [memberId])
+  ).rows[0].id as string;
+  await steward.page.locator('input[name="attestation"]').evaluate((el, id) => {
+    (el as HTMLInputElement).value = id;
+  }, mine);
+  await steward.page
     .getByLabel("The signature it gives you")
-    .fill(signMessage(taproot, taprootChallenge, key));
-  await submit(page, "Prove this key", /native segwit/);
-  await page.getByLabel("A Bitcoin address you control").fill(address);
-  const challenge = (await page.locator("pre.statement").textContent()) ?? "";
-  check(challenge.includes(address), "the key challenge names the address");
+    .fill(signMessage(address, challenge, key));
+  await submit(steward.page, "Prove this key", /expired or was already used/);
+  check((await pending()) === 1, "another member's session cannot use this member's message");
   await page
     .getByLabel("The signature it gives you")
     .fill(signMessage(address, `${challenge}x`, key));
   await submit(page, "Prove this key", /doesn't match/);
+  await page.getByLabel("The signature it gives you").fill(signMessage(address, first, key));
+  await submit(page, "Prove this key", /doesn't match/);
+  check((await pending()) === 1, "a refused signature leaves the message signable");
   await page.getByLabel("The signature it gives you").fill(signMessage(address, challenge, key));
   await submit(page, "Prove this key", /^Proven\./);
+  check((await pending()) === 0, "a proof uses its message up, so it cannot be replayed");
+  check((await shown.count()) === 0, "the form starts over after a proof");
+  const attested = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download its attestation" }).click();
+  const envelope = JSON.parse(readFileSync((await (await attested).path()) as string, "utf8"));
+  check(
+    envelope.message === challenge &&
+      envelope.address === address &&
+      envelope.attestation_id === createHash("sha256").update(challenge).digest("hex") &&
+      verifySignature(address, envelope.message, envelope.signature) &&
+      !("verification_url" in envelope),
+    "the downloaded envelope carries the attestation and a signature that verifies",
+  );
+  const elsewhere = await fetch(`${ORIGIN}/members/keys/${envelope.attestation_id}.json`, {
+    redirect: "manual",
+  });
+  check(
+    elsewhere.status !== 200 && !(await elsewhere.text()).includes(address),
+    `the attestation is not served to anyone signed out (${elsewhere.status})`,
+  );
 
   // The code of conduct, signed with that key.
   await page.goto("/members/agreements/code-of-conduct");
@@ -244,7 +333,6 @@ try {
   );
 
   // The steward moves the member along and posts a notice.
-  const steward = await signIn(browser, STEWARD);
   await steward.page.goto("/members/stewards");
   const row = steward.page.getByRole("row", { name: new RegExp(member.replace(/[.+]/g, "\\$&")) });
   await row.locator("summary", { hasText: "Correspondent" }).click();

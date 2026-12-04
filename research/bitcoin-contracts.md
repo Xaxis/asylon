@@ -512,9 +512,16 @@ later signature. **Parties:** the member and the cooperative. Before the coopera
 the start of Phase 1, there is no one to contract with: the portal registers keys and records
 signed, non-binding pledges only (legal track, section 7.3).
 
-**Mechanism.** The portal issues a challenge (member ID, domain, date, random nonce). The member
-signs it from a dedicated identity address (P2WPKH, single key, never used for funds) and the portal
-records the address. P2WPKH rather than Taproot because every common signer can sign for it, in the
+**Mechanism.** The portal writes the challenge as an OC Attest attestation: the protocol's seven
+fixed lines with the address, a random nonce and the time, plus two signed extensions, the site's
+origin (`aud`) and a random reference for this one proof (`scope`); its id is the SHA-256 of the
+text, and anyone can check the signature offline [@ocattest2026spec]. It names no member ID,
+because the member keeps the attestation and may show it anywhere: the portal's own record ties the
+reference to the member, and that record's salted fingerprint is sealed into the register and
+timestamped (2.10). The portal keeps the text for an hour and accepts it once, checking the
+signature over its own stored copy, so a revoked key cannot come back with an old signature. The
+member signs it from a dedicated identity address (P2WPKH, single key, never used for funds) and
+the portal records the address. P2WPKH rather than Taproot because every common signer can sign for it, in the
 Complete BIP-322 format or the older one (section 1.6). The member then signs a statement that
 names the charter's version and SHA-256 hash. Members without a hardware signer may sign through
 their verified email sign-in, which the legal track treats as a signature where the law allows;

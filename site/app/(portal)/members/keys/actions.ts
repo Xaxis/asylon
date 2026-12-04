@@ -1,55 +1,110 @@
 "use server";
 
-import { createHash } from "node:crypto";
-import { decodeAddress, normalizeAddress, verifySignature } from "@orangecheck/bip322";
+import { randomBytes } from "node:crypto";
+import { decodeAddress, normalizeAddress } from "@orangecheck/bip322";
+import { signatureIsValid } from "@orangecheck/sdk/verify";
 import { revalidatePath } from "next/cache";
 import { type ActionState, done, failed } from "@/lib/action";
-import { keyChallenge } from "@/lib/register";
-import { isIdentityAddress, signatureFormat, VERIFIER } from "@/lib/signature";
+import {
+  ATTEST_TTL_MINUTES,
+  ATTEST_VERIFIER,
+  attestationId,
+  attestTime,
+  keyAttestation,
+} from "@/lib/attest";
+import { isIdentityAddress, signatureFormat } from "@/lib/signature";
 import { audit } from "@/server/audit";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
+import { env } from "@/server/env";
 import { appendEntry } from "@/server/ledger";
 import { newId } from "@/server/members";
 
-const day = (offset: number) =>
-  new Date(Date.now() - offset * 86_400_000).toISOString().slice(0, 10);
+/** What "Get the message" answers: the attestation to sign, or why there is none. */
+export type DraftState =
+  | { ok: true; id: string; address: string; text: string; at: number }
+  | { ok: false; message: string; at: number }
+  | null;
 
-export async function proveKey(_prev: ActionState, form: FormData): Promise<ActionState> {
+const refuse = (message: string): DraftState => ({ ok: false, message, at: Date.now() });
+
+/** Unsigned messages one member may hold at once. */
+const PENDING_CAP = 10;
+
+/**
+ * Step one of a key proof: the server writes the OC Attest attestation for the address and keeps it
+ * for an hour. The member signs that text; proveKey checks the signature over the stored copy.
+ */
+export async function prepareKey(_prev: DraftState, form: FormData): Promise<DraftState> {
   const viewer = await requireViewer();
   const address = normalizeAddress(String(form.get("address") ?? "").trim());
-  if (!address) return failed("That isn't a Bitcoin address this page can read.");
-  const decoded = decodeAddress(address);
-  if (!decoded) return failed("That isn't a Bitcoin address this page can read.");
+  const decoded = address ? decodeAddress(address) : null;
+  if (!address || !decoded) return refuse("That isn't a Bitcoin address this page can read.");
   if (!isIdentityAddress(address))
-    return failed(
-      "Use a native segwit address, one that starts bc1q (tb1q on a test network). Every common signer can sign for that type.",
+    return refuse(
+      "Use a native segwit address, one that starts bc1q. Every common signer can sign for that type.",
     );
+  // A test network key proves nothing about real coins, so production takes mainnet only.
+  const networks = process.env.VERCEL_ENV === "production" ? ["mainnet"] : ["mainnet", "testnet"];
+  if (!networks.includes(decoded.network))
+    return refuse("Use a mainnet address, one that starts bc1q.");
+  const text = keyAttestation({
+    address,
+    ref: randomBytes(12).toString("hex"),
+    origin: env().PUBLIC_ORIGIN,
+    nonce: randomBytes(16).toString("hex"),
+    issuedAt: attestTime(new Date()),
+  });
+  const id = newId("ka");
+  const stored = await pg().begin(async (tx) => {
+    // One unsigned message per address: asking again replaces it.
+    await tx`
+      delete from asylon.key_attestations
+       where member_id = ${viewer.memberId} and (expires_at < now() or address = ${address})`;
+    const [held] = await tx<{ n: number }[]>`
+      select count(*)::int as n from asylon.key_attestations where member_id = ${viewer.memberId}`;
+    if ((held?.n ?? 0) >= PENDING_CAP) return false;
+    await tx`
+      insert into asylon.key_attestations (id, member_id, address, message, expires_at)
+      values (${id}, ${viewer.memberId}, ${address}, ${text},
+              now() + make_interval(mins => ${ATTEST_TTL_MINUTES}))`;
+    return true;
+  });
+  if (!stored)
+    return refuse("You have several unsigned messages. Sign one of them, or try again in an hour.");
+  return { ok: true, id, address, text, at: Date.now() };
+}
+
+/** Step two: the signature over the stored attestation. A proof is accepted once. */
+export async function proveKey(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const viewer = await requireViewer();
+  const id = String(form.get("attestation") ?? "");
   const signature = String(form.get("signature") ?? "").trim();
-  if (!signature) return failed("Paste the signature your wallet made.");
   const label = String(form.get("label") ?? "")
     .trim()
     .slice(0, 60);
-  // The challenge names the day; yesterday's still counts, for signing across midnight UTC.
-  const challenge = [day(0), day(1)]
-    .map((d) => keyChallenge(viewer.memberId, address, d))
-    .find((c) => {
-      try {
-        return verifySignature(address, c, signature);
-      } catch {
-        return false;
-      }
-    });
-  if (!challenge) {
+  const [draft] = await pg()<{ address: string; message: string }[]>`
+    select address, message from asylon.key_attestations
+     where id = ${id} and member_id = ${viewer.memberId} and expires_at > now()`;
+  if (!draft) return failed("That message has expired or was already used. Get a new one above.");
+  if (!signature) return failed("Paste the signature your wallet made.");
+  // The text is the one the server wrote, so its address, aud, scope, nonce and time need no
+  // reading back; signatureIsValid also takes a signature over it without its final LF.
+  if (!(await signatureIsValid({ addr: draft.address, msg: draft.message, sig: signature }))) {
     return failed(
       "That signature doesn't match. Sign the message exactly as shown, with the same address, and paste the result.",
     );
   }
-  const id = newId("k");
-  await pg().begin(async (tx) => {
+  const { address, message } = draft;
+  const decoded = decodeAddress(address);
+  if (!decoded) return failed("That isn't a Bitcoin address this page can read.");
+  const recorded = await pg().begin(async (tx) => {
+    const used = await tx`
+      delete from asylon.key_attestations where id = ${id} and member_id = ${viewer.memberId}`;
+    if (!used.count) return false;
     await tx`
       insert into asylon.keys (id, member_id, address, network, label, challenge, signature)
-      values (${id}, ${viewer.memberId}, ${address}, ${decoded.network}, ${label}, ${challenge}, ${signature})
+      values (${newId("k")}, ${viewer.memberId}, ${address}, ${decoded.network}, ${label}, ${message}, ${signature})
       on conflict (member_id, address) do update
         set challenge = excluded.challenge, signature = excluded.signature, label = excluded.label,
             verified_at = now(), revoked_at = null`;
@@ -63,14 +118,17 @@ export async function proveKey(_prev: ActionState, form: FormData): Promise<Acti
         address,
         network: decoded.network,
         address_type: decoded.type,
-        challenge_sha256: createHash("sha256").update(challenge, "utf8").digest("hex"),
+        attestation: message,
+        attestation_id: attestationId(message),
         signature,
         signature_format: signatureFormat(signature),
-        verifier: VERIFIER,
+        verifier: ATTEST_VERIFIER,
         at: new Date().toISOString(),
       },
     });
+    return true;
   });
+  if (!recorded) return failed("That message was already used. Get a new one above.");
   await audit({
     actor: viewer.actor,
     action: "key.proven",

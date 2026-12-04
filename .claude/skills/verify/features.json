@@ -147,6 +147,14 @@
       "tests": []
     },
     {
+      "id": "api:GET /members/keys/[file]",
+      "kind": "api",
+      "entry": "site/app/(portal)/members/keys/[file]/route.ts",
+      "reach": "GET http://localhost:4610/members/keys/[file]",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "api:GET /members/receipts/[seq]",
       "kind": "api",
       "entry": "site/app/(portal)/members/receipts/[seq]/route.ts",
@@ -276,7 +284,9 @@
       "entry": "tools/contracts/regtest.ts",
       "reach": "node tools/contracts/regtest.ts --bitcoind PATH [--only id,id] [--write]",
       "area": "ledger",
-      "tests": []
+      "tests": [
+        "site/test/oc-attest.test.ts"
+      ]
     },
     {
       "id": "cli:deploy",
@@ -332,7 +342,9 @@
       "entry": "tools/site/orangecheck.ts",
       "reach": "node --env-file=.env tools/site/orangecheck.ts (local DATABASE_URL, server on the test stack)",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/oc-attest.test.ts"
+      ]
     },
     {
       "id": "cli:pnpm data",
@@ -406,7 +418,9 @@
       "entry": "model/src/canonical.ts",
       "reach": "import from '@asylon/model/canonical'",
       "area": "exports",
-      "tests": []
+      "tests": [
+        "site/test/oc-attest.test.ts"
+      ]
     },
     {
       "id": "export:@asylon/model/merkle",

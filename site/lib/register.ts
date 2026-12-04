@@ -68,17 +68,6 @@ export function signatureStatement(d: {
   ].join("\n");
 }
 
-/** The message a member signs to prove a Bitcoin address is theirs. */
-export function keyChallenge(memberId: string, address: string, day: string): string {
-  return [
-    "Asylon key proof",
-    "I control this Bitcoin address and register it with my Asylon membership.",
-    `Address: ${address}`,
-    `Member: ${memberId}`,
-    `Date: ${day}`,
-  ].join("\n");
-}
-
 /**
  * What to tell a member beside the newest version of a document the database holds: the latest
  * earlier version they signed, which still counts on their path (it reads any version), unless they

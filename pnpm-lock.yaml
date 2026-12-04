@@ -58,6 +58,9 @@ importers:
       '@orangecheck/me-client':
         specifier: 0.68.0
         version: 0.68.0(express@5.3.0)(hono@4.13.23)(react@19.3.1)
+      '@orangecheck/sdk':
+        specifier: 1.29.0
+        version: 1.29.0
       '@orangecheck/stamp-core':
         specifier: 1.5.0
         version: 1.5.0
@@ -543,6 +546,13 @@ packages:
       react:
         optional: true
 
+  '@orangecheck/nostr-core@0.8.3':
+    resolution: {integrity: sha512-YSqOiL8iLkgwFWQ7yL16d1iO7yYAM1QpNgoSB9q3ZuBP80yppKI/E8zCXQurjf1DhGdgv3TscxXZY8W6b5WLUA==}
+
+  '@orangecheck/sdk@1.29.0':
+    resolution: {integrity: sha512-YG5C2qpXGUDksKXawv3Jm9JRzpBeVACmSqF9XNnQYaIx2I/nd0PvduS9B6hZPbEUExpPcZD8ELg6XDiGoDp9Fg==}
+    engines: {node: '>=18.0.0'}
+
   '@orangecheck/stamp-core@1.4.0':
     resolution: {integrity: sha512-bewIib2F0hNWHM9iwtXH9B/MyE7HG0wKwLalqNqnylbz3ZxpMD6CyWqpH5s3sbOa+euWT4MXPzh23GDWorM7dw==}
 
@@ -786,6 +796,9 @@ packages:
   base-x@5.0.1:
     resolution: {integrity: sha512-M7uio8Zt++eg3jPj+rHMfCC+IuygQHHCOU+IYsVtik6FWjuYpVt/+MRKcgsAMHh8mMFAwnB+Bs+mTrFiXjMzKg==}
 
+  base64-js@1.5.1:
+    resolution: {integrity: sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==}
+
   baseline-browser-mapping@2.11.41:
     resolution: {integrity: sha512-yjL/sZCpbpL0ocwmrUe1YFUelyMcifcByF4UYCBDyubFXQRs3lUjo9VoPKdjoFFhmzLAAGNJb1GBBCQJ6B4eyg==}
     engines: {node: '>=6.0.0'}
@@ -819,6 +832,9 @@ packages:
 
   bs58check@4.0.0:
     resolution: {integrity: sha512-FsGDOnFg9aVI9erdriULkd/JjEWONV/lQE5aYziB5PoBsXRind56lh8doIZIc9X4HoxT5x4bLjMWN1/NB8Zp5g==}
+
+  buffer@6.0.3:
+    resolution: {integrity: sha512-FTiCpNxtwiZZHEZbcbTIcZjERVICn9yq/pDFkTl95/AxzD1naBctN7YO68riM/gLSDY7sdrMby8hofADYuuqOA==}
 
   bytes@3.1.2:
     resolution: {integrity: sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg==}
@@ -1083,6 +1099,9 @@ packages:
   iconv-lite@0.7.3:
     resolution: {integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==}
     engines: {node: '>=0.10.0'}
+
+  ieee754@1.2.1:
+    resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
 
   inherits@2.0.4:
     resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
@@ -1981,6 +2000,20 @@ snapshots:
       hono: 4.13.23
       react: 19.3.1
 
+  '@orangecheck/nostr-core@0.8.3':
+    dependencies:
+      '@noble/curves': 1.9.7
+      '@noble/hashes': 1.8.0
+
+  '@orangecheck/sdk@1.29.0':
+    dependencies:
+      '@noble/curves': 2.4.0
+      '@noble/hashes': 1.8.0
+      '@orangecheck/bip322': 1.3.0
+      '@orangecheck/nostr-core': 0.8.3
+      '@scure/base': 1.2.6
+      buffer: 6.0.3
+
   '@orangecheck/stamp-core@1.4.0':
     dependencies:
       '@noble/hashes': 1.8.0
@@ -2173,6 +2206,8 @@ snapshots:
 
   base-x@5.0.1: {}
 
+  base64-js@1.5.1: {}
+
   baseline-browser-mapping@2.11.41: {}
 
   bech32@2.0.0: {}
@@ -2228,6 +2263,11 @@ snapshots:
     dependencies:
       '@noble/hashes': 1.8.0
       bs58: 6.0.0
+
+  buffer@6.0.3:
+    dependencies:
+      base64-js: 1.5.1
+      ieee754: 1.2.1
 
   bytes@3.1.2: {}
 
@@ -2519,6 +2559,8 @@ snapshots:
   iconv-lite@0.7.3:
     dependencies:
       safer-buffer: 2.1.2
+
+  ieee754@1.2.1: {}
 
   inherits@2.0.4: {}
 

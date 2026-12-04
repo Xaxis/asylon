@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { KeyProof } from "@/components/portal/KeyProof";
+import { ATTEST_TTL_MINUTES, attestationId, isAttestation } from "@/lib/attest";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
-import { proveKey, revokeKey } from "./actions";
+import { prepareKey, proveKey, revokeKey } from "./actions";
 
 export const metadata: Metadata = { title: "Bitcoin keys" };
 export const dynamic = "force-dynamic";
@@ -17,11 +18,12 @@ export default async function Keys() {
       address: string;
       network: string;
       label: string;
+      challenge: string;
       verified_at: Date;
       revoked_at: Date | null;
     }[]
   >`
-    select address, network, label, verified_at, revoked_at from asylon.keys
+    select address, network, label, challenge, verified_at, revoked_at from asylon.keys
      where member_id = ${viewer.memberId} order by revoked_at nulls first, verified_at desc`;
   return (
     <>
@@ -37,6 +39,15 @@ export default async function Keys() {
       {keys.length ? (
         <section className="panel stack" aria-labelledby="yours">
           <h2 id="yours">Your keys</h2>
+          {keys.some((k) => !k.revoked_at && isAttestation(k.challenge)) ? (
+            <p className="muted" style={{ margin: 0, fontSize: "0.9rem" }}>
+              A key proven here comes with its{" "}
+              <a href="https://github.com/orangecheck/oc-attest-protocol">OC Attest</a> attestation:
+              a small file that shows anyone you control the address, checked offline with the open
+              orangecheck SDK. It names this site and a random reference, not you, and Asylon never
+              publishes it. Keep it, or show it where you choose.
+            </p>
+          ) : null}
           {keys.map((k) => (
             <div key={k.address} className="key-row">
               <div>
@@ -46,6 +57,13 @@ export default async function Keys() {
                   {k.network} · proven {fmt.format(k.verified_at)}
                   {k.revoked_at ? ` · revoked ${fmt.format(k.revoked_at)}` : ""}
                 </p>
+                {!k.revoked_at && isAttestation(k.challenge) ? (
+                  <p style={{ margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
+                    <a href={`/members/keys/${attestationId(k.challenge)}.json`} download>
+                      Download its attestation
+                    </a>
+                  </p>
+                ) : null}
               </div>
               {!k.revoked_at ? (
                 <details>
@@ -71,11 +89,7 @@ export default async function Keys() {
           ))}
         </section>
       ) : null}
-      <KeyProof
-        action={proveKey}
-        memberId={viewer.memberId}
-        day={new Date().toISOString().slice(0, 10)}
-      />
+      <KeyProof prepare={prepareKey} prove={proveKey} minutes={ATTEST_TTL_MINUTES} />
     </>
   );
 }

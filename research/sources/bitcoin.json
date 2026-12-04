@@ -1886,5 +1886,17 @@
     "type": "web",
     "accessed": "2026-12-04",
     "note": "Envelope id is the SHA-256 of a canonical message (address, content hash, length, MIME type, signing time); BIP-322 over the hex id; OpenTimestamps anchoring of the id (section 6); what verification guarantees (8.2) and what it does not prove: recency, uniqueness, content liveness (11.2); no ochk.io endpoint is consulted at verify time."
+  },
+  {
+    "key": "ocattest2026spec",
+    "title": "OrangeCheck Protocol (OC Attest) 2.3.0: Specification",
+    "authors": "OrangeCheck",
+    "publisher": "GitHub orangecheck/oc-attest-protocol",
+    "date": "2026-12-02",
+    "url": "https://github.com/orangecheck/oc-attest-protocol/blob/main/SPEC.md",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-04",
+    "note": "Canonical message of seven fixed lines (header, identities, address, purpose, nonce, issued_at, ack) plus sorted signed extensions such as aud (origin) and scope (context label) (sections 2.1, 2.2); attestation id is the SHA-256 of the message (3); BIP-322 simple or BIP-137, chosen by the signature's bytes, over the message with or without its final LF (4, 4.1); JSON envelope where only message and signature are signed (5.3); publishing to Nostr is optional (6); issued_at is the signer's claim and the key-holder rule refuses a key orangecheck holds (7.1 step 4, KEY-HOLDER.md)."
   }
 ]

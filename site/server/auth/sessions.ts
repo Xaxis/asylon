@@ -186,13 +186,25 @@ export async function listSessions(memberId: string): Promise<Session[]> {
 }
 
 /** Drops ended sessions, used-up codes and stale counters; the daily cron calls it. */
-export async function sweep(): Promise<{ sessions: number; codes: number; limits: number }> {
+export async function sweep(): Promise<{
+  sessions: number;
+  codes: number;
+  limits: number;
+  attestations: number;
+}> {
   const sessions = await pg()`
     delete from asylon.sessions where idle_until < now() or ends_at < now()`;
   const codes = await pg()`delete from asylon.auth_codes where expires_at < now()`;
   const limits = await pg()`
     delete from asylon.rate_limits where reset_at < now() - interval '1 day'`;
-  return { sessions: sessions.count, codes: codes.count, limits: limits.count };
+  // Key proof messages nobody signed in time (app/(portal)/members/keys/actions.ts).
+  const attestations = await pg()`delete from asylon.key_attestations where expires_at < now()`;
+  return {
+    sessions: sessions.count,
+    codes: codes.count,
+    limits: limits.count,
+    attestations: attestations.count,
+  };
 }
 
 export function cookieFor(token: string, session: Session): string {
