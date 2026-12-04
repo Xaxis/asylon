@@ -138,6 +138,10 @@ never for a wider statistical region around them, such as a NUTS 3 region or a w
 Units it names only as neighbours (after "with", or as "neighbouring") are context for the note
 and are not counted. Population and area come from a statistics office or national mapping
 agency, never an encyclopedia or an aggregator (`check:data` fails on one).
+The model reads `pop_density` in people/km2, `hospital` in km, `land_cost` in USD/acre and
+`frost_free_days` in days, so each is stored in that unit and nothing else (`check:data` fails on
+another). A price in another currency is converted, and the note gives the original and the rate.
+A `land_cost` range (`low`, `high`) cites its sources like any value.
 
 ```json
 {

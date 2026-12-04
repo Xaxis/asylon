@@ -2813,10 +2813,10 @@
       ]
     },
     "land_cost": {
-      "low": 2200,
-      "high": 16300,
-      "unit": "CAD/acre",
-      "note": "LandQuest Kootenays listings on 2026-11-30, West Kootenay parcels of 50 to 424 acres: Ymir 160 ac at $349,900 (about $2,190/ac), Winlaw 122 bare acres over the Slocan River at $399,000 ($3,270/ac), near Nelson 160 ac with no zoning at $699,000 ($4,370/ac), Gray Creek 424 ac ($4,480/ac), Nelway 151 ac ($7,940/ac), Nakusp 149 ac ($8,690/ac), Balfour 50 ac ($12,520/ac) and Slocan 104 creekfront acres with a subdivision plan ($16,260/ac); waterfront runs far higher (62 ac near Nelson at $45,150/ac), and the median of all 35 Kootenay listings of 20 acres or more was about $9,300/ac [@landquest2026kootenays]. At USD/CAD 1.4247 (Bank of Canada, 2026-11-27) the range is about USD 1,540 to 11,440/acre [@boc2026usdcad]. FCC reports BC farmland values fell 1.7% in 2025 while the national average rose 9.3% [@fcc2026farmland].",
+      "low": 1540,
+      "high": 11440,
+      "unit": "USD/acre",
+      "note": "Scored on the US dollar range given below. LandQuest Kootenays listings on 2026-11-30, West Kootenay parcels of 50 to 424 acres: Ymir 160 ac at CAD 349,900 (about CAD 2,190/ac), Winlaw 122 bare acres over the Slocan River at CAD 399,000 (CAD 3,270/ac), near Nelson 160 ac with no zoning at CAD 699,000 (CAD 4,370/ac), Gray Creek 424 ac (CAD 4,480/ac), Nelway 151 ac (CAD 7,940/ac), Nakusp 149 ac (CAD 8,690/ac), Balfour 50 ac (CAD 12,520/ac) and Slocan 104 creekfront acres with a subdivision plan (CAD 16,260/ac); waterfront runs far higher (62 ac near Nelson at CAD 45,150/ac), and the median of all 35 Kootenay listings of 20 acres or more was about CAD 9,300/ac [@landquest2026kootenays]. At USD/CAD 1.4247 (Bank of Canada, 2026-11-27) the range is about USD 1,540 to 11,440/acre [@boc2026usdcad]. FCC reports BC farmland values fell 1.7% in 2025 while the national average rose 9.3% [@fcc2026farmland].",
       "date": "2026-11",
       "sources": [
         "landquest2026kootenays",
@@ -3029,10 +3029,10 @@
       ]
     },
     "land_cost": {
-      "low": 26000,
-      "high": 48000,
-      "unit": "CAD/acre",
-      "note": "Estimate from thin data. LandQuest's Vancouver Island listings on 2026-11-30 held only one rural acreage of 20 acres or more in the Comox to North Island area: 25 acres on Forbidden Plateau above the Comox Valley with a drilled well at $749,000 (about $29,960/acre); other island acreages of 11 to 27 acres listed at about $26,000 to $48,000/acre [@landquest2026island]. That is about USD 18,250 to 33,690/acre at USD/CAD 1.4247 (Bank of Canada, 2026-11-27) [@boc2026usdcad]. BC farmland values fell 1.7% in 2025 [@fcc2026farmland].",
+      "low": 18250,
+      "high": 33690,
+      "unit": "USD/acre",
+      "note": "Scored on the US dollar range given below. Estimate from thin data. LandQuest's Vancouver Island listings on 2026-11-30 held only one rural acreage of 20 acres or more in the Comox to North Island area: 25 acres on Forbidden Plateau above the Comox Valley with a drilled well at CAD 749,000 (about CAD 29,960/acre); other island acreages of 11 to 27 acres listed at about CAD 26,000 to CAD 48,000/acre [@landquest2026island]. That is about USD 18,250 to 33,690/acre at USD/CAD 1.4247 (Bank of Canada, 2026-11-27) [@boc2026usdcad]. BC farmland values fell 1.7% in 2025 [@fcc2026farmland].",
       "date": "2026-11",
       "sources": [
         "landquest2026island",
@@ -3244,10 +3244,10 @@
       ]
     },
     "land_cost": {
-      "low": 1200,
-      "high": 5700,
-      "unit": "CAD/acre",
-      "note": "LandQuest Bulkley-Nechako listings on 2026-11-30, parcels of 20 acres or more: Burns Lake 315 off-grid acres at $384,000 (about $1,220/acre), a Houston 2,820-acre cattle ranch at $7.15 million ($2,540/acre), a Vanderhoof 3,933-acre ranch ($2,670/acre) and a 138-acre off-grid lake estate at Long Lake for $780,000 ($5,650/acre) [@landquest2026bulkley]. None was near Smithers, where smaller acreages likely cost more (estimate). About USD 840 to 4,000/acre at USD/CAD 1.4247 (Bank of Canada, 2026-11-27) [@boc2026usdcad]; BC farmland values fell 1.7% in 2025 [@fcc2026farmland].",
+      "low": 840,
+      "high": 4000,
+      "unit": "USD/acre",
+      "note": "Scored on the US dollar range given below. LandQuest Bulkley-Nechako listings on 2026-11-30, parcels of 20 acres or more: Burns Lake 315 off-grid acres at CAD 384,000 (about CAD 1,220/acre), a Houston 2,820-acre cattle ranch at CAD 7.15 million (CAD 2,540/acre), a Vanderhoof 3,933-acre ranch (CAD 2,670/acre) and a 138-acre off-grid lake estate at Long Lake for CAD 780,000 (CAD 5,650/acre) [@landquest2026bulkley]. None was near Smithers, where smaller acreages likely cost more (estimate). About USD 840 to 4,000/acre at USD/CAD 1.4247 (Bank of Canada, 2026-11-27) [@boc2026usdcad]; BC farmland values fell 1.7% in 2025 [@fcc2026farmland].",
       "date": "2026-11",
       "sources": [
         "landquest2026bulkley",
@@ -3467,7 +3467,7 @@
     "land_cost": {
       "low": null,
       "high": null,
-      "unit": "CAD/acre",
+      "unit": "USD/acre",
       "note": "Not found. RE/MAX Whitehorse South listings on 2026-11-30 (including Tagish River Road and Marsh Lake area roads) showed only small lots with houses, no raw acreage of 20 acres or more [@remax2026whitehorse], and no LandQuest or FCC figure for Yukon was found. GeoYukon zoning shows many First Nations Land Use parcels around the communities [@geoyukon2026landplanning], so large private holdings appear scarce (estimate).",
       "date": "2026-11",
       "sources": [

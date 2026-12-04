@@ -202,6 +202,14 @@ const regionIds = new Set(
     .map((line) => line.split(",")[0])
     .filter(Boolean),
 );
+// The model reads these region values in one unit each, so a figure in another would be scored as if
+// it were in this one.
+const UNITS: Record<string, string> = {
+  pop_density: "people/km2",
+  hospital: "km",
+  land_cost: "USD/acre",
+  frost_free_days: "days",
+};
 // Every researched score or value cites a source: a judgment with none fails, by name.
 function scores(where: string, node: Record<string, unknown>) {
   for (const [k, v] of Object.entries(node)) {
@@ -210,9 +218,20 @@ function scores(where: string, node: Record<string, unknown>) {
       if (sc !== null && !(typeof sc === "number" && sc >= 0 && sc <= 10))
         fail(where, `${k}.score ${String(sc)} is not 0 to 10`);
     }
-    if (v && typeof v === "object" && !Array.isArray(v) && ("score" in v || "value" in v)) {
-      const c = v as { score?: unknown; value?: unknown; sources?: unknown };
-      const numeric = typeof c.score === "number" || typeof c.value === "number";
+    if (
+      v &&
+      typeof v === "object" &&
+      !Array.isArray(v) &&
+      ("score" in v || "value" in v || "low" in v)
+    ) {
+      const c = v as {
+        score?: unknown;
+        value?: unknown;
+        low?: unknown;
+        high?: unknown;
+        sources?: unknown;
+      };
+      const numeric = [c.score, c.value, c.low, c.high].some((x) => typeof x === "number");
       if (numeric && !(Array.isArray(c.sources) && c.sources.length))
         fail(where, `${k} cites no source: give it the source its score or value rests on`);
     }
@@ -228,6 +247,11 @@ for (const file of walk(join(ROOT, "data/sites"), ".json")) {
     if (!country && !["high", "medium", "low"].includes(String(r.confidence)))
       fail(where, `confidence ${String(r.confidence)}`);
     scores(where, r);
+    for (const [k, unit] of Object.entries(UNITS)) {
+      const u = (r[k] as { unit?: unknown } | undefined)?.unit;
+      if (!country && r[k] !== undefined && u !== unit)
+        fail(where, `${k} is in ${String(u)}: give it in ${unit}, which the model reads`);
+    }
     // Local density comes from a statistics office, never an encyclopedia or an aggregator.
     const density = r.pop_density as { sources?: unknown } | undefined;
     for (const k of Array.isArray(density?.sources) ? density.sources : [])
