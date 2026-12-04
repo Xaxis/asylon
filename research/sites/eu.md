@@ -316,9 +316,10 @@ self-reliance, and a state that respects it.
 ### 3.1 North Iceland (Eyjafjordur), `is-north`
 
 Eyjafjordur is the long fjord that runs north from Akureyri, the largest town outside the capital
-region. Its valleys hold the best dairy farms in the north. The population density of Iceland outside
-the capital region is 1.4 people per square kilometre (2024) [@eurostat2026density], so land is
-empty but services are close: Akureyri Hospital has an emergency department [@wikipedia2026akureyrihospital],
+region. Its valleys hold the best dairy farms in the north. Akureyri, Eyjafjardarsveit
+and Horgarsveit together have 8.0 people per square kilometre (2026), nearly all of them in
+Akureyri; the farm municipalities have about one [@hagstofa2026man02005] [@natt2026is50vmork],
+so land is empty but services are close: Akureyri Hospital has an emergency department [@wikipedia2026akureyrihospital],
 and Iceland had the highest healthcare access and quality score of 195 countries in 2016, 97.1
 [@gbd2018haq].
 
@@ -402,8 +403,8 @@ Europe to build a village.
 The farmland around the inner Trondheimsfjord (Steinkjer, Inderoy, Verdal, Levanger, Snasa) is
 some of Norway's best, on marine clays: of the farmland NIBIO has soil-mapped, 86 percent in
 Steinkjer and 87 in Inderoy is rated very good or good, though most of Steinkjer's does not drain
-naturally [@nibio2026jordsmonn]. Trondelag has 12.3 people per square kilometre (2024)
-[@eurostat2026density]. Levanger Hospital serves the area [@wikipedia2026levanger], and the E6,
+naturally [@nibio2026jordsmonn]. The five municipalities have 10.7
+people per square kilometre of land (2026) [@ssb2026t11342]. Levanger Hospital serves the area [@wikipedia2026levanger], and the E6,
 the railway and Trondheim airport make resupply easy: Steinkjer has 13,146 people
 [@ssb2026urbansettlements], and the train from there to the airport takes 89 minutes
 [@entur2026trondelag]. Farm properties sold in Trondelag in 2025
@@ -427,8 +428,9 @@ farmland rules that make a village hard [@lovdata2025konsesjonsloven] [@lovdata2
 
 ### 3.4 Jamtland, `se-jamtland`
 
-Jamtland is a vast, quiet county of forest, fells and lakes, with 2.7 people per square kilometre
-(2024) [@eurostat2026density] and one real town, Ostersund, on the Great Lake Storsjon, with 64,963
+Jamtland is a vast, quiet county of forest, fells and lakes, with 4.7 people per square kilometre of
+land across Ostersund, Krokom, Are and Berg (2025) [@scb2026befarealtathetkon] and one real
+town, Ostersund, on the Great Lake Storsjon, with 64,963
 people in 2025 [@scb2026tab5557], the county hospital and its round-the-clock emergency department
 [@regionjh2026sjukhus] [@vardguiden2026akutenostersund], and an airport on Froson
 [@swedavia2026ostersund]. The ground around the lake is clay till and till [@sgu2026jordarter], and
@@ -466,8 +468,9 @@ offset by long winters, high tax and a residence path that only suits entreprene
 
 ### 3.5 North Savo (Kuopio), `fi-savo`
 
-North Savo is Finnish lakeland: forest, water and small fields, with 14.5 people per square kilometre
-(2022) [@eurostat2026density]. Kuopio has a university hospital [@wikipedia2026kys], and Finland's
+North Savo is Finnish lakeland: forest, water and small fields. Kuopio, Siilinjarvi and Tuusniemi have 35.9
+people per square kilometre of land (2025), most of them in Kuopio, while Tuusniemi has 4.2
+[@statfin2026vaesto]. Kuopio has a university hospital [@wikipedia2026kys], and Finland's
 healthcare quality score was 95.9 in 2016 [@gbd2018haq]. Arable land in Eastern and Northern Finland
 sold for EUR 5,482 per hectare in 2024 [@eurostat2026landprices], about USD 2,431 per acre
 [@ecb2026fx]. Finland ranked 3rd on the WJP index in 2026 [@wjp2026index].
@@ -497,8 +500,8 @@ and a residence path open only to workers and entrepreneurs.
 
 ### 3.6 Sutherland, Scottish Highlands, `uk-sco-highlands`
 
-Sutherland is among the emptiest places in western Europe; the statistical region that contains it
-has 7.4 people per square kilometre (2018), and Sutherland itself far fewer [@eurostat2026density].
+Sutherland is the emptiest of the European candidates: its two council wards have 2.2 people per
+square kilometre of land (mid-2024) [@nrs2026wardestimates] [@sg2026landarea].
 It is English-speaking, rainy, and full of burns falling off the moors, ideal for small hydro.
 None of the land around Lairg, Rosehall and Bonar Bridge is prime: the best is class 3.2 near Ardgay
 and class 4 in places, fit mainly for grass with short arable breaks, and most is improved grassland
@@ -538,7 +541,8 @@ ordinary Americans.
 ### 3.7 West of Ireland (Mayo and Galway), `ie-west`
 
 South Mayo and east Galway are green, wet, gently rolling country with lakes (Mask, Corrib, Carra)
-and small towns. The West region has 37.2 people per square kilometre (2024) [@eurostat2026density].
+and small towns. Mayo and Galway, with Galway City, have 35.4
+people per square kilometre (2022), and Mayo alone 24.7 [@cso2025cpni06].
 Mayo University Hospital in Castlebar [@wikipedia2026mayohospital] and University Hospital Galway
 [@wikipedia2026uhg] are within reach, and Ireland's healthcare quality score was 94.6 in 2016
 [@gbd2018haq].
@@ -622,8 +626,9 @@ Sandur takes under an hour [@ssl2026route650].
 
 ### 3.9 Graubunden, Switzerland, `ch-graubunden`
 
-The Domleschg, Schams and Lumnezia valleys are sunny, terraced and close to Chur. Graubunden has 29.0
-people per square kilometre (2024) [@eurostat2026density]. Switzerland has the highest property-rights
+The Domleschg, Schams and Lumnezia valleys are sunny, terraced and close to Chur. Surselva and Viamala
+have 18.3 people per square kilometre (2025), though about two fifths of the land is rock, scree,
+glacier or water [@bfs2026statpop] [@bfs2026arealstatistik]. Switzerland has the highest property-rights
 score of the ten, 8.008 in the 2025 IPRI [@pra2025ipri], a policy of a shelter place for every
 inhabitant [@babs2025schutzbauten], and long-standing armed neutrality [@wikipedia2026neutral].
 
@@ -662,8 +667,10 @@ level tax income and net wealth [@pwc2026switzerland] [@pwc2026swissother].
 ### 3.10 Pinzgau, Austria, `at-alps`
 
 Pinzgau is an alpine district of hay meadows, dairy farms and steep side valleys around Zell am See
-and Saalfelden. Pinzgau and Pongau together have 39.8 people per square kilometre (2024)
-[@eurostat2026density]. Austria is neutral and outside NATO [@wikipedia2026neutral], and its
+and Saalfelden. The district has 34.1 people per square kilometre (2026), but only 15 percent of it
+is fit for farms, homes and roads, which puts 228 people on each square kilometre of that
+[@statistikat2026bevbezirke] [@statistikat2026dsr]. Austria is neutral and outside NATO
+[@wikipedia2026neutral], and its
 healthcare quality score was 93.9 in 2016 [@gbd2018haq].
 
 Land is the most expensive in this study: grassland EUR 59,100 and arable land EUR 90,900 per hectare
@@ -697,8 +704,9 @@ Rauris valley.
 
 Below the Serra da Estrela, the Cova da Beira around Covilha and Fundao is an irrigated orchard
 valley, and the mountain valleys above it (Manteigas in the Zezere glacial valley, the Gouveia
-uplands) have streams, terraces and many abandoned stone hamlets. Beiras e Serra da Estrela has 33.3
-people per square kilometre (2022) [@eurostat2026density], and the mountain parishes far fewer.
+uplands) have streams, terraces and many abandoned stone hamlets. The five municipalities have 54.5
+people per square kilometre (2025), from Covilha's 91.9 to Manteigas's 24.2
+[@ine2026pop0012918] [@ine2026area0011866].
 
 Portugal is the easiest legal door in Europe for ordinary Americans: the D7 at EUR 920 a month and
 EUR 11,040 in savings [@portugalist2026d7], and foreigners hold the civil and property rights of

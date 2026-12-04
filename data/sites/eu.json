@@ -4,13 +4,14 @@
     "admin_area": "Akureyri, Eyjafjardarsveit and Horgarsveit municipalities, Northeast Region",
     "towns": "Akureyri, Dalvik, Hrafnagil",
     "pop_density": {
-      "value": 1.4,
+      "value": 8.0,
       "unit": "people/km2",
-      "note": "Iceland outside the capital region (NUTS3 IS002); the Eyjafjordur farm valleys are denser near Akureyri",
+      "note": "Akureyri, Eyjafjardarsveit and Horgarsveit together: 22,427 people on 1 January 2026 over 2,805 km2 (total area, lakes and glaciers included). Akureyri town holds 20,284 of them on 136 km2; the farm municipalities have 0.7 (Eyjafjardarsveit) and 1.0 (Horgarsveit) per km2.",
       "sources": [
-        "eurostat2026density"
+        "hagstofa2026man02005",
+        "natt2026is50vmork"
       ],
-      "date": "2024"
+      "date": "2026"
     },
     "hospital": {
       "value": 5,
@@ -200,9 +201,9 @@
     "admin_area": "Sogndal, Luster, Aurland and Vik municipalities, Vestland county",
     "towns": "Sogndal, Leikanger, Gaupne, Laerdal",
     "pop_density": {
-      "value": 21,
+      "value": 3.7,
       "unit": "people/km2",
-      "note": "Vestland county as a whole, per km2 of land on 1 January 2026, which Bergen raises; the inner Sogn municipalities are far emptier: Sogndal 10, Ardal 6, Laerdal 2, Luster 2 and Aurland 1.",
+      "note": "Sogndal, Luster, Aurland and Vik together: 22,428 people on 1 January 2026 over 5,997 km2 of land; Sogndal 10, Vik 3, Luster 2 and Aurland 1 per km2. Vestland county as a whole has 21, raised by Bergen.",
       "sources": [
         "ssb2026t11342"
       ],
@@ -400,13 +401,13 @@
     "admin_area": "Steinkjer, Snasa, Inderoy, Verdal and Levanger municipalities, Trondelag county",
     "towns": "Steinkjer, Levanger, Verdal, Snasa",
     "pop_density": {
-      "value": 12.3,
+      "value": 10.7,
       "unit": "people/km2",
-      "note": "Trondelag county as a whole (NUTS3 NO060)",
+      "note": "Steinkjer, Snasa, Inderoy, Verdal and Levanger together: 69,456 people on 1 January 2026 over 6,519 km2 of land; Levanger 34, Inderoy 20, Steinkjer 12, Verdal 10 and Snasa 1 per km2.",
       "sources": [
-        "eurostat2026density"
+        "ssb2026t11342"
       ],
-      "date": "2024"
+      "date": "2026"
     },
     "hospital": {
       "value": 45,
@@ -594,13 +595,13 @@
     "admin_area": "Ostersund, Krokom, Are and Berg municipalities, Jamtland county",
     "towns": "Ostersund, Krokom, Are, Svenstavik",
     "pop_density": {
-      "value": 2.7,
+      "value": 4.7,
       "unit": "people/km2",
-      "note": "Jamtland county (NUTS3 SE322)",
+      "note": "Ostersund, Krokom, Are and Berg together: 100,613 people at the end of 2025 over 21,386 km2 of land; Ostersund 29.3, Krokom 2.6, Are 1.8 and Berg 1.2 per km2.",
       "sources": [
-        "eurostat2026density"
+        "scb2026befarealtathetkon"
       ],
-      "date": "2024"
+      "date": "2025"
     },
     "hospital": {
       "value": 3,
@@ -786,13 +787,13 @@
     "admin_area": "Kuopio, Siilinjarvi and Tuusniemi municipalities, North Savo (Pohjois-Savo)",
     "towns": "Kuopio, Siilinjarvi, Nilsia",
     "pop_density": {
-      "value": 14.5,
+      "value": 35.9,
       "unit": "people/km2",
-      "note": "North Savo region (NUTS3 FI1D2)",
+      "note": "Kuopio, Siilinjarvi and Tuusniemi together: 150,190 people at the end of 2025 over 4,186 km2 of land, most of them in Kuopio; Kuopio 39.0, Siilinjarvi 53.2 and Tuusniemi 4.2 per km2.",
       "sources": [
-        "eurostat2026density"
+        "statfin2026vaesto"
       ],
-      "date": "2022"
+      "date": "2025"
     },
     "hospital": {
       "value": 3,
@@ -972,13 +973,14 @@
     "admin_area": "Sutherland, Highland Council area",
     "towns": "Lairg, Bonar Bridge, Golspie, Dornoch",
     "pop_density": {
-      "value": 7.4,
+      "value": 2.2,
       "unit": "people/km2",
-      "note": "Caithness and Sutherland and Ross and Cromarty (NUTS3 UKM61); Sutherland itself is much emptier",
+      "note": "The two Sutherland council wards together: North, West and Central Sutherland, 5,608 people at mid-2024 on 4,710 km2 of land (1.2 per km2), and East Sutherland and Edderton, 7,910 on 1,329 km2 (6.0). The wards are built from 2011 data zones, so their bounds are approximate.",
       "sources": [
-        "eurostat2026density"
+        "nrs2026wardestimates",
+        "sg2026landarea"
       ],
-      "date": "2018"
+      "date": "2024"
     },
     "hospital": {
       "value": 85,
@@ -1174,13 +1176,13 @@
     "admin_area": "Counties Mayo and Galway",
     "towns": "Castlebar, Westport, Ballinrobe, Tuam",
     "pop_density": {
-      "value": 37.2,
+      "value": 35.4,
       "unit": "people/km2",
-      "note": "West region (Galway, Mayo, Roscommon; NUTS3 IE042)",
+      "note": "Mayo, Galway County and Galway City together: 415,707 people in the April 2022 census over 11,739 km2, lakes included; Mayo 24.7 and Galway County 31.7 per km2, and Galway City 84,414 people on 51 km2. The two counties without the city have 28.3.",
       "sources": [
-        "eurostat2026density"
+        "cso2025cpni06"
       ],
-      "date": "2024"
+      "date": "2022"
     },
     "hospital": {
       "value": 28.9,
@@ -1621,13 +1623,14 @@
     "admin_area": "Viamala region (Thusis, Domleschg) and Surselva, canton of Graubunden",
     "towns": "Thusis, Chur, Ilanz, Andeer",
     "pop_density": {
-      "value": 29.0,
+      "value": 18.3,
       "unit": "people/km2",
-      "note": "Canton of Graubunden (NUTS3 CH056)",
+      "note": "The Surselva and Viamala regions together: 36,574 permanent residents at the end of 2025 over 2,001 km2 (land-use survey of 2013 to 2018); Surselva 16.0 and Viamala 23.3 per km2. About 39 percent of the area is rock, scree, glacier, water or sparse vegetation, so people live on the rest.",
       "sources": [
-        "eurostat2026density"
+        "bfs2026statpop",
+        "bfs2026arealstatistik"
       ],
-      "date": "2024"
+      "date": "2025"
     },
     "hospital": {
       "value": 10,
@@ -1817,13 +1820,14 @@
     "admin_area": "Pinzgau (Zell am See district), state of Salzburg",
     "towns": "Zell am See, Saalfelden, Mittersill, Bruck an der Grossglocknerstrasse",
     "pop_density": {
-      "value": 39.8,
+      "value": 34.1,
       "unit": "people/km2",
-      "note": "Pinzgau-Pongau (NUTS3 AT322)",
+      "note": "Zell am See district (Pinzgau): 89,967 people on 1 January 2026 over 2,641 km2. Only 394 km2, 15 percent, is permanent settlement area, the land fit for farming, homes and roads: 228 people per km2 of it.",
       "sources": [
-        "eurostat2026density"
+        "statistikat2026bevbezirke",
+        "statistikat2026dsr"
       ],
-      "date": "2024"
+      "date": "2026"
     },
     "hospital": {
       "value": 20,
@@ -2016,13 +2020,14 @@
     "admin_area": "Covilha, Fundao, Manteigas, Seia and Gouveia municipalities (Cova da Beira and Serra da Estrela), Centro region",
     "towns": "Covilha, Fundao, Manteigas, Belmonte, Guarda",
     "pop_density": {
-      "value": 33.3,
+      "value": 54.5,
       "unit": "people/km2",
-      "note": "Beiras e Serra da Estrela (NUTS3 PT16J); the mountain parishes are far emptier",
+      "note": "Covilha, Fundao, Manteigas, Seia and Gouveia together: 115,317 people (INE's estimate for 2025) over 2,114 km2, water included; Covilha 91.9, Seia 49.6, Gouveia 39.8, Fundao 39.6 and Manteigas 24.2 per km2.",
       "sources": [
-        "eurostat2026density"
+        "ine2026pop0012918",
+        "ine2026area0011866"
       ],
-      "date": "2022"
+      "date": "2025"
     },
     "hospital": {
       "value": 30,

@@ -132,6 +132,9 @@ not coastline) and the nearest coastal point.
 One object per region in the group, keyed by the `id` in `data/regions.csv`. Every scored field
 is an object `{ "score": 0-10, "note": "...", "sources": ["key"] }` where 10 is best for the
 village. Raw numbers are `{ "value": n, "unit": "...", "note": "...", "sources": [], "date": "" }`.
+`pop_density` is for the municipalities, counties or districts the record's `admin_area` names,
+together, or for the one of them its note says best stands for where a village would settle;
+never for a wider statistical region around them, such as a NUTS 3 region or a whole county.
 
 ```json
 {

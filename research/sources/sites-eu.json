@@ -1881,7 +1881,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-12-03",
-    "note": "Population on 31.12.2025: Kuopio 126,572."
+    "note": "Population on 31.12.2025 and land area (km2): Kuopio 126,572 on 3,241.89; Siilinjärvi 21,348 on 401.02; Tuusniemi 2,270 on 543.15."
   },
   {
     "key": "finavia2026kuopio",
@@ -3213,7 +3213,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-12-03",
-    "note": "Queried 2026-12-03 for 2025, permanent resident population: Chur 39,753; Ilanz/Glion 5,101; Thusis 3,453; Domleschg 2,233; Lumnezia 2,056; Andeer 912; Zillis-Reischen 440."
+    "note": "Queried 2026-12-03 for 2025, permanent resident population: Chur 39,753; Ilanz/Glion 5,101; Thusis 3,453; Domleschg 2,233; Lumnezia 2,056; Andeer 912; Zillis-Reischen 440. Regions: Surselva 21,977; Viamala 14,597."
   },
   {
     "key": "swisstopo2026alpscoords",
@@ -5057,10 +5057,130 @@
     "authors": "Statistics Norway",
     "publisher": "Statistics Norway",
     "date": "2026-02-27",
-    "url": "https://data.ssb.no/api/v0/en/table/11342",
+    "url": "https://www.ssb.no/en/statbank/table/11342",
     "doi": null,
     "type": "dataset",
     "accessed": "2026-12-03",
-    "note": "Queried for 2026 (population on 1 January, land area, population per km2 of land). Vestland county: 658,342 people on 31,967 km2 of land, 21 per km2. Sogndal 10, Ardal 6, Laerdal 2, Luster 2, Aurland 1."
+    "note": "Queried for 2026 (population on 1 January, land area excluding fresh water, population per km2 of land). Vestland county: 658,342 people on 31,967 km2 of land, 21 per km2. Inner Sogn: Sogndal 12,552 on 1,229 km2, Luster 5,478 on 2,597, Aurland 1,866 on 1,376, Vik 2,532 on 795; Ardal 6 and Laerdal 2 per km2. Trondelag: Steinkjer 24,007 on 1,937, Snasa 2,141 on 2,146, Inderoy 7,066 on 351, Verdal 15,435 on 1,475, Levanger 20,807 on 610."
+  },
+  {
+    "key": "natt2026is50vmork",
+    "title": "IS 50V Mörk: Sveitarfélög (area of each municipality in km2)",
+    "authors": "Náttúrufræðistofnun",
+    "publisher": "Náttúrufræðistofnun (the former National Land Survey of Iceland's mapping)",
+    "date": "2026-10-13",
+    "url": "https://gatt.lmi.is/geonetwork/srv/eng/catalog.search#/metadata/A1919501-BA1F-4AEE-ABB8-00A3217258AA",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Published total area per municipality, lakes and glaciers included: Akureyrarbær 136 km2, Eyjafjarðarsveit 1,775, Hörgársveit 894."
+  },
+  {
+    "key": "scb2026befarealtathetkon",
+    "title": "Population density per sq. km, population and land area by region and sex, 1991 to 2025 (BefArealTathetKon)",
+    "authors": "Statistics Sweden",
+    "publisher": "Statistics Sweden",
+    "date": "2026-02-24",
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BE__BE0101__BE0101C/BefArealTathetKon/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "2025: population on 31 December 2025, land area on 1 January 2026 (km2): Östersund 64,963 on 2,220.33; Krokom 15,795 on 6,188.44; Åre 12,770 on 7,236.33; Berg 7,085 on 5,741.39. From 2025 each value carries a small random perturbation for confidentiality."
+  },
+  {
+    "key": "nrs2026wardestimates",
+    "title": "Population estimates of special areas by single year of age: mid-2022 to mid-2024 (2011 data zone based)",
+    "authors": "National Records of Scotland",
+    "publisher": "National Records of Scotland",
+    "date": "2026-02-24",
+    "url": "https://www.nrscotland.gov.uk/publications/other-geographies-mid-2022-to-mid-2024-2011-data-zones/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Electoral Ward 2022 estimates, persons, mid-2024: North, West and Central Sutherland 5,608; East Sutherland and Edderton 7,910."
+  },
+  {
+    "key": "sg2026landarea",
+    "title": "Land Area (based on 2011 Data Zones)",
+    "authors": "Scottish Government",
+    "publisher": "Scottish Government (statistics.gov.scot)",
+    "date": "2026-09-09",
+    "url": "https://data.gov.scot/dataset/land_area__based_on_2011_data_zones_",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Land to mean high water, inland water excluded, by electoral ward (hectares): North, West and Central Sutherland 470,980; East Sutherland and Edderton 132,883."
+  },
+  {
+    "key": "cso2025cpni06",
+    "title": "Population Density: Ireland and Northern Ireland (CPNI06)",
+    "authors": "Central Statistics Office",
+    "publisher": "Central Statistics Office",
+    "date": "2025-07-03",
+    "url": "https://data.cso.ie/table/CPNI06",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Census 2022 population and area (water bodies included): Mayo County Council 137,970 on 5,587.5 km2 (24.7 per km2); Galway County Council 193,323 on 6,100.4 (31.7); Galway City Council 84,414 on 50.7."
+  },
+  {
+    "key": "bfs2026arealstatistik",
+    "title": "Arealstatistik: Standardnomenklatur, in Hektar (DF_AREA_NOAS)",
+    "authors": "Bundesamt für Statistik",
+    "publisher": "Federal Statistical Office (BFS)",
+    "date": "2026-08-31",
+    "url": "https://stats.swiss/vis?lc=de&df[ds]=disseminate&df[id]=DF_AREA_NOAS&df[ag]=CH1.AREA&df[vs]=1.1.0",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Survey of 2013 to 2018, hectares: Surselva 137,341 and Viamala 62,764 in all; of the two together, 78,569 unproductive (rock, scree, glacier, water, sparse vegetation) and 3,656 settlement."
+  },
+  {
+    "key": "statistikat2026bevbezirke",
+    "title": "Bevölkerung der Gemeinden am 01.01.2026 (RegGliederungEW)",
+    "authors": "Statistik Austria",
+    "publisher": "Statistik Austria",
+    "date": "2026",
+    "url": "https://www.statistik.at/fileadmin/pages/453/RegGliederungEW.ods",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Political district Zell am See (506): 89,967 people on 1 January 2026."
+  },
+  {
+    "key": "statistikat2026dsr",
+    "title": "Dauersiedlungsraum, Abgrenzung 2021, Gebietsstand 01.01.2026 (RegGliederungDSLR)",
+    "authors": "Statistik Austria",
+    "publisher": "Statistik Austria",
+    "date": "2026-06-22",
+    "url": "https://www.statistik.at/fileadmin/pages/453/RegGliederungDSLR.ods",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Political district Zell am See (506): area 2,641.25 km2, of which 394.44 km2 (14.93 percent) is permanent settlement area, the space available for farming, settlement and roads."
+  },
+  {
+    "key": "ine2026pop0012918",
+    "title": "Resident population by place of residence (NUTS 2024), sex and age group; annual (indicator 0012918)",
+    "authors": "Instituto Nacional de Estatística",
+    "publisher": "Instituto Nacional de Estatística",
+    "date": "2026-06-22",
+    "url": "https://www.ine.pt/xurl/indx/0012918",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "2025 estimate: Covilhã 51,045; Fundão 27,754; Seia 21,597; Gouveia 11,963; Manteigas 2,958."
+  },
+  {
+    "key": "ine2026area0011866",
+    "title": "Area of territorial units by place (NUTS 2024); annual (indicator 0011866)",
+    "authors": "Instituto Nacional de Estatística; Direção-Geral do Território",
+    "publisher": "Instituto Nacional de Estatística",
+    "date": "2026-07-31",
+    "url": "https://www.ine.pt/xurl/indx/0011866",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "2025, total area including fresh water, km2: Covilhã 555.60; Fundão 700.20; Seia 435.69; Gouveia 300.61; Manteigas 121.98."
   }
 ]

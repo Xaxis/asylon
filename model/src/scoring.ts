@@ -48,7 +48,7 @@ export const CRITERIA: Criterion[] = [
     label: "Low surrounding population",
     axis: "resilience",
     basis: "both",
-    rule: "Everyone living within 200 km, from the GHS-POP 1 km population grid for 2025, on a log scale (10 at 20,000 or fewer, 0 at 20 million or more, the size of the largest metropolitan regions), averaged with local population density on a log scale (10 at 2 per km2 or fewer, 0 at 200 or more).",
+    rule: "Everyone living within 200 km, from the GHS-POP 1 km population grid for 2025, on a log scale (10 at 20,000 or fewer, 0 at 20 million or more, the size of the largest metropolitan regions), averaged with local population density (of the municipalities, counties or districts the region's research names, never a wider statistical region) on a log scale (10 at 2 per km2 or fewer, 0 at 200 or more).",
   },
   {
     id: "seismic",
