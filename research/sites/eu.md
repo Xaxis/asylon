@@ -144,8 +144,14 @@ same: land follows people who live there and farm it.
   not an Irish citizen or a resident of seven years could buy farmland [@isb1965landact]; the Land Act
   2005 repealed that section [@isb2005landact]. Investment screening reaches only deals of EUR 2
   million or more that touch security matters [@isb2023screening].
-- **Portugal.** No restriction on foreign buyers was found, but the statutes were not opened this
-  session, so this is a judgment to confirm.
+- **Portugal.** The Constitution gives foreigners in Portugal the rights of citizens, political
+  rights and a few others aside, and guarantees everyone private property [@dre2005crp]. The Civil
+  Code treats foreigners as nationals in civil rights, but not in a right that the foreigner's own
+  state denies to Portuguese in like circumstances [@dre2026codigocivil]; how that reciprocity rule
+  applies to land was not researched. The only screening found lets the government oppose non-EU
+  control of strategic defence, energy, transport and communications assets, and rural land is not
+  named [@dre2014dl138]. Since October 2023 buying property no longer earns a residence permit
+  [@dre2024lei56]. No rule on purchases near the border was found.
 
 ### 1.3 Building a village on one holding
 
@@ -663,7 +669,8 @@ uplands) have streams, terraces and many abandoned stone hamlets. Beiras e Serra
 people per square kilometre (2022) [@eurostat2026density], and the mountain parishes far fewer.
 
 Portugal is the easiest legal door in Europe for ordinary Americans: the D7 at EUR 920 a month and
-EUR 11,040 in savings [@portugalist2026d7], and no foreign-buyer restriction found. Eurostat gives only
+EUR 11,040 in savings [@portugalist2026d7], and foreigners hold the civil and property rights of
+citizens [@dre2005crp] [@dre2026codigocivil]. Eurostat gives only
 national land prices, EUR 36,067 per hectare for grassland and EUR 76,556 for arable land in 2024
 [@eurostat2026landprices], which overstate interior mountain land; the data file leaves the regional
 price null rather than mislead.
@@ -684,7 +691,14 @@ Fire is the reason this region is not the first choice. The Pedrogao Grande fire
 66 people [@wikipedia2017pedrogao]. In August 2025 the Piodao and Arganil fire burned 64,721 hectares,
 the Sabugal fire 27,387 hectares and a Covilha fire 1,022 hectares, and over 200,000 hectares, 2.3
 percent of the country, had burned by 17 August [@wikipedia2025ptfires]. The Mediterranean is among
-the regions where drought is projected to increase [@ipcc2021spm]. A village here is viable only on
+the regions where drought is projected to increase [@ipcc2021spm], and droughts already recur: by
+area the one of 2005 was the worst in 60 years [@ipma2006clima2005], and at the end of August 2022,
+with soils in the Guarda district at wilting point [@ipma2022verao], the Serra's irrigated meadows
+were mostly dry while farms in the Cova da Beira irrigation scheme kept irrigating without
+restriction [@gpp2022seca], on water from the Sabugal dam [@dgadr2024covadabeira]. Fire also brings
+floods: after the August 2022 fire, flash floods hit Sameiro and Vale de Amoreira in Manteigas
+[@icnf2023reepnse], and in November 2025 APA proposed the Zezere floor below Manteigas town as an
+area of significant flood risk [@apa2025aprirh5a]. A village here is viable only on
 irrigated valley-floor land with cleared, grazed surroundings, stone buildings, defensible space and
 its own water reserves, and even then evacuation plans are part of daily life.
 
@@ -794,7 +808,10 @@ there.
   or Galway would treat a cluster of homes on one holding.
 - **Portugal:** regional land prices for the Centro interior; which RAN, REN and fire-hazard zones
   cover a given parcel, and whether Covilha's 2026 plan revision has been approved; confirmation of the D7 figures on the official visa
-  site; the nationality period now in force.
+  site; the nationality period now in force; whether the Civil Code's reciprocity rule has ever been
+  applied to a purchase of land; whether snow closes the EN 232 to Manteigas; a direct measure of how
+  newcomers are welcomed, for which only census figures were found; how often the police grant a
+  self-defence licence; and military signals intelligence.
 - **Iceland and the Faroes:** land prices, building and hydro rules; Faroese density and tax.
 - **All regions:** a firearms or privacy entry that cites no source is legal context and judgment,
   not researched in depth (the data check lists every score that still cites nothing); hospital

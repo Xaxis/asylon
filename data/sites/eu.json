@@ -1919,9 +1919,13 @@
       "date": null
     },
     "soil": {
-      "score": 4,
-      "note": "Thin granite and schist soils on terraces; valley floors and old irrigated terraces are better. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 5,
+      "note": "The national soil survey of the interior Centro, which covers Covilha, Fundao, Manteigas, Gouveia and Seia, found 0.7 percent of its 1.76 million ha highly suitable for farming, 5.8 percent moderately and 21.5 percent marginally; 59.5 percent is unsuitable, and on 10.9 percent rock covers 70 percent or more of the ground [@dgadr2004zicsolos]. The survey's profiles on the Cova da Beira floor fall in alluvial and river-terrace soil zones rated moderately suitable, limited by water in the soil [@dgadr2004zicsolos], and 12,500 ha there are under pressurised irrigation, 1,643 ha of them in the Covilha block and 2,021 in Fundao's [@dgadr2024covadabeira]. On the slopes of the Serra burned in 2022 the soils are thin and poorly developed [@icnf2023reepnse].",
+      "sources": [
+        "dgadr2004zicsolos",
+        "dgadr2024covadabeira",
+        "icnf2023reepnse"
+      ]
     },
     "wildfire": {
       "score": 1,
@@ -1932,9 +1936,15 @@
       ]
     },
     "flood_landslide": {
-      "score": 7,
-      "note": "Flash floods and post-fire erosion on steep slopes. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 6,
+      "note": "None of the 24 areas of significant flood risk in the 2022 to 2027 flood plans for the Tejo and the Vouga, Mondego and Lis basin districts is in Fundao, Covilha, Manteigas, Gouveia or Seia [@apa2023pgrirh5a] [@apa2023pgrirh4a]. In November 2025 APA proposed a new one on the Zezere valley floor from Manteigas town down to the Porsim stream, citing floods in 1909, 1945 and 1947 and in September 2022 [@apa2025aprirh5a]. That month the Covilha station broke its September record for daily rain [@ipma2023anual2022], and after the August 2022 fire, flash floods hit the Manteigas villages of Sameiro and Vale de Amoreira, at the mouths of two torrential Zezere tributaries, where buildings and undersized culverts obstructed the streams and their flood beds [@icnf2023reepnse]. Of the 27,340 ha that fire burned, 87 percent lay on slopes of 10 degrees or more, and rockfall barriers were proposed on the ER 338 between Manteigas and Piornos [@icnf2023reepnse]. A parcel on the Cova da Beira floor, above its streams, avoids most of this; the Manteigas valley and its roads do not. Landslide hazard maps were not read.",
+      "sources": [
+        "apa2023pgrirh5a",
+        "apa2023pgrirh4a",
+        "apa2025aprirh5a",
+        "ipma2023anual2022",
+        "icnf2023reepnse"
+      ]
     },
     "tsunami": {
       "score": 10,
@@ -1947,9 +1957,19 @@
     "seismic_note": "Low to moderate seismicity inland; the 1755 Lisbon earthquake source is offshore to the south-west. Qualitative only.",
     "volcanic_note": "No volcanoes.",
     "water": {
-      "score": 6,
-      "note": "The Serra is the headwater of the Mondego and Zezere with springs, but summers are dry and droughts recur. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 5,
+      "note": "Fundao gets 821.5 mm of rain a year, but only 31.9 mm of it from June to August (1991 to 2020; the sum is computed) [@ipma2024normalfundao]; the Serra station of Penhas Douradas, at 1,380 m, gets 1,565 mm [@ipma2024normalpenhas]. Droughts recur: by area, the drought at the end of September 2005 was the worst in 60 years [@ipma2006clima2005]; at the end of November 2017, 47 percent of the country was in severe drought and 50 percent in extreme drought [@ipma2018outono2017]; and at the end of August 2022 soils in the Guarda district were at wilting point, with extreme drought in the interior Centro [@ipma2022verao]. Fundao had then had 66 percent of its normal rain for the hydrological year, the Meimoa reservoir was 35 percent full and the Serra's irrigated meadows were mostly dry, while farms in the Cova da Beira irrigation scheme kept irrigating without restriction [@gpp2022seca], on water from the Sabugal dam in the Douro basin [@dgadr2024covadabeira]. The hard rock holds little groundwater: in igneous and metamorphic rock a well generally yields no more than about 1 litre a second [@apa2023pgrhrh5aparte2], and in the groundwater body under Covilha, Fundao, Manteigas and much of the Tejo basin water levels are falling and quantity is rated good but at risk [@apa2023pgrhrh5aficha].",
+      "sources": [
+        "ipma2024normalfundao",
+        "ipma2024normalpenhas",
+        "ipma2006clima2005",
+        "ipma2018outono2017",
+        "ipma2022verao",
+        "gpp2022seca",
+        "dgadr2024covadabeira",
+        "apa2023pgrhrh5aparte2",
+        "apa2023pgrhrh5aficha"
+      ]
     },
     "water_rights": {
       "score": 6,
@@ -2002,18 +2022,35 @@
     },
     "firearms": {
       "score": 3,
-      "note": "Licensed hunting firearms; legal context only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Self-defence is a ground the law names, but only for the B1 licence, which the national director of the police (PSP) may grant to an adult who shows a need for it for professional reasons or for personal or property defence, is judged fit, holds a medical certificate and passes a training course; a request may be refused when its reasons are not found relevant or adequate. Licences for hunting guns require a hunting card and a need to hunt, or professional reasons [@dre2019lei5armas]. How often the PSP accepts self-defence was not found. Legal context only.",
+      "sources": [
+        "dre2019lei5armas"
+      ]
     },
     "community": {
       "score": 5,
-      "note": "Ageing, depopulating mountain villages with communal land traditions; welcoming to newcomers who restore houses. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "No source measures how newcomers are welcomed, so this score rests on proxies and judgment. From 2011 to 2021 the population fell 15.2 percent in Manteigas, 13.0 in Gouveia, 10.3 in Covilha and 9.3 in Fundao, against 2.1 percent for Portugal, and in 2021 people aged 65 and over were 37.8 percent of Manteigas and 38.2 percent of Gouveia against 23.4 nationally; these changes and shares are computed from census counts [@ine2022censos0011609]. INE's ageing index, people of 65 and over per 100 under 15, was 514 in Manteigas, 418 in Gouveia, 322 in Fundao and 287 in Covilha, against 182 for Portugal [@ine2022censos0011610]. Foreign nationals were 1.3 to 3.3 percent of residents in these four municipalities, against 5.2 percent nationally [@ine2022censos0011647]. Farm skills persist: 17.8 percent of Folgosinho's employed residents and 6.8 percent of Fundao's work in the primary sector, against 2.9 percent nationally (computed from census counts) [@ine2022censos0011687]. Communal land (baldios) is held and run by local communities and cannot be appropriated by outsiders; its commoners are the citizens resident in the area, subject to local custom, anyone may ask to be listed, and a refusal can go to court [@dre2017lei75baldios]. Dispatches of 2025 and 2026 name the baldio communities of Santa Maria de Manteigas, Folgosinho and Cortes do Meio in Covilha as landholders [@dre2026desp10447] [@dre2025desp11253] [@dre2026desp3454].",
+      "sources": [
+        "ine2022censos0011609",
+        "ine2022censos0011610",
+        "ine2022censos0011647",
+        "ine2022censos0011687",
+        "dre2017lei75baldios",
+        "dre2026desp10447",
+        "dre2025desp11253",
+        "dre2026desp3454"
+      ]
     },
     "resupply": {
-      "score": 7,
-      "note": "Covilha and Guarda are towns within an hour; no nearby airport. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 9,
+      "note": "In the 2021 census the locality of Guarda had 25,833 people, Covilha 15,779, Fundao 7,467 and Seia 5,132 [@ine2023censos0011796]. On OSRM's free-flow estimates over OpenStreetMap, which are not official and leave out weather, Covilha is 25 minutes by road from the region point near Fundao and 40 from Manteigas, Guarda 38 minutes from Manteigas, and Seia 36 from Folgosinho; Lisbon airport is about 168 minutes from the region point and Porto's 191 [@osrm2026ptcentro]. Intercidades trains between Guarda and Lisbon stop at Covilha and Fundao [@cp2026covilha] [@cp2026fundao]. The main routes from Manteigas to Covilha and Guarda run by the EN 232, and a shorter one over the Serra by the ER 338 [@osrm2026ptcentro]; Infraestruturas de Portugal says that when the weather compromises safety, closing the roads up to the Serra's central massif may become unavoidable; it does not name them [@ip2026neveestrela]. Whether the EN 232 closes in snow was not found.",
+      "sources": [
+        "ine2023censos0011796",
+        "osrm2026ptcentro",
+        "cp2026covilha",
+        "cp2026fundao",
+        "ip2026neveestrela"
+      ]
     },
     "healthcare": {
       "score": 6,

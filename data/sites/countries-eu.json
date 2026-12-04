@@ -755,13 +755,25 @@
     },
     "foreign_land": {
       "score": 9,
-      "note": "No restriction on foreign buyers was found (judgment; not checked against statute this session). Rural construction rules, not ownership, are the limit.",
-      "sources": []
+      "note": "The Constitution gives foreigners in Portugal the rights and duties of citizens, except political rights and rights reserved to citizens, and guarantees everyone private property [@dre2005crp]. The Civil Code treats foreigners as nationals in civil rights unless a law says otherwise, but does not recognise a right that the foreigner's own state denies to Portuguese in like circumstances [@dre2026codigocivil]; how that reciprocity rule applies to land was not researched. The only screening found lets the government oppose non-EU control of strategic defence, energy, transport and communications assets, and rural land is not named [@dre2014dl138]. Since October 2023 buying property no longer earns a residence permit [@dre2024lei56]. No rule on purchases near the border was found. Rural construction rules, not ownership, are the limit.",
+      "sources": [
+        "dre2005crp",
+        "dre2026codigocivil",
+        "dre2014dl138",
+        "dre2024lei56"
+      ]
     },
     "privacy": {
       "score": 6,
-      "note": "GDPR applies (judgment, not researched this session).",
-      "sources": []
+      "note": "GDPR applies [@eurlex2016gdpr]. Intelligence officers may reach subscriber and device-location data only with prior authorisation from a panel of the Supreme Court's criminal sections, and real-time links to operators' databases are forbidden [@dre2017lo4sirp]. In 2019 the Constitutional Court struck down their access to traffic data, citing the constitutional bar on public authorities interfering in communications outside criminal proceedings, and upheld their access to subscriber and location data only for sabotage, espionage, terrorism, proliferation and highly organised crime [@tconst2019ac464]. It struck down general retention of traffic and location data in 2022 and a replacement bill in 2023 [@tconst2022ac268] [@tconst2023ac800]. As amended in February 2024, the retention law makes providers keep subscriber data and source IP addresses for a year, but traffic and location data only by order of a Supreme Court panel, and the person whose data are handed over is told within 10 days unless the prosecutor finds that notice would endanger the investigation [@dre2024lei32]. Military signals intelligence was not researched, so with a year of subscriber and IP retention the score is held at 6 (judgment).",
+      "sources": [
+        "eurlex2016gdpr",
+        "dre2017lo4sirp",
+        "tconst2019ac464",
+        "tconst2022ac268",
+        "tconst2023ac800",
+        "dre2024lei32"
+      ]
     },
     "healthcare_quality": {
       "value": 85.7,
