@@ -331,10 +331,25 @@ produces occasional damaging earthquakes. In a nuclear winter Iceland is the bes
 the Xia tables [@xia2022si]. Under an AMOC collapse it is among the worst, which its own government
 now treats as a security threat [@reuters2025icelandamoc].
 
+The valleys lie in a rain shadow: Akureyri's yearly precipitation averaged 573.9 mm in 1991 to 2020,
+and Torfur in inner Eyjafjardarsveit 367.9 mm in 1998 to 2013 [@vedur2026akureyri422]
+[@vedur2026torfur425], so water comes from springs and snowmelt, and Akureyri's main springs cannot
+meet its demand [@nordurorka2026vatn]. The water act gives every landholding the right to use its
+water, for power too [@althingi2026vatnalog], and a hydro plant of 100 kW or less needs no licence
+[@althingi2026raforkulog]. A 2026 draft survey by the Icelandic Met Office found none of the 43
+farms it examined in Eyjafjardarsveit in obvious avalanche danger, though landslides are possible at
+19 [@vedur2026ofanflodeyjafjardarsveit]; Horgardalur is more exposed [@vedur2016ofanflodoxnadal].
+About 7,000 years ago a rockslide into the fjord at Vikurholar probably raised a wave
+[@vedur2017flodbylgjur], but Eyjafjardarsveit barely touches the sea [@esveit2019adalskipulag].
+
 Legally it is nearly closed. There is no residence permit without an Icelandic job offer
 [@island2026workpermit], and land ownership follows domicile [@govis2026realproperty]. A US group
-could reach North Iceland only one recruited professional at a time. Taxes are high: a top combined
-rate of 46.29 percent and 22 percent on capital income [@pwc2026iceland]. Iceland is not covered by
+could reach North Iceland only one recruited professional at a time. Every building needs the
+building officer's permit and a licensed construction manager [@althingi2026mannvirki], and
+Eyjafjardarsveit's plan allows up to three house plots per farm without a detailed plan but puts new
+housing outside Hrafnagil only on residential areas already zoned [@esveit2019adalskipulag]. Taxes
+are high: a top combined rate of 46.29 percent and 22 percent on capital income
+[@pwc2026iceland]. Iceland is not covered by
 the WJP index; its political stability estimate for 2025 is the highest of the ten countries, 1.32
 [@worldbank2026wgi].
 
@@ -572,17 +587,34 @@ constraints to solve.
 
 ### 3.8 Faroe Islands, `fo-faroe`
 
-The Faroes are steep, treeless basalt islands with constant rain, tight-knit villages and an economy
-built on fish. Almost nothing grows in fields beyond grass and small potato plots; hydro and wind
-already feed the grid. The islands are self-governing within the Kingdom of Denmark and outside the
-EU [@faroegov2026permits].
+The Faroes are steep, treeless basalt islands with rain on most days, tight-knit villages and an
+economy built on fish. Almost nothing grows in fields beyond grass and small potato plots; hydro
+and wind already feed the grid. The islands are self-governing within the Kingdom of Denmark and
+outside the EU [@faroegov2026permits].
 
 They are closed in both directions that matter: non-Nordic citizens need a work and residence permit
 [@faroegov2026permits], and foreign buyers need government permission unless they have lived five
 years in the Kingdom [@kvf2021propertyties]. The Faroes are not covered by the WJP index, WGI, IPRI
-or the Xia tables, and the Faroese statistics and immigration sites could not be reached from this
-machine, so confidence in this entry is low. Their position in the North Atlantic puts them at the
+or the Xia tables, and the Faroese immigration site could not be reached from this machine, so
+confidence in this entry is low. Their position in the North Atlantic puts them at the
 centre of the AMOC tail risk [@vanwesten2024amoc] [@drijfhout2025amoc].
+
+Only 3 ha of the islands grow annual crops, and 5 to 6 percent of the land is cultivated, mostly for
+hay [@dce2022sr518]. Rain falls on 245 to 273 days a year at Sandur and Torshavn [@dmi1998tr9814],
+but dry spells come: in 2019 Vaga and Kvivik municipalities ran short of water [@kvf2019vatntrot],
+and November 2023 was the driest since 1875 [@vedur2026nov]. Slides are the main natural hazard:
+the islands are highly susceptible to them [@dahl2010faroelandslides], slides closed roads in 2021,
+2022, 2024 and 2026 [@kvf2021hulkavegur] [@kvf2022elduvik] [@kvf2024kollafjordur]
+[@kvf2026fuglafjordur], and a 2024 summary by Faroese agencies recommended a preparedness plan for
+them [@us2024vedurlagsdagur]. Groundwater is public
+property, used even in one's own household only under licence [@logir2023grundvatn], and a hydro
+plant above 11 kW needs a licence weighed against SEV's right to the water power
+[@logir2024elveiting]. Inside a building bylaw area nothing may be built or subdivided except as the
+bylaw allows [@logir2025byarskipanir], and the bylaw for Kirkjubour and Velbastadur allows one house
+per farm tenancy in its farmhouse zone [@torshavn1987byggisamtykt]. The National Hospital in
+Torshavn has an emergency department and operating theatres [@sjukrahus2026deildir]; the Eysturoy
+tunnel puts Runavik and Strendur 16 minutes from Torshavn [@tunnil2026eysturoy], and the bus from
+Sandur takes under an hour [@ssl2026route650].
 
 **Search areas:** southern Streymoy, Eysturoy, Sandoy.
 
@@ -812,7 +844,14 @@ there.
   applied to a purchase of land; whether snow closes the EN 232 to Manteigas; a direct measure of how
   newcomers are welcomed, for which only census figures were found; how often the police grant a
   self-defence licence; and military signals intelligence.
-- **Iceland and the Faroes:** land prices, building and hydro rules; Faroese density and tax.
-- **All regions:** a firearms or privacy entry that cites no source is legal context and judgment,
-  not researched in depth (the data check lists every score that still cites nothing); hospital
-  distances are estimates, and one hospital (Torshavn) was not verified from an opened source.
+- **Iceland and the Faroes:** land prices; Iceland's building regulation (only the act was read),
+  soil surveys, drive times and winter road closures; the final Met Office hazard survey for
+  Eyjafjardarsveit (only a 2026 draft was read) and the plan's printed pages 68 to 69, missing from
+  the scan; Faroese population density, wealth and property tax; an official Faroese landslide
+  hazard map, fire records, a Faroese Storegga run-up height and the Storegga papers themselves
+  (only abstracts were read); the 2023 Torshavn rainfall, on which Hagstova's table and a talk
+  drawing on the Met Office archive disagree; whether EU decision 2010/146 still covers the Faroes'
+  2020 data protection act; and what the Danish military intelligence act says and whether it
+  reaches the Faroes.
+- **All regions:** every score now cites a source, and the data check fails on one that does not;
+  firearms entries are legal context only, and hospital distances are estimates.

@@ -56,9 +56,14 @@
       ]
     },
     "privacy": {
-      "score": 7,
-      "note": "GDPR applies through the EEA. Small state, no foreign-intelligence service of note. Not researched in depth this session (judgment).",
-      "sources": []
+      "score": 6,
+      "note": "The GDPR has the force of law in Iceland through the EEA Agreement [@eurlex2016gdpr], under a data protection act that excludes the state's processing for preventing, investigating and prosecuting crime and applies to security and defence processing only in part until a special law is passed [@althingi2026personuvernd]. Telecom providers must keep a minimum record of users' traffic for six months, enough to tell who used a number, IP address or user name, every connection, its date, the other party and the volume of data [@althingi2026fjarskiptalog]. Since 2024 the police may watch the movements in public of a person tied to organised crime, or who may endanger the security of the state or the public, on the police chief's decision confirmed by a steering group within three days and renewed every four weeks; a court confirms it only after four months [@althingi2026logreglulog]. No Icelandic signals intelligence law was found.",
+      "sources": [
+        "eurlex2016gdpr",
+        "althingi2026personuvernd",
+        "althingi2026fjarskiptalog",
+        "althingi2026logreglulog"
+      ]
     },
     "healthcare_quality": {
       "value": 97.1,
@@ -528,9 +533,15 @@
       ]
     },
     "privacy": {
-      "score": 6,
-      "note": "Own data protection law; small jurisdiction (judgment, not researched this session).",
-      "sources": []
+      "score": 5,
+      "note": "The Faroes' own data protection act, in force since 1 January 2021, covers private controllers and public bodies under the home-rule authorities, and its supervisory authority is independent [@logir2024datuvernd]. In 2010 the EU found the Faroes adequate for data sent to recipients under the earlier Faroese act [@eurlex2010faroeadequacy], which the 2020 act replaced; whether that decision now covers the 2020 act was not established. Under the Danish-made Administration of Justice Act for the Faroes, telecom providers must record and keep traffic data for a year for criminal investigations [@logir2025retsplejelov], and an order in force from 1 September 2027 requires them to record internet access data, such as user identity, IP address and subscriber, and keep it for a year [@logir2026logning]. The act on the Danish security and intelligence service, PET, is in force for the Faroes and lets it collect information that may matter for its work [@logir2020pet]. What the Danish military intelligence act says, and whether it reaches the Faroes, was not established.",
+      "sources": [
+        "logir2024datuvernd",
+        "eurlex2010faroeadequacy",
+        "logir2025retsplejelov",
+        "logir2026logning",
+        "logir2020pet"
+      ]
     },
     "healthcare_quality": {
       "value": null,

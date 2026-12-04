@@ -202,11 +202,7 @@ const regionIds = new Set(
     .map((line) => line.split(",")[0])
     .filter(Boolean),
 );
-// Every researched score or value should cite a source. Some older ones are judgments that cite
-// nothing; this many may remain, and the number may only fall. Lower it when a judgment gets its
-// source; a new score that cites nothing fails.
-const UNSOURCED_CEILING = 29;
-const unsourced: string[] = [];
+// Every researched score or value cites a source: a judgment with none fails, by name.
 function scores(where: string, node: Record<string, unknown>) {
   for (const [k, v] of Object.entries(node)) {
     if (v && typeof v === "object" && !Array.isArray(v) && "score" in v) {
@@ -218,7 +214,7 @@ function scores(where: string, node: Record<string, unknown>) {
       const c = v as { score?: unknown; value?: unknown; sources?: unknown };
       const numeric = typeof c.score === "number" || typeof c.value === "number";
       if (numeric && !(Array.isArray(c.sources) && c.sources.length))
-        unsourced.push(`${where} ${k}`);
+        fail(where, `${k} cites no source: give it the source its score or value rests on`);
     }
   }
 }
@@ -234,17 +230,6 @@ for (const file of walk(join(ROOT, "data/sites"), ".json")) {
     scores(where, r);
   }
 }
-if (process.env.UNSOURCED) for (const u of unsourced) console.log(`cites nothing: ${u}`);
-if (unsourced.length > UNSOURCED_CEILING)
-  fail(
-    "data/sites",
-    `${unsourced.length} scores cite nothing, more than the ${UNSOURCED_CEILING} allowed: give the new one its source (UNSOURCED=1 pnpm check:data lists them)`,
-  );
-else if (unsourced.length < UNSOURCED_CEILING)
-  fail(
-    "scripts/check-data.ts",
-    `only ${unsourced.length} scores cite nothing now: lower UNSOURCED_CEILING from ${UNSOURCED_CEILING} to ${unsourced.length}`,
-  );
 
 // Model inputs ------------------------------------------------------------------------------------
 
@@ -1149,6 +1134,6 @@ if (existsSync(proposalsFile)) {
 const unused = [...sources.keys()].filter((k) => !cited.has(k));
 for (const p of problems) console.error(`check:data: ${p}`);
 console.log(
-  `check:data: ${sources.size} sources (${unused.length} listed but not cited), ${ids.size} threats, ${inputIds.size} inputs, ${dataFiles.length} data files; ${unsourced.length} scores cite nothing; ${problems.length} problems`,
+  `check:data: ${sources.size} sources (${unused.length} listed but not cited), ${ids.size} threats, ${inputIds.size} inputs, ${dataFiles.length} data files; ${problems.length} problems`,
 );
 process.exit(problems.length ? 1 : 0);

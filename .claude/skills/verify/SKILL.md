@@ -21,7 +21,7 @@ description: Verify Asylon (Next.js 16 site with public pages, an OTP members po
 | Check | Command | Proves | Baseline |
 |---|---|---|---|
 | text | `pnpm check:text` | no em or en dashes in any text, code or data | passes, 1s |
-| data | `pnpm check:data` | every data file matches `data/SCHEMA.md`; every cited key exists; the latest charter names the criteria `site/lib/stages.ts` names, in order; the count of region scores that cite nothing equals `UNSOURCED_CEILING` in `scripts/check-data.ts` (more fails: cite the new one; fewer fails: lower the ceiling; `UNSOURCED=1 pnpm check:data` lists them) | passes, 1s (174 sources listed but not cited and 29 scores citing nothing on 2026-12-03) |
+| data | `pnpm check:data` | every data file matches `data/SCHEMA.md`; every cited key exists; the latest charter names the criteria `site/lib/stages.ts` names, in order; every region and country score, and every hospital distance, cites a source (one that cites none fails by name) | passes, 1s (174 sources listed but not cited on 2026-12-03) |
 | lint | `pnpm lint` | Biome lint and formatting across the repo | passes, 2s |
 | typecheck | `pnpm typecheck` | types in `model/` (with `scripts/`) and `site/` | passes, 4s |
 | test | `pnpm test` | model tests (scoring, site choice, capacity, the Schulze count, Merkle receipts, OpenTimestamps) and site tests (stage criteria, BIP-322 vectors, the path to join, which version a member is told to sign, the cron heartbeat, the portal's signed events to Overlook, orangecheck, no session-level SET through the pooler, every kind of page's breadcrumb trail, the vote's shortlist, ballots, quorum and pick, which version of a decision the region in force's country is shown) | 125 and 162 pass on 2026-12-02, a few seconds |

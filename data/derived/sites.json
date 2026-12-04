@@ -5395,7 +5395,7 @@
         15,
         23,
         12,
-        21
+        20
       ],
       "scores": {
         "nuclear_distance": 4,
@@ -10925,7 +10925,7 @@
         26,
         43,
         17,
-        41
+        40
       ],
       "scores": {
         "nuclear_distance": 5.64,
@@ -11205,7 +11205,7 @@
         30,
         41,
         31,
-        42
+        41
       ],
       "scores": {
         "nuclear_distance": 2.03,
@@ -14229,9 +14229,9 @@
       "lon": -18.09,
       "why_considered": "Island, geothermal and hydro, ranked among the best refuge countries",
       "rank": 50,
-      "resilience": 6.92,
+      "resilience": 6.79,
       "feasibility": 2,
-      "overall": 3.72,
+      "overall": 3.68,
       "gated": "residency",
       "variant_ranks": [
         50,
@@ -14243,7 +14243,7 @@
         50,
         50,
         51,
-        20
+        21
       ],
       "scores": {
         "nuclear_distance": 6.9,
@@ -14254,25 +14254,25 @@
         "volcanic": 0,
         "tsunami": 8,
         "flood_landslide": 6,
-        "wildfire": 9,
+        "wildfire": 8,
         "geomagnetic": 0.16,
         "climate_2075": 6,
         "nuclear_winter_food": 3.55,
-        "water": 9.5,
+        "water": 9,
         "growing": 2,
         "hydro": 9.56,
         "solar": 0.31,
         "rule_of_law": 7.44,
         "political_stability": 9.1,
-        "privacy": 7,
+        "privacy": 6,
         "island": 10,
         "residency": 1,
         "foreign_land": 4,
         "land_cost": 5.49,
-        "building": 5,
+        "building": 4,
         "density_legal": 4,
-        "water_rights": 7,
-        "hydro_permit": 6,
+        "water_rights": 8,
+        "hydro_permit": 7,
         "property_rights": 7.83,
         "tax": 4,
         "community": 7,
@@ -14305,13 +14305,13 @@
         "land_cost_usd_acre": null,
         "researched": {
           "soil": 4,
-          "wildfire": 9,
+          "wildfire": 8,
           "flood_landslide": 6,
           "tsunami": 8,
-          "water": 9,
-          "water_rights": 7,
-          "hydro_permit": 6,
-          "building": 5,
+          "water": 8,
+          "water_rights": 8,
+          "hydro_permit": 7,
+          "building": 4,
           "density_legal": 4,
           "tax": 4,
           "firearms": 3,
@@ -14325,7 +14325,7 @@
         "ipri_property_rights": 7.523,
         "nuclear_winter_food_pct": -64.5,
         "country_scores": {
-          "privacy": 7,
+          "privacy": 6,
           "residency": 1,
           "foreign_land": 4
         },
@@ -14506,9 +14506,9 @@
       "lon": -6.77,
       "why_considered": "Remote island community, wind and hydro",
       "rank": 51,
-      "resilience": 6.59,
+      "resilience": 6.49,
       "feasibility": 2,
-      "overall": 3.63,
+      "overall": 3.6,
       "gated": "residency",
       "variant_ranks": [
         51,
@@ -14520,7 +14520,7 @@
         51,
         51,
         50,
-        40
+        42
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -14535,13 +14535,13 @@
         "geomagnetic": 2.24,
         "climate_2075": 5,
         "nuclear_winter_food": 0.5,
-        "water": 9.41,
+        "water": 8.91,
         "growing": 2.11,
         "hydro": 6.86,
         "solar": 0,
         "rule_of_law": 7.44,
         "political_stability": 6.48,
-        "privacy": 6,
+        "privacy": 5,
         "island": 10,
         "residency": 1,
         "foreign_land": 3,
@@ -14551,10 +14551,10 @@
         "water_rights": 5,
         "hydro_permit": 5,
         "property_rights": 7.89,
-        "tax": 4,
-        "community": 8,
+        "tax": 3,
+        "community": 7,
         "healthcare": 8,
-        "resupply": 7,
+        "resupply": 9,
         "firearms": 3
       },
       "filled": [
@@ -14588,15 +14588,15 @@
           "wildfire": 10,
           "flood_landslide": 5,
           "tsunami": 7,
-          "water": 9,
+          "water": 8,
           "water_rights": 5,
           "hydro_permit": 5,
           "building": 5,
           "density_legal": 3,
-          "tax": 4,
+          "tax": 3,
           "firearms": 3,
-          "community": 8,
-          "resupply": 7,
+          "community": 7,
+          "resupply": 9,
           "healthcare": 8,
           "climate_2075": 5
         },
@@ -14605,7 +14605,7 @@
         "ipri_property_rights": null,
         "nuclear_winter_food_pct": null,
         "country_scores": {
-          "privacy": 6,
+          "privacy": 5,
           "residency": 1,
           "foreign_land": 3
         },

@@ -38,50 +38,80 @@
     },
     "soil": {
       "score": 4,
-      "note": "Thin volcanic soils on valley floors used mainly for hay and dairy; vegetables need greenhouses or built beds. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "In 2010 the farms of Nordurland eystra, the region around Eyjafjordur, grew 738.8 ha of cereals, 90.8 ha of potatoes and 13.8 ha of vegetables against about 20,100 ha of hayfields [@hagstofa2017lan1001]. Eyjafjardarsveit's plan defines good farmland by slopes under 12 percent and 20 to 25 cm of ploughable soil, and keeps housing off it [@esveit2019adalskipulag]. No soil survey was found, so the score rests on that pattern: hay land, with a little grain and potatoes.",
+      "sources": [
+        "hagstofa2017lan1001",
+        "esveit2019adalskipulag"
+      ]
     },
     "wildfire": {
-      "score": 9,
-      "note": "Largely treeless farmland and moor; grass fires occur but large wildfire is rare. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 8,
+      "note": "Iceland's civil protection found in its 2011 risk review that the danger of vegetation fires has grown, and that warmer weather, changes in farming and more forestry raise it; the Myrar fires of 2006 burned 73 km2 [@almannavarnir2026eldhaetta]. No fire record for Eyjafjordur itself was found.",
+      "sources": [
+        "almannavarnir2026eldhaetta"
+      ]
     },
     "flood_landslide": {
       "score": 6,
-      "note": "Snow avalanches and debris flows threaten steep fjord slopes and some access roads; valley floors away from gullies are safer. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "A 2026 draft survey by the Icelandic Met Office, not yet final, examined 43 of the nearly 200 farms and homes in Eyjafjardarsveit in detail: none is in obvious avalanche danger, but avalanches are possible in extreme conditions at 14, slush flows at 15 and landslides at 19, and 23 lie where the hazard is acceptable [@vedur2026ofanflodeyjafjardarsveit]. Horgardalur and Oxnadalur are more exposed: of the more than 70 homes and farms examined there in 2016, 4 face avalanches in an ordinary avalanche cycle and 25 in extreme conditions, 25 face slush flows and 21 landslides [@vedur2016ofanflodoxnadal]. Eyjafjardarsveit's plan says its old rockslides fell mostly soon after the Ice Age and pose no direct danger [@esveit2019adalskipulag].",
+      "sources": [
+        "vedur2026ofanflodeyjafjardarsveit",
+        "vedur2016ofanflodoxnadal",
+        "esveit2019adalskipulag"
+      ]
     },
     "tsunami": {
       "score": 8,
-      "note": "Fjord head far inside a long fjord; local earthquake or landslide waves are possible but rare. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "About 7,000 years ago a huge rockslide fell into Eyjafjordur at Vikurholar and probably raised a wave in the fjord; slides into the sea happen in Iceland once or twice per millennium. The 1934 Dalvik earthquake, magnitude 6.2, had its source about 1 km from Dalvik and left signs of a wave at Hrisey, and traces of the tsunami from a huge slide off western Norway over 8,000 years ago have been found on Iceland's coasts [@vedur2017flodbylgjur]. Tsunamis are rare off Iceland [@almannavarnir2026flodbylgjur], and Eyjafjardarsveit, which barely touches the sea and has sea defences, sees no sea-flood danger [@esveit2019adalskipulag]. The farm valleys lie inland; a parcel on the fjord shore does not.",
+      "sources": [
+        "vedur2017flodbylgjur",
+        "almannavarnir2026flodbylgjur",
+        "esveit2019adalskipulag"
+      ]
     },
     "seismic_note": "North Iceland sits beside the Tjornes Fracture Zone, an offshore transform zone that produces occasional damaging earthquakes along the coast; inland farms are less exposed. Qualitative only.",
     "volcanic_note": "Eyjafjordur lies outside the active volcanic zones, which run some tens of km to the east (Krafla, Askja). Ash fall from any Icelandic eruption depends on wind; lava is not a realistic threat to the valley.",
     "water": {
-      "score": 9,
-      "note": "Snowmelt rivers, springs and groundwater are plentiful year-round. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 8,
+      "note": "Eyjafjordur lies in a rain shadow. Akureyri's yearly precipitation averaged 573.9 mm in 1991 to 2020, with 372.9 mm in the driest year of that period, 1993, and 320.2 mm in the driest on record, 1965 [@vedur2026akureyri422]; Torfur in inner Eyjafjardarsveit averaged 367.9 mm in 1998 to 2013 [@vedur2026torfur425]. These figures were computed here from the yearly totals. Water comes from springs and snowmelt: Eyjafjardarsveit has many drinking-water sources, with small supplies for single farms and clusters and fairly copious springs at Bildsarskard, but the take at Grisararbotnar cannot be raised much [@esveit2019adalskipulag]. Akureyri's two main spring areas, by the Hlidarfjall ski area, cannot meet its demand, so the town also draws on Vaglir in Horgardalur [@nordurorka2026vatn].",
+      "sources": [
+        "vedur2026akureyri422",
+        "vedur2026torfur425",
+        "esveit2019adalskipulag",
+        "nordurorka2026vatn"
+      ]
     },
     "water_rights": {
-      "score": 7,
-      "note": "Water on private land is used by the landowner for farm purposes; licensing details were not verified. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 8,
+      "note": "Every landholding carries the right to control and use the water on it. An owner may make wells and water sources on their land, lead water for household and farm needs and use flowing water to produce power, and household and farm water rights cannot be separated from the land without the environment and energy agency's permit [@althingi2026vatnalog]. Read in the version of 1 October 2026; an amending act takes effect on 1 January 2027 and was not read.",
+      "sources": [
+        "althingi2026vatnalog"
+      ]
     },
     "hydro_permit": {
-      "score": 6,
-      "note": "Farm hydro has a long history in Iceland; licensing thresholds were not verified this session. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 7,
+      "note": "No plant licence is needed for a hydro plant of 100 kW or less, nor for one under 1 MW that does not feed the grid [@althingi2026raforkulog]. Works connected with water must be notified to the environment and energy agency, which has four weeks to ban them or set conditions [@althingi2026vatnalog]. The environmental assessment act lists hydro plants from 200 kW among projects for assessment or screening [@althingi2026umhverfismat], and Eyjafjardarsveit's plan allows plants of up to 200 kW on farmland under a detailed plan [@esveit2019adalskipulag]. So a farm plant needs a notification and the council's detailed plan, but no licence.",
+      "sources": [
+        "althingi2026raforkulog",
+        "althingi2026vatnalog",
+        "althingi2026umhverfismat",
+        "esveit2019adalskipulag"
+      ]
     },
     "building": {
-      "score": 5,
-      "note": "Municipal building permits and national building regulations apply; geothermal or hydro-supplied houses off the grid are feasible. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 4,
+      "note": "Nothing may be built without the building officer's permit, and no permit is granted until a construction manager is engaged who holds a licence from the national housing, construction and planning agency, open to master tradesmen and building technicians after its course and with a quality system; master tradesmen sign statements of responsibility for their parts. Only for a small building for the owner's own use, such as a garage, may one of its licensed tradesmen or designers act as construction manager [@althingi2026mannvirki]. No rule against an off-grid home was found, but the building regulation itself was not read.",
+      "sources": [
+        "althingi2026mannvirki"
+      ]
     },
     "density_legal": {
       "score": 4,
-      "note": "Clustered housing on farmland needs a change to the municipal land-use plan; small municipalities may welcome settlers but the process is formal. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Eyjafjardarsveit's plan lets the council allow up to three house plots per farm without a detailed plan, but not on farms with a designated residential area, and puts new housing outside Hrafnagil only on residential areas already defined; one of them, Dvergsstadir, is zoned for 10 smallholding homes on 27.1 ha and is unbuilt [@esveit2019adalskipulag]. An owner may ask the council to prepare a detailed plan at the owner's cost [@althingi2026skipulagslog]. The score rests on step 4: a village of about 10 homes needs the council to adopt a detailed plan on such an area, and a larger one a change to the municipal plan.",
+      "sources": [
+        "esveit2019adalskipulag",
+        "althingi2026skipulagslog"
+      ]
     },
     "tax": {
       "score": 4,
@@ -92,18 +122,27 @@
     },
     "firearms": {
       "score": 3,
-      "note": "Licensed long guns for hunting; self-defence is not a recognised reason. Legal context only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "A police chief's licence is always needed to own a weapon, and the licence classes are for hunting and sport (A and B), sport (C and D) and collecting (S); a body that needs guns for its work, for example to put down animals, may also be licensed. The act names no purpose of self-defence [@althingi2026vopnalog]. Legal context only.",
+      "sources": [
+        "althingi2026vopnalog"
+      ]
     },
     "community": {
       "score": 7,
-      "note": "Small farming communities, a university town in Akureyri and a nationwide volunteer search-and-rescue culture. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "On 1 January 2026 Eyjafjardarsveit had 1,206 people, Horgarsveit 937 and Dalvikurbyggd 1,925, beside Akureyri's 20,284 [@hagstofa2026man02005]. Iceland's 93 volunteer rescue teams, with about 4,000 volunteers, are called out close to 1,800 times a year, and their association holds that every village and town should have such a group [@landsbjorg2026leit]. No source on how newcomers are received was found.",
+      "sources": [
+        "hagstofa2026man02005",
+        "landsbjorg2026leit"
+      ]
     },
     "resupply": {
       "score": 9,
-      "note": "Akureyri, the largest town outside the capital region, with airport and port, is minutes away. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Akureyri, next to both farm valleys, had 20,284 people on 1 January 2026 [@hagstofa2026man02005]. Its airport is served by Icelandair, easyJet, Norlandair, Edelweiss and Transavia, with easyJet flying direct to London Gatwick and Manchester from October 2026 to March 2027, and has passport control for international flights [@isavia2026akureyri]; its harbour service runs around the clock [@port2026akureyri]. Drive times and winter road closures were not sourced, so the score stays below the rubric's 10.",
+      "sources": [
+        "hagstofa2026man02005",
+        "isavia2026akureyri",
+        "port2026akureyri"
+      ]
     },
     "healthcare": {
       "score": 9,
@@ -1354,11 +1393,17 @@
       "date": null
     },
     "hospital": {
-      "value": 2,
+      "value": 1,
       "unit": "km",
-      "note": "National Hospital of the Faroe Islands in Torshavn (not verified this session); distance is an estimate from the Torshavn point.",
-      "sources": [],
-      "date": null
+      "note": "Landssjukrahusid in Torshavn is the main hospital of the Faroes, with about 850 staff, 127 beds and emergency readiness around the clock in the main specialties [@sjukrahus2026landssjukrahusid]; it has an emergency department, anaesthesia, intensive care and operating theatres [@sjukrahus2026deildir]. The straight-line distance from the Torshavn region point, computed from OpenStreetMap coordinates, is 0.88 km [@osm2026faroenominatim]. The search areas are farther: Runavik and Strendur are 16 minutes from Torshavn by road through the Eysturoy tunnel [@tunnil2026eysturoy], and the bus from Sandur takes 45 to 55 minutes [@ssl2026route650].",
+      "sources": [
+        "sjukrahus2026landssjukrahusid",
+        "sjukrahus2026deildir",
+        "osm2026faroenominatim",
+        "tunnil2026eysturoy",
+        "ssl2026route650"
+      ],
+      "date": "2026"
     },
     "land_cost": {
       "low": null,
@@ -1377,75 +1422,156 @@
     },
     "soil": {
       "score": 2,
-      "note": "Thin soils on basalt with almost no arable farming; sheep grazing and small potato plots. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "The climate does not suit annual crops: only 3 ha grow them, mainly potatoes and spring wheat, and 5 to 6 percent of the land is cultivated, though sheep and hay are common in the countryside. Soils are acidic, with an average pH of 4.9, and unmanaged grassland is rocky and shallow [@dce2022sr518]. Basalt lies under 0 to 8 m of colluvial soil [@dahl2010faroelandslides].",
+      "sources": [
+        "dce2022sr518",
+        "dahl2010faroelandslides"
+      ]
     },
     "wildfire": {
       "score": 10,
-      "note": "Treeless, very wet.",
-      "sources": []
+      "note": "Rain falls on most days: the 1961 to 1990 normals give 273 days a year with at least 0.1 mm at Torshavn and 245 at Sandur, and 206 to 300 across the stations [@dmi1998tr9814]. The islands had only 34.7 ha of forest at the end of 2020 [@dce2022sr518]. Dry spells come, as in summer 2019 [@kvf2019vatntrot] and November 2023 [@vedur2026nov], but a limited search found no record of a heath or grass fire.",
+      "sources": [
+        "dmi1998tr9814",
+        "dce2022sr518",
+        "kvf2019vatntrot",
+        "vedur2026nov"
+      ]
     },
     "flood_landslide": {
       "score": 5,
-      "note": "Steep slopes with landslides and rockfall onto roads and villages in heavy rain. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "The islands are highly susceptible to landslides; in most, the runout reaches the valley floor but goes no further, and Jardfeingi has warned that the risk to lives and property may be increasing [@dahl2010faroelandslides]. Slides often reach roads: on Hulkavegur at Strendur in November 2021 [@kvf2021hulkavegur]; in February 2022 one left 18 people in Elduvik stranded [@kvf2022elduvik]; in February 2024 one closed the main road through Kollafjardardalur, the police's third slide report there that day [@kvf2024kollafjordur]; in October 2025 one fell on the Kaldbak road [@kvf2025kaldbak]; and on 14 October 2026 slides closed the roads to Fuglafjordur and Funningur until they were cleared that afternoon [@kvf2026fuglafjordur] [@kvf2026funningur]. In December 2022 up to 300 homes in Klaksvik were evacuated [@kvf2022klaksvik]. At a 2024 climate day run by Faroese agencies, Landsverk called mass movements dangerous to houses, roads and outfield paths, and the summary recommended a preparedness plan for them [@us2024vedurlagsdagur]. No official hazard map was found. A parcel can sit off a runout path, but its access roads stay exposed.",
+      "sources": [
+        "dahl2010faroelandslides",
+        "kvf2021hulkavegur",
+        "kvf2022elduvik",
+        "kvf2024kollafjordur",
+        "kvf2025kaldbak",
+        "kvf2026fuglafjordur",
+        "kvf2026funningur",
+        "kvf2022klaksvik",
+        "us2024vedurlagsdagur"
+      ]
     },
     "tsunami": {
       "score": 7,
-      "note": "Coastal villages; North Atlantic slide tsunamis are rare. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Presumed Storegga tsunami deposits lie in a lake 4 m above sea level on Suduroy, which at least two large waves flooded [@grauert2001storegga]; the tsunami, about 8,150 years ago, ran up 10 to 12 m in western Norway and at least 20 m on Shetland [@bondevik2003storegga]. Only OpenAlex abstracts of these papers were read. No Faroese run-up height and no record of a wave from a rockslide into a fjord was found. A parcel can sit well above the shore, but the villages, harbours and roads a village depends on lie along it.",
+      "sources": [
+        "grauert2001storegga",
+        "bondevik2003storegga"
+      ]
     },
     "seismic_note": "Very low seismicity. Qualitative only.",
     "volcanic_note": "No active volcanoes; downwind of Iceland for ash.",
     "water": {
-      "score": 9,
-      "note": "Rain nearly every day; streams everywhere. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 8,
+      "note": "Average rainfall is ample: nearly all coastal areas get about 1,000 mm a year and the central parts above 3,000 mm, and the 1961 to 1990 normals were 1,284 mm at Torshavn and 1,193 mm at Sandur [@dmi1998tr9814]. Torshavn's yearly totals for 2000 to 2024 ranged from 1,065.2 mm in 2021 to 2,259.1 mm in 2011 [@hagstova2025uo02010]. Dry spells still bite: in August 2019 Vaga municipality shut off the night-time water to about half of Sandavagur, and Kvivik asked people in Leynar to save water [@kvf2019vatntrot]; November 2023 was the driest since 1875 [@vedur2026nov]; and in January 2025 frost froze the pipes to the treatment works at Stykkid, so water was shut off at night [@kvf2025stykkid]. The total for 2023 is unsettled: 1,108.8 mm in Hagstova's table [@hagstova2025uo02010], 949 mm, a very dry year, in a 2024 talk drawing on the Faroese Met Office's archive [@cappelen2024climatetale]. UV tubes were changed in the Kirkjubour and Velbastadur supplies in June 2026, and Kirkjubour's water carried bacteria in January 2022 and October 2025 [@torshavn2026drekkivatn].",
+      "sources": [
+        "dmi1998tr9814",
+        "hagstova2025uo02010",
+        "kvf2019vatntrot",
+        "vedur2026nov",
+        "kvf2025stykkid",
+        "cappelen2024climatetale",
+        "torshavn2026drekkivatn"
+      ]
     },
     "water_rights": {
       "score": 5,
-      "note": "Not researched this session.",
-      "sources": []
+      "note": "The landowner controls the water in lakes, rivers and streams on the property, but cannot oppose a government concession for water power [@logir2025vandlob]. Groundwater is the people's property: an owner may use spring water even in their own household only under a minister's licence of up to 20 years, the state and the municipality come first, and licences for commercial use go only to registered companies [@logir2023grundvatn]; Jardfeingi issues the permits for private use [@logir2023grundvatnkunngerd]. Every water supply beyond one household's own needs authorisation from Heilsufrodiliga starvsstovan [@logir2025drekkivatn].",
+      "sources": [
+        "logir2025vandlob",
+        "logir2023grundvatn",
+        "logir2023grundvatnkunngerd",
+        "logir2025drekkivatn"
+      ]
     },
     "hydro_permit": {
       "score": 5,
-      "note": "Not researched this session; the islands already run hydro alongside wind.",
-      "sources": []
+      "note": "A plant of up to 11 kW needs no licence and connects on SEV's standard terms. Above 11 kW the minister must license it, weighing SEV's right to use the water power; plants up to 200 kW can be licensed without a public call, larger ones only after one, and surplus from own-use plants up to 200 kW may go to the grid [@logir2024elveiting]. A 1963 licence, granted for 50 years and still listed as in force, gives SEV the water power of Streymoy, Eysturoy, Vagoy and Suduroy [@logir1963sevvatnkraft], and landowners cannot oppose a concession for water power [@logir2025vandlob]. Building within 300 m of a lake over 1 ha or a river over 4 m wide needs the nature protection board's permit [@logir2023natturufriding].",
+      "sources": [
+        "logir2024elveiting",
+        "logir1963sevvatnkraft",
+        "logir2025vandlob",
+        "logir2023natturufriding"
+      ]
     },
     "building": {
       "score": 5,
-      "note": "Not researched this session.",
-      "sources": []
+      "note": "Building may not start before a written permit from the municipal building authority, which is needed even where no bylaw exists, and nothing may be used until the municipal inspection confirms it complies [@logir2022byggilog]. Under the 2017 building regulation the applicant appoints a consultant for the load-bearing structures, though simple structures such as sheds and garages normally need no such documentation [@logir2016bk17]. Torshavn recommends, but does not require, a qualified building adviser [@torshavn2026nyggjhus]. No licensed-builder rule and no bar on off-grid homes was found.",
+      "sources": [
+        "logir2022byggilog",
+        "logir2016bk17",
+        "torshavn2026nyggjhus"
+      ]
     },
     "density_legal": {
       "score": 3,
-      "note": "Village land is scarce and tightly held; not researched in detail.",
-      "sources": []
+      "note": "Every village had to have a building bylaw by the end of 2010, and inside a bylaw area no property may be used, built on or subdivided except as the bylaw allows [@logir2025byarskipanir]. In the bylaw for Kirkjubour and Velbastadur, which Torshavn still lists for those villages [@torshavn2026byggisamtyktir], farmland admits only buildings that farming needs and no subdivision, the farmhouse zone one house per farm tenancy, and the housing zone houses of up to two dwellings on plots of at least 400 m2 [@torshavn1987byggisamtykt]. Outfield building needs the nature protection board's permit [@logir2023natturufriding]. Changing a bylaw takes public display, a period for objections and the minister's approval [@logir2025byarskipanir], 6 to 12 months by Torshavn's guide [@torshavn2026umbyggisamtyktir]. The score rests on step 3: no ordinary route, so a village is split across housing plots or waits on a change to the bylaw.",
+      "sources": [
+        "logir2025byarskipanir",
+        "torshavn2026byggisamtyktir",
+        "torshavn1987byggisamtykt",
+        "logir2023natturufriding",
+        "torshavn2026umbyggisamtyktir"
+      ]
     },
     "tax": {
-      "score": 4,
-      "note": "Not researched this session; Nordic-level taxation assumed (judgment).",
-      "sources": []
+      "score": 3,
+      "note": "Income tax is municipal, national and church tax together. Municipal tax is mostly 19 to 21 percent, from 16 to 21.50, after a tax-free DKK 30,000 [@taks2026skattur]; Torshavn municipality's is 19.00 percent, plus 0.60 to 0.90 percent church tax for members of the national church [@taks2026kommunuskattur]. National tax for 2026 rises from 13 percent above DKK 65,000 to 30 percent above DKK 600,000 [@taks2026landsskattur]. Charges add health insurance of DKK 175 a month plus 0.7 percent, 0.86 percent for parental leave, 0.6 percent for unemployment insurance, 3.0 percent labour-market pension and 12 percent mandatory pension saving [@taks2026almenngjold], and VAT is 25 percent [@taks2026mvg]. Wealth and property taxes were not checked.",
+      "sources": [
+        "taks2026skattur",
+        "taks2026kommunuskattur",
+        "taks2026landsskattur",
+        "taks2026almenngjold",
+        "taks2026mvg"
+      ]
     },
     "firearms": {
       "score": 3,
-      "note": "Not researched; legal context only.",
-      "sources": []
+      "note": "Firearms need a licence from the chief of police, though smoothbore shotguns are exempt from it; no one may hold a firearm, shotguns included, without a personal firearms certificate, open from age 18 after a safety course of at least 8 hours and a criminal record check [@logir2022vapn] [@logir2016vapnaprogv]. An application for a licence must say how the weapon will be used [@logir2022vapnkunngerd]; the law lists no accepted purposes and does not name self-defence. Legal context only.",
+      "sources": [
+        "logir2022vapn",
+        "logir2016vapnaprogv",
+        "logir2022vapnkunngerd"
+      ]
     },
     "community": {
-      "score": 8,
-      "note": "Tight-knit fishing and farming villages with strong mutual aid; outsiders integrate slowly and Faroese matters. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 7,
+      "note": "The search-area villages are small: at the start of May 2026 Leirvik had 1,073 people, Nordragota 664, Sandur 547, Sydrugota 513, Skopun 483, Velbastadur 264 and Kirkjubour 78 [@hagstova2026ib01011]. Nine volunteer rescue societies, Sandoy's, Torshavn's and Kollafjordur's among them, cover search and rescue on land and sea, mountain rescue, first aid and storm damage, with DKK 4 million of support in 2026 [@vorn2026bjargingarfelog]. Keeping sheep and making hay are common in the countryside [@dce2022sr518]. Newcomers are a growing share: residents born in the Faroes fell from 92.45 percent in 1985 to 83.80 percent in 2024 [@hagstova2024ib01041], and Torshavn's International House helps newcomers settle [@torshavn2026internationalhouse]. No source on how the villages themselves receive newcomers was found.",
+      "sources": [
+        "hagstova2026ib01011",
+        "vorn2026bjargingarfelog",
+        "dce2022sr518",
+        "hagstova2024ib01041",
+        "torshavn2026internationalhouse"
+      ]
     },
     "resupply": {
-      "score": 7,
-      "note": "Torshavn with ferry links and Vagar airport; everything else is imported by sea. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 9,
+      "note": "Torshavn had 14,348 people at the start of May 2026 and Klaksvik 5,173 [@hagstova2026ib01011]. Since the Eysturoy tunnel opened in December 2020, Runavik and Strendur are 16 minutes from Torshavn and Klaksvik 36 [@tunnil2026eysturoy]; since December 2023 a tunnel links Sandoy at any hour [@tunnil2026sandoy], and the bus from Sandur to Torshavn takes 45 to 55 minutes [@ssl2026route650]. Vagar airport flies direct to Copenhagen, Billund, Aalborg, Reykjavik, Oslo, Bergen, London, Edinburgh and Paris among others [@fae2026home] and has handled over 400,000 passengers a year recently [@fae2026vagafloghavn]. Smyril Line's three cargo ships sail weekly to Iceland, Denmark and the Netherlands [@smyrilline2026cargo], and from August 2026 Eimskip added a weekly route from Torshavn to Rotterdam [@faroeship2026rotterdam]. A point is held back because the sea and air links depend on weather; mountain turbulence causes problems for air traffic [@dmi1998tr9814].",
+      "sources": [
+        "hagstova2026ib01011",
+        "tunnil2026eysturoy",
+        "tunnil2026sandoy",
+        "ssl2026route650",
+        "fae2026home",
+        "fae2026vagafloghavn",
+        "smyrilline2026cargo",
+        "faroeship2026rotterdam",
+        "dmi1998tr9814"
+      ]
     },
     "healthcare": {
       "score": 8,
-      "note": "National hospital in Torshavn (not verified this session).",
-      "sources": []
+      "note": "The National Hospital in Torshavn has an emergency department, intensive care and operating theatres, and Klaksvik's hospital an emergency department and a surgical ward [@sjukrahus2026deildir]; where care cannot be given in the Faroes, the National Hospital arranges it with hospitals abroad [@sjukrahus2026landssjukrahusid]. Torshavn is 16 minutes by road from Runavik and Strendur [@tunnil2026eysturoy], Klaksvik 10 minutes by bus from Leirvik [@ssl2026route400], and Torshavn 45 to 55 minutes by bus from Sandur on Sandoy [@ssl2026route650].",
+      "sources": [
+        "sjukrahus2026deildir",
+        "sjukrahus2026landssjukrahusid",
+        "tunnil2026eysturoy",
+        "ssl2026route400",
+        "ssl2026route650"
+      ]
     },
     "climate_2075": {
       "score": 5,
@@ -1482,7 +1608,7 @@
         "why": "The flattest island, with the most grazing and some cultivable ground"
       }
     ],
-    "micro_hydro_note": "Good: constant rain and steep streams; the national grid already uses hydro. Winter storms and ice are the operational issue."
+    "micro_hydro_note": "Good: rain on most days and steep streams; the national grid already uses hydro. Winter storms and ice are the operational issue."
   },
   {
     "id": "ch-graubunden",
