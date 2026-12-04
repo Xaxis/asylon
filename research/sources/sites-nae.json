@@ -2434,5 +2434,41 @@
     "type": "dataset",
     "accessed": "2026-12-03",
     "note": "2021 census population and land area: Annapolis 21,252 on 3,183.23 km2; Kings 62,914 on 2,120.31 km2; Timiskaming 31,424 on 13,247.40 km2."
+  },
+  {
+    "key": "statcan2022farmcapital",
+    "title": "Farm capital, Census of Agriculture, 2021 (Table 32-10-0237-01)",
+    "authors": "Statistics Canada",
+    "publisher": "Statistics Canada",
+    "date": "2022-05-11",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210023701",
+    "doi": "10.25318/3210023701-eng",
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Value of land and buildings, total, market value: Timiskaming District (CD 3554) CAD 639,059,033; Yukon CAD 101,470,400 (quality D); by census consolidated subdivision for Timiskaming"
+  },
+  {
+    "key": "statcan2022landuse",
+    "title": "Land use, Census of Agriculture, 2021 (Table 32-10-0249-01)",
+    "authors": "Statistics Canada",
+    "publisher": "Statistics Canada",
+    "date": "2022-05-11",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210024901",
+    "doi": "10.25318/3210024901-eng",
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Total farm area: Timiskaming District 164,221 acres on 321 farms; Yukon 16,350 acres on 88 farms (quality C)"
+  },
+  {
+    "key": "statcan2026valueperacre",
+    "title": "Value per acre of farm land and buildings at July 1 (Table 32-10-0047-01)",
+    "authors": "Statistics Canada",
+    "publisher": "Statistics Canada",
+    "date": "2026-11-24",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210004701",
+    "doi": "10.25318/3210004701-eng",
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Ontario: CAD 14,435 per acre in 2021, 21,073 in 2025"
   }
 ]

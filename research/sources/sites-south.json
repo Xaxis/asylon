@@ -6946,5 +6946,17 @@
     "type": "dataset",
     "accessed": "2026-12-03",
     "note": "Population on 1 October 2025, area (GSI) and density by municipality: Furano 19,274 on 600.71 km2; Kamifurano 9,152 on 237.10; Nakafurano 4,280 on 108.65; Minamifurano 2,190 on 665.54; Biei 9,327 on 676.78; Higashikawa 8,699 on 247.30; Shimokawa 2,742 on 644.54."
+  },
+  {
+    "key": "icasas2026comarca",
+    "title": "Terrenos y campos en venta en El Bolsón, Mallín Ahogado, El Hoyo, Epuyén y Las Golondrinas",
+    "authors": "icasas",
+    "publisher": "icasas.com.ar",
+    "date": "2026-12-03",
+    "url": "https://www.icasas.com.ar/venta/terrenos/rio-negro/bolson",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-03",
+    "note": "399 land listings opened 2026-12-03; 13 distinct parcels of 10 to 151 ha after checking areas against listing text and removing duplicates: median USD 20,000 per ha, interquartile range 8,312 to 30,000 per ha; 151 ha El Bolsón USD 750,000, 150 ha Las Golondrinas 800,000, 80 ha Epuyén 400,000"
   }
 ]

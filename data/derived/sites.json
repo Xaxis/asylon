@@ -694,7 +694,7 @@
         1,
         4,
         2,
-        5,
+        6,
         1,
         1,
         5,
@@ -1239,7 +1239,7 @@
       "variant_ranks": [
         3,
         2,
-        6,
+        7,
         3,
         9,
         3,
@@ -1775,6 +1775,289 @@
       ]
     },
     {
+      "id": "us-ak-lynn-canal",
+      "name": "Southeast Alaska: Lynn Canal (Haines, Juneau, Gustavus)",
+      "country": "US",
+      "group": "naw",
+      "lat": 59.236,
+      "lon": -135.445,
+      "why_considered": "Abundant hydro, far from the contiguous US, maritime climate, no state income tax",
+      "rank": 5,
+      "resilience": 5.41,
+      "feasibility": 7.56,
+      "overall": 6.4,
+      "gated": null,
+      "variant_ranks": [
+        5,
+        8,
+        6,
+        7,
+        5,
+        14,
+        6,
+        11,
+        15,
+        7
+      ],
+      "scores": {
+        "nuclear_distance": 10,
+        "fallout_upwind": 8.7,
+        "city_distance": 10,
+        "isolation": 9,
+        "seismic": 0.3,
+        "volcanic": 3.89,
+        "tsunami": 5,
+        "flood_landslide": 3,
+        "wildfire": 8,
+        "geomagnetic": 3.04,
+        "climate_2075": 7,
+        "nuclear_winter_food": 0.03,
+        "water": 9.5,
+        "growing": 2,
+        "hydro": 10,
+        "solar": 1.27,
+        "rule_of_law": 5.11,
+        "political_stability": 1,
+        "privacy": 4,
+        "island": 0,
+        "residency": 10,
+        "foreign_land": 9,
+        "land_cost": 6.77,
+        "building": 8,
+        "density_legal": 8,
+        "water_rights": 8,
+        "hydro_permit": 5,
+        "property_rights": 8.12,
+        "tax": 8,
+        "community": 7,
+        "healthcare": 3,
+        "resupply": 4,
+        "firearms": 10
+      },
+      "filled": [],
+      "facts": {
+        "id": "us-ak-lynn-canal",
+        "country": "US",
+        "lat": 59.236,
+        "lon": -135.445,
+        "city_500k_km": 1362,
+        "pop_within_200km": 80163,
+        "quakes_m6_150km": 6,
+        "quakes_m7_300km": 5,
+        "volcano_nearest_km": 129,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 62.4,
+        "relief_20km_m": 1455,
+        "precip_mm": 3351,
+        "gdd5": 387,
+        "solar_kwh_m2_day": 2.53,
+        "wind_from_deg": 243,
+        "pop_density": 0.34,
+        "land_cost_usd_acre": 3000,
+        "researched": {
+          "soil": 4,
+          "wildfire": 8,
+          "flood_landslide": 3,
+          "tsunami": 5,
+          "water": 9,
+          "water_rights": 8,
+          "hydro_permit": 5,
+          "building": 8,
+          "density_legal": 8,
+          "tax": 8,
+          "firearms": 10,
+          "community": 7,
+          "resupply": 4,
+          "healthcare": 3,
+          "climate_2075": 7
+        },
+        "wjp_rule_of_law": 0.68,
+        "wgi_political_stability": -0.3,
+        "ipri_property_rights": 7.655,
+        "nuclear_winter_food_pct": -99.7,
+        "country_scores": {
+          "privacy": 4,
+          "residency": 10,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "us-fort-greely",
+        "name": "Fort Greely (Ground-Based Midcourse Defense interceptors)",
+        "km": 753
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Vancouver",
+            "country": "Canada",
+            "population": 2313328,
+            "km": 1362
+          },
+          "city_500k": {
+            "name": "Vancouver",
+            "country": "Canada",
+            "population": 2313328,
+            "km": 1362
+          },
+          "city_100k": {
+            "name": "Anchorage",
+            "country": "United States of America",
+            "population": 260283,
+            "km": 825
+          },
+          "town_10k": {
+            "name": "Juneau",
+            "country": "United States of America",
+            "population": 30711,
+            "km": 120
+          },
+          "pop_within_100km": 955,
+          "pop_within_200km": 55303,
+          "major_highway_km": 561,
+          "secondary_highway_km": 0,
+          "corridor_km": 0
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Atlin Volcanic Field",
+            "country": "Canada",
+            "km": 129,
+            "last_eruption": null,
+            "type": "Pyroclastic cone(s)"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Wrangell",
+            "km": 559,
+            "last_eruption": 1912
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 6,
+          "quakes_m6_150km": 6,
+          "quakes_m7_300km": 5,
+          "quake_largest_300km": {
+            "mag": 7.8,
+            "place": "The 1958 Lituya Bay, Alaska Earthquake and Tsunami",
+            "year": 1958
+          },
+          "coast": {
+            "km": 1,
+            "lat": 59.24,
+            "lon": -135.43
+          }
+        },
+        "relief": {
+          "elevation_m": 30,
+          "relief_20km_m": 1455,
+          "relief_sd_m": 425,
+          "land_fraction": 0.78,
+          "geomagnetic_lat": 62.4
+        },
+        "climate": {
+          "temp_mean_c": 0.1,
+          "temp_coldest_month_c": -7.5,
+          "temp_warmest_month_c": 10.1,
+          "temp_min_coldest_c": -31.1,
+          "temp_max_warmest_c": 23.9,
+          "precip_mm": 3351,
+          "precip_driest_month_mm": 146,
+          "solar_kwh_m2_day": 2.53,
+          "solar_worst_month_kwh_m2_day": 0.2,
+          "gdd5": 387,
+          "hdd18": 6538,
+          "temp_monthly_c": [
+            -7.5,
+            -7.4,
+            -6.3,
+            -1.3,
+            2.5,
+            6.8,
+            10.1,
+            9.7,
+            6,
+            1,
+            -5.5,
+            -7.1
+          ],
+          "proj_2050_dT_c": 1.24,
+          "proj_2050_dT_spread_c": [
+            1.09,
+            1.35
+          ],
+          "proj_2050_dP_pct": -1.5,
+          "proj_2050_dP_spread_pct": [
+            -4.8,
+            2
+          ]
+        },
+        "population": {
+          "pop_50km": 4122,
+          "pop_100km": 5179,
+          "pop_200km": 80163
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "us-fort-greely",
+          "name": "Fort Greely (Ground-Based Midcourse Defense interceptors)",
+          "km": 753,
+          "share": 0.056
+        },
+        {
+          "id": "us-jber",
+          "name": "Joint Base Elmendorf-Richardson, Anchorage (F-22)",
+          "km": 818,
+          "share": 0.055
+        },
+        {
+          "id": "us-clear",
+          "name": "Clear SFS (UEWR and LRDR early-warning radars)",
+          "km": 913,
+          "share": 0.048
+        },
+        {
+          "id": "us-kodiak",
+          "name": "Coast Guard Air Station Kodiak",
+          "km": 1003,
+          "share": 0.024
+        },
+        {
+          "id": "us-port-anchorage",
+          "name": "Port of Anchorage",
+          "km": 826,
+          "share": 0.022
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "Lowest wildfire risk of any Alaska option: Haines Borough 6th and Juneau 5th national percentile for risk to homes [@usfs2026wrc]",
+        "Haines General Use zone allows any use, multifamily, campgrounds and RV parks by right, with no land use permit [@hainesborough2026hbc18] [@cvn2019generaluse]",
+        "No residential building code outside Juneau [@akbeacon2024codes]",
+        "Abundant rain and steep creeks; hydro is the region's main power source [@wikipedia2026snettisham] [@aea2026hydro]",
+        "No state income or sales tax, plus the PFD [@akpfd2026amount]"
+      ],
+      "weaknesses": [
+        "Landslides and outburst floods: two deaths on Beach Road in 2020, Juneau GLOFs in 2023 and 2026 [@cvn2023slides] [@cbj2026flood]",
+        "Fjord landslide tsunamis (Lituya Bay 1958, Tracy Arm 2025) [@wikipedia2026lituya] [@wikipedia2026tracyarm]",
+        "Fragile ferry and air links; the only road crosses Canada [@wikipedia2026hainesway] [@cvn2025stranded]",
+        "No hospital in Haines or Gustavus [@searhc2026haines]",
+        "Scarce private land inside the Tongass; no current listings found [@wikipedia2026tongass]",
+        "Electricity costs at risk: a 2019 cable failure left a $100 million-plus bill and looming rate increases in 2026 [@cvn2026aptrates]"
+      ],
+      "reaches": true,
+      "protection_rank": 8,
+      "protection_variant_ranks": [
+        8,
+        11,
+        4,
+        5,
+        3,
+        15,
+        17
+      ]
+    },
+    {
       "id": "nz-nelson-tasman",
       "name": "Nelson-Tasman and Golden Bay, New Zealand",
       "country": "NZ",
@@ -1782,13 +2065,13 @@
       "lat": -41.1,
       "lon": 172.9,
       "why_considered": "Sunniest region of New Zealand, horticulture, top-ranked island refuge country",
-      "rank": 5,
+      "rank": 6,
       "resilience": 7.67,
       "feasibility": 5.28,
       "overall": 6.37,
       "gated": null,
       "variant_ranks": [
-        5,
+        6,
         15,
         3,
         5,
@@ -1797,7 +2080,7 @@
         19,
         2,
         13,
-        7
+        8
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -2058,13 +2341,13 @@
       "lat": 45.9,
       "lon": -68.6,
       "why_considered": "Cheap land, water, potato farming, far from most targets",
-      "rank": 6,
+      "rank": 7,
       "resilience": 5.73,
       "feasibility": 7.05,
       "overall": 6.36,
       "gated": null,
       "variant_ranks": [
-        6,
+        7,
         4,
         13,
         11,
@@ -2073,7 +2356,7 @@
         7,
         10,
         7,
-        8
+        9
       ],
       "scores": {
         "nuclear_distance": 3.87,
@@ -2334,22 +2617,22 @@
       "lat": 60.25,
       "lon": -151.25,
       "why_considered": "Maritime, fishing and farming culture, road-connected, longer season than the interior",
-      "rank": 7,
+      "rank": 8,
       "resilience": 4.93,
       "feasibility": 8.19,
       "overall": 6.35,
       "gated": null,
       "variant_ranks": [
-        7,
-        10,
+        8,
+        11,
         8,
         8,
         8,
-        14,
+        15,
         4,
         16,
         24,
-        9
+        10
       ],
       "scores": {
         "nuclear_distance": 2.95,
@@ -2606,291 +2889,6 @@
         10,
         18,
         20
-      ]
-    },
-    {
-      "id": "us-ak-lynn-canal",
-      "name": "Southeast Alaska: Lynn Canal (Haines, Juneau, Gustavus)",
-      "country": "US",
-      "group": "naw",
-      "lat": 59.236,
-      "lon": -135.445,
-      "why_considered": "Abundant hydro, far from the contiguous US, maritime climate, no state income tax",
-      "rank": 8,
-      "resilience": 5.41,
-      "feasibility": 7.45,
-      "overall": 6.35,
-      "gated": null,
-      "variant_ranks": [
-        8,
-        11,
-        7,
-        7,
-        6,
-        16,
-        6,
-        11,
-        18,
-        10
-      ],
-      "scores": {
-        "nuclear_distance": 10,
-        "fallout_upwind": 8.7,
-        "city_distance": 10,
-        "isolation": 9,
-        "seismic": 0.3,
-        "volcanic": 3.89,
-        "tsunami": 5,
-        "flood_landslide": 3,
-        "wildfire": 8,
-        "geomagnetic": 3.04,
-        "climate_2075": 7,
-        "nuclear_winter_food": 0.03,
-        "water": 9.5,
-        "growing": 2,
-        "hydro": 10,
-        "solar": 1.27,
-        "rule_of_law": 5.11,
-        "political_stability": 1,
-        "privacy": 4,
-        "island": 0,
-        "residency": 10,
-        "foreign_land": 9,
-        "land_cost": 5.49,
-        "building": 8,
-        "density_legal": 8,
-        "water_rights": 8,
-        "hydro_permit": 5,
-        "property_rights": 8.12,
-        "tax": 8,
-        "community": 7,
-        "healthcare": 3,
-        "resupply": 4,
-        "firearms": 10
-      },
-      "filled": [
-        "land_cost"
-      ],
-      "facts": {
-        "id": "us-ak-lynn-canal",
-        "country": "US",
-        "lat": 59.236,
-        "lon": -135.445,
-        "city_500k_km": 1362,
-        "pop_within_200km": 80163,
-        "quakes_m6_150km": 6,
-        "quakes_m7_300km": 5,
-        "volcano_nearest_km": 129,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 62.4,
-        "relief_20km_m": 1455,
-        "precip_mm": 3351,
-        "gdd5": 387,
-        "solar_kwh_m2_day": 2.53,
-        "wind_from_deg": 243,
-        "pop_density": 0.34,
-        "land_cost_usd_acre": null,
-        "researched": {
-          "soil": 4,
-          "wildfire": 8,
-          "flood_landslide": 3,
-          "tsunami": 5,
-          "water": 9,
-          "water_rights": 8,
-          "hydro_permit": 5,
-          "building": 8,
-          "density_legal": 8,
-          "tax": 8,
-          "firearms": 10,
-          "community": 7,
-          "resupply": 4,
-          "healthcare": 3,
-          "climate_2075": 7
-        },
-        "wjp_rule_of_law": 0.68,
-        "wgi_political_stability": -0.3,
-        "ipri_property_rights": 7.655,
-        "nuclear_winter_food_pct": -99.7,
-        "country_scores": {
-          "privacy": 4,
-          "residency": 10,
-          "foreign_land": 9
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "us-fort-greely",
-        "name": "Fort Greely (Ground-Based Midcourse Defense interceptors)",
-        "km": 753
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Vancouver",
-            "country": "Canada",
-            "population": 2313328,
-            "km": 1362
-          },
-          "city_500k": {
-            "name": "Vancouver",
-            "country": "Canada",
-            "population": 2313328,
-            "km": 1362
-          },
-          "city_100k": {
-            "name": "Anchorage",
-            "country": "United States of America",
-            "population": 260283,
-            "km": 825
-          },
-          "town_10k": {
-            "name": "Juneau",
-            "country": "United States of America",
-            "population": 30711,
-            "km": 120
-          },
-          "pop_within_100km": 955,
-          "pop_within_200km": 55303,
-          "major_highway_km": 561,
-          "secondary_highway_km": 0,
-          "corridor_km": 0
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Atlin Volcanic Field",
-            "country": "Canada",
-            "km": 129,
-            "last_eruption": null,
-            "type": "Pyroclastic cone(s)"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Wrangell",
-            "km": 559,
-            "last_eruption": 1912
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 6,
-          "quakes_m6_150km": 6,
-          "quakes_m7_300km": 5,
-          "quake_largest_300km": {
-            "mag": 7.8,
-            "place": "The 1958 Lituya Bay, Alaska Earthquake and Tsunami",
-            "year": 1958
-          },
-          "coast": {
-            "km": 1,
-            "lat": 59.24,
-            "lon": -135.43
-          }
-        },
-        "relief": {
-          "elevation_m": 30,
-          "relief_20km_m": 1455,
-          "relief_sd_m": 425,
-          "land_fraction": 0.78,
-          "geomagnetic_lat": 62.4
-        },
-        "climate": {
-          "temp_mean_c": 0.1,
-          "temp_coldest_month_c": -7.5,
-          "temp_warmest_month_c": 10.1,
-          "temp_min_coldest_c": -31.1,
-          "temp_max_warmest_c": 23.9,
-          "precip_mm": 3351,
-          "precip_driest_month_mm": 146,
-          "solar_kwh_m2_day": 2.53,
-          "solar_worst_month_kwh_m2_day": 0.2,
-          "gdd5": 387,
-          "hdd18": 6538,
-          "temp_monthly_c": [
-            -7.5,
-            -7.4,
-            -6.3,
-            -1.3,
-            2.5,
-            6.8,
-            10.1,
-            9.7,
-            6,
-            1,
-            -5.5,
-            -7.1
-          ],
-          "proj_2050_dT_c": 1.24,
-          "proj_2050_dT_spread_c": [
-            1.09,
-            1.35
-          ],
-          "proj_2050_dP_pct": -1.5,
-          "proj_2050_dP_spread_pct": [
-            -4.8,
-            2
-          ]
-        },
-        "population": {
-          "pop_50km": 4122,
-          "pop_100km": 5179,
-          "pop_200km": 80163
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "us-fort-greely",
-          "name": "Fort Greely (Ground-Based Midcourse Defense interceptors)",
-          "km": 753,
-          "share": 0.056
-        },
-        {
-          "id": "us-jber",
-          "name": "Joint Base Elmendorf-Richardson, Anchorage (F-22)",
-          "km": 818,
-          "share": 0.055
-        },
-        {
-          "id": "us-clear",
-          "name": "Clear SFS (UEWR and LRDR early-warning radars)",
-          "km": 913,
-          "share": 0.048
-        },
-        {
-          "id": "us-kodiak",
-          "name": "Coast Guard Air Station Kodiak",
-          "km": 1003,
-          "share": 0.024
-        },
-        {
-          "id": "us-port-anchorage",
-          "name": "Port of Anchorage",
-          "km": 826,
-          "share": 0.022
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "Lowest wildfire risk of any Alaska option: Haines Borough 6th and Juneau 5th national percentile for risk to homes [@usfs2026wrc]",
-        "Haines General Use zone allows any use, multifamily, campgrounds and RV parks by right, with no land use permit [@hainesborough2026hbc18] [@cvn2019generaluse]",
-        "No residential building code outside Juneau [@akbeacon2024codes]",
-        "Abundant rain and steep creeks; hydro is the region's main power source [@wikipedia2026snettisham] [@aea2026hydro]",
-        "No state income or sales tax, plus the PFD [@akpfd2026amount]"
-      ],
-      "weaknesses": [
-        "Landslides and outburst floods: two deaths on Beach Road in 2020, Juneau GLOFs in 2023 and 2026 [@cvn2023slides] [@cbj2026flood]",
-        "Fjord landslide tsunamis (Lituya Bay 1958, Tracy Arm 2025) [@wikipedia2026lituya] [@wikipedia2026tracyarm]",
-        "Fragile ferry and air links; the only road crosses Canada [@wikipedia2026hainesway] [@cvn2025stranded]",
-        "No hospital in Haines or Gustavus [@searhc2026haines]",
-        "Scarce private land inside the Tongass; no current listings found [@wikipedia2026tongass]",
-        "Electricity costs at risk: a 2019 cable failure left a $100 million-plus bill and looming rate increases in 2026 [@cvn2026aptrates]"
-      ],
-      "reaches": true,
-      "protection_rank": 8,
-      "protection_variant_ranks": [
-        8,
-        11,
-        4,
-        5,
-        3,
-        15,
-        17
       ]
     },
     {
@@ -3733,7 +3731,7 @@
       "gated": null,
       "variant_ranks": [
         12,
-        8,
+        9,
         14,
         12,
         12,
@@ -4557,7 +4555,7 @@
       "gated": null,
       "variant_ranks": [
         15,
-        9,
+        10,
         15,
         14,
         13,
@@ -5676,7 +5674,7 @@
         7,
         14,
         29,
-        15,
+        16,
         22
       ],
       "scores": {
@@ -5948,7 +5946,7 @@
         20,
         20,
         25,
-        16,
+        17,
         23
       ],
       "scores": {
@@ -6227,7 +6225,7 @@
         26,
         23,
         30,
-        15,
+        16,
         24,
         21,
         20,
@@ -10652,7 +10650,7 @@
         32,
         23,
         44,
-        43,
+        44,
         20,
         38,
         4
@@ -11203,7 +11201,7 @@
         37,
         26,
         42,
-        17,
+        18,
         41
       ],
       "scores": {
@@ -11482,7 +11480,7 @@
         38,
         29,
         30,
-        40,
+        41,
         31,
         42
       ],
@@ -12027,18 +12025,18 @@
       "why_considered": "Very low density, road-linked to Southeast Alaska",
       "rank": 42,
       "resilience": 4.8,
-      "feasibility": 5.87,
-      "overall": 5.31,
+      "feasibility": 5.89,
+      "overall": 5.32,
       "gated": null,
       "variant_ranks": [
         42,
         41,
-        43,
+        42,
         42,
         34,
         47,
         39,
-        44,
+        43,
         41,
         46
       ],
@@ -12065,7 +12063,7 @@
         "island": 0,
         "residency": 3,
         "foreign_land": 7,
-        "land_cost": 5.49,
+        "land_cost": 5.67,
         "building": 5,
         "density_legal": 6,
         "water_rights": 7,
@@ -12077,9 +12075,7 @@
         "resupply": 7,
         "firearms": 3
       },
-      "filled": [
-        "land_cost"
-      ],
+      "filled": [],
       "facts": {
         "id": "ca-yt-southern-lakes",
         "country": "CA",
@@ -12098,7 +12094,7 @@
         "solar_kwh_m2_day": 2.72,
         "wind_from_deg": 247,
         "pop_density": 0.42,
-        "land_cost_usd_acre": null,
+        "land_cost_usd_acre": 4356,
         "researched": {
           "soil": 3,
           "wildfire": 5,
@@ -12297,6 +12293,282 @@
       ]
     },
     {
+      "id": "ca-on-north",
+      "name": "Northern Ontario (Temiskaming)",
+      "country": "CA",
+      "group": "nae",
+      "lat": 47.5,
+      "lon": -79.7,
+      "why_considered": "Clay belt farmland, lakes, very low density",
+      "rank": 43,
+      "resilience": 5.45,
+      "feasibility": 5.13,
+      "overall": 5.29,
+      "gated": null,
+      "variant_ranks": [
+        43,
+        40,
+        45,
+        43,
+        42,
+        36,
+        43,
+        40,
+        43,
+        47
+      ],
+      "scores": {
+        "nuclear_distance": 2.66,
+        "fallout_upwind": 4.01,
+        "city_distance": 10,
+        "isolation": 7.35,
+        "seismic": 8.46,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 7,
+        "wildfire": 6,
+        "geomagnetic": 5.36,
+        "climate_2075": 7,
+        "nuclear_winter_food": 0.02,
+        "water": 5.96,
+        "growing": 6.66,
+        "hydro": 2.06,
+        "solar": 4.65,
+        "rule_of_law": 7.56,
+        "political_stability": 6.55,
+        "privacy": 5,
+        "island": 0,
+        "residency": 3,
+        "foreign_land": 7,
+        "land_cost": 7.05,
+        "building": 3,
+        "density_legal": 3,
+        "water_rights": 6,
+        "hydro_permit": 4,
+        "property_rights": 8.35,
+        "tax": 3,
+        "community": 6,
+        "healthcare": 5,
+        "resupply": 8,
+        "firearms": 3
+      },
+      "filled": [],
+      "facts": {
+        "id": "ca-on-north",
+        "country": "CA",
+        "lat": 47.5,
+        "lon": -79.7,
+        "city_500k_km": 384,
+        "pop_within_200km": 558054,
+        "quakes_m6_150km": 1,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 2353,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 56.6,
+        "relief_20km_m": 164,
+        "precip_mm": 653,
+        "gdd5": 1611,
+        "solar_kwh_m2_day": 3.41,
+        "wind_from_deg": 275,
+        "pop_density": 2.5,
+        "land_cost_usd_acre": 2731,
+        "researched": {
+          "soil": 7,
+          "wildfire": 6,
+          "flood_landslide": 7,
+          "tsunami": 10,
+          "water": 8,
+          "water_rights": 6,
+          "hydro_permit": 4,
+          "building": 3,
+          "density_legal": 3,
+          "tax": 3,
+          "firearms": 3,
+          "community": 6,
+          "resupply": 8,
+          "healthcare": 5,
+          "climate_2075": 7
+        },
+        "wjp_rule_of_law": 0.79,
+        "wgi_political_stability": 0.81,
+        "ipri_property_rights": 7.756,
+        "nuclear_winter_food_pct": -99.8,
+        "country_scores": {
+          "privacy": 5,
+          "residency": 3,
+          "foreign_land": 7
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "ca-north-bay",
+        "name": "North Bay (Canadian NORAD Region operations centre)",
+        "km": 129
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Ottawa",
+            "country": "Canada",
+            "population": 1145000,
+            "km": 384
+          },
+          "city_500k": {
+            "name": "Ottawa",
+            "country": "Canada",
+            "population": 1145000,
+            "km": 384
+          },
+          "city_100k": {
+            "name": "Sudbury",
+            "country": "Canada",
+            "population": 157857,
+            "km": 147
+          },
+          "town_10k": {
+            "name": "Rouyn-Noranda",
+            "country": "Canada",
+            "population": 24602,
+            "km": 97
+          },
+          "pop_within_100km": 31177,
+          "pop_within_200km": 316966,
+          "major_highway_km": 274,
+          "secondary_highway_km": 2,
+          "corridor_km": 2
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Dotsero",
+            "country": "United States",
+            "km": 2353,
+            "last_eruption": -2200,
+            "type": "Maar"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "St. Helens",
+            "km": 3193,
+            "last_eruption": 2008
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 1,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": {
+            "mag": 6.17,
+            "place": "2 km ESE of Notre-Dame-du-Lac, Canada",
+            "year": 1935
+          },
+          "coast": {
+            "km": 360,
+            "lat": 50.73,
+            "lon": -79.33
+          }
+        },
+        "relief": {
+          "elevation_m": 263,
+          "relief_20km_m": 164,
+          "relief_sd_m": 49,
+          "land_fraction": 1,
+          "geomagnetic_lat": 56.6
+        },
+        "climate": {
+          "temp_mean_c": 3.2,
+          "temp_coldest_month_c": -14.8,
+          "temp_warmest_month_c": 19.1,
+          "temp_min_coldest_c": -45.1,
+          "temp_max_warmest_c": 35.2,
+          "precip_mm": 653,
+          "precip_driest_month_mm": 36,
+          "solar_kwh_m2_day": 3.41,
+          "solar_worst_month_kwh_m2_day": 0.89,
+          "gdd5": 1611,
+          "hdd18": 5448,
+          "temp_monthly_c": [
+            -14.8,
+            -13.8,
+            -7.3,
+            2,
+            10.2,
+            16,
+            19.1,
+            18,
+            13.7,
+            5.6,
+            -1.6,
+            -9.8
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 37046,
+          "pop_100km": 95837,
+          "pop_200km": 558054
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "us-minot-field",
+          "name": "Minot AFB Minuteman III field (91st Missile Wing)",
+          "km": 1545,
+          "share": 0.384
+        },
+        {
+          "id": "us-warren-field",
+          "name": "F. E. Warren AFB Minuteman III field (90th Missile Wing)",
+          "km": 1947,
+          "share": 0.164
+        },
+        {
+          "id": "us-malmstrom-field",
+          "name": "Malmstrom AFB Minuteman III field (341st Missile Wing)",
+          "km": 2162,
+          "share": 0.114
+        },
+        {
+          "id": "us-minot-afb",
+          "name": "Minot AFB (B-52H bombers, 91st Missile Wing, weapons storage)",
+          "km": 1609,
+          "share": 0.084
+        },
+        {
+          "id": "us-whiteman",
+          "name": "Whiteman AFB (B-2A, weapons storage)",
+          "km": 1486,
+          "share": 0.072
+        }
+      ],
+      "confidence": "low",
+      "strengths": [
+        "Fertile clay farmland",
+        "Very low density (2.4 per km2)",
+        "A town of nearly 10,000 with a hospital",
+        "Outside any census agglomeration, so the federal purchase ban does not apply",
+        "Warming lengthens a short season"
+      ],
+      "weaknesses": [
+        "Residency for US citizens (country track)",
+        "25% non-resident speculation tax on residential land (not farmland)",
+        "Long, cold winters",
+        "Land prices, building, zoning and hydro rules not verified",
+        "Federal firearms licensing"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
       "id": "pt-centro",
       "name": "Central Portugal interior (Cova da Beira, below Serra da Estrela)",
       "country": "PT",
@@ -12304,22 +12576,22 @@
       "lat": 40.14,
       "lon": -7.5,
       "why_considered": "Easy residency, cheap land, mild climate",
-      "rank": 43,
+      "rank": 44,
       "resilience": 4.94,
       "feasibility": 5.63,
       "overall": 5.28,
       "gated": null,
       "variant_ranks": [
+        44,
+        44,
         43,
-        44,
-        44,
         44,
         45,
         38,
         40,
-        43,
+        44,
         32,
-        47
+        48
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -12570,284 +12842,6 @@
       ]
     },
     {
-      "id": "ca-on-north",
-      "name": "Northern Ontario (Temiskaming)",
-      "country": "CA",
-      "group": "nae",
-      "lat": 47.5,
-      "lon": -79.7,
-      "why_considered": "Clay belt farmland, lakes, very low density",
-      "rank": 44,
-      "resilience": 5.45,
-      "feasibility": 5,
-      "overall": 5.22,
-      "gated": null,
-      "variant_ranks": [
-        44,
-        40,
-        45,
-        43,
-        42,
-        36,
-        45,
-        41,
-        45,
-        48
-      ],
-      "scores": {
-        "nuclear_distance": 2.66,
-        "fallout_upwind": 4.01,
-        "city_distance": 10,
-        "isolation": 7.35,
-        "seismic": 8.46,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 7,
-        "wildfire": 6,
-        "geomagnetic": 5.36,
-        "climate_2075": 7,
-        "nuclear_winter_food": 0.02,
-        "water": 5.96,
-        "growing": 6.66,
-        "hydro": 2.06,
-        "solar": 4.65,
-        "rule_of_law": 7.56,
-        "political_stability": 6.55,
-        "privacy": 5,
-        "island": 0,
-        "residency": 3,
-        "foreign_land": 7,
-        "land_cost": 5.49,
-        "building": 3,
-        "density_legal": 3,
-        "water_rights": 6,
-        "hydro_permit": 4,
-        "property_rights": 8.35,
-        "tax": 3,
-        "community": 6,
-        "healthcare": 5,
-        "resupply": 8,
-        "firearms": 3
-      },
-      "filled": [
-        "land_cost"
-      ],
-      "facts": {
-        "id": "ca-on-north",
-        "country": "CA",
-        "lat": 47.5,
-        "lon": -79.7,
-        "city_500k_km": 384,
-        "pop_within_200km": 558054,
-        "quakes_m6_150km": 1,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 2353,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 56.6,
-        "relief_20km_m": 164,
-        "precip_mm": 653,
-        "gdd5": 1611,
-        "solar_kwh_m2_day": 3.41,
-        "wind_from_deg": 275,
-        "pop_density": 2.5,
-        "land_cost_usd_acre": null,
-        "researched": {
-          "soil": 7,
-          "wildfire": 6,
-          "flood_landslide": 7,
-          "tsunami": 10,
-          "water": 8,
-          "water_rights": 6,
-          "hydro_permit": 4,
-          "building": 3,
-          "density_legal": 3,
-          "tax": 3,
-          "firearms": 3,
-          "community": 6,
-          "resupply": 8,
-          "healthcare": 5,
-          "climate_2075": 7
-        },
-        "wjp_rule_of_law": 0.79,
-        "wgi_political_stability": 0.81,
-        "ipri_property_rights": 7.756,
-        "nuclear_winter_food_pct": -99.8,
-        "country_scores": {
-          "privacy": 5,
-          "residency": 3,
-          "foreign_land": 7
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "ca-north-bay",
-        "name": "North Bay (Canadian NORAD Region operations centre)",
-        "km": 129
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Ottawa",
-            "country": "Canada",
-            "population": 1145000,
-            "km": 384
-          },
-          "city_500k": {
-            "name": "Ottawa",
-            "country": "Canada",
-            "population": 1145000,
-            "km": 384
-          },
-          "city_100k": {
-            "name": "Sudbury",
-            "country": "Canada",
-            "population": 157857,
-            "km": 147
-          },
-          "town_10k": {
-            "name": "Rouyn-Noranda",
-            "country": "Canada",
-            "population": 24602,
-            "km": 97
-          },
-          "pop_within_100km": 31177,
-          "pop_within_200km": 316966,
-          "major_highway_km": 274,
-          "secondary_highway_km": 2,
-          "corridor_km": 2
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Dotsero",
-            "country": "United States",
-            "km": 2353,
-            "last_eruption": -2200,
-            "type": "Maar"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "St. Helens",
-            "km": 3193,
-            "last_eruption": 2008
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 1,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": {
-            "mag": 6.17,
-            "place": "2 km ESE of Notre-Dame-du-Lac, Canada",
-            "year": 1935
-          },
-          "coast": {
-            "km": 360,
-            "lat": 50.73,
-            "lon": -79.33
-          }
-        },
-        "relief": {
-          "elevation_m": 263,
-          "relief_20km_m": 164,
-          "relief_sd_m": 49,
-          "land_fraction": 1,
-          "geomagnetic_lat": 56.6
-        },
-        "climate": {
-          "temp_mean_c": 3.2,
-          "temp_coldest_month_c": -14.8,
-          "temp_warmest_month_c": 19.1,
-          "temp_min_coldest_c": -45.1,
-          "temp_max_warmest_c": 35.2,
-          "precip_mm": 653,
-          "precip_driest_month_mm": 36,
-          "solar_kwh_m2_day": 3.41,
-          "solar_worst_month_kwh_m2_day": 0.89,
-          "gdd5": 1611,
-          "hdd18": 5448,
-          "temp_monthly_c": [
-            -14.8,
-            -13.8,
-            -7.3,
-            2,
-            10.2,
-            16,
-            19.1,
-            18,
-            13.7,
-            5.6,
-            -1.6,
-            -9.8
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 37046,
-          "pop_100km": 95837,
-          "pop_200km": 558054
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "us-minot-field",
-          "name": "Minot AFB Minuteman III field (91st Missile Wing)",
-          "km": 1545,
-          "share": 0.384
-        },
-        {
-          "id": "us-warren-field",
-          "name": "F. E. Warren AFB Minuteman III field (90th Missile Wing)",
-          "km": 1947,
-          "share": 0.164
-        },
-        {
-          "id": "us-malmstrom-field",
-          "name": "Malmstrom AFB Minuteman III field (341st Missile Wing)",
-          "km": 2162,
-          "share": 0.114
-        },
-        {
-          "id": "us-minot-afb",
-          "name": "Minot AFB (B-52H bombers, 91st Missile Wing, weapons storage)",
-          "km": 1609,
-          "share": 0.084
-        },
-        {
-          "id": "us-whiteman",
-          "name": "Whiteman AFB (B-2A, weapons storage)",
-          "km": 1486,
-          "share": 0.072
-        }
-      ],
-      "confidence": "low",
-      "strengths": [
-        "Fertile clay farmland",
-        "Very low density (2.4 per km2)",
-        "A town of nearly 10,000 with a hospital",
-        "Outside any census agglomeration, so the federal purchase ban does not apply",
-        "Warming lengthens a short season"
-      ],
-      "weaknesses": [
-        "Residency for US citizens (country track)",
-        "25% non-resident speculation tax on residential land (not farmland)",
-        "Long, cold winters",
-        "Land prices, building, zoning and hydro rules not verified",
-        "Federal firearms licensing"
-      ],
-      "reaches": false,
-      "protection_rank": null,
-      "protection_variant_ranks": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    },
-    {
       "id": "ar-patagonia",
       "name": "Andean Patagonia, Argentina (El Bolson)",
       "country": "AR",
@@ -12857,19 +12851,19 @@
       "why_considered": "Microclimate valley, homesteading culture",
       "rank": 45,
       "resilience": 5.13,
-      "feasibility": 5.23,
-      "overall": 5.18,
+      "feasibility": 5.09,
+      "overall": 5.11,
       "gated": null,
       "variant_ranks": [
         45,
         46,
-        42,
+        44,
         45,
         44,
         49,
-        44,
         45,
-        43,
+        46,
+        45,
         50
       ],
       "scores": {
@@ -12895,7 +12889,7 @@
         "island": 0,
         "residency": 8,
         "foreign_land": 3,
-        "land_cost": 5.49,
+        "land_cost": 3.85,
         "building": 5,
         "density_legal": 4,
         "water_rights": 6,
@@ -12907,9 +12901,7 @@
         "resupply": 8,
         "firearms": 4
       },
-      "filled": [
-        "land_cost"
-      ],
+      "filled": [],
       "facts": {
         "id": "ar-patagonia",
         "country": "AR",
@@ -12928,7 +12920,7 @@
         "solar_kwh_m2_day": 4.39,
         "wind_from_deg": 271,
         "pop_density": 1.7,
-        "land_cost_usd_acre": null,
+        "land_cost_usd_acre": 8094,
         "researched": {
           "soil": 5,
           "wildfire": 2,
@@ -13146,7 +13138,7 @@
         47,
         42,
         46,
-        46,
+        45,
         46,
         39
       ],
@@ -13173,7 +13165,7 @@
         "island": 0,
         "residency": 2,
         "foreign_land": 5,
-        "land_cost": 5.49,
+        "land_cost": 5.48,
         "building": 5,
         "density_legal": 2,
         "water_rights": 7,
@@ -13447,7 +13439,7 @@
         "island": 0,
         "residency": 2,
         "foreign_land": 5,
-        "land_cost": 5.49,
+        "land_cost": 5.48,
         "building": 5,
         "density_legal": 2,
         "water_rights": 7,
@@ -14264,7 +14256,7 @@
         "island": 10,
         "residency": 1,
         "foreign_land": 4,
-        "land_cost": 5.49,
+        "land_cost": 5.48,
         "building": 4,
         "density_legal": 4,
         "water_rights": 8,
@@ -14541,7 +14533,7 @@
         "island": 10,
         "residency": 1,
         "foreign_land": 3,
-        "land_cost": 5.49,
+        "land_cost": 5.48,
         "building": 5,
         "density_legal": 3,
         "water_rights": 5,
@@ -14816,7 +14808,7 @@
         "island": 0,
         "residency": 2,
         "foreign_land": 2,
-        "land_cost": 5.49,
+        "land_cost": 5.48,
         "building": 2,
         "density_legal": 1,
         "water_rights": 5,

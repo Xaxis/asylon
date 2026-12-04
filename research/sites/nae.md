@@ -127,7 +127,8 @@ They still separate the mountain states from the Great Lakes states.
 - **Benchmark.** USDA's 2026 state farm real estate averages [@usda2026landvalues].
 - **Canada.** Nova Scotia comes from RE/MAX listings, most of which include a house
   [@remax2026annapolis], converted at the Bank of Canada rate of 1.4247 CAD per USD for 2026-11-27
-  [@boc2026fx]. No listing data could be read for Timiskaming.
+  [@boc2026fx]. Timiskaming comes from the 2021 Census of Agriculture's value of farm land and
+  buildings per acre, because no listing data could be read [@statcan2022farmcapital].
 
 **Hazards.**
 
@@ -864,6 +865,9 @@ makes this one of the few regions where climate change may help farming.
 
 - The district has 2.5 people per km2 of land (2025) [@statcan2026t17100152]
   [@statcan2022t98100007].
+- Farm land and buildings were worth CAD 3,891 an acre across the district in 2021, from 2,122 in
+  the unorganized West Part to 7,866 in Casey township [@statcan2022farmcapital]
+  [@statcan2022landuse]. Ontario's average rose 46% from 2021 to 2025 [@statcan2026valueperacre].
 - Temiskaming Shores (9,634 people) serves about 32,500 in the region, and 28.4% of its residents
   have French as their mother tongue [@wiki2026temiskamingshores].
 - A hospital stands in New Liskeard at the point [@osm2026nominatim]. Its services were not
@@ -920,7 +924,7 @@ scores from the data file (10 best).
 | Missouri Ozarks | 3,535 to 5,294 | 9 | 8 | 6 | 8 | 6 | 7 |
 | Blue Ridge NC | 7,034 to 17,175 | 3 | 7 | 3 | 8 | 7 | 6 |
 | Annapolis NS | about 3,229 to 8,310 | 3 | 6 | 7 | 3 | 7 | 4 |
-| Temiskaming ON | unknown | 3 | 3 | 7 | 3 | 5 | 4 |
+| Temiskaming ON | about 1,489 to 5,521 (2021 census) | 3 | 3 | 7 | 3 | 5 | 4 |
 
 ### 3.2 Ranking on the researched criteria
 
@@ -997,7 +1001,7 @@ climate normals will move it.
   the Arrowhead towns that zone for themselves. North Carolina county building code enforcement was not
   opened.
 - **Canada.**
-  - Land prices in Timiskaming.
+  - Current land prices in Timiskaming; only the 2021 census value was found.
   - Ontario's owner-builder and off-grid rules.
   - Which Annapolis County zone each search area falls in.
   - Hospital services at Soldiers' Memorial and Temiskaming Hospital.

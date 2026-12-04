@@ -6130,5 +6130,65 @@
     "type": "dataset",
     "accessed": "2026-12-03",
     "note": "Total population on 1 April 2020: Delta Junction city 918; Deltana CDP 2,359."
+  },
+  {
+    "key": "statcan2022farmcapital",
+    "title": "Farm capital, Census of Agriculture, 2021 (Table 32-10-0237-01)",
+    "authors": "Statistics Canada",
+    "publisher": "Statistics Canada",
+    "date": "2022-05-11",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210023701",
+    "doi": "10.25318/3210023701-eng",
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Value of land and buildings, total, market value: Timiskaming District (CD 3554) CAD 639,059,033; Yukon CAD 101,470,400 (quality D); by census consolidated subdivision for Timiskaming"
+  },
+  {
+    "key": "statcan2022landuse",
+    "title": "Land use, Census of Agriculture, 2021 (Table 32-10-0249-01)",
+    "authors": "Statistics Canada",
+    "publisher": "Statistics Canada",
+    "date": "2022-05-11",
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210024901",
+    "doi": "10.25318/3210024901-eng",
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Total farm area: Timiskaming District 164,221 acres on 321 farms; Yukon 16,350 acres on 88 farms (quality C)"
+  },
+  {
+    "key": "geoyukon2026lotsforsale",
+    "title": "Lots For Sale - Surveyed (GY_LandTenure MapServer layer 7)",
+    "authors": "Government of Yukon",
+    "publisher": "Government of Yukon (GeoYukon)",
+    "date": "2026-12",
+    "url": "https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_LandTenure/MapServer/7",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "93 lots on 2026-12-03, none agricultural: Haines Junction, Watson Lake, Faro, Lone Tree, Whitehorse commercial and industrial, and Lot 36 Grizzly Valley Subdivision, country residential, 8.59 ha, CAD 318,000, five-year building commitment"
+  },
+  {
+    "key": "hainesborough2026parcels",
+    "title": "Haines Borough Parcels (ParcelsOnline FeatureServer layer 0), tax year 2026",
+    "authors": "Haines Borough",
+    "publisher": "Haines Borough",
+    "date": "2026-11-03",
+    "url": "https://services3.arcgis.com/pMlUMMROURtJLUZt/arcgis/rest/services/ParcelsOnline/FeatureServer/0",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Public domain assessment layer. Private parcels of 20 to 160 acres, tax year 2026, deduplicated by parcel number: 138 with a land value, median assessed land value USD 3,000 per acre, interquartile range 2,203 to 4,312; vacant land 94, median 2,901. Owner fields were not read."
+  },
+  {
+    "key": "akleg2025as2945110",
+    "title": "Alaska Statutes, Sec. 29.45.110, Full and true value",
+    "authors": "Alaska Legislature",
+    "publisher": "Alaska Legislature",
+    "date": "2025",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=29.45.110&secEnd=29.45.110",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-03",
+    "note": "The assessor shall assess property at its full and true value as of January 1; full and true value is the estimated price the property would bring in an open market between a willing seller and a willing buyer"
   }
 ]

@@ -2018,14 +2018,18 @@
       "date": "2026-11-30"
     },
     "land_cost": {
-      "low": null,
-      "high": null,
+      "low": 1489,
+      "high": 5521,
       "unit": "USD/acre",
-      "note": "Unknown: no reachable listings or official per-acre data for Timiskaming District were found. FCC reported Ontario farmland up 2.2% in 2025 without a public regional figure.",
-      "date": "2026-11",
+      "note": "value is the 2021 Census of Agriculture's value of farm land and buildings across Timiskaming District, CAD 3,891 per acre on 321 farms; low and high are its cheapest and dearest census subdivisions, CAD 2,122 in the unorganized West Part and 7,866 in Casey township [@statcan2022farmcapital] [@statcan2022landuse], converted at 1.4247 CAD per USD (Bank of Canada, 2026-11-27) [@boc2026fx]. The figures include buildings. Ontario's average value per acre rose 46% from July 2021 to July 2025 [@statcan2026valueperacre], driven by the south, so prices in the district are likely higher now (estimate).",
+      "date": "2021",
       "sources": [
-        "fcc2026farmland"
-      ]
+        "statcan2022farmcapital",
+        "statcan2022landuse",
+        "boc2026fx",
+        "statcan2026valueperacre"
+      ],
+      "value": 2731
     },
     "frost_free_days": {
       "value": null,

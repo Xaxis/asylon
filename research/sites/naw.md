@@ -38,7 +38,7 @@ Wildfire barely registers. Juneau is at the 5th national percentile for risk to 
 
 The ground moves. In December 2020, record rain set off debris flows across Haines, and the Beach Road landslide killed two people [@cvn2023slides]. The state's landslide hazard maps, released in 2025, have barely been used [@cvn2025landslidemaps]. Juneau's Suicide Basin floods passed major flood stage on 2026-08-13 [@cbj2026flood]. Fjords add landslide tsunamis: Lituya Bay's 1958 wave ran up 524 m [@wikipedia2026lituya], and Tracy Arm's in 2025 ran up 481 m [@wikipedia2026tracyarm].
 
-Getting in and out is fragile. The ferry fleet is aging and underfunded [@cvn2026ferryfunding] [@cvn2026columbia]. Skagway's terminal closed indefinitely in August 2026 [@cvn2026skagwayterminal], and in December 2025 canceled flights and ferries stranded valley residents [@cvn2025stranded]. Haines has a clinic, not a hospital [@searhc2026haines]. Private land is scarce inside the 16.7 million acre Tongass [@wikipedia2026tongass], and no current listings could be found.
+Getting in and out is fragile. The ferry fleet is aging and underfunded [@cvn2026ferryfunding] [@cvn2026columbia]. Skagway's terminal closed indefinitely in August 2026 [@cvn2026skagwayterminal], and in December 2025 canceled flights and ferries stranded valley residents [@cvn2025stranded]. Haines has a clinic, not a hospital [@searhc2026haines]. Private land is scarce inside the 16.7 million acre Tongass [@wikipedia2026tongass], and no current listings could be found. Haines Borough's 2026 assessment values land on private parcels of 20 to 160 acres at a median of $3,000 an acre [@hainesborough2026parcels].
 
 ### The decisive facts
 
@@ -423,7 +423,7 @@ Taxes are the lightest of the Canadian regions: a 48% combined top income rate a
 
 ### Weaknesses
 
-Whitehorse averages 80 frost-free days [@eccc2026normals], so food growing leans on greenhouses and hardy crops. No raw acreage was listed for sale [@remax2026whitehorse], and much land is First Nation settlement land [@geoyukon2026landplanning]. Building rules could not be verified because Yukon government sites blocked our requests. Micro-hydro is weak, and water licences need a YESAA assessment first [@ywb2026fees]. Marsh Lake set a record flood in 2021 [@eccc2026hydrometric]. Boreal forest burns too: five fires of 100 ha or more within 50 km since 2015 covered about 14,600 ha, most of it in 2024 [@geoyukon2026firehistory]. The Denali Fault crosses southwestern Yukon [@wikipedia2026denali], and Whitehorse sits inside the ash blanket of a past Mount Churchill eruption [@wikipedia2026churchill]. Supply lines from the south are very long.
+Whitehorse averages 80 frost-free days [@eccc2026normals], so food growing leans on greenhouses and hardy crops. No raw acreage was listed for sale [@remax2026whitehorse], and much land is First Nation settlement land [@geoyukon2026landplanning]. The government's only country residential lot for sale near Whitehorse, 8.59 ha in Grizzly Valley, was priced at CAD 318,000 in December 2026 [@geoyukon2026lotsforsale]; Yukon farm land and buildings averaged CAD 6,206 an acre in the 2021 census [@statcan2022farmcapital]. Building rules could not be verified because Yukon government sites blocked our requests. Micro-hydro is weak, and water licences need a YESAA assessment first [@ywb2026fees]. Marsh Lake set a record flood in 2021 [@eccc2026hydrometric]. Boreal forest burns too: five fires of 100 ha or more within 50 km since 2015 covered about 14,600 ha, most of it in 2024 [@geoyukon2026firehistory]. The Denali Fault crosses southwestern Yukon [@wikipedia2026denali], and Whitehorse sits inside the ash blanket of a past Mount Churchill eruption [@wikipedia2026churchill]. Supply lines from the south are very long.
 
 ### The decisive facts
 
@@ -578,8 +578,9 @@ with only small critical access hospitals nearby [@idahoco2022mhmp] [@usfs2026wr
 ### Gaps
 
 Frost-free days are missing for the Alaska, Idaho, Montana, Oregon, California and Colorado regions;
-the scripts compute climate normals. Lynn Canal and Southern Lakes have no land price because no
-qualifying listing could be reached, and the Oregon, California and Colorado prices are 2026
+the scripts compute climate normals. Lynn Canal's land price is Haines Borough's assessment and
+Southern Lakes' rests on the 2021 farm census and one government lot, because no qualifying listing
+could be reached; the Oregon, California and Colorado prices are 2026
 statewide USDA averages. Not verified: Yukon building rules, Lewis County (Idaho) and Sanders County
 (Montana) zoning, Haines and Juneau mill rates, Humboldt's adoption of owner-built rules, Douglas and
 Josephine rural ADU adoption, North Fork ditch share prices and the final status of Oregon Measure

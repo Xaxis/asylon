@@ -25,16 +25,19 @@
       ]
     },
     "land_cost": {
-      "low": null,
-      "high": null,
+      "low": 2203,
+      "high": 4312,
       "unit": "USD/acre",
-      "note": "Not found. Listing portals (Redfin, realtor.com, alaskarealestate.com, landsearch) blocked automated access or returned no Alaska land on 2026-11-30. DNR's 2026 auction offered no Lynn Canal parcels; its only Southeast lots were at Coffman Cove on Prince of Wales Island, 1 to 4.5 acres for $41,900 to $75,500 [@akdnr2026auc498]. The 2022 Census of Agriculture average of $87,733 per acre for the Juneau area reflects tiny farms averaging 9 acres and is not a guide to rural acreage [@usda2024censusagak]. Private land is scarce because the 16.7 million acre Tongass National Forest covers most of Southeast Alaska [@wikipedia2026tongass].",
-      "date": "2026-11",
+      "note": "Haines Borough's 2026 assessment values the land alone, buildings excluded, on 138 private parcels of 20 to 160 acres at a median of USD 3,000 per acre, middle half 2,203 to 4,312 (94 vacant parcels: median 2,901) [@hainesborough2026parcels]; Alaska law assesses property at the price it would bring in an open market [@akleg2025as2945110]. Juneau and Gustavus are not included. DNR's 2026 auction offered no Lynn Canal parcels [@akdnr2026auc498], and the 2022 Census of Agriculture average of USD 87,733 per acre for the Juneau area reflects tiny farms averaging 9 acres [@usda2024censusagak]. Private land is scarce because the Tongass National Forest covers most of Southeast Alaska [@wikipedia2026tongass].",
+      "date": "2026",
       "sources": [
+        "hainesborough2026parcels",
+        "akleg2025as2945110",
         "akdnr2026auc498",
         "usda2024censusagak",
         "wikipedia2026tongass"
-      ]
+      ],
+      "value": 3000
     },
     "frost_free_days": {
       "value": null,
@@ -3465,15 +3468,20 @@
       ]
     },
     "land_cost": {
-      "low": null,
-      "high": null,
+      "low": 4356,
+      "high": 10515,
       "unit": "USD/acre",
-      "note": "Not found. RE/MAX Whitehorse South listings on 2026-11-30 (including Tagish River Road and Marsh Lake area roads) showed only small lots with houses, no raw acreage of 20 acres or more [@remax2026whitehorse], and no LandQuest or FCC figure for Yukon was found. GeoYukon zoning shows many First Nations Land Use parcels around the communities [@geoyukon2026landplanning], so large private holdings appear scarce (estimate).",
-      "date": "2026-11",
+      "note": "value is the 2021 Census of Agriculture's value of Yukon farm land and buildings, CAD 6,206 per acre across 88 farms, territory-wide and including buildings [@statcan2022farmcapital] [@statcan2022landuse]. high is the government's only country residential lot for sale near Whitehorse on 2026-12-03, 8.59 ha in Grizzly Valley for CAD 318,000 with a five-year building commitment; the sale list held no agricultural lots [@geoyukon2026lotsforsale]. Converted at USD/CAD 1.4247 (Bank of Canada, 2026-11-27) [@boc2026usdcad]. RE/MAX Whitehorse South listings on 2026-11-30 showed no raw acreage of 20 acres or more [@remax2026whitehorse], and GeoYukon zoning shows many First Nations Land Use parcels around the communities [@geoyukon2026landplanning], so large private holdings appear scarce (estimate).",
+      "date": "2021",
       "sources": [
+        "statcan2022farmcapital",
+        "statcan2022landuse",
+        "geoyukon2026lotsforsale",
+        "boc2026usdcad",
         "remax2026whitehorse",
         "geoyukon2026landplanning"
-      ]
+      ],
+      "value": 4356
     },
     "frost_free_days": {
       "value": 80,

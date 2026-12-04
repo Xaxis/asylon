@@ -1881,14 +1881,15 @@
       "date": "2026-11"
     },
     "land_cost": {
-      "low": null,
-      "high": null,
+      "low": 3364,
+      "high": 12141,
       "unit": "USD/acre",
-      "note": "Not found. Every listing portal blocked automated access on 2026-11-30: Zonaprop (HTTP 403), MercadoLibre (captcha; its API 403), Argenprop (bot challenge), Properati (401), RE/MAX (no results rendered). No official land-price series for the Comarca was found. Listings in the area are normally quoted in USD; the BCRA reference rate was ARS 1,605 per USD on 2026-11-27 [@bcra2026usdrefar]. A manual check of Zonaprop and MercadoLibre for 'chacras' in Mallín Ahogado, El Hoyo and Lago Puelo is needed.",
-      "date": "2026-11",
+      "note": "value is the median, and low and high the middle half, of asking prices for 13 deduplicated listings of 10 to 151 ha in El Bolsón, Mallín Ahogado, Lago Puelo, El Hoyo, Epuyén and Las Golondrinas on icasas on 2026-12-03, quoted in US dollars: a median of USD 20,000 per hectare [@icasas2026comarca]. Tracts of 80 ha or more asked about USD 5,000 to 8,300 per hectare. Several include a house. Asking prices, not sales; no official land price series for the Comarca was found, and the other listing portals blocked automated access.",
+      "date": "2026-12",
       "sources": [
-        "bcra2026usdrefar"
-      ]
+        "icasas2026comarca"
+      ],
+      "value": 8094
     },
     "frost_free_days": {
       "value": null,

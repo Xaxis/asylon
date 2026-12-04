@@ -465,8 +465,9 @@ destroyed or damaged [@lagaceta2021comarcaviviendas] and three people died
 [@greenpeace2026patagoniaincendios], and Epuyén declared a catastrophe [@perfil2026epuyencatastrofe].
 The Third National Communication projects a further 10% to 20% fall in Patagonian Andes
 precipitation by late century [@cima2015comarca3cn]. Mapuche land claims are live nearby: Elías Garay
-was killed at Cuesta del Ternero in 2021 [@anbariloche2023garaycondena]. Land prices could not be
-verified because every listing portal refused automated access.
+was killed at Cuesta del Ternero in 2021 [@anbariloche2023garaycondena]. Thirteen listings of 10
+to 151 ha around El Bolsón, El Hoyo, Epuyén and Las Golondrinas asked a median USD 20,000 per hectare
+in December 2026, and tracts of 80 ha or more about USD 5,000 to 8,300 [@icasas2026comarca].
 
 Add the legal picture (border-zone consent and the restored 2011 law) and this is the weakest
 region in the group for a foreign-founded village, despite the culture. Search areas, if pursued:
