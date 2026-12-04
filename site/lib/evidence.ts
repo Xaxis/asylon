@@ -47,6 +47,15 @@ const valued = (x: Any | null | undefined, label: string, digits = 2): Evidence 
       }
     : null;
 const computed = (text: string): Evidence => ({ text, sources: [], computed: true });
+// The price the model scores: the research's central value, else the middle of its low and high.
+const landPrice = (lc: Any | undefined, usd: unknown): Evidence =>
+  computed(
+    typeof usd !== "number"
+      ? ""
+      : typeof lc?.value !== "number" && typeof lc?.low === "number" && typeof lc?.high === "number"
+        ? `Scored on USD ${fmt(usd)} per acre, the middle of ${fmt(lc.low)} to ${fmt(lc.high)}.`
+        : `Scored on USD ${fmt(usd)} per acre.`,
+  );
 
 /** What each criterion's score for a region rests on, in a sentence, with its sources. */
 export function evidence(r: SiteRegion & { context: Any }): Record<string, Evidence | null> {
@@ -159,7 +168,7 @@ export function evidence(r: SiteRegion & { context: Any }): Record<string, Evide
     privacy: note(site.privacy_local) ?? note(country.privacy),
     residency: note(country.residency),
     foreign_land: note(country.foreign_land),
-    land_cost: note(site.land_cost),
+    land_cost: both(landPrice(site.land_cost, f.land_cost_usd_acre), note(site.land_cost)),
     building: note(site.building),
     density_legal: note(site.density_legal),
     water_rights: note(site.water_rights),
