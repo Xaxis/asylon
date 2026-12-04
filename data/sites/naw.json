@@ -3012,7 +3012,7 @@
     "pop_density": {
       "value": 8.5,
       "unit": "people/km2",
-      "note": "Comox Valley Area C (Puntledge - Black Creek): 9,158 people on 1,072 km2 in 2021; Area A (Baynes Sound and Denman/Hornby) is 16.1/km2, while Strathcona Area A and Mount Waddington Area A are each 0.1/km2; Courtenay has 28,420 people and Campbell River 35,519 [@statcan2022census].",
+      "note": "Comox Valley Area C (Puntledge - Black Creek), the uplands the research names first among the places to search: 9,158 people on 1,072 km2 in 2021; Area A (Baynes Sound and Denman/Hornby) is 16.1/km2, while Strathcona Area A and Mount Waddington Area A are each 0.1/km2; Courtenay has 28,420 people and Campbell River 35,519 [@statcan2022census].",
       "sources": [
         "statcan2022census"
       ],

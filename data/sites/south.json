@@ -1430,14 +1430,15 @@
   },
   {
     "id": "cl-los-lagos",
-    "admin_area": "Llanquihue Province, Los Lagos Region (comunas of Puerto Varas, Llanquihue, Frutillar, Puerto Octay, Fresia, Cochamó); representative point between Llanquihue and Frutillar on the west shore of Lago Llanquihue",
+    "admin_area": "Los Lagos Region: the comunas of Puerto Varas, Llanquihue, Frutillar, Fresia and Cochamó (Llanquihue Province) and Puerto Octay (Osorno Province); representative point between Llanquihue and Frutillar on the west shore of Lago Llanquihue",
     "towns": "Puerto Varas, Llanquihue, Frutillar, Puerto Octay, Fresia, Ensenada, Cochamó; Puerto Montt (regional capital) to the south",
     "pop_density": {
-      "value": 13.0,
+      "value": 9.7,
       "unit": "people/km2",
-      "note": "Puerto Varas comuna: 52,942 people (2024 census) over 4,065 km2 [@wikipediaes2026puertovaras]. The comuna mixes the town with Andean land, so density varies widely across it.",
+      "note": "The six comunas together: 118,968 people in the 2024 census over 12,281 km2, lakes included. Llanquihue, where the region point lies, has 41.8 per km2, Frutillar 27.2, Puerto Varas 13.2, Fresia 9.7, Puerto Octay 4.9 and Cochamo 1.1.",
       "sources": [
-        "wikipediaes2026puertovaras"
+        "ine2025censo2024d1",
+        "ine2019censo2017superficie"
       ],
       "date": "2024"
     },

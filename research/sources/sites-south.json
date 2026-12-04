@@ -6826,5 +6826,29 @@
     "type": "law",
     "accessed": "2026-12-03",
     "note": "Read through a headless browser (the council's site answers automated clients with an empty bot check); the chapter PDFs of September 2023 give the same rules. Rule 40: taking surface water is permitted if 'The total take per landholding does not exceed 2 litres per second, up to a maximum volume of 25,000 litres per day', no other lawful take is affected, the intake has a fish screen and the council is told first. Rule 39, for listed main stems including the 'Buller River downstream of Te Kuha' and the 'Grey River downstream of the Clarke River confluence': up to 50 L/s and 'a maximum volume of 1,500,000 litres per day'. Rule 44, groundwater: 'does not exceed two litres per second, up to a maximum volume of 50,000 litres per day'. Policy 7.3.5: 'Permitted activity takes are not restricted by any minimum flows.' Rule 55 makes larger takes restricted discretionary within 20% of mean annual low flow and 'does not need to be notified'. Rule 41: 'The take, use or diversion of surface water for small scale hydro electricity generation is a permitted activity' if 'The total rate of take does not exceed 200 litres per second' and 'does not exceed 25% of the instantaneous river flow at the point of take', with a fish screen and notice; Rule 67 permits the clean return flow. Rule 25 permits an intake structure in the bed whose base 'does not exceed 2m2'. Rule 50 permits a dam only where 'the catchment upstream of the dam does not exceed 50 hectares', 3 m deep and 20,000 m3; Rule 60 ('Other hydroelectric activities') makes other hydro damming, taking and diversion discretionary. The plan lists no fully allocated catchment. The Buller and Grey water conservation orders (Schedules 5 and 6) keep named rivers 'in their natural state' and Rule 62 prohibits damming the Ahaura Gorge."
+  },
+  {
+    "key": "ine2025censo2024d1",
+    "title": "Población censada por sexo y edad en grupos quinquenales (cuadro D1), Censo de Población y Vivienda 2024",
+    "authors": "Instituto Nacional de Estadísticas",
+    "publisher": "Instituto Nacional de Estadísticas (Chile)",
+    "date": "2025-12-04",
+    "url": "https://censo2024.ine.gob.cl/resultados/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Population counted in the 2024 census, comuna totals: Puerto Varas 52,942; Frutillar 22,554; Llanquihue 18,088; Fresia 12,320; Puerto Octay 8,865 (Osorno Province); Cochamó 4,199."
+  },
+  {
+    "key": "ine2019censo2017superficie",
+    "title": "Censo 2017 Comuna: Población, viviendas por área y densidad",
+    "authors": "Instituto Nacional de Estadísticas",
+    "publisher": "Instituto Nacional de Estadísticas (Chile), Geodatos Abiertos",
+    "date": "2019-09-24",
+    "url": "https://geoine-ine-chile.opendata.arcgis.com/datasets/1c64fcb18f5a41e088b25ef9f42b58d7_0",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Official comuna area in km2, lakes included: Puerto Varas 4,020.08; Cochamó 3,931.64; Puerto Octay 1,793.45; Fresia 1,274.17; Frutillar 828.12; Llanquihue 433.09. Lists Puerto Octay under Osorno Province."
   }
 ]
