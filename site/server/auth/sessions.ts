@@ -75,14 +75,16 @@ export async function memberFor(email: string): Promise<{ id: string; created: b
 }
 
 /**
- * The member who signs in with their own orangecheck, found by its did:oc, and where that did:oc
- * came from (a Connect identity never signs in).
+ * The member a sign-in with this orangecheck did:oc reaches, and where the did:oc came from: their
+ * own sign-in, one they linked, or Connect (a Connect identity never signs in).
  */
 export async function memberByDid(
   did: string,
-): Promise<{ id: string; from: "connect" | "signin" } | undefined> {
-  const [row] = await pg()<{ id: string; from: "connect" | "signin" }[]>`
-    select id, did_oc_from as "from" from asylon.members where did_oc = ${did}`;
+): Promise<{ id: string; from: "connect" | "signin" | "linked" } | undefined> {
+  // Their own did:oc, or the one they linked (migration 0012 keeps the two apart across members).
+  const [row] = await pg()<{ id: string; from: "connect" | "signin" | "linked" }[]>`
+    select id, case when did_oc = ${did} then did_oc_from else 'linked' end as "from"
+    from asylon.members where did_oc = ${did} or did_oc_linked = ${did}`;
   return row;
 }
 

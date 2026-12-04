@@ -39,11 +39,12 @@ const {
   MAIL_DIR,
   OC_TEST_CONNECT_KEY: KEY,
   OC_TEST_WALLET_KEY_1: WALLET,
+  OC_TEST_WALLET_KEY_2: WALLET2,
 } = process.env;
 const SHOTS = process.env.SHOTS ?? join(process.env.TMPDIR ?? "/tmp", "asylon-orangecheck-shots");
-if (!DATABASE_URL || !MAIL_DIR || !KEY || !WALLET)
+if (!DATABASE_URL || !MAIL_DIR || !KEY || !WALLET || !WALLET2)
   throw new Error(
-    "DATABASE_URL, MAIL_DIR, OC_TEST_CONNECT_KEY and OC_TEST_WALLET_KEY_1 must be set.",
+    "DATABASE_URL, MAIL_DIR, OC_TEST_CONNECT_KEY and OC_TEST_WALLET_KEY_1 and _2 must be set.",
   );
 if (!/@(localhost|127\.0\.0\.1)[:/]/.test(DATABASE_URL))
   throw new Error(
@@ -54,6 +55,7 @@ mkdirSync(SHOTS, { recursive: true });
 const stamp = Date.now();
 const memberA = `test-oc-a-${stamp}@example.com`;
 const memberB = `test-oc-b-${stamp}@example.com`;
+const memberC = `test-oc-c-${stamp}@example.com`;
 const connect = { apiKey: KEY, origin: TEST_ORIGIN } as const;
 /** Where the test stack's claim links point: its ochk.app. */
 const CLAIM_HOST = "oc-app-test.vercel.app";
@@ -132,7 +134,13 @@ async function walletSignIn(page: Page, key: string): Promise<{ token: string }>
     await route.continue();
   });
   await page.goto("/signin");
-  const button = page.locator("[data-oc-sign-in]:not([disabled])");
+  await popupSign(page, page.locator("[data-oc-sign-in]:not([disabled])"), key);
+  await page.waitForURL(/\/members/);
+  return { token };
+}
+
+/** Clicks `button`, which opens orangecheck's window, and signs its message with `key` there. */
+async function popupSign(page: Page, button: ReturnType<Page["locator"]>, key: string) {
   await button.waitFor();
   const [popup] = await Promise.all([page.waitForEvent("popup"), button.click()]);
   check(
@@ -150,8 +158,6 @@ async function walletSignIn(page: Page, key: string): Promise<{ token: string }>
   check(message.length > 0, "with no wallet in the browser, the popup shows the message to sign");
   await manual.getByLabel("Signature").fill(signMessage(address, message, key));
   await manual.getByRole("button", { name: /Sign me in/ }).click();
-  await page.waitForURL(/\/members/);
-  return { token };
 }
 
 /** The page at both widths and both themes: axe, no sideways scroll, a shot each. */
@@ -195,8 +201,9 @@ const memberRow = (where: string, value: string) =>
     did_oc_from: string | null;
     oc_tried_at: Date | null;
     oc_refused_at: Date | null;
+    did_oc_linked: string | null;
   }>(
-    `select id, email, did_oc, did_oc_from, oc_tried_at, oc_refused_at from asylon.members where ${where} = $1`,
+    `select id, email, did_oc, did_oc_from, oc_tried_at, oc_refused_at, did_oc_linked from asylon.members where ${where} = $1`,
     [value],
   );
 const queued = async (id: string) =>
@@ -417,12 +424,130 @@ try {
   check(!(await memberRow("id", own.id)), "the orangecheck member deleted their account");
   check((await queued(own.id)) === 0, "their own orangecheck account is left alone");
   await w.close();
+
+  // Member C joins by email and links the orangecheck account they sign in with (wallet key 2):
+  // a sign-in with it then reaches member C, and unlinking ends those sessions.
+  const c = await emailSignIn(browser, memberC);
+  const rowC = await until(async () => {
+    const r = await memberRow("email", memberC);
+    return r?.did_oc ? r : undefined;
+  }, "member C's did:oc");
+  made.push({
+    did: rowC.did_oc as string,
+    how: "connect (member C)",
+    userId: rowC.id,
+    deleted: false,
+  });
+  const linkStatus = () =>
+    c.page.evaluate(
+      async () =>
+        (
+          await fetch("/api/auth/oc/link", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ token: "not-a-token" }),
+          })
+        ).status,
+    );
+  // Activity never makes a session fresh: only the email code's own time counts.
+  await db.query(
+    "update asylon.sessions set created_at = now() - interval '11 minutes', seen_at = now() where member_id = $1",
+    [rowC.id],
+  );
+  await c.page.goto("/members/account");
+  check(
+    (await c.page.getByRole("button", { name: "Sign in again to link" }).count()) === 1 &&
+      (await c.page.locator("[data-oc-link]").count()) === 0 &&
+      (await linkStatus()) === 403,
+    "an email sign-in older than 10 minutes cannot link, however recently it was used (403)",
+  );
+  await db.query("update asylon.sessions set created_at = now() where member_id = $1", [rowC.id]);
+  await c.page.goto("/members/account");
+  await popupSign(c.page, c.page.locator("[data-oc-link]:not([disabled])"), WALLET2);
+  await c.page.getByText("Linked:").waitFor({ timeout: 60_000 });
+  const linkedC = await memberRow("id", rowC.id);
+  const P = linkedC?.did_oc_linked ?? "";
+  check(
+    /^did:oc:[0-9a-f]{32}$/.test(P) && P !== rowC.did_oc && linkedC?.did_oc === rowC.did_oc,
+    `member C linked their own orangecheck account (${P}) beside the one Connect made`,
+  );
+  made.push({ did: P, how: "popup link (wallet key 2)", userId: null, deleted: false });
+  const linkedAudit = await one<{ n: number }>(
+    "select count(*)::int as n from asylon.audit_log where actor = $1 and action = 'oc.linked'",
+    [memberC],
+  );
+  check(linkedAudit?.n === 1, "the audit log records the link");
+  await look(c.ctx, "/members/account", "account-linked");
+
+  // The database keeps one did:oc to one member, whichever column holds it.
+  const refusedBy = async (sql: string, values: unknown[]) => {
+    try {
+      await db.query(sql, values);
+      return "accepted";
+    } catch (e) {
+      return (e as { code?: string }).code ?? "error";
+    }
+  };
+  const asOwn = await refusedBy(
+    "insert into asylon.members (id, did_oc, did_oc_from) values ($1, $2, 'signin')",
+    [`m_t1_${stamp}`, P],
+  );
+  await db.query("insert into asylon.members (id, email) values ($1, $2)", [
+    `m_t2_${stamp}`,
+    `test-oc-t-${stamp}@example.com`,
+  ]);
+  const asLinked = await refusedBy("update asylon.members set did_oc_linked = $1 where id = $2", [
+    P,
+    `m_t2_${stamp}`,
+  ]);
+  const anOwn = await refusedBy("update asylon.members set did_oc_linked = $1 where id = $2", [
+    rowC.did_oc,
+    `m_t2_${stamp}`,
+  ]);
+  await db.query("delete from asylon.members where id = any($1)", [
+    [`m_t1_${stamp}`, `m_t2_${stamp}`],
+  ]);
+  check(
+    asOwn === "23505" && asLinked === "23505" && anOwn === "23505",
+    `a linked did:oc is refused as another member's own or linked, and an own one as linked (${asOwn}, ${asLinked}, ${anOwn})`,
+  );
+
+  // Signing in with the linked account reaches member C, with their email.
+  await c.page.locator("form[action='/api/auth/signout'] button").click();
+  await c.page.waitForURL((u) => u.pathname === "/");
+  await walletSignIn(c.page, WALLET2);
+  await c.page.goto("/members/account");
+  const ocSessions = () =>
+    one<{ n: number }>(
+      "select count(*)::int as n from asylon.sessions where member_id = $1 and oc_rh is not null",
+      [rowC.id],
+    );
+  check(
+    (await c.page.locator("main").textContent())?.includes(`Signed in as ${memberC}`) === true &&
+      (await ocSessions())?.n === 1,
+    "signing in with the linked orangecheck account reaches member C, in a session that keeps its handle",
+  );
+
+  // Unlinking ends every session orangecheck started, this one included.
+  const unlink = c.page.getByRole("button", { name: "Unlink" });
+  await hydrated(unlink);
+  await unlink.click();
+  await until(
+    async () => ((await memberRow("id", rowC.id))?.did_oc_linked === null ? true : undefined),
+    "the unlink",
+  );
+  await c.page.goto("/members/account");
+  check(
+    (await ocSessions())?.n === 0 && new URL(c.page.url()).pathname === "/signin",
+    "unlinking removes the link and ends the orangecheck sessions, so this browser signs in again",
+  );
+  await c.ctx.close();
 } finally {
   await browser.close();
   // A run that stopped early: delete its members here. The trigger queues any Connect account,
   // and the queue is sent now.
   await db.query("delete from asylon.members where email = any($1) or did_oc_from = 'signin'", [
-    [memberA, memberB],
+    [memberA, memberB, memberC],
   ]);
   for (const { user_id } of (await db.query("select user_id from asylon.oc_deletions")).rows as {
     user_id: string;

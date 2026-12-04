@@ -76,7 +76,8 @@ export function OcSignIn({ popupOrigin, next }: { popupOrigin: string; next: str
       <p className="muted" style={{ margin: 0, fontSize: "0.9rem" }}>
         Sign-in tokens are issued by ochk.io and checked here against its public keys. Asylon gets
         your orangecheck id, not your email. If no account here has that id, a new one opens with no
-        email address, so we send you no mail. An account you already have by email stays separate.
+        email address, so we send you no mail. To reach an account you have by email, sign in with
+        your email once and link orangecheck on its Account page.
       </p>
       {error ? (
         <p role="alert" className="note" style={{ margin: 0, borderColor: "var(--signal)" }}>

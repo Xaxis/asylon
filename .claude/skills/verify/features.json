@@ -201,6 +201,14 @@
       "tests": []
     },
     {
+      "id": "api:POST /api/auth/oc/link",
+      "kind": "api",
+      "entry": "site/app/api/auth/oc/link/route.ts",
+      "reach": "POST http://localhost:4610/api/auth/oc/link",
+      "area": "auth",
+      "tests": []
+    },
+    {
       "id": "api:POST /api/auth/signout",
       "kind": "api",
       "entry": "site/app/api/auth/signout/route.ts",

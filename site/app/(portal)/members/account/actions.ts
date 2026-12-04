@@ -12,7 +12,7 @@ import { COOKIE, endSession } from "@/server/auth/sessions";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { eraseMember, getMember } from "@/server/members";
-import { claimLink } from "@/server/oc/site";
+import { claimLink, unlinkOc } from "@/server/oc/site";
 import { createToken, revokeAllTokens, revokeToken, TokenLimit } from "@/server/tokens";
 
 export async function endOne(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -147,4 +147,21 @@ export async function claimOc(_prev: ActionState): Promise<ActionState> {
   // The link is a one-time credential: the log records that one was made, never the link.
   await audit({ actor: viewer.actor, action: "oc.claim_link", detail: { did_oc: member.did_oc } });
   redirect(link.url);
+}
+
+/** Unlinks the member's linked orangecheck account; every session it started ends. */
+export async function unlinkAction(_prev: ActionState): Promise<ActionState> {
+  const viewer = await requireViewer();
+  const was = await unlinkOc(viewer.memberId, viewer.actor);
+  // This session may have been one of them: the next page asks for a sign-in if so.
+  revalidatePath("/members/account");
+  return was ? done("Unlinked.") : failed("There was no orangecheck account linked.");
+}
+
+/** Ends this session and asks for a fresh sign-in, which linking needs, then comes back here. */
+export async function signInAgain(_prev: ActionState): Promise<ActionState> {
+  const viewer = await requireViewer();
+  await endSession(viewer.session.id, viewer.memberId);
+  (await cookies()).delete(COOKIE);
+  redirect("/signin?next=/members/account");
 }

@@ -7,8 +7,19 @@ import { listSessions } from "@/server/auth/sessions";
 import { requireViewer } from "@/server/auth/viewer";
 import { env } from "@/server/env";
 import { getMember } from "@/server/members";
+import { LINK_FRESH_MS, oc } from "@/server/oc/site";
 import { listTokens } from "@/server/tokens";
-import { claimOc, deleteAccount, endOne, endOthers, endToken, makeToken } from "./actions";
+import {
+  claimOc,
+  deleteAccount,
+  endOne,
+  endOthers,
+  endToken,
+  makeToken,
+  signInAgain,
+  unlinkAction,
+} from "./actions";
+import { LinkOc } from "./LinkOc";
 import { TokenForm } from "./TokenForm";
 
 export const metadata: Metadata = { title: "Account" };
@@ -49,6 +60,10 @@ export default async function Account() {
     getMember(viewer.memberId),
   ]);
   const did = member.did_oc_from === "signin" ? member.did_oc : null;
+  const signIn = oc().signIn;
+  // Linking needs an email sign-in from the last ten minutes (the route checks it again).
+  const fresh =
+    !viewer.session.oc && Date.now() - viewer.session.createdAt.getTime() <= LINK_FRESH_MS;
   const liveTokens = tokens.filter((t) => isLive(t)).length;
   const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
   return (
@@ -164,27 +179,78 @@ export default async function Account() {
         ) : null}
       </section>
 
-      {member.did_oc_from === "connect" ? (
+      {viewer.email && (member.did_oc_from === "connect" || signIn) ? (
         <section className="panel stack" aria-labelledby="orangecheck">
           <h2 id="orangecheck">Your orangecheck account</h2>
-          <p style={{ margin: 0 }}>
-            When you joined, orangecheck (ochk.io) made you an account,{" "}
-            <code style={{ overflowWrap: "anywhere" }}>{member.did_oc}</code>. From us it knows only
-            an opaque member number, never your email address or name, and until you claim it nobody
-            can sign in to it.
-          </p>
-          <p style={{ margin: 0 }}>
-            Claim it to make it yours on ochk.app. The button makes a link that works once, for 15
-            minutes, and takes you there. A claimed account stays yours if you leave Asylon. Signing
-            in here with orangecheck reaches a separate Asylon account, so keep signing in with your
-            email.
-          </p>
-          <ActionForm
-            action={claimOc}
-            submit="Claim it on ochk.app"
-            busy="Making the link…"
-            quiet
-          />
+          {member.did_oc_from === "connect" ? (
+            <>
+              <p style={{ margin: 0 }}>
+                When you joined, orangecheck (ochk.io) made you an account,{" "}
+                <code style={{ overflowWrap: "anywhere" }}>{member.did_oc}</code>. From us it knows
+                only an opaque member number, never your email address or name, and until you claim
+                it nobody can sign in to it.
+              </p>
+              <p style={{ margin: 0 }}>
+                Claim it to make it yours on ochk.app. The button makes a link that works once, for
+                15 minutes, and takes you there. Claiming joins it into an orangecheck account of
+                your own, which stays yours if you leave Asylon.
+              </p>
+              <ActionForm
+                action={claimOc}
+                submit="Claim it on ochk.app"
+                busy="Making the link…"
+                quiet
+              />
+            </>
+          ) : null}
+          {signIn ? (
+            <div
+              className="stack"
+              style={{ marginTop: member.did_oc_from === "connect" ? "1.25rem" : 0 }}
+            >
+              <h3 id="oc-link" style={{ margin: 0 }}>
+                Signing in with orangecheck
+              </h3>
+              {member.did_oc_linked ? (
+                <>
+                  <p style={{ margin: 0 }}>
+                    Linked: <code style={{ overflowWrap: "anywhere" }}>{member.did_oc_linked}</code>
+                    . Signing in here with orangecheck reaches this account, as your email does.
+                  </p>
+                  <ActionForm action={unlinkAction} submit="Unlink" busy="Unlinking…" quiet>
+                    <p className="muted" style={{ margin: 0 }}>
+                      Unlinking signs out every session that began with orangecheck.
+                    </p>
+                  </ActionForm>
+                </>
+              ) : (
+                <>
+                  <p style={{ margin: 0 }}>
+                    Link the orangecheck account you sign in with, and signing in here with
+                    orangecheck reaches this account.
+                    {member.did_oc_from === "connect"
+                      ? " If you claimed the account above, link the account you joined it into."
+                      : ""}{" "}
+                    Without a link, signing in with orangecheck opens a separate Asylon account.
+                  </p>
+                  {fresh ? (
+                    <LinkOc popupOrigin={signIn.meOrigin} />
+                  ) : (
+                    <ActionForm
+                      action={signInAgain}
+                      submit="Sign in again to link"
+                      busy="Signing out…"
+                      quiet
+                    >
+                      <p className="muted" style={{ margin: 0 }}>
+                        Linking needs a sign-in with your email code from the last 10 minutes.
+                      </p>
+                    </ActionForm>
+                  )}
+                </>
+              )}
+            </div>
+          ) : null}
         </section>
       ) : null}
 

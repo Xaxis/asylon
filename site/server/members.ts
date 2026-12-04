@@ -17,6 +17,8 @@ export interface Member {
   /** Their orangecheck id: made for them through Connect, or their own from signing in with it. */
   did_oc: string | null;
   did_oc_from: "connect" | "signin" | null;
+  /** The orangecheck account the member linked to sign in with (migration 0012). */
+  did_oc_linked: string | null;
   created_at: Date;
   display_name: string;
   stage: Stage;

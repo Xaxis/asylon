@@ -19,7 +19,7 @@ import { overlookKey, tell } from "../overlook";
 import { type OcConfig, ocConfig } from "./config";
 import { connectClaimLink } from "./connect";
 import { sessionCheck } from "./ended";
-import { type Exchanged, exchange } from "./exchange";
+import { type Exchanged, exchange, type Linked, link } from "./exchange";
 import { forgetMember, type OcDeps, pgStore, provisionLater, sweepOc } from "./provision";
 
 let cached: OcConfig | undefined;
@@ -134,5 +134,65 @@ export async function exchangeToken(
     revoke: (t) => revokeToken(t, { issuer: signIn.issuer }),
     audit: (action, actor, detail) =>
       audit({ actor, action, detail: { ...detail, ip: meta.ipPrefix } }),
+  });
+}
+
+/** How recent the email sign-in must be to link an orangecheck account (ochk's playbook, step 4). */
+export const LINK_FRESH_MS = 10 * 60_000;
+
+/**
+ * Links the orangecheck account a token proves to a member signed in by email in the last ten
+ * minutes (exchange.ts, link). The route checks who is asking; this checks the token.
+ */
+export async function linkToken(
+  token: unknown,
+  memberId: string,
+  actor: string,
+  ip: string,
+): Promise<Linked> {
+  const signIn = oc().signIn;
+  if (!signIn) throw new Error("orangecheck sign-in is off.");
+  const audience = env().PUBLIC_ORIGIN;
+  return link(token, memberId, {
+    check: (t) => checkOcToken(t, { audience, issuer: signIn.issuer }),
+    rule: (s) => checkSignInRule(s, { projectKey: signIn.projectKey, meOrigin: signIn.meOrigin }),
+    ended: async (s) => (await sessionCheck()?.status(s)) ?? "live",
+    spend,
+    memberByDid,
+    async store(id, did) {
+      try {
+        const rows = await pg()`
+          update asylon.members set did_oc_linked = ${did}, oc_linked_at = now()
+          where id = ${id} and did_oc_linked is null and email is not null`;
+        return rows.count === 1 ? "linked" : "has_one";
+      } catch (e) {
+        // The unique column or migration 0012's trigger: another member has this did:oc.
+        if ((e as { code?: string }).code === "23505") return "taken";
+        throw e;
+      }
+    },
+    revoke: (t) => revokeToken(t, { issuer: signIn.issuer }),
+    audit: (action, detail) => audit({ actor, action, detail: { ...detail, ip } }),
+  });
+}
+
+/**
+ * Unlinks the member's linked orangecheck account and ends every session it started, so nothing
+ * signed in with it stays. Returns whether there was one.
+ */
+export async function unlinkOc(memberId: string, actor: string): Promise<boolean> {
+  return pg().begin(async (tx) => {
+    const [was] = await tx<{ did: string | null }[]>`
+      select did_oc_linked as did from asylon.members where id = ${memberId} for update`;
+    if (!was?.did) return false;
+    await tx`update asylon.members set did_oc_linked = null, oc_linked_at = null
+      where id = ${memberId}`;
+    const ended = await tx`
+      delete from asylon.sessions where member_id = ${memberId} and oc_rh is not null`;
+    await audit(
+      { actor, action: "oc.unlinked", detail: { did_oc: was.did, sessions: ended.count } },
+      tx,
+    );
+    return true;
   });
 }

@@ -4,7 +4,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Ended, Handle } from "../server/oc/ended.ts";
-import { type ExchangeDeps, exchange, type OcSession } from "../server/oc/exchange.ts";
+import {
+  type ExchangeDeps,
+  exchange,
+  type LinkDeps,
+  link,
+  type OcSession,
+} from "../server/oc/exchange.ts";
 
 const AUD = "http://localhost:4644";
 const DID = `did:oc:${"ab".repeat(16)}`;
@@ -177,4 +183,110 @@ test("anything but a token-sized string is refused before ochk.io is asked", asy
     assert.equal((await exchange(t, deps)).status, 400);
   }
   assert.equal(asked, 0);
+});
+
+test("a did:oc a member linked signs in to that member", async () => {
+  const { deps, did } = world({
+    memberByDid: async () => ({ id: "m_email", from: "linked" }),
+  });
+  const r = await exchange("token", deps);
+  assert.equal(r.status, 200);
+  assert.deepEqual(did.joined, [], "no new member");
+  assert.equal(did.sessions[0]?.memberId, "m_email");
+});
+
+/** Fakes for linking: `owners` maps a did:oc to the member it reaches and how. */
+function linkWorld(
+  over: Partial<LinkDeps<OcSession>> = {},
+  owners = new Map<string, { id: string; from: "connect" | "signin" | "linked" }>(),
+) {
+  const did = {
+    spent: [] as string[],
+    stored: [] as { memberId: string; did: string }[],
+    revoked: [] as string[],
+    audit: [] as string[],
+  };
+  const deps: LinkDeps<OcSession> = {
+    check: async () => ({ status: "valid", session }),
+    rule: async () => ({ ok: true }),
+    ended: async (): Promise<Ended> => "live",
+    async spend(jti) {
+      if (did.spent.includes(jti)) return false;
+      did.spent.push(jti);
+      return true;
+    },
+    memberByDid: async (d) => owners.get(d),
+    async store(memberId, d) {
+      did.stored.push({ memberId, did: d });
+      owners.set(d, { id: memberId, from: "linked" });
+      return "linked";
+    },
+    async revoke(t) {
+      did.revoked.push(t);
+      return { ok: true };
+    },
+    async audit(action) {
+      did.audit.push(action);
+    },
+    log: () => {},
+    ...over,
+  };
+  return { deps, did };
+}
+
+test("linking stores the token's did:oc beside the member's, records it, and revokes the token", async () => {
+  const { deps, did } = linkWorld();
+  const r = await link("token", "m_email", deps);
+  assert.deepEqual(r, { status: 200, body: { ok: true, did_oc: DID } });
+  assert.deepEqual(did.stored, [{ memberId: "m_email", did: DID }]);
+  assert.deepEqual(did.audit, ["oc.linked"]);
+  assert.deepEqual(did.revoked, ["token"]);
+  // Linking the same account again is a success that changes nothing.
+  const again = linkWorld({}, new Map([[DID, { id: "m_email", from: "linked" as const }]]));
+  assert.equal((await link("token", "m_email", again.deps)).status, 200);
+  assert.deepEqual(again.did.stored, []);
+});
+
+test("an orangecheck account another member has, or a Connect account, is never linked", async () => {
+  for (const owner of [
+    { id: "m_other", from: "signin" as const },
+    { id: "m_other", from: "linked" as const },
+    { id: "m_email", from: "connect" as const },
+  ]) {
+    const { deps, did } = linkWorld({}, new Map([[DID, owner]]));
+    const r = await link("token", "m_email", deps);
+    assert.equal(r.status, 409, JSON.stringify(owner));
+    assert.deepEqual(did.stored, []);
+    assert.deepEqual(did.revoked, ["token"], "spent, so revoked even when refused");
+  }
+  // The database's own check, for a race the lookup missed, refuses the same way.
+  const raced = linkWorld({ store: async () => "taken" });
+  assert.equal((await link("token", "m_email", raced.deps)).status, 409);
+  const hasOne = linkWorld({ store: async () => "has_one" });
+  const r = await link("token", "m_email", hasOne.deps);
+  assert.equal(r.status, 409);
+  assert.equal(r.status === 409 && r.body.error, "has_one");
+});
+
+test("linking refuses a token before spending it, as sign-in does", async () => {
+  const cases: Partial<LinkDeps<OcSession>>[] = [
+    { check: async () => ({ status: "invalid" }) },
+    { check: async () => ({ status: "unavailable" }) },
+    { rule: async () => ({ ok: false, status: 403 }) },
+    { ended: async (): Promise<Ended> => "revoked" },
+    { ended: async (): Promise<Ended> => "unverified" },
+  ];
+  for (const over of cases) {
+    const { deps, did } = linkWorld(over);
+    const r = await link("token", "m_email", deps);
+    assert.notEqual(r.status, 200);
+    assert.deepEqual(did.spent, [], "nothing spent");
+    assert.deepEqual(did.stored, []);
+  }
+  const { deps, did } = linkWorld();
+  await link("token", "m_email", deps);
+  const second = await link("token", "m_email", deps);
+  assert.equal(second.status, 409, "a token links once");
+  assert.equal(did.stored.length, 1);
+  assert.equal((await link(42, "m_email", linkWorld().deps)).status, 400);
 });
