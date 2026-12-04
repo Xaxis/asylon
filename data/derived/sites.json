@@ -2348,7 +2348,7 @@
         14,
         4,
         16,
-        25,
+        24,
         9
       ],
       "scores": {
@@ -4012,7 +4012,7 @@
         23,
         15,
         7,
-        24,
+        23,
         12
       ],
       "scores": {
@@ -4288,7 +4288,7 @@
         24,
         17,
         8,
-        26,
+        25,
         15
       ],
       "scores": {
@@ -6768,7 +6768,7 @@
         11,
         22,
         28,
-        27,
+        26,
         27
       ],
       "scores": {
@@ -7322,7 +7322,7 @@
         21,
         14,
         41,
-        39,
+        38,
         17,
         33,
         30
@@ -8142,7 +8142,7 @@
         16,
         27,
         21,
-        40,
+        39,
         39,
         32
       ],
@@ -8425,7 +8425,7 @@
         39,
         28,
         33,
-        30,
+        29,
         29
       ],
       "scores": {
@@ -8974,7 +8974,7 @@
         34,
         28,
         27,
-        35,
+        34,
         33,
         32,
         21,
@@ -9537,7 +9537,7 @@
         29,
         36,
         40,
-        36,
+        35,
         32,
         34,
         40,
@@ -9820,7 +9820,7 @@
         25,
         29,
         38,
-        29,
+        28,
         36
       ],
       "scores": {
@@ -10092,7 +10092,7 @@
         26,
         34,
         35,
-        28,
+        27,
         37
       ],
       "scores": {
@@ -10647,7 +10647,7 @@
       "gated": "density_legal",
       "variant_ranks": [
         37,
-        43,
+        42,
         21,
         32,
         23,
@@ -10918,13 +10918,13 @@
       "variant_ranks": [
         38,
         33,
-        41,
+        40,
         38,
         33,
         33,
         37,
         37,
-        31,
+        30,
         40
       ],
       "scores": {
@@ -11197,12 +11197,12 @@
       "variant_ranks": [
         39,
         38,
-        40,
+        39,
         40,
         39,
-        38,
+        37,
         26,
-        43,
+        42,
         17,
         41
       ],
@@ -11477,13 +11477,13 @@
       "variant_ranks": [
         40,
         34,
-        42,
+        41,
         41,
         38,
         29,
         30,
-        41,
-        32,
+        40,
+        31,
         42
       ],
       "scores": {
@@ -11758,7 +11758,7 @@
       "gated": null,
       "variant_ranks": [
         41,
-        44,
+        43,
         27,
         33,
         20,
@@ -12018,281 +12018,6 @@
       ]
     },
     {
-      "id": "pt-centro",
-      "name": "Central Portugal interior (Cova da Beira, below Serra da Estrela)",
-      "country": "PT",
-      "group": "eu",
-      "lat": 40.14,
-      "lon": -7.5,
-      "why_considered": "Easy residency, cheap land, mild climate",
-      "rank": 42,
-      "resilience": 4.94,
-      "feasibility": 5.99,
-      "overall": 5.44,
-      "gated": null,
-      "variant_ranks": [
-        42,
-        40,
-        39,
-        43,
-        45,
-        34,
-        38,
-        39,
-        23,
-        45
-      ],
-      "scores": {
-        "nuclear_distance": 10,
-        "fallout_upwind": 8.27,
-        "city_distance": 3.88,
-        "isolation": 2.16,
-        "seismic": 10,
-        "volcanic": 10,
-        "tsunami": 10,
-        "flood_landslide": 6,
-        "wildfire": 1,
-        "geomagnetic": 10,
-        "climate_2075": 3,
-        "nuclear_winter_food": 0.35,
-        "water": 5.83,
-        "growing": 7.5,
-        "hydro": 6.96,
-        "solar": 9.19,
-        "rule_of_law": 4.89,
-        "political_stability": 6,
-        "privacy": 6,
-        "island": 0,
-        "residency": 8,
-        "foreign_land": 9,
-        "land_cost": 5.49,
-        "building": 4,
-        "density_legal": 3,
-        "water_rights": 6,
-        "hydro_permit": 4,
-        "property_rights": 6.89,
-        "tax": 4,
-        "community": 5,
-        "healthcare": 6,
-        "resupply": 9,
-        "firearms": 3
-      },
-      "filled": [
-        "land_cost"
-      ],
-      "facts": {
-        "id": "pt-centro",
-        "country": "PT",
-        "lat": 40.14,
-        "lon": -7.5,
-        "city_500k_km": 147,
-        "pop_within_200km": 7075914,
-        "quakes_m6_150km": 0,
-        "quakes_m7_300km": 0,
-        "volcano_nearest_km": 330,
-        "volcanoes_within_100km": 0,
-        "geomagnetic_lat": 43.4,
-        "relief_20km_m": 724,
-        "precip_mm": 899,
-        "gdd5": 3550,
-        "solar_kwh_m2_day": 4.59,
-        "wind_from_deg": 283,
-        "pop_density": 54.5,
-        "land_cost_usd_acre": null,
-        "researched": {
-          "soil": 5,
-          "wildfire": 1,
-          "flood_landslide": 6,
-          "tsunami": 10,
-          "water": 5,
-          "water_rights": 6,
-          "hydro_permit": 4,
-          "building": 4,
-          "density_legal": 3,
-          "tax": 4,
-          "firearms": 3,
-          "community": 5,
-          "resupply": 9,
-          "healthcare": 6,
-          "climate_2075": 3
-        },
-        "wjp_rule_of_law": 0.67,
-        "wgi_political_stability": 0.7,
-        "ipri_property_rights": 7.102,
-        "nuclear_winter_food_pct": -96.5,
-        "country_scores": {
-          "privacy": 6,
-          "residency": 8,
-          "foreign_land": 9
-        },
-        "island": "mainland"
-      },
-      "nearest_target": {
-        "id": "es-rota",
-        "name": "Naval Station Rota (US Aegis destroyers)",
-        "km": 404
-      },
-      "context": {
-        "cities": {
-          "city_1m": {
-            "name": "Porto",
-            "country": "Portugal",
-            "population": 1337000,
-            "km": 147
-          },
-          "city_500k": {
-            "name": "Porto",
-            "country": "Portugal",
-            "population": 1337000,
-            "km": 147
-          },
-          "city_100k": {
-            "name": "Coimbra",
-            "country": "Portugal",
-            "population": 106582,
-            "km": 78
-          },
-          "town_10k": {
-            "name": "Covilhã",
-            "country": "Portugal",
-            "population": 24828,
-            "km": 16
-          },
-          "pop_within_100km": 238945,
-          "pop_within_200km": 2993342,
-          "major_highway_km": 2,
-          "secondary_highway_km": 32,
-          "corridor_km": 2
-        },
-        "hazards": {
-          "volcano_nearest": {
-            "name": "Calatrava Volcanic Field",
-            "country": "Spain",
-            "km": 330,
-            "last_eruption": -3600,
-            "type": "Volcanic field"
-          },
-          "volcano_nearest_active_since_1900": {
-            "name": "Tenerife",
-            "km": 1563,
-            "last_eruption": 1909
-          },
-          "volcanoes_within_100km": 0,
-          "volcanoes_within_300km": 0,
-          "quakes_m6_150km": 0,
-          "quakes_m7_300km": 0,
-          "quake_largest_300km": {
-            "mag": 6,
-            "place": "2 km SW of Alcochete, Portugal",
-            "year": 1909
-          },
-          "coast": {
-            "km": 109,
-            "lat": 40.13,
-            "lon": -8.78
-          }
-        },
-        "relief": {
-          "elevation_m": 481,
-          "relief_20km_m": 724,
-          "relief_sd_m": 139,
-          "land_fraction": 1,
-          "geomagnetic_lat": 43.4
-        },
-        "climate": {
-          "temp_mean_c": 14.7,
-          "temp_coldest_month_c": 6.3,
-          "temp_warmest_month_c": 25,
-          "temp_min_coldest_c": -5.4,
-          "temp_max_warmest_c": 43.2,
-          "precip_mm": 899,
-          "precip_driest_month_mm": 9,
-          "solar_kwh_m2_day": 4.59,
-          "solar_worst_month_kwh_m2_day": 1.81,
-          "gdd5": 3550,
-          "hdd18": 1819,
-          "temp_monthly_c": [
-            6.3,
-            7.1,
-            9.7,
-            12.5,
-            16.2,
-            21.1,
-            24.6,
-            25,
-            21.6,
-            15.8,
-            9.7,
-            6.6
-          ],
-          "proj_2050_dT_c": null,
-          "proj_2050_dT_spread_c": null,
-          "proj_2050_dP_pct": null,
-          "proj_2050_dP_spread_pct": null
-        },
-        "population": {
-          "pop_50km": 232873,
-          "pop_100km": 1167419,
-          "pop_200km": 7075914
-        }
-      },
-      "fallout_from": [
-        {
-          "id": "pt-porto-city",
-          "name": "Porto (city)",
-          "km": 147,
-          "share": 0.106
-        },
-        {
-          "id": "pt-lisbon-city",
-          "name": "Lisbon (city)",
-          "km": 212,
-          "share": 0.053
-        },
-        {
-          "id": "fr-ile-longue",
-          "name": "Ile Longue SSBN base, Brest",
-          "km": 939,
-          "share": 0.042
-        },
-        {
-          "id": "gb-faslane",
-          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
-          "km": 1782,
-          "share": 0.011
-        },
-        {
-          "id": "fr-brest",
-          "name": "Brest naval base",
-          "km": 948,
-          "share": 0.01
-        }
-      ],
-      "confidence": "medium",
-      "strengths": [
-        "The easiest residency door in this group for ordinary Americans [@portugalist2026d7]",
-        "Open land market and abandoned villages to restore",
-        "Mild winters and long season"
-      ],
-      "weaknesses": [
-        "Extreme wildfire exposure [@wikipedia2025ptfires]",
-        "Drying climate [@ipcc2021spm]",
-        "Naturalisation moving to 10 years [@chambers2026ptnationality]",
-        "High modelled famine exposure at 150 Tg [@xia2022si]"
-      ],
-      "reaches": false,
-      "protection_rank": null,
-      "protection_variant_ranks": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    },
-    {
       "id": "ca-yt-southern-lakes",
       "name": "Southern Lakes, Yukon (Whitehorse)",
       "country": "CA",
@@ -12300,22 +12025,22 @@
       "lat": 60.72,
       "lon": -135.06,
       "why_considered": "Very low density, road-linked to Southeast Alaska",
-      "rank": 43,
+      "rank": 42,
       "resilience": 4.8,
       "feasibility": 5.87,
       "overall": 5.31,
       "gated": null,
       "variant_ranks": [
-        43,
         42,
-        44,
+        41,
+        43,
         42,
         34,
         47,
-        40,
+        39,
         44,
         41,
-        47
+        46
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -12572,6 +12297,279 @@
       ]
     },
     {
+      "id": "pt-centro",
+      "name": "Central Portugal interior (Cova da Beira, below Serra da Estrela)",
+      "country": "PT",
+      "group": "eu",
+      "lat": 40.14,
+      "lon": -7.5,
+      "why_considered": "Easy residency, cheap land, mild climate",
+      "rank": 43,
+      "resilience": 4.94,
+      "feasibility": 5.63,
+      "overall": 5.28,
+      "gated": null,
+      "variant_ranks": [
+        43,
+        44,
+        44,
+        44,
+        45,
+        38,
+        40,
+        43,
+        32,
+        47
+      ],
+      "scores": {
+        "nuclear_distance": 10,
+        "fallout_upwind": 8.27,
+        "city_distance": 3.88,
+        "isolation": 2.16,
+        "seismic": 10,
+        "volcanic": 10,
+        "tsunami": 10,
+        "flood_landslide": 6,
+        "wildfire": 1,
+        "geomagnetic": 10,
+        "climate_2075": 3,
+        "nuclear_winter_food": 0.35,
+        "water": 5.83,
+        "growing": 7.5,
+        "hydro": 6.96,
+        "solar": 9.19,
+        "rule_of_law": 4.89,
+        "political_stability": 6,
+        "privacy": 6,
+        "island": 0,
+        "residency": 8,
+        "foreign_land": 9,
+        "land_cost": 1.27,
+        "building": 4,
+        "density_legal": 3,
+        "water_rights": 6,
+        "hydro_permit": 4,
+        "property_rights": 6.89,
+        "tax": 4,
+        "community": 5,
+        "healthcare": 6,
+        "resupply": 9,
+        "firearms": 3
+      },
+      "filled": [],
+      "facts": {
+        "id": "pt-centro",
+        "country": "PT",
+        "lat": 40.14,
+        "lon": -7.5,
+        "city_500k_km": 147,
+        "pop_within_200km": 7075914,
+        "quakes_m6_150km": 0,
+        "quakes_m7_300km": 0,
+        "volcano_nearest_km": 330,
+        "volcanoes_within_100km": 0,
+        "geomagnetic_lat": 43.4,
+        "relief_20km_m": 724,
+        "precip_mm": 899,
+        "gdd5": 3550,
+        "solar_kwh_m2_day": 4.59,
+        "wind_from_deg": 283,
+        "pop_density": 54.5,
+        "land_cost_usd_acre": 19509.5,
+        "researched": {
+          "soil": 5,
+          "wildfire": 1,
+          "flood_landslide": 6,
+          "tsunami": 10,
+          "water": 5,
+          "water_rights": 6,
+          "hydro_permit": 4,
+          "building": 4,
+          "density_legal": 3,
+          "tax": 4,
+          "firearms": 3,
+          "community": 5,
+          "resupply": 9,
+          "healthcare": 6,
+          "climate_2075": 3
+        },
+        "wjp_rule_of_law": 0.67,
+        "wgi_political_stability": 0.7,
+        "ipri_property_rights": 7.102,
+        "nuclear_winter_food_pct": -96.5,
+        "country_scores": {
+          "privacy": 6,
+          "residency": 8,
+          "foreign_land": 9
+        },
+        "island": "mainland"
+      },
+      "nearest_target": {
+        "id": "es-rota",
+        "name": "Naval Station Rota (US Aegis destroyers)",
+        "km": 404
+      },
+      "context": {
+        "cities": {
+          "city_1m": {
+            "name": "Porto",
+            "country": "Portugal",
+            "population": 1337000,
+            "km": 147
+          },
+          "city_500k": {
+            "name": "Porto",
+            "country": "Portugal",
+            "population": 1337000,
+            "km": 147
+          },
+          "city_100k": {
+            "name": "Coimbra",
+            "country": "Portugal",
+            "population": 106582,
+            "km": 78
+          },
+          "town_10k": {
+            "name": "Covilhã",
+            "country": "Portugal",
+            "population": 24828,
+            "km": 16
+          },
+          "pop_within_100km": 238945,
+          "pop_within_200km": 2993342,
+          "major_highway_km": 2,
+          "secondary_highway_km": 32,
+          "corridor_km": 2
+        },
+        "hazards": {
+          "volcano_nearest": {
+            "name": "Calatrava Volcanic Field",
+            "country": "Spain",
+            "km": 330,
+            "last_eruption": -3600,
+            "type": "Volcanic field"
+          },
+          "volcano_nearest_active_since_1900": {
+            "name": "Tenerife",
+            "km": 1563,
+            "last_eruption": 1909
+          },
+          "volcanoes_within_100km": 0,
+          "volcanoes_within_300km": 0,
+          "quakes_m6_150km": 0,
+          "quakes_m7_300km": 0,
+          "quake_largest_300km": {
+            "mag": 6,
+            "place": "2 km SW of Alcochete, Portugal",
+            "year": 1909
+          },
+          "coast": {
+            "km": 109,
+            "lat": 40.13,
+            "lon": -8.78
+          }
+        },
+        "relief": {
+          "elevation_m": 481,
+          "relief_20km_m": 724,
+          "relief_sd_m": 139,
+          "land_fraction": 1,
+          "geomagnetic_lat": 43.4
+        },
+        "climate": {
+          "temp_mean_c": 14.7,
+          "temp_coldest_month_c": 6.3,
+          "temp_warmest_month_c": 25,
+          "temp_min_coldest_c": -5.4,
+          "temp_max_warmest_c": 43.2,
+          "precip_mm": 899,
+          "precip_driest_month_mm": 9,
+          "solar_kwh_m2_day": 4.59,
+          "solar_worst_month_kwh_m2_day": 1.81,
+          "gdd5": 3550,
+          "hdd18": 1819,
+          "temp_monthly_c": [
+            6.3,
+            7.1,
+            9.7,
+            12.5,
+            16.2,
+            21.1,
+            24.6,
+            25,
+            21.6,
+            15.8,
+            9.7,
+            6.6
+          ],
+          "proj_2050_dT_c": null,
+          "proj_2050_dT_spread_c": null,
+          "proj_2050_dP_pct": null,
+          "proj_2050_dP_spread_pct": null
+        },
+        "population": {
+          "pop_50km": 232873,
+          "pop_100km": 1167419,
+          "pop_200km": 7075914
+        }
+      },
+      "fallout_from": [
+        {
+          "id": "pt-porto-city",
+          "name": "Porto (city)",
+          "km": 147,
+          "share": 0.106
+        },
+        {
+          "id": "pt-lisbon-city",
+          "name": "Lisbon (city)",
+          "km": 212,
+          "share": 0.053
+        },
+        {
+          "id": "fr-ile-longue",
+          "name": "Ile Longue SSBN base, Brest",
+          "km": 939,
+          "share": 0.042
+        },
+        {
+          "id": "gb-faslane",
+          "name": "HMNB Clyde, Faslane (Vanguard SSBN base)",
+          "km": 1782,
+          "share": 0.011
+        },
+        {
+          "id": "fr-brest",
+          "name": "Brest naval base",
+          "km": 948,
+          "share": 0.01
+        }
+      ],
+      "confidence": "medium",
+      "strengths": [
+        "The easiest residency door in this group for ordinary Americans [@portugalist2026d7]",
+        "Open land market and abandoned villages to restore",
+        "Mild winters and long season"
+      ],
+      "weaknesses": [
+        "Extreme wildfire exposure [@wikipedia2025ptfires]",
+        "Drying climate [@ipcc2021spm]",
+        "Naturalisation moving to 10 years [@chambers2026ptnationality]",
+        "High modelled famine exposure at 150 Tg [@xia2022si]"
+      ],
+      "reaches": false,
+      "protection_rank": null,
+      "protection_variant_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
       "id": "ca-on-north",
       "name": "Northern Ontario (Temiskaming)",
       "country": "CA",
@@ -12586,13 +12584,13 @@
       "gated": null,
       "variant_ranks": [
         44,
+        40,
+        45,
+        43,
+        42,
+        36,
+        45,
         41,
-        45,
-        44,
-        42,
-        37,
-        45,
-        42,
         45,
         48
       ],
@@ -12865,7 +12863,7 @@
       "variant_ranks": [
         45,
         46,
-        43,
+        42,
         45,
         44,
         49,
@@ -13724,7 +13722,7 @@
         "island": 3,
         "residency": 2,
         "foreign_land": 9,
-        "land_cost": 5.49,
+        "land_cost": 5.56,
         "building": 5,
         "density_legal": 4,
         "water_rights": 7,
@@ -13736,9 +13734,7 @@
         "resupply": 8,
         "firearms": 2
       },
-      "filled": [
-        "land_cost"
-      ],
+      "filled": [],
       "facts": {
         "id": "uk-sco-highlands",
         "country": "GB",
@@ -13757,7 +13753,7 @@
         "solar_kwh_m2_day": 2.36,
         "wind_from_deg": 264,
         "pop_density": 2.2,
-        "land_cost_usd_acre": null,
+        "land_cost_usd_acre": 4533.5,
         "researched": {
           "soil": 4,
           "wildfire": 5,
@@ -14520,7 +14516,7 @@
         51,
         51,
         50,
-        46
+        45
       ],
       "scores": {
         "nuclear_distance": 10,

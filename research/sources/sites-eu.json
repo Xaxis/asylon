@@ -5182,5 +5182,77 @@
     "type": "dataset",
     "accessed": "2026-12-03",
     "note": "2025, total area including fresh water, km2: Covilhã 555.60; Fundão 700.20; Seia 435.69; Gouveia 300.61; Manteigas 121.98."
+  },
+  {
+    "key": "slc2025landmarket",
+    "title": "Rural Land Market Data Report 2025: Analysis of land sales data 2020-2024",
+    "authors": "Rostan, Gibson-Poole and MacKessack-Leitch (SRUC)",
+    "publisher": "Scottish Land Commission",
+    "date": "2025-12",
+    "url": "https://www.landcommission.gov.scot/downloads/6936fb00e2789_Rural-Land-Market-Data-Report-2025.pdf",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-03",
+    "note": "Table 9, farmland sales by region from Registers of Scotland data: Highlands and Islands mean GBP 5,140, 6,713, 7,540, 8,051 and 9,497 per ha in 2020 to 2024 (17 sales, 1,590 ha in 2024); 98 sales, 10,528 ha and GBP 67,245,511 over 2020 to 2024, mean GBP 7,578 per ha; lowest region every year"
+  },
+  {
+    "key": "eurostat2026landpricespt",
+    "title": "Agricultural land prices by region (apri_lprc): Centro (PT19), Continente and Portugal",
+    "authors": "Eurostat",
+    "publisher": "Eurostat",
+    "date": "2026",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/apri_lprc?format=JSON&lang=EN&geo=PT19&geo=PT1&geo=PT",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "EUR per ha, 2024 provisional: PT19 permanent grassland 30,089, arable 57,907 (2023: 24,827 and 47,781); Portugal 36,067 and 76,556"
+  },
+  {
+    "key": "eurostat2026lprmetapt",
+    "title": "Land prices and rents (apri_lpr), national reference metadata: Portugal",
+    "authors": "Statistics Portugal",
+    "publisher": "Eurostat",
+    "date": "2026-01-21",
+    "url": "https://ec.europa.eu/eurostat/cache/metadata/EN/apri_lpr_esmsal_pt.htm",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Land prices are calculated from transactions in the Tax Authority property transfer database (IMT), all transactions identified as rustic buildings, supplemented with agricultural census data"
+  },
+  {
+    "key": "eurostat2026lprmetano",
+    "title": "Land prices and rents (apri_lpr), national reference metadata: Norway",
+    "authors": "Norwegian Agriculture Agency",
+    "publisher": "Eurostat",
+    "date": "2026-03-04",
+    "url": "https://ec.europa.eu/eurostat/cache/metadata/EN/apri_lpr_esmsal_no.htm",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Data description: there are almost no sales of land in Norway, which is why only the land rents are reported"
+  },
+  {
+    "key": "gralg2026bodenrecht",
+    "title": "Bodenrecht/Pacht",
+    "authors": "Amt fur Landwirtschaft und Geoinformation",
+    "publisher": "Kanton Graubunden",
+    "date": null,
+    "url": "https://www.gr.ch/DE/institutionen/verwaltung/dvs/alg/landwirtschaft/Seiten/bodenrechtpacht.aspx",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-03",
+    "note": "The land registry inspectorate (GIHA), the ALG and the Plantahof give no information on the purchase price of agricultural land; a paid request can be made to the property valuation office"
+  },
+  {
+    "key": "blw2025bodenrechtfaq",
+    "title": "Fragen und Antworten Bodenrecht",
+    "authors": "Bundesamt fur Landwirtschaft BLW",
+    "publisher": "Bundesamt fur Landwirtschaft BLW",
+    "date": "2025-01-10",
+    "url": "https://www.blw.admin.ch/de/fragen-und-antworten-bodenrecht",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-03",
+    "note": "A price is excessive if more than 5 percent above the average of the last five years for comparable land in the area; cantons set the maximum permitted price; agricultural land may be sold only to owner-operators (Selbstbewirtschaftende), exceptions in article 64 BGBB"
   }
 ]

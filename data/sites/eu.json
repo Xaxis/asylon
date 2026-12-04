@@ -222,11 +222,12 @@
       "low": null,
       "high": null,
       "unit": "USD/acre",
-      "note": "Statistics Norway reports the average price of agricultural properties sold on the open market in Vestland at NOK 3,080,000 in 2025 (about USD 316000 per property at ECB reference rates of 2026-11-27 [@ecb2026fx]) [@ssb2026farmprices]. Area is not reported, so a per-acre figure is not given.",
+      "note": "Statistics Norway reports only the average price per agricultural property sold on the open market, NOK 3,080,000 in 2025 (about USD 316,000 per property at ECB reference rates of 2026-11-27 [@ecb2026fx]), and no area [@ssb2026farmprices]. Norway's metadata to Eurostat says there are almost no sales of land in Norway, so it reports only rents [@eurostat2026lprmetano]. Unknown per acre.",
       "date": "2025",
       "sources": [
         "ssb2026farmprices",
-        "ecb2026fx"
+        "ecb2026fx",
+        "eurostat2026lprmetano"
       ]
     },
     "frost_free_days": {
@@ -422,11 +423,12 @@
       "low": null,
       "high": null,
       "unit": "USD/acre",
-      "note": "Statistics Norway: average price of agricultural properties sold on the open market in Trondelag NOK 3,340,000 in 2025 (about USD 343000 per property at ECB reference rates of 2026-11-27 [@ecb2026fx]) [@ssb2026farmprices]. Area is not reported, so a per-acre figure is not given.",
+      "note": "Statistics Norway reports only the average price per agricultural property sold on the open market, NOK 3,340,000 in 2025 (about USD 343,000 per property at ECB reference rates of 2026-11-27 [@ecb2026fx]), and no area [@ssb2026farmprices]. Norway's metadata to Eurostat says there are almost no sales of land in Norway, so it reports only rents [@eurostat2026lprmetano]. Unknown per acre.",
       "date": "2025",
       "sources": [
         "ssb2026farmprices",
-        "ecb2026fx"
+        "ecb2026fx",
+        "eurostat2026lprmetano"
       ]
     },
     "frost_free_days": {
@@ -891,7 +893,9 @@
     "density_legal": {
       "score": 4,
       "note": "Finland's land use act makes a planning need area of land whose use calls for special measures 'kuten teiden, vesijohdon tai viemärin rakentamiseen' (such as building roads, water mains or sewers), and applies the same rules to building that needs 'tavanomaista lupamenettelyä laajempaa harkintaa' (wider consideration than the ordinary permit procedure); shores have their own rule (16 § and 72 §) [@finlex2026alueidenkayttolaki]. A cluster with its own roads, water and sewer is such a case, so the village waits on the municipality's discretionary decision or a detailed plan, the rubric's step 4; no source opened shows homes standing as of right.",
-      "sources": ["finlex2026alueidenkayttolaki"]
+      "sources": [
+        "finlex2026alueidenkayttolaki"
+      ]
     },
     "tax": {
       "score": 3,
@@ -992,12 +996,15 @@
       "date": null
     },
     "land_cost": {
-      "low": null,
-      "high": null,
+      "low": 4024,
+      "high": 5043,
       "unit": "USD/acre",
-      "note": "Scottish hill-land survey prices could not be retrieved this session (search budget exhausted). Unknown.",
-      "date": "2026-11",
-      "sources": []
+      "note": "Scottish Land Commission analysis of Registers of Scotland sales of 25 ha or more: farmland in the Highlands and Islands averaged GBP 7,578/ha over 2020 to 2024 and GBP 9,497/ha in 2024, the lowest of Scotland's five regions in every year [@slc2025landmarket], converted at ECB reference rates of 2026-11-27 [@ecb2026fx]. The averages are means of sales across the whole Highlands and Islands, not Sutherland alone, and some sales include a farmhouse.",
+      "date": "2024",
+      "sources": [
+        "slc2025landmarket",
+        "ecb2026fx"
+      ]
     },
     "frost_free_days": {
       "value": null,
@@ -1650,9 +1657,12 @@
       "low": null,
       "high": null,
       "unit": "USD/acre",
-      "note": "Swiss agricultural land prices were not retrieved; farmland prices are capped by the rural land law (not verified). Unknown.",
+      "note": "Graubunden publishes no agricultural land prices: its agriculture office, the land registry inspectorate and the Plantahof give no information on purchase prices [@gralg2026bodenrecht]. Under the federal rural land law, farmland may be sold only to people who farm it themselves, with exceptions, and a price more than 5 percent above the local average of the last five years counts as excessive [@blw2025bodenrechtfaq]. Unknown.",
       "date": "2026-11",
-      "sources": []
+      "sources": [
+        "gralg2026bodenrecht",
+        "blw2025bodenrechtfaq"
+      ]
     },
     "frost_free_days": {
       "value": null,
@@ -2039,13 +2049,15 @@
       "date": "2026"
     },
     "land_cost": {
-      "low": null,
-      "high": null,
+      "low": 13342,
+      "high": 25677,
       "unit": "USD/acre",
-      "note": "Eurostat gives only national Portuguese prices (2024 permanent grassland EUR 36,067/ha, arable EUR 76,556/ha) [@eurostat2026landprices], which overstate interior mountain land; regional data and listings were not retrievable (the main listings site blocked access). Left null rather than mislead.",
+      "note": "Eurostat 2024 provisional prices for the Centro region (NUTS 2024 PT19): permanent grassland EUR 30,089/ha, arable EUR 57,907/ha, against EUR 36,067 and 76,556 nationally [@eurostat2026landpricespt], converted at ECB reference rates of 2026-11-27 [@ecb2026fx]. Statistics Portugal derives them from tax records of rural property transfers [@eurostat2026lprmetapt]. The regional average also covers the coast, so interior mountain land likely costs less (estimate).",
       "date": "2024",
       "sources": [
-        "eurostat2026landprices"
+        "eurostat2026landpricespt",
+        "eurostat2026lprmetapt",
+        "ecb2026fx"
       ]
     },
     "frost_free_days": {

@@ -14,7 +14,7 @@ repeated here. This write-up deals with what scripts cannot compute: law, land, 
 judgment, services and culture.
 
 Two warnings about the evidence. First, the web search budget for this track ran out partway
-through, so several facts that matter (Scottish hill land prices, planning law in Ireland, Graubunden's own water and building laws) are marked
+through, so several facts that matter (planning law in Ireland, Graubunden's own water and building laws) are marked
 unverified rather than filled in from memory. Second, where a score in the data file rests on
 judgment instead of an opened source, its note says so. Treat those scores as a first pass for a
 lawyer and a site visit to confirm, not as findings. Descriptions of landscape, soils and geology in
@@ -130,9 +130,9 @@ same: land follows people who live there and farm it.
 - **Switzerland.** Under Lex Koller, a non-EU national living in Switzerland without a C settlement
   permit may buy a home at their actual place of residence without authorisation; everyone else
   outside the EU is a "person abroad" who needs authorisation, and holiday homes may be bought only in
-  one's own name, not through a company [@gr2025lexkoller] [@bj2026lexkollerfaq]. Swiss farmland is
-  further reserved for self-cultivating farmers under the federal rural land law; that rule was not
-  opened this session.
+  one's own name, not through a company [@gr2025lexkoller] [@bj2026lexkollerfaq]. Swiss farmland
+  may be sold only to people who farm it themselves, with exceptions, and a price more than 5 percent
+  above the local average of the last five years counts as excessive [@blw2025bodenrechtfaq].
 - **Austria (Salzburg).** Every transfer of farm or forest land needs the consent of the land
   transfer authority, normally given only to a working farmer who keeps it as a farm, and refused for
   large-estate formation or speculation. Non-EU foreigners need separate consent, available only for
@@ -523,8 +523,9 @@ at its North Struie junction in 2023 [@osrm2026sutherland] [@bgs2026landslides].
 
 Land is open to anyone; the 2025 land reform touches only holdings over 1,000 hectares
 [@lra2025scotland]. Crofting, with its shared grazings and residence duty within 32 km
-[@wikipedia2026crofting], is a living model of a dispersed smallholding community. Scottish hill land
-prices could not be retrieved this session.
+[@wikipedia2026crofting], is a living model of a dispersed smallholding community. Farmland in the
+Highlands and Islands sold for an average of GBP 7,578 per hectare over 2020 to 2024 and GBP 9,497 in
+2024, the lowest of Scotland's five regions in every year [@slc2025landmarket].
 
 The obstacle is residency: a sponsored job at GBP 41,700 or more [@govuk2026skilledworker] and a
 settlement wait rising to 10 years [@homeoffice2026earnedsettlement]. The UK is also the only
@@ -657,8 +658,9 @@ a main residence where they actually live, and non-residents need authorisation
 a qualified job or, from age 55, a retirement permit for people with ties to Switzerland, granted at
 the canton's discretion [@fedlex2026aig] [@fedlex2026vzae] [@sem2026weisungenaig]. Outside building
 zones only buildings that farming needs or that must stand there can be allowed, every permit needs
-serviced land [@fedlex2026rpg], and farmland goes to farmers. Cantons and the federal
-level tax income and net wealth [@pwc2026switzerland] [@pwc2026swissother].
+serviced land [@fedlex2026rpg], and farmland may be sold only to people who farm it themselves
+[@blw2025bodenrechtfaq]. The canton publishes no farmland prices [@gralg2026bodenrecht]. Cantons and
+the federal level tax income and net wealth [@pwc2026switzerland] [@pwc2026swissother].
 
 **Search areas:** Domleschg, Schams, Lumnezia.
 
@@ -710,10 +712,10 @@ people per square kilometre (2025), from Covilha's 91.9 to Manteigas's 24.2
 
 Portugal is the easiest legal door in Europe for ordinary Americans: the D7 at EUR 920 a month and
 EUR 11,040 in savings [@portugalist2026d7], and foreigners hold the civil and property rights of
-citizens [@dre2005crp] [@dre2026codigocivil]. Eurostat gives only
-national land prices, EUR 36,067 per hectare for grassland and EUR 76,556 for arable land in 2024
-[@eurostat2026landprices], which overstate interior mountain land; the data file leaves the regional
-price null rather than mislead.
+citizens [@dre2005crp] [@dre2026codigocivil]. Eurostat's provisional 2024 prices for the Centro
+region are EUR 30,089 per hectare for grassland and EUR 57,907 for arable land, against EUR 36,067
+and 76,556 nationally [@eurostat2026landpricespt]. The regional average includes the coast, so
+interior mountain land likely costs less (estimate).
 
 Building is the hard part. Subdivision is forbidden on rustic land, Fundao allows one building with
 at most two homes on each plot [@fundao2023pdm], and Manteigas admits new rural homes only for people
@@ -784,14 +786,17 @@ between any of them and most of the world. The deciding differences are elsewher
 |---|---|---|
 | Jamtland | Mellersta Norrland pasture to arable, 2024 | 637 to 1,199 |
 | North Savo | Eastern and Northern Finland arable, 2024 | 2,431 |
+| Sutherland | Highlands and Islands farmland sales, mean of 2020 to 2024 and of 2024 | 4,024 to 5,043 |
 | West of Ireland | Northern and Western grassland (2024) to arable (2023) | 6,585 to 11,493 |
+| Central Portugal | Centro grassland to arable, 2024 (provisional) | 13,342 to 25,677 |
 | Pinzgau | Salzburg grassland to arable, 2024 | 26,205 to 40,306 |
 | Sogn, Trondelag | Average farm property, 2025 (no area) | about 316,000 and 343,000 per property |
-| Portugal | National only, not representative | not given |
-| Iceland, Faroes, Scotland, Switzerland | No data retrieved | unknown |
+| Iceland, Faroes, Switzerland | None published or retrieved | unknown |
 
-Sources: [@eurostat2026landprices] [@ssb2026farmprices], converted at ECB reference rates of
-2026-11-27 [@ecb2026fx].
+Sources: [@eurostat2026landprices] [@eurostat2026landpricespt] [@slc2025landmarket]
+[@ssb2026farmprices], converted at ECB reference rates of 2026-11-27 [@ecb2026fx]. Norway reports
+almost no sales of bare land [@eurostat2026lprmetano], and Graubunden publishes no farmland prices
+[@gralg2026bodenrecht].
 
 ### 4.3 Ranking for a US-founded group
 
@@ -826,9 +831,8 @@ there.
 
 ## 5. Gaps and what to verify next
 
-- **Switzerland:** the rural land law's self-cultivation rule; Graubunden's own water and building
-  laws, which could not be opened; winter road closures on the routes to Chur and Ilanz; Swiss
-  farmland prices.
+- **Switzerland:** Graubunden's own water and building laws, which could not be opened; winter road
+  closures on the routes to Chur and Ilanz; farmland prices, which the canton does not publish.
 - **Austria:** soil and drought data for Pinzgau itself (only state-wide figures were found);
   hazard-zone maps for the search areas; whether the Mittersill hospital runs an emergency
   department; Austria's data retention rules and military intelligence law.
@@ -837,16 +841,16 @@ there.
 - **Sweden:** police practice on protection permits under the 2026 weapons act; landslide maps for
   the Storsjon plain.
 - **Norway:** the income test for self-employed permits (regulation section 6-18); per-hectare farm
-  prices; quick-clay and avalanche maps for the search areas (only zone counts per municipality were
+  prices, which no official series gives; quick-clay and avalanche maps for the search areas (only zone counts per municipality were
   read); soil quality in inner Sogn, where too little farmland is mapped for NIBIO to report it; and a
   direct measure of how newcomers are welcomed, for which only volunteering figures were found.
-- **Scotland:** hill and upland land prices; NPF4 and Highland rural housing policy for clustered
+- **Scotland:** land prices for Sutherland itself rather than the Highlands and Islands as a whole; NPF4 and Highland rural housing policy for clustered
   homes; whether ground near Lairg lies in a Loch Shin reservoir inundation area; winter drive times
   over the Struie and rail times from Lairg.
 - **Ireland:** whether section 87 of the 2022 abstractions act bars a private micro hydro licence;
   which Galway rural housing zone covers the country around Tuam (Map 4.1 was not read); how Mayo
   or Galway would treat a cluster of homes on one holding.
-- **Portugal:** regional land prices for the Centro interior; which RAN, REN and fire-hazard zones
+- **Portugal:** land prices for the interior rather than the whole Centro region; which RAN, REN and fire-hazard zones
   cover a given parcel, and whether Covilha's 2026 plan revision has been approved; confirmation of the D7 figures on the official visa
   site; the nationality period now in force; whether the Civil Code's reciprocity rule has ever been
   applied to a purchase of land; whether snow closes the EN 232 to Manteigas; a direct measure of how
