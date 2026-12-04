@@ -17,6 +17,7 @@ import { pg } from "../db";
 import { env } from "../env";
 import { overlookKey, tell } from "../overlook";
 import { type OcConfig, ocConfig } from "./config";
+import { connectClaimLink } from "./connect";
 import { sessionCheck } from "./ended";
 import { type Exchanged, exchange } from "./exchange";
 import { forgetMember, type OcDeps, pgStore, provisionLater, sweepOc } from "./provision";
@@ -73,6 +74,19 @@ export async function dailyOc() {
     ? (await pg()`delete from asylon.oc_spent where expires_at < now()`).count
     : "off";
   return { provisioning: await sweepOc(deps(), { limit: 50, budgetMs: 30_000 }), spent };
+}
+
+/**
+ * A link, good once for 15 minutes, for the member to claim on ochk.app the account Connect made
+ * them; or why there is none ("off" when Connect has no key here).
+ */
+export async function claimLink(
+  memberId: string,
+): Promise<{ ok: true; url: string } | { ok: false; reason: string }> {
+  const c = oc().connect;
+  if (!c) return { ok: false, reason: "off" };
+  const r = await connectClaimLink({ apiKey: c.key, userId: memberId, origin: c.origin });
+  return r.ok ? { ok: true, url: r.url } : { ok: false, reason: r.reason };
 }
 
 /** A spent token's jti, kept until the token expires, shared by every server. */

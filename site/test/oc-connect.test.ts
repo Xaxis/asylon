@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { LIVE_ORIGIN, TEST_ORIGIN } from "../server/oc/config.ts";
-import { connectDelete, connectProvision } from "../server/oc/connect.ts";
+import { connectClaimLink, connectDelete, connectProvision } from "../server/oc/connect.ts";
 
 const KEY = "occk_test_fake_key_0000000000000000";
 const DID = `did:oc:${"0123456789abcdef".repeat(2)}`;
@@ -172,4 +172,27 @@ test("an outage, a refused redirect and a timeout are results, never throws", as
     { ok: false, reason: "unavailable", status: 0 },
   );
   assert.ok(Date.now() - started < 2000, "gave up at its timeout");
+});
+
+test("a claim link is asked for with the member id alone, and only an ochk.app link comes back", async () => {
+  const url = "https://ochk.app/connect/claim#t=abc";
+  const seen = answer(200, { ok: true, url, expires_at: "2026-12-04T18:00:00Z" });
+  const smuggled = { apiKey: KEY, userId: "m_abc", origin: LIVE_ORIGIN, email: "x@example.com" };
+  const r = await connectClaimLink(smuggled as Parameters<typeof connectClaimLink>[0]);
+  assert.deepEqual(r, { ok: true, url, expires_at: "2026-12-04T18:00:00Z" });
+  assert.equal(seen[0]?.url, "https://ochk.io/api/connect/claim-link");
+  assert.equal(seen[0]?.init.redirect, "error");
+  assert.deepEqual(JSON.parse(String(seen[0]?.init.body)), { user_id: "m_abc" });
+  // A link to anywhere else is not a link: the member is never sent off ochk.app.
+  for (const other of [
+    "https://evil.example/connect/claim#t=abc",
+    "http://ochk.app/connect/claim#t=abc",
+  ]) {
+    answer(200, { ok: true, url: other, expires_at: "2026-12-04T18:00:00Z" });
+    const bad = await connectClaimLink({ apiKey: KEY, userId: "m_abc", origin: LIVE_ORIGIN });
+    assert.equal(bad.ok, false, other);
+  }
+  answer(409, { ok: false, reason: "already_claimed" });
+  const claimed = await connectClaimLink({ apiKey: KEY, userId: "m_abc", origin: LIVE_ORIGIN });
+  assert.deepEqual(claimed, { ok: false, reason: "already_claimed", status: 409 });
 });

@@ -8,7 +8,7 @@ import { requireViewer } from "@/server/auth/viewer";
 import { env } from "@/server/env";
 import { getMember } from "@/server/members";
 import { listTokens } from "@/server/tokens";
-import { deleteAccount, endOne, endOthers, endToken, makeToken } from "./actions";
+import { claimOc, deleteAccount, endOne, endOthers, endToken, makeToken } from "./actions";
 import { TokenForm } from "./TokenForm";
 
 export const metadata: Metadata = { title: "Account" };
@@ -164,6 +164,30 @@ export default async function Account() {
         ) : null}
       </section>
 
+      {member.did_oc_from === "connect" ? (
+        <section className="panel stack" aria-labelledby="orangecheck">
+          <h2 id="orangecheck">Your orangecheck account</h2>
+          <p style={{ margin: 0 }}>
+            When you joined, orangecheck (ochk.io) made you an account,{" "}
+            <code style={{ overflowWrap: "anywhere" }}>{member.did_oc}</code>. From us it knows only
+            an opaque member number, never your email address or name, and until you claim it nobody
+            can sign in to it.
+          </p>
+          <p style={{ margin: 0 }}>
+            Claim it to make it yours on ochk.app. The button makes a link that works once, for 15
+            minutes, and takes you there. A claimed account stays yours if you leave Asylon. Signing
+            in here with orangecheck reaches a separate Asylon account, so keep signing in with your
+            email.
+          </p>
+          <ActionForm
+            action={claimOc}
+            submit="Claim it on ochk.app"
+            busy="Making the link…"
+            quiet
+          />
+        </section>
+      ) : null}
+
       <section className="panel stack" aria-labelledby="export">
         <h2 id="export">Your data</h2>
         <p style={{ margin: 0 }}>
@@ -187,6 +211,9 @@ export default async function Account() {
           their hash (so other people&apos;s receipts still verify) and lose their content and salt,
           so nothing about you can be recovered from them. Download your data first if you want your
           receipts.
+          {member.did_oc_from === "connect"
+            ? " We also ask orangecheck to delete the account it made for you, unless you have claimed it."
+            : ""}
         </p>
         <ActionForm action={deleteAccount} submit="Delete my account" busy="Deleting…" quiet>
           {viewer.email ? (

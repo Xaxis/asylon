@@ -11,7 +11,8 @@ import { audit } from "@/server/audit";
 import { COOKIE, endSession } from "@/server/auth/sessions";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
-import { eraseMember } from "@/server/members";
+import { eraseMember, getMember } from "@/server/members";
+import { claimLink } from "@/server/oc/site";
 import { createToken, revokeAllTokens, revokeToken, TokenLimit } from "@/server/tokens";
 
 export async function endOne(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -123,4 +124,27 @@ export async function deleteAccount(_prev: ActionState, form: FormData): Promise
   await audit({ actor: null, action: "member.deleted", detail: { memberId: viewer.memberId } });
   (await cookies()).delete(COOKIE);
   redirect("/?goodbye=1");
+}
+
+// What a member reads when orangecheck makes no claim link; a reason not named here is an outage.
+const NO_CLAIM: Record<string, string> = {
+  already_claimed: "You have claimed it already. It is yours on ochk.app.",
+  unknown_user: "orangecheck has no account made for you yet. Try again tomorrow.",
+  rate_limited: "Too many links just now. Try again in a minute.",
+  off: "Claiming is off on this site just now.",
+};
+
+/** Sends the member to ochk.app to claim the orangecheck account Connect made them. */
+export async function claimOc(_prev: ActionState): Promise<ActionState> {
+  const viewer = await requireViewer();
+  const member = await getMember(viewer.memberId);
+  if (member.did_oc_from !== "connect") return failed("There is no orangecheck account to claim.");
+  const link = await claimLink(viewer.memberId);
+  if (!link.ok) {
+    if (link.reason !== "off") console.warn(`orangecheck: no claim link (${link.reason})`);
+    return failed(NO_CLAIM[link.reason] ?? "orangecheck didn't answer. Try again in a minute.");
+  }
+  // The link is a one-time credential: the log records that one was made, never the link.
+  await audit({ actor: viewer.actor, action: "oc.claim_link", detail: { did_oc: member.did_oc } });
+  redirect(link.url);
 }

@@ -27,7 +27,7 @@ import { type Browser, type BrowserContext, chromium, type Page } from "playwrig
 import { TEST_ORIGIN } from "../../site/server/oc/config.ts";
 import { connectDelete, connectProvision } from "../../site/server/oc/connect.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
-import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
+import { CHROMIUM_ARGS, hydrated, withoutHotReload } from "../lib/chromium.ts";
 
 const pg = createRequire(resolve(import.meta.dirname, "../../site/package.json"))(
   "pg",
@@ -55,6 +55,8 @@ const stamp = Date.now();
 const memberA = `test-oc-a-${stamp}@example.com`;
 const memberB = `test-oc-b-${stamp}@example.com`;
 const connect = { apiKey: KEY, origin: TEST_ORIGIN } as const;
+/** Where the test stack's claim links point: its ochk.app. */
+const CLAIM_HOST = "oc-app-test.vercel.app";
 const made: { did: string; how: string; userId: string | null; deleted: boolean }[] = [];
 const problems: string[] = [];
 let step = 0;
@@ -256,6 +258,29 @@ try {
     rowA2?.did_oc === rowA.did_oc && rowA2?.oc_tried_at?.getTime() === tried,
     "signing in again sends nothing to Connect",
   );
+
+  // Member A can claim that account: the button sends them to orangecheck's own claim page, once.
+  await a2.page.goto("/members/account");
+  const claim = a2.page.locator("section[aria-labelledby='orangecheck']");
+  check(
+    (await claim.textContent())?.includes(rowA.did_oc as string) === true,
+    "the Account page shows member A the orangecheck account made for them",
+  );
+  await look(a.ctx, "/members/account", "account-connect");
+  const button = claim.getByRole("button", { name: "Claim it on ochk.app" });
+  await hydrated(button);
+  await button.click();
+  await a2.page.waitForURL((u) => u.host === CLAIM_HOST, { waitUntil: "commit", timeout: 30_000 });
+  const landed = new URL(a2.page.url());
+  check(
+    landed.pathname === "/connect/claim" && /^#t=.+/.test(landed.hash),
+    `the claim button lands on ${landed.origin}${landed.pathname}, with its one-time link`,
+  );
+  const claimed = await one<{ n: string }>(
+    "select count(*) as n from asylon.audit_log where actor = $1 and action = 'oc.claim_link'",
+    [memberA],
+  );
+  check(claimed?.n === "1", "the audit log records that a claim link was made, never the link");
 
   // Erasing member A deletes their Connect account; Connect then refuses that id.
   await deleteAccount(a2.page, memberA, /Type your email address to confirm/);

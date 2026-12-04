@@ -12,6 +12,7 @@
 // path aliases.
 
 import {
+  connectClaimLink as packageClaimLink,
   connectDelete as packageDelete,
   connectProvision as packageProvision,
 } from "@orangecheck/me-client/server";
@@ -40,3 +41,9 @@ export const connectProvision = async (o: ConnectOptions) => packageProvision(on
 
 /** Deletes the member's Connect account, or detaches it when the person has claimed it. */
 export const connectDelete = async (o: ConnectOptions) => packageDelete(only(o));
+
+/**
+ * A link that lets the member claim their Connect account on ochk.app: good once, for 15 minutes.
+ * The package accepts only a URL on ochk.app (or the test stack's app) from the matching host.
+ */
+export const connectClaimLink = async (o: ConnectOptions) => packageClaimLink(only(o));
