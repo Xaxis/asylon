@@ -178,7 +178,8 @@ averages are dominated by the drier, more populous centre.
 
 ### Nelson-Tasman and Golden Bay (`nz-nelson-tasman`)
 
-Tasman District has about 6 people per km2, much of it national park [@wikipedia2026tasmandistrict].
+Tasman District has about 6 people per km2 of land [@statsnz2026snpe] [@statsnz2025ta2026], and much
+of it is national park [@wikipedia2026tasmandistrict].
 Bare rural parcels of 8 to 300 ha asked NZ$12,273 to 38,509 per hectare at the quartiles, about
 US$2,700 to 8,500 per acre [@realestatenz2026rurallistings]. What sets Tasman apart is its plan.
 As of right, a Rural 2 site may hold one dwelling of at most two self-contained units (one clearly
@@ -235,9 +236,10 @@ Geraldine. What would end it: no water beyond the permitted trickle in an over-a
 
 ### Central Otago and Southland (`nz-otago-southland`)
 
-The emptiest New Zealand region (Central Otago about 2.4 people per km2
-[@wikipedia2026centralotagodistrict]) and a sunny continental climate with orchard skills. But
-Central Otago is the driest district studied (about 558 mm a year) [@mfe2025nzclimateprojections],
+The emptiest New Zealand region (Central Otago and Southland together have about 1.5 people per
+km2 of land [@statsnz2026snpe] [@statsnz2025ta2026]) and a sunny continental climate with orchard
+skills. But Central Otago is the driest district studied (about 558 mm a year)
+[@mfe2025nzclimateprojections],
 and Otago is mid-transition from gold-era permits: new freshwater takes get at most 6-year terms
 [@orc2026waterplanfaq]. A dam or diversion on a catchment of 50 ha or less, 3 m deep and 20,000 m3
 or less, is permitted [@orc2026dammingrules], which suits a storage pond. Small hydro is part of the
@@ -422,8 +424,9 @@ a court reads as residential use of rural land, or a site in a lahar path.
 ### Aysén: Coyhaique (`cl-aysen`)
 
 The cheapest land in the group with a real town: 13 campos asked about US$1,600 to 2,900 per acre,
-from a thin market [@toctoc2026aysencampos] [@chilepropiedades2026coyhaique]. Outside Coyhaique
-there is about one person per km2 [@wikipediaes2026coyhaique]. It is one of the few places where
+from a thin market [@toctoc2026aysencampos] [@chilepropiedades2026coyhaique]. Coyhaique comuna
+has 7.9 people per km2, and the neighbouring Aysén and Río Ibáñez comunas fewer than one
+[@ine2025censo2024d1] [@ine2019censo2017superficie]. It is one of the few places where
 warming lengthens the season with little water loss: by 2035 to 2065 rainfall falls only 1.6% to
 3.1% while days below 0 C fall from about 59 to 41 [@arclim2026indicatorschile]. The Hospital
 Regional is in town [@wikipediaes2026hospitalcoyhaique], and violent crime is low (3.8% of urban

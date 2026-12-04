@@ -804,8 +804,8 @@ region point, but is not a land search area (see Land above).
 
 **The land.** The valley floor has "fertile glacial sedimentary soils" and more than 1,000 mostly
 small family farms. It is sheltered between North Mountain and South Mountain
-[@wiki2026annapolisvalley]. Annapolis County has 6.7 people per km2 (2021)
-[@wiki2026annapoliscounty]. It has the best soils of any region in this group.
+[@wiki2026annapolisvalley]. Annapolis County has 7.3 people per km2 of land (2025)
+[@statcan2026t17100152] [@statcan2022t98100007]. It has the best soils of any region in this group.
 
 **Services.**
 
@@ -862,7 +862,8 @@ makes this one of the few regions where climate change may help farming.
 
 **People and services.**
 
-- The district has 2.4 people per km2 (2021) [@wiki2026timiskaming].
+- The district has 2.5 people per km2 of land (2025) [@statcan2026t17100152]
+  [@statcan2022t98100007].
 - Temiskaming Shores (9,634 people) serves about 32,500 in the region, and 28.4% of its residents
   have French as their mother tongue [@wiki2026temiskamingshores].
 - A hospital stands in New Liskeard at the point [@osm2026nominatim]. Its services were not

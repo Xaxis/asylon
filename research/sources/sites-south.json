@@ -753,7 +753,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-11-30",
-    "note": "El Bolsón 24,303."
+    "note": "El Bolsón 24,303; San Carlos de Bariloche 136,528."
   },
   {
     "key": "chavesnamao2026serralistingsbr",
@@ -6837,7 +6837,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-12-03",
-    "note": "Population counted in the 2024 census, comuna totals: Puerto Varas 52,942; Frutillar 22,554; Llanquihue 18,088; Fresia 12,320; Puerto Octay 8,865 (Osorno Province); Cochamó 4,199."
+    "note": "Population counted in the 2024 census, comuna totals: Puerto Varas 52,942; Frutillar 22,554; Llanquihue 18,088; Fresia 12,320; Puerto Octay 8,865 (Osorno Province); Cochamó 4,199. Aysén Region: Coyhaique 57,823; Aysén 23,170; Río Ibáñez 2,723."
   },
   {
     "key": "ine2019censo2017superficie",
@@ -6849,6 +6849,102 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-12-03",
-    "note": "Official comuna area in km2, lakes included: Puerto Varas 4,020.08; Cochamó 3,931.64; Puerto Octay 1,793.45; Fresia 1,274.17; Frutillar 828.12; Llanquihue 433.09. Lists Puerto Octay under Osorno Province."
+    "note": "Official comuna area in km2, lakes included: Puerto Varas 4,020.08; Cochamó 3,931.64; Puerto Octay 1,793.45; Fresia 1,274.17; Frutillar 828.12; Llanquihue 433.09. Lists Puerto Octay under Osorno Province. Aysén Region: Coyhaique 7,280.44; Aysén 29,906.07; Río Ibáñez 6,001.54."
+  },
+  {
+    "key": "statsnz2026snpe",
+    "title": "Subnational population estimates: At 30 June 2026 (provisional)",
+    "authors": "Stats NZ",
+    "publisher": "Stats NZ",
+    "date": "2026-10-29",
+    "url": "https://www.stats.govt.nz/information-releases/subnational-population-estimates-at-30-june-2026/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Estimated resident population by territorial authority, 30 June 2026 (provisional, rounded; corrected 2026-11-27): Tasman 59,700; Nelson 54,200; Selwyn 90,800 (85,400 in 2024); Waimakariri 70,900; Ashburton 37,400; Central Otago 26,100; Southland District 34,100; Grey 14,550; Buller 10,700; Westland 9,390."
+  },
+  {
+    "key": "statsnz2025ta2026",
+    "title": "Territorial Authority 2026",
+    "authors": "Stats NZ",
+    "publisher": "Stats NZ Geographic Data Service",
+    "date": "2025-12-09",
+    "url": "https://datafinder.stats.govt.nz/layer/123497-territorial-authority-2026/",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Boundaries at 1 January 2026, land area (LAND_AREA_SQ_KM), km2: Tasman 9,614.96; Nelson 422.20; Selwyn 6,381.16; Waimakariri 2,217.13; Ashburton 6,181.43; Central Otago 9,932.87; Southland District 29,585.93; Grey 3,474.47; Buller 7,942.97; Westland 11,829.24."
+  },
+  {
+    "key": "abs2026regionalpop",
+    "title": "Regional population, 2024-25 financial year",
+    "authors": "Australian Bureau of Statistics",
+    "publisher": "Australian Bureau of Statistics",
+    "date": "2026-03-31",
+    "url": "https://www.abs.gov.au/statistics/people/population/regional-population/2024-25",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Data cube 32180DS0002, population estimates by LGA: preliminary estimated resident population at 30 June 2025 and area (ASGS LGA 2025, inland water included), km2. Central Coast (Tas.) 23,378 on 933.1; Kentish 6,866 on 1,156.2; Circular Head 8,286 on 4,897.7; Huon Valley 19,893 on 5,507.4; Kingborough 41,628 on 720.1; Derwent Valley 11,513 on 4,108.1; Tenterfield 7,188 on 7,324.3; Armidale 29,652 on 7,809.4; Uralla 6,179 on 3,226.5; Walcha 2,989 on 6,261.0; Glen Innes Severn 9,069 on 5,480.0."
+  },
+  {
+    "key": "indec2023censo2022departamentos",
+    "title": "Censo 2022, resultados definitivos: total de población y densidad, por superficie, según departamento (cuadros 2.5, Chubut, and 2.16, Río Negro)",
+    "authors": "INDEC",
+    "publisher": "Instituto Nacional de Estadística y Censos",
+    "date": "2023-11",
+    "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Cushamen 28,209 people on 16,295.7 km2, 1.7 per km2; Bariloche 162,088 on 5,422.3 km2, 29.9 per km2. Areas from the IGN's 2022 surface report."
+  },
+  {
+    "key": "censo2022chubutlocal",
+    "title": "Censo 2022, Cuadro 1.5: Provincia del Chubut, total de viviendas y población según gobierno local",
+    "authors": "INDEC",
+    "publisher": "Instituto Nacional de Estadística y Censos",
+    "date": "2023-11",
+    "url": "https://www.indec.gob.ar/ftp/cuadros/poblacion/c2022_chubut_gobierno_local_c1.xlsx",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Lago Puelo 10,083; El Hoyo 4,210; Epuyén 2,413."
+  },
+  {
+    "key": "ibge2026estimativas",
+    "title": "Estimativas da População: população residente estimada (tabela 6579)",
+    "authors": "IBGE",
+    "publisher": "Instituto Brasileiro de Geografia e Estatística",
+    "date": "2026-08-28",
+    "url": "https://sidra.ibge.gov.br/tabela/6579",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Estimate for 1 July 2026: Caxias do Sul 479,604; Bento Goncalves 127,980; Canela 50,717; Gramado 41,706; Flores da Cunha 32,015; Nova Petropolis 23,934; Sao Francisco de Paula 22,388; Antonio Prado 13,332; Cambara do Sul 6,490; Picada Cafe 5,473. Read through the SIDRA API."
+  },
+  {
+    "key": "ibge2025areaterritorial",
+    "title": "Área da unidade territorial, 2025 (indicador 29167, Área territorial brasileira)",
+    "authors": "IBGE",
+    "publisher": "Instituto Brasileiro de Geografia e Estatística",
+    "date": "2025",
+    "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/indicadores/29167/resultados/4300802|4302105|4303608|4304408|4305108|4308201|4309100|4313201|4314423|4318200",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Municipal area in km2, 2025: Sao Francisco de Paula 3,317.825; Caxias do Sul 1,651.336; Cambara do Sul 1,182.679; Antonio Prado 347.507; Nova Petropolis 291.538; Flores da Cunha 276.255; Bento Goncalves 272.217; Canela 253.050; Gramado 239.433; Picada Cafe 84.322. The ten together 7,916.162."
+  },
+  {
+    "key": "sbj2026census2025",
+    "title": "2025 Population Census, Basic Complete Tabulation on Population and Households, Table 1-1",
+    "authors": "Statistics Bureau of Japan",
+    "publisher": "Ministry of Internal Affairs and Communications",
+    "date": "2026-09-29",
+    "url": "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506423",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Population on 1 October 2025, area (GSI) and density by municipality: Furano 19,274 on 600.71 km2; Kamifurano 9,152 on 237.10; Nakafurano 4,280 on 108.65; Minamifurano 2,190 on 665.54; Biei 9,327 on 676.78; Higashikawa 8,699 on 247.30; Shimokawa 2,742 on 644.54."
   }
 ]

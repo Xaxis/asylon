@@ -2410,5 +2410,29 @@
     "type": "government",
     "accessed": "2026-12-03",
     "note": "A surface water system serving Haileybury and North Cobalt, about 4,200 residents, with its raw water from Lake Temiskaming. Four suspected or confirmed blue-green algae blooms were reported in 2025."
+  },
+  {
+    "key": "statcan2026t17100152",
+    "title": "Population estimates, July 1, by census division, 2021 boundaries (Table 17-10-0152-01)",
+    "authors": "Statistics Canada",
+    "publisher": "Statistics Canada",
+    "date": "2026-01-14",
+    "url": "https://doi.org/10.25318/1710015201-eng",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Estimate for 1 July 2025: Annapolis 23,345; Kings 68,893; Timiskaming 33,428."
+  },
+  {
+    "key": "statcan2022t98100007",
+    "title": "Population and dwelling counts: Canada and census divisions (Table 98-10-0007-01)",
+    "authors": "Statistics Canada",
+    "publisher": "Statistics Canada",
+    "date": "2022-02-09",
+    "url": "https://doi.org/10.25318/9810000701-eng",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "2021 census population and land area: Annapolis 21,252 on 3,183.23 km2; Kings 62,914 on 2,120.31 km2; Timiskaming 31,424 on 13,247.40 km2."
   }
 ]

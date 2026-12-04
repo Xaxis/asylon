@@ -1805,13 +1805,14 @@
     "admin_area": "Annapolis County (with western Kings County), Nova Scotia",
     "towns": "Middleton, Lawrencetown, Bridgetown, Kentville",
     "pop_density": {
-      "value": 6.7,
+      "value": 7.3,
       "unit": "people/km2",
-      "note": "Annapolis County census division, 21,252 people on 3,183 km2 (2021 Census).",
+      "note": "Annapolis County census division: 23,345 people (Statistics Canada's estimate for 1 July 2025) on 3,183 km2 of land; 21,252 at the 2021 census. Kings County, whose western part the region takes in, has 32.5 per km2.",
       "sources": [
-        "wiki2026annapoliscounty"
+        "statcan2026t17100152",
+        "statcan2022t98100007"
       ],
-      "date": "2021"
+      "date": "2025-07-01"
     },
     "hospital": {
       "value": 13.9,
@@ -1998,13 +1999,14 @@
     "admin_area": "Timiskaming District, Ontario",
     "towns": "Temiskaming Shores (New Liskeard, Haileybury), Englehart, Earlton",
     "pop_density": {
-      "value": 2.4,
+      "value": 2.5,
       "unit": "people/km2",
-      "note": "Timiskaming District census division, 31,424 people on 13,247 km2 (2021 Census).",
+      "note": "Timiskaming District census division: 33,428 people (Statistics Canada's estimate for 1 July 2025) on 13,247 km2 of land; 31,424 at the 2021 census.",
       "sources": [
-        "wiki2026timiskaming"
+        "statcan2026t17100152",
+        "statcan2022t98100007"
       ],
-      "date": "2021"
+      "date": "2025-07-01"
     },
     "hospital": {
       "value": 0.7,

@@ -109,7 +109,7 @@ Delta Junction requires a free building permit and adopts no building code [@del
 
 ### Weaknesses
 
-Southeast Fairbanks and Delta Junction both sit at the 97th percentile for wildfire risk to homes [@usfs2026wrc]. The nearest hospital is in Fairbanks, about 160 km north [@wikipedia2026deltajunction]. City Hall closes when it reaches -40 [@deltajunction2026home]. Micro-hydro terrain is poor [@wikipedia2026deltana]. Fort Greely's missile defense interceptors make the area a strategic site [@wikipedia2026fortgreely]. Permafrost complicates septic systems: a conventional system on permafrost needs prior engineered approval, and pit privies and composting are the simpler path [@akdec2026nopa] [@akdec2026privy]. The town is small (918 people in 2020), so a village of 50 would be a noticeable addition to it [@wikipedia2026deltajunction].
+Southeast Fairbanks and Delta Junction both sit at the 97th percentile for wildfire risk to homes [@usfs2026wrc]. The nearest hospital is in Fairbanks, about 160 km north [@wikipedia2026deltajunction]. City Hall closes when it reaches -40 [@deltajunction2026home]. Micro-hydro terrain is poor [@wikipedia2026deltana]. Fort Greely's missile defense interceptors make the area a strategic site [@wikipedia2026fortgreely]. Permafrost complicates septic systems: a conventional system on permafrost needs prior engineered approval, and pit privies and composting are the simpler path [@akdec2026nopa] [@akdec2026privy]. The town is small (918 people in 2020), so a village of 50 would be a noticeable addition to it [@census2021pl94171ak].
 
 ### The decisive facts
 
@@ -419,7 +419,7 @@ South of Whitehorse a chain of big lakes (Marsh, Tagish, Bennett) runs toward th
 
 ### Strengths
 
-Taxes are the lightest of the Canadian regions: a 48% combined top income rate and no territorial sales tax, only the 5% GST [@cra2026rates][@wikipedia2026salestaxca]. Density is about 0.4 people per km2 [@statcan2022census], yet Whitehorse has an international airport and a hospital with surgery, CT and MRI [@wikipedia2026whitehorse][@yh2026wgh]. Territorial zoning already includes Rural Residential Clustered and Multi zones [@geoyukon2026landplanning], and domestic water use needs no licence [@ywb2026activities].
+Taxes are the lightest of the Canadian regions: a 48% combined top income rate and no territorial sales tax, only the 5% GST [@cra2026rates][@wikipedia2026salestaxca]. Density is about 0.4 people per km2 [@statcan2026t17100155] [@statcan2022census], yet Whitehorse has an international airport and a hospital with surgery, CT and MRI [@wikipedia2026whitehorse][@yh2026wgh]. Territorial zoning already includes Rural Residential Clustered and Multi zones [@geoyukon2026landplanning], and domestic water use needs no licence [@ywb2026activities].
 
 ### Weaknesses
 

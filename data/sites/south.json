@@ -4,13 +4,14 @@
     "admin_area": "Tasman District (unitary authority), with Nelson City; representative point in the lower Motueka valley",
     "towns": "Motueka, Takaka, Richmond, Nelson, Tapawera, Collingwood",
     "pop_density": {
-      "value": 6.0,
+      "value": 6.2,
       "unit": "people/km2",
-      "note": "Tasman District: 57,807 people (2023 census) over 9,615.58 km2; much of the district is Kahurangi and Abel Tasman national park.",
+      "note": "Tasman District: 59,700 people (Stats NZ's provisional estimate for 30 June 2026) over 9,615 km2 of land. Nelson City, next door, has 128 per km2.",
       "sources": [
-        "wikipedia2026tasmandistrict"
+        "statsnz2026snpe",
+        "statsnz2025ta2026"
       ],
-      "date": "2023"
+      "date": "2026-06-30"
     },
     "hospital": {
       "value": 37.2,
@@ -210,13 +211,14 @@
     "admin_area": "Selwyn District (Malvern Hills foothills), with neighbouring Waimakariri and Ashburton districts, Canterbury Region",
     "towns": "Darfield, Glentunnel, Coalgate, Oxford, Methven, Ashburton, Christchurch",
     "pop_density": {
-      "value": 12.2,
+      "value": 14.2,
       "unit": "people/km2",
-      "note": "Selwyn District: 78,144 people (2023 census) over 6,381.15 km2, concentrated in Rolleston and Lincoln; the foothills are far emptier. Ashburton District is 5.6/km2.",
+      "note": "Selwyn District: 90,800 people (Stats NZ's provisional estimate for 30 June 2026) over 6,381 km2 of land, up from 85,400 in 2024. The neighbouring Waimakariri District has 32.0 per km2 and Ashburton District 6.1.",
       "sources": [
-        "wikipedia2026selwyndistrict"
+        "statsnz2026snpe",
+        "statsnz2025ta2026"
       ],
-      "date": "2023"
+      "date": "2026-06-30"
     },
     "hospital": {
       "value": 44.0,
@@ -407,13 +409,14 @@
     "admin_area": "Central Otago District (Alexandra basin, Teviot valley, Maniototo) and Southland District, Otago and Southland regions",
     "towns": "Alexandra, Clyde, Roxburgh, Ranfurly, Cromwell, Gore, Lumsden",
     "pop_density": {
-      "value": 2.4,
+      "value": 1.5,
       "unit": "people/km2",
-      "note": "Central Otago District: 24,306 people (2023 census) over 9,933.27 km2. Southland District is about 1.1/km2.",
+      "note": "Central Otago and Southland districts together: 60,200 people (Stats NZ's provisional estimates for 30 June 2026) over 39,519 km2 of land; Central Otago 2.6 and Southland 1.2 per km2.",
       "sources": [
-        "wikipedia2026centralotagodistrict"
+        "statsnz2026snpe",
+        "statsnz2025ta2026"
       ],
-      "date": "2023"
+      "date": "2026-06-30"
     },
     "hospital": {
       "value": 111.6,
@@ -609,13 +612,14 @@
     "admin_area": "Grey District (Grey valley around Ahaura and Ngahere), with Buller and Westland districts, West Coast Region",
     "towns": "Greymouth, Ahaura, Ikamatua, Reefton, Blackball, Moana, Westport, Hokitika",
     "pop_density": {
-      "value": 4.0,
+      "value": 4.2,
       "unit": "people/km2",
-      "note": "Grey District: 14,043 people (2023 census) over 3,474.31 km2. Buller is about 1.3/km2 and Westland about 0.75/km2.",
+      "note": "Grey District: 14,550 people (Stats NZ's provisional estimate for 30 June 2026) over 3,474 km2 of land. Buller District has 1.3 per km2 and Westland District 0.79.",
       "sources": [
-        "wikipedia2026greydistrict"
+        "statsnz2026snpe",
+        "statsnz2025ta2026"
       ],
-      "date": "2023"
+      "date": "2026-06-30"
     },
     "hospital": {
       "value": 32.1,
@@ -813,14 +817,13 @@
     "admin_area": "Central Coast and Kentish councils, with Latrobe, Devonport, Burnie, Waratah-Wynyard and Circular Head around them (North West Tasmania)",
     "towns": "Ulverstone, Sheffield, Penguin, Devonport, Burnie, Wynyard, Smithton",
     "pop_density": {
-      "value": 5.5,
+      "value": 14.5,
       "unit": "people/km2",
-      "note": "Kentish Council, used as the rural figure: 6,324 people (2018), 5.47 per km2 [@wikipedia2026kentish]. Central Coast Council, which includes the coastal towns of Ulverstone and Penguin, is 24.4 per km2 (22,760 people, 2021) [@wikipedia2026centralcoasttas].",
+      "note": "Central Coast and Kentish councils together: 30,244 people (the ABS's preliminary estimate for 30 June 2025) over 2,089 km2, inland water included; Central Coast has 25.1 per km2 and Kentish 5.9. Circular Head, one of the councils around them, has 1.7.",
       "sources": [
-        "wikipedia2026kentish",
-        "wikipedia2026centralcoasttas"
+        "abs2026regionalpop"
       ],
-      "date": "2018"
+      "date": "2025-06-30"
     },
     "hospital": {
       "value": 33.6,
@@ -1014,13 +1017,13 @@
     "admin_area": "Huon Valley Council, with Kingborough (the Channel) and Derwent Valley councils (Southern Tasmania)",
     "towns": "Huonville, Franklin, Geeveston, Cygnet, Dover, New Norfolk; Hobart about 38 km north of Huonville",
     "pop_density": {
-      "value": 3.5,
+      "value": 3.6,
       "unit": "people/km2",
-      "note": "Huon Valley Council: 19,454 people (2024), 3.53 per km2 [@wikipedia2026huonvalleycouncil].",
+      "note": "Huon Valley Council: 19,893 people (the ABS's preliminary estimate for 30 June 2025) over 5,507 km2, inland water included. The neighbouring Kingborough council has 57.8 per km2 and Derwent Valley 2.8.",
       "sources": [
-        "wikipedia2026huonvalleycouncil"
+        "abs2026regionalpop"
       ],
-      "date": "2024"
+      "date": "2025-06-30"
     },
     "hospital": {
       "value": 30.0,
@@ -1214,17 +1217,13 @@
     "admin_area": "Tenterfield Shire, where a rural land sharing community is still lawful on one lot, and Armidale Regional, Uralla, Walcha and Glen Innes Severn councils (Northern Tablelands, New South Wales); representative point near Armidale",
     "towns": "Tenterfield, Glen Innes, Armidale, Uralla, Walcha, Guyra",
     "pop_density": {
-      "value": 0.9,
+      "value": 0.98,
       "unit": "people/km2",
-      "note": "Scored for Tenterfield Shire, the part of the region where one lot can lawfully hold a village (see density_legal): 6,628 people (2016 census) on 7,332 km2, about 0.9 per km2 [@wikipedia2026tenterfieldshire]. Elsewhere in the region: Armidale Regional 3.56 per km2 (30,707 people, 2018) [@wikipedia2026armidalecouncil]; Walcha 0.49, Glen Innes Severn 1.61 and Uralla 1.87 per km2 (2016 census) [@wikipedia2026walchashire][@wikipedia2026glenninnessevern][@wikipedia2026urallashire]. Until 2026-11-30 this field held Armidale's 3.6.",
+      "note": "Scored for Tenterfield Shire, the part of the region where one lot can lawfully hold a village (see density_legal): 7,188 people (the ABS's preliminary estimate for 30 June 2025) on 7,324 km2, inland water included. Elsewhere in the region: Armidale Regional 3.8, Uralla 1.9, Glen Innes Severn 1.7 and Walcha 0.48 per km2. Until 2026-11-30 this field held Armidale Regional's figure.",
       "sources": [
-        "wikipedia2026tenterfieldshire",
-        "wikipedia2026armidalecouncil",
-        "wikipedia2026walchashire",
-        "wikipedia2026glenninnessevern",
-        "wikipedia2026urallashire"
+        "abs2026regionalpop"
       ],
-      "date": "2016"
+      "date": "2025-06-30"
     },
     "hospital": {
       "value": 4.5,
@@ -1649,11 +1648,12 @@
     "pop_density": {
       "value": 7.9,
       "unit": "people/km2",
-      "note": "Coyhaique comuna: 57,818 people (2017 census; 49,954 urban, 7,863 rural) over 7,290.2 km2 [@wikipediaes2026coyhaique]. Outside the town the density is about 1 person/km2. 2024 census figures were not obtained.",
+      "note": "Coyhaique comuna, which holds the town and the region point: 57,823 people in the 2024 census over 7,280 km2, lakes included. The neighbouring Aysén comuna, with Mañihuales, has 0.77 per km2 and Río Ibáñez 0.45.",
       "sources": [
-        "wikipediaes2026coyhaique"
+        "ine2025censo2024d1",
+        "ine2019censo2017superficie"
       ],
-      "date": "2017"
+      "date": "2024"
     },
     "hospital": {
       "value": 0.35,
@@ -1859,10 +1859,11 @@
     "pop_density": {
       "value": 1.7,
       "unit": "people/km2",
-      "note": "Cushamen department, Chubut (Lago Puelo, El Hoyo, Epuyén and the steppe to the east): 28,209 people in the 2022 census [@citypopulation2026cushamenar] over 16,250 km2 [@wikipedia2026cushamenar], computed here as 1.7 per km2. El Bolsón itself (24,303 people in 2022) lies in Río Negro's Bariloche department, whose figure is dominated by the city of Bariloche. The valley floors of the Comarca are far denser than the department average.",
+      "note": "Cushamen department, Chubut: 28,209 people in the 2022 census over 16,296 km2. It stands in for the Comarca because INDEC gives El Bolsón's municipality (24,303 people) no area, and Río Negro's Bariloche department, where El Bolsón lies, has 29.9 per km2, most of them in the city of Bariloche (136,528). In Chubut, Lago Puelo had 10,083 people, El Hoyo 4,210 and Epuyén 2,413.",
       "sources": [
-        "citypopulation2026cushamenar",
-        "wikipedia2026cushamenar"
+        "indec2023censo2022departamentos",
+        "censo2022rionegrolocal",
+        "censo2022chubutlocal"
       ],
       "date": "2022"
     },
@@ -2346,14 +2347,14 @@
     "admin_area": "Serra Gaucha and Campos de Cima da Serra, northeast Rio Grande do Sul, Brazil (municipalities of Caxias do Sul, Bento Goncalves, Flores da Cunha, Antonio Prado, Gramado, Canela, Nova Petropolis, Picada Cafe, Sao Francisco de Paula, Cambara do Sul); representative point in Caxias do Sul",
     "towns": "Caxias do Sul, Bento Goncalves, Gramado, Canela, Nova Petropolis, Picada Cafe, Flores da Cunha, Antonio Prado, Sao Francisco de Paula, Cambara do Sul",
     "pop_density": {
-      "value": 100.5,
+      "value": 101.5,
       "unit": "people/km2",
-      "note": "Ten municipalities together: 803,639 people (IBGE estimate for 2026-07-01) [@wikipedia2026rspopulationbr] over 7,997 km2 (INCRA municipal areas) [@incra2013indicesbasicosbr], dominated by Caxias do Sul (480,000, 292 per km2). The rural search areas are far emptier: Nova Petropolis 82, Picada Cafe 64, Antonio Prado 38, Sao Francisco de Paula 6.8 and Cambara do Sul 5.4 people per km2.",
+      "note": "Ten municipalities together: 803,639 people (IBGE estimate for 1 July 2026) over 7,916 km2 (IBGE territorial areas, 2025), dominated by Caxias do Sul (479,604 people, 290 per km2). The rural search areas are far emptier: Nova Petropolis 82, Picada Cafe 65, Antonio Prado 38, Sao Francisco de Paula 6.7 and Cambara do Sul 5.5 people per km2.",
       "sources": [
-        "wikipedia2026rspopulationbr",
-        "incra2013indicesbasicosbr"
+        "ibge2026estimativas",
+        "ibge2025areaterritorial"
       ],
-      "date": "2026-07"
+      "date": "2026-07-01"
     },
     "hospital": {
       "value": 0.45,
@@ -2556,15 +2557,13 @@
     "admin_area": "Kamikawa Subprefecture, Hokkaido (Furano city, Kamifurano, Nakafurano, Minamifurano, Biei, Higashikawa, Shimokawa); representative point on the Furano basin floor in Furano city",
     "towns": "Furano, Kamifurano, Nakafurano, Minamifurano, Biei, Higashikawa, Asahikawa, Shimokawa",
     "pop_density": {
-      "value": 31.6,
+      "value": 17.5,
       "unit": "people/km2",
-      "note": "Furano city: 18,991 residents at the end of September 2026 [@furano2026populationjp] over 600.97 km2 [@wikipedia2026furanojp]. Biei: 9,343 people on 677.16 km2 (13.8 per km2, May 2024) [@wikipedia2026bieijp].",
+      "note": "The seven municipalities together: 55,664 people in the October 2025 census over 3,181 km2. Furano city, which holds the region point, has 32.1 per km2, Kamifurano 38.6, Nakafurano 39.4, Higashikawa 35.2, Biei 13.8, Shimokawa 4.3 and Minamifurano 3.3.",
       "sources": [
-        "furano2026populationjp",
-        "wikipedia2026furanojp",
-        "wikipedia2026bieijp"
+        "sbj2026census2025"
       ],
-      "date": "2026-09"
+      "date": "2025-10-01"
     },
     "hospital": {
       "value": 0.65,

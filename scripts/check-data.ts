@@ -50,7 +50,7 @@ const TYPES = new Set([
   "book",
   "web",
 ]);
-const sources = new Map<string, { file: string; title: string }>();
+const sources = new Map<string, { file: string; title: string; url: string }>();
 for (const file of walk(join(ROOT, "research/sources"), ".json")) {
   const list = readJson(file);
   if (!Array.isArray(list)) {
@@ -79,7 +79,7 @@ for (const file of walk(join(ROOT, "research/sources"), ".json")) {
       .slice(0, 15);
     if (seen && seen.title !== title)
       fail(where, `key also in ${seen.file} for a different document`);
-    if (!seen) sources.set(s.key, { file: rel(file), title });
+    if (!seen) sources.set(s.key, { file: rel(file), title, url: String(s.url) });
   }
 }
 
@@ -228,6 +228,14 @@ for (const file of walk(join(ROOT, "data/sites"), ".json")) {
     if (!country && !["high", "medium", "low"].includes(String(r.confidence)))
       fail(where, `confidence ${String(r.confidence)}`);
     scores(where, r);
+    // Local density comes from a statistics office, never an encyclopedia or an aggregator.
+    const density = r.pop_density as { sources?: unknown } | undefined;
+    for (const k of Array.isArray(density?.sources) ? density.sources : [])
+      if (/wikipedia\.org|citypopulation\.de/.test(sources.get(String(k))?.url ?? ""))
+        fail(
+          where,
+          `pop_density cites ${String(k)}: take population and area from a statistics office`,
+        );
   }
 }
 

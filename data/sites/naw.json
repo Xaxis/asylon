@@ -659,12 +659,12 @@
     "pop_density": {
       "value": 0.11,
       "unit": "people/km2",
-      "note": "Southeast Fairbanks Census Area: 7,270 people (July 2025 estimate) on 24,831 sq mi of land, 0.113/km2 (0.106 in 2020) [@census2025popest] [@census2020gazetteer]. Delta Junction had 918 people and Deltana 2,359 in 2020 [@wikipedia2026deltajunction] [@wikipedia2026deltana].",
+      "note": "Southeast Fairbanks Census Area: 7,270 people (July 2025 estimate) on 24,831 sq mi of land, 0.113/km2 (0.106 in 2020) [@census2025popest] [@census2020gazetteer]. Delta Junction city had 918 people on 36 km2 of land in 2020 (25.5 per km2) and Deltana CDP 2,359 on 1,472 km2 (1.6) [@census2021pl94171ak] [@census2020gazplaces].",
       "sources": [
         "census2025popest",
         "census2020gazetteer",
-        "wikipedia2026deltajunction",
-        "wikipedia2026deltana"
+        "census2021pl94171ak",
+        "census2020gazplaces"
       ],
       "date": "2025-07-01"
     },
@@ -3444,14 +3444,14 @@
     "admin_area": "Unincorporated Whitehorse periphery and Southern Lakes communities (Mount Lorne, Marsh Lake, Tagish, Carcross), Yukon, in Carcross/Tagish First Nation traditional territory",
     "towns": "Whitehorse, Carcross, Tagish, Marsh Lake, Mount Lorne",
     "pop_density": {
-      "value": 0.4,
+      "value": 0.42,
       "unit": "people/km2",
-      "note": "2021 census: Marsh Lake 746 people (0.9/km2), Tagish 311 (6.9/km2), Carcross 317 (20.4/km2) and Whitehorse Unorganized 411 (0.1/km2) [@statcan2022census], plus Mount Lorne 468 (2.9/km2) [@wikipedia2026mountlorne]: about 2,250 people on about 6,070 km2. Whitehorse itself has 28,201 [@statcan2022census].",
+      "note": "Marsh Lake, Tagish, Carcross, Mt. Lorne and Whitehorse, Unorganized together: 2,522 people (Statistics Canada's estimates for 1 July 2025) on 6,070 km2 of land; 2,253 at the 2021 census. Carcross has 27.4 per km2, Tagish 7.5, Mt. Lorne 3.1, Marsh Lake 0.94 and Whitehorse, Unorganized 0.10. Whitehorse city has 34,129 people.",
       "sources": [
-        "statcan2022census",
-        "wikipedia2026mountlorne"
+        "statcan2026t17100155",
+        "statcan2022census"
       ],
-      "date": "2021"
+      "date": "2025-07-01"
     },
     "hospital": {
       "value": 1,

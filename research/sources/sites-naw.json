@@ -765,7 +765,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-11-30",
-    "note": "Place centroids used for straight-line distances from each region point to hospital towns"
+    "note": "Place centroids used for straight-line distances from each region point to hospital towns, and land area (ALAND): Delta Junction city 35.95 km2 (13.879 sq mi), Deltana CDP 1,471.57 km2 (568.176 sq mi)."
   },
   {
     "key": "census2024popest",
@@ -4029,7 +4029,7 @@
     "doi": null,
     "type": "dataset",
     "accessed": "2026-11-30",
-    "note": "2021 population, land area and density by census subdivision (CSV download https://www150.statcan.gc.ca/n1/tbl/csv/98100002-eng.zip)."
+    "note": "2021 population, land area and density by census subdivision (CSV download https://www150.statcan.gc.ca/n1/tbl/csv/98100002-eng.zip). Land area, km2: Marsh Lake 817.11; Tagish 45.26; Carcross 15.56; Mt. Lorne 159.23; Whitehorse, Unorganized 5,032.35."
   },
   {
     "key": "stevens2022title3",
@@ -6106,5 +6106,29 @@
     "type": "government",
     "accessed": "2026-12-03",
     "note": "New floodplain maps cover the Bulkley and Skeena rivers from Houston to downstream of Terrace."
+  },
+  {
+    "key": "statcan2026t17100155",
+    "title": "Population estimates, July 1, by census subdivision, 2021 boundaries (Table 17-10-0155-01)",
+    "authors": "Statistics Canada",
+    "publisher": "Statistics Canada",
+    "date": "2026-01-14",
+    "url": "https://doi.org/10.25318/1710015501-eng",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Estimate for 1 July 2025: Marsh Lake 767; Tagish 340; Carcross 426; Mt. Lorne 486; Whitehorse, Unorganized 503; Whitehorse 34,129."
+  },
+  {
+    "key": "census2021pl94171ak",
+    "title": "2020 Census Redistricting Data (Public Law 94-171) Summary File: Alaska",
+    "authors": "US Census Bureau",
+    "publisher": "US Census Bureau",
+    "date": "2021-08-12",
+    "url": "https://www.census.gov/programs-surveys/decennial-census/about/rdo/summary-files.html",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Total population on 1 April 2020: Delta Junction city 918; Deltana CDP 2,359."
   }
 ]
