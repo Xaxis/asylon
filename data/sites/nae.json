@@ -2049,8 +2049,21 @@
     },
     "flood_landslide": {
       "score": 7,
-      "note": "Not separately researched; judgment: flat clay farmland with spring flooding on rivers, few slopes.",
-      "sources": []
+      "note": "No conservation authority covers the point, Earlton or Englehart [@lio2026caareas], so flood warnings come from the nearest Ministry of Natural Resources district office [@ontario2026floodmessages], and Armstrong's creek has no floodplain map [@armstrong2018op]. Lake Timiskaming is a reservoir held by federal dams [@pspc2025timiskamingdam]: at Haileybury its yearly peak reached the 179.56 m maximum operating level in 22 of 76 years from 1950 to 2025, with a record 181.04 m in 1960 [@orrpb2026haileybury] [@pspc2026risingwater]. The Blanche River above Englehart had its highest daily flow in 54 years of record on 2024-04-13, 422 m3/s against a previous high of 274 [@eccc2026blanche]. Slides come from clay river banks: Temiskaming Shores may require geotechnical studies on the Wabi River and Mill Creek [@temiskamingshores2015op], Armstrong keeps development 30 m back from the top of its creek's bank [@armstrong2018op], and Quebec maps clay slide zones along the banks at Notre-Dame-du-Nord [@mtq2007notredamedunord]; the slides found under the lake date from its glacial past [@gsc2024of9219]. None of 77 Ontario flood and landslide events in the federal disaster database (1908 to 2019) is placed in the district, and Ontario's aid for the April 2026 floods went to four municipalities outside it [@cdd2026ontariofloods] [@ontario2026drao]. A parcel on the plain, back from the banks and the shore, avoids most of this.",
+      "sources": [
+        "lio2026caareas",
+        "ontario2026floodmessages",
+        "armstrong2018op",
+        "pspc2025timiskamingdam",
+        "orrpb2026haileybury",
+        "pspc2026risingwater",
+        "eccc2026blanche",
+        "temiskamingshores2015op",
+        "mtq2007notredamedunord",
+        "gsc2024of9219",
+        "cdd2026ontariofloods",
+        "ontario2026drao"
+      ]
     },
     "tsunami": {
       "score": 10,
@@ -2064,8 +2077,16 @@
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 8,
-      "note": "Lake Timiskaming and many rivers; groundwater in clay can be poor. Judgment, not separately sourced.",
-      "sources": []
+      "note": "Earlton's 1991 to 2020 normal is 740 mm of precipitation a year, wettest in July and September, built from 72 percent of possible observations [@eccc2026earltonnormals]; in the 65 complete years from 1938 to 2005 the median was 790 mm and the driest 603 mm, in 1944 [@eccc2026earltonmonthly]. Wells reach bedrock through the clay: of 1,791 water-supply wells on Ontario's register within 30 km, the median well is 54 m deep and gave 8 gallons a minute on completion, 23 percent gave under 5 (39 percent near Englehart), 107 more were abandoned for insufficient supply, and only 11 recorded salty, sulphurous, mineral or gas water [@mecp2026wellrecords]. New Liskeard and Dymond, about 5,750 people, draw on an aquifer under about 23 m of clay, using 3,487 m3 a day in 2025 against a permit for 8,000 [@temiskamingshores2026nlwater]; Haileybury draws on the lake, and reported four suspected or confirmed blue-green algae blooms in 2025 [@temiskamingshores2026hbwater]. In dry spells the rivers run low: the Blanche above Englehart fell to 1.3 m3/s in September 2005, against a median yearly low of 3.8 [@eccc2026blanche], and the summer and fall of 2025 were dry across the Ottawa River basin [@orrpb2026freshet].",
+      "sources": [
+        "eccc2026earltonnormals",
+        "eccc2026earltonmonthly",
+        "mecp2026wellrecords",
+        "temiskamingshores2026nlwater",
+        "temiskamingshores2026hbwater",
+        "eccc2026blanche",
+        "orrpb2026freshet"
+      ]
     },
     "water_rights": {
       "score": 6,

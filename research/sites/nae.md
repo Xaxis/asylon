@@ -884,8 +884,14 @@ makes this one of the few regions where climate change may help farming.
 - A dam that raises a water level or diverts flow needs the Minister's approval of its location and
   then its plans [@ontario1990lria].
 
-**What is unknown.** Land prices, whether an owner may build their own home, whether a house may
-stand off the grid, flood mapping (Armstrong's creek has none [@armstrong2018op]) and groundwater.
+**Water and floods.** Most wells reach bedrock through the clay, at a median depth of 54 m, and few
+found anything but fresh water [@mecp2026wellrecords]. Lake Timiskaming, which supplies Haileybury,
+is a reservoir held by federal dams [@temiskamingshores2026hbwater] [@pspc2025timiskamingdam].
+Floods and slides come from the lake and the rivers: Temiskaming Shores may require geotechnical
+studies along the Wabi River and Mill Creek [@temiskamingshores2015op].
+
+**What is unknown.** Land prices, whether an owner may build their own home and whether a house may
+stand off the grid. No floodplain is mapped (Armstrong's creek has none [@armstrong2018op]).
 This region's scores are among the least certain in the group.
 
 **Search areas.**

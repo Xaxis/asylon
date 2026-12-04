@@ -14,7 +14,7 @@ repeated here. This write-up deals with what scripts cannot compute: law, land, 
 judgment, services and culture.
 
 Two warnings about the evidence. First, the web search budget for this track ran out partway
-through, so several facts that matter (Swiss residence rules for non-workers, Scottish hill land prices, planning law in Ireland and Switzerland) are marked
+through, so several facts that matter (Scottish hill land prices, planning law in Ireland, Graubunden's own water and building laws) are marked
 unverified rather than filled in from memory. Second, where a score in the data file rests on
 judgment instead of an opened source, its note says so. Treat those scores as a first pass for a
 lawyer and a site visit to confirm, not as findings. Descriptions of landscape, soils and geology in
@@ -39,7 +39,7 @@ whether the law lets ten to thirty households build homes on one farm. On those 
 | Sogn, Norway | Only with a job or business | Yes, under concession rules | Very hard | Slides and rockfall |
 | Pinzgau, Austria | Quota-limited, German A1 | Rarely, needs consent | Very hard | Torrents, avalanches |
 | Faroe Islands | Only with a Faroese job | After five years in the Kingdom | Hard | Almost no arable soil |
-| Graubunden, Switzerland | Unverified | Main residence only, once resident | Near impossible outside zones | Rockfall, landslides |
+| Graubunden, Switzerland | Only with a qualified job, or retired at 55 with Swiss ties | Main residence only, once resident | Near impossible outside zones | Rockfall, landslides |
 
 **Strongest for a US-founded group:** the west of Ireland, Jamtland and, with strict site
 selection, central Portugal. **Weakest:** Graubunden, the Faroe Islands and Pinzgau, all for legal
@@ -83,8 +83,12 @@ rate [@govuk2026skilledworker], and the government's response to its earned-sett
 raises the baseline wait for permanent settlement from 5 to 10 years
 [@homeoffice2026earnedsettlement].
 
-Switzerland is a gap: the Swiss cantonal permit for financially independent non-EU persons could
-not be verified this session, and nothing is assumed. Finland's Aliens Act grants permits for work,
+Switzerland admits non-EU workers only at an employer's request, when no Swiss or EU worker is
+found, and only as managers, specialists or other qualified workers [@fedlex2026aig]. People who no
+longer work may be admitted from age 55 with special personal ties to Switzerland, means that will
+last for life and no work anywhere; owning property does not count as a tie, the federal migration
+office must approve, and the canton decides at its discretion [@fedlex2026aig] [@fedlex2026vzae]
+[@sem2026weisungenaig]. Finland's Aliens Act grants permits for work,
 business, Finnish descent or another special reason, and has no ground for people of independent
 means [@finlex2026ulkomaalaislaki]; the immigration service's own pages could not be read.
 
@@ -161,8 +165,9 @@ Norway is the hardest case: agricultural zoning, protection of cultivated land a
 farm division [@lovdata2025jordlova], plus a concession act that leans against co-ownership
 [@lovdata2025konsesjonsloven]. A Norwegian village would need a municipal zoning plan and a willing
 municipality, and would likely be owned by a company or foundation rather than by members together.
-Switzerland's rule that only farm-related building is allowed outside building zones (not opened
-this session) makes a new village there close to impossible. Austria's Salzburg regime reserves
+Outside building zones, Switzerland's planning act allows only buildings that farming needs or whose
+purpose requires a site there, and every building permit needs serviced land [@fedlex2026rpg],
+which makes a new village there close to impossible. Austria's Salzburg regime reserves
 farmland for farmers [@ris2025sbggvg]. Scotland's crofting system is a partial model for a
 settlement of smallholdings with shared grazings, and requires crofters to live within 32 km of the
 croft [@wikipedia2026crofting].
@@ -589,10 +594,27 @@ sliding, and the village was evacuated in May 2023 and again in 2024 [@wikipedia
 debris flows and landslides are a central hazard here, and warming adds glacier loss and summer
 drought in inner valleys.
 
+Snowmelt gives about 40 percent of Switzerland's yearly runoff [@bafu2026trockenheit], but dry years
+come: 2018 was extraordinarily dry [@gr2019awnwaldbrand2030], and at the end of November 2026 the
+national drought platform put its Surselva and northern Mittelbunden regions at a dryness seen every
+5 to 10 years [@bafu2026trockenheit]. Springs and groundwater belong to the land they rise from
+[@fedlex2026zgb], but taking water from a stream needs a permit and must leave water in it
+[@fedlex2025gschg], and every hydro plant, however small, needs a concession from its municipality
+and the cantonal government's approval [@gr2026aevverfahren]. Spital Thusis, 2.9 to 10.5 km in a
+straight line from the Domleschg and Schams villages, runs an emergency station around the clock and
+puts trauma surgery first [@spitalthusis2026notfall] [@spitalthusis2026chirurgie], and Lumnezia is
+7.0 to 15.7 km from the regional hospital in Ilanz [@rss2026ilanz], distances computed from
+swisstopo coordinates [@swisstopo2026alpscoords]. Chur, with 39,753 people in 2025
+[@bfs2026statpop] and the canton's central hospital [@ksgr2026], is 21 to 43 minutes away on
+routing estimates [@osrm2026alps].
+
 For a US group, Lex Koller decides it: without a C settlement permit, a non-EU resident can buy only
 a main residence where they actually live, and non-residents need authorisation
-[@gr2025lexkoller] [@bj2026lexkollerfaq]. Building outside building zones is restricted to
-agricultural use (not verified this session), and farmland goes to farmers. Cantons and the federal
+[@gr2025lexkoller] [@bj2026lexkollerfaq]. Residence itself is open to non-EU nationals only through
+a qualified job or, from age 55, a retirement permit for people with ties to Switzerland, granted at
+the canton's discretion [@fedlex2026aig] [@fedlex2026vzae] [@sem2026weisungenaig]. Outside building
+zones only buildings that farming needs or that must stand there can be allowed, every permit needs
+serviced land [@fedlex2026rpg], and farmland goes to farmers. Cantons and the federal
 level tax income and net wealth [@pwc2026switzerland] [@pwc2026swissother].
 
 **Search areas:** Domleschg, Schams, Lumnezia.
@@ -612,6 +634,21 @@ in Salzburg state in 2024 [@eurostat2026landprices], about USD 26,205 and 40,306
 buyers need further consent [@ris2025sbggvg]. Residency is quota-limited with German required
 [@migrationgvat2026settlement]. Taxes reach 55 percent above EUR 1 million [@pwc2026austria].
 Torrents, debris flows and avalanches are mapped hazards, and side valleys need careful checking.
+The valley floors flood: the summer 2021 flood in upper Pinzgau was the third in 16 years
+[@sbg2026hwoberpinzgau], and the 2020 draft of the national flood-risk plan lists the Saalfelden
+basin, Mittersill and Rauris among its areas of significant flood risk [@bmlrt2020rmp2021].
+
+A landowner may use groundwater for house and farm needs without a permit when the take is in
+proportion to the land, and the district authority permits hydro plants of up to 500 kW
+[@ris2026wrg1959]; 291 of Salzburg's 510 hydro plants are under 100 kW [@sbg2024wasserkraft]. In
+green land a building is allowed only if the zoned use needs it [@ris2026sbgrog2009]. The
+Tauernklinikum's Zell am See site, a certified trauma centre with intensive care
+[@tauernklinikum2026trauma] [@tauernklinikum2026standorte], is 9.9 to 11.8 km in a straight line
+from the Saalfelden basin and 22.3 to 30.7 km from Stuhlfelden and Hollersbach, which lie 3.5 to
+4.9 km from its smaller Mittersill site, distances computed from OpenStreetMap coordinates
+[@osm2026alpsnominatim]. Every municipality without a professional brigade must keep a volunteer
+one, and the law ties active service to age, fitness and reliability, not nationality
+[@ris2026sbgfwg].
 
 **Search areas:** upper Pinzgau side valleys (Hollersbach, Stuhlfelden), the Saalfelden basin, the
 Rauris valley.
@@ -735,8 +772,12 @@ there.
 
 ## 5. Gaps and what to verify next
 
-- **Switzerland:** cantonal permits for financially independent non-EU persons, the rural land law's
-  self-cultivation rule, and the building-zone rule; Swiss farmland prices.
+- **Switzerland:** the rural land law's self-cultivation rule; Graubunden's own water and building
+  laws, which could not be opened; winter road closures on the routes to Chur and Ilanz; Swiss
+  farmland prices.
+- **Austria:** soil and drought data for Pinzgau itself (only state-wide figures were found);
+  hazard-zone maps for the search areas; whether the Mittersill hospital runs an emergency
+  department; Austria's data retention rules and military intelligence law.
 - **Finland:** the immigration service's own permit guidance (its site refused automated reads);
   Kuopio's building ordinance, which sets local site sizes.
 - **Sweden:** police practice on protection permits under the 2026 weapons act; landslide maps for
@@ -757,5 +798,4 @@ there.
 - **Iceland and the Faroes:** land prices, building and hydro rules; Faroese density and tax.
 - **All regions:** a firearms or privacy entry that cites no source is legal context and judgment,
   not researched in depth (the data check lists every score that still cites nothing); hospital
-  distances are estimates, and two hospitals (Chur, Torshavn) were not verified from an opened
-  source.
+  distances are estimates, and one hospital (Torshavn) was not verified from an opened source.

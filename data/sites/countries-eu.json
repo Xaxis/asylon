@@ -588,8 +588,12 @@
     },
     "residency": {
       "score": 2,
-      "note": "Non-EU nationals generally need an employer, or a cantonal retiree permit at the canton's discretion; details were not verified this session (judgment).",
-      "sources": []
+      "note": "For EU and EFTA nationals the free movement agreements take precedence; they were not opened [@fedlex2026aig]. Everyone else is admitted to work only at an employer's request, when no suitable Swiss or EU worker can be found, and only as a manager, specialist or other qualified worker [@fedlex2026aig]. People who no longer work may be admitted from age 55 if they have special personal ties to Switzerland and enough means, and do no paid work in Switzerland or abroad [@fedlex2026aig] [@fedlex2026vzae]. The migration office's directives add that owning property or economic ties alone are not ties, that the means must flow with great certainty until the end of life, that the federal office must approve, and that the canton decides at its discretion; a permit for important fiscal interests is discretionary too and allows work only abroad [@sem2026weisungenaig]. Open to a few well-off retirees with Swiss ties, not to a village of working age.",
+      "sources": [
+        "fedlex2026aig",
+        "fedlex2026vzae",
+        "sem2026weisungenaig"
+      ]
     },
     "foreign_land": {
       "score": 2,
@@ -600,9 +604,13 @@
       ]
     },
     "privacy": {
-      "score": 6,
-      "note": "Outside the EU but with strong data protection; intelligence service law permits cable surveillance (judgment, not researched this session).",
-      "sources": []
+      "score": 5,
+      "note": "Switzerland's own data protection act, in force since 1 September 2023, protects the personality and fundamental rights of people whose data are processed [@fedlex2025dsg]. The intelligence service may have cross-border signals in cable networks captured, after approval by the Federal Administrative Court and release by the head of the defence department, for up to six months at a time, renewable by three; signals with sender and receiver both in Switzerland may not be used, and operators must deliver the signals and remove encryption they applied [@fedlex2026ndg]. Telecom providers must keep traffic metadata for six months [@fedlex2023bupf].",
+      "sources": [
+        "fedlex2025dsg",
+        "fedlex2026ndg",
+        "fedlex2023bupf"
+      ]
     },
     "healthcare_quality": {
       "value": 95.6,
@@ -675,8 +683,12 @@
     },
     "privacy": {
       "score": 6,
-      "note": "GDPR applies (judgment, not researched this session).",
-      "sources": []
+      "note": "GDPR applies [@eurlex2016gdpr]. Austria's data protection act gives everyone a constitutional right to the secrecy of their personal data where they have a protectable interest, and allows state interference only by laws necessary on the grounds in Article 8(2) of the European Convention on Human Rights [@ris2026dsg]. State-security monitoring of a target's messages needs approval by a senate of the Federal Administrative Court, for up to three months at a time; reading encrypted messages by installing a program on a target's computer was written into the law in 2025 but applies only once the Interior Minister announces by ordinance that the technical conditions exist [@ris2026sng]. Austria's data retention rules and military intelligence law were not checked.",
+      "sources": [
+        "eurlex2016gdpr",
+        "ris2026dsg",
+        "ris2026sng"
+      ]
     },
     "healthcare_quality": {
       "value": 93.9,

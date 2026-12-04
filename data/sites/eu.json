@@ -1498,11 +1498,18 @@
       "date": "2024"
     },
     "hospital": {
-      "value": 30,
+      "value": 10,
       "unit": "km",
-      "note": "Kantonsspital Graubunden in Chur, with a regional hospital in Thusis (not verified this session); distances are estimates.",
-      "sources": [],
-      "date": null
+      "note": "Spital Thusis runs an emergency station around the clock for medical and surgical emergencies [@spitalthusis2026notfall], and its surgeons put trauma first and also operate on abdominal emergencies, in two operating theatres [@spitalthusis2026chirurgie]. The Regionalspital Surselva in Ilanz gives basic and emergency care for the Surselva [@rss2026ilanz], and the Kantonsspital Graubunden in Chur is the central hospital of south-east Switzerland [@ksgr2026]. Straight-line distances, computed from swisstopo coordinates [@swisstopo2026alpscoords]: 2.9 to 10.5 km from Paspels, Scharans, Zillis and Andeer to Thusis, 7.0 and 15.7 km from Vella and Vrin to Ilanz, and 14.7 to 40.7 km from all six to Chur. The 10 km is an estimate across the search areas. Routing estimates on OpenStreetMap data, free-flow: 12 to 13 minutes from Paspels and Andeer to Thusis, 12 from Vella to Ilanz, and 21 to 43 minutes from Paspels, Andeer and Vella to Chur [@osrm2026alps].",
+      "sources": [
+        "spitalthusis2026notfall",
+        "spitalthusis2026chirurgie",
+        "rss2026ilanz",
+        "ksgr2026",
+        "swisstopo2026alpscoords",
+        "osrm2026alps"
+      ],
+      "date": "2026"
     },
     "land_cost": {
       "low": null,
@@ -1521,13 +1528,18 @@
     },
     "soil": {
       "score": 5,
-      "note": "Valley-floor alluvium and terraces in the Domleschg (orchards); alpine pasture above. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "On the federal soil suitability map, the valley floor at Rothenbrunnen and the ground at Zillis rate ++ for fodder, + for cereals and +/- for root crops; the terraces at Paspels, Tomils and Scharans rate + for small-livestock pasture and +/- for fodder; and Donat, Vella and Vrin rate + for natural fodder and +/- for sown fodder and cereals, on the map's scale of ++, +, +/- and - [@blw2026bodeneignung]. Andeer itself is mapped as settlement. The valley floors are the best ground; the terraces and Lumnezia are mainly pasture and hay land.",
+      "sources": [
+        "blw2026bodeneignung"
+      ]
     },
     "wildfire": {
       "score": 8,
-      "note": "Dry southern valleys can burn; rare in the north. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Forest fires occur in Graubunden every year: about 100 field and forest fires cost about CHF 150,000 a year to fight, and about three quarters of forest fires are caused by people. None of the large or costly fires the canton lists from 1943 to 2018 was in the Domleschg, Schams or Lumnezia, and longer dry spells, heat extremes and more frequent foehn winds make fires likelier [@gr2019awnwaldbrand2030]. The canton's absolute ban on outdoor fires was fully lifted only on 24 November 2026 [@gr2026awnwaldbrandgefahr].",
+      "sources": [
+        "gr2019awnwaldbrand2030",
+        "gr2026awnwaldbrandgefahr"
+      ]
     },
     "flood_landslide": {
       "score": 3,
@@ -1547,29 +1559,46 @@
     "seismic_note": "Moderate seismicity for Switzerland; the Engadin and Chur area see occasional felt earthquakes. Qualitative only.",
     "volcanic_note": "No volcanoes.",
     "water": {
-      "score": 9,
-      "note": "Snow and glacier-fed rivers; summer low flows rising as glaciers shrink. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 8,
+      "note": "Snowmelt gives about 40 percent of Switzerland's yearly runoff, and the CH2025 scenarios bring less precipitation in summer and more in winter [@bafu2026trockenheit]. Dry years come: 2018 was extraordinarily dry [@gr2019awnwaldbrand2030], and in its situation to 29 November 2026 the national drought platform put its Surselva and northern Mittelbunden regions at a dryness seen every 5 to 10 years, under a moderate-danger warning [@bafu2026trockenheit]. On 3 December 2026 the canton still reported a considerable water deficit [@gr2026awnwaldbrandgefahr]. Groundwater yields were not checked.",
+      "sources": [
+        "bafu2026trockenheit",
+        "gr2019awnwaldbrand2030",
+        "gr2026awnwaldbrandgefahr"
+      ]
     },
     "water_rights": {
-      "score": 4,
-      "note": "Water use rights are granted by cantons and communes as concessions with residual-flow rules (not verified). Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 5,
+      "note": "Springs are part of the land they rise from and groundwater is treated the same, though cantonal law may regulate, restrict or forbid leading spring water away [@fedlex2026zgb]. Taking water from a permanently flowing stream beyond common use needs a permit, granted if a minimum residual flow remains (at least 50 l/s where the stream's Q347 low flow is up to 60 l/s) or if all takes together stay within 20 percent of Q347 [@fedlex2025gschg]. Any hydro use needs a concession from the municipality [@gr2026aevverfahren]. The canton's own water law was not opened.",
+      "sources": [
+        "fedlex2026zgb",
+        "fedlex2025gschg",
+        "gr2026aevverfahren"
+      ]
     },
     "hydro_permit": {
       "score": 3,
-      "note": "Even small plants need a concession and residual-flow assessment. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "In Graubunden the municipalities hold sovereignty over waters, and any hydro use, whatever its size, needs a water-rights concession from the local municipality; the cantonal government then approves the rights and the plant [@gr2026aevverfahren]. For plants under 3 MW the one-stage procedure runs through a 30-day public notice open to objections and a consultation of cantonal offices of about 120 to 150 days, with the federal environment office heard above 300 kW, to a government decision open to appeal [@gr2021aevvariante4]. Federal law sets minimum residual flows [@fedlex2025gschg] and spares plants of up to 1 MW the water fee [@fedlex2026wrg].",
+      "sources": [
+        "gr2026aevverfahren",
+        "gr2021aevvariante4",
+        "fedlex2025gschg",
+        "fedlex2026wrg"
+      ]
     },
     "building": {
-      "score": 3,
-      "note": "Strict cantonal and communal building law. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 2,
+      "note": "Buildings may be built or altered only with a permit, which needs the building to fit the zone and the land to be serviced: road access, and water, energy and wastewater lines near enough to connect without considerable effort. Outside building zones only buildings that farming needs, or whose purpose requires a site there, can be allowed [@fedlex2026rpg]. Within reach of public sewers, building zones included, wastewater must go into the sewer [@fedlex2025gschg], so a new home in a building zone must normally join it. The cantonal building law was not opened.",
+      "sources": [
+        "fedlex2026rpg",
+        "fedlex2025gschg"
+      ]
     },
     "density_legal": {
       "score": 1,
-      "note": "Outside building zones only farm-related building is generally allowed (not verified); non-EU residents without a C permit may buy only a main residence [@gr2025lexkoller].",
+      "note": "Outside building zones only buildings that farming needs, or whose purpose requires a site there, can be allowed [@fedlex2026rpg]; non-EU residents without a C permit may buy only a main residence [@gr2025lexkoller].",
       "sources": [
+        "fedlex2026rpg",
         "gr2025lexkoller"
       ]
     },
@@ -1583,8 +1612,10 @@
     },
     "firearms": {
       "score": 6,
-      "note": "Militia tradition with permits for acquisition; legal context only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "An acquisition permit is refused to people under 18, under full guardianship, who give reason to fear they would endanger themselves or others, or with certain criminal records, and anyone applying for a purpose other than sport, hunting or collecting must state the reason. A permit to carry in public needs a credible need to protect oneself, others or property from a real danger, and an exam. Foreigners living in Switzerland without a settlement permit must show an official confirmation from their home state [@fedlex2023wg]. Read in the consolidation of 1 September 2023; later changes were not checked. Legal context only.",
+      "sources": [
+        "fedlex2023wg"
+      ]
     },
     "community": {
       "score": 7,
@@ -1594,14 +1625,22 @@
       ]
     },
     "resupply": {
-      "score": 9,
-      "note": "Chur within about 30 minutes. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 10,
+      "note": "Chur had 39,753 people in 2025 and Ilanz/Glion 5,101 [@bfs2026statpop]. On routing estimates, Chur is 21 minutes by road from Paspels, 36 from Andeer and 43 from Vella, and Ilanz 12 from Vella and 26 from Vrin [@osrm2026alps]. These are free-flow times on OpenStreetMap data; winter closures were not checked.",
+      "sources": [
+        "bfs2026statpop",
+        "osrm2026alps"
+      ]
     },
     "healthcare": {
       "score": 9,
-      "note": "Cantonal hospital in Chur (not verified); Switzerland HAQ 95.6 in 2016 [@gbd2018haq].",
+      "note": "Spital Thusis runs an emergency station around the clock and puts trauma surgery first [@spitalthusis2026notfall] [@spitalthusis2026chirurgie], 12 to 13 minutes by road from Paspels and Andeer on routing estimates; the Ilanz regional hospital, with basic and emergency care [@rss2026ilanz], is 12 minutes from Vella; and the central hospital in Chur [@ksgr2026] is 21 to 43 minutes away [@osrm2026alps]. Switzerland's HAQ was 95.6 in 2016 [@gbd2018haq].",
       "sources": [
+        "spitalthusis2026notfall",
+        "spitalthusis2026chirurgie",
+        "rss2026ilanz",
+        "ksgr2026",
+        "osrm2026alps",
         "gbd2018haq"
       ]
     },
@@ -1639,7 +1678,7 @@
         "why": "South-facing side valley of farming villages above Ilanz"
       }
     ],
-    "micro_hydro_note": "Physically excellent (high head everywhere), legally hard: water rights belong to cantons and communes and new plants need concessions and residual-flow rules (not verified)."
+    "micro_hydro_note": "Physically excellent (high head everywhere), legally hard: in Graubunden every hydro plant, however small, needs a concession from its municipality and the cantonal government's approval [@gr2026aevverfahren], and federal law sets minimum residual flows [@fedlex2025gschg]."
   },
   {
     "id": "at-alps",
@@ -1655,11 +1694,17 @@
       "date": "2024"
     },
     "hospital": {
-      "value": 5,
+      "value": 20,
       "unit": "km",
-      "note": "Tauernklinikum in Zell am See (not verified this session); distance is an estimate.",
-      "sources": [],
-      "date": null
+      "note": "The Tauernklinikum's Zell am See site carries the hospital's trauma focus as a certified trauma centre for the severely injured [@tauernklinikum2026trauma], with intensive care [@tauernklinikum2026standorte] and acute and unplanned operations around the clock [@tauernklinikum2026stationen]. Straight-line distances, computed from OpenStreetMap coordinates [@osm2026alpsnominatim]: 9.9 to 11.8 km from Saalfelden, Maria Alm and Leogang, 18.3 km from Rauris, and 22.3 and 30.7 km from Stuhlfelden and Hollersbach. The 20 km is an estimate across the search areas. The smaller Mittersill site, with the orthopaedic focus, is 3.5 and 4.9 km from Stuhlfelden and Hollersbach and treats acute cases around the clock, but its pages do not state an emergency department, so the distance is taken to Zell am See. Routing estimates on OpenStreetMap data, free-flow: 15 minutes from Saalfelden to Zell am See, 30 from Rauris and 37 from Hollersbach, and 6 from Hollersbach to Mittersill [@osrm2026alps].",
+      "sources": [
+        "tauernklinikum2026trauma",
+        "tauernklinikum2026standorte",
+        "tauernklinikum2026stationen",
+        "osm2026alpsnominatim",
+        "osrm2026alps"
+      ],
+      "date": "2026"
     },
     "land_cost": {
       "low": 26205,
@@ -1681,18 +1726,27 @@
     },
     "soil": {
       "score": 5,
-      "note": "Valley-floor grassland soils for hay and dairy; little arable land. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Salzburg farms almost only grass: about 97 percent of its farmland is permanent grassland, and only 3 percent is farmed as arable [@sbg2023bodenschutzbericht]. No soil-quality source for Pinzgau itself was found, so the score rests on that state-wide pattern of hay and pasture land.",
+      "sources": [
+        "sbg2023bodenschutzbericht"
+      ]
     },
     "wildfire": {
       "score": 9,
-      "note": "Wet alpine climate. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Austria's forest-fire database counts 25 fires in Salzburg in 2026 to early December, burning 0.7 ha in all, against 95 fires and 327 ha in Lower Austria and 448 fires across Austria [@boku2026firedb], in a year of drought across large parts of Austria [@sbg2026duerre]. These are state totals for one year; no multi-year or Pinzgau series was found.",
+      "sources": [
+        "boku2026firedb",
+        "sbg2026duerre"
+      ]
     },
     "flood_landslide": {
       "score": 4,
-      "note": "Torrents, debris flows and avalanches are mapped in hazard zone plans; valley floors flood. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "The valley floors flood. The summer 2021 flood in upper Pinzgau was the third in 16 years, a slightly larger one would directly affect about 2,500 buildings and 10,000 people in upper Pinzgau and the Zell basin, and the Hollersbach valley and part of the valley floor at Hollersbach are among the possible sites for new flood protection [@sbg2026hwoberpinzgau]. The 2020 draft of the national flood-risk plan lists the Saalfelden basin (24.5 km), Mittersill (5.5 km) and Rauris (6.0 km) among its areas of significant flood risk, but not Hollersbach or Stuhlfelden [@bmlrt2020rmp2021]. GeoSphere Austria maps 12 mass movements in Hollersbach, 1 in Stuhlfelden, 4 in Saalfelden and 34 in Rauris, 5 of them deep-seated slope deformations [@geosphere2026massenbewegungen].",
+      "sources": [
+        "sbg2026hwoberpinzgau",
+        "bmlrt2020rmp2021",
+        "geosphere2026massenbewegungen"
+      ]
     },
     "tsunami": {
       "score": 10,
@@ -1706,29 +1760,44 @@
     "volcanic_note": "No volcanoes.",
     "water": {
       "score": 9,
-      "note": "Snow and glacier-fed streams and lakes. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Salzburg's water register records just over 8,000 springs in use, and supply runs through 75 municipalities, 561 water cooperatives and about 5,000 single private supplies [@sbg2026trinkwasser]. The 2026 drought across large parts of Austria hurt Salzburg farms enough for the state to offer aid [@sbg2026duerre]; no drought or groundwater data for Pinzgau itself was found.",
+      "sources": [
+        "sbg2026trinkwasser",
+        "sbg2026duerre"
+      ]
     },
     "water_rights": {
-      "score": 5,
-      "note": "Water use needs a permit under the federal water law from the district authority (not verified). Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 6,
+      "note": "A landowner needs no permit to use groundwater for necessary house and farm needs if it is pumped by hand or the take is in proportion to the land; other groundwater use needs one. Private waters belong to their owners, but using private surface water needs a permit where it could affect others' rights or public waters, and any use of public waters beyond common use needs one too [@ris2026wrg1959].",
+      "sources": [
+        "ris2026wrg1959"
+      ]
     },
     "hydro_permit": {
       "score": 5,
-      "note": "Small hydro is widespread in Salzburg but needs a water-law permit (not verified). Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "The district authority permits hydro plants of up to 500 kW and the provincial governor larger ones [@ris2026wrg1959]. The application needs plans by a qualified expert and, for hydro, the output, annual energy and planned residual flow; official experts assess it before an oral hearing or a written party hearing [@sbg2026wasserrecht]. The flow left in the stream must always exceed its natural lowest daily low flow and, where that is low, reach a third of the mean annual low flow, or half in streams under 1 m3/s [@ris2026qzvoekologie]. Small hydro is common: 291 of Salzburg's 510 plants are under 100 kW, and 81 plants were permitted from 2000 to 2015 [@sbg2024wasserkraft].",
+      "sources": [
+        "ris2026wrg1959",
+        "sbg2026wasserrecht",
+        "ris2026qzvoekologie",
+        "sbg2024wasserkraft"
+      ]
     },
     "building": {
       "score": 3,
-      "note": "Strict state planning and building rules. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Building needs a permit [@ris2026sbgbaupolg]. In all green-land zones a building is allowed only if the zoned use needs it; the municipality may grant a single exception at its discretion, in green land only for a few cases such as converting an existing building to at most 300 m2 of floor area (375 m2 for a multi-generation house) or founding a new farm [@ris2026sbgrog2009]. Where a municipal sewer exists, wastewater must go into it, and a building without an adequate and safe water supply within 50 m of a public main must connect to it, so a sound supply of one's own is allowed [@ris2026sbgbautg].",
+      "sources": [
+        "ris2026sbgbaupolg",
+        "ris2026sbgrog2009",
+        "ris2026sbgbautg"
+      ]
     },
     "density_legal": {
       "score": 2,
-      "note": "Farmland transfers need consent and normally go to working farmers [@ris2025sbggvg]; new housing outside building land is restricted (not verified).",
+      "note": "Farmland transfers need consent and normally go to working farmers [@ris2025sbggvg]; in green land a building is allowed only if the zoned use needs it, and the municipality's single exceptions there cover few cases, a new farm among them [@ris2026sbgrog2009].",
       "sources": [
-        "ris2025sbggvg"
+        "ris2025sbggvg",
+        "ris2026sbgrog2009"
       ]
     },
     "tax": {
@@ -1740,23 +1809,37 @@
     },
     "firearms": {
       "score": 5,
-      "note": "Category C rifles and shotguns are registrable; handguns need a licence with a justified reason. Legal context only. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Keeping a firearm ready for self-defence inside one's home or business premises or on fenced property is a justification the law always accepts. For reliable EEA citizens aged 25 or over who give one, the licence must be issued; for other nationals it is at the authority's discretion [@ris2026waffg]. Legal context only.",
+      "sources": [
+        "ris2026waffg"
+      ]
     },
     "community": {
       "score": 7,
-      "note": "Alpine farming villages with cooperatives and volunteer fire brigades; German expected. Judgment, not separately sourced this session.",
-      "sources": []
+      "note": "Every municipality without a professional brigade must keep a volunteer fire brigade, and the law opens active service to fit and reliable people aged 15 to 69 with no condition of nationality [@ris2026sbgfwg]. Austria's brigades had 357,187 members in 2025, about 99 percent of them volunteers [@oebfv2026statistik], and Pinzgau has 28 volunteer brigades and 13 sub-units, Hollersbach, Stuhlfelden, Saalfelden and Rauris among them [@lfv2026pinzgau]. Salzburg's water is also run by 561 water cooperatives [@sbg2026trinkwasser]. No source on how the villages welcome newcomers was found.",
+      "sources": [
+        "ris2026sbgfwg",
+        "oebfv2026statistik",
+        "lfv2026pinzgau",
+        "sbg2026trinkwasser"
+      ]
     },
     "resupply": {
-      "score": 9,
-      "note": "Zell am See and Saalfelden are towns; Salzburg city about 1.5 hours. Judgment, not separately sourced this session.",
-      "sources": []
+      "score": 10,
+      "note": "At the start of 2026 Saalfelden had 17,360 people, Zell am See 10,217 and Mittersill 5,720 [@statistikat2026bevstand]. On routing estimates, Mittersill is 6 minutes by road from Hollersbach, and Zell am See 15 from Saalfelden, 28 from Stuhlfelden and 30 from Rauris [@osrm2026alps]. These are free-flow times on OpenStreetMap data; winter closures were not checked.",
+      "sources": [
+        "statistikat2026bevstand",
+        "osrm2026alps"
+      ]
     },
     "healthcare": {
       "score": 9,
-      "note": "Hospital in Zell am See (not verified); Austria HAQ 93.9 in 2016 [@gbd2018haq].",
+      "note": "The Tauernklinikum's Zell am See site, a certified trauma centre with intensive care [@tauernklinikum2026trauma] [@tauernklinikum2026standorte], is 15 minutes by road from Saalfelden and 37 from Hollersbach on routing estimates, and its Mittersill site, where both operating theatres are in use, is 6 minutes from Hollersbach [@tauernklinikum2026mittersill] [@osrm2026alps]. Austria's HAQ was 93.9 in 2016 [@gbd2018haq].",
       "sources": [
+        "tauernklinikum2026trauma",
+        "tauernklinikum2026standorte",
+        "tauernklinikum2026mittersill",
+        "osrm2026alps",
         "gbd2018haq"
       ]
     },
@@ -1794,7 +1877,7 @@
         "why": "Remote farming valley with hydro potential; check avalanche zones"
       }
     ],
-    "micro_hydro_note": "Physically excellent: steep streams with snowmelt peaks; Kleinwasserkraft is common in Salzburg. Legally it needs a water-law permit (not verified)."
+    "micro_hydro_note": "Physically excellent: steep streams with snowmelt peaks. Small hydro is common in Salzburg, where 291 of 510 plants are under 100 kW [@sbg2024wasserkraft]; a plant of up to 500 kW needs a water-law permit from the district authority [@ris2026wrg1959]."
   },
   {
     "id": "pt-centro",
