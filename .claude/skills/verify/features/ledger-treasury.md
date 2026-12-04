@@ -7,8 +7,10 @@ The public record of every agreement and pledge, proven by Merkle receipts ancho
 ## Sub-features
 
 - ledger: batches with their tree root, anchored root and proof status; each links its `.ots` proof. The page says what is true of the salt (kept with the record and given to the member in the receipt) and of sealing (every night, sometimes more often when the job is run by hand).
+- ledger stamps (OC Stamp, since 2026-12-04; `site/server/oc/stamp.ts`, `stampLedger` in `site/server/ledger.ts`, migration 0013): the daily cron describes each new batch in a canonical JSON document (`batchDocument`), stores it once in `ledger_batches.stamp_doc` and signs an OC Stamp envelope over it (`ledger_batches.stamp`) with `ASYLON_STAMP_KEY`, sends its id to the OpenTimestamps calendars (stamp-ots `DEFAULT_CALENDARS`), and upgrades pending stamps, marking one confirmed only through `verifiedAnchor` against mempool.space headers. `/ledger` shows a Signed column ("Check the signature" links `https://stamp.ochk.io/v#<base64url envelope>`, then the stamp's block or "Timestamp pending"; batches sealed earlier say "Before signing began") and a "Who signs" section naming every address in `LEDGER_SIGNERS` with its dates. The admin's "Stamp now" runs the same step. The direct OpenTimestamps proof of each root keeps running beside it.
 - ledger/verify (trail `Public ledger / Check a receipt`): a member drops a receipt file and the browser checks every step (leaf, Merkle path, chained root, OpenTimestamps), without sending the receipt anywhere.
-- api/ledger: `/api/ledger/<YYYY-MM-DD-HHMM>.ots`, the batch's proof for `ots verify -d <root>`.
+- api/ledger: `/api/ledger/<YYYY-MM-DD-HHMM>.ots`, the batch's proof for `ots verify -d <root>`; `<id>.json`, the stamp's signed document byte for byte (`access-control-allow-origin: *`, cached immutable; it is the stamp's `content.ref`); `<id>.stamp`, the envelope as canonical bytes (RFC 8785 and a final LF). A batch with no stamp answers 404 for both.
+- ledger-stamp drive (`tools/site/ledger-stamp.ts`): the stamps end to end against a local server and database with a throwaway key.
 - verify-receipt CLI: the same check from a terminal, plus Bitcoin block roots from two explorers once the proof is confirmed.
 - treasury: the money path (see public-pages), then each arrangement (escrow, assurance pledge, multisig treasury, exit buyback, dues, Fedimint pilot) by phase. `/treasury/<id>` opens under the trail `Treasury / Phase <n> / <contract>`, the phase linking its group on `/treasury` (`#phase-<n>`), then the contract's `plain` sentence from `data/contracts.json` (check:data refuses a missing one or one with a technical term), then its purpose, keys and timelocks in words (`site/lib/keys.ts`) and limits; where the contract names an `agreement` (founding-escrow, founding-pledge-assurance, exit-buyback, dues), "What the agreement enforces" links the draft at `/charter/<id>`.
 - treasury/lab: the contract lab, under the trail `Treasury / Try the contracts`. Builds any contract with a miniscript policy (`labContracts()` in `site/lib/agreements.ts`) with throwaway keys made in the browser (`site/lib/lab/contract.ts`), swaps each timelock for a few blocks, shows the tb1 address, polls the chosen test network's explorer (Mutinynet by default, or Signet) for coins, and spends by whichever path the chosen keys satisfy, back into the contract. Keys and built contracts live only in the browser's localStorage (`asylon-lab-v1`). `?c=<id>` picks the contract; each `/treasury/<id>` with a policy links there.
@@ -24,7 +26,7 @@ The public record of every agreement and pledge, proven by Merkle receipts ancho
 
 ## How to check it
 
-Static: `model/test/*.test.ts` covers Merkle receipts and OpenTimestamps parsing (`a receipt verifies, and fails if the record, salt or proof change`).
+Static: `model/test/*.test.ts` covers Merkle receipts and OpenTimestamps parsing (`a receipt verifies, and fails if the record, salt or proof change`). `site/test/oc-stamp.test.ts` covers the stamps: the document is canonical; only a key that signs as the one current listed address signs in production, previews never, a local run never as the ledger; a stamp verifies with stamp-core against exactly the stored bytes; calendars down leaves it unanchored and a later run anchors it; confirmed only when `verifiedAnchor` checks a header.
 
 Runtime:
 
@@ -37,6 +39,14 @@ for c in founding-escrow founding-pledge-assurance exit-buyback dues; do curl -s
 ID=$(curl -s $B/ledger | grep -o '/api/ledger/[0-9-]*\.ots' | head -1)
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B$ID
 curl -s -o /dev/null -w "%{http_code}\n" $B/api/ledger/nope.ots
+# a stamped batch (from 2026-12-04): the document, the envelope, and the address the page names
+SID=$(curl -s $B/ledger | grep -o '/api/ledger/[0-9-]*\.stamp' | head -1)
+curl -s -o /dev/null -w "%{http_code} %{content_type}\n" $B${SID%.stamp}.json $B$SID
+curl -s $B/ledger | grep -o 'bc1qfugnw2083u6x956xnad4jfuanpj3m4mrhcxpxg' | head -1
+# the stamps end to end: PGlite on 54644 migrated to 0013, a dev server on 4644 with a throwaway
+# ASYLON_STAMP_KEY and a CRON_SECRET of its own (no .env), then:
+DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54644/postgres ORIGIN=http://localhost:4644 \
+  CRON_SECRET=... ASYLON_STAMP_KEY=... ~/.claude/claude-core/bin/heavy node tools/site/ledger-stamp.ts
 # with a receipt saved by the portal drive (see members.md):
 node scripts/verify-receipt.ts /path/to/receipt.json; echo "exit $?"
 # the lab's connect policy is its own; every other public page connects only to itself
@@ -47,12 +57,15 @@ node tools/contracts/regtest.ts --bitcoind $BITCOIND; echo "exit $?"
 ~/.claude/claude-core/bin/heavy node tools/contracts/lab-e2e.ts --bitcoind $BITCOIND --url $B --out /tmp/asylon-lab-shots; echo "exit $?"
 ```
 
-Proves it when: regtest prints `ok` for every path and form and for both pledge runs, and its JSON has `"ok":true` (see `data/derived/contract-tests.json` for the last run's counts); lab-e2e prints `all N checks passed` (an early refund refused `non-final`, an early council spend refused `non-BIP68-final`, both accepted once open, a 2-of-3 spend, a key set that matches no path, axe clean, a 390 px phone with no sideways scroll); the lab's `connect-src` lists `https://mutinynet.com https://mempool.space` and `/treasury`'s does not; pages are `200`; the proof is `200 application/vnd.opentimestamps.v1`; a bad name is `404`; verify-receipt prints each step and exits `0` (a proof still pending on the calendars is reported, not failed).
+Proves it when: regtest prints `ok` for every path and form and for both pledge runs, and its JSON has `"ok":true` (see `data/derived/contract-tests.json` for the last run's counts); lab-e2e prints `all N checks passed` (an early refund refused `non-final`, an early council spend refused `non-BIP68-final`, both accepted once open, a 2-of-3 spend, a key set that matches no path, axe clean, a 390 px phone with no sideways scroll); the lab's `connect-src` lists `https://mutinynet.com https://mempool.space` and `/treasury`'s does not; pages are `200`; the proof is `200 application/vnd.opentimestamps.v1`; a bad name is `404`; the `.json` and `.stamp` are `200 application/json` and the page prints the ledger address; ledger-stamp prints `all N checks passed` (it ends by opening the link on stamp.ochk.io, which must show the signer); verify-receipt prints each step and exits `0` (a proof still pending on the calendars is reported, not failed).
 
 ## Gotchas
 
 - Until launch the ledger shows test batches from the portal drive; they are wiped with the rest of the test data before go-live.
 - A new batch's proof is pending for hours until a Bitcoin block confirms it; the daily cron upgrades it.
+- The ledger stamp key: `ASYLON_STAMP_KEY` (fresh mainnet P2WPKH, `bc1qfugnw2083u6x956xnad4jfuanpj3m4mrhcxpxg`, from 2026-12-04) is in `.env` and on Vercel for Production only, Sensitive (deploy.sh uploads it only if it signs as the listed current address). Never fund it and never link it to Asylon's orangecheck account (agreed with orangecheck). A local server refuses it (`stampSigner`): local runs sign with a throwaway key as its own address, so test batches never carry the ledger's signature. Production without the key fails the cron's stamp step (`ledger_stamp_error`), which silences the heartbeat.
+- A rotation: add the new address to `LEDGER_SIGNERS` with its `from` date, give the old one a `to` date, replace the Vercel variable by hand (set_env only adds), and keep both listed.
+- The stored `stamp_doc` is never re-serialized: a different byte is a different hash. The envelope's `ots` is rewritten as it upgrades; its `id` never changes.
 - verify-receipt calls mempool.space and blockstream.info only with a block height.
 - The public faucets need a sign-in (Mutinynet's answers `401 Missing token` to a script), so nothing here funds the live lab automatically; lab-e2e proves the page on regtest instead. Signatures do not commit to a network, so a spend the page builds for signet is valid on regtest.
 - After changing a policy in `data/contracts.json`, rerun `regtest.ts --write` and commit `data/derived/contract-tests.json` with it, or the lab page reports an old run.

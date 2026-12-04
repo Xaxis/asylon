@@ -5,7 +5,7 @@ import { type ActionState, done, failed } from "@/lib/action";
 import { audit } from "@/server/audit";
 import { requireAdmin } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
-import { CALENDARS, sealBatch, stampBatch, upgradeBatches } from "@/server/ledger";
+import { CALENDARS, sealBatch, stampBatch, stampLedger, upgradeBatches } from "@/server/ledger";
 
 const n = (x: number, one: string, many = `${one}s`) => `${x} ${x === 1 ? one : many}`;
 
@@ -36,7 +36,8 @@ export async function sealNow(_prev: ActionState): Promise<ActionState> {
 
 /**
  * Stamps any recent batch that has no proof yet (every calendar was down when it was sealed), then
- * asks the calendars for the finished proofs of the rest, as the daily cron does.
+ * asks the calendars for the finished proofs of the rest, and does the same for the batches' OC
+ * Stamps, as the daily cron does.
  */
 export async function stampNow(_prev: ActionState): Promise<ActionState> {
   const admin = await requireAdmin();
@@ -50,6 +51,8 @@ export async function stampNow(_prev: ActionState): Promise<ActionState> {
   const results = await upgradeBatches();
   const upgraded = results.filter((r) => r.upgraded).map((r) => r.id);
   const anchored = results.filter((r) => r.anchored !== null);
+  const signed = await stampLedger();
+  const confirmed = signed.upgraded.filter((u) => u.confirmed !== null);
   await audit({
     actor: admin.actor,
     action: "admin.ledger_stamped",
@@ -59,6 +62,7 @@ export async function stampNow(_prev: ActionState): Promise<ActionState> {
       asked: results.length,
       upgraded,
       anchored: anchored.map((a) => ({ batch: a.id, height: a.anchored })),
+      ledger_stamps: signed,
     },
   });
   revalidatePath("/members/admin");
@@ -69,6 +73,13 @@ export async function stampNow(_prev: ActionState): Promise<ActionState> {
     results.length
       ? `Asked about ${n(results.length, "pending proof")}: ${upgraded.length} upgraded, ${anchored.length} now anchored${anchored.length ? ` (block ${anchored.map((a) => a.anchored).join(", ")})` : ""}.`
       : "No proofs were pending.",
+    signed.signed.length
+      ? `Signed ${n(signed.signed.length, "batch", "batches")} with the ledger key.`
+      : "",
+    signed.upgraded.length
+      ? `Asked about ${n(signed.upgraded.length, "pending signed stamp")}: ${confirmed.length} now confirmed.`
+      : "",
+    signed.off ? `Nothing was signed: ${signed.off}.` : "",
   ];
   return done(parts.filter(Boolean).join(" "));
 }

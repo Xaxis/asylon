@@ -4,7 +4,7 @@ import { audit } from "@/server/audit";
 import { sweep } from "@/server/auth/sessions";
 import { env } from "@/server/env";
 import { beat, heartbeatUrl } from "@/server/heartbeat";
-import { sealBatch, stampBatch, upgradeBatches } from "@/server/ledger";
+import { sealBatch, stampBatch, stampLedger, upgradeBatches } from "@/server/ledger";
 import { dailyOc } from "@/server/oc/site";
 import { closeDue } from "@/server/vote";
 
@@ -19,7 +19,7 @@ function authorized(req: Request): boolean {
 
 /**
  * Once a day (vercel.json): finish yesterday's proofs, seal today's entries into a batch and stamp
- * its root, sweep expired sign-in state, and catch up on orangecheck (identities for members still
+ * its root, sign it as an OC Stamp with the ledger key (and upgrade earlier stamps), sweep expired sign-in state, and catch up on orangecheck (identities for members still
  * without one, deletions for erased members), and count any round of the founding circle's vote
  * past its closing time. Each step runs even if another fails. Only when every
  * step worked does production ping Overlook's heartbeat, after the response, so a run that fails
@@ -39,6 +39,11 @@ export async function GET(req: Request) {
     if (batch) out.stamped = await stampBatch(batch.id, batch.root);
   } catch (e) {
     out.seal_error = (e as Error).message;
+  }
+  try {
+    out.ledger_stamps = await stampLedger();
+  } catch (e) {
+    out.ledger_stamp_error = (e as Error).message;
   }
   try {
     out.swept = await sweep();

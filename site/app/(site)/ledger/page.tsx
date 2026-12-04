@@ -3,11 +3,12 @@ import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
 import { TableScroll } from "@/components/TableScroll";
 import { listBatches } from "@/server/ledger";
+import { LEDGER_SIGNERS, STAMPS_FROM, verifyLink } from "@/server/oc/stamp";
 
 export const metadata: Metadata = {
   title: "Public ledger",
   description:
-    "Every agreement, key and pledge made through Asylon, sealed into a Merkle tree at least once a day and timestamped on Bitcoin.",
+    "Every agreement, key and pledge made through Asylon, sealed into a Merkle tree at least once a day, signed by Asylon's ledger key and timestamped on Bitcoin.",
 };
 
 // Batches are sealed by a nightly job, or when it is run by hand; a few minutes' staleness costs nothing.
@@ -21,6 +22,8 @@ const date = (d: Date) =>
     timeZone: "UTC",
   });
 const short = (h: string) => `${h.slice(0, 12)}…${h.slice(-6)}`;
+const day = (iso: string) => date(new Date(`${iso}T00:00:00Z`));
+const stampsFrom = new Date(`${STAMPS_FROM}T00:00:00Z`);
 
 export default async function LedgerPage() {
   const batches = await listBatches(90);
@@ -54,7 +57,8 @@ export default async function LedgerPage() {
               <h2>Stamp</h2>
               <p>
                 The chained root goes to several independent OpenTimestamps calendars, which fold it
-                into a Bitcoin transaction within hours.
+                into a Bitcoin transaction within hours. Asylon&apos;s ledger key also signs a short
+                description of the batch, and that signature is timestamped the same way.
               </p>
             </li>
             <li>
@@ -84,6 +88,7 @@ export default async function LedgerPage() {
                       </th>
                       <th scope="col">Root</th>
                       <th scope="col">Bitcoin</th>
+                      <th scope="col">Signed</th>
                       <th scope="col">Proof</th>
                     </tr>
                   </thead>
@@ -107,10 +112,49 @@ export default async function LedgerPage() {
                           )}
                         </td>
                         <td>
-                          {b.calendars.length ? (
-                            <a href={`/api/ledger/${b.id}.ots`} download>
-                              {b.id}.ots
-                            </a>
+                          {b.stamp ? (
+                            <>
+                              <a href={verifyLink(b.stamp)}>Check the signature</a>
+                              <br />
+                              <span className="muted">
+                                {b.stamp.ots?.status === "confirmed" && b.stamp.ots.block_height
+                                  ? `Block ${b.stamp.ots.block_height.toLocaleString("en-US")}`
+                                  : b.stamp.ots
+                                    ? "Timestamp pending"
+                                    : "Not yet timestamped"}
+                              </span>
+                            </>
+                          ) : (
+                            <span className="muted">
+                              {b.created_at < stampsFrom ? "Before signing began" : "Not yet"}
+                            </span>
+                          )}
+                        </td>
+                        <td>
+                          {b.calendars.length || b.stamp ? (
+                            <ul className="ledger-files">
+                              {b.calendars.length ? (
+                                <li>
+                                  <a href={`/api/ledger/${b.id}.ots`} download>
+                                    {b.id}.ots
+                                  </a>
+                                </li>
+                              ) : null}
+                              {b.stamp ? (
+                                <>
+                                  <li>
+                                    <a href={`/api/ledger/${b.id}.stamp`} download>
+                                      {b.id}.stamp
+                                    </a>
+                                  </li>
+                                  <li>
+                                    <a href={`/api/ledger/${b.id}.json`} download>
+                                      {b.id}.json
+                                    </a>
+                                  </li>
+                                </>
+                              ) : null}
+                            </ul>
                           ) : (
                             <span className="muted">None yet</span>
                           )}
@@ -121,6 +165,35 @@ export default async function LedgerPage() {
                 </table>
               </TableScroll>
             ) : null}
+          </div>
+
+          <div className="prose">
+            <h2>Who signs</h2>
+            <p>
+              Since {day(STAMPS_FROM)}, each batch is also described in a short JSON file (its
+              entries, its roots, when it was sealed), and Asylon&apos;s ledger key signs that file
+              as an <a href="https://github.com/orangecheck/oc-stamp-protocol">OC Stamp</a>: a
+              Bitcoin signature (BIP-322) whose fingerprint is itself timestamped on Bitcoin. Anyone
+              can check one at stamp.ochk.io, in their own browser with nothing sent to a server, or
+              with the open stamp-core library and the .stamp and .json files above.
+            </p>
+            <p>
+              This page is what ties the key to Asylon. A signature proves that the address below
+              signed exactly that file; only this page says the address is ours. The key signs
+              ledger stamps and nothing else, holds no money, and belongs to no account.
+            </p>
+            <ul>
+              {LEDGER_SIGNERS.map((s) => (
+                <li key={s.address}>
+                  <span className="mono-break">{s.address}</span>, from {day(s.from)}
+                  {s.to ? ` to ${day(s.to)}` : ", in use"}
+                </li>
+              ))}
+            </ul>
+            <p>
+              If the key is ever replaced, the new address is added here with the day it starts, and
+              the old one keeps its place with the day it stopped.
+            </p>
           </div>
 
           <div className="grid grid-2">
@@ -136,9 +209,11 @@ export default async function LedgerPage() {
               <h2>What it does not</h2>
               <p>
                 It cannot show that a record is true, or that we recorded everything we should have.
-                It is a promise kept in public, not a court. A member who leaves can have their
-                records erased from our database; the fingerprint stays on Bitcoin, but without the
-                salt it reveals nothing.
+                It is a promise kept in public, not a court. A signed stamp shows that the ledger
+                key signed the file and that the file existed by a Bitcoin block, not when the key
+                signed it, and it is only as good as this page&apos;s word that the key is ours. A
+                member who leaves can have their records erased from our database; the fingerprint
+                stays on Bitcoin, but without the salt it reveals nothing.
               </p>
             </div>
           </div>

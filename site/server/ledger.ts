@@ -10,7 +10,20 @@ import {
   serializeTimestamp,
   type Timestamp,
 } from "@asylon/model/ots";
+import type { StampEnvelope } from "@orangecheck/stamp-core";
+import { type BlockHeaderSource, mempoolHeaderSource } from "@orangecheck/stamp-ots";
 import { pg } from "./db";
+import { env } from "./env";
+import {
+  anchorStamp,
+  type BatchFacts,
+  batchDocument,
+  type Signer,
+  STAMPS_FROM,
+  stampDocument,
+  stampSigner,
+  upgradeStamp,
+} from "./oc/stamp";
 import type { Sql } from "./sql";
 
 /**
@@ -23,6 +36,10 @@ import type { Sql } from "./sql";
  * check, without trusting Asylon, that the record existed in that form by that block.
  *
  * ledger_batches.ots holds { proof: base64 of the merged timestamp of the root, calendars: [...] }.
+ *
+ * From 2026-12-04 each batch is also described in a small JSON document that Asylon's ledger key
+ * signs as an OC Stamp (oc/stamp.ts): ledger_batches.stamp_doc holds the document exactly as signed,
+ * ledger_batches.stamp the envelope, whose own proof is upgraded in place.
  */
 
 export const CALENDARS = [
@@ -242,6 +259,87 @@ export async function upgradeBatches(): Promise<
   return out;
 }
 
+export interface StampRun {
+  upgraded: { id: string; confirmed: number | null }[];
+  anchored: string[];
+  signed: { id: string; anchored: boolean }[];
+  /** Why nothing was signed, when nothing could be. */
+  off?: string;
+}
+
+// The envelope is plain JSON; postgres' json() wants it typed as such.
+const asJson = (e: StampEnvelope) =>
+  pg().json(e as unknown as Parameters<ReturnType<typeof pg>["json"]>[0]);
+
+/**
+ * OC Stamp for the ledger, once a day after sealing. Asks the calendars about pending stamps (marked
+ * confirmed only once checked against a block header), sends any stamp no calendar took to them
+ * again, then signs a few of the batches sealed since stamps began that have none. A stamp is stored
+ * once: a run that finds the batch already stamped by another leaves that one.
+ */
+export async function stampLedger({
+  signer = stampSigner(),
+  origin = env().PUBLIC_ORIGIN,
+  headerSource = mempoolHeaderSource(),
+  limit = 3,
+}: {
+  signer?: Signer | null;
+  origin?: string;
+  headerSource?: BlockHeaderSource;
+  limit?: number;
+} = {}): Promise<StampRun> {
+  if (!signer && process.env.VERCEL_ENV === "production") {
+    throw new Error("ASYLON_STAMP_KEY is not set, so no batch can be signed.");
+  }
+  const out: StampRun = { upgraded: [], anchored: [], signed: [] };
+  const pending = await pg()<{ id: string; stamp: StampEnvelope }[]>`
+    select id, stamp from asylon.ledger_batches
+     where stamp->'ots'->>'status' = 'pending' and created_at > now() - interval '30 days'
+     order by created_at limit 10`;
+  for (const row of pending) {
+    const r = await upgradeStamp(row.stamp, headerSource);
+    if (r.changed) {
+      await pg()`update asylon.ledger_batches set stamp = ${asJson(r.env)}
+                  where id = ${row.id} and stamp->>'id' = ${r.env.id}`;
+    }
+    out.upgraded.push({ id: row.id, confirmed: r.anchored?.blockHeight ?? null });
+  }
+  const bare = await pg()<{ id: string; stamp: StampEnvelope }[]>`
+    select id, stamp from asylon.ledger_batches
+     where stamp is not null and jsonb_typeof(stamp->'ots') = 'null'
+       and created_at > now() - interval '30 days'
+     order by created_at limit 10`;
+  for (const row of bare) {
+    const next = await anchorStamp(row.stamp);
+    if (!next.ots) continue;
+    await pg()`update asylon.ledger_batches set stamp = ${asJson(next)}
+                where id = ${row.id} and jsonb_typeof(stamp->'ots') = 'null'`;
+    out.anchored.push(row.id);
+  }
+  if (!signer) return { ...out, off: "no stamp key here" };
+  const fresh = await pg()<BatchFacts[]>`
+    select id, created_at, first_seq, last_seq, leaf_count, tree_root, prev_root, root
+      from asylon.ledger_batches
+     where stamp is null and created_at >= ${`${STAMPS_FROM}T00:00:00Z`}::timestamptz
+     order by created_at limit ${limit}`;
+  for (const b of fresh) {
+    const doc = batchDocument(b);
+    const stamped = await stampDocument(doc, `${origin}/api/ledger/${b.id}.json`, signer);
+    const stored = await pg()`update asylon.ledger_batches
+                                 set stamp_doc = ${doc}, stamp = ${asJson(stamped)}
+                               where id = ${b.id} and stamp is null`;
+    if (stored.count === 1) out.signed.push({ id: b.id, anchored: stamped.ots !== null });
+  }
+  return out;
+}
+
+/** A batch's stamp and the document it signs, exactly as stored; null when it has none. */
+export async function stampOf(id: string): Promise<{ doc: string; stamp: StampEnvelope } | null> {
+  const [row] = await pg()<{ stamp_doc: string | null; stamp: StampEnvelope | null }[]>`
+    select stamp_doc, stamp from asylon.ledger_batches where id = ${id}`;
+  return row?.stamp_doc && row.stamp ? { doc: row.stamp_doc, stamp: row.stamp } : null;
+}
+
 export interface BatchRow {
   id: string;
   created_at: Date;
@@ -252,13 +350,14 @@ export interface BatchRow {
   calendars: string[];
   anchored_height: number | null;
   anchored_at: Date | null;
+  stamp: StampEnvelope | null;
 }
 
 export async function listBatches(limit = 60): Promise<BatchRow[]> {
   return pg()<BatchRow[]>`
     select id, created_at, leaf_count, tree_root, prev_root, root,
            array(select jsonb_array_elements_text(coalesce(ots->'calendars', '[]'::jsonb))) as calendars,
-           anchored_height, anchored_at
+           anchored_height, anchored_at, stamp
       from asylon.ledger_batches order by created_at desc limit ${limit}`;
 }
 

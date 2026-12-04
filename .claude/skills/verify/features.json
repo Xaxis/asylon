@@ -76,7 +76,9 @@
       "entry": "site/app/api/ledger/[file]/route.ts",
       "reach": "GET http://localhost:4610/api/ledger/[file]",
       "area": "ledger",
-      "tests": []
+      "tests": [
+        "site/test/oc-stamp.test.ts"
+      ]
     },
     {
       "id": "api:GET /api/mcp",
@@ -479,7 +481,8 @@
       "reach": "http://localhost:4610/ledger",
       "area": "ledger",
       "tests": [
-        "site/test/crumbs.test.ts"
+        "site/test/crumbs.test.ts",
+        "site/test/oc-stamp.test.ts"
       ]
     },
     {

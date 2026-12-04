@@ -1874,5 +1874,17 @@
     "type": "web",
     "accessed": "2026-11-30",
     "note": "2.4.7 (2026-10-29) fixes 85 security findings from a scan; 2.4.6 (2026-10-26) broad security hardening."
+  },
+  {
+    "key": "ocstamp2026spec",
+    "title": "OC Stamp Protocol v1.2: Specification",
+    "authors": "OrangeCheck",
+    "publisher": "GitHub orangecheck/oc-stamp-protocol",
+    "date": "2026-12-02",
+    "url": "https://github.com/orangecheck/oc-stamp-protocol/blob/main/SPEC.md",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-04",
+    "note": "Envelope id is the SHA-256 of a canonical message (address, content hash, length, MIME type, signing time); BIP-322 over the hex id; OpenTimestamps anchoring of the id (section 6); what verification guarantees (8.2) and what it does not prove: recency, uniqueness, content liveness (11.2); no ochk.io endpoint is consulted at verify time."
   }
 ]

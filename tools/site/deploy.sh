@@ -121,15 +121,16 @@ if [[ $check_only == 0 ]]; then
   res="$(api GET "/v9/projects/$project_id/env?slug=$team")"
   [[ "$(status "$res")" == 200 ]] || fail "could not list settings: $(body "$res" | head -c 300)"
   have_env="$(body "$res" | jq -r '.envs[] | select(.target | index("production")) | .key')"
-  # set_env KEY: creates KEY for production from $VALUE, which never reaches a command line.
+  # set_env KEY: creates KEY for production from $VALUE, which never reaches a command line. $TYPE
+  # is Vercel's kind of variable: "encrypted" unless set ("sensitive" can never be read back).
   set_env() {
     grep -qxF "$1" <<<"$have_env" && return 0
     if [[ -z "${VALUE:-}" ]]; then
       echo "note: $1 is not set in .env, so production runs without it"
       return 0
     fi
-    (umask 077 && VALUE="$VALUE" jq -n --arg k "$1" \
-      '{key: $k, value: env.VALUE, type: "encrypted", target: ["production"]}' >"$work/env.json")
+    (umask 077 && VALUE="$VALUE" jq -n --arg k "$1" --arg t "${TYPE:-encrypted}" \
+      '{key: $k, value: env.VALUE, type: $t, target: ["production"]}' >"$work/env.json")
     local r
     r="$(as_api_file POST "/v10/projects/$project_id/env?slug=$team" "$work/env.json")"
     rm -f "$work/env.json"
@@ -148,6 +149,23 @@ if [[ $check_only == 0 ]]; then
     OC_DOMAIN_VERIFY_TOKEN OC_PROJECT_KEY OC_SIGNING_SECRET OC_CONNECT_KEY OC_DOMAIN_VERIFIED; do
     VALUE="$(from_env "$key")" set_env "$key"
   done
+  # The ledger's stamp key (site/server/oc/stamp.ts): Production only and Sensitive, so previews never
+  # sign and nobody can read it back (agreed with orangecheck, 2026-12-04). It must sign as the
+  # address the ledger lists as current, or it is not uploaded. A rotation replaces it by hand.
+  stamp_key="$(from_env ASYLON_STAMP_KEY)"
+  if [[ -n "$stamp_key" ]]; then
+    ASYLON_STAMP_KEY="$stamp_key" node --input-type=module -e '
+      import { stampSigner } from "'"$root"'/site/server/oc/stamp.ts";
+      try {
+        stampSigner({ ASYLON_STAMP_KEY: process.env.ASYLON_STAMP_KEY, VERCEL_ENV: "production" });
+      } catch (e) {
+        console.error(e.message);
+        process.exit(1);
+      }
+    ' 2>"$work/stamp.err" || fail "ASYLON_STAMP_KEY in .env: $(tail -n 1 "$work/stamp.err")"
+  fi
+  VALUE="$stamp_key" TYPE=sensitive set_env ASYLON_STAMP_KEY
+  unset stamp_key
   VALUE="https://$apex" set_env PUBLIC_ORIGIN
   VALUE="$(openssl rand -hex 32)" set_env CODE_SECRET
   VALUE="$(openssl rand -hex 24)" set_env CRON_SECRET
@@ -275,6 +293,15 @@ for domain in "${live[@]}"; do
   health="$(curl -sS --max-time 30 "$url/api/health" || true)"
   [[ "$(jq -r '.ok // false' <<<"$health" 2>/dev/null)" == "true" ]] || fail "$url/api/health: ${health:-no answer}"
   echo "  ok  $url/signin (200, no visit counter, opener policy allows the sign-in window) and $url/api/health (the database answers)"
+  checks=$((checks + 1))
+
+  # The ledger names the address its stamps are signed by (site/server/oc/stamp.ts): that page is
+  # what ties the key to Asylon.
+  signer="$(grep -oE 'address: "bc1[0-9a-z]+", from: "[0-9-]+", to: null' "$root/site/server/oc/stamp.ts" | grep -oE 'bc1[0-9a-z]+' || true)"
+  [[ -n "$signer" ]] || fail "site/server/oc/stamp.ts lists no current ledger signer"
+  curl -sS --max-time 30 -o "$work/ledger.html" "$url/ledger" || true
+  grep -qF "$signer" "$work/ledger.html" || fail "$url/ledger does not name the ledger's signer $signer"
+  echo "  ok  $url/ledger names the ledger's signing address $signer"
   checks=$((checks + 1))
 
   name="${domain//./-}"

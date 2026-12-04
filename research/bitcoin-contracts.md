@@ -254,6 +254,18 @@ and leaving upgrades and verification to the maintained Python client. Redundanc
 stamping with several calendars and keeping upgraded proofs, which are then independent of every
 calendar.
 
+**Signed stamps.** A timestamp shows that a hash existed by a block, not who published it. OC Stamp,
+a protocol from the orangecheck project (v1.2, dated 2026-12-02), puts a document's SHA-256 hash,
+length and type, a signer's Bitcoin address and a signing time into an envelope whose id is the hash
+of those fields; the address signs the id with BIP-322, and the id goes to OpenTimestamps calendars
+[@ocstamp2026spec]. A stamp that verifies proves that the holder of the address approved exactly
+those bytes and that the envelope existed by the anchoring block. It does not prove when the key
+signed (the signing time is the signer's own word), that the content was stamped only once, or who
+the address belongs to, and checking one needs only the envelope, the content and block headers, no
+orangecheck server [@ocstamp2026spec]. Since 2026-12-04 the members portal's ledger signs each daily
+batch this way with a key that signs nothing else, and the ledger page names that key's address,
+which is the only thing that ties it to Asylon.
+
 **Calendar health, read on 2026-11-30.** All four public calendars answered at block 978,248. Over
 the previous week Peter Todd's two calendars committed a transaction every 1.34 and 1.71 hours on
 average, Eternity Wall's every 6.22 hours and Bull Bitcoin's every 8.0 hours [@ots2026alice]

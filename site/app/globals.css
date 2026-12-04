@@ -2317,6 +2317,23 @@ tr.is-withdrawn td:last-child {
 .ledger-table code {
   font-size: 0.8rem;
 }
+/* A batch's files, one to a line, each link at least 24 px tall so none crowds the next
+   (WCAG 2.5.8). */
+.ledger-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ledger-files li + li {
+  margin-top: 0.25rem;
+}
+.ledger-files a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+  /* A file name broken at its hyphens takes three lines; the table scrolls in its own frame. */
+  white-space: nowrap;
+}
 .receipt-check textarea {
   font-size: 0.78rem;
 }
