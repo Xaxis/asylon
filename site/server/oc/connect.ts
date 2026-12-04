@@ -1,7 +1,7 @@
-// OC Connect through @orangecheck/me-client (0.67.0 takes an `origin`, so the test stack is reachable
+// OC Connect through @orangecheck/me-client (it takes an `origin`, so the test stack is reachable
 // too). The package keeps the rules: the key goes only to one of the two allowed hosts and never
 // follows a redirect; an outage, a timeout or an answer of the wrong shape is a result, never a
-// throw; only a caller's mistake throws, before anything is sent.
+// rejection; only a caller's mistake rejects, before anything is sent.
 //
 // This layer keeps Asylon's own promise on top: Connect is sent the member's opaque id and nothing
 // else about them. The package would also take an email, whether it was verified, and consent; only
@@ -32,8 +32,8 @@ const only = (o: ConnectOptions) => ({
   timeoutMs: o.timeoutMs,
 });
 
-// The package throws a caller's mistake synchronously; async turns it into a rejection, so a caller
-// that only awaits or .catch()es the promise still sees it.
+// Since 0.68.0 the package rejects a caller's mistake rather than throwing it; async keeps that true
+// here whatever the version, so a caller that only awaits or .catch()es the promise still sees it.
 
 /** Makes (or finds again: it is idempotent per user id) the member's orangecheck identity. */
 export const connectProvision = async (o: ConnectOptions) => packageProvision(only(o));
