@@ -11487,7 +11487,7 @@
         42,
         30,
         37,
-        43
+        42
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -11761,7 +11761,7 @@
         39,
         38,
         33,
-        44
+        43
       ],
       "scores": {
         "nuclear_distance": 5.17,
@@ -12040,7 +12040,7 @@
         37,
         39,
         21,
-        46
+        45
       ],
       "scores": {
         "nuclear_distance": 10,
@@ -13699,7 +13699,7 @@
         48,
         48,
         49,
-        45
+        44
       ],
       "scores": {
         "nuclear_distance": 1.12,
@@ -14506,9 +14506,9 @@
       "lon": -6.77,
       "why_considered": "Remote island community, wind and hydro",
       "rank": 51,
-      "resilience": 6.49,
+      "resilience": 6.32,
       "feasibility": 2,
-      "overall": 3.6,
+      "overall": 3.56,
       "gated": "residency",
       "variant_ranks": [
         51,
@@ -14516,17 +14516,17 @@
         51,
         51,
         51,
-        50,
         51,
         51,
+        51,
         50,
-        42
+        46
       ],
       "scores": {
         "nuclear_distance": 10,
         "fallout_upwind": 7.95,
         "city_distance": 10,
-        "isolation": 8.57,
+        "isolation": 5.49,
         "seismic": 10,
         "volcanic": 10,
         "tsunami": 7,
@@ -14581,7 +14581,7 @@
         "gdd5": 954,
         "solar_kwh_m2_day": 2.06,
         "wind_from_deg": 257,
-        "pop_density": null,
+        "pop_density": 65.8,
         "land_cost_usd_acre": null,
         "researched": {
           "soil": 2,
@@ -14791,7 +14791,7 @@
         52,
         52,
         52,
-        51,
+        50,
         52,
         52,
         52,

@@ -1386,11 +1386,15 @@
     "admin_area": "Faroe Islands (Streymoy, Eysturoy and outer islands)",
     "towns": "Torshavn, Klaksvik, Runavik",
     "pop_density": {
-      "value": null,
+      "value": 65.8,
       "unit": "people/km2",
-      "note": "Faroese statistics sites were unreachable from this machine. Unknown here.",
-      "sources": [],
-      "date": null
+      "note": "Streymoy, which holds Torshavn and the region point; Eysturoy has 41.1 and Sandoy 11.0. Hagstova's island table, last updated April 2020.",
+      "sources": [
+        "hagstova2020uo01010streymoy",
+        "hagstova2020uo01010eysturoy",
+        "hagstova2020uo01010sandoy"
+      ],
+      "date": "2020"
     },
     "hospital": {
       "value": 1,

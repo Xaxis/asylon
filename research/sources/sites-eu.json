@@ -5014,5 +5014,41 @@
     "type": "law",
     "accessed": "2026-12-03",
     "note": "Puts the act on the Danish Security and Intelligence Service into force for the Faroes, § 2 excepted. § 3: the service may collect and obtain information that may matter for its work. § 4: other authorities must on request pass it information it judges relevant to its tasks. logir.fo lists it as in force."
+  },
+  {
+    "key": "hagstova2020uo01010streymoy",
+    "title": "UO01010: Landið eftir oyggj/hægsta stað og stødd, tal á fjøllum og fólkatal (Suðurstreymoyar øki)",
+    "authors": "Umhvørvisstovan and Hagstova Føroya",
+    "publisher": "Hagstova Føroya",
+    "date": "2020-04-24",
+    "url": "https://hagstova.fo/fo/oki/streymoyar-oki-sudur/land-og-vedur-i-sudurstreymoyar-oki",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Island table embedded in the area page, last updated 24 April 2020. Streymoy 374.89 km2 with 65.8 people per km2; Nólsoy 21.9, Hestur 3.0, Koltur 0.4."
+  },
+  {
+    "key": "hagstova2020uo01010eysturoy",
+    "title": "UO01010: Landið eftir oyggj/hægsta stað og stødd, tal á fjøllum og fólkatal (Eysturoyar øki)",
+    "authors": "Umhvørvisstovan and Hagstova Føroya",
+    "publisher": "Hagstova Føroya",
+    "date": "2020-04-24",
+    "url": "https://hagstova.fo/fo/oki/eysturoyar-oki/land-og-umhvorvi-i-eysturoyar-oki",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Island table embedded in the area page, last updated 24 April 2020. Eysturoy 286.28 km2 with 41.1 people per km2."
+  },
+  {
+    "key": "hagstova2020uo01010sandoy",
+    "title": "UO01010: Landið eftir oyggj/hægsta stað og stødd, tal á fjøllum og fólkatal (Sandoyar øki)",
+    "authors": "Umhvørvisstovan and Hagstova Føroya",
+    "publisher": "Hagstova Føroya",
+    "date": "2020-04-24",
+    "url": "https://hagstova.fo/fo/oki/sandoyar-oki/land-og-umhvorvi-i-sandoyar-oki",
+    "doi": null,
+    "type": "dataset",
+    "accessed": "2026-12-03",
+    "note": "Island table embedded in the area page, last updated 24 April 2020. Sandoy 111.24 km2 with 11.0 people per km2; Skúgvoy 3.0, Stóra Dímun 3.8."
   }
 ]
