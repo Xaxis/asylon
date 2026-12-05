@@ -1418,8 +1418,11 @@ a registered key.
   regtest run of 2.2 for now. A real round waits for village-controlled infrastructure (6.3).
 - Treasury transparency for members: balances and refresh deadlines from descriptors held on
   village-controlled infrastructure, not on a public host; public figures as totals only.
-- Timelock refresh scheduler with escalating alerts to signers.
-- Dues invoices (2.7), ballots (2.9) and the mutual credit ledger (2.8).
+- Timelock refresh scheduler with escalating alerts to signers. In the portal from 2026-12-05 for
+  members' own wallets (2.11); the treasury's waits for its descriptor to live on
+  village-controlled infrastructure (6.3).
+- Dues invoices (2.7). Ballots (2.9) and the mutual credit ledger (2.8) are in the portal from
+  2026-12-05.
 
 ### 6.3 Security notes
 
