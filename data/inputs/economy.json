@@ -1139,5 +1139,33 @@
     ],
     "date": "2025",
     "note": "Federal Reserve, 2025 Survey of Consumer Finances, in 2025 dollars (released 2026-10, Tables 2 and 3). Median net housing value (home value less the debt secured on it) of families that own their home: what a typical owner would take from selling."
+  },
+  {
+    "id": "exchange_debit_limit_hours",
+    "value": 25,
+    "unit": "hours",
+    "kind": "design",
+    "note": "How far below zero a member's balance in the exchange may go. Value: Hour Exchange Portland's limit of 25 hours of debt before a member must earn again (handbook, 2009-01). An IRS-ruled timebank could refuse service at a debit of 26 hours; a German LETS allows 400 Talents at 15 to 20 Talents an hour, about 20 (low) to 27 (high) hours. Kept modest because a member who leaves in debt leaves the loss with everyone else.",
+    "sources": [
+      "hep2009handbook",
+      "hourworld2017rulings",
+      "schroeder2002hannover",
+      "greco2013clearing"
+    ],
+    "date": "2026-12",
+    "low": 20,
+    "high": 27
+  },
+  {
+    "id": "exchange_credit_limit_hours",
+    "value": 250,
+    "unit": "hours",
+    "kind": "design",
+    "note": "How far above zero a member's balance may go: ten times the debit limit, Sardex's ratio of the largest positive balance to the credit line (2017). Set high so it rarely binds, since freezing members who give work at a cap is self-defeating, while still keeping one member from gathering a claim on the others' work the village could not meet. No timebank source gives a positive cap in hours.",
+    "sources": [
+      "littera2017sardex",
+      "greco2013clearing"
+    ],
+    "date": "2026-12"
   }
 ]

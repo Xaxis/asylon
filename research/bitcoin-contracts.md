@@ -802,15 +802,65 @@ server for watch-only; LND or Core Lightning. **Phase 1.**
 
 ### 2.8 Internal exchange: a ledger that is not money, before any e-cash
 
-**Purpose.** Let members trade labor, food and goods day to day without dollars, and keep working
-when the internet does not.
+**Purpose.** Let members trade work day to day without dollars, food and goods counted by the hours
+they took, and keep working when the internet does not.
 
 **Recommended now: a mutual credit (labor-hours) ledger.** Each member has a balance in hours that
 starts at zero; a trade credits one member and debits the other; balances sum to zero; limits cap
-how far negative anyone may go. Entries are signed by both parties (BIP-322 or email sign-in) and
-logged in the register; a paper book works in an outage and is reconciled later. It is not
+how far negative anyone may go. Entries are agreed by both parties (email sign-in, later BIP-322)
+and logged in the register; a paper book works in an outage and is reconciled later. It is not
 redeemable for bitcoin or dollars, which keeps the cooperative clear of the legal track's rule that
 the village never runs an internal balance redeemable for bitcoin. No spending policy applies.
+
+What other exchanges learned sets its rules. Limits are not optional: the Community Exchange System
+requires every exchange to set both [@ces2026charter]. Timebanks keep the debit limit near a working
+week or two: Hour Exchange Portland allows 25 hours of debt before a member must earn again
+[@hep2009handbook], a timebank the IRS ruled on could refuse service at 26 [@hourworld2017rulings],
+and a German LETS allows about 20 to 27 hours' worth [@schroeder2002hannover]. The ledger takes Hour
+Exchange Portland's limit. No timebank source gives a positive cap in hours; Sardex, an Italian
+business network, lets a positive balance reach about ten times the credit line, since a large
+positive balance is as bad as a large negative one [@littera2017sardex], while Greco warns that
+freezing sellers at a cap is self-defeating [@greco2013clearing]. The ledger takes Sardex's ratio,
+high enough to rarely bind. The limits are design inputs (`exchange_debit_limit_hours`,
+`exchange_credit_limit_hours` in `data/inputs/economy.json`). Most timebanks let the provider record
+a trade alone [@hep2009handbook], and recording takes effort enough that members underreport
+[@collom2012timebank]; the Community Exchange System has the buyer sign a slip [@ces2026trade] and
+mutual credit software offers trades the other side signs [@drupal2026mutualcredit]. The ledger lets
+either side record and asks the other to confirm, one step each. The failure to plan for is members
+leaving in debt: a LETS that tore departed members' pages from its book was left with credit nothing
+could buy, and failed [@jackson1997accumulation], and a departing debtor's loss falls on all the
+others [@greco2013clearing]. Exchanges move closed accounts' balances to a shared or dead account
+[@collom2012timebank] [@september2023passbook]; the ledger does the same, in plain view, and a
+member may leave only at zero.
+
+**Tax is not settled, and the ledger does not pretend otherwise.** In the United States, a barter
+club's credits are income when added to the account [@irs2026pub525], and a barter exchange files
+Form 1099-B; the definition leaves out the informal exchange of similar services on a noncommercial
+basis, and an exchange with fewer than 100 trades a year need not file [@irs2026form1099b]. Three
+IRS rulings from 1985 to 2007 found timebanks were not barter exchanges where every hour counts the
+same, no one incurs a contractual liability, there is no fee and members do not use hours in a
+business; they expressly say nothing on whether a member earns income [@hourworld2017rulings]. In
+2010 the IRS said the fair market value of services a timebank's members received would have been
+their income, and a 2012 review finds the rulings few, without precedent and inconsistent
+[@liee2012timebank]. The ledger keeps every feature those rulings relied on, and tells members that
+hours they receive may still be income where they pay tax. Uruguay has no rule for timebanks that
+this research found; services received in exchange (permuta) are income in kind under the IRAE
+[@impo2007irae], which the IRPF applies to personal income [@impo2007irpf]. Electronic money under
+Uruguay's financial inclusion law is issued against funds and convertible to cash [@impo2014dinero];
+hours are neither, so on this reading they are not electronic money. A lawyer where the land lies
+confirms both before the village relies on them.
+
+**In the portal, from 2026-12-05.** Members at candidate, founding or resident may join the
+exchange, at zero, by saying they understand hours are not money. Either side of a trade records it,
+in quarter hours with the day and what was done, and the other confirms or declines it within 14
+days or it lapses; the side that recorded it may withdraw it until then. An entry that would carry
+either balance past a limit is refused when it is recorded, and again when it is confirmed, under
+one lock so that two confirmations cannot pass a limit together. Each confirmed entry is a ledger
+entry under no member holding only a salted hash of the entry; every member in the exchange sees
+every balance, and only an entry's two sides see what it says. A member leaves only at zero. An
+erased account's entries stay, unlinked, and its balance shows as former members', so the balances
+still sum to zero. Only hours of work are recorded, never a price for goods, and nothing in the
+exchange is for a business.
 
 **Later, and only after counsel clears it: a Fedimint federation.** Technically Fedimint fits a
 village well: guardians among members, e-cash that keeps moving on the village network if the

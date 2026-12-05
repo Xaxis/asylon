@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import styles from "@/components/Parcels.module.css";
 import { ActionForm } from "@/components/portal/ActionForm";
+import styles from "@/components/Records.module.css";
 import { LIMITS, SHORTLIST_MAX, standing } from "@/lib/parcel-checks";
 import { requireViewer } from "@/server/auth/viewer";
 import { getMember } from "@/server/members";

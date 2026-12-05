@@ -1,6 +1,7 @@
 import { apiViewer } from "@/server/auth/viewer";
 import { myAnswers, myProposals } from "@/server/consent";
 import { pg } from "@/server/db";
+import { myExchangeRecords } from "@/server/exchange";
 import { myParcelRecords } from "@/server/parcel-checks";
 import { mySpends } from "@/server/spends";
 import { myBallots } from "@/server/vote";
@@ -57,6 +58,7 @@ export async function GET(req: Request) {
     // The treasury spends the member recorded under a resolution: the dossier's rows.
     treasury_spends: await mySpends(id),
     parcel_checks: await myParcelRecords(id),
+    exchange: await myExchangeRecords(id),
   };
   return new Response(`${JSON.stringify(out, null, 2)}\n`, {
     headers: {

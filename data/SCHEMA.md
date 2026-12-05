@@ -520,6 +520,29 @@ Not files: rows in the database (migration `site/db/migrations/0021_parcel_check
 Ledger kind `parcel` (`parcel_shortlisted`, `parcel_dropped`, `parcel_finding` with the value as a
 string), under no member. Only members at founding or resident and the founder read any of it.
 
+## The exchange: `asylon.exchange_accounts`, `exchange_entries`
+
+Not files: rows in the database (migration `site/db/migrations/0022_exchange.sql`), written by
+`site/server/exchange.ts`; the rules are `site/lib/exchange.ts` (research/bitcoin-contracts.md 2.8),
+the limits the design inputs `exchange_debit_limit_hours` and `exchange_credit_limit_hours` in
+`data/inputs/economy.json`.
+
+- `exchange_accounts`: `member_id`, `joined_at`. Members at candidate, founding or resident join at
+  zero; leaving, only at zero with nothing waiting, deletes the row.
+- `exchange_entries`: `payer` (who received the work, debited) and `payee` (who gave it, credited),
+  each null once that account is erased; `minutes` (quarter hours, at most 40 hours), `done_on`,
+  `what`, `recorded_side` (`payer` or `payee`; the other side answers), `recorded_at`, `status`
+  (`pending`, `confirmed`, `declined` or `cancelled`; a pending entry older than 14 days reads as
+  lapsed), `answered_at`, `salt` (64 hex, never public), `entry_sha256` (SHA-256 of the canonical
+  JSON of `entryRecord`, fixed when recorded), `ledger_seq` (once confirmed). A trigger refuses an
+  entry recorded other than pending, any change to one but its one answer or an erased side's link,
+  and a confirmation after 14 days or with a side gone.
+
+A balance is the sum of a member's confirmed entries; an erased side's sum is shown as former
+members', so every balance together is zero. Ledger kind `exchange` (`exchange_confirmed`: entry,
+`entry_sha256`, at), under no member. Every member in the exchange sees every balance; only an
+entry's two sides read what it says.
+
 ## Parcel facts: `data/derived/parcel-facts.json`
 
 Written by `scripts/geo-parcel.ts`, per region, with the region's own `sources`. In the United

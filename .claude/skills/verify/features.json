@@ -313,6 +313,14 @@
       "tests": []
     },
     {
+      "id": "cli:exchange-e2e",
+      "kind": "cli",
+      "entry": "tools/site/exchange.ts",
+      "reach": "node tools/site/exchange.ts (local DATABASE_URL only; see members.md)",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "cli:geo-population",
       "kind": "cli",
       "entry": "scripts/geo-population.ts",
@@ -781,6 +789,14 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/directory/page.tsx",
       "reach": "http://localhost:4610/members/directory",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/exchange",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/exchange/page.tsx",
+      "reach": "http://localhost:4610/members/exchange",
       "area": "members",
       "tests": []
     },

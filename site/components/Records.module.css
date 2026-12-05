@@ -1,4 +1,5 @@
-/* Parcel checks: the circle's shortlist, a farm's standing against the plan, and its findings. */
+/* Records kept in the portal: the circle's parcel checks and the exchange's entries, each an item
+   in a list with its standing as a toned tag. */
 
 .list {
   list-style: none;
@@ -66,4 +67,20 @@
   margin: 0;
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+/* A balance: one figure, large. */
+.figure {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two answers to one entry, side by side while they fit. */
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
