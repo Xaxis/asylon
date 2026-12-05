@@ -343,7 +343,7 @@ try {
   const fundEli = sampleFunding(mine[1] as (typeof mine)[number], 500_000, "signet", 8);
   const stray = new Transaction();
   stray.addInput(new Uint8Array(32).fill(5), 0);
-  stray.addOutput(Buffer.from("0014" + "11".repeat(20), "hex"), 1_000n);
+  stray.addOutput(Buffer.from(`0014${"11".repeat(20)}`, "hex"), 1_000n);
   await p2
     .getByLabel("Funding transactions, in hex, one per line")
     .fill(`${fundDee}\n${stray.toHex()}`);
@@ -383,20 +383,25 @@ try {
   );
   await layout(p2, "escrow-own");
 
-  // 5. The closing on the spend checker, read against both escrows at once.
-  await p2.goto("/treasury/check");
-  const checkIt = p2.getByRole("button", { name: "Check it" });
+  // 5. The closing on the spend checker, read against both escrows at once. A fresh page,
+  // listened to once hydrated like the first two: loading a page fetches the site's own
+  // visit counter in production, which is the site's, not something this page sends.
+  const p3 = await own.newPage();
+  watch(p3);
+  await p3.goto("/treasury/check");
+  const checkIt = p3.getByRole("button", { name: "Check it" });
   await hydrated(checkIt);
-  await p2.getByLabel("Descriptors, with public keys only, one per line").fill(ownDescriptors);
-  await p2.getByLabel("The terms, one per line").fill(ownTerms);
-  await p2.getByLabel("PSBT, in base64 or hex").fill(ownPsbt);
+  listen(p3);
+  await p3.getByLabel("Descriptors, with public keys only, one per line").fill(ownDescriptors);
+  await p3.getByLabel("The terms, one per line").fill(ownTerms);
+  await p3.getByLabel("PSBT, in base64 or hex").fill(ownPsbt);
   await checkIt.click();
-  await p2.locator("[data-check]").waitFor({ timeout: 30_000 });
+  await p3.locator("[data-check]").waitFor({ timeout: 30_000 });
   check(
-    (await p2.locator(".check-verdict").getAttribute("data-verdict")) === "matches",
+    (await p3.locator(".check-verdict").getAttribute("data-verdict")) === "matches",
     "the spend checker reads the closing as doing what its terms say",
   );
-  const inputs = await p2
+  const inputs = await p3
     .locator(".check-table")
     .nth(1)
     .locator("tbody tr")
@@ -406,7 +411,7 @@ try {
       inputs[1]?.includes("Contract 2, receive address 0"),
     "each coin is named by the escrow that holds it",
   );
-  const outs = await p2
+  const outs = await p3
     .locator(".check-table")
     .first()
     .locator("tbody tr")
@@ -416,7 +421,7 @@ try {
       outs[2]?.includes("back to contract 2 (change address 0)"),
     "and each return by the escrow it goes back to",
   );
-  await layout(p2, "escrow-checked");
+  await layout(p3, "escrow-checked");
   await own.close();
 
   check(sent.length === 0, `once loaded, the pages sent nothing anywhere ${sent.join(" | ")}`);
