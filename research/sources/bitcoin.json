@@ -2174,5 +2174,53 @@
     "type": "law",
     "accessed": "2026-12-05",
     "note": "Electronic money is issued against funds received and is convertible to cash at the holder's request."
+  },
+  {
+    "key": "foundation2026core240",
+    "title": "Passport Core Firmware v2.4.0",
+    "authors": "Foundation Devices",
+    "publisher": "GitHub (Foundation-Devices/passport2)",
+    "date": "2026-12-01",
+    "url": "https://github.com/Foundation-Devices/passport2/releases/tag/v2.4.0",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-05",
+    "note": "Stable release. Registers Native SegWit Miniscript wallet policies, including Liana single-key, multisig and inheritance wallets, and shows relative timelocks in review; BIP-322 signing for Taproot addresses."
+  },
+  {
+    "key": "foundation2026coreblog",
+    "title": "Passport Core Version 2.4.0 is Now Live!",
+    "authors": "Foundation",
+    "publisher": "Foundation",
+    "date": "2026-12-01",
+    "url": "https://foundation.xyz/blog/passport-core-version-2-4-0-is-now-live",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-05",
+    "note": "States that Passport Core has not been sold for more than a year, which is why the setup's supply chain check was removed. The maker's shop lists only Passport Prime."
+  },
+  {
+    "key": "specter2026readme",
+    "title": "Specter-DIY: README",
+    "authors": "cryptoadvance",
+    "publisher": "GitHub (cryptoadvance/specter-diy)",
+    "date": "2026",
+    "url": "https://github.com/cryptoadvance/specter-diy/blob/master/README.md",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-05",
+    "note": "A hardware wallet built from off-the-shelf components; a secure bootloader verifies firmware upgrades, but the user installs it rather than a vendor's factory, so the first installation must be checked against the PGP signatures."
+  },
+  {
+    "key": "krux2026v2611",
+    "title": "Krux Version 26.11.0",
+    "authors": "selfcustody",
+    "publisher": "GitHub (selfcustody/krux)",
+    "date": "2026-12-02",
+    "url": "https://github.com/selfcustody/krux/releases/tag/v26.11.0",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-05",
+    "note": "A hardening release: stricter PSBT and output descriptor processing, refuses nested Miniscript descriptors on wallet load and PSBTs with OP_RETURN outputs. No new board."
   }
 ]

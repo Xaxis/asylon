@@ -41,8 +41,8 @@ Ricardian agreement (the part a court can read), and says which side carries eac
   short test locks, software keys). Two conditions come with the timelocked designs, and the 2026
   re-examination made both plainer: only three hardware vendors sign these policies in production
   firmware (Ledger, BitBox02 and Jade, section 1.2), so the loss of one breaks the vendor rule until
-  a fourth is tested; and every coin must be moved on schedule, which section 5.2 now ties to a
-  quarterly signing (refresh) that doubles as the key-health check.
+  a fourth (Specter DIY, section 5.2) is tested; and every coin must be moved on schedule, which
+  section 5.2 now ties to a quarterly signing (refresh) that doubles as the key-health check.
 - **Usable with care:** the escrowed assurance contract (it relies on `SIGHASH_ALL|ANYONECANPAY`,
   which not every signer supports, and Ledger now asks for a setting first); Taproot versions of the
   policies (Jade cannot sign them, and Taproot outputs are exposed to a future quantum attacker;
@@ -117,9 +117,9 @@ Support for policies with timelocked recovery paths, as of 2026-11:
 | Jade and Jade Plus 1.0.42 (2026-11-25) | Yes | No | Anti-exfil signing; 1.0.42 is a security release [@blockstream2026jade] [@wizardsardine2026signers] |
 | Coldcard Mk4, Mk5, Q standard firmware | No | No | Miniscript only in Edge firmware; seeds made before the July 2026 fix must be replaced (section 1.15) [@coinkite2026changelog] [@coinkite2026status] |
 | Coldcard Edge 6.6.2X (2026-11-17) | Yes | Yes | The vendor calls Edge "recommended only for developers and early adopters for experimental use"; the independent review of the 2026 fix did not cover Edge [@coinkite2026edge] [@coinkite2026status] |
-| Specter DIY 1.10.5 (2026-09-06) | Yes | Yes | Do-it-yourself hardware [@specter2026releases] |
-| Krux 26.09.0 (2026-10-03) | Yes | Yes | Its K210 hardware is discontinued [@krux2026releases] |
-| Passport Core 2.4.0 beta 7 (2026-11-23) | Beta only | Unconfirmed | Stable 2.3.11 is multisig only [@foundation2026core] |
+| Specter DIY 1.10.5 (2026-09-06) | Yes | Yes | Built from an off-the-shelf development board; its keeper installs the secure bootloader, not a factory [@specter2026releases] [@specter2026readme] |
+| Krux 26.11.0 (2026-12-02) | Yes | Yes | A hardening release; its K210 hardware is discontinued [@krux2026v2611] [@krux2026releases] |
+| Passport Core 2.4.0 (2026-12-01) | Yes | Not in this release | Stable; Native SegWit policies, Liana's inheritance wallets among them. Not sold for more than a year, by its maker's account [@foundation2026core240] [@foundation2026coreblog] |
 | Trezor, SeedSigner, Passport Prime | No | No | Multisig only [@trezor2026changelog] [@seedsigner2026releases] [@foundation2026keyos] |
 | Keystone 3 | Unconfirmed | Unconfirmed | Not found in release notes [@keystone2026releases] |
 
@@ -153,7 +153,7 @@ Bitcoin Core, the reference implementation, serves as the independent second coo
 - *A hardware vendor.* Devices keep signing offline, and each seed restores into another vendor's
   device that supports the same policy. But with only three production vendors, losing one leaves
   two, and a 3-of-5 cannot then keep "at most two keys per vendor". The remedy is to test a fourth
-  signer now (Specter DIY or Krux, or Passport Core once its Miniscript leaves beta), not after.
+  signer now, not after: Specter DIY, chosen on 2026-12-05 for the reasons in section 5.2.
 - *Bitcoin Core.* Liana, Nunchuk and Keeper are independent implementations; the descriptor and
   seeds are enough for any of them.
 
@@ -1279,13 +1279,24 @@ early when trouble is foreseeable, and give recovery holders a written rule to w
   the 3-of-5 treasury: at most two keys in the village, at least two elsewhere in the country and
   the recovery keys in other regions or countries.
 - **Vendors.** No vendor holds a quorum: in a 3-of-5, at most two keys per vendor, ideally across
-  three vendors (for P2WSH today: Ledger, BitBox02 and Jade). Test a fourth now (Specter DIY or
-  Krux; Passport Core once its Miniscript is out of beta; Coldcard Edge is still experimental by its
-  maker's own description), so that losing one vendor does not break this rule. Prefer anti-exfil
-  signers for the keys that sign most often [@blockstream2026jade] [@bitbox2026firmware]
-  [@fournier2024darkskippy]. Use at least two coordinator implementations (Liana, and Bitcoin Core
-  or Nunchuk) to check every PSBT independently, which is the cheap lesson of the Liquid drain
-  [@blockstream2026liquid].
+  three vendors (for P2WSH today: Ledger, BitBox02 and Jade). Test a fourth now, so that losing one
+  vendor does not break this rule. **The fourth is Specter DIY** (decided 2026-12-05). It signs
+  these policies in P2WSH and in Taproot in stable firmware, and it is built from an off-the-shelf
+  development board, so it shares no wallet maker's devices or shipping. Its cost is the setup: its
+  keeper installs the secure bootloader and checks the firmware's signatures, a step a factory does
+  for the others [@specter2026releases] [@specter2026readme]. Each alternative falls short on one
+  count. Passport Core signs P2WSH Miniscript in stable firmware since 2.4.0, but its maker has not
+  sold it for more than a year, so a new key cannot be bought from the maker; a member who already
+  owns one may still hold a key on it [@foundation2026core240] [@foundation2026coreblog]. Krux's
+  K210 hardware is discontinued [@krux2026releases]; Coldcard Edge is experimental by its maker's
+  own description [@coinkite2026edge]; Keystone 3's release notes through 4.0.2 name no Miniscript
+  [@keystone2026releases]. The test is the contract lab's (section 6.1, item 4): register the
+  treasury's policy on signet, check its first addresses against Liana's and Bitcoin Core's, and
+  spend by every path. The choice reopens if a maker that sells its devices ships these policies in
+  stable firmware. Prefer anti-exfil signers for the keys that sign most often
+  [@blockstream2026jade] [@bitbox2026firmware] [@fournier2024darkskippy]. Use at least two
+  coordinator implementations (Liana, and Bitcoin Core or Nunchuk) to check every PSBT
+  independently, which is the cheap lesson of the Liquid drain [@blockstream2026liquid].
 - **Supply chain.** Buy every signing device directly from its maker, not a marketplace or a
   reseller's shelf; never use a device that arrives already set up or with a recovery phrase; check
   the maker's genuineness test before first use. Ledger's 2026 incident was devices bought genuine,
@@ -1543,8 +1554,6 @@ to send each other files the portal should not be able to read.
   Miniscript, weighed against Taproot's quantum exposure.
 - Whether a covenant soft fork activates; if it does, a true vault for the long-term reserve.
 - Whether a post-quantum output type activates, and the migration plan for every fund when it does.
-- Which fourth signing device the village tests, so the loss of Ledger, BitBox02 or Jade does not
-  break the two-keys-per-vendor rule.
 - Whether the treasury's 180-day decay should become a year, which would ease the refresh burden
   but needs the policy recompiled and re-verified in both implementations (section 3); with
   quarterly refreshes the present value leaves two missed quarters of margin.

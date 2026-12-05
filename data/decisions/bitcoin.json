@@ -32,9 +32,9 @@
     "id": "bitcoin-signing-devices",
     "area": "money",
     "question": "Which devices hold the keys, and what protects the village from a bad one?",
-    "recommendation": "No single vendor, firmware or wallet codebase controls a signing quorum. At most two of the five keys come from any one hardware vendor, devices are bought directly from the maker, seeds are made with dice where the device accepts them, and a person checks every output of every large spend.",
+    "recommendation": "No single vendor, firmware or wallet codebase controls a signing quorum. At most two of the five keys come from any one hardware vendor, devices are bought directly from the maker, seeds are made with dice where the device accepts them, and a person checks every output of every large spend. Specter DIY is the fourth signer, tested now so that losing one vendor does not break the rule.",
     "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "reviewed": "2026-12-05",
     "why": [
       {
         "text": "Coldcard's own advisory and postmortem confirm that a firmware error weakened the seeds its devices generated from March 2021 to July 2026, and attackers took funds. Seeds mixed with at least 50 private dice rolls were not at risk.",
@@ -49,16 +49,16 @@
         "sources": ["blockstream2026liquid"]
       },
       {
-        "text": "Only three hardware vendors sign these timelocked policies in production firmware: Ledger, BitBox02 and Jade.",
-        "sources": ["ledger2026btcapp", "bitbox2026firmware", "blockstream2026jade", "wizardsardine2026signers"]
+        "text": "Only three hardware vendors that sell their devices sign these timelocked policies in production firmware: Ledger, BitBox02 and Jade. Specter DIY signs them too and is built from an off-the-shelf development board, sharing no wallet maker's devices or shipping. Passport Core gained the same support on 2026-12-01, but its maker has not sold it for more than a year.",
+        "sources": ["ledger2026btcapp", "bitbox2026firmware", "blockstream2026jade", "wizardsardine2026signers", "specter2026releases", "specter2026readme", "foundation2026core240", "foundation2026coreblog"]
       }
     ],
     "alternative": {
       "text": "Buy every key from one trusted vendor, which makes ceremonies simpler and leaves one device to learn. It lost because the 2026 Coldcard error weakened the seeds that one vendor's devices generated from 2021 to 2026, so a quorum from that vendor would have been exposed all at once.",
       "sources": ["coinkite2026postmortem"]
     },
-    "would_change": "A fourth vendor shipping these policies in stable firmware would ease the rule; one of the three dropping support would break it until a tested fourth signer is ready.",
-    "changed": "After the 2026 incidents the plan adds buying directly from the maker, testing a fourth signer now (Specter DIY or Krux), and a person on every large spend. Both incidents the earlier draft named were confirmed from the vendors' own accounts, the Liquid account was corrected from Blockstream's assessment, and the Ledger tampering was added.",
+    "would_change": "A maker that sells its devices shipping these policies in stable firmware would replace Specter DIY as the fourth signer and ease the rule; one of the three dropping support would break it until the fourth is ready.",
+    "changed": "On 2026-12-05 the plan chose Specter DIY as the fourth signer to test: Passport Core's new Miniscript support came for a device its maker no longer sells, Krux's boards are discontinued, Coldcard Edge is experimental by its maker's account, and Keystone's release notes name no Miniscript. After the 2026 incidents the plan had added buying directly from the maker and a person on every large spend. Both incidents the earlier draft named were confirmed from the vendors' own accounts, the Liquid account was corrected from Blockstream's assessment, and the Ledger tampering was added.",
     "link": { "href": "/treasury/treasury", "label": "The treasury contract" }
   },
   {
