@@ -24,6 +24,7 @@ export function DescriptorChoice({
   names,
   choice,
   onChange,
+  several = false,
   children,
 }: {
   built: Record<string, Built>;
@@ -31,6 +32,8 @@ export function DescriptorChoice({
   names: Record<string, string>;
   choice: Choice;
   onChange: (c: Choice) => void;
+  /** Whether several descriptors may be pasted, one per line, for a spend across contracts. */
+  several?: boolean;
   children?: ReactNode;
 }) {
   const labList = Object.entries(built);
@@ -75,10 +78,14 @@ export function DescriptorChoice({
       ) : (
         <>
           <label className="field">
-            <span>Descriptor, with public keys only</span>
+            <span>
+              {several
+                ? "Descriptors, with public keys only, one per line"
+                : "Descriptor, with public keys only"}
+            </span>
             <textarea
               name="descriptor"
-              rows={3}
+              rows={several ? 4 : 3}
               spellCheck={false}
               autoComplete="off"
               className="watch-descriptor"

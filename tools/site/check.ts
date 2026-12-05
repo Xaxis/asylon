@@ -147,7 +147,7 @@ try {
   );
 
   // 3. Refusals.
-  const desc = page.getByLabel("Descriptor, with public keys only");
+  const desc = page.getByLabel("Descriptors, with public keys only, one per line");
   const termsBox = page.getByLabel("The terms, one per line");
   const psbtBox = page.getByLabel("PSBT, in base64 or hex");
   const alert = page.locator("[data-check-page] .lab-error");

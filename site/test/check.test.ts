@@ -71,7 +71,7 @@ async function sample(opts: {
     sign: opts.sign,
   });
   const read = (p = psbt) =>
-    readSpend({ descriptor: c.descriptor, psbt: readPsbt(p), terms: t, label: nameOf(c) });
+    readSpend({ descriptors: [c.descriptor], psbt: readPsbt(p), terms: t, label: nameOf(c) });
   return { c, payee, t, psbt, read, reading: await read() };
 }
 
@@ -85,6 +85,9 @@ test("terms read the same however they are written, and their hash covers the ca
   assert.match(a.hash, /^[0-9a-f]{64}$/);
   const refresh = readTerms("Fee at most 800 sats");
   assert.ok(refresh.ok && refresh.terms.pays.length === 0, "a refresh pays nobody");
+  const regtest = testAddress("regtest");
+  const r = readTerms(`Pay 1 sat to ${regtest.toUpperCase()}\nFee at most 1 sat`);
+  assert.ok(r.ok && r.terms.pays[0]?.address === regtest, "regtest is a test network too");
 });
 
 test("terms that cannot be checked are refused, with the line", () => {
@@ -209,7 +212,7 @@ test("an amount that differs from the terms is named against the right output", 
     pays: [{ address: payee, sats: 39_000 }],
     fee: 500,
   });
-  const r = await readSpend({ descriptor: c.descriptor, psbt: readPsbt(psbt), terms: t });
+  const r = await readSpend({ descriptors: [c.descriptor], psbt: readPsbt(psbt), terms: t });
   assert.deepEqual(kinds(r), ["amount"]);
   assert.match(
     r.problems[0]?.text ?? "",
@@ -307,10 +310,14 @@ test("a ranged descriptor finds its coin and change by the PSBT's paths, or by s
   at(1, 3).updatePsbtAsOutput({ psbt: p, value: 29_700n });
   const t = terms(`Pay 20,000 sats to ${payee}\nFee at most 300 sats`);
 
-  const r = await readSpend({ descriptor, psbt: p, terms: t });
+  const r = await readSpend({ descriptors: [descriptor], psbt: p, terms: t });
   assert.deepEqual(r.problems, []);
   assert.deepEqual(r.inputs[0]?.place, { change: 0, index: 7 });
-  assert.deepEqual(r.outputs[1]?.role, { kind: "change", place: { change: 1, index: 3 } });
+  assert.deepEqual(r.outputs[1]?.role, {
+    kind: "change",
+    contract: 0,
+    place: { change: 1, index: 3 },
+  });
   assert.deepEqual(Object.values(r.fingerprints).sort(), keys.map((k) => k.fp).sort());
   assert.equal(r.inputs[0]?.short?.count, 2);
 
@@ -320,7 +327,7 @@ test("a ranged descriptor finds its coin and change by the PSBT's paths, or by s
     delete (x as { bip32Derivation?: unknown }).bip32Derivation;
   let pauses = 0;
   const r2 = await readSpend({
-    descriptor,
+    descriptors: [descriptor],
     psbt: bare,
     terms: t,
     pause: async () => {
@@ -329,7 +336,11 @@ test("a ranged descriptor finds its coin and change by the PSBT's paths, or by s
   });
   assert.deepEqual(r2.problems, []);
   assert.deepEqual(r2.inputs[0]?.place, { change: 0, index: 7 });
-  assert.deepEqual(r2.outputs[1]?.role, { kind: "change", place: { change: 1, index: 3 } });
+  assert.deepEqual(r2.outputs[1]?.role, {
+    kind: "change",
+    contract: 0,
+    place: { change: 1, index: 3 },
+  });
   assert.ok(pauses >= 1, "a search pauses so the page stays responsive");
 });
 
@@ -372,7 +383,7 @@ test("a spend set up for the decayed path opens those paths, not the council's a
     fee: 500,
   });
   const r = await readSpend({
-    descriptor: c.descriptor,
+    descriptors: [c.descriptor],
     psbt: readPsbt(psbt),
     terms: terms(`Pay 40,000 sats to ${payee}\nFee at most 1,000 sats`),
   });

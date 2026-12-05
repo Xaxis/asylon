@@ -32,6 +32,9 @@ export default function TreasuryPage() {
           <Link className="btn quiet" href="/treasury/check">
             Check a spend
           </Link>
+          <Link className="btn quiet" href="/treasury/escrow">
+            Close an escrow round
+          </Link>
         </p>
       </PageHead>
       <section className="section">

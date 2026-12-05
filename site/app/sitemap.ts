@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/treasury/lab",
     "/treasury/watch",
     "/treasury/check",
+    "/treasury/escrow",
     "/ledger",
     "/ledger/verify",
     "/research",

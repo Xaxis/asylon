@@ -4432,6 +4432,9 @@ a.question:hover .q-go {
 }
 .lab-step > * {
   margin: 0;
+  /* A grid child that does not scroll would otherwise grow to its widest content, so a wide table
+     nested in it would widen the whole step instead of scrolling. */
+  min-width: 0;
 }
 .lab-step h3 {
   font-size: 1.35rem;
@@ -4602,6 +4605,18 @@ a.question:hover .q-go {
 .check-table .num,
 .check-table .check-coin {
   white-space: nowrap;
+}
+/* A table of short words, such as names and amounts, fits a phone without scrolling. */
+.check-table.fits {
+  min-width: 0;
+}
+/* The escrow round (/treasury/escrow) reuses the lab's steps and the checker's tables. */
+[data-escrow-page] .lab-step h4 {
+  margin-top: 0.6rem;
+}
+.escrow-txid {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
 }
 [data-check] > h4 {
   margin-top: 0.8rem;

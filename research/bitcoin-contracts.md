@@ -1303,6 +1303,27 @@ a registered key.
 - Escrow orchestration (2.2): wallet-policy files for each party's device and an all-or-nothing
   closing builder that emits one PSBT for the parties to pass among themselves. The portal builds
   and checks; it never signs, and it does not relay treasury PSBTs (6.4).
+
+  **On the site for test networks, from 2026-12-05.** The escrow page builds each member's escrow
+  from the circle's public keys and the policy in 2.2, refusing private and mainnet keys, and gives
+  each party one file: the cooperative and the agent every escrow, a member their own, each as a
+  BIP-388 wallet policy [@bip388], as one descriptor with receive and change paths, and as entries
+  for a Bitcoin Core wallet. It finds the escrow coins in the funding transactions it is given and
+  builds the closing for a known circle: one PSBT spending every coin, signed with the default
+  `SIGHASH_ALL`, paying the goal, with the excess after the fee returned to each member's own escrow
+  in proportion to what each put in, so excess stays in escrow rather than becoming fee; a share
+  below the dust limit cannot be an output and the page says how much went to the fee. Its change
+  outputs carry their scripts and key paths, so each signer's wallet knows them as its own escrow.
+  A sample circle with keys made in the page can be signed there, coin by coin, to see the closing
+  become valid only when every coin is signed and every signature stop holding when one coin is
+  left out. The spend checker reads a closing against all the escrows at once. On a private
+  Bitcoin Core node on regtest, with Core as every party's wallet, a watch-only wallet imported the
+  cooperative's file as written and derived the same first addresses; each party's own wallet
+  signed the closing; short of one signature Core could not finish it, and the node refused it
+  changed after signing; complete, it was mined, paid the goal exactly and returned the excess to
+  each escrow; and a second closing passed with one member unreachable, the cooperative and the
+  agent signing for that member's coin. The open form, with `ALL|ANYONECANPAY` pledges, stays on the
+  regtest run of 2.2 for now. A real round waits for village-controlled infrastructure (6.3).
 - Treasury transparency for members: balances and refresh deadlines from descriptors held on
   village-controlled infrastructure, not on a public host; public figures as totals only.
 - Timelock refresh scheduler with escalating alerts to signers.
@@ -1345,7 +1366,8 @@ What the portal can usefully do is **check**, without holding anything sensitive
   diversity whose absence cost Liquid [@blockstream2026liquid].
 
   **On the site, from 2026-12-05,** for test networks. The check page takes a PSBT, a descriptor
-  (built in the lab or pasted with public keys only) and the resolution's terms, written one per
+  (built in the lab or pasted with public keys only; several, one per line, for a spend across
+  contracts such as an escrow round's closing) and the resolution's terms, written one per
   line as payments and a fee cap, and reads them in the visitor's browser with bitcoinjs, sending
   nothing anywhere. It names an output the terms do not name and the contract does not own, a
   payment missing or of the wrong amount, a fee over the cap, a coin from outside the contract, a

@@ -106,6 +106,7 @@
         "site/test/check.test.ts",
         "site/test/crumbs.test.ts",
         "site/test/decisions.test.ts",
+        "site/test/escrow.test.ts",
         "site/test/farms.test.ts",
         "site/test/heartbeat.test.ts",
         "site/test/lab.test.ts",
@@ -286,6 +287,7 @@
       "reach": "node tools/contracts/regtest.ts --bitcoind PATH [--only id,id] [--write]",
       "area": "ledger",
       "tests": [
+        "site/test/check.test.ts",
         "site/test/oc-attest.test.ts"
       ]
     },
@@ -931,6 +933,14 @@
       "kind": "page",
       "entry": "site/app/(site)/treasury/check/page.tsx",
       "reach": "http://localhost:4610/treasury/check",
+      "area": "treasury",
+      "tests": []
+    },
+    {
+      "id": "page:/treasury/escrow",
+      "kind": "page",
+      "entry": "site/app/(site)/treasury/escrow/page.tsx",
+      "reach": "http://localhost:4610/treasury/escrow",
       "area": "treasury",
       "tests": []
     },

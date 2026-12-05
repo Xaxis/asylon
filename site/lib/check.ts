@@ -41,15 +41,15 @@ export type TermsRead =
 
 const amount = (s: string) => Number(s.replace(/[,_]/g, ""));
 
-/** An address on a test network, or why not. */
+/** An address on a test network (testnet and signet, or regtest), or why not. */
 function testScript(address: string): Uint8Array | string {
-  try {
-    return baddress.toOutputScript(address, NET);
-  } catch {
-    return /^(bc1|[13])/i.test(address)
-      ? `${address} is a mainnet address. This page reads test networks only.`
-      : `${address} is not an address on a test network.`;
-  }
+  for (const n of [NET, networks.regtest])
+    try {
+      return baddress.toOutputScript(address, n);
+    } catch {}
+  return /^(bc1|[13])/i.test(address)
+    ? `${address} is a mainnet address. This page reads test networks only.`
+    : `${address} is not an address on a test network.`;
 }
 
 /**
@@ -167,11 +167,11 @@ function hints(
 }
 
 /**
- * Finds where a script sits in the descriptor: first where the PSBT says, then by deriving the first
- * SEARCH addresses on each chain. Every address derived is remembered, so a second question about
- * the same descriptor costs nothing. `pause` lets the page breathe during a long search.
+ * Where scripts sit in one descriptor: first where the PSBT says (`seed`), then by deriving the first
+ * SEARCH addresses on each chain (`step`). Every address derived is remembered, so a second question
+ * about the same descriptor costs nothing.
  */
-function finder(descriptor: string, pause: () => Promise<void>) {
+function finder(descriptor: string) {
   const multipath = isMultipath(descriptor);
   const chains: (number | undefined)[] = multipath ? [0, 1] : [undefined];
   const ranged = isRanged(descriptor);
@@ -183,23 +183,58 @@ function finder(descriptor: string, pause: () => Promise<void>) {
     tried.add(k);
     known.set(hex(outputAt(descriptor, p).getScriptPubKey()), p);
   };
+  if (!ranged) for (const change of chains) add(placeOf(change));
   let next = 0;
-  return async (script: string, given: Place[]): Promise<Place | null> => {
-    if (!ranged) for (const change of chains) add(placeOf(change));
-    for (const h of given)
-      if (
-        ranged &&
-        h.index !== undefined &&
-        h.index < MAX_INDEX * 1000 &&
-        (h.change === undefined || chains.includes(h.change))
-      )
-        add(h);
-    while (!known.has(script) && ranged && next < SEARCH) {
+  return {
+    multipath,
+    seed(given: Place[]) {
+      for (const h of given)
+        if (
+          ranged &&
+          h.index !== undefined &&
+          h.index < MAX_INDEX * 1000 &&
+          (h.change === undefined || chains.includes(h.change))
+        )
+          add(h);
+    },
+    lookup: (script: string) => known.get(script),
+    /** Derives the next index on each chain; false once the search is over. */
+    step(): boolean {
+      if (!ranged || next >= SEARCH) return false;
       for (const change of chains) add(placeOf(change, next));
       next++;
-      if (next % 5 === 0) await pause();
+      return true;
+    },
+  };
+}
+
+/** Which of several contracts holds a script, and where in it. */
+export type Holder = { contract: number; place: Place };
+
+/**
+ * Finds which descriptor holds a script: every descriptor at the places the PSBT gives first, so a
+ * coin with its derivation path costs no search, then all their first addresses, index by index.
+ */
+function locator(descriptors: string[], pause: () => Promise<void>) {
+  const finders = descriptors.map((d) => finder(d));
+  return async (
+    script: string,
+    d: { bip32Derivation?: Derivation[]; tapBip32Derivation?: Derivation[] },
+  ): Promise<Holder | null> => {
+    for (const f of finders) f.seed(hints(d, f.multipath));
+    for (const [contract, f] of finders.entries()) {
+      const place = f.lookup(script);
+      if (place) return { contract, place };
     }
-    return known.get(script) ?? null;
+    // Step every descriptor together, so a coin at an early address of the last one is found early.
+    for (let steps = 0; ; steps++) {
+      for (const [contract, f] of finders.entries()) {
+        const place = f.lookup(script);
+        if (place) return { contract, place };
+      }
+      if (!finders.map((f) => f.step()).some(Boolean)) return null;
+      if (steps % 5 === 4) await pause();
+    }
   };
 }
 
@@ -325,6 +360,8 @@ export type InputRead = {
   /** Where the value came from: the whole transaction that made the coin, its one output, or nowhere. */
   stated: "transaction" | "output" | "none";
   place: Place | null;
+  /** Which of the contracts read holds it, by position; null for a coin none of them holds. */
+  contract: number | null;
   sequence: number;
   relative: Lock | null;
   finalized: boolean;
@@ -340,7 +377,10 @@ export type InputRead = {
 export type OutputRead = {
   address: string | null;
   value: number;
-  role: { kind: "pay"; line: number } | { kind: "change"; place: Place } | { kind: "other" };
+  role:
+    | { kind: "pay"; line: number }
+    | { kind: "change"; contract: number; place: Place }
+    | { kind: "other" };
 };
 
 export type ProblemKind =
@@ -431,21 +471,24 @@ function signaturesOf(
 }
 
 /**
- * Reads a spend against the contract and its terms. `label` names a key (by its public key) in what
- * the reading says; the lab passes its key names, and a pasted descriptor gets fingerprints.
+ * Reads a spend against the contracts it spends and its terms. A spend usually spends one contract;
+ * an escrow round's closing spends every member's escrow, so `descriptors` takes each. `label` names
+ * a key (by its public key) in what the reading says; the lab passes its key names, and a pasted
+ * descriptor gets fingerprints.
  */
 export async function readSpend(args: {
-  descriptor: string;
+  descriptors: string[];
   psbt: InstanceType<typeof Psbt>;
   terms: Terms;
   label?: (key: string) => string;
   pause?: () => Promise<void>;
 }): Promise<Reading> {
   const { psbt, terms } = args;
-  const descriptor = withoutChecksum(args.descriptor);
+  const descriptors = args.descriptors.map(withoutChecksum);
+  if (!descriptors.length) throw new Error("No descriptor to read the spend against.");
   const pause = args.pause ?? (() => new Promise<void>((r) => setTimeout(r, 0)));
-  const multipath = isMultipath(descriptor);
-  const find = finder(descriptor, pause);
+  const find = locator(descriptors, pause);
+  const several = descriptors.length > 1;
   const problems: Problem[] = [];
   const prints: Record<string, string> = {};
   const label = (k: string) =>
@@ -500,11 +543,11 @@ export async function readSpend(args: {
         text: `Input ${n} does not say what its coin is worth or whose it is, so neither the fee nor the spender can be known.`,
       });
 
-    const place = script ? await find(hex(script), hints(data, multipath)) : null;
-    if (script && !place)
+    const holder = script ? await find(hex(script), data) : null;
+    if (script && !holder)
       problems.push({
         kind: "foreign-input",
-        text: `Input ${n} spends a coin the contract does not hold (${txid.slice(0, 12)}...:${vout}), or one past the first ${SEARCH} addresses on each chain with no derivation path given.`,
+        text: `Input ${n} spends a coin ${several ? "none of the contracts holds" : "the contract does not hold"} (${txid.slice(0, 12)}...:${vout}), or one past the first ${SEARCH} addresses on each chain with no derivation path given.`,
       });
 
     if (data.sighashType !== undefined && !isAll(data.sighashType))
@@ -529,8 +572,10 @@ export async function readSpend(args: {
     }
 
     let all: Path[] = [];
-    if (place) {
-      const k = `${place.change}/${place.index}`;
+    if (holder) {
+      const { contract, place } = holder;
+      const k = `${contract}:${place.change}/${place.index}`;
+      const descriptor = descriptors[contract] as string;
       if (!pathsAt.has(k)) {
         pathsAt.set(k, spendPaths(descriptor, place));
         Object.assign(prints, fingerprints(descriptor, place));
@@ -552,7 +597,8 @@ export async function readSpend(args: {
       vout,
       value,
       stated,
-      place,
+      place: holder?.place ?? null,
+      contract: holder?.contract ?? null,
       sequence,
       relative: relativeLock(sequence, version),
       finalized: Boolean(data.finalScriptWitness || data.finalScriptSig),
@@ -585,9 +631,9 @@ export async function readSpend(args: {
       outputs.push({ address, value, role: { kind: "pay", line: line + 1 } });
       continue;
     }
-    const place = await find(script, hints(psbt.data.outputs[j] ?? {}, multipath));
-    if (place) {
-      outputs.push({ address, value, role: { kind: "change", place } });
+    const holder = await find(script, psbt.data.outputs[j] ?? {});
+    if (holder) {
+      outputs.push({ address, value, role: { kind: "change", ...holder } });
       continue;
     }
     outputs.push({ address, value, role: { kind: "other" } });
@@ -596,7 +642,7 @@ export async function readSpend(args: {
       text:
         txout.script[0] === 0x6a
           ? `Output ${n} carries data (OP_RETURN), which the terms do not ask for.`
-          : `Output ${n} pays ${sats(value)} to ${address ?? "a script with no address"}, which the terms do not name and the contract does not own.`,
+          : `Output ${n} pays ${sats(value)} to ${address ?? "a script with no address"}, which the terms do not name and ${several ? "none of the contracts owns" : "the contract does not own"}.`,
     });
   }
   terms.pays.forEach((p, k) => {

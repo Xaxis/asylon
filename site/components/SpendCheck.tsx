@@ -14,6 +14,8 @@ type Libs = {
 };
 type Result = {
   reading: Reading;
+  /** How many contracts it was read against. */
+  contracts: number;
   hash: string;
   text: string;
   cap: number;
@@ -47,11 +49,18 @@ function placeText(p: Place): string {
   return `${p.change === 1 ? "change" : "receive"} address ${num(p.index)}`;
 }
 
+/** Whose a coin or change is: the contract's, or with several, which one by its line. */
+const holderText = (contract: number, place: Place, several: boolean) =>
+  several
+    ? `Contract ${num(contract + 1)}, ${placeText(place)}`
+    : `The contract's, ${placeText(place)}`;
+
 /** Where an input stands: ready to spend, short of signatures, or unable to spend at all. */
-function readiness(x: InputRead, label: (k: string) => string): string {
+function readiness(x: InputRead, label: (k: string) => string, several: boolean): string {
   if (x.finalized)
     return "Already finalized: its signatures are in the witness, which this page does not read.";
-  if (!x.place) return "Not the contract's coin.";
+  if (x.contract === null)
+    return several ? "Not a coin of these contracts." : "Not the contract's coin.";
   if (x.ready.length) return "Ready: every signature one path needs is here.";
   if (!x.open.length) return "No path can spend it with the locks this transaction sets.";
   const s = x.short;
@@ -92,34 +101,47 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: reset only when the contract changes
   useEffect(() => setPayee(null), [contract?.address]);
 
-  /** The descriptor chosen, and how to name its keys; or why it cannot be read. */
-  const descriptor = (): { descriptor: string; label?: (k: string) => string } | string => {
+  /** The descriptors chosen, and how to name their keys; or why they cannot be read. */
+  const descriptors = (): { descriptors: string[]; label?: (k: string) => string } | string => {
     if (!libs) return "Loading...";
     if (contract) {
       const by = new Map(
         contract.keys.flatMap((k) => [[k.pub, k.name] as const, [k.pub.slice(2), k.name] as const]),
       );
-      return { descriptor: contract.descriptor, label: (k) => by.get(k) ?? `key ${k.slice(0, 8)}` };
+      return {
+        descriptors: [contract.descriptor],
+        label: (k) => by.get(k) ?? `key ${k.slice(0, 8)}`,
+      };
     }
     if (choice.source === "lab") return "Choose a contract you built in the lab.";
-    const refused = libs.watch.refusal(choice.text);
-    if (refused) return refused;
-    const d = libs.watch.withoutChecksum(choice.text);
-    try {
-      libs.watch.addressAt(
-        d,
-        libs.watch.isMultipath(d) ? 0 : undefined,
-        libs.watch.isRanged(d) ? 0 : undefined,
-      );
-    } catch (e) {
-      return `This page could not read that descriptor: ${e instanceof Error ? e.message : e}`;
+    const lines = choice.text
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (!lines.length) return libs.watch.refusal("") ?? "Paste a descriptor first.";
+    const out: string[] = [];
+    for (const [i, line] of lines.entries()) {
+      const at = lines.length > 1 ? `Line ${i + 1}: ` : "";
+      const refused = libs.watch.refusal(line);
+      if (refused) return `${at}${refused}`;
+      const d = libs.watch.withoutChecksum(line);
+      try {
+        libs.watch.addressAt(
+          d,
+          libs.watch.isMultipath(d) ? 0 : undefined,
+          libs.watch.isRanged(d) ? 0 : undefined,
+        );
+      } catch (e) {
+        return `${at}This page could not read that descriptor: ${e instanceof Error ? e.message : e}`;
+      }
+      out.push(d);
     }
-    return { descriptor: d };
+    return { descriptors: out };
   };
 
   const run = async (termsText: string, psbtText: string) => {
     if (!libs) return;
-    const d = descriptor();
+    const d = descriptors();
     if (typeof d === "string") return setError(d);
     const t = libs.check.readTerms(termsText);
     if (!t.ok) return setError(t.error);
@@ -133,7 +155,7 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
     setError(null);
     try {
       const reading = await libs.check.readSpend({
-        descriptor: d.descriptor,
+        descriptors: d.descriptors,
         psbt: p,
         terms: t.terms,
         label: d.label,
@@ -141,7 +163,14 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
       const prints = reading.fingerprints;
       const label =
         d.label ?? ((k: string) => (prints[k] ? `key ${prints[k]}` : `key ${k.slice(0, 8)}`));
-      setResult({ reading, hash: t.hash, text: t.text, cap: t.terms.feeMax, label });
+      setResult({
+        reading,
+        contracts: d.descriptors.length,
+        hash: t.hash,
+        text: t.text,
+        cap: t.terms.feeMax,
+        label,
+      });
     } catch (e) {
       setResult(null);
       setError(`This page could not read that spend: ${e instanceof Error ? e.message : e}`);
@@ -188,6 +217,7 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
 
   const r = result?.reading;
   const label = result?.label ?? ((k: string) => k);
+  const several = (result?.contracts ?? 1) > 1;
   const signers = r
     ? [
         ...new Set(r.inputs.flatMap((x) => x.sigs.filter((s) => s.valid).map((s) => label(s.key)))),
@@ -199,10 +229,12 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
       <div className="card lab-step">
         <p className="eyebrow">Step 1</p>
         <h3>The contract it spends</h3>
-        <DescriptorChoice built={built} names={names} choice={choice} onChange={setChoice}>
+        <DescriptorChoice built={built} names={names} choice={choice} onChange={setChoice} several>
           <p className="muted">
-            Test networks only. A descriptor with many addresses is searched by the paths the PSBT
-            gives, then through its first {libs ? libs.check.SEARCH : 100} addresses on each chain.
+            Test networks only. A spend of several contracts, such as an escrow round&apos;s
+            closing, takes each one&apos;s descriptor on its own line. A descriptor with many
+            addresses is searched by the paths the PSBT gives, then through its first{" "}
+            {libs ? libs.check.SEARCH : 100} addresses on each chain.
           </p>
         </DescriptorChoice>
       </div>
@@ -335,9 +367,10 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
               <>
                 <strong>It does what the terms say</strong>
                 <p>
-                  Every output is a payment the terms name or change back to the contract, and the
-                  fee is within the cap. Check the same addresses and amounts on each signing
-                  device&apos;s own screen before signing.
+                  Every output is a payment the terms name or change back to{" "}
+                  {several ? "one of the contracts" : "the contract"}, and the fee is within the
+                  cap. Check the same addresses and amounts on each signing device&apos;s own screen
+                  before signing.
                 </p>
               </>
             )}
@@ -368,7 +401,9 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
                       {o.role.kind === "pay"
                         ? `Payment, line ${o.role.line} of the terms`
                         : o.role.kind === "change"
-                          ? `Change, back to the contract (${placeText(o.role.place)})`
+                          ? several
+                            ? `Change, back to contract ${num(o.role.contract + 1)} (${placeText(o.role.place)})`
+                            : `Change, back to the contract (${placeText(o.role.place)})`
                           : "Not in the terms"}
                     </td>
                   </tr>
@@ -407,14 +442,18 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
                     </td>
                     <td className="num">{x.value === null ? "not stated" : sats(x.value)}</td>
                     <td>
-                      {x.place ? `The contract's, ${placeText(x.place)}` : "Not the contract's"}
+                      {x.contract !== null && x.place
+                        ? holderText(x.contract, x.place, several)
+                        : several
+                          ? "None of these contracts'"
+                          : "Not the contract's"}
                       {x.relative ? `; this spend ${lockText(x.relative)}` : ""}
                     </td>
                     <td data-ready={x.ready.length ? "yes" : "no"}>
                       {x.sigs.length
                         ? `${listed(x.sigs.map((s) => `${label(s.key)}${s.valid ? "" : " (does not hold)"}`).sort())}. `
                         : "None yet. "}
-                      {readiness(x, label)}
+                      {readiness(x, label, several)}
                     </td>
                   </tr>
                 ))}
