@@ -68,8 +68,8 @@ export default async function Connect() {
           </li>
           <li>
             Ask it something, such as &quot;What does Asylon&apos;s model say about a point in the
-            hills of Lavalleja?&quot; It can call <code>get_connection</code> to see who it is
-            acting as.
+            hills of Lavalleja?&quot; or, with the <code>mine</code> scope, &quot;What waits for me
+            in Asylon?&quot; It can call <code>get_connection</code> to see who it is acting as.
           </li>
         </ol>
         <p className="muted" style={{ margin: 0, fontSize: "0.9rem" }}>
