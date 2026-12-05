@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CopyButton } from "@/components/portal/CopyButton";
+import { KeySign } from "@/components/portal/KeySign";
 import { useKeptForm } from "@/components/portal/useKeptForm";
 import styles from "@/components/Vote.module.css";
 import type { ActionState } from "@/lib/action";
@@ -55,7 +55,7 @@ export function BallotForm({
   );
   const [address, setAddress] = useState("");
   // A ballot that was cast gives the page a new salt, so the text changes and a signature made
-  // before cannot sign it: the key part starts over (its fields are keyed on the salt too).
+  // before cannot sign it: the key part starts over (it is keyed on the salt too).
   const [saltSeen, setSaltSeen] = useState(salt);
   if (salt !== saltSeen) {
     setSaltSeen(salt);
@@ -100,72 +100,28 @@ export function BallotForm({
         ))}
       </ol>
       {open && keys.length ? (
-        <details key={salt} className="key-sign panel" data-key-sign="">
-          <summary>Also sign it with a Bitcoin key (optional)</summary>
-          <div className="stack" style={{ marginTop: "1rem" }}>
-            <p className="muted" style={{ margin: 0 }}>
+        <KeySign
+          key={salt}
+          keys={keys}
+          address={address}
+          onAddress={setAddress}
+          statement={statement}
+          explain={
+            <>
               A signature by one of your proven keys makes this ballot evidence you hold yourself:
               with your receipt, anyone can check that your key signed exactly this ranking and that
               it was sealed into the ledger by a Bitcoin block, without taking our word for it. It
               changes nothing in the count, and a ballot without one counts the same. We keep the
               key&apos;s address, the signature and the text with your ballot, which only you see,
               and in your own ledger record.
-            </p>
-            {statement ? (
-              <>
-                <ol
-                  className="muted"
-                  style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.9rem" }}
-                >
-                  <li>Set your ranks above first: the text follows them.</li>
-                  <li>
-                    Copy the text exactly, and in your wallet use Sign Message with the key you
-                    choose below.
-                  </li>
-                  <li>Paste the signature here, then cast.</li>
-                </ol>
-                <pre className="statement">{statement}</pre>
-                <div>
-                  <CopyButton text={statement} label="Copy the text" />
-                </div>
-              </>
-            ) : (
-              <p className="muted" style={{ margin: 0 }}>
-                Rank at least one region and the text to sign appears here.
-              </p>
-            )}
-            <label className="field">
-              <span>Key</span>
-              <select
-                name="key_address"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-              >
-                <option value="">None: cast without a key</option>
-                {keys.map((k) => (
-                  <option key={k} value={k}>
-                    {k}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              <span>Signature (base64)</span>
-              <textarea
-                name="key_signature"
-                rows={3}
-                className="mono-break"
-                spellCheck={false}
-                disabled={!address}
-              />
-            </label>
-            <p className="hint" style={{ margin: 0 }}>
-              The salt in the text keeps the signature from giving your ranking away: without it,
-              nobody can test guesses against the signature. Like your receipt, a signed ballot can
-              show someone how you voted, so no one should ask you for it.
-            </p>
-          </div>
-        </details>
+            </>
+          }
+          empty="Rank at least one region and the text to sign appears here."
+          first="Set your ranks above first: the text follows them."
+          last="cast"
+          none="None: cast without a key"
+          hint="The salt in the text keeps the signature from giving your ranking away: without it, nobody can test guesses against the signature. Like your receipt, a signed ballot can show someone how you voted, so no one should ask you for it."
+        />
       ) : null}
       {open ? (
         <div className="form-foot">

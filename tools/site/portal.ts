@@ -298,11 +298,174 @@ try {
   await page.getByLabel("What").selectOption("capital_usd");
   await page.getByLabel("Amount").fill("50000");
   await page.getByLabel("Conditions (optional)").fill("If twenty households commit.");
-  await submit(page, "Record pledge", /^Recorded\./);
+  await submit(
+    page,
+    "Record pledge",
+    /^Recorded\. It binds no one and you can withdraw it at any time\.$/,
+  );
+  const lastPledge = async () =>
+    (
+      await db.query(
+        "select seq, ref_id, record from asylon.ledger_entries where member_id = $1 and kind = 'pledge' order by seq desc limit 1",
+        [memberId],
+      )
+    ).rows[0] as { seq: number; ref_id: string; record: Record<string, unknown> };
+  const unsigned = await lastPledge();
+  check(
+    Object.keys(unsigned.record).length === 9 && !("key_address" in unsigned.record),
+    "an unsigned pledge's record keeps the shape it always had",
+  );
+
+  // A pledge signed with that key. The text follows the form; a signature over another text, or by
+  // an address that is not one of the member's keys, is refused with nothing recorded; one signed
+  // text backs one pledge.
+  const pledgeCount = async () =>
+    Number(
+      (await db.query("select count(*) from asylon.pledges where member_id = $1", [memberId]))
+        .rows[0].count,
+    );
+  const pledgeText = async () =>
+    (await page.locator("[data-key-sign] pre.statement").textContent()) ?? "";
   await page.getByLabel("What").selectOption("labor");
   await page.getByLabel("Amount").fill("20");
-  await submit(page, "Record pledge", /^Recorded\./);
+  await page.getByLabel("Conditions (optional)").fill("Weekends\nonly");
+  await page.getByText("Also sign it with a Bitcoin key").click();
+  const t1 = await pledgeText();
+  const nonce1 = /\nNonce: ([0-9a-f]{64})$/.exec(t1)?.[1] ?? "";
+  check(
+    t1 ===
+      [
+        `Asylon pledge at ${ORIGIN}`,
+        "Work before the village exists: 20 hours a month",
+        "Condition: Weekends only",
+        "This pledge binds no one and moves no money. I can withdraw it at any time.",
+        `Nonce: ${nonce1}`,
+      ].join("\n") && nonce1.length === 64,
+    "the text to sign names the site, the amount, the conditions on one line, that it binds no one, and a nonce",
+  );
+  await page.getByLabel("Amount").fill("25");
+  check(
+    (await pledgeText()).includes("\nWork before the village exists: 25 hours a month\n"),
+    "changing the amount changes the text",
+  );
+  const sig1 = signMessage(address, t1, key);
+  await page.locator('select[name="key_address"]').selectOption(address);
+  await page.getByLabel("Signature (base64)").fill(sig1);
+  const before = await pledgeCount();
+  await submit(
+    page,
+    "Record pledge, signed",
+    /^That signature doesn't match this pledge and address\./,
+  );
+  check(
+    (await pledgeCount()) === before,
+    "a signature made before the amount changed is refused, with nothing recorded",
+  );
+  await page.getByLabel("Amount").fill("20");
+  const strangerKey = randomBytes(32);
+  const stranger = addressFromPrivateKey(strangerKey, "p2wpkh");
+  await page.locator('select[name="key_address"]').evaluate((el, a) => {
+    const o = document.createElement("option");
+    o.value = a;
+    o.textContent = a;
+    el.appendChild(o);
+  }, stranger);
+  await page.locator('select[name="key_address"]').selectOption(stranger);
+  await page.getByLabel("Signature (base64)").fill(signMessage(stranger, t1, strangerKey));
+  await submit(page, "Record pledge, signed", /^That address isn't one of your proven keys\.$/);
+  check(
+    (await pledgeCount()) === before,
+    "an address that is not one of the member's keys is refused, even with its own signature",
+  );
+  check((await pledgeText()) === t1, "the amount set back gives back the same text, nonce and all");
+  await page.locator('select[name="key_address"]').selectOption(address);
+  await page.getByLabel("Signature (base64)").fill(sig1);
+  await submit(
+    page,
+    "Record pledge, signed",
+    new RegExp(`^Recorded\\. .* It is signed with your key ${address}\\.$`),
+  );
+  const signedEntry = await lastPledge();
+  const signedRow = (
+    await db.query(
+      "select key_address, key_signature, statement, condition, amount from asylon.pledges where id = $1",
+      [signedEntry.ref_id],
+    )
+  ).rows[0];
+  check(
+    signedRow.key_address === address &&
+      signedRow.statement === t1 &&
+      signedRow.condition === "Weekends only" &&
+      Number(signedRow.amount) === 20 &&
+      verifySignature(address, signedRow.statement, signedRow.key_signature),
+    "the pledge holds the key, the signature and the text it signed",
+  );
+  const sha = (t: string) => createHash("sha256").update(t, "utf8").digest("hex");
+  const rec = signedEntry.record;
+  check(
+    Object.keys(rec).length === 14 &&
+      rec.key_address === address &&
+      rec.key_signature === sig1 &&
+      rec.statement_sha256 === sha(t1) &&
+      rec.verifier === "@orangecheck/bip322 1.3.0" &&
+      typeof rec.signature_format === "string" &&
+      rec.binding === false &&
+      rec.condition === "Weekends only",
+    "its ledger record adds the key, the signature, its form, the verifier and the text's hash",
+  );
+  const signedReceipt = await (
+    await page.request.get(`/members/receipts/${signedEntry.seq}`)
+  ).json();
+  check(
+    signedReceipt.pledge?.statement === t1 &&
+      sha(signedReceipt.pledge.statement) === signedReceipt.record.statement_sha256 &&
+      verifySignature(
+        signedReceipt.record.key_address,
+        signedReceipt.pledge.statement,
+        signedReceipt.record.key_signature,
+      ) &&
+      typeof signedReceipt.how_to_check_the_pledge === "string",
+    "its receipt carries the text, which hashes to the record and verifies under BIP-322",
+  );
+  const plainReceipt = await (await page.request.get(`/members/receipts/${unsigned.seq}`)).json();
+  check(
+    plainReceipt.kind === "pledge" && !("pledge" in plainReceipt),
+    "an unsigned pledge's receipt is as it was",
+  );
+  // The page has a new nonce now; sending the old one with its signature is a replay.
+  await page.getByLabel("What").selectOption("labor");
+  await page.getByLabel("Amount").fill("20");
+  await page.getByLabel("Conditions (optional)").fill("Weekends only");
+  await page.getByText("Also sign it with a Bitcoin key").click();
+  check((await pledgeText()) !== t1, "a recorded pledge gives the page a new nonce");
+  await page.locator('select[name="key_address"]').selectOption(address);
+  await page.getByLabel("Signature (base64)").fill(sig1);
+  await page.locator('input[name="nonce"]').evaluate((el, n) => {
+    (el as HTMLInputElement).value = n;
+  }, nonce1);
+  const recorded = await pledgeCount();
+  await submit(page, "Record pledge, signed", /^That signed pledge is recorded already\./);
+  check((await pledgeCount()) === recorded, "the same signed text cannot back a second pledge");
   await page.reload();
+  check(
+    (await page.locator(`[data-signed-with="${address}"]`).count()) === 1,
+    "the member's list marks the signed pledge",
+  );
+  for (const width of [390, 1440]) {
+    const open = await ctx.newPage();
+    await open.setViewportSize({ width, height: 900 });
+    await open.goto(`${ORIGIN}/members/pledges`);
+    await open.getByLabel("Amount").fill("1000");
+    await open.getByText("Also sign it with a Bitcoin key").click();
+    await open.locator("[data-key-sign] pre.statement").waitFor();
+    const sideways = await open.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    if (sideways > 0) problems.push(`pledges-key at ${width}: scrolls sideways by ${sideways}px`);
+    await audit(open, "pledges-key");
+    await open.close();
+  }
+  ok("the pledge's key part, open, photographed and checked with axe at 390 and 1440");
   await page.getByRole("row", { name: /Work/ }).getByRole("button", { name: "Withdraw" }).click();
   await page
     .getByRole("row", { name: /Work/ })

@@ -1,5 +1,6 @@
 import { apiViewer } from "@/server/auth/viewer";
 import { receiptFor } from "@/server/ledger";
+import { signedPledgeText } from "@/server/pledges";
 import { ballotForEntry } from "@/server/vote";
 
 export const dynamic = "force-dynamic";
@@ -16,9 +17,21 @@ export async function GET(req: Request, { params }: { params: Promise<{ seq: str
   // A ballot's receipt also carries the ballot and its own salt, which only its voter holds, so they
   // can show anyone that the hash in the record, and the leaf on the round's public page, is theirs.
   const ballot = receipt.kind === "ballot" ? await ballotForEntry(viewer.memberId, n) : null;
+  // A signed pledge's receipt carries the text the key signed, which the record holds only by hash.
+  const pledgeText =
+    receipt.kind === "pledge" && typeof receipt.record.key_signature === "string"
+      ? await signedPledgeText(viewer.memberId, String(receipt.record.pledge))
+      : null;
   const body =
     receipt.kind !== "ballot"
-      ? receipt
+      ? pledgeText
+        ? {
+            ...receipt,
+            pledge: { statement: pledgeText },
+            how_to_check_the_pledge:
+              "The pledge is signed with a key: pledge.statement is the exact text signed (the record's statement_sha256 is its SHA-256), and the record's key_signature is a BIP-322 signature of it by key_address, which any BIP-322 verifier checks. The text names the amount and the conditions the record holds, and says the pledge binds no one.",
+          }
+        : receipt
       : {
           ...receipt,
           ballot: ballot ?? null,

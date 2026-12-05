@@ -208,9 +208,11 @@ export async function memberRecord(id: string) {
         status: string;
         created_at: Date;
         withdrawn_at: Date | null;
+        signed: boolean;
       }[]
     >`
-      select kind, amount, unit, condition, status, created_at, withdrawn_at
+      select kind, amount, unit, condition, status, created_at, withdrawn_at,
+             key_address is not null as signed
         from asylon.pledges where member_id = ${id} order by created_at desc`,
     sql<{ sessions: number; entries: number; skills: number; checklist: number }[]>`
       select (select count(*) from asylon.sessions

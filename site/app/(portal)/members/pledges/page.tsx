@@ -1,11 +1,15 @@
+import { randomBytes } from "node:crypto";
 import type { Metadata } from "next";
 import { MoneyPath } from "@/components/MoneyPath";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
+import { formatAmount } from "@/lib/pledges";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
-import { formatAmount, MIN_PLEDGERS, pledgeTotals } from "@/server/pledges";
+import { env } from "@/server/env";
+import { MIN_PLEDGERS, pledgeTotals } from "@/server/pledges";
 import { addPledge, withdrawPledge } from "./actions";
+import { PledgeForm } from "./PledgeForm";
 
 export const metadata: Metadata = { title: "Pledges" };
 export const dynamic = "force-dynamic";
@@ -15,7 +19,7 @@ const KIND = { capital: "Capital", dues: "Dues", labor: "Work" } as const;
 
 export default async function Pledges() {
   const viewer = await requireViewer();
-  const [mine, totals] = await Promise.all([
+  const [mine, totals, keys] = await Promise.all([
     pg()<
       {
         id: string;
@@ -26,11 +30,16 @@ export default async function Pledges() {
         status: string;
         created_at: Date;
         withdrawn_at: Date | null;
+        key_address: string | null;
       }[]
     >`
-      select id, kind, amount, unit, condition, status, created_at, withdrawn_at from asylon.pledges
+      select id, kind, amount, unit, condition, status, created_at, withdrawn_at, key_address
+        from asylon.pledges
        where member_id = ${viewer.memberId} order by status, created_at desc`,
     pledgeTotals(),
+    pg()<{ address: string }[]>`
+      select address from asylon.keys
+       where member_id = ${viewer.memberId} and revoked_at is null order by verified_at`,
   ]);
   return (
     <>
@@ -61,38 +70,12 @@ export default async function Pledges() {
         <MoneyPath variant="summary" href="/join#money" />
       </section>
 
-      <ActionForm
+      <PledgeForm
         action={addPledge}
-        submit="Record pledge"
-        busy="Recording…"
-        className="panel stack"
-      >
-        <h2>New pledge</h2>
-        <div className="fields">
-          <label className="field">
-            <span>What</span>
-            <select name="what" defaultValue="capital_usd">
-              <option value="capital_usd">Capital toward a home and share (US dollars)</option>
-              <option value="capital_btc">Capital toward a home and share (bitcoin)</option>
-              <option value="dues">Monthly dues once the village runs (US dollars a month)</option>
-              <option value="labor">Work before the village exists (hours a month)</option>
-            </select>
-          </label>
-          <label className="field">
-            <span>Amount</span>
-            <input name="amount" type="number" inputMode="decimal" min="0" step="any" required />
-          </label>
-        </div>
-        <label className="field">
-          <span>Conditions (optional)</span>
-          <textarea
-            name="condition"
-            rows={2}
-            maxLength={1000}
-            placeholder="If at least 20 households commit, and the site is within a day's drive of family."
-          />
-        </label>
-      </ActionForm>
+        keys={keys.map((k) => k.address)}
+        origin={env().PUBLIC_ORIGIN}
+        nonce={randomBytes(32).toString("hex")}
+      />
 
       {mine.length ? (
         <section className="panel stack" aria-labelledby="yours">
@@ -116,7 +99,21 @@ export default async function Pledges() {
                     <td>{KIND[p.kind]}</td>
                     <td className="num">{formatAmount(p.amount, p.unit)}</td>
                     <td>{p.condition || <span className="muted">None</span>}</td>
-                    <td>{fmt.format(p.created_at)}</td>
+                    <td>
+                      {fmt.format(p.created_at)}
+                      {p.key_address ? (
+                        <>
+                          {" "}
+                          <span
+                            className="tag"
+                            title={`Signed with your key ${p.key_address}`}
+                            data-signed-with={p.key_address}
+                          >
+                            Signed
+                          </span>
+                        </>
+                      ) : null}
+                    </td>
                     <td>
                       {p.status === "active" ? (
                         <ActionForm

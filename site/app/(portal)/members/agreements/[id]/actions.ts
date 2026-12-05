@@ -1,7 +1,6 @@
 "use server";
 
 import { createHash } from "node:crypto";
-import { verifySignature } from "@orangecheck/bip322";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { type ActionState, failed } from "@/lib/action";
@@ -10,6 +9,7 @@ import { signatureFormat, VERIFIER } from "@/lib/signature";
 import { audit } from "@/server/audit";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
+import { checkKeySignature, keyFromForm, NOT_YOUR_KEY } from "@/server/key-sign";
 import { appendEntry } from "@/server/ledger";
 import { maybePromote, newId } from "@/server/members";
 import { latestDoc } from "@/server/register";
@@ -50,30 +50,21 @@ export async function signDocument(_prev: ActionState, form: FormData): Promise<
     at,
   });
 
-  const address = String(form.get("key_address") ?? "").trim();
-  const keySig = String(form.get("key_signature") ?? "").trim();
-  if (keySig && !address) return failed("Choose which key made the signature.");
-  if (address) {
-    if (!keySig)
-      return failed("Paste the signature your wallet made, or choose to sign without a key.");
-    const [key] = await pg()<{ address: string }[]>`
-      select address from asylon.keys where member_id = ${viewer.memberId} and address = ${address} and revoked_at is null`;
-    if (!key) return failed("That address isn't one of your proven keys.");
-    let ok = false;
-    try {
-      ok = verifySignature(address, statement, keySig);
-    } catch {
-      ok = false;
-    }
-    if (!ok)
-      return failed(
-        "That signature doesn't match the statement and address. Sign the statement exactly as shown, including your name.",
-      );
-  }
+  const parsedKey = keyFromForm(form, "or choose to sign without a key.");
+  if (!parsedKey.ok) return failed(parsedKey.message);
+  const key = parsedKey.key;
+  const address = key?.address ?? "";
+  const keySig = key?.signature ?? "";
 
   const sigId = newId("s");
   try {
-    await pg().begin(async (tx) => {
+    const refused = await pg().begin(async (tx) => {
+      if (key) {
+        const signed = await checkKeySignature(tx, viewer.memberId, key, statement);
+        if (signed === "not_your_key") return NOT_YOUR_KEY;
+        if (signed === "bad_signature")
+          return "That signature doesn't match the statement and address. Sign the statement exactly as shown, including your name.";
+      }
       await tx`
         insert into asylon.signatures (id, member_id, doc_id, doc_version, doc_sha256, signed_name, statement, key_address, key_signature)
         values (${sigId}, ${viewer.memberId}, ${doc.id}, ${doc.version}, ${doc.sha256}, ${name}, ${statement}, ${address || null}, ${keySig || null})`;
@@ -96,7 +87,9 @@ export async function signDocument(_prev: ActionState, form: FormData): Promise<
           at,
         },
       });
+      return null;
     });
+    if (refused) return failed(refused);
   } catch (e) {
     if (String((e as { code?: string }).code) === "23505")
       return failed("You have already signed this version.");

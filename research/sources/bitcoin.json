@@ -1922,5 +1922,29 @@
     "type": "web",
     "accessed": "2026-12-05",
     "note": "Bitcoin weight as the sybil filter; one_per_address relies on min_sats and min_days against address splitting; against Helios, lists a trusted authority who keeps the voter roll among Helios's costs, says OC Vote trades receipt-freeness for needing no setup, aims at a community's non-binding signal vote, and says formal election ceremonies should still use Helios."
+  },
+  {
+    "key": "ocpledge2026spec",
+    "title": "OC Pledge Protocol v3.1: Specification",
+    "authors": "OrangeCheck",
+    "publisher": "GitHub orangecheck/oc-pledge-protocol",
+    "date": "2026-12-02",
+    "url": "https://github.com/orangecheck/oc-pledge-protocol/blob/main/SPEC.md",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-05",
+    "note": "Status Draft. A pledge is a BIP-322 signed canonical message naming a proposition, a resolution mechanism and query, a deadline and a bond (attestation id, minimum sats and days) (3.1); the mechanisms are chain_state, counterparty_signs, nostr_event_exists, http_get_hash, dns_record and vote_resolves, with stamp_published refused (3.4); the remediation is fixed as breach_recorded, the broken pledge recorded against the swearer's address in the public ledger (3.1); an abandonment counts as broken, with no honorable exit state (5, 5.4)."
+  },
+  {
+    "key": "ocpledge2026why",
+    "title": "Why OC Pledge exists",
+    "authors": "OrangeCheck",
+    "publisher": "GitHub orangecheck/oc-pledge-protocol",
+    "date": "2026-11-29",
+    "url": "https://github.com/orangecheck/oc-pledge-protocol/blob/main/WHY.md",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-05",
+    "note": "Free-text trust-me propositions and signed but unverifiable promises are out of scope: a pledge whose truth requires the swearer's word is not a pledge in the protocol and might be a contract, a marketing claim or a private commitment, which have other venues; the bond is a public signal, its enforcement public exposure of a broken pledge in a permanent ledger, never slashing or custody."
   }
 ]

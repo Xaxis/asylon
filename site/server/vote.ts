@@ -24,12 +24,10 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { type Ballot, normalBallot } from "@asylon/model";
 import { canonical } from "@asylon/model/canonical";
-import { verifySignature } from "@orangecheck/bip322";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { siteData } from "@/lib/location";
 import { type Pin, parseValue } from "@/lib/settings";
-import { signatureFormat, VERIFIER } from "@/lib/signature";
 import {
   ballotStatement,
   type CastBallot,
@@ -49,6 +47,7 @@ import type { Viewer } from "./auth/viewer";
 import { sha256 } from "./crypto";
 import { pg } from "./db";
 import { env } from "./env";
+import { checkKeySignature, type KeySignature, NOT_YOUR_KEY, signedFields } from "./key-sign";
 import { appendEntry } from "./ledger";
 import { settingsContext, writeSetting } from "./settings";
 
@@ -260,9 +259,7 @@ export async function openRound(
 }
 
 /** A ballot's signature by one of the member's proven keys, as the form sends it. */
-export interface BallotKey {
-  address: string;
-  signature: string;
+export interface BallotKey extends KeySignature {
   /** The salt the signed text carries, which then becomes the ballot's own. */
   salt: string;
 }
@@ -303,12 +300,6 @@ export async function castBallot(
       if (!ballot.length) return { ok: false, message: "Rank at least one region." } as const;
       let statement: string | null = null;
       if (key) {
-        const [k] = await tx`
-          select 1 from asylon.keys
-           where member_id = ${by.memberId} and address = ${key.address} and revoked_at is null
-           for share`;
-        if (!k)
-          return { ok: false, message: "That address isn't one of your proven keys." } as const;
         statement = ballotStatement({
           origin: env().PUBLIC_ORIGIN,
           round: id,
@@ -317,13 +308,9 @@ export async function castBallot(
           names: regionNames(),
           salt: key.salt,
         });
-        let ok = false;
-        try {
-          ok = verifySignature(key.address, statement, key.signature);
-        } catch {
-          ok = false;
-        }
-        if (!ok)
+        const signed = await checkKeySignature(tx, by.memberId, key, statement);
+        if (signed === "not_your_key") return { ok: false, message: NOT_YOUR_KEY } as const;
+        if (signed === "bad_signature")
           return {
             ok: false,
             message:
@@ -346,15 +333,7 @@ export async function castBallot(
           ballot_sha256: hash,
           change,
           // An unsigned ballot's record keeps the shape it always had.
-          ...(key && statement !== null
-            ? {
-                key_address: key.address,
-                key_signature: key.signature,
-                signature_format: signatureFormat(key.signature),
-                statement_sha256: sha256(statement),
-                verifier: VERIFIER,
-              }
-            : {}),
+          ...(key && statement !== null ? signedFields(key, statement) : {}),
           at: new Date().toISOString(),
         },
       });

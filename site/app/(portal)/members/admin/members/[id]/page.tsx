@@ -4,12 +4,12 @@ import { Crumbs } from "@/components/Crumbs";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
 import { trails } from "@/lib/crumbs";
+import { formatAmount } from "@/lib/pledges";
 import { CAPITAL, CRITERIA, RELOCATE, stageOf } from "@/lib/stages";
 import { memberRecord } from "@/server/admin";
 import { limitsOf } from "@/server/auth/limits";
 import { isSettingsSteward } from "@/server/auth/stewards";
 import { requireAdmin } from "@/server/auth/viewer";
-import { formatAmount } from "@/server/pledges";
 import styles from "../../admin.module.css";
 import { Fact, Facts } from "../../Facts";
 import { clearLimits, endSessions, erase } from "../actions";
@@ -176,6 +176,7 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
                   </p>
                   <p className="muted" style={{ fontSize: "0.9rem" }}>
                     Pledged {day.format(p.created_at)}
+                    {p.signed ? " (with a key)" : ""}
                     {p.withdrawn_at ? `, withdrawn ${day.format(p.withdrawn_at)}` : ""}
                   </p>
                 </div>

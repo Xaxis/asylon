@@ -17,10 +17,9 @@ export async function pledgeTotals() {
   return row && row.pledgers >= MIN_PLEDGERS ? row : null;
 }
 
-export function formatAmount(amount: number, unit: string): string {
-  if (unit === "BTC") return `${amount.toLocaleString("en-US", { maximumFractionDigits: 8 })} BTC`;
-  if (unit === "USD") return `$${amount.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
-  if (unit === "USD_month")
-    return `$${amount.toLocaleString("en-US", { maximumFractionDigits: 2 })} a month`;
-  return `${amount.toLocaleString("en-US")} hours a month`;
+/** The text a member signed a pledge with, for its receipt; null for a pledge signed with no key. */
+export async function signedPledgeText(memberId: string, pledgeId: string): Promise<string | null> {
+  const [p] = await pg()<{ statement: string | null }[]>`
+    select statement from asylon.pledges where id = ${pledgeId} and member_id = ${memberId}`;
+  return p?.statement ?? null;
 }

@@ -1265,6 +1265,23 @@ a registered key.
    inclusion and consistency proof downloads, and verification instructions.
 3. **Signed, non-binding pledges.** A member states an intended contribution and signs it; no funds
    move. This gives the founding circle a real number before any escrow exists.
+
+   **In the portal, from 2026-12-05.** Every pledge is recorded through the member's sign-in, and a
+   member who has proven a key may also sign one with it. The signed text names the site, the
+   amount and the conditions, says in the member's own words that the pledge binds no one and can
+   be withdrawn at any time, and ends with a nonce new on every page, so one signed text backs one
+   pledge. The portal checks the key and the signature before it writes the pledge, as it does for
+   ballots (section 2.9), and a withdrawal is a ledger entry of its own beside it.
+
+   **Why not OC Pledge.** OrangeCheck's pledge protocol was weighed for these pledges and not used.
+   A pledge there names a bond and must resolve by one of a fixed set of mechanisms, such as a
+   chain state, a counterparty's signed outcome or a published hash; a broken pledge, and one
+   abandoned before it resolves, is recorded as broken against the swearer's address in a public
+   ledger, with no honorable exit [@ocpledge2026spec]. Its rationale leaves commitments whose truth
+   rests on the swearer's word, private commitments among them, to other venues [@ocpledge2026why].
+   The founding circle's pledges differ on every count: they bind no one, can be withdrawn at any
+   time, are kept private, and state an intention no public record can settle. The legal track keeps
+   them so until counsel approves an offering (legal track, sections 3.8 and 7.3).
 4. **A signet contract lab.** Members generate signet keys on their own devices, build the escrow,
    treasury and inheritance descriptors from this file, fund them from a faucet, spend through every
    path, and watch timelocks expire on short test values. This also tests real signers, which
