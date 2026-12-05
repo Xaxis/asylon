@@ -6,7 +6,7 @@ Deploy to Vercel with live proof, and check every page in a real browser.
 
 ## Sub-features
 
-- deploy: uploads the committed tree at HEAD (git archive, never the working tree) to the Vercel project `asylon` (team xaxis-projects), sets production settings once from `.env`, then proves a production domain serves this commit: headers, build marker, the visit counter on `/` with a CSP that lets it load and report (it fails if `OVERLOOK_SITE` is not set in Vercel's production environment) and none on `/signin`, assets, 404, `/signin`, `/api/health`, and shots of every page.
+- deploy: uploads the committed tree at HEAD (git archive, never the working tree) to the Vercel project `asylon` (team xaxis-projects), sets production settings once from `.env`, then proves a production domain serves this commit: headers, build marker, the visit counter on `/` with a CSP that lets it load and report (it fails if `OVERLOOK_SITE` is not set in Vercel's production environment) and none on `/signin`, assets, 404, `/signin`, `/api/health` and the ledger's signer on each reachable domain, and shots of every page on one of them (the custom domain when reachable, else the vercel.app one): every domain serves the same deployment, and a second pass took about 40 minutes more on a busy box for nothing new.
 - deploy --check [SHA]: only the live proof.
 - shots: every page in the sitemap (or `--only`) at desktop and 390 px, light and dark; axe violations, sideways scroll and gutters; JSON summary on stdout.
 

@@ -27,7 +27,9 @@
 #   - a missing page is a 404, /signin answers 200 with Cross-Origin-Opener-Policy
 #     same-origin-allow-popups (orangecheck's sign-in window), and /api/health reaches the database;
 #   - every page is shot at desktop and phone width, light and dark, none scrolls sideways and axe
-#     finds nothing serious (tools/site/shots.ts).
+#     finds nothing serious (tools/site/shots.ts). Every domain serves the same deployment, so this
+#     runs on one: the custom domain when it is reachable, else the vercel.app one. The checks above
+#     run on each.
 # The portal's end-to-end test (tools/site/portal.ts) runs against a local server only: it reads
 # sign-in codes from MAIL_DIR and never from a real inbox.
 # A custom domain whose DNS does not point at Vercel yet is skipped with the records it needs; the
@@ -220,6 +222,14 @@ for domain in "${domains[@]}"; do
 done
 [[ -n "${live[0]:-}" ]] || fail "no production domain is reachable yet"
 
+# The one domain whose pages are all shot: the first custom domain reachable, else the first.
+shot_domain="${live[0]}"
+for domain in "${live[@]}"; do
+  if [[ "$domain" != *.vercel.app ]]; then
+    shot_domain="$domain"
+    break
+  fi
+done
 shots="${TMPDIR:-/tmp}/asylon-site-$sha"
 mkdir -p "$shots"
 find "${TMPDIR:-/tmp}" -maxdepth 1 -type d -name 'asylon-site-*' ! -path "$shots" -mmin +1440 \
@@ -304,6 +314,10 @@ for domain in "${live[@]}"; do
   echo "  ok  $url/ledger names the ledger's signing address $signer"
   checks=$((checks + 1))
 
+  if [[ "$domain" != "$shot_domain" ]]; then
+    echo "  ok  $url serves the same deployment as https://$shot_domain, whose every page is shot"
+    continue
+  fi
   name="${domain//./-}"
   # Its problems go straight to stderr as each is found, so a run cut short still shows them.
   if ! "${heavy[@]}" node "$tools/shots.ts" --url "$url" --out "$shots/$name" >"$work/shots.log"; then
