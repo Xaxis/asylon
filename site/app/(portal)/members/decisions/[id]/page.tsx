@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import styles from "@/components/Consent.module.css";
 import { Chain, ProposalText, RoundCounts } from "@/components/ConsentParts";
 import { Crumbs } from "@/components/Crumbs";
@@ -31,6 +32,7 @@ import {
   tallyOf,
 } from "@/server/consent";
 import { getMember } from "@/server/members";
+import { sendNoticesQuietly } from "@/server/notices";
 import { answerAction, withdrawAction } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -60,6 +62,7 @@ export default async function Proposal({ params }: { params: Promise<{ id: strin
   const n = await number(params);
   if (!n) notFound();
   await closeDueConsent("request");
+  after(sendNoticesQuietly);
   const r = await consentRound(n);
   if (!r) notFound();
   const [member, counts, mine, roll, chain, opener] = await Promise.all([

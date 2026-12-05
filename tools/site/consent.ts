@@ -11,7 +11,8 @@
 // reason, the circle sees names and reasons but a vote shows only counts, the public pages never
 // name anyone, each answer's receipt rebuilds the hash on the ledger, and a member who deletes their
 // account leaves the decisions as they were. A round's closing is fixed when it opens, days ahead,
-// so the run moves it into the past in this local database to stand in for the wait.
+// so the run moves it into the past in this local database to stand in for the wait. Each roll is
+// told by email when its round opens and reminded near the close, read here from MAIL_DIR.
 import { mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
@@ -76,6 +77,23 @@ function latestCode(email: string, after: number): string {
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
   }
   throw new Error(`No sign-in mail for ${email}`);
+}
+
+/** Every mail in MAIL_DIR to `email` whose subject matches. */
+function mailsTo(email: string, subject: RegExp): string[] {
+  return readdirSync(MAIL_DIR as string)
+    .filter((f) => f.endsWith(`-${email}.txt`))
+    .map((f) => readFileSync(join(MAIL_DIR as string, f), "utf8"))
+    .filter((m) => subject.test(/^Subject: (.*)$/m.exec(m)?.[1] ?? ""));
+}
+
+/** Waits up to a minute for `ready`: notices go out after the response that set them off. */
+async function until(ready: () => boolean, what: string) {
+  for (let i = 0; i < 240; i++) {
+    if (ready()) return;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error(`FAILED: ${what} (waited a minute)`);
 }
 
 interface Who {
@@ -152,6 +170,19 @@ async function pastClosing(id: number) {
   }
 }
 
+/** Brings the round's closing to an hour from now, inside the reminders' window. */
+async function closeSoon(id: number) {
+  await db.query("alter table asylon.consent_rounds disable trigger consent_rounds_frozen");
+  try {
+    await db.query(
+      "update asylon.consent_rounds set closes_at = now() + interval '1 hour' where id = $1 and closed_at is null",
+      [id],
+    );
+  } finally {
+    await db.query("alter table asylon.consent_rounds enable trigger consent_rounds_frozen");
+  }
+}
+
 /** Opens a proposal from the form on /members/decisions (or a revision's form); returns its number. */
 async function propose(
   who: Who,
@@ -221,12 +252,13 @@ async function look(ctx: BrowserContext, path: string, label: string) {
 
 await db.connect();
 const roundsBefore = await count("select 1 from asylon.consent_rounds");
+const votesBefore = await count("select 1 from asylon.vote_rounds");
 const circleBefore = await count(
   "select 1 from asylon.members where stage in ('founding', 'resident')",
 );
-if (roundsBefore || circleBefore) {
+if (roundsBefore || votesBefore || circleBefore) {
   console.error(
-    `the database has ${roundsBefore} proposal(s) and ${circleBefore} member(s) on a roll stage: use a fresh one.`,
+    `the database has ${roundsBefore} proposal(s), ${votesBefore} round(s) of the vote and ${circleBefore} member(s) on a roll stage: use a fresh one.`,
   );
   process.exit(2);
 }
@@ -383,6 +415,27 @@ try {
     ])) === 1,
     "an audit row records Ada opening it",
   );
+  // The roll is told by email once the response has gone; no one else is.
+  const opening = /^Proposal 1 is open for your answer$/;
+  await until(
+    () => [ada, bo, cy, di].every((w) => mailsTo(w.email, opening).length === 1),
+    "a notice to each of the four on the roll",
+  );
+  const notice = mailsTo(di.email, opening)[0] ?? "";
+  check(
+    [ed, founder].every((w) => mailsTo(w.email, opening).length === 0) &&
+      notice.includes(`${ORIGIN}/members/decisions/1`) &&
+      notice.includes("Silence is not consent") &&
+      !notice.includes("Adopt the charter") &&
+      !notice.includes("binds every member"),
+    "each of the four on the roll gets one notice with the link and the rule and none of the proposal's words; the candidate and the founder get none",
+  );
+  check(
+    (await count(
+      "select 1 from asylon.consent_electors where round_id = 1 and told_at is not null",
+    )) === 4,
+    "the roll records each member as told",
+  );
 
   // Answers: only the roll, an objection with a reason, a changed answer.
   await ed.page.goto(`/members/decisions/${p1}`);
@@ -506,6 +559,26 @@ try {
     "the public page of an open proposal says only that it is open, not its words",
   );
   await look(ada.ctx, `/members/decisions/${p1}`, "consent-open");
+
+  // A day after their notice and within two days of the close, whoever has not answered is
+  // reminded, once.
+  await db.query(
+    "update asylon.consent_electors set told_at = now() - interval '2 days' where round_id = $1",
+    [p1],
+  );
+  await closeSoon(p1);
+  await asMember(ada, "/members/decisions");
+  const reminder = /^Proposal 1 closes /;
+  await until(() => mailsTo(di.email, reminder).length === 1, "a reminder to Di");
+  await asMember(bo, "/members/decisions");
+  await new Promise((r) => setTimeout(r, 3000));
+  check(
+    mailsTo(di.email, reminder).length === 1 &&
+      (mailsTo(di.email, reminder)[0] ?? "").includes("you have not answered yet") &&
+      [ada, bo, cy, ed, founder].every((w) => mailsTo(w.email, reminder).length === 0) &&
+      [ada, bo, cy, di].every((w) => mailsTo(w.email, opening).length === 1),
+    "only Di, who has not answered, is reminded, and once; after many page visits no one was told twice",
+  );
 
   // The close: several requests at once count it once.
   await pastClosing(p1);
@@ -788,6 +861,44 @@ try {
     "two consents of a roll of four, with no objection, is too few for an amendment: 75 percent is three",
   );
 
+  // A round of the vote on the location tells its roll the same way (made here in the database;
+  // tools/site/vote.ts drives the vote itself).
+  await db.query(
+    "insert into asylon.vote_rounds (id, shortlist, opens_at, closes_at, opened_by) values (1, $1, now() - interval '1 minute', now() + interval '1 hour', $2)",
+    [JSON.stringify(["a", "b", "c"]), founder.id],
+  );
+  await db.query(
+    "insert into asylon.vote_electors (round_id, member_id, stage) values (1, $1, 'founding'), (1, $2, 'candidate')",
+    [ada.id, ed.id],
+  );
+  await asMember(cy, "/members/decisions");
+  const voteOpen = /^Round 1 of the vote on the location is open$/;
+  await until(
+    () => [ada, ed].every((w) => mailsTo(w.email, voteOpen).length === 1),
+    "the vote's notices",
+  );
+  check(
+    [bo, cy, di, founder].every((w) => mailsTo(w.email, voteOpen).length === 0) &&
+      (mailsTo(ed.email, voteOpen)[0] ?? "").includes(`${ORIGIN}/members/vote`),
+    "a round of the vote tells its roll, the candidate included, with a link to the ballot, and no one else",
+  );
+  await db.query(
+    "insert into asylon.vote_ballots (round_id, member_id, ranking, salt, ballot_sha256, ledger_seq) values (1, $1, $2, $3, $3, 0)",
+    [ada.id, JSON.stringify([["a"]]), "0".repeat(64)],
+  );
+  await db.query(
+    "update asylon.vote_electors set told_at = now() - interval '2 days' where round_id = 1",
+  );
+  await asMember(cy, "/members/decisions");
+  const voteRemind = /^Round 1 of the vote on the location closes /;
+  await until(() => mailsTo(ed.email, voteRemind).length === 1, "a reminder to Ed");
+  check(
+    mailsTo(ada.email, voteRemind).length === 0 &&
+      (mailsTo(ed.email, voteRemind)[0] ?? "").includes("you have not voted yet"),
+    "a day on, only the member who has not voted is reminded",
+  );
+  await db.query("delete from asylon.vote_rounds where id = 1");
+
   await look(ada.ctx, "/members/decisions", "consent-list");
   await look(
     await withoutHotReload(await browser.newContext({ baseURL: ORIGIN })),
@@ -840,6 +951,7 @@ try {
   // entries not yet sealed, the audit rows, and the test members. The run starts only on a database
   // with no proposal, so every proposal is its own.
   const gone = await db.query("delete from asylon.consent_rounds");
+  await db.query("delete from asylon.vote_rounds");
   const entries = await db.query(
     "delete from asylon.ledger_entries where seq > $1 and batch_id is null and kind in ('consent', 'response')",
     [startSeq],

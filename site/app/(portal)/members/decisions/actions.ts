@@ -2,10 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { type ActionState, done, failed } from "@/lib/action";
 import { parseProposal, parseResponse } from "@/lib/consent";
 import { requireViewer } from "@/server/auth/viewer";
 import { answerRound, consentRound, openConsentRound, withdrawRound } from "@/server/consent";
+import { sendNoticesQuietly } from "@/server/notices";
 
 const roundId = (form: FormData) => {
   const id = Number(form.get("round"));
@@ -23,6 +25,8 @@ export async function openProposalAction(_prev: ActionState, form: FormData): Pr
   if (!parsed.ok) return failed(parsed.message);
   const out = await openConsentRound(viewer, parsed.proposal);
   if (!out.ok || !out.id) return failed(out.message);
+  // The roll hears of it by email once the response has gone (server/notices.ts).
+  after(sendNoticesQuietly);
   redirect(`/members/decisions/${out.id}`);
 }
 

@@ -1,8 +1,10 @@
 "use server";
 
+import { after } from "next/server";
 import { type ActionState, done, failed, firstIssue } from "@/lib/action";
 import { roundDates, shortlistWarning } from "@/lib/vote";
 import { requireAdmin } from "@/server/auth/viewer";
+import { sendNoticesQuietly } from "@/server/notices";
 import { ballotRegions, openRound } from "@/server/vote";
 
 /**
@@ -24,6 +26,9 @@ export async function openRoundAction(_prev: ActionState, form: FormData): Promi
     closes: dates.data.closes,
   });
   if (!r.ok) return failed(r.message);
+  // A round open now tells its roll by email after the response; one set to open later, on a run
+  // after it opens (server/notices.ts).
+  after(sendNoticesQuietly);
   const warn = shortlistWarning(shortlist, ballotRegions().countryOf);
   return done(warn ? `${r.message} ${warn}` : r.message);
 }

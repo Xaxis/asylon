@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { after } from "next/server";
 import styles from "@/components/Consent.module.css";
 import { ActionForm } from "@/components/portal/ActionForm";
 import {
@@ -16,6 +17,7 @@ import { listText } from "@/lib/text";
 import { requireViewer } from "@/server/auth/viewer";
 import { chainAround, closeDueConsent, consentRound, consentRounds } from "@/server/consent";
 import { getMember } from "@/server/members";
+import { sendNoticesQuietly } from "@/server/notices";
 import { openProposalAction } from "./actions";
 
 export const metadata: Metadata = { title: "Decisions" };
@@ -34,6 +36,7 @@ export default async function Decisions({
 }) {
   const viewer = await requireViewer();
   await closeDueConsent("request");
+  after(sendNoticesQuietly);
   const [member, all, q] = await Promise.all([
     getMember(viewer.memberId),
     consentRounds(),

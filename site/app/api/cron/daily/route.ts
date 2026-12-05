@@ -6,6 +6,7 @@ import { closeDueConsent } from "@/server/consent";
 import { env } from "@/server/env";
 import { beat, heartbeatUrl } from "@/server/heartbeat";
 import { sealBatch, stampBatch, stampLedger, upgradeBatches } from "@/server/ledger";
+import { sendNotices } from "@/server/notices";
 import { dailyOc } from "@/server/oc/site";
 import { closeDue } from "@/server/vote";
 
@@ -21,8 +22,8 @@ function authorized(req: Request): boolean {
 /**
  * Once a day (vercel.json): finish yesterday's proofs, seal today's entries into a batch and stamp
  * its root, sign it as an OC Stamp with the ledger key (and upgrade earlier stamps), sweep expired sign-in state, and catch up on orangecheck (identities for members still
- * without one, deletions for erased members), and count any round of the founding circle's vote
- * past its closing time. Each step runs even if another fails. Only when every
+ * without one, deletions for erased members), count any round of the founding circle's vote
+ * or proposal past its closing time, and email rolls their notices. Each step runs even if another fails. Only when every
  * step worked does production ping Overlook's heartbeat, after the response, so a run that fails
  * or never happens shows there as a missed beat.
  */
@@ -69,6 +70,13 @@ export async function GET(req: Request) {
   const decisions = await closeDueConsent("cron");
   out.decisions_closed = decisions.closed;
   if (decisions.failed.length) out.decision_error = `not counted: ${decisions.failed.join(", ")}`;
+  // Tell rolls of rounds open since the last run, and remind whoever has not answered near a close.
+  // A mail that fails is counted and tried again next run; only a database error fails the job.
+  try {
+    out.notices = await sendNotices();
+  } catch (e) {
+    out.notice_error = (e as Error).message;
+  }
   await audit({ actor: "cron", action: "cron.daily", detail: out });
   const failed = Object.keys(out).some((k) => k.endsWith("_error"));
   if (!failed) after(() => beat(heartbeatUrl(process.env)));

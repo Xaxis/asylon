@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { after } from "next/server";
 import { CitedText, Cites } from "@/components/Cites";
 import { RankingExplorer } from "@/components/RankingExplorer";
 import { SourceList } from "@/components/SourceList";
@@ -24,6 +25,7 @@ import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { env } from "@/server/env";
 import { getMember } from "@/server/members";
+import { sendNoticesQuietly } from "@/server/notices";
 import { closeDue, currentRound, myPart, rounds, turnout } from "@/server/vote";
 import { castBallotAction } from "./actions";
 import { BallotForm } from "./BallotForm";
@@ -82,6 +84,7 @@ function Summary({ r }: { r: SiteRegion }) {
 export default async function Vote() {
   const viewer = await requireViewer();
   await closeDue("request");
+  after(sendNoticesQuietly);
   const [member, current, all] = await Promise.all([
     getMember(viewer.memberId),
     currentRound(),

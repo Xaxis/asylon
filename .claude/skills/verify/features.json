@@ -287,7 +287,8 @@
       "reach": "node tools/site/consent.ts (local DATABASE_URL only; see members.md)",
       "area": "members",
       "tests": [
-        "site/test/consent.test.ts"
+        "site/test/consent.test.ts",
+        "site/test/notices.test.ts"
       ]
     },
     {
@@ -417,7 +418,8 @@
       "reach": "node tools/site/vote.ts (local DATABASE_URL only; see members.md)",
       "area": "members",
       "tests": [
-        "site/test/consent.test.ts"
+        "site/test/consent.test.ts",
+        "site/test/notices.test.ts"
       ]
     },
     {
@@ -500,7 +502,8 @@
       "area": "decisions",
       "tests": [
         "site/test/decisions.test.ts",
-        "site/test/crumbs.test.ts"
+        "site/test/crumbs.test.ts",
+        "site/test/notices.test.ts"
       ]
     },
     {
@@ -593,7 +596,8 @@
       "reach": "http://localhost:4610/members",
       "area": "members",
       "tests": [
-        "site/test/crumbs.test.ts"
+        "site/test/crumbs.test.ts",
+        "site/test/notices.test.ts"
       ]
     },
     {
@@ -747,7 +751,8 @@
       "reach": "http://localhost:4610/members/decisions",
       "area": "members",
       "tests": [
-        "site/test/crumbs.test.ts"
+        "site/test/crumbs.test.ts",
+        "site/test/notices.test.ts"
       ]
     },
     {
@@ -757,7 +762,8 @@
       "reach": "http://localhost:4610/members/decisions/[id]",
       "area": "members",
       "tests": [
-        "site/test/crumbs.test.ts"
+        "site/test/crumbs.test.ts",
+        "site/test/notices.test.ts"
       ]
     },
     {
@@ -848,7 +854,9 @@
       "entry": "site/app/(portal)/members/vote/page.tsx",
       "reach": "http://localhost:4610/members/vote",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/notices.test.ts"
+      ]
     },
     {
       "id": "page:/members/welcome",
