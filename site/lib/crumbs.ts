@@ -127,6 +127,12 @@ export const trails = {
     here: `Proposal ${n}`,
   }),
 
+  /** /members/parcels/<id>: a farm the circle has shortlisted, and what its checks found. */
+  memberParcel: (name: string): Trail => ({
+    up: [MEMBERS, portal(MEMBERS_NAV, "/members/parcels")],
+    here: name,
+  }),
+
   /** /members/agreements/<id>: the document a member reads and signs. */
   agreement: (d: { title: string }): Trail => ({
     up: [MEMBERS, portal(MEMBERS_NAV, "/members/agreements")],

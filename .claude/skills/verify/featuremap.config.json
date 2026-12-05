@@ -19,6 +19,7 @@
     { "kind": "cli", "label": "orangecheck-e2e", "entry": "tools/site/orangecheck.ts", "reach": "node --env-file=.env tools/site/orangecheck.ts (local DATABASE_URL, server on the test stack)", "area": "members" },
     { "kind": "cli", "label": "vote-e2e", "entry": "tools/site/vote.ts", "reach": "node tools/site/vote.ts (local DATABASE_URL only; see members.md)", "area": "members" },
     { "kind": "cli", "label": "consent-e2e", "entry": "tools/site/consent.ts", "reach": "node tools/site/consent.ts (local DATABASE_URL only; see members.md)", "area": "members" },
+    { "kind": "cli", "label": "parcels-e2e", "entry": "tools/site/parcels.ts", "reach": "node tools/site/parcels.ts (local DATABASE_URL only; see members.md)", "area": "members" },
     { "kind": "cli", "label": "oc-backfill", "entry": "site/scripts/oc-backfill.ts", "reach": "pnpm --filter @asylon/site oc-backfill [-- --send]", "area": "members" }
   ],
   "ignore": ["data/raw/**"],

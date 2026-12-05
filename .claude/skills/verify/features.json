@@ -364,6 +364,14 @@
       ]
     },
     {
+      "id": "cli:parcels-e2e",
+      "kind": "cli",
+      "entry": "tools/site/parcels.ts",
+      "reach": "node tools/site/parcels.ts (local DATABASE_URL only; see members.md)",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "cli:pnpm data",
       "kind": "cli",
       "entry": "scripts/build-data.ts",
@@ -781,6 +789,22 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/keys/page.tsx",
       "reach": "http://localhost:4610/members/keys",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/parcels",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/parcels/page.tsx",
+      "reach": "http://localhost:4610/members/parcels",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/parcels/[id]",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/parcels/[id]/page.tsx",
+      "reach": "http://localhost:4610/members/parcels/[id]",
       "area": "members",
       "tests": []
     },

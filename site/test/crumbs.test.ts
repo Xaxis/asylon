@@ -75,6 +75,11 @@ test("the pages under Location, Roadmap, Treasury and the ledger", () => {
   assert.deepEqual(leads(trails.decision(4)), ["/ledger", "/ledger/decisions"]);
   assert.equal(reads(trails.memberDecision(4)), "Members / Decisions / Proposal 4");
   assert.deepEqual(leads(trails.memberDecision(4)), ["/members", "/members/decisions"]);
+  assert.equal(
+    reads(trails.memberParcel("98.3 ha, Carapé")),
+    "Members / Parcels / 98.3 ha, Carapé",
+  );
+  assert.deepEqual(leads(trails.memberParcel("x")), ["/members", "/members/parcels"]);
 });
 
 test("a charter document: Charter, then its title without the draft", () => {
