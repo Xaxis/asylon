@@ -134,6 +134,13 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
                 </tbody>
               </table>
             </TableScroll>
+            {c.mitigations.some((m) => /portal reminders/i.test(m)) ? (
+              <p data-reminders-link="">
+                Members can <Link href="/members/reminders">set refresh reminders</Link> in the
+                portal: it emails them before a lock opens, knowing only the lock&apos;s length and
+                the day the coins last moved, never the wallet.
+              </p>
+            ) : null}
           </div>
 
           <div className="prose">
