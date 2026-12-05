@@ -212,6 +212,38 @@ export function ranksOf(ballot: Ballot): Record<string, number> {
   return out;
 }
 
+/**
+ * The text a member signs to cast a ballot with one of their proven Bitcoin keys as well (charter
+ * section 14: a record signed with a registered key is their signature). Its first line says what it
+ * is, the round and the site, so it can never pass for another text a wallet signs (an OC Attest
+ * attestation, a sign-in challenge, an agreement). Then every region on the ballot in the member's
+ * order with its id, and the ballot's own salt,
+ * so the text alone rebuilds the fingerprint the ledger holds (server/vote.ts ballotHash), and
+ * nobody who holds the signature but not the salt can test guesses at the ranking against it. The
+ * form shows it as the member ranks, and the server builds it again from what it receives.
+ */
+export function ballotStatement(b: {
+  origin: string;
+  round: number;
+  shortlist: readonly string[];
+  /** The ballot as normalBallot gives it. */
+  ballot: readonly (readonly string[])[];
+  names: Readonly<Record<string, string>>;
+  salt: string;
+}): string {
+  const line = (id: string) => `${b.names[id] ?? id} [${id}]`;
+  const ranked = new Set(b.ballot.flat());
+  return [
+    `Asylon ballot: round ${b.round} at ${b.origin}`,
+    ...b.ballot.flatMap((g, i) => g.map((id) => `${i + 1}. ${line(id)}`)),
+    ...b.shortlist.filter((id) => !ranked.has(id)).map((id) => `Tied last: ${line(id)}`),
+    `Salt: ${b.salt}`,
+  ].join("\n");
+}
+
+/** A ballot's salt: 32 random bytes as lowercase hex, as asylon.vote_ballots holds it. */
+export const isBallotSalt = (s: string) => /^[0-9a-f]{64}$/.test(s);
+
 /** A round binds when more than half the members on its roll cast a ballot. */
 export const binds = (turnout: number, roll: number) => roll > 0 && turnout * 2 > roll;
 

@@ -13,26 +13,32 @@
  * changed (a trigger in 0011). A binding result is written as the location.pin setting in the same
  * transaction, through writeSetting (site/server/settings.ts), credited to the founding circle.
  *
- * A seam for signing ballots with a Bitcoin key later (orangecheck's Vote): `castBallot` takes the
- * ballot already parsed, and the record it puts on the ledger is a fingerprint of the ballot alone.
- * A signed ballot would add the signature over that fingerprint beside it, checked before the
- * write, with no change to the count or to what is published.
+ * A member may also sign a ballot with one of their proven Bitcoin keys (migration 0015): the text
+ * is lib/vote.ts ballotStatement, which holds the ranking and the salt, and castBallot builds it
+ * again and checks the signature and the key inside the same transaction as the write. The count
+ * and what is published do not change: a signature is the member's own evidence, kept with the
+ * ballot and in their ledger record. orangecheck's Vote protocol is not used here: it weighs by
+ * Bitcoin held and has no roll by design, while the charter gives each member one equal ballot.
  */
 import "server-only";
 import { randomBytes } from "node:crypto";
 import { type Ballot, normalBallot } from "@asylon/model";
 import { canonical } from "@asylon/model/canonical";
+import { verifySignature } from "@orangecheck/bip322";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { siteData } from "@/lib/location";
 import { type Pin, parseValue } from "@/lib/settings";
+import { signatureFormat, VERIFIER } from "@/lib/signature";
 import {
+  ballotStatement,
   type CastBallot,
   CIRCLE,
   checkShortlist,
   checkWindow,
   countRound,
   eligibleRegions,
+  isBallotSalt,
   NO_BALLOT_STAGES,
   pinReason,
   type RoundResult,
@@ -42,6 +48,7 @@ import { audit } from "./audit";
 import type { Viewer } from "./auth/viewer";
 import { sha256 } from "./crypto";
 import { pg } from "./db";
+import { env } from "./env";
 import { appendEntry } from "./ledger";
 import { settingsContext, writeSetting } from "./settings";
 
@@ -127,6 +134,8 @@ export async function myPart(
     changed_at: Date;
     changes: number;
     ledger_seq: number;
+    /** The proven key it is also signed with, if any. */
+    key_address: string | null;
   } | null;
 }> {
   const [row] = await pg()<
@@ -137,10 +146,11 @@ export async function myPart(
       changed_at: Date | null;
       changes: number | null;
       ledger_seq: number | null;
+      key_address: string | null;
     }[]
   >`
     select exists (select 1 from asylon.vote_electors where round_id = ${id} and member_id = ${memberId}) as on_roll,
-           b.ranking, b.cast_at, b.changed_at, b.changes, b.ledger_seq
+           b.ranking, b.cast_at, b.changed_at, b.changes, b.ledger_seq, b.key_address
       from (select 1) one
       left join asylon.vote_ballots b on b.round_id = ${id} and b.member_id = ${memberId}`;
   const r = row;
@@ -154,6 +164,7 @@ export async function myPart(
             changed_at: r.changed_at,
             changes: r.changes,
             ledger_seq: Number(r.ledger_seq),
+            key_address: r.key_address,
           }
         : null,
   };
@@ -248,18 +259,31 @@ export async function openRound(
   }
 }
 
+/** A ballot's signature by one of the member's proven keys, as the form sends it. */
+export interface BallotKey {
+  address: string;
+  signature: string;
+  /** The salt the signed text carries, which then becomes the ballot's own. */
+  salt: string;
+}
+
 /**
  * Casts or changes the member's ballot in the round now open: a new salt, the ballot's hash on the
  * ledger under the member (so it is among their receipts) with no member in the record, and the
  * ballot itself, in one transaction. An alumnus may not vote; anyone else off the roll votes
  * advisorily. The ballot is parsed already (lib/vote.ts parseBallot) and is checked again against
- * the round's own shortlist here.
+ * the round's own shortlist here. With a key, the salt is the one the member signed, the text is
+ * built again here, and the ballot is written only if the address is one of the member's keys not
+ * revoked and the signature is by it over exactly that text.
  */
 export async function castBallot(
   by: Pick<Viewer, "memberId">,
   id: number,
   ranking: Ballot,
+  key?: BallotKey,
 ): Promise<Outcome & { seq?: number }> {
+  if (key && !isBallotSalt(key.salt))
+    return { ok: false, message: "This ballot page is out of date. Reload it and sign again." };
   try {
     return await pg().begin(async (tx) => {
       const [r] = await tx<{ shortlist: string[]; open: boolean }[]>`
@@ -277,11 +301,40 @@ export async function castBallot(
         return { ok: false, message: "That region is not on this ballot." } as const;
       }
       if (!ballot.length) return { ok: false, message: "Rank at least one region." } as const;
+      let statement: string | null = null;
+      if (key) {
+        const [k] = await tx`
+          select 1 from asylon.keys
+           where member_id = ${by.memberId} and address = ${key.address} and revoked_at is null
+           for share`;
+        if (!k)
+          return { ok: false, message: "That address isn't one of your proven keys." } as const;
+        statement = ballotStatement({
+          origin: env().PUBLIC_ORIGIN,
+          round: id,
+          shortlist: r.shortlist,
+          ballot,
+          names: regionNames(),
+          salt: key.salt,
+        });
+        let ok = false;
+        try {
+          ok = verifySignature(key.address, statement, key.signature);
+        } catch {
+          ok = false;
+        }
+        if (!ok)
+          return {
+            ok: false,
+            message:
+              "That signature doesn't match this ballot and address. If you changed a rank after copying the text, copy it again and sign that.",
+          } as const;
+      }
       const [before] = await tx<{ changes: number }[]>`
         select changes from asylon.vote_ballots
          where round_id = ${id} and member_id = ${by.memberId} for update`;
       const change = before ? before.changes + 1 : 0;
-      const salt = randomBytes(32).toString("hex");
+      const salt = key?.salt ?? randomBytes(32).toString("hex");
       const hash = ballotHash(id, ballot, salt);
       const { seq } = await appendEntry(tx, {
         kind: "ballot",
@@ -292,22 +345,37 @@ export async function castBallot(
           round: id,
           ballot_sha256: hash,
           change,
+          // An unsigned ballot's record keeps the shape it always had.
+          ...(key && statement !== null
+            ? {
+                key_address: key.address,
+                key_signature: key.signature,
+                signature_format: signatureFormat(key.signature),
+                statement_sha256: sha256(statement),
+                verifier: VERIFIER,
+              }
+            : {}),
           at: new Date().toISOString(),
         },
       });
       await tx`
-        insert into asylon.vote_ballots (round_id, member_id, ranking, salt, ballot_sha256, ledger_seq)
-        values (${id}, ${by.memberId}, ${tx.json(ballot)}, ${salt}, ${hash}, ${seq})
+        insert into asylon.vote_ballots
+          (round_id, member_id, ranking, salt, ballot_sha256, ledger_seq, key_address, key_signature, statement)
+        values (${id}, ${by.memberId}, ${tx.json(ballot)}, ${salt}, ${hash}, ${seq},
+                ${key?.address ?? null}, ${key?.signature ?? null}, ${statement})
         on conflict (round_id, member_id) do update
           set ranking = excluded.ranking, salt = excluded.salt,
               ballot_sha256 = excluded.ballot_sha256, ledger_seq = excluded.ledger_seq,
+              key_address = excluded.key_address, key_signature = excluded.key_signature,
+              statement = excluded.statement,
               changed_at = now(), changes = asylon.vote_ballots.changes + 1`;
+      const signed = key ? ` It is signed with your key ${key.address}.` : "";
       return {
         ok: true,
         seq,
         message: before
-          ? "Your ballot is changed. The new one is the one counted, and its receipt is with your others."
-          : "Your ballot is cast. Its receipt is with your others; you can change it until the round closes.",
+          ? `Your ballot is changed. The new one is the one counted, and its receipt is with your others.${signed}`
+          : `Your ballot is cast. Its receipt is with your others; you can change it until the round closes.${signed}`,
       } as const;
     });
   } catch (e) {
@@ -318,6 +386,10 @@ export async function castBallot(
     };
   }
 }
+
+/** Each region's name by id, as the ballot and its signed text show it. */
+export const regionNames = (): Record<string, string> =>
+  Object.fromEntries(siteData().regions.map((r) => [r.id, r.name]));
 
 /**
  * Counts one round past its closing time, once: locks it, reads every ballot with its ledger leaf
@@ -494,17 +566,28 @@ export async function publicVote(): Promise<{
 /** The member's own ballots, for their export: their rankings and when, nothing of anyone else. */
 export async function myBallots(memberId: string) {
   return pg()`
-    select round_id, ranking, salt, ballot_sha256, ledger_seq, cast_at, changed_at, changes
+    select round_id, ranking, salt, ballot_sha256, ledger_seq, cast_at, changed_at, changes,
+           key_address, key_signature, statement
       from asylon.vote_ballots where member_id = ${memberId} order by round_id`;
 }
 
-/** The ballot behind one of the member's ledger entries, for its receipt; null if superseded. */
+/**
+ * The ballot behind one of the member's ledger entries, for its receipt, with the text it is signed
+ * over when a key signed it; null if superseded.
+ */
 export async function ballotForEntry(
   memberId: string,
   seq: number,
-): Promise<{ round: number; ranking: string[][]; salt: string } | null> {
-  const [b] = await pg()<{ round_id: number; ranking: string[][]; salt: string }[]>`
-    select round_id, ranking, salt from asylon.vote_ballots
+): Promise<{
+  round: number;
+  ranking: string[][];
+  salt: string;
+  statement: string | null;
+} | null> {
+  const [b] = await pg()<
+    { round_id: number; ranking: string[][]; salt: string; statement: string | null }[]
+  >`
+    select round_id, ranking, salt, statement from asylon.vote_ballots
      where member_id = ${memberId} and ledger_seq = ${seq}`;
-  return b ? { round: b.round_id, ranking: b.ranking, salt: b.salt } : null;
+  return b ? { round: b.round_id, ranking: b.ranking, salt: b.salt, statement: b.statement } : null;
 }

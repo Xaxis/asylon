@@ -20,17 +20,18 @@ import { mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { addressFromPrivateKey, signMessage, verifySignature } from "@orangecheck/bip322";
 import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
 import { canonical } from "../../model/src/canonical.ts";
 import { leafHash } from "../../model/src/merkle.ts";
-import { countRound, pinReason } from "../../site/lib/vote.ts";
+import { countRound, eligibleRegions, pinReason, SHORTLIST } from "../../site/lib/vote.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS, hydrated, withoutHotReload } from "../lib/chromium.ts";
 import { clearTestLimits } from "../lib/limits.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const pg = createRequire(join(ROOT, "site/package.json"))("pg") as typeof import("pg");
-const { createHash } = await import("node:crypto");
+const { createHash, randomBytes } = await import("node:crypto");
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 
 const ORIGIN = process.env.ORIGIN ?? "http://localhost:4647";
@@ -332,9 +333,13 @@ try {
   const chosen = await openForm
     .locator('input[name="shortlist"]:checked')
     .evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
+  // Three countries when the regions passing the floors span three; fewer only when they do not
+  // (two on 2026-12-05: Uruguay and the United States), which the form warns of and never refuses.
+  const passing = new Set(eligibleRegions(sites.regions as never).map((r) => r.country)).size;
   check(
-    chosen.length >= 6 && new Set(chosen.map(countryOf)).size >= 3,
-    `the default shortlist is ${chosen.length} regions in ${new Set(chosen.map(countryOf)).size} countries`,
+    chosen.length >= SHORTLIST.default &&
+      new Set(chosen.map(countryOf)).size === Math.min(SHORTLIST.countries, passing),
+    `the default shortlist is ${chosen.length} regions in ${new Set(chosen.map(countryOf)).size} countries, of ${passing} with a region passing the floors`,
   );
   check(
     sites.regions.filter((r) => !offered.includes(r.id)).length > 0 &&
@@ -612,7 +617,145 @@ try {
   );
 
   const c2 = await cast(v2, { [s2]: 1, [s4]: 1, [s0]: 2 }, chosen, "Cast my ballot");
-  const c3 = await cast(v3, { [s3]: 1 }, chosen, "Cast my ballot");
+  // The resident signs theirs with a proven key (written here directly; portal.ts proves keys): the
+  // text follows the ranks, a signature over other ranks and an address not theirs are refused with
+  // nothing cast, and the signed ballot keeps its text and signature, with the same ranking as ever.
+  const voteKey = randomBytes(32);
+  const voteAddress = addressFromPrivateKey(voteKey, "p2wpkh");
+  await db.query(
+    `insert into asylon.keys (id, member_id, address, network, label, challenge, signature)
+     values ($1, $2, $3, 'mainnet', 'vote drive', 'vote drive', 'vote drive')`,
+    [`k_vote_${randomBytes(6).toString("hex")}`, v3.id, voteAddress],
+  );
+  const v3Ballots = async () =>
+    (
+      await one<{ n: number }>(
+        "select count(*)::int as n from asylon.vote_ballots where round_id = 2 and member_id = $1",
+        [v3.id],
+      )
+    ).n;
+  await v3.page.goto("/members/vote");
+  const f3 = ballotForm(v3);
+  await hydrated(f3.locator("select").first());
+  for (const id of chosen)
+    await f3.locator(`select[name="rank:${id}"]`).selectOption(id === s3 ? "1" : "");
+  await f3.locator("summary", { hasText: "Also sign it with a Bitcoin key" }).click();
+  const shown3 = async () => (await f3.locator("pre.statement").textContent()) ?? "";
+  const text3 = await shown3();
+  check(
+    text3.startsWith(`Asylon ballot: round 2 at ${ORIGIN}\n`) &&
+      text3.includes(`\n1. ${name(s3)} [${s3}]\n`) &&
+      chosen
+        .filter((id) => id !== s3)
+        .every((id) => text3.includes(`\nTied last: ${name(id)} [${id}]\n`)) &&
+      /\nSalt: [0-9a-f]{64}$/.test(text3),
+    "the text to sign says what it is first, then follows the ranks: the region ranked, the rest tied last, and a salt",
+  );
+  const sig3 = signMessage(voteAddress, text3, voteKey);
+  await f3.locator(`select[name="rank:${s0}"]`).selectOption("2");
+  check((await shown3()) !== text3, "changing a rank changes the text");
+  await f3.locator('select[name="key_address"]').selectOption(voteAddress);
+  await f3.locator('textarea[name="key_signature"]').fill(sig3);
+  const wrong3 = await send(f3, "Cast my ballot, signed");
+  check(
+    wrong3.startsWith("That signature doesn't match this ballot and address.") &&
+      (await v3Ballots()) === 0,
+    `a signature over other ranks is refused and nothing is cast: "${wrong3}"`,
+  );
+  await f3.locator(`select[name="rank:${s0}"]`).selectOption("");
+  const strangerKey = randomBytes(32);
+  const stranger = addressFromPrivateKey(strangerKey, "p2wpkh");
+  await f3.locator('select[name="key_address"]').evaluate((el, a) => {
+    const o = document.createElement("option");
+    o.value = a;
+    o.textContent = a;
+    el.appendChild(o);
+  }, stranger);
+  await f3.locator('select[name="key_address"]').selectOption(stranger);
+  await f3
+    .locator('textarea[name="key_signature"]')
+    .fill(signMessage(stranger, text3, strangerKey));
+  const notTheirs = await send(f3, "Cast my ballot, signed");
+  check(
+    notTheirs === "That address isn't one of your proven keys." && (await v3Ballots()) === 0,
+    `an address that is not one of the member's keys is refused, even with its own signature: "${notTheirs}"`,
+  );
+  await f3.locator('select[name="key_address"]').selectOption(voteAddress);
+  await f3.locator('textarea[name="key_signature"]').fill(sig3);
+  check((await shown3()) === text3, "the ranks set back give back the same text, salt and all");
+  const c3 = await send(f3, "Cast my ballot, signed");
+  check(
+    c3.startsWith("Your ballot is cast.") &&
+      c3.endsWith(`It is signed with your key ${voteAddress}.`),
+    `the resident casts a signed ballot: "${c3}"`,
+  );
+  const b3 = await one<{
+    ranking: string[][];
+    salt: string;
+    ballot_sha256: string;
+    ledger_seq: number;
+    key_address: string | null;
+    key_signature: string | null;
+    statement: string | null;
+  }>(
+    `select ranking, salt, ballot_sha256, ledger_seq::int, key_address, key_signature, statement
+       from asylon.vote_ballots where round_id = 2 and member_id = $1`,
+    [v3.id],
+  );
+  check(
+    JSON.stringify(b3.ranking) === JSON.stringify([[s3]]) &&
+      b3.key_address === voteAddress &&
+      b3.key_signature === sig3 &&
+      b3.statement === text3 &&
+      text3.endsWith(`\nSalt: ${b3.salt}`) &&
+      sha256(canonical({ ranking: b3.ranking, round: 2, salt: b3.salt })) === b3.ballot_sha256,
+    "the signed ballot is stored with its key, signature and text, and the text's salt is the ballot's own",
+  );
+  const e3 = await one<{ record: Record<string, unknown> }>(
+    "select record from asylon.ledger_entries where seq = $1",
+    [b3.ledger_seq],
+  );
+  check(
+    JSON.stringify(Object.keys(e3.record).sort()) ===
+      JSON.stringify([
+        "at",
+        "ballot_sha256",
+        "change",
+        "key_address",
+        "key_signature",
+        "round",
+        "signature_format",
+        "statement_sha256",
+        "type",
+        "verifier",
+      ]) &&
+      e3.record.key_address === voteAddress &&
+      e3.record.key_signature === sig3 &&
+      e3.record.statement_sha256 === sha256(text3) &&
+      /^@orangecheck\/bip322 \d+\.\d+\.\d+$/.test(String(e3.record.verifier)) &&
+      !JSON.stringify(e3.record).includes(v3.id) &&
+      !JSON.stringify(e3.record).includes(s3) &&
+      !JSON.stringify(e3.record).includes(b3.salt),
+    "its ledger record adds the key, the signature and the text's hash, and still holds no member, ranking or salt",
+  );
+  const r3 = JSON.parse((await asMember(v3, `/members/receipts/${b3.ledger_seq}`)).body) as {
+    record: Record<string, unknown>;
+    ballot: { statement: string | null };
+    how_to_check_the_ballot: string;
+  };
+  check(
+    r3.ballot.statement === text3 &&
+      verifySignature(voteAddress, String(r3.ballot.statement), String(r3.record.key_signature)) &&
+      r3.how_to_check_the_ballot.includes("BIP-322"),
+    "the receipt carries the signed text, and its signature checks with a BIP-322 verifier",
+  );
+  await v3.page.goto("/members/vote");
+  check(
+    (await v3.page.locator(`[data-signed-with="${voteAddress}"]`).count()) === 1,
+    "the member's own page says the ballot is also signed with their key",
+  );
+  // The key part, opened (look opens every details), with the text for the ballot as cast.
+  await look(v3.ctx, "/members/vote", "vote-ballot-key");
   const c5 = await cast(v5, { [s0]: 1 }, chosen, "Cast my ballot");
   const c4b = await cast(v4, { [s1]: 1, [s0]: 2 }, chosen, "Cast my ballot");
   check(
@@ -625,7 +768,13 @@ try {
   );
 
   // No one's ballot is shown to the founder or a steward.
-  const secrets = [v1Ballot.salt, v1Ballot.ballot_sha256, JSON.stringify(v1Ballot.ranking)];
+  const secrets = [
+    v1Ballot.salt,
+    v1Ballot.ballot_sha256,
+    JSON.stringify(v1Ballot.ranking),
+    b3.salt,
+    sig3,
+  ];
   const v1Leaf = (
     await one<{ leaf: string }>("select leaf from asylon.ledger_entries where seq = $1", [
       v1Ballot.ledger_seq,

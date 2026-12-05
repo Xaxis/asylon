@@ -855,6 +855,26 @@ enforces:** quorum, consent rules and who may vote (the bylaws and charter). BIP
 not anonymous; elections that need a secret ballot use paper. **Maturity:** production.
 **Phase 1.**
 
+**In the portal, from 2026-12-05.** The founding circle's vote on the location follows this design
+with signing optional: the charter counts a record made through the member's verified email sign-in
+as their signature as much as one made with their key, so every ballot counts the same, and a member
+who has proven a key may also sign theirs. The signed text names the site, the round, every region
+in the member's order with its id, and the ballot's random salt. It therefore rebuilds the salted
+fingerprint the ledger holds, and the signature, which stays in the member's own record, cannot be
+used to test guesses at a ranking without that salt (section 2.10). The portal checks the signature
+against the member's proven keys before it writes the ballot; the count, and what is published, do
+not change.
+
+**Why not OC Vote.** OrangeCheck's vote protocol was weighed for these votes and not used. A ballot
+names one option and is weighed by the Bitcoin its address holds, or as one vote for any address
+that passes a holdings threshold; anyone with an address may cast one; polls and ballots go to
+public Nostr relays; and the count is plurality [@ocvote2026spec]. Its own rationale counts a voter
+roll kept by an authority among the costs it avoids, trades receipt-freeness for needing no setup,
+and leaves formal elections to systems that keep a roll [@ocvote2026why]. The village's binding
+votes need what it leaves out: a roll of members, one equal vote each, as Uruguay's co-operative
+law gives every member [@impo2008ley18407uy], a ranked count, and ballots that stay private. A
+public, non-binding signal could use it if one is ever wanted.
+
 ### 2.10 The agreement register: Ricardian contracts, a Merkle log and OpenTimestamps
 
 **Purpose.** One tamper-evident record of every agreement, signature, vote, key registration,

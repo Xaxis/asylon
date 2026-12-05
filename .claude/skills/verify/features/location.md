@@ -29,7 +29,7 @@ Where the village goes, why, what argues against it, and every region's scores a
 
 ## How to check it
 
-Static: `model/test/sites.test.ts` (gap filling, unknown odds, local severity, legal gate, `chooseSites`); `model/test/schulze.test.ts` and `site/test/vote.test.ts` for the vote; `pnpm check`.
+Static: `model/test/sites.test.ts` (gap filling, unknown odds, local severity, legal gate, `chooseSites`); `model/test/schulze.test.ts` and `site/test/vote.test.ts` for the vote (with the signed ballot's text: purpose first, it alone rebuilds the fingerprint, and a signature counts only for that ranking, salt, round and site); `pnpm check`.
 
 The vote's public side, the round pages and `#vote` before and after a binding close and a founder's change, is driven by `tools/site/vote.ts` (members.md), which needs a local database.
 

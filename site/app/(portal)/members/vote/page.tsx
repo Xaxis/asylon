@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CitedText, Cites } from "@/components/Cites";
@@ -20,6 +21,8 @@ import {
   VOTER_STAGES,
 } from "@/lib/vote";
 import { requireViewer } from "@/server/auth/viewer";
+import { pg } from "@/server/db";
+import { env } from "@/server/env";
 import { getMember } from "@/server/members";
 import { closeDue, currentRound, myPart, rounds, turnout } from "@/server/vote";
 import { castBallotAction } from "./actions";
@@ -126,7 +129,13 @@ export default async function Vote() {
     );
 
   const state = roundState(current, new Date());
-  const [mine, t] = await Promise.all([myPart(viewer.memberId, current.id), turnout(current.id)]);
+  const [mine, t, proven] = await Promise.all([
+    myPart(viewer.memberId, current.id),
+    turnout(current.id),
+    pg()<{ address: string }[]>`
+      select address from asylon.keys
+       where member_id = ${viewer.memberId} and revoked_at is null order by verified_at`,
+  ]);
   const regions = current.shortlist
     .map((id) => data.regions.find((r) => r.id === id))
     .filter((r): r is SiteRegion => !!r);
@@ -217,6 +226,13 @@ export default async function Vote() {
             . Its <Link href={`/members/receipts/${mine.ballot.ledger_seq}`}>receipt</Link> is with
             your <Link href="/members/receipts">others</Link>.
           </p>
+          {mine.ballot.key_address ? (
+            <p className="muted" style={{ margin: 0 }} data-signed-with={mine.ballot.key_address}>
+              Also signed with your key{" "}
+              <span className="mono-break">{mine.ballot.key_address}</span>: the receipt carries the
+              text you signed and the signature.
+            </p>
+          ) : null}
         </section>
       ) : null}
 
@@ -229,6 +245,10 @@ export default async function Vote() {
         <BallotForm
           action={castBallotAction}
           round={current.id}
+          shortlist={current.shortlist}
+          keys={proven.map((k) => k.address)}
+          origin={env().PUBLIC_ORIGIN}
+          salt={randomBytes(32).toString("hex")}
           open={state === "open" && !left}
           cast={!!mine.ballot}
           items={regions.map((r) => ({

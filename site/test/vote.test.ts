@@ -2,11 +2,15 @@
 // form and a member's ballot are read, how a round is counted, when it binds, and the pin a binding
 // result becomes. The count itself is tested against published examples in model/test/schulze.test.ts.
 import assert from "node:assert/strict";
+import { createHash, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { REACH_FLOORS, reaches, topCount } from "@asylon/model";
+import { canonical } from "@asylon/model/canonical";
+import { addressFromPrivateKey, signMessage, verifySignature } from "@orangecheck/bip322";
 import { type Context, type Pin, parseValue } from "../lib/settings.ts";
 import {
+  ballotStatement,
   binds,
   type CastBallot,
   checkShortlist,
@@ -14,6 +18,7 @@ import {
   countRound,
   defaultShortlist,
   eligibleRegions,
+  isBallotSalt,
   parseBallot,
   pickWarnings,
   pickWords,
@@ -296,4 +301,73 @@ test("where a round stands: upcoming, open, due to be counted, closed", () => {
     roundState({ ...r, closed_at: "2027-01-03T00:00:01Z" }, new Date("2027-01-02T00:00:00Z")),
     "closed",
   );
+});
+
+// A ballot signed with a member's key (server/vote.ts castBallot builds the same text again).
+const signedBallot = {
+  origin: "https://asylon.space",
+  round: 2,
+  shortlist: ["uy-sierras", "nz-west-coast", "ie-west", "us-me-north"],
+  ballot: [["nz-west-coast"], ["ie-west", "uy-sierras"]],
+  names: {
+    "uy-sierras": "Uruguay interior hills (Lavalleja)",
+    "nz-west-coast": "West Coast, New Zealand (Grey Valley)",
+    "ie-west": "West of Ireland (Mayo and Galway)",
+    "us-me-north": "Northern Maine (Piscataquis to Aroostook)",
+  },
+  salt: "ab".repeat(32),
+};
+
+test("the text a member signs says what it is first, then every region in order with ids, and the salt", () => {
+  assert.equal(
+    ballotStatement(signedBallot),
+    [
+      "Asylon ballot: round 2 at https://asylon.space",
+      "1. West Coast, New Zealand (Grey Valley) [nz-west-coast]",
+      "2. West of Ireland (Mayo and Galway) [ie-west]",
+      "2. Uruguay interior hills (Lavalleja) [uy-sierras]",
+      "Tied last: Northern Maine (Piscataquis to Aroostook) [us-me-north]",
+      `Salt: ${"ab".repeat(32)}`,
+    ].join("\n"),
+  );
+  assert.ok(isBallotSalt(randomBytes(32).toString("hex")));
+  assert.ok(!isBallotSalt("AB".repeat(32)) && !isBallotSalt("ab".repeat(31)));
+});
+
+test("the signed text alone rebuilds the fingerprint the ledger holds", () => {
+  const text = ballotStatement(signedBallot);
+  const groups = new Map<number, string[]>();
+  for (const m of text.matchAll(/^(\d+)\. .* \[([a-z0-9-]+)\]$/gm))
+    groups.set(Number(m[1]), [...(groups.get(Number(m[1])) ?? []), String(m[2])]);
+  const ranking = [...groups.entries()].sort(([a], [b]) => a - b).map(([, g]) => g.sort());
+  const salt = /^Salt: ([0-9a-f]{64})$/m.exec(text)?.[1];
+  const round = Number(/^Asylon ballot: round (\d+) at /.exec(text)?.[1]);
+  const fingerprint = (r: unknown) =>
+    createHash("sha256")
+      .update(canonical({ ranking: r, round, salt }))
+      .digest("hex");
+  assert.deepEqual(ranking, signedBallot.ballot);
+  assert.equal(
+    fingerprint(ranking),
+    createHash("sha256")
+      .update(canonical({ ranking: signedBallot.ballot, round: 2, salt: signedBallot.salt }))
+      .digest("hex"),
+  );
+});
+
+test("a ballot's signature counts for exactly that ranking, salt, round and site", () => {
+  const key = randomBytes(32);
+  const address = addressFromPrivateKey(key, "p2wpkh");
+  const text = ballotStatement(signedBallot);
+  const sig = signMessage(address, text, key);
+  assert.ok(verifySignature(address, text, sig));
+  for (const other of [
+    { ...signedBallot, ballot: [["ie-west"], ["nz-west-coast", "uy-sierras"]] },
+    { ...signedBallot, salt: "cd".repeat(32) },
+    { ...signedBallot, round: 3 },
+    { ...signedBallot, origin: "https://example.com" },
+  ])
+    assert.ok(!verifySignature(address, ballotStatement(other), sig));
+  const stranger = addressFromPrivateKey(randomBytes(32), "p2wpkh");
+  assert.ok(!verifySignature(stranger, text, sig), "another key's address");
 });

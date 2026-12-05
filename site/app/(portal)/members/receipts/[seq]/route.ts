@@ -23,7 +23,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ seq: str
           ...receipt,
           ballot: ballot ?? null,
           how_to_check_the_ballot: ballot
-            ? `The record's ballot_sha256 is SHA-256 of the canonical JSON of {"ranking": ballot.ranking, "round": ballot.round, "salt": ballot.salt} (keys sorted, no spaces, as the ledger hashes records). The round's page at https://asylon.space/location/vote/${ballot.round} lists this receipt's leaf among the ballots counted once the round closes, and its count can be checked against the ballots voters choose to show.`
+            ? `The record's ballot_sha256 is SHA-256 of the canonical JSON of {"ranking": ballot.ranking, "round": ballot.round, "salt": ballot.salt} (keys sorted, no spaces, as the ledger hashes records). The round's page at https://asylon.space/location/vote/${ballot.round} lists this receipt's leaf among the ballots counted once the round closes, and its count can be checked against the ballots voters choose to show.${ballot.statement ? " The ballot is also signed with a key: ballot.statement is the exact text signed (the record's statement_sha256 is its SHA-256), and the record's key_signature is a BIP-322 signature of it by key_address, which any BIP-322 verifier checks. The text names every region with its id and the salt, so it rebuilds ballot_sha256 by itself." : ""}`
             : "This version of the ballot was changed later: the newer one is the one counted, and has its own receipt.",
         };
   return new Response(`${JSON.stringify(body, null, 2)}\n`, {
