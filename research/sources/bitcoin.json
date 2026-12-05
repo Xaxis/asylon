@@ -960,18 +960,6 @@
     "note": "wsh and Taproot Miniscript; K210 hardware discontinued."
   },
   {
-    "key": "foundation2026core",
-    "title": "Passport Core firmware releases",
-    "authors": "Foundation",
-    "publisher": "GitHub Foundation-Devices/passport2",
-    "date": "2026-11-23",
-    "url": "https://github.com/Foundation-Devices/passport2/releases",
-    "doi": null,
-    "type": "web",
-    "accessed": "2026-11-30",
-    "note": "2.4.0 beta adds Miniscript (including Liana wallets); stable 2.3.11 multisig only."
-  },
-  {
     "key": "foundation2026keyos",
     "title": "KeyOS releases (Passport Prime)",
     "authors": "Foundation",

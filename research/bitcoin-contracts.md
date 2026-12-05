@@ -212,14 +212,15 @@ only for P2PKH addresses, and a verifier may treat a signature with no prefix as
 [@coreprs24058] [@corebipsdoc]; Bitcoin Knots added it in 28.1 (2025), before the breaking change
 [@optech2026signmessage].
 
-Signers with BIP-322 support, as of 2026-11: Sparrow (the Complete version since 2.5.1, 2026-05-22;
-2.5.7 fixed a Taproot verification case on 2026-11-25), the Ledger Bitcoin app 2.6.0 (2026-11-12,
-which implements BIP version 2.0.0), Coldcard's Edge firmware (proof of reserves since 6.5.0X,
-2026-03-24, before the BIP was finalized) and Passport Core's 2.4.0 beta (Taproot addresses)
-[@sparrow2026releases] [@ledger2026btcapp] [@optech2026coldcard] [@coinkite2026edgehistory]
-[@foundation2026core]. Trezor, BitBox02 and Jade offer only the older message signing, which a
-lenient verifier accepts for single-key addresses [@trezor2026changelog] [@bitbox2026firmware]
-[@blockstream2026jade] [@orangecheck2026bip322].
+Signers with BIP-322 support, as of 2026-12-05: Sparrow (the Complete version since 2.5.1,
+2026-05-22; 2.5.7 fixed a Taproot verification case on 2026-11-25), the Ledger Bitcoin app 2.6.0
+(2026-11-12, which implements BIP version 2.0.0), Coldcard's Edge firmware (proof of reserves since
+6.5.0X, 2026-03-24, before the BIP was finalized) and Passport Core 2.4.0 (Taproot addresses, stable
+on 2026-12-01, though the device is no longer sold) [@sparrow2026releases] [@ledger2026btcapp]
+[@optech2026coldcard] [@coinkite2026edgehistory] [@foundation2026core240] [@foundation2026coreblog].
+Trezor, BitBox02 and Jade offer only the older message signing, which a lenient verifier accepts for
+single-key addresses [@trezor2026changelog] [@bitbox2026firmware] [@blockstream2026jade]
+[@orangecheck2026bip322].
 
 Verifiers diverged this year, which changes the earlier advice to pin bip322-js. The published
 bip322-js 4.0.1 has no handling of the `smp` prefix, so it cannot read a signature from a signer
