@@ -1033,8 +1033,10 @@ cannot see a refresh: the member marks one, and the dates start again from that 
 follow the treasury's refresh rule (2.3) scaled to the lock, a planned refresh and alerts at the
 same shares of it as the treasury's, then one when it may be open, counted at 144 blocks a day from
 the start of the day the coins moved, so each is an estimate. Each is one email that names the
-dates, never the wallet; a reminder set late sends only the latest one due. Only a relative lock
-restarts when the coins move; a lock to a date opens on its date whatever the owner does.
+dates, never the wallet; a reminder set late sends only the latest one due. The same dates download
+as a calendar file, named the same way, so an owner keeps them in a calendar of their own as well.
+Only a relative lock restarts when the coins move; a lock to a date opens on its date whatever the
+owner does.
 
 ### 2.12 Mutual aid pool
 

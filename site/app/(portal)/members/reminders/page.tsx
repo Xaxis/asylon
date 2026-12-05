@@ -71,7 +71,8 @@ export default async function Reminders() {
         </p>
         <p className="muted" style={{ margin: 0 }}>
           A reminder is a backstop, not a guarantee: an email can be lost or go unread. Keep the
-          refresh in your own calendar too, and keep the wallet&apos;s descriptor with your will.
+          refresh in your own calendar too (each wallet&apos;s dates download as a calendar file),
+          and keep the wallet&apos;s descriptor with your will.
         </p>
       </section>
 
@@ -208,6 +209,13 @@ function ReminderItem({ r, s, now }: { r: Reminder; s: Due[]; now: Date }) {
           </li>
         ))}
       </ol>
+      <p className={styles.meta}>
+        <a href={`/members/reminders/${r.id}/calendar`} download data-calendar="">
+          Download these dates for your calendar
+        </a>
+        , as events named for the dates, never the wallet. Download them again after marking it
+        refreshed, since the dates move.
+      </p>
       <div className={styles.answers}>
         <ActionForm action={refreshedAction} submit="Mark it refreshed" busy="Marking…">
           <input type="hidden" name="reminder" value={r.id} />

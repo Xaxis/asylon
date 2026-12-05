@@ -213,3 +213,85 @@ export function reminderMail(
     key,
   };
 }
+
+const SUMMARY: Record<Due["kind"], string> = {
+  planned: "Time to refresh a timelocked wallet",
+  alert: "Refresh a timelocked wallet before its lock opens",
+  open: "A timelocked wallet's lock may now be open",
+};
+
+/** Text as an iCalendar TEXT value: backslashes, semicolons, commas and newlines escaped. */
+const icsText = (s: string) => s.replace(/[;,]/g, (c) => `\\${c}`).replace(/\r?\n/g, "\\n");
+const icsDay = (d: Date) => isoDay(d).replace(/-/g, "");
+const icsStamp = (d: Date) => `${d.toISOString().slice(0, 19).replace(/[-:]/g, "")}Z`;
+
+/** A content line folded at 75 octets, each continuation starting with a space (RFC 5545 3.1). */
+const utf8 = new TextEncoder();
+function fold(line: string): string {
+  const out: string[] = [];
+  let cur = "";
+  let bytes = 0;
+  for (const ch of line) {
+    const n = utf8.encode(ch).length;
+    if (bytes + n > (out.length ? 74 : 75)) {
+      out.push(cur);
+      cur = "";
+      bytes = 0;
+    }
+    cur += ch;
+    bytes += n;
+  }
+  out.push(cur);
+  return out.join("\r\n ");
+}
+
+/**
+ * A reminder's dates as an iCalendar file, for the member's own calendar: an all-day event on each
+ * date of the schedule, each with an alarm that morning. Like the emails it names the days and links
+ * to the portal, never the member's name for the wallet. An event keeps its id when the wallet is
+ * marked refreshed, so a calendar that matches events by id moves them when the new file is opened.
+ */
+export function reminderCalendar(
+  r: { id: number; movedOn: string },
+  s: Due[],
+  now: Date,
+  origin: string,
+): string {
+  const host = new URL(origin).host;
+  const link = `${origin}/members/reminders#reminder-${r.id}`;
+  const opens = dayName((s.at(-1) as Due).at);
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Asylon//Refresh reminders//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+  ];
+  s.forEach((d, i) => {
+    const next = new Date(d.at.getTime() + 86_400_000);
+    const about =
+      d.kind === "open"
+        ? `If its coins have not moved since ${dayName(r.movedOn)}, its other path can spend them now.`
+        : `Its coins last moved on ${dayName(r.movedOn)}, and its lock opens about ${opens}.`;
+    const what = `${about} Which wallet it is stays in the portal: ${link} A block comes every ten minutes only on average, so the dates are estimates.`;
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:reminder-${r.id}-${i}@${host}`,
+      `DTSTAMP:${icsStamp(now)}`,
+      `DTSTART;VALUE=DATE:${icsDay(d.at)}`,
+      `DTEND;VALUE=DATE:${icsDay(next)}`,
+      `SUMMARY:${icsText(SUMMARY[d.kind])}`,
+      `DESCRIPTION:${icsText(what)}`,
+      `URL:${link}`,
+      "TRANSP:TRANSPARENT",
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:${icsText(SUMMARY[d.kind])}`,
+      "TRIGGER:PT9H",
+      "END:VALARM",
+      "END:VEVENT",
+    );
+  });
+  lines.push("END:VCALENDAR");
+  return `${lines.map(fold).join("\r\n")}\r\n`;
+}

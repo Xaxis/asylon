@@ -167,6 +167,14 @@
       "tests": []
     },
     {
+      "id": "api:GET /members/reminders/[id]/calendar",
+      "kind": "api",
+      "entry": "site/app/(portal)/members/reminders/[id]/calendar/route.ts",
+      "reach": "GET http://localhost:4610/members/reminders/[id]/calendar",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "api:GET /opengraph-image",
       "kind": "api",
       "entry": "site/app/(site)/opengraph-image.tsx",

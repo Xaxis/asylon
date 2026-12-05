@@ -9,6 +9,7 @@ import {
   LIMITS,
   parseRefreshed,
   parseReminder,
+  reminderCalendar,
   reminderMail,
   ruleShares,
   schedule,
@@ -123,4 +124,46 @@ test("each email names the day the coins moved and when the lock opens, never th
     mails.map((m) => m.key),
     s.map((_, i) => `reminder-7-2026-01-01-${i}`),
   );
+});
+
+test("a reminder's calendar file holds every date as an all-day event, and never the wallet", () => {
+  const s = schedule(52560, "2026-06-01", RULE);
+  const ics = reminderCalendar({ id: 7, movedOn: "2026-06-01" }, s, TODAY, "https://asylon.space");
+  // Lines end in CRLF and none is longer than 75 octets once folded (RFC 5545 3.1).
+  assert.ok(ics.endsWith("\r\n") && !/[^\r]\n/.test(ics), "CRLF line ends only");
+  for (const line of ics.split("\r\n"))
+    assert.ok(new TextEncoder().encode(line).length <= 75, `too long: ${line}`);
+  const unfolded = ics.replace(/\r\n /g, "");
+  assert.match(unfolded, /^BEGIN:VCALENDAR\r\nVERSION:2\.0\r\n/);
+  assert.equal(unfolded.match(/BEGIN:VEVENT/g)?.length, s.length, "one event a date");
+  assert.equal(unfolded.match(/BEGIN:VALARM/g)?.length, s.length, "each with an alarm");
+  const starts = [...unfolded.matchAll(/DTSTART;VALUE=DATE:(\d{8})/g)].map((m) => m[1]);
+  assert.deepEqual(
+    starts,
+    s.map((d) => d.at.toISOString().slice(0, 10).replace(/-/g, "")),
+  );
+  // The same event ids on every download, so a calendar that matches by id moves them.
+  const ids = [...unfolded.matchAll(/UID:(\S+)/g)].map((m) => m[1]);
+  assert.deepEqual(
+    ids,
+    s.map((_, i) => `reminder-7-${i}@asylon.space`),
+  );
+  const later = reminderCalendar(
+    { id: 7, movedOn: "2026-09-01" },
+    schedule(52560, "2026-09-01", RULE),
+    TODAY,
+    "https://asylon.space",
+  ).replace(/\r\n /g, "");
+  assert.deepEqual(
+    [...later.matchAll(/UID:(\S+)/g)].map((m) => m[1]),
+    ids,
+  );
+  assert.notDeepEqual(
+    [...later.matchAll(/DTSTART;VALUE=DATE:(\d{8})/g)].map((m) => m[1]),
+    starts,
+  );
+  // Commas and semicolons in text are escaped; the link is the reminder's own.
+  assert.match(unfolded, /DESCRIPTION:Its coins last moved on June 1\\, 2026\\, and its lock/);
+  assert.match(unfolded, /URL:https:\/\/asylon\.space\/members\/reminders#reminder-7\r\n/);
+  assert.doesNotMatch(unfolded, /Inheritance wallet|bc1|tb1|\bsats\b|\bBTC\b/);
 });

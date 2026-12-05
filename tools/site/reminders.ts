@@ -9,8 +9,9 @@
 // planned refresh (one email), one long past its lock (only the email that it may be open, never a
 // backlog). An alert escalates; marking a wallet refreshed starts its dates again; a refresh before
 // the coins last moved is refused. Throughout: no email names a wallet, the overview lists what is
-// due, another member can neither see nor touch them, the most a member may set is held even
-// against a stale form, the export holds them, and deleting the account deletes them.
+// due, each wallet's dates download as a calendar file no one else can fetch, another member can
+// neither see nor touch them, the most a member may set is held even against a stale form, the
+// export holds them, and deleting the account deletes them.
 import { mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
@@ -316,6 +317,40 @@ try {
       ) &&
       (await waitsOn(ada)).length === 0,
     "it shows as not yet due with its five dates, the last when it may open, and the overview lists nothing",
+  );
+
+  // Its dates as a calendar file: one all-day event a date, named for the date, never the wallet.
+  const calPath = await item1.locator("a[data-calendar]").getAttribute("href");
+  const cal = await ada.ctx.request.get(calPath ?? "/", { maxRedirects: 0 });
+  const ics = (await cal.text()).replace(/\r\n /g, "");
+  const firstDay = new Date(Date.parse(`${today}T00:00:00Z`) + (LOCK_DAYS / 2) * 86_400_000);
+  check(
+    calPath === `/members/reminders/${r1.id}/calendar` &&
+      cal.status() === 200 &&
+      (cal.headers()["content-type"] ?? "").startsWith("text/calendar") &&
+      /attachment; filename="asylon-reminder-\d+\.ics"/.test(
+        cal.headers()["content-disposition"] ?? "",
+      ) &&
+      (ics.match(/BEGIN:VEVENT/g) ?? []).length === 5 &&
+      Math.abs(
+        Date.parse(
+          (ics.match(/DTSTART;VALUE=DATE:(\d{4})(\d{2})(\d{2})/) ?? [])
+            .slice(1)
+            .join("-")
+            .concat("T00:00:00Z"),
+        ) - firstDay.getTime(),
+      ) <= 86_400_000 &&
+      ics.includes(`URL:${ORIGIN}/members/reminders#reminder-${r1.id}`) &&
+      !LABELS.some((l) => ics.includes(l)),
+    "its dates download as a calendar file of five all-day events, the first at half the lock, never naming the wallet",
+  );
+  const theirs = await asMember(bo, `/members/reminders/${r1.id}/calendar`);
+  const signedOut = await fetch(`${ORIGIN}/members/reminders/${r1.id}/calendar`, {
+    redirect: "manual",
+  });
+  check(
+    theirs.status === 404 && !theirs.body.includes("BEGIN:VCALENDAR") && signedOut.status !== 200,
+    "another member gets 404 for that calendar file, and a signed-out request is not served it",
   );
 
   // Past its planned refresh: one email, the planned one.
