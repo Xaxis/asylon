@@ -314,6 +314,21 @@ for domain in "${live[@]}"; do
   echo "  ok  $url/ledger names the ledger's signing address $signer"
   checks=$((checks + 1))
 
+  # An app signs a member in to the MCP server with OAuth (site/lib/oauth.ts): the members endpoint
+  # answers a request without a token with where to sign in, and the metadata names this site.
+  as_meta="$(curl -sS --max-time 30 "$url/.well-known/oauth-authorization-server" || true)"
+  [[ "$(jq -r '.issuer // empty' <<<"$as_meta" 2>/dev/null)" == "https://$apex" ]] ||
+    fail "$url/.well-known/oauth-authorization-server does not name https://$apex as its issuer"
+  [[ "$(jq -r '.code_challenge_methods_supported | join(",")' <<<"$as_meta" 2>/dev/null)" == "S256" ]] ||
+    fail "$url/.well-known/oauth-authorization-server does not require PKCE with S256"
+  curl -sS --max-time 30 -D "$work/mcp.headers" -o /dev/null -X POST -H 'content-type: application/json' \
+    -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' "$url/api/mcp/member" || true
+  grep -qE '^HTTP/[0-9.]+ 401' "$work/mcp.headers" || fail "$url/api/mcp/member without a token: $(head -n 1 "$work/mcp.headers")"
+  grep -qi "^www-authenticate: Bearer resource_metadata=\"https://$apex/.well-known/oauth-protected-resource/api/mcp/member\"" "$work/mcp.headers" ||
+    fail "$url/api/mcp/member's 401 does not name its protected resource metadata"
+  echo "  ok  $url/api/mcp/member (401 naming where to sign in) and its OAuth metadata (issuer https://$apex, PKCE S256)"
+  checks=$((checks + 1))
+
   if [[ "$domain" != "$shot_domain" ]]; then
     echo "  ok  $url serves the same deployment as https://$shot_domain, whose every page is shot"
     continue

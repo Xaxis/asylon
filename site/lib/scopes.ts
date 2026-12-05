@@ -18,8 +18,9 @@ export const SCOPE_LABEL: Record<Scope, string> = {
   read: "Read the research, the ranking, the plan and the sources",
   mine: "Read what waits for you in the portal: proposals, the vote, exchange entries, reminders",
   propose: "Propose places, list and withdraw your own proposals",
-  steward: "Read every proposal",
-  admin: "Feature places on the site, hand them to research, read the audit log",
+  steward: "Read every proposal and the open applications, and decide applications",
+  admin:
+    "Feature, decline and hand places to research, change the founder's settings, read the audit log",
 };
 
 export const isScope = (s: string): s is Scope => (SCOPES as readonly string[]).includes(s);

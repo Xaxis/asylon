@@ -22,6 +22,7 @@
     { "kind": "cli", "label": "parcels-e2e", "entry": "tools/site/parcels.ts", "reach": "node tools/site/parcels.ts (local DATABASE_URL only; see members.md)", "area": "members" },
     { "kind": "cli", "label": "exchange-e2e", "entry": "tools/site/exchange.ts", "reach": "node tools/site/exchange.ts (local DATABASE_URL only; see members.md)", "area": "members" },
     { "kind": "cli", "label": "reminders-e2e", "entry": "tools/site/reminders.ts", "reach": "node tools/site/reminders.ts (local DATABASE_URL only; see members.md)", "area": "members" },
+    { "kind": "cli", "label": "oauth-e2e", "entry": "tools/site/oauth.ts", "reach": "node tools/site/oauth.ts (local DATABASE_URL only; see members.md)", "area": "members" },
     { "kind": "cli", "label": "oc-backfill", "entry": "site/scripts/oc-backfill.ts", "reach": "pnpm --filter @asylon/site oc-backfill [-- --send]", "area": "members" }
   ],
   "ignore": ["data/raw/**"],

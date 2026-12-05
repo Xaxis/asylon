@@ -19,6 +19,7 @@ const WHY: Record<string, string> = {
   admin: "by you",
   signed_out: "signed out everywhere",
   member: "by the member",
+  code_reused: "its sign-in code was used twice",
 };
 
 export default async function Tokens() {

@@ -157,7 +157,7 @@ export default async function Account() {
                       {t.scopes.join(", ")} · made {day.format(t.created_at)} ·{" "}
                       {t.last_used_at ? `last used ${fmt.format(t.last_used_at)}` : "never used"} ·{" "}
                       {t.revoked_at
-                        ? `revoked ${day.format(t.revoked_at)}`
+                        ? `revoked ${day.format(t.revoked_at)}${t.revoked_why === "code_reused" ? ", because its sign-in code was used twice" : ""}`
                         : `${live ? "ends" : "ended"} ${day.format(t.expires_at)}`}
                     </p>
                   </div>

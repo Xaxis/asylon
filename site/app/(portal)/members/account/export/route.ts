@@ -47,6 +47,9 @@ export async function GET(req: Request) {
     // A token's name, scopes and dates; never its hash.
     access_tokens:
       await pg()`select name, scopes, created_at, last_used_at, expires_at, revoked_at, revoked_why from asylon.access_tokens where member_id = ${id} order by created_at`,
+    // Apps the member approved by signing in, until the daily sweep: never the code or its hash.
+    app_approvals:
+      await pg()`select client_name, redirect_uri, scopes, days, token_name, created_at, used_at from asylon.oauth_codes where member_id = ${id} order by created_at`,
     proposals:
       await pg()`select id, name, lat, lon, country, why, sources, status, public_reason, decided_at, decision_note, region_id, created_at, updated_at from asylon.proposals where proposer_id = ${id} order by created_at`,
     audit_log:

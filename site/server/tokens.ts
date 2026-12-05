@@ -20,7 +20,7 @@ export interface TokenRow {
   last_used_at: Date | null;
   expires_at: Date;
   revoked_at: Date | null;
-  revoked_why: "member" | "admin" | "signed_out" | null;
+  revoked_why: "member" | "admin" | "signed_out" | "code_reused" | null;
 }
 
 /** Every token a member may have at once, live or not yet swept. */

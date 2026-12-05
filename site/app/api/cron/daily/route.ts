@@ -7,6 +7,7 @@ import { env } from "@/server/env";
 import { beat, heartbeatUrl } from "@/server/heartbeat";
 import { sealBatch, stampBatch, stampLedger, upgradeBatches } from "@/server/ledger";
 import { sendNotices } from "@/server/notices";
+import { sweepCodes } from "@/server/oauth";
 import { dailyOc } from "@/server/oc/site";
 import { closeDue } from "@/server/vote";
 
@@ -48,7 +49,7 @@ export async function GET(req: Request) {
     out.ledger_stamp_error = (e as Error).message;
   }
   try {
-    out.swept = await sweep();
+    out.swept = { ...(await sweep()), oauth_codes: await sweepCodes() };
   } catch (e) {
     out.sweep_error = (e as Error).message;
   }

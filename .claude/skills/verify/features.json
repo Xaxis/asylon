@@ -52,6 +52,34 @@
       "entry": "site/app/api/mcp/route.ts",
       "reach": "DELETE http://localhost:4610/api/mcp",
       "area": "mcp",
+      "tests": [
+        "site/test/oauth.test.ts"
+      ]
+    },
+    {
+      "id": "api:DELETE /api/mcp/member",
+      "kind": "api",
+      "entry": "site/app/api/mcp/member/route.ts",
+      "reach": "DELETE http://localhost:4610/api/mcp/member",
+      "area": "mcp",
+      "tests": [
+        "site/test/oauth.test.ts"
+      ]
+    },
+    {
+      "id": "api:GET /.well-known/oauth-authorization-server",
+      "kind": "api",
+      "entry": "site/app/.well-known/oauth-authorization-server/route.ts",
+      "reach": "GET http://localhost:4610/.well-known/oauth-authorization-server",
+      "area": "root",
+      "tests": []
+    },
+    {
+      "id": "api:GET /.well-known/oauth-protected-resource/[[...path]]",
+      "kind": "api",
+      "entry": "site/app/.well-known/oauth-protected-resource/[[...path]]/route.ts",
+      "reach": "GET http://localhost:4610/.well-known/oauth-protected-resource/[[...path]]",
+      "area": "root",
       "tests": []
     },
     {
@@ -77,6 +105,7 @@
       "reach": "GET http://localhost:4610/api/ledger/[file]",
       "area": "ledger",
       "tests": [
+        "site/test/oauth.test.ts",
         "site/test/oc-stamp.test.ts"
       ]
     },
@@ -86,7 +115,19 @@
       "entry": "site/app/api/mcp/route.ts",
       "reach": "GET http://localhost:4610/api/mcp",
       "area": "mcp",
-      "tests": []
+      "tests": [
+        "site/test/oauth.test.ts"
+      ]
+    },
+    {
+      "id": "api:GET /api/mcp/member",
+      "kind": "api",
+      "entry": "site/app/api/mcp/member/route.ts",
+      "reach": "GET http://localhost:4610/api/mcp/member",
+      "area": "mcp",
+      "tests": [
+        "site/test/oauth.test.ts"
+      ]
     },
     {
       "id": "api:GET /apple-icon",
@@ -252,6 +293,34 @@
       "entry": "site/app/api/mcp/route.ts",
       "reach": "POST http://localhost:4610/api/mcp",
       "area": "mcp",
+      "tests": [
+        "site/test/oauth.test.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/mcp/member",
+      "kind": "api",
+      "entry": "site/app/api/mcp/member/route.ts",
+      "reach": "POST http://localhost:4610/api/mcp/member",
+      "area": "mcp",
+      "tests": [
+        "site/test/oauth.test.ts"
+      ]
+    },
+    {
+      "id": "api:POST /api/oauth/register",
+      "kind": "api",
+      "entry": "site/app/api/oauth/register/route.ts",
+      "reach": "POST http://localhost:4610/api/oauth/register",
+      "area": "oauth",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/oauth/token",
+      "kind": "api",
+      "entry": "site/app/api/oauth/token/route.ts",
+      "reach": "POST http://localhost:4610/api/oauth/token",
+      "area": "oauth",
       "tests": []
     },
     {
@@ -263,6 +332,7 @@
       "tests": [
         "site/test/crumbs.test.ts",
         "site/test/mcp-tools.test.ts",
+        "site/test/oauth.test.ts",
         "site/test/tokens.test.ts"
       ]
     },
@@ -353,7 +423,9 @@
       "entry": "tools/site/mcp.ts",
       "reach": "node --env-file=.env tools/site/mcp.ts",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/oauth.test.ts"
+      ]
     },
     {
       "id": "cli:nuclear-targets",
@@ -361,6 +433,14 @@
       "entry": "scripts/targets/build.py",
       "reach": "python3 scripts/targets/build.py",
       "area": "data-pipeline",
+      "tests": []
+    },
+    {
+      "id": "cli:oauth-e2e",
+      "kind": "cli",
+      "entry": "tools/site/oauth.ts",
+      "reach": "node tools/site/oauth.ts (local DATABASE_URL only; see members.md)",
+      "area": "members",
       "tests": []
     },
     {
@@ -559,6 +639,7 @@
       "area": "ledger",
       "tests": [
         "site/test/crumbs.test.ts",
+        "site/test/oauth.test.ts",
         "site/test/oc-stamp.test.ts"
       ]
     },
@@ -653,6 +734,16 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/account/connect/page.tsx",
       "reach": "http://localhost:4610/members/account/connect",
+      "area": "members",
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
+    },
+    {
+      "id": "page:/members/account/connect/authorize",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/account/connect/authorize/page.tsx",
+      "reach": "http://localhost:4610/members/account/connect/authorize",
       "area": "members",
       "tests": []
     },

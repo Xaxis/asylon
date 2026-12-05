@@ -124,6 +124,15 @@ test("the portal: Members, the side navigation's section, then the page", () => 
   assert.deepEqual(leads(trails.agreement(charter)), ["/members", "/members/agreements"]);
   assert.equal(reads(trails.connect), "Members / Account / Connect an assistant");
   assert.deepEqual(leads(trails.connect), ["/members", "/members/account"]);
+  assert.equal(
+    reads(trails.authorize),
+    "Members / Account / Connect an assistant / Approve an app",
+  );
+  assert.deepEqual(leads(trails.authorize), [
+    "/members",
+    "/members/account",
+    "/members/account/connect",
+  ]);
   assert.equal(reads(trails.stewardQueue), "Members / Stewards / Applications");
   assert.deepEqual(leads(trails.stewardQueue), ["/members", "/members/stewards"]);
 });
@@ -157,6 +166,7 @@ test("every crumb above a page leads to a page the site has", () => {
     trails.receipt,
     trails.agreement(documents[0] ?? { title: "" }),
     trails.connect,
+    trails.authorize,
     trails.stewardQueue,
     trails.admin("/members/admin/audit"),
     trails.adminMember({ display_name: null }),

@@ -29,7 +29,8 @@ export async function authenticate(req: Request, origin: string): Promise<Authen
   if (!token)
     return {
       ok: false,
-      message: "That token is unknown, revoked or expired. Make a new one on your Account page.",
+      message:
+        "That token is unknown, revoked or expired. Sign in again from your app, or make a new token on your Account page.",
     };
   return { ok: true, caller: { token, scopes: token.scopes, origin } };
 }

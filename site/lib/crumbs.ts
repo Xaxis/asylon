@@ -142,6 +142,15 @@ export const trails = {
     up: [MEMBERS, portal(MEMBERS_NAV, "/members/account")],
     here: "Connect an assistant",
   } satisfies Trail,
+  /** /members/account/connect/authorize: where a member approves an app that signs them in. */
+  authorize: {
+    up: [
+      MEMBERS,
+      portal(MEMBERS_NAV, "/members/account"),
+      { name: "Connect an assistant", href: "/members/account/connect" },
+    ],
+    here: "Approve an app",
+  } satisfies Trail,
   stewardQueue: { up: [MEMBERS, crumb(STEWARDS_NAV)], here: "Applications" } satisfies Trail,
   /** A section of the admin panel, named as the panel's own navigation names it. */
   admin: (href: string): Trail => {

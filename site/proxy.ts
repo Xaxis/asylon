@@ -7,6 +7,7 @@
  *   itself renders run, so text a member typed cannot execute.
  */
 import { type NextRequest, NextResponse } from "next/server";
+import { redirectProblem } from "./lib/oauth";
 import { COOKIE, findSession } from "./server/auth/sessions";
 import { sha256 } from "./server/crypto";
 
@@ -16,8 +17,10 @@ const OPEN: RegExp[] = [
   /^\/api\/cron\//,
   /^\/api\/ledger(\/.*)?$/,
   /^\/api\/health$/,
-  // Bearer tokens, not cookies: the route signs its callers in itself (app/api/mcp/route.ts).
-  /^\/api\/mcp$/,
+  // Bearer tokens, not cookies: the routes sign their callers in themselves (server/mcp/http.ts).
+  /^\/api\/mcp(\/member)?$/,
+  // An app registering, and exchanging a member's approval for a token (app/api/oauth/).
+  /^\/api\/oauth\/(register|token)$/,
 ];
 
 // Live sessions seen recently, so most requests skip the database. Short enough that an ended
@@ -47,8 +50,30 @@ async function live(token: string | undefined): Promise<{ readOnly: boolean } | 
 
 const READS = new Set(["GET", "HEAD", "OPTIONS"]);
 
-/** `https` is false only when PUBLIC_ORIGIN is plain http (a production build checked locally). */
-export function contentSecurityPolicy(nonce: string, dev: boolean, https = true): string {
+/** The OAuth consent page (app/(portal)/members/account/connect/authorize). */
+const AUTHORIZE = "/members/account/connect/authorize";
+
+/**
+ * The origin of a redirect URI the consent page may send the member to, when it is one an app may
+ * register (lib/oauth.ts): https, or http to the member's own computer. The page itself checks it
+ * against the app's registration before any form sends anyone there.
+ */
+function returnOrigin(uri: string | null): string | null {
+  if (!uri || redirectProblem(uri)) return null;
+  return new URL(uri).origin;
+}
+
+/**
+ * `https` is false only when PUBLIC_ORIGIN is plain http (a production build checked locally).
+ * `returnTo` is an origin a form on the page may also send the member to: the app an OAuth consent
+ * page answers, which a form submitted without JavaScript reaches by a redirect.
+ */
+export function contentSecurityPolicy(
+  nonce: string,
+  dev: boolean,
+  https = true,
+  returnTo: string | null = null,
+): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
@@ -58,7 +83,7 @@ export function contentSecurityPolicy(nonce: string, dev: boolean, https = true)
     `connect-src 'self'${dev ? " ws: wss:" : ""}`,
     "object-src 'none'",
     "base-uri 'none'",
-    "form-action 'self'",
+    `form-action 'self'${returnTo ? ` ${returnTo}` : ""}`,
     "frame-ancestors 'none'",
     ...(https && !dev ? ["upgrade-insecure-requests"] : []),
   ].join("; ");
@@ -113,6 +138,7 @@ export async function proxy(req: NextRequest) {
     nonce,
     process.env.NODE_ENV === "development",
     !(process.env.PUBLIC_ORIGIN ?? "https:").startsWith("http:"),
+    pathname === AUTHORIZE ? returnOrigin(req.nextUrl.searchParams.get("redirect_uri")) : null,
   );
   const headers = new Headers(req.headers);
   headers.set("x-nonce", nonce);
