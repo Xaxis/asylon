@@ -853,14 +853,15 @@ confirms both before the village relies on them.
 **In the portal, from 2026-12-05.** Members at candidate, founding or resident may join the
 exchange, at zero, by saying they understand hours are not money. Either side of a trade records it,
 in quarter hours with the day and what was done, and the other confirms or declines it within 14
-days or it lapses; the side that recorded it may withdraw it until then. An entry that would carry
-either balance past a limit is refused when it is recorded, and again when it is confirmed, under
-one lock so that two confirmations cannot pass a limit together. Each confirmed entry is a ledger
-entry under no member holding only a salted hash of the entry; every member in the exchange sees
-every balance, and only an entry's two sides see what it says. A member leaves only at zero. An
-erased account's entries stay, unlinked, and its balance shows as former members', so the balances
-still sum to zero. Only hours of work are recorded, never a price for goods, and nothing in the
-exchange is for a business.
+days or it lapses; the side that recorded it may withdraw it until then. The member who answers is
+emailed once when it is recorded and reminded once two days before it lapses, by its number only,
+never who or what. An entry that would carry either balance past a limit is refused when it is
+recorded, and again when it is confirmed, under one lock so that two confirmations cannot pass a
+limit together. Each confirmed entry is a ledger entry under no member holding only a salted hash of
+the entry; every member in the exchange sees every balance, and only an entry's two sides see what
+it says. A member leaves only at zero. An erased account's entries stay, unlinked, and its balance
+shows as former members', so the balances still sum to zero. Only hours of work are recorded, never
+a price for goods, and nothing in the exchange is for a business.
 
 **Later, and only after counsel clears it: a Fedimint federation.** Technically Fedimint fits a
 village well: guardians among members, e-cash that keeps moving on the village network if the

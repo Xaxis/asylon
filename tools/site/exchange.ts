@@ -96,6 +96,23 @@ function latestCode(email: string, after: number): string {
   throw new Error(`No sign-in mail for ${email}`);
 }
 
+/** Every mail in MAIL_DIR to `email` whose subject matches. */
+function mailsTo(email: string, subject: RegExp): string[] {
+  return readdirSync(MAIL_DIR as string)
+    .filter((f) => f.endsWith(`-${email}.txt`))
+    .map((f) => readFileSync(join(MAIL_DIR as string, f), "utf8"))
+    .filter((m) => subject.test(/^Subject: (.*)$/m.exec(m)?.[1] ?? ""));
+}
+
+/** Waits up to a minute for `ready`: notices go out after the response that set them off. */
+async function until(ready: () => boolean, what: string) {
+  for (let i = 0; i < 240; i++) {
+    if (ready()) return;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error(`FAILED: ${what} (waited a minute)`);
+}
+
 interface Who {
   ctx: BrowserContext;
   page: Page;
@@ -338,6 +355,18 @@ try {
       (await balanceOf(ada)) === 0,
     "Ada records 2 h given to Bo: it waits for Bo, and no balance moves yet",
   );
+  const told = new RegExp(`^Entry ${e1.id} in the exchange waits for you$`);
+  await until(() => mailsTo(bo.email, told).length > 0, "Bo is told of the entry by email");
+  const notice = mailsTo(bo.email, told)[0] ?? "";
+  check(
+    mailsTo(bo.email, told).length === 1 &&
+      mailsTo(ada.email, /in the exchange/).length === 0 &&
+      notice.includes("/members/exchange") &&
+      !WORDS.some((w) => notice.includes(w)) &&
+      !notice.includes("Ada") &&
+      !/\b2 h\b/.test(notice),
+    "Bo, who answers it, is emailed once that an entry waits, by number, never who or what; Ada is not",
+  );
   check(
     (await ada.page
       .locator(`li#entry-${e1.id}`)
@@ -458,12 +487,30 @@ try {
     what: "Fixed the gate latch and hinge",
   });
   const e5 = await latestEntry();
-  await db.query("alter table asylon.exchange_entries disable trigger exchange_entries_guard");
-  await db.query(
-    "update asylon.exchange_entries set recorded_at = now() - interval '15 days' where id = $1",
-    [e5.id],
+  const toldAda = new RegExp(`^Entry ${e5.id} in the exchange waits for you$`);
+  await until(() => mailsTo(ada.email, toldAda).length > 0, "Ada is told of Bo's entry");
+  // Aged to 13 days, told a day and more ago: a visit to the page sends the one reminder.
+  const age = async (recorded: string, toldAgo: string) => {
+    await db.query("alter table asylon.exchange_entries disable trigger exchange_entries_guard");
+    await db.query(
+      `update asylon.exchange_entries set recorded_at = now() - interval '${recorded}',
+              told_at = now() - interval '${toldAgo}' where id = $1`,
+      [e5.id],
+    );
+    await db.query("alter table asylon.exchange_entries enable trigger exchange_entries_guard");
+  };
+  await age("13 days", "25 hours");
+  const lapses = new RegExp(`^Entry ${e5.id} in the exchange lapses `);
+  await ada.page.goto("/members/exchange");
+  await until(() => mailsTo(ada.email, lapses).length > 0, "Ada is reminded before it lapses");
+  await ada.page.goto("/members/exchange");
+  await new Promise((r) => setTimeout(r, 3000));
+  check(
+    mailsTo(ada.email, lapses).length === 1 &&
+      (mailsTo(ada.email, lapses)[0] ?? "").includes("This is the only reminder"),
+    "two days before it lapses Ada is reminded once, and a second visit sends no other",
   );
-  await db.query("alter table asylon.exchange_entries enable trigger exchange_entries_guard");
+  await age("15 days", "2 days");
   await ada.page.goto("/members/exchange");
   check(
     (await ada.page.locator(`li#entry-${e5.id}`).getAttribute("data-status")) === "lapsed" &&

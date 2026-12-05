@@ -2,10 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { type ActionState, done, failed } from "@/lib/action";
 import { parseEntry } from "@/lib/exchange";
 import { requireViewer } from "@/server/auth/viewer";
 import { answer, exchangeLimits, join, leave, record } from "@/server/exchange";
+import { sendNoticesQuietly } from "@/server/notices";
 
 /** Joins the exchange, then shows it afresh: the page becomes the member's account. */
 export async function joinAction(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -34,6 +36,8 @@ export async function recordAction(_prev: ActionState, form: FormData): Promise<
   if (!parsed.ok) return failed(parsed.message);
   const out = await record(viewer, parsed.entry, exchangeLimits());
   if (!out.ok) return failed(out.message);
+  // The other member hears of it now, not at the next daily run.
+  after(sendNoticesQuietly);
   revalidatePath("/members/exchange");
   return done(out.message);
 }

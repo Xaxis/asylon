@@ -1,11 +1,15 @@
 // The emails that tell a roll a round is open, and remind whoever has not answered as it nears its
-// close (server/notices.ts sends them). Each names the round's number, when it closes and where to
-// answer, never a proposal's words or a region: email is the weakest channel the portal uses, so
-// what the circle decides stays in the portal.
+// close, and that tell a member an entry in the exchange waits for them (server/notices.ts sends
+// them). Each names the round's or entry's number, when it closes and where to answer, never a
+// proposal's words, a region, a member or what an entry says: email is the weakest channel the
+// portal uses, so what members decide and trade stays in the portal.
 import type { Kind } from "./consent.ts";
 
-/** Which roll: a proposal's (decisions by consent) or a round of the vote on the location. */
-export type Roll = "consent" | "vote";
+/**
+ * Which roll: a proposal's (decisions by consent), a round of the vote on the location, or the one
+ * member who answers an entry in the exchange.
+ */
+export type Roll = "consent" | "vote" | "exchange";
 export type Notice = "open" | "remind";
 
 /** A reminder goes out once the close is this near, */
@@ -31,8 +35,9 @@ const when = new Intl.DateTimeFormat("en-US", {
 
 export interface NoticeRound {
   id: number;
-  /** A proposal's kind; null for a round of the vote on the location. */
+  /** A proposal's kind; null for a round of the vote on the location or an exchange entry. */
   kind: Kind | null;
+  /** When it closes; for an exchange entry, when it lapses unconfirmed. */
   closes_at: Date;
 }
 
@@ -64,6 +69,31 @@ export function noticeText(
 ): NoticeText {
   const closes = `${when.format(r.closes_at)} UTC`;
   const key = `notice-${roll}-${r.id}-${memberId}-${notice}`;
+  if (roll === "exchange") {
+    const link = `${origin}/members/exchange`;
+    const what =
+      "Who recorded it, the hours and what was done are in the portal only, never in email.";
+    return notice === "open"
+      ? {
+          subject: `Entry ${r.id} in the exchange waits for you`,
+          lines: [
+            `A member recorded entry ${r.id} in the exchange with you. It counts only once you confirm it, and lapses unconfirmed on ${closes}.`,
+            `Confirm it in the portal if it is right, or decline it. ${what}`,
+            "You get this because you are in the exchange. One reminder follows if it still waits two days before it lapses.",
+          ],
+          link,
+          key,
+        }
+      : {
+          subject: `Entry ${r.id} in the exchange lapses ${when.format(r.closes_at).split(" at ")[0]}`,
+          lines: [
+            `Entry ${r.id} in the exchange still waits for you, and lapses unconfirmed on ${closes}.`,
+            `Confirm it in the portal if it is right, or decline it. ${what} This is the only reminder.`,
+          ],
+          link,
+          key,
+        };
+  }
   if (roll === "vote") {
     const link = `${origin}/members/vote`;
     return notice === "open"

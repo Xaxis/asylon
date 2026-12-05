@@ -534,7 +534,9 @@ the limits the design inputs `exchange_debit_limit_hours` and `exchange_credit_l
   `what`, `recorded_side` (`payer` or `payee`; the other side answers), `recorded_at`, `status`
   (`pending`, `confirmed`, `declined` or `cancelled`; a pending entry older than 14 days reads as
   lapsed), `answered_at`, `salt` (64 hex, never public), `entry_sha256` (SHA-256 of the canonical
-  JSON of `entryRecord`, fixed when recorded), `ledger_seq` (once confirmed). A trigger refuses an
+  JSON of `entryRecord`, fixed when recorded), `ledger_seq` (once confirmed), `told_at` and
+  `reminded_at` (when the member who answers it was emailed, and reminded two days before it
+  lapses; migration 0023). A trigger refuses an
   entry recorded other than pending, any change to one but its one answer or an erased side's link,
   and a confirmation after 14 days or with a side gone.
 

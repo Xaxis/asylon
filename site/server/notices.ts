@@ -1,7 +1,8 @@
 /**
  * Notices to a roll: one email to each member on a round's roll once it is open, and one reminder
  * to whoever has not answered once its close is near (site/lib/notices.ts has the texts and the
- * hours). Rounds are proposals (decisions by consent) and rounds of the vote on the location.
+ * hours). Rounds are proposals (decisions by consent) and rounds of the vote on the location. An
+ * entry in the exchange is told the same way to the one member who answers it, before it lapses.
  *
  * Each notice is claimed in the database first (its `told_at` or `reminded_at` set, under
  * `for update skip locked`) and released if the send fails, so runs that overlap never send one
@@ -14,6 +15,7 @@
  * mark notices sent that no member ever received.
  */
 import "server-only";
+import { ANSWER_DAYS } from "@/lib/exchange";
 import {
   type Notice,
   type NoticeRound,
@@ -42,6 +44,32 @@ async function claim(roll: Roll, notice: Notice, limit: number): Promise<Due[]> 
   const sql = pg();
   const remind = `${REMIND_HOURS} hours`;
   const settle = `${SETTLE_HOURS} hours`;
+  const lapse = `${ANSWER_DAYS} days`;
+  // An entry's one answerer: the side that did not record it, still in the exchange.
+  if (roll === "exchange")
+    return sql<Due[]>`
+      with due as (
+        select e.id, m.id as member_id from asylon.exchange_entries e
+          join asylon.members m
+            on m.id = case when e.recorded_side = 'payer' then e.payee else e.payer end
+          join asylon.exchange_accounts a on a.member_id = m.id
+         where e.status = 'pending' and e.recorded_at > now() - ${lapse}::interval
+           and m.email is not null and m.stage <> 'alumni'
+           and ${
+             notice === "open"
+               ? sql`e.told_at is null`
+               : sql`e.reminded_at is null and e.told_at <= now() - ${settle}::interval
+                     and e.recorded_at <= now() - ${lapse}::interval + ${remind}::interval`
+           }
+         order by e.id limit ${limit}
+           for update of e skip locked)
+      update asylon.exchange_entries e
+         set told_at = ${notice === "open" ? sql`now()` : sql`e.told_at`},
+             reminded_at = ${notice === "open" ? sql`e.reminded_at` : sql`now()`}
+        from due, asylon.members m
+       where e.id = due.id and m.id = due.member_id
+      returning e.id::int as id, null::text as kind, e.recorded_at + ${lapse}::interval as closes_at,
+                due.member_id, m.email`;
   if (roll === "consent" && notice === "open")
     return sql<Due[]>`
       with due as (
@@ -114,7 +142,11 @@ async function claim(roll: Roll, notice: Notice, limit: number): Promise<Due[]> 
 /** Gives a claimed notice back, so the next run tries it again. */
 async function release(roll: Roll, notice: Notice, d: Due): Promise<void> {
   const sql = pg();
-  if (roll === "consent" && notice === "open")
+  if (roll === "exchange" && notice === "open")
+    await sql`update asylon.exchange_entries set told_at = null where id = ${d.id}`;
+  else if (roll === "exchange")
+    await sql`update asylon.exchange_entries set reminded_at = null where id = ${d.id}`;
+  else if (roll === "consent" && notice === "open")
     await sql`update asylon.consent_electors set told_at = null
                where round_id = ${d.id} and member_id = ${d.member_id}`;
   else if (roll === "consent")
@@ -160,8 +192,10 @@ export async function sendNotices(): Promise<NoticeRun> {
   const order: [Roll, Notice][] = [
     ["consent", "open"],
     ["vote", "open"],
+    ["exchange", "open"],
     ["consent", "remind"],
     ["vote", "remind"],
+    ["exchange", "remind"],
   ];
   for (const [roll, notice] of order) {
     const due = await claim(roll, notice, CAP - run.sent - run.failed);

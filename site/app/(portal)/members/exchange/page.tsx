@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { after } from "next/server";
 import { ActionForm } from "@/components/portal/ActionForm";
 import styles from "@/components/Records.module.css";
 import {
@@ -22,6 +23,7 @@ import {
   mayTrade,
 } from "@/server/exchange";
 import { getMember } from "@/server/members";
+import { sendNoticesQuietly } from "@/server/notices";
 import { answerAction, joinAction, leaveAction, recordAction } from "./actions";
 
 export const metadata: Metadata = { title: "Exchange" };
@@ -32,6 +34,8 @@ const dayOf = (iso: string) => day.format(new Date(`${iso}T00:00:00Z`));
 
 export default async function Exchange() {
   const viewer = await requireViewer();
+  // Notices due go out after the page is sent: a reminder is due by the hour, not by the day.
+  after(sendNoticesQuietly);
   const member = await getMember(viewer.memberId);
   const limits = exchangeLimits();
   const may = mayTrade(member.stage);

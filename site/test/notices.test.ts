@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { WINDOW_DAYS } from "../lib/consent.ts";
+import { ANSWER_DAYS } from "../lib/exchange.ts";
 import { noticesOn, noticeText, REMIND_HOURS, SETTLE_HOURS } from "../lib/notices.ts";
 
 const ORIGIN = "https://asylon.space";
@@ -112,4 +113,28 @@ test("only production, or a database on this machine, sends notices", () => {
     true,
   );
   assert.equal(noticesOn({}), false);
+});
+
+test("an exchange entry's notice tells its one answerer, by number and lapse, never who or what", () => {
+  const entry = { id: 12, kind: null, closes_at: closes };
+  const open = noticeText("exchange", "open", entry, "m_ada", ORIGIN);
+  const remind = noticeText("exchange", "remind", entry, "m_ada", ORIGIN);
+  assert.equal(open.subject, "Entry 12 in the exchange waits for you");
+  assert.equal(remind.subject, "Entry 12 in the exchange lapses December 12, 2026");
+  assert.match(all(open), /lapses unconfirmed on December 12, 2026 at 1:14 PM UTC/);
+  assert.match(all(remind), /This is the only reminder/);
+  for (const t of [open, remind]) {
+    assert.equal(t.link, `${ORIGIN}/members/exchange`);
+    assert.match(all(t), /in the portal only, never in email/);
+    assert.doesNotMatch(all(t), /\d+(\.\d+)? h\b|hours? of|m_ada/);
+  }
+  assert.equal(open.key, "notice-exchange-12-m_ada-open");
+  assert.notEqual(open.key, remind.key);
+  assert.notEqual(open.key, noticeText("consent", "open", entry, "m_ada", ORIGIN).key);
+});
+
+test("an entry waits long enough for its reminder to settle after its notice", () => {
+  // Told when recorded, a member is due the reminder from the later of (lapse - REMIND_HOURS) and
+  // (told + SETTLE_HOURS) until it lapses: at least a day for the daily run to find it.
+  assert.ok(Math.min(REMIND_HOURS, ANSWER_DAYS * 24 - SETTLE_HOURS) >= 24);
 });
