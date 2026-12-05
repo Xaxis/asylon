@@ -457,6 +457,69 @@ Ledger kinds: `ballot` (`{type, round, ballot_sha256, change, at}`, under the me
 them) for each ballot cast or changed, and `vote` (`vote_opened`: round, shortlist, dates, roll;
 `vote_closed`: round, binding, roll, turnout, order, result_sha256) for each round.
 
+## Decisions by consent: `asylon.consent_rounds`, `consent_electors`, `consent_responses`
+
+Not files: rows in the database (migrations `0017_consent.sql`, `0018_roll_notices.sql`,
+`0019_decision_terms.sql` in `site/db/migrations/`), written by `site/server/consent.ts`; the rules
+are `site/lib/consent.ts` (the charter's sections 4 and 15).
+
+- `consent_rounds`: `id` (the proposal's number, 1 up across every kind), `kind` (`decision`,
+  `amendment` or `vote`), `title`, `body`, `reasons`, `protected` (an amendment to the purpose,
+  leaving or due process, which needs 90 percent), `follows` (the round it revises or puts to a
+  vote; at most one follows each), `terms` (a decision's spend terms for the treasury, one per line:
+  `Pay N sats to <address>` and `Fee at most N sats`, test networks only, read by
+  `site/lib/terms.ts`; never on an amendment), `proposal_sha256` (SHA-256 of the canonical JSON of
+  `proposalRecord`, which carries `terms_sha256`), `opens_at`, `closes_at`, `opened_by` (null once
+  that account is erased), and once closed `closed_at`, `outcome` (`adopted`, `objected`,
+  `too-few`, `rejected` or `withdrawn`) and `result` (the published `Tally`, or who withdrew it). A
+  trigger keeps the text, terms and dates fixed once open and the outcome fixed once closed.
+- `consent_electors`: the roll, fixed when the round opens: every member then at `founding` or
+  `resident`, with that stage, `told_at` and `reminded_at` (when the roll notice and the one
+  reminder were sent; migration 0018).
+- `consent_responses`: one per member a round, changed in place until it closes: `response`
+  (`consent` or `object`, in a vote `yes` or `no`), `reason` (an objection's, required),
+  `salt`, `response_sha256` (of the canonical JSON of `responseRecord`), `ledger_seq`, `given_at`,
+  `changed_at`, `changes`.
+
+Ledger kinds: `consent` (`consent_opened`, `consent_withdrawn`, `consent_closed`, under no member)
+and `response` (`{type, round, response_sha256, change, at}`, under the member). The public pages
+(`/ledger/decisions`) show a closed round's words, reasons, count and outcome, a terms' hash but
+never the terms, and never who brought it or who answered how.
+
+## The spend dossier: `asylon.treasury_spends`
+
+Not a file: rows in the database (migration `site/db/migrations/0020_treasury_spends.sql`), written
+by `site/server/spends.ts` after `readRecord` in `site/lib/check.ts` reads the signed PSBT against
+the resolution's terms. One row per spend: `round_id` (an adopted decision with terms; a trigger
+refuses any other), `network` (`signet`, `testnet4`, `testnet` or `regtest`), `txid` (unique),
+`psbt_sha256`, `fee_sats`, `signers` (`fingerprint <hex>` from the PSBT's key origins, else
+`key <first 8 hex>`), `recorded_by` (null once that account is erased), `recorded_at`,
+`ledger_seq`. A recorded spend never changes. Ledger kind `spend` (`spend_recorded`: round,
+`terms_sha256`, network, txid, `psbt_sha256`, `fee_sats`, signers joined), under no member. Only
+the founding circle and the founder see a spend's details; the public record of the decision gives
+only how many and when.
+
+## The circle's parcel checks: `asylon.parcel_shortlist`, `parcel_findings`
+
+Not files: rows in the database (migration `site/db/migrations/0021_parcel_checks.sql`), written by
+`site/server/parcel-checks.ts`; the written checks and how a farm stands are
+`site/lib/parcel-checks.ts`, the thresholds `model/src/parcel.ts`.
+
+- `parcel_shortlist`: `parcel` (a farm's id in `data/parcel-candidates.json`), `reason`,
+  `added_by`, `added_at`, `added_seq`, and once dropped `dropped_reason`, `dropped_by`,
+  `dropped_at`, `dropped_seq`. At most one row per farm is on the shortlist at a time (a unique
+  partial index), three at most (`SHORTLIST_MAX`, checked under a lock). A trigger keeps a
+  shortlisting fixed but for its one drop.
+- `parcel_findings`: `parcel`, `item` (a threshold's id, or a written check's: `title`, `water`,
+  `soil`, `rules`, and in Uruguay `category` and `supply`), either `value` and `unit` (a
+  measurement, in the plan's unit for that threshold) or `outcome` (`clear` or `problem`), `note`,
+  `evidence_sha256` (of the document it rests on, taken in the member's browser; the document is
+  never sent), `recorded_by`, `recorded_at`, `ledger_seq`. A trigger refuses a finding on a farm off
+  the shortlist and any change to one; the latest finding on an item counts.
+
+Ledger kind `parcel` (`parcel_shortlisted`, `parcel_dropped`, `parcel_finding` with the value as a
+string), under no member. Only members at founding or resident and the founder read any of it.
+
 ## Parcel facts: `data/derived/parcel-facts.json`
 
 Written by `scripts/geo-parcel.ts`, per region, with the region's own `sources`. In the United
