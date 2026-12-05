@@ -257,9 +257,11 @@ export default async function Account() {
       <section className="panel stack" aria-labelledby="export">
         <h2 id="export">Your data</h2>
         <p style={{ margin: 0 }}>
-          Everything we hold about you, in one file: profile, skills, checklist, pledges, keys,
-          signatures, ledger records with their salts, sessions, access tokens, the places you
-          proposed and your audit log.
+          Everything we hold about you, in one file: profile, skills, checklist, applications,
+          pledges, keys, signatures, ledger records with their salts, ballots, the proposals you
+          brought and your answers, the spends and parcel checks you recorded, your entries in the
+          exchange, refresh reminders, sessions, access tokens, the places you proposed and your
+          audit log.
         </p>
         <p style={{ margin: 0 }}>
           <a className="btn quiet" href="/members/account/export" download>
@@ -271,12 +273,16 @@ export default async function Account() {
       <section className="panel stack danger" aria-labelledby="delete">
         <h2 id="delete">Delete your account</h2>
         <p style={{ margin: 0 }}>
-          This deletes your profile, skills, pledges, keys, signatures, sessions, access tokens and
-          the places you proposed that were never featured now. A place the founder featured stays
-          on the site without your name, as the form said it would. Your ledger entries keep only
-          their hash (so other people&apos;s receipts still verify) and lose their content and salt,
-          so nothing about you can be recovered from them. Download your data first if you want your
-          receipts.
+          This deletes your profile, skills, applications, pledges, keys, signatures, ballots,
+          answers to proposals, refresh reminders, sessions, access tokens and the places you
+          proposed that were never featured now. A place the founder featured stays on the site
+          without your name, as the form said it would. What you did with the circle stays with it,
+          no longer linked to you: a proposal you brought, a spend or parcel check you recorded, and
+          your entries in the exchange, since the other member&apos;s balance rests on them. A count
+          already published keeps its fingerprints, which never named you. Your ledger entries keep
+          only their hash (so other people&apos;s receipts still verify) and lose their content and
+          salt, so nothing about you can be recovered from them. Download your data first if you
+          want your receipts.
           {member.did_oc_from === "connect"
             ? " We also ask orangecheck to delete the account it made for you, unless you have claimed it."
             : ""}

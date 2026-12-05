@@ -9,7 +9,8 @@
 // revoked or expired. A new member signs in and makes a token on the Account page, both over plain
 // HTTP as a browser without JavaScript would (the sign-in API, then the page's own forms), so the
 // run needs no browser until the shots. The member proposes a place and is
-// offered no steward or admin tool. The admin makes a token, reads every proposal, features one and
+// offered no steward or admin tool; a token with the mine scope reads what waits for them, and one
+// without it does not. The admin makes a token, reads every proposal, features one and
 // finds it on /location without the proposer's name or address, takes it off again and reads the
 // audit log, where no address is shown whole. A real MCP client (the SDK's) connects and lists the
 // tools. The new pages are checked with axe and photographed at phone and desk widths, light and
@@ -365,8 +366,8 @@ try {
     (tag) => /value="([a-z]+)"/.exec(tag)?.[1],
   );
   check(
-    scopeBoxes.join() === "read,propose",
-    `a member may give a token read and propose, nothing more (offered: ${scopeBoxes.join() || "none"})`,
+    scopeBoxes.join() === "read,mine,propose",
+    `a member may give a token read, mine and propose, nothing more (offered: ${scopeBoxes.join() || "none"})`,
   );
   const memberToken = await makeToken(member, `proof ${stamp}`, ["propose"]);
   check(/^asy_[A-Za-z0-9_-]{43}$/.test(memberToken), "the Account page shows the new token once");
@@ -425,6 +426,41 @@ try {
   );
   const sneakLog = await call("read_audit_log", {}, memberToken);
   check(sneakLog.error, "a member's read_audit_log call is refused");
+
+  // What waits for the member, through a token that holds the mine scope. The propose token above
+  // was made without it, so it reads none of the member's own records.
+  check(
+    !mine.includes("waiting_for_me"),
+    "a token without the mine scope is not offered waiting_for_me",
+  );
+  const blind = await call("waiting_for_me", {}, memberToken);
+  check(blind.error, "and its waiting_for_me call is refused");
+  // A wallet past its planned refresh. No next_due_at, so no email is sent for it.
+  const moved = new Date(Date.now() - 300 * 86_400_000).toISOString().slice(0, 10);
+  const [rem] = await q<{ id: number }>(
+    `insert into asylon.refresh_reminders (member_id, label, lock_blocks, moved_on)
+     values ($1, $2, 52560, $3::date) returning id::int as id`,
+    [member.id, `MCP proof wallet ${stamp}`, moved],
+  );
+  const mineToken = await makeToken(member, `proof mine ${stamp}`, ["mine"]);
+  const mineTools = await toolNames(mineToken);
+  check(
+    mineTools.includes("waiting_for_me") && !mineTools.includes("propose_place"),
+    "a token with only the mine scope is offered waiting_for_me and not proposing",
+  );
+  const waits = await call("waiting_for_me", {}, mineToken);
+  const due = (
+    (waits.data?.refresh ?? []) as { reminder: number; name: string; state: string; link: string }[]
+  ).find((r) => r.reminder === rem?.id);
+  check(
+    !waits.error &&
+      due?.name === `MCP proof wallet ${stamp}` &&
+      due.state === "due a refresh" &&
+      due.link === `${ORIGIN}/members/reminders#reminder-${rem?.id}` &&
+      Array.isArray(waits.data?.proposals) &&
+      (waits.data?.exchange as { waiting: number } | undefined)?.waiting === 0,
+    "waiting_for_me lists the member's wallet due a refresh, with its link, and nothing else waiting",
+  );
   const [created] = await q<{ detail: Record<string, string> }>(
     "select detail from asylon.audit_log where action = 'proposal.created' and detail->>'proposal' = $1",
     [pid],
@@ -437,6 +473,7 @@ try {
   // The founder.
   const admin = await signIn(ADMIN);
   const adminToken = await makeToken(admin, `proof admin ${stamp}`, [
+    "mine",
     "propose",
     "steward",
     "admin",
@@ -447,6 +484,11 @@ try {
       all.includes("read_audit_log") &&
       all.includes("list_proposals"),
     `the admin's token is offered every tool (${all.length})`,
+  );
+  const adminWaits = await call("waiting_for_me", {}, adminToken);
+  check(
+    !adminWaits.error && !adminWaits.text.includes("MCP proof wallet"),
+    "the admin's waiting_for_me reads only the admin's own records, never the member's",
   );
   const listed = await call("list_proposals", { status: "proposed" }, adminToken);
   const seen = (

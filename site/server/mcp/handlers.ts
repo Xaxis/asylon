@@ -46,6 +46,7 @@ import {
 } from "../proposals";
 import { applySetting, readSettings } from "../settings";
 import { closeDue, type Round, round, rounds } from "../vote";
+import { waitingFor } from "../waiting";
 import type { Caller } from "./caller";
 
 /** A refusal the caller should read: answered as a tool error in plain words. */
@@ -68,7 +69,7 @@ function actorOf(c: Caller): Actor {
   };
 }
 
-function need(c: Caller, scope: "propose" | "steward" | "admin") {
+function need(c: Caller, scope: "mine" | "propose" | "steward" | "admin") {
   if (!c.scopes.includes(scope))
     throw new Refusal(`This needs a token with the ${scope} scope, which this connection lacks.`);
 }
@@ -545,6 +546,35 @@ export const HANDLERS: Handlers = {
     return {
       proposal: shown(p, c),
       next: "It is waiting for the founder. Featured, it would appear on the public Location page with only what can be computed from its point; it is scored only once its research is written in the repository.",
+    };
+  },
+
+  async waiting_for_me(_i, c) {
+    need(c, "mine");
+    const w = await waitingFor(actorOf(c).memberId);
+    const at = (d: Date | null) => d?.toISOString() ?? null;
+    return {
+      proposals: w.proposals.map((p) => ({
+        id: p.id,
+        kind: p.kind,
+        closes_at: at(p.closes_at),
+        link: `${c.origin}/members/decisions/${p.id}`,
+      })),
+      vote: w.vote
+        ? { round: w.vote.id, closes_at: at(w.vote.closes_at), link: `${c.origin}/members/vote` }
+        : null,
+      exchange: {
+        waiting: w.entries.count,
+        first_lapses_at: w.entries.count ? at(w.entries.lapses_at) : null,
+        link: `${c.origin}/members/exchange`,
+      },
+      refresh: w.refresh.map((r) => ({
+        reminder: r.id,
+        name: r.label,
+        state: r.state === "open" ? "may be open" : "due a refresh",
+        lock_opens_about: at(r.opens_at),
+        link: `${c.origin}/members/reminders#reminder-${r.id}`,
+      })),
     };
   },
 

@@ -227,6 +227,15 @@ export const TOOLS = [
     alwaysLoad: true,
   }),
   tool({
+    name: "waiting_for_me",
+    title: "What waits for you",
+    scope: "mine",
+    description:
+      "Lists what waits on this member in the portal, as the overview does: proposals on whose roll they are and have not answered, with when each closes; an open round of the vote on the location they have not voted in; how many exchange entries wait for them to confirm or decline, with when the first lapses; and their own wallets due a refresh, by the name they gave each, with when its lock opens. Each has a link to the page where they answer it. It only reads: answering happens in the portal, never through a token.",
+    input: none,
+    hints: READ,
+  }),
+  tool({
     name: "propose_place",
     title: "Propose a candidate place",
     scope: "propose",

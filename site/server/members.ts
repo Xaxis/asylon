@@ -152,9 +152,12 @@ export async function maybePromote(memberId: string): Promise<boolean> {
 }
 
 /**
- * Deletes a member, as the privacy notice promises: profile, skills, pledges, keys, signatures,
- * sessions and access tokens go now, and so do the places they proposed that never went public
- * (the trigger in migration 0008; a featured place stays, never naming its proposer). Ledger entries keep their leaf hash, so receipts of others in the same batch
+ * Deletes a member, as the privacy notice promises: profile, skills, applications, pledges, keys,
+ * signatures, ballots, answers to proposals, refresh reminders, sessions and access tokens go now
+ * (each references the member on delete cascade), and so do the places they proposed that never
+ * went public (the trigger in migration 0008; a featured place stays, never naming its proposer).
+ * What the circle keeps (a proposal they brought, a spend or parcel check they recorded, an
+ * exchange entry) is set to no one (on delete set null). Ledger entries keep their leaf hash, so receipts of others in the same batch
  * still verify, but lose their record and salt: nothing about the member can be recovered from
  * them. The orangecheck identity made for them through Connect is deleted too (oc/provision.ts);
  * an orangecheck account of their own is theirs and is left alone. A member deletes their own

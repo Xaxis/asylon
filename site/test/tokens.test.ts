@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { capScopes, SCOPES, scopesFor } from "../lib/scopes.ts";
 import {
@@ -19,17 +19,17 @@ const steward = { steward: true, admin: false };
 const admin = { steward: true, admin: true };
 
 test("each role may hold exactly its scopes", () => {
-  assert.deepEqual(scopesFor(member), ["read", "propose"]);
-  assert.deepEqual(scopesFor(steward), ["read", "propose", "steward"]);
-  assert.deepEqual(scopesFor(admin), ["read", "propose", "steward", "admin"]);
+  assert.deepEqual(scopesFor(member), ["read", "mine", "propose"]);
+  assert.deepEqual(scopesFor(steward), ["read", "mine", "propose", "steward"]);
+  assert.deepEqual(scopesFor(admin), ["read", "mine", "propose", "steward", "admin"]);
   // The admin is a steward even when the steward flag is missing.
   assert.deepEqual(scopesFor({ steward: false, admin: true }), [...SCOPES]);
 });
 
 test("a token's scopes are capped by its member's role", () => {
-  const everything = ["read", "propose", "steward", "admin"];
-  assert.deepEqual(capScopes(everything, member), ["read", "propose"]);
-  assert.deepEqual(capScopes(everything, steward), ["read", "propose", "steward"]);
+  const everything = ["read", "mine", "propose", "steward", "admin"];
+  assert.deepEqual(capScopes(everything, member), ["read", "mine", "propose"]);
+  assert.deepEqual(capScopes(everything, steward), ["read", "mine", "propose", "steward"]);
   assert.deepEqual(capScopes(everything, admin), everything);
   // Read is always given; unknown scopes are dropped, never kept.
   assert.deepEqual(capScopes([], member), ["read"]);
@@ -39,10 +39,14 @@ test("a token's scopes are capped by its member's role", () => {
 });
 
 test("the database accepts exactly the scopes the code knows", () => {
-  const sql = readFileSync(
-    new URL("../db/migrations/0008_tokens_proposals.sql", import.meta.url),
-    "utf8",
-  );
+  // The newest migration that sets the check is the one in force.
+  const dir = new URL("../db/migrations/", import.meta.url);
+  const sql =
+    readdirSync(dir)
+      .sort()
+      .map((f) => readFileSync(new URL(f, dir), "utf8"))
+      .filter((t) => /scopes <@ array\[/.test(t))
+      .at(-1) ?? "";
   const listed = /scopes <@ array\[([^\]]*)\]/.exec(sql)?.[1] ?? "";
   const allowed = [...listed.matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
   assert.deepEqual(allowed, [...SCOPES]);

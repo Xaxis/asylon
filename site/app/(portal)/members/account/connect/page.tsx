@@ -14,6 +14,7 @@ export const dynamic = "force-dynamic";
 
 const GROUPS: { scope: ToolScope; title: string; who: string }[] = [
   { scope: "public", title: "Read", who: "Anyone, with or without a token." },
+  { scope: "mine", title: "Mine", who: "Any signed-in member, with the mine scope." },
   { scope: "propose", title: "Propose", who: "Any signed-in member, with the propose scope." },
   { scope: "steward", title: "Steward", who: "Stewards, with the steward scope." },
   { scope: "admin", title: "Admin", who: "The founder, with the admin scope." },

@@ -9,6 +9,7 @@ const why = "A wet, hilly valley far from any target, with cheap land and a farm
 /** For every tool: inputs it must accept, and inputs it must refuse. */
 const CASES: Record<ToolName, { good: unknown[]; bad: unknown[] }> = {
   get_connection: { good: [{}], bad: [{ as: "admin" }, null, "x"] },
+  waiting_for_me: { good: [{}], bad: [{ member: "m_other" }, null] },
   list_regions: {
     good: [
       {},
@@ -232,6 +233,12 @@ test("a caller is offered only the tools its scopes allow", () => {
   assert.ok(member.includes("propose_place") && member.includes("withdraw_proposal"));
   assert.ok(!member.includes("list_proposals"), "a member cannot read every proposal");
   assert.ok(!member.some((n) => TOOLS.find((t) => t.name === n)?.scope === "admin"));
+  // A token made before the mine scope existed holds only what it held then: none of the
+  // member's own records.
+  assert.ok(!member.includes("waiting_for_me"), "mine is given only when asked for");
+  assert.ok(
+    names(capScopes(["mine"], { steward: false, admin: false })).includes("waiting_for_me"),
+  );
 
   const steward = names(
     capScopes(["propose", "steward", "admin"], { steward: true, admin: false }),
@@ -239,7 +246,9 @@ test("a caller is offered only the tools its scopes allow", () => {
   assert.ok(steward.includes("list_proposals"));
   assert.ok(!steward.includes("feature_proposal") && !steward.includes("read_audit_log"));
 
-  const admin = names(capScopes(["propose", "steward", "admin"], { steward: true, admin: true }));
+  const admin = names(
+    capScopes(["mine", "propose", "steward", "admin"], { steward: true, admin: true }),
+  );
   assert.equal(admin.length, TOOLS.length);
 });
 
