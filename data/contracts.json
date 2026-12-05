@@ -252,6 +252,15 @@
         "spending_paths": 23
       }
     },
+    "refresh": {
+      "every_days": 90,
+      "alert_days": [
+        120,
+        150,
+        165
+      ],
+      "older": 25920
+    },
     "legal": {
       "document": "Treasury policy; bylaws (stewards' duties); recovery holders' agreement",
       "clause": "No transaction may be signed from the Treasury unless it implements a resolution recorded in the Register. Recovery key holders may sign only on written evidence that the Council cannot act, or on court order, and only to transfer funds to a wallet named by the Cooperative's successor stewards.",

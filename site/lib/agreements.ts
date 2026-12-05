@@ -55,6 +55,8 @@ export interface Contract {
     paths?: { signers: string; timelock: string | null }[];
     compile?: Record<string, unknown>;
   };
+  /** When coins must be moved to keep a timelock closed, and when the portal warns (data/SCHEMA.md). */
+  refresh?: { every_days: number; alert_days: number[]; older: number };
   legal: { document: string; clause: string; enforces: string };
   /** The Register document that governs it, read at /charter/<id>, if one is drafted. */
   agreement?: string;

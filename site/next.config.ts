@@ -18,8 +18,9 @@ const https = !(process.env.PUBLIC_ORIGIN ?? "https:").startsWith("http:");
 // Public pages load Overlook's visit counter (components/VisitCounter.tsx), the founder's own
 // analytics: its script comes from there and reports there, so it is allowed in script-src and
 // connect-src and nowhere else. The portal's policy (proxy.ts) never allows it. The contract lab
-// (/treasury/lab) also talks to the public test networks' explorers, from the visitor's browser; no
-// other page may connect anywhere but this origin and Overlook.
+// (/treasury/lab) and the watch page (/treasury/watch) also talk to the public test networks'
+// explorers, from the visitor's browser; no other page may connect anywhere but this origin and
+// Overlook.
 const COUNTER = "https://overlook.technology";
 const LAB_CONNECT = "https://mutinynet.com https://mempool.space";
 const staticCsp = (connect: string) =>
@@ -87,10 +88,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: common },
       {
-        source: "/((?!members|signin|api|treasury/lab).*)",
+        source: "/((?!members|signin|api|treasury/lab|treasury/watch).*)",
         headers: [{ key: "Content-Security-Policy", value: STATIC_CSP }],
       },
       { source: "/treasury/lab", headers: [{ key: "Content-Security-Policy", value: LAB_CSP }] },
+      { source: "/treasury/watch", headers: [{ key: "Content-Security-Policy", value: LAB_CSP }] },
       {
         source: "/(members|signin)(.*)",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

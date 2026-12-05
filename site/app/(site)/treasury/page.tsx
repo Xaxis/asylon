@@ -26,6 +26,9 @@ export default function TreasuryPage() {
           <Link className="btn" href="/treasury/lab">
             Try the contracts on a test network
           </Link>
+          <Link className="btn quiet" href="/treasury/watch">
+            Watch a contract
+          </Link>
         </p>
       </PageHead>
       <section className="section">

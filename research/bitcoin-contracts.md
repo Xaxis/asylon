@@ -1289,6 +1289,13 @@ a registered key.
 5. **Watch-only transparency, demo first.** A page that renders balances, UTXO ages and "refresh
    due" dates from a descriptor, shown on signet until real funds exist.
 
+   **On the site, from 2026-12-05.** The watch page takes a contract built in the lab or a pasted
+   descriptor with public keys only, refuses private and mainnet keys, and reads the test
+   network's explorer from the visitor's browser. It shows each coin's age, when each lock opens
+   on it, and whether a refresh is due or missed, with the treasury's planned refresh and alert
+   days scaled to the descriptor's shortest lock. Watching the real treasury waits for
+   village-controlled infrastructure (section 6.3).
+
 ### 6.2 Later
 
 - A spend checker that runs in the member's browser (6.4).

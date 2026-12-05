@@ -891,6 +891,14 @@ Every money arrangement, one object each, read by /treasury, /treasury/<id>, the
   `tr(`.
 - `onchain.paths[].signers`: who signs on a path, in words; key names in it (`member_r`, `C1..C5`)
   are put in plain words by `site/lib/keys.ts`.
+- `refresh` (optional): for a contract whose coins must be moved before a timelock opens,
+  `{ "every_days", "alert_days", "older" }`. `older` is the relative lock the refresh keeps closed, in
+  blocks, and must be the shortest `older(n)` in `onchain.miniscript`; `every_days` is the planned
+  self-transfer interval; `alert_days` are when the portal warns that a refresh was missed, counted
+  from the day a coin confirmed, ascending, after `every_days` and before the lock opens (144 blocks
+  a day). `check:data` also fails unless the contract's `mitigations` name every alert day, so the
+  prose and the numbers cannot drift. The watch page (`/treasury/watch`) scales these days to the
+  shortest relative lock of whatever descriptor it watches.
 
 ## Proposed places: `data/proposals.json`
 

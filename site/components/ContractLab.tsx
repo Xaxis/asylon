@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { keyLabel, pathLock, pathSigners } from "@/lib/keys";
-import type { LabContract, LabPath } from "@/lib/lab/contract";
+import { type Built, CHAINS, type Chain, loadLab, saveLab } from "@/lib/lab/chains";
+import type { LabPath } from "@/lib/lab/contract";
 
 type Lib = typeof import("@/lib/lab/contract");
 export type LabSpec = {
@@ -13,43 +14,8 @@ export type LabSpec = {
   paths: { signers: string; timelock: string | null }[];
 };
 
-/** Public test networks with a mempool-style API that answers a browser directly. */
-const CHAINS = {
-  mutinynet: {
-    label: "Mutinynet",
-    note: "a public signet with a block every 30 seconds",
-    api: "https://mutinynet.com/api",
-    explorer: "https://mutinynet.com",
-    faucet: "https://faucet.mutinynet.com",
-    seconds: 30,
-  },
-  signet: {
-    label: "Signet",
-    note: "Bitcoin's standard test signet, a block about every 10 minutes",
-    api: "https://mempool.space/signet/api",
-    explorer: "https://mempool.space/signet",
-    faucet: "https://signetfaucet.com",
-    seconds: 600,
-  },
-} as const;
-type Chain = keyof typeof CHAINS;
-type Built = LabContract & { chain: Chain };
 type Coin = { txid: string; vout: number; value: number; height: number | null };
 type Entry = { at: string; path: string; ok: boolean; text: string; txid?: string };
-
-const STORE = "asylon-lab-v1";
-const load = (): { chain?: Chain; built?: Record<string, Built> } => {
-  try {
-    return JSON.parse(localStorage.getItem(STORE) ?? "{}");
-  } catch {
-    return {};
-  }
-};
-const save = (v: { chain: Chain; built: Record<string, Built> }) => {
-  try {
-    localStorage.setItem(STORE, JSON.stringify(v));
-  } catch {}
-};
 
 const num = (n: number) => n.toLocaleString("en-US");
 const days = (blocks: number) => Math.round((blocks * 10) / 60 / 24);
@@ -84,7 +50,10 @@ export function ContractLab({ contracts }: { contracts: LabSpec[] }) {
   const [copied, setCopied] = useState(false);
   // Coins this page has spent: an explorer that has not caught up yet must not offer them again.
   const spent = useRef(new Set<string>());
-  const restored = useRef(false);
+  // Saving waits until what was restored has rendered: a save in the same commit as the restore
+  // wrote the empty first state over the store, and React's second mount in development then read
+  // that back, so a reload lost every contract built.
+  const [restored, setRestored] = useState(false);
 
   const spec = contracts.find((c) => c.id === id) as LabSpec;
   const net = CHAINS[chain];
@@ -96,14 +65,14 @@ export function ContractLab({ contracts }: { contracts: LabSpec[] }) {
     // A link from a contract's page names it: /treasury/lab?c=treasury
     const asked = new URLSearchParams(window.location.search).get("c");
     if (asked && contracts.some((c) => c.id === asked)) setId(asked);
-    const s = load();
+    const s = loadLab();
     if (s.chain && s.chain in CHAINS) setChain(s.chain);
     if (s.built) setBuilt(s.built);
-    restored.current = true;
+    setRestored(true);
   }, []);
   useEffect(() => {
-    if (restored.current) save({ chain, built });
-  }, [chain, built]);
+    if (restored) saveLab({ chain, built });
+  }, [restored, chain, built]);
 
   const allPaths = useMemo(() => (lib && lab ? lib.paths(lab.miniscript) : []), [lib, lab]);
   // Start with the first path's signers chosen, so the page shows a working spend straight away.

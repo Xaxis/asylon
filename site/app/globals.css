@@ -4529,6 +4529,48 @@ a.question:hover .q-go {
   margin: 0;
   color: var(--signal);
 }
+/* The watch page (/treasury/watch): a contract watched from its descriptor alone. Each stage says
+   itself in words; the left rule only repeats it. */
+.watch-source {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.watch-descriptor {
+  font: 0.8rem / 1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.watch-status {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+.watch-status p {
+  margin: 0;
+}
+.watch-status[data-stage="fine"] {
+  border-left-color: var(--accent);
+}
+.watch-status[data-stage="planned"],
+.watch-status[data-stage="alert"] {
+  border-left-color: var(--earth);
+}
+.watch-status[data-stage="open"] {
+  border-left-color: var(--signal);
+}
+.watch-coins td,
+.watch-coins th {
+  white-space: nowrap;
+}
+.watch-receive .lab-address code {
+  overflow-wrap: anywhere;
+}
 .lab-code summary {
   cursor: pointer;
   font-weight: 560;

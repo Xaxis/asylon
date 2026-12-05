@@ -670,6 +670,35 @@ for (const c of contractList) {
     fail(where, "the plain lead uses a technical term");
   if ("agreement" in c && !registerText(c.agreement))
     fail(where, `agreement ${String(c.agreement)} has no agreements/<id>/v<n>.md`);
+  if ("refresh" in c) checkRefresh(where, c);
+}
+
+// A refresh schedule (data/SCHEMA.md, Contracts): it keeps the contract's shortest relative lock
+// closed, its alerts fall after the planned refresh and before that lock opens, and the
+// mitigations say the same days the numbers do.
+function checkRefresh(where: string, c: Record<string, unknown>) {
+  const r = c.refresh as { every_days?: unknown; alert_days?: unknown; older?: unknown };
+  const onchain = c.onchain as { miniscript?: unknown } | undefined;
+  const olders = [...String(onchain?.miniscript ?? "").matchAll(/older\((\d+)\)/g)].map((m) =>
+    Number(m[1]),
+  );
+  const every = Number(r.every_days);
+  const alerts = Array.isArray(r.alert_days) ? r.alert_days.map(Number) : [];
+  const older = Number(r.older);
+  if (!olders.length) return fail(where, "refresh given but the miniscript has no older()");
+  if (older !== Math.min(...olders))
+    fail(where, `refresh.older ${older} is not the shortest older() (${Math.min(...olders)})`);
+  if (!Number.isInteger(every) || every <= 0) fail(where, "refresh.every_days is not a whole day");
+  if (!alerts.length || alerts.some((d) => !Number.isInteger(d)))
+    fail(where, "refresh.alert_days is not a list of whole days");
+  const days = [every, ...alerts];
+  if (days.some((d, i) => i > 0 && d <= (days[i - 1] as number)))
+    fail(where, "refresh days are not ascending from every_days through alert_days");
+  if (days.some((d) => d * 144 >= older))
+    fail(where, `a refresh day falls on or after the lock opens (${older} blocks)`);
+  const said = (Array.isArray(c.mitigations) ? c.mitigations : []).join(" ");
+  for (const d of alerts)
+    if (!new RegExp(`\\b${d}\\b`).test(said)) fail(where, `mitigations do not name alert day ${d}`);
 }
 const contractAgreement = new Map(contractList.map((c) => [String(c.id), c.agreement]));
 

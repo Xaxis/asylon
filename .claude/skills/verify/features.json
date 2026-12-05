@@ -343,7 +343,8 @@
       "reach": "node --env-file=.env tools/site/orangecheck.ts (local DATABASE_URL, server on the test stack)",
       "area": "members",
       "tests": [
-        "site/test/oc-attest.test.ts"
+        "site/test/oc-attest.test.ts",
+        "site/test/pledges.test.ts"
       ]
     },
     {
@@ -419,7 +420,8 @@
       "reach": "import from '@asylon/model/canonical'",
       "area": "exports",
       "tests": [
-        "site/test/oc-attest.test.ts"
+        "site/test/oc-attest.test.ts",
+        "site/test/vote.test.ts"
       ]
     },
     {
@@ -455,6 +457,7 @@
       "tests": [
         "site/test/crumbs.test.ts",
         "site/test/pathway.test.ts",
+        "site/test/pledges.test.ts",
         "site/test/register.test.ts"
       ]
     },
@@ -467,6 +470,7 @@
       "tests": [
         "site/test/crumbs.test.ts",
         "site/test/pathway.test.ts",
+        "site/test/pledges.test.ts",
         "site/test/register.test.ts"
       ]
     },
@@ -924,6 +928,14 @@
       "kind": "page",
       "entry": "site/app/(site)/treasury/lab/page.tsx",
       "reach": "http://localhost:4610/treasury/lab",
+      "area": "treasury",
+      "tests": []
+    },
+    {
+      "id": "page:/treasury/watch",
+      "kind": "page",
+      "entry": "site/app/(site)/treasury/watch/page.tsx",
+      "reach": "http://localhost:4610/treasury/watch",
       "area": "treasury",
       "tests": []
     },
