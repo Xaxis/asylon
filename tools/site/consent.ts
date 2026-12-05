@@ -6,7 +6,8 @@
 //     ORIGIN=http://localhost:4652 ADMIN=test-admin-consent@example.com node tools/site/consent.ts
 //
 // A decision is objected to, revised, objected to again and put to a vote of 75 percent, which
-// falls short; the founder brings a decision the circle adopts by consent; a proposal is withdrawn; an
+// falls short; the founder brings a treasury resolution, a decision with spend terms, that the
+// circle adopts by consent and a signer takes to the spend checker; a proposal is withdrawn; an
 // amendment closes with too few consents. Throughout: only the roll answers, an objection needs a
 // reason, the circle sees names and reasons but a vote shows only counts, the public pages never
 // name anyone, each answer's receipt rebuilds the hash on the ledger, and a member who deletes their
@@ -186,7 +187,14 @@ async function closeSoon(id: number) {
 /** Opens a proposal from the form on /members/decisions (or a revision's form); returns its number. */
 async function propose(
   who: Who,
-  fields: { title: string; body: string; reasons: string; days?: string; kind?: string },
+  fields: {
+    title: string;
+    body: string;
+    reasons: string;
+    days?: string;
+    kind?: string;
+    terms?: string;
+  },
   path = "/members/decisions",
 ): Promise<number> {
   await who.page.goto(`${path}#propose`);
@@ -199,6 +207,10 @@ async function propose(
     .getByLabel("The reasons: why, written in the Register with the decision")
     .fill(fields.reasons);
   if (fields.days) await form.getByLabel("Days it is open").fill(fields.days);
+  if (fields.terms)
+    await form
+      .getByLabel("Spend terms, for a resolution of the treasury (optional)")
+      .fill(fields.terms);
   await form.getByRole("button", { name: "Open the proposal" }).click();
   await who.page.waitForURL(/\/members\/decisions\/\d+$/, { timeout: 120_000 });
   return Number(/(\d+)$/.exec(who.page.url())?.[1]);
@@ -385,6 +397,7 @@ try {
         reasons: reasons1,
         protected: false,
         follows: null,
+        terms: null,
       }),
     ),
   );
@@ -406,6 +419,7 @@ try {
     opened.record.type === "consent_opened" &&
       opened.record.proposal_sha256 === hash1 &&
       opened.record.roll === 4 &&
+      opened.record.terms_sha256 === null &&
       opened.member_id === null,
     "a consent ledger entry records the opening with the proposal's hash and the roll, under no member",
   );
@@ -758,17 +772,81 @@ try {
   );
   await look(ada.ctx, `/members/decisions/${p3}`, "consent-vote");
 
-  // Proposal 4: the founder brings a decision; the circle adopts it by consent.
+  // Proposal 4: the founder brings a treasury resolution, a decision with spend terms; the circle
+  // adopts it by consent, and a signer takes its terms to the spend checker.
+  const title4 = "Retain a lawyer in Lavalleja to review the charter";
+  const body4 =
+    "The circle asks the founder to retain a lawyer in Lavalleja to review the charter in writing, and pays the retainer from the practice treasury on signet.";
+  const reasons4 =
+    "Proposals 1 to 3 showed the circle wants the lawyer's review before the charter binds.";
+  // A Taproot payee (BIP 341, the generator as its internal key) and a BIP 173 test vector.
+  const taproot = "tb1pmfr3p9j00pfxjh0zmgp99y8zftmd3s5pmedqhyptwy6lm87hf5ssk79hv2";
+  const wpkh = "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx";
+  const terms4 = `Pay 250000 sats to ${taproot}\nPay 1200 sats to ${wpkh}\nFee at most 2000 sats`;
+  await founder.page.goto("/members/decisions#propose");
+  const form4 = founder.page.locator("#propose form");
+  await hydrated(form4.getByRole("button", { name: "Open the proposal" }));
+  await form4.getByLabel("Title").fill(title4);
+  await form4.getByLabel("The proposal: what the circle decides").fill(body4);
+  await form4
+    .getByLabel("The reasons: why, written in the Register with the decision")
+    .fill(reasons4);
+  await form4
+    .getByLabel("Spend terms, for a resolution of the treasury (optional)")
+    .fill(`Pay 250,000 sats to ${taproot}`);
+  const roundsNow = await count("select 1 from asylon.consent_rounds");
+  check(
+    (await send(form4, "Open the proposal")).includes(
+      "The spend terms: The terms need a fee cap",
+    ) && (await count("select 1 from asylon.consent_rounds")) === roundsNow,
+    "spend terms with no fee cap are refused, as the checker refuses them, and nothing opens",
+  );
   const p4 = await propose(founder, {
-    title: "Retain a lawyer in Lavalleja to review the charter",
-    body: "The circle asks the founder to retain a lawyer in Lavalleja to review the charter in writing.",
-    reasons:
-      "Proposals 1 to 3 showed the circle wants the lawyer's review before the charter binds.",
+    title: title4,
+    body: body4,
+    reasons: reasons4,
+    terms: `pay 250,000 sats to ${taproot.toUpperCase()}.\n\n  Pay 1_200 sat to ${wpkh}\nFEE AT MOST 2,000 SATS`,
   });
+  const r4 = await one<{ terms: string; proposal_sha256: string }>(
+    "select terms, proposal_sha256 from asylon.consent_rounds where id = $1",
+    [p4],
+  );
+  const record4 = proposalRecord(p4, {
+    kind: "decision",
+    title: title4,
+    body: body4,
+    reasons: reasons4,
+    protected: false,
+    follows: null,
+    terms: terms4,
+  });
+  const opened4 = await one<{ record: Record<string, unknown> }>(
+    "select record from asylon.ledger_entries where kind = 'consent' and ref_id = $1",
+    [`consent-${p4}`],
+  );
+  check(
+    r4.terms === terms4 &&
+      record4.terms_sha256 === sha256(terms4) &&
+      r4.proposal_sha256 === sha256(canonical(record4)) &&
+      opened4.record.terms_sha256 === sha256(terms4),
+    "the terms are kept as the checker writes them, and their hash is in the proposal's hash and on the ledger",
+  );
+  await ada.page.goto(`/members/decisions/${p4}`);
+  check(
+    (await ada.page.locator("[data-terms]").textContent()) === terms4 &&
+      (await ada.page.locator("[data-check-terms]").count()) === 0,
+    "a member on the roll reads the terms in the portal; the checker link waits for adoption",
+  );
+  const edTerms = (await asMember(ed, `/members/decisions/${p4}`)).body;
+  check(
+    !edTerms.includes(taproot) && edTerms.includes(sha256(terms4)),
+    "a candidate sees the terms' hash but not their addresses",
+  );
   const founderAnswer = (await asMember(founder, `/members/decisions/${p4}`)).body;
   check(
-    founderAnswer.includes("You are not on this proposal&#x27;s roll"),
-    "the founder brings proposal 4 but is not on its roll",
+    founderAnswer.includes("You are not on this proposal&#x27;s roll") &&
+      founderAnswer.includes(taproot),
+    "the founder brings proposal 4 and sees its terms, but is not on its roll",
   );
   for (const who of [ada, bo, cy]) await answer(who, p4, "consent");
   await pastClosing(p4);
@@ -781,11 +859,34 @@ try {
     ).outcome === "adopted",
     "three of four consent and no one objects: proposal 4 is adopted by consent",
   );
+  const public4 = await publicPage(`/ledger/decisions/${p4}`);
   check(
-    (await publicPage(`/ledger/decisions/${p4}`)).text.includes(
+    public4.text.includes(
       "Adopted by consent: 3 of the 4 members on the roll answered, 3 consented and no one objected.",
     ),
     "its public page says it was adopted by consent",
+  );
+  check(
+    public4.text.includes(sha256(terms4)) &&
+      !public4.text.includes(taproot) &&
+      !public4.text.includes(wpkh),
+    "the public record names the terms' hash and none of their addresses",
+  );
+  await ada.page.goto(`/members/decisions/${p4}`);
+  await look(ada.ctx, `/members/decisions/${p4}`, "consent-terms");
+  await ada.page.locator("[data-check-terms]").click();
+  await ada.page.waitForURL(/\/treasury\/check#/, { timeout: 120_000 });
+  const termsBox = ada.page.locator("textarea[name=terms]");
+  await hydrated(termsBox);
+  await ada.page.locator(`[data-from-proposal="${p4}"]`).waitFor({ timeout: 60_000 });
+  check(
+    (await termsBox.inputValue()) === terms4,
+    "the checker link opens the spend checker with the adopted terms filled in and names the proposal",
+  );
+  await termsBox.fill(`${terms4}\n`);
+  check(
+    (await ada.page.locator("[data-from-proposal]").count()) === 0,
+    "once the terms are edited, the checker no longer says they came from the proposal",
   );
 
   // Proposal 5: brought by Di and withdrawn.

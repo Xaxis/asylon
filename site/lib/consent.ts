@@ -11,6 +11,7 @@
  * be reached after two rounds, a vote of 75 percent of the roll decides (section 4.3).
  */
 import { z } from "zod";
+import { readTerms, termsHash } from "./terms.ts";
 import { numberWord } from "./text.ts";
 
 /** Members on these stages when a round opens are its roll: the founding circle, then residents. */
@@ -43,6 +44,7 @@ export const LIMITS = {
   body: { min: 20, max: 20_000 },
   reasons: { min: 20, max: 5_000 },
   objection: { min: 20, max: 2_000 },
+  terms: { max: 5_000 },
 } as const;
 
 /** How many rounds one member may have open at once. */
@@ -230,6 +232,12 @@ export const proposalForm = z
       .number("The number of days is a whole number.")
       .int("The number of days is a whole number."),
     follows: z.number().int().positive().nullable(),
+    terms: z
+      .string()
+      .max(
+        LIMITS.terms.max,
+        `The spend terms are at most ${LIMITS.terms.max.toLocaleString("en-US")} characters.`,
+      ),
   })
   .transform((v, check) => {
     const w = WINDOW_DAYS[v.kind];
@@ -254,7 +262,23 @@ export const proposalForm = z
       });
       return z.NEVER;
     }
-    return { ...v, title: v.title, body: tidy(v.body), reasons: tidy(v.reasons) };
+    let terms: string | null = null;
+    if (v.terms.trim()) {
+      if (v.kind === "amendment") {
+        check.addIssue({
+          code: "custom",
+          message: "An amendment moves no money: spend terms go on a decision.",
+        });
+        return z.NEVER;
+      }
+      const t = readTerms(v.terms);
+      if (!t.ok) {
+        check.addIssue({ code: "custom", message: `The spend terms: ${t.error}` });
+        return z.NEVER;
+      }
+      terms = t.text;
+    }
+    return { ...v, body: tidy(v.body), reasons: tidy(v.reasons), terms };
   });
 export type Proposal = z.output<typeof proposalForm>;
 
@@ -271,6 +295,7 @@ export function parseProposal(
     protected: form.get("protected") === "on",
     days: String(form.get("days") ?? ""),
     follows: /^\d+$/.test(follows) ? Number(follows) : null,
+    terms: String(form.get("terms") ?? ""),
   });
   if (!parsed.success)
     return { ok: false, message: parsed.error.issues[0]?.message ?? "Please check the form." };
@@ -306,7 +331,11 @@ export function parseResponse(
   return { ok: true, response: "object", reason };
 }
 
-/** What a proposal's hash covers: the canonical JSON of this object is hashed with SHA-256. */
+/**
+ * What a proposal's hash covers: the canonical JSON of this object is hashed with SHA-256. Spend
+ * terms enter by their own hash, the one the checker shows, so the public record can name it while
+ * the terms, with their addresses, stay in the portal.
+ */
 export const proposalRecord = (round: number, p: Omit<Proposal, "days">) => ({
   body: p.body,
   follows: p.follows,
@@ -314,6 +343,7 @@ export const proposalRecord = (round: number, p: Omit<Proposal, "days">) => ({
   protected: p.protected,
   reasons: p.reasons,
   round,
+  terms_sha256: p.terms === null ? null : termsHash(p.terms),
   title: p.title,
 });
 

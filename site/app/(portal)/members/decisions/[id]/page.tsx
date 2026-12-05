@@ -19,6 +19,8 @@ import {
   voteOpen,
 } from "@/lib/consent";
 import { trails } from "@/lib/crumbs";
+import { termsHash } from "@/lib/terms";
+import { checkLink } from "@/lib/terms-link";
 import { requireViewer } from "@/server/auth/viewer";
 import {
   chainAround,
@@ -87,6 +89,9 @@ export default async function Proposal({ params }: { params: Promise<{ id: strin
     mayPropose &&
     mayFollow(r.kind === "vote" ? "decision" : r.kind, upTo).ok;
   const votable = state === "closed" && !r.followed_by && mayPropose && voteOpen(upTo);
+  // Spend terms name addresses: the founding circle sees them, whoever was on the roll, and the
+  // founder. Everyone else, as the public, sees only their hash.
+  const seesTerms = roll || mayPropose;
 
   return (
     <>
@@ -114,7 +119,8 @@ export default async function Proposal({ params }: { params: Promise<{ id: strin
         <ProposalText text={r.reasons} />
         <p className="muted" style={{ marginBottom: 0 }}>
           {sees && opener ? `Brought by ${opener}. ` : ""}
-          Its fingerprint on the ledger, SHA-256 of its words and kind:{" "}
+          Its fingerprint on the ledger, SHA-256 of its words and kind
+          {r.terms ? ", with its spend terms' hash" : ""}:{" "}
           <span className="mono-break" data-proposal-sha256={r.proposal_sha256}>
             {r.proposal_sha256}
           </span>
@@ -122,6 +128,43 @@ export default async function Proposal({ params }: { params: Promise<{ id: strin
         </p>
         <Chain rounds={chain} here={r.id} href={(id) => `/members/decisions/${id}`} />
       </section>
+
+      {r.terms ? (
+        <section className="stack" aria-labelledby="terms" data-terms-sha256={termsHash(r.terms)}>
+          <h2 id="terms">The spend it allows</h2>
+          {seesTerms ? (
+            <>
+              <pre className={styles.terms} data-terms="">
+                {r.terms}
+              </pre>
+              <p className="muted" style={{ marginBottom: 0 }}>
+                SHA-256 of these terms, which the public record names and the spend checker shows:{" "}
+                <span className="mono-break">{termsHash(r.terms)}</span>.
+              </p>
+              <p style={{ marginBottom: 0 }}>
+                {r.outcome === "adopted" ? (
+                  <>
+                    Before signing a spend under it,{" "}
+                    <a href={checkLink(r.id, r.terms)} data-check-terms="">
+                      check the spend against these terms
+                    </a>
+                    . The link carries them in its fragment, which your browser sends to no server.
+                  </>
+                ) : r.closed_at ? (
+                  "It was not adopted, so no spend may rely on these terms."
+                ) : (
+                  "Once adopted, a signer checks any spend under it against these terms before signing."
+                )}
+              </p>
+            </>
+          ) : (
+            <p style={{ marginBottom: 0 }}>
+              It carries spend terms for the treasury, shown to the founding circle. Their SHA-256
+              is <span className="mono-break">{termsHash(r.terms)}</span>.
+            </p>
+          )}
+        </section>
+      ) : null}
 
       <section className="panel stack" aria-labelledby="count">
         <h2 id="count">{t ? "What the circle decided" : "Where it stands"}</h2>

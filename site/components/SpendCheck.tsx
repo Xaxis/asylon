@@ -5,6 +5,7 @@ import { type Choice, DescriptorChoice, firstChoice } from "@/components/Descrip
 import { TableScroll } from "@/components/TableScroll";
 import type { InputRead, Place, Reading } from "@/lib/check";
 import { type Built, builtContracts } from "@/lib/lab/chains";
+import { fromLink } from "@/lib/terms-link";
 import type { Lock } from "@/lib/watch";
 
 type Libs = {
@@ -80,6 +81,8 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
   const [built, setBuilt] = useState<Record<string, Built>>({});
   const [choice, setChoice] = useState<Choice>(firstChoice({}));
   const [terms, setTerms] = useState("");
+  /** The proposal a link said the terms are from, until they are edited. */
+  const [from, setFrom] = useState<number | null>(null);
   const [psbt, setPsbt] = useState("");
   const [payee, setPayee] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -94,6 +97,12 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
     const b = builtContracts();
     setBuilt(b);
     setChoice(firstChoice(b));
+    // A decision's terms arrive in the link's fragment, which no server ever sees.
+    const link = fromLink(window.location.hash);
+    if (link) {
+      setTerms(link.terms);
+      setFrom(link.proposal);
+    }
   }, []);
 
   const contract = choice.source === "lab" ? built[choice.labKey] : undefined;
@@ -200,6 +209,7 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
       sign: kind === "signed" ? path.signers.slice(0, Math.max(1, path.signers.length - 1)) : [],
     });
     setTerms(termsText);
+    setFrom(null);
     setPsbt(psbtText);
     run(termsText, psbtText);
   };
@@ -251,10 +261,21 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
             autoComplete="off"
             className="watch-descriptor"
             value={terms}
-            onChange={(e) => setTerms(e.target.value)}
+            onChange={(e) => {
+              setTerms(e.target.value);
+              setFrom(null);
+            }}
             placeholder={"Pay 40,000 sats to tb1q...\nFee at most 1,000 sats"}
           />
         </label>
+        {from ? (
+          <p data-from-proposal={from}>
+            These terms came with a link from{" "}
+            <a href={`/ledger/decisions/${from}`}>proposal {from}</a>. A link can say anything: the
+            proposal&apos;s public record names its terms&apos; SHA-256, and the reading below shows
+            these terms&apos; hash. Only if the two match are these the terms the circle adopted.
+          </p>
+        ) : null}
         <p className="muted">
           A line for each payment the resolution adopted, and the most the fee may be. Anything else
           the spend does, other than returning change to the contract, is flagged.

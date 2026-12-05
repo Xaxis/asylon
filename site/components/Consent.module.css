@@ -77,3 +77,18 @@
   display: grid;
   gap: 0.3rem;
 }
+
+/* A resolution's spend terms, exactly as hashed: one payment or the fee cap a line. */
+.terms {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}

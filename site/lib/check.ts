@@ -6,8 +6,9 @@
 import { networks, Output, Psbt } from "@bitcoinerlab/descriptors";
 import { satisfier } from "@bitcoinerlab/miniscript";
 import { verify, verifySchnorr } from "@bitcoinerlab/secp256k1";
-import { address as baddress, crypto as bcrypto, Transaction } from "bitcoinjs-lib";
+import { address as baddress, Transaction } from "bitcoinjs-lib";
 import { leafHash, NUMS } from "./lab/contract.ts";
+import type { Terms } from "./terms.ts";
 import {
   isMultipath,
   isRanged,
@@ -18,94 +19,18 @@ import {
   withoutChecksum,
 } from "./watch.ts";
 
+export { readTerms, type Terms, type TermsRead } from "./terms.ts";
+
 /** Addresses searched on each chain for a coin or change the PSBT gives no derivation path for. */
 export const SEARCH = 100;
 /** BIP-68: a sequence with this bit set carries no relative lock. */
 const DISABLE = 0x80000000;
 /** A sequence that turns off both locks for its input (BIP-65 reads nLockTime only without it). */
 const FINAL = 0xffffffff;
-/** The amounts a payment term may name: up to every bitcoin there will be. */
-const MAX_SATS = 21_000_000 * 100_000_000;
 
 const NET = networks.testnet;
 const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
 const sats = (n: number) => `${n.toLocaleString("en-US")} sats`;
-
-// The terms
-
-/** What a spend may do, as the resolution adopted it: these payments, and at most this fee. */
-export type Terms = { pays: { address: string; sats: number; script: string }[]; feeMax: number };
-export type TermsRead =
-  | { ok: true; terms: Terms; text: string; hash: string }
-  | { ok: false; error: string };
-
-const amount = (s: string) => Number(s.replace(/[,_]/g, ""));
-
-/** An address on a test network (testnet and signet, or regtest), or why not. */
-function testScript(address: string): Uint8Array | string {
-  for (const n of [NET, networks.regtest])
-    try {
-      return baddress.toOutputScript(address, n);
-    } catch {}
-  return /^(bc1|[13])/i.test(address)
-    ? `${address} is a mainnet address. This page reads test networks only.`
-    : `${address} is not an address on a test network.`;
-}
-
-/**
- * The terms, one per line: "Pay 40,000 sats to <address>" for each payment and one "Fee at most
- * 1,000 sats". Their canonical text, the same terms however they were spaced or punctuated, is what
- * the hash covers.
- */
-export function readTerms(input: string): TermsRead {
-  const pays: Terms["pays"] = [];
-  let feeMax: number | undefined;
-  for (const [i, raw] of input.split(/\r?\n/).entries()) {
-    const line = raw.trim();
-    if (!line) continue;
-    const pay = /^pay\s+(\d[\d,_]*)\s+sats?\s+to\s+(\S+?)\.?$/i.exec(line);
-    const fee = /^fee\s+at\s+most\s+(\d[\d,_]*)\s+sats?\.?$/i.exec(line);
-    if (pay) {
-      const n = amount(pay[1] as string);
-      const raw = pay[2] as string;
-      const address = /^(tb1|bcrt1)/i.test(raw) ? raw.toLowerCase() : raw;
-      const script = testScript(address);
-      if (typeof script === "string") return { ok: false, error: `Line ${i + 1}: ${script}` };
-      if (!(n >= 1 && n <= MAX_SATS && Number.isInteger(n)))
-        return { ok: false, error: `Line ${i + 1} pays an amount no transaction can.` };
-      if (pays.some((p) => p.address === address))
-        return {
-          ok: false,
-          error: `Line ${i + 1} pays ${address} a second time. Write one line for each address.`,
-        };
-      pays.push({ address, sats: n, script: hex(script) });
-    } else if (fee) {
-      if (feeMax !== undefined)
-        return { ok: false, error: `Line ${i + 1} sets the fee cap a second time.` };
-      feeMax = amount(fee[1] as string);
-    } else
-      return {
-        ok: false,
-        error: `Line ${i + 1} is not a term this page reads. Write "Pay 40,000 sats to <address>" or "Fee at most 1,000 sats".`,
-      };
-  }
-  if (feeMax === undefined)
-    return {
-      ok: false,
-      error:
-        'The terms need a fee cap, a line such as "Fee at most 1,000 sats": without one, a spend could pay any fee.',
-    };
-  const text = [
-    ...pays.map((p) => `Pay ${p.sats} sats to ${p.address}`),
-    `Fee at most ${feeMax} sats`,
-  ].join("\n");
-  return {
-    ok: true,
-    terms: { pays, feeMax },
-    text,
-    hash: hex(bcrypto.sha256(new TextEncoder().encode(text))),
-  };
-}
 
 // The PSBT
 

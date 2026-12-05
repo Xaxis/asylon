@@ -5,6 +5,7 @@ import { Chain, ProposalText, RoundCounts } from "@/components/ConsentParts";
 import { PageHead } from "@/components/PageHead";
 import { KIND_LABEL, outcomeWords, roundState, ruleWords } from "@/lib/consent";
 import { trails } from "@/lib/crumbs";
+import { termsHash } from "@/lib/terms";
 import { chainAround, closeDueConsent, consentRound, tallyOf } from "@/server/consent";
 
 export const dynamic = "force-dynamic";
@@ -99,6 +100,19 @@ export default async function DecisionPage({ params }: { params: Promise<{ id: s
             <h2 style={{ marginBottom: 0 }}>Its reasons</h2>
             <ProposalText text={r.reasons} />
           </div>
+          {r.terms ? (
+            <div className="stack" data-terms-sha256={termsHash(r.terms)}>
+              <h2 style={{ marginBottom: 0 }}>The spend it allows</h2>
+              <p className="prose" style={{ marginBottom: 0 }}>
+                {r.outcome === "adopted" ? "It allows" : "It would have allowed"} a spend of the
+                treasury. Its terms, the payments and the most it may pay in fees, name addresses,
+                so they are kept in the portal for the founding circle; their SHA-256 is{" "}
+                <span className="mono-break">{termsHash(r.terms)}</span>. Before signing a spend
+                under it, each signer reads the spend against them in the{" "}
+                <Link href="/treasury/check">spend checker</Link>, which shows the same hash.
+              </p>
+            </div>
+          ) : null}
           {chain.length > 1 ? (
             <div className="stack">
               <h2 style={{ marginBottom: 0 }}>The rounds on it</h2>
@@ -108,8 +122,8 @@ export default async function DecisionPage({ params }: { params: Promise<{ id: s
           <div className="prose">
             <p>
               The ledger recorded this proposal&apos;s fingerprint when it opened: SHA-256 of the
-              canonical JSON of its words, its reasons, its kind, its number and the proposal it
-              follows,{" "}
+              canonical JSON of its words, its reasons, its kind, its number, the proposal it
+              follows{r.terms ? " and its spend terms' hash" : ""},{" "}
               <span className="mono-break" data-proposal-sha256={r.proposal_sha256}>
                 {r.proposal_sha256}
               </span>

@@ -166,6 +166,53 @@ test("a proposal is read at the edge and refused, never repaired", () => {
   assert.equal(amend.proposal.follows, 4);
 });
 
+test("a decision may carry spend terms, read as the checker reads them; an amendment never", () => {
+  const good = {
+    kind: "decision",
+    title: "Pay the survey deposit",
+    body: "The circle pays the surveyor's deposit from the practice treasury on signet.",
+    reasons: "The survey is the first step the parcel plan names, and it is a practice spend.",
+    days: "7",
+  };
+  // A Taproot payee (BIP 341, the generator as its internal key) and a BIP 173 test vector.
+  const taproot = "tb1pmfr3p9j00pfxjh0zmgp99y8zftmd3s5pmedqhyptwy6lm87hf5ssk79hv2";
+  const wpkh = "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx";
+  const p = parseProposal(
+    form({
+      ...good,
+      terms: `  pay 40,000 sats to ${taproot.toUpperCase()}.\r\n\nPay 1_500 sat to ${wpkh}\nfee at most 900 sats  `,
+    }),
+  );
+  assert.ok(p.ok);
+  assert.equal(
+    p.proposal.terms,
+    `Pay 40000 sats to ${taproot}\nPay 1500 sats to ${wpkh}\nFee at most 900 sats`,
+  );
+  const none = parseProposal(form({ ...good, terms: " \n " }));
+  assert.ok(none.ok);
+  assert.equal(none.proposal.terms, null);
+  const refused = (fields: Record<string, string>) => {
+    const r = parseProposal(form({ ...good, ...fields }));
+    assert.equal(r.ok, false);
+    return r.ok ? "" : r.message;
+  };
+  assert.match(
+    refused({ terms: `Pay 1 sat to ${taproot}` }),
+    /^The spend terms: The terms need a fee cap/,
+  );
+  assert.match(
+    refused({
+      terms: "Pay 1 sat to bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4\nFee at most 1 sat",
+    }),
+    /Line 1: .* is a mainnet address/,
+  );
+  assert.match(refused({ terms: "Send it all\nFee at most 1 sat" }), /Line 1 is not a term/);
+  assert.match(
+    refused({ kind: "amendment", days: "30", terms: "Fee at most 1 sat" }),
+    /An amendment moves no money/,
+  );
+});
+
 test("an objection needs a reason, consent and a vote carry none", () => {
   assert.deepEqual(
     parseResponse("decision", form({ response: "consent", reason: "ignored text here" })),
@@ -200,14 +247,20 @@ test("a proposal's and a response's hash cover every field, in canonical JSON", 
     reasons: "R".repeat(20),
     protected: false,
     follows: null,
+    terms: null,
   } as const;
   const a = canonical(proposalRecord(3, p));
   assert.equal(
     a,
-    `{"body":"${"B".repeat(20)}","follows":null,"kind":"decision","protected":false,"reasons":"${"R".repeat(20)}","round":3,"title":"T title"}`,
+    `{"body":"${"B".repeat(20)}","follows":null,"kind":"decision","protected":false,"reasons":"${"R".repeat(20)}","round":3,"terms_sha256":null,"title":"T title"}`,
   );
   assert.notEqual(canonical(proposalRecord(4, p)), a);
   assert.notEqual(canonical(proposalRecord(3, { ...p, body: `${p.body}.` })), a);
+  // Terms enter by the hash the checker shows a signer, so the public record can name it.
+  const terms = "Fee at most 500 sats";
+  const withTerms = proposalRecord(3, { ...p, terms });
+  assert.equal(withTerms.terms_sha256, createHash("sha256").update(terms).digest("hex"));
+  assert.notEqual(canonical(withTerms), a);
   const salt = "ab".repeat(32);
   const h = createHash("sha256")
     .update(canonical(responseRecord(3, "object", "why it harms the purpose", salt)))

@@ -49,6 +49,8 @@ export interface ConsentRound {
   protected: boolean;
   follows: number | null;
   proposal_sha256: string;
+  /** Spend terms in their canonical text (lib/terms.ts), for a resolution of the treasury. */
+  terms: string | null;
   opens_at: Date;
   closes_at: Date;
   /** Null once the member who brought it erased their account. */
@@ -69,7 +71,7 @@ export const tallyOf = (r: Pick<ConsentRound, "result">): Tally | null =>
 async function readRounds(id: number | null): Promise<ConsentRound[]> {
   return pg()<ConsentRound[]>`
     select r.id, r.kind, r.title, r.body, r.reasons, r.protected, r.follows, r.proposal_sha256,
-           r.opens_at, r.closes_at, r.opened_by, r.closed_at, r.outcome, r.result,
+           r.terms, r.opens_at, r.closes_at, r.opened_by, r.closed_at, r.outcome, r.result,
            (select f.id from asylon.consent_rounds f where f.follows = r.id) as followed_by
       from asylon.consent_rounds r
      where ${id}::int is null or r.id = ${id}::int
@@ -260,12 +262,14 @@ export async function openConsentRound(
         } as const;
       const [{ next } = { next: 1 }] = await tx<{ next: number }[]>`
         select coalesce(max(id), 0) + 1 as next from asylon.consent_rounds`;
-      const hash = sha256(canonical(proposalRecord(next, p)));
+      const record = proposalRecord(next, p);
+      const hash = sha256(canonical(record));
       const [r] = await tx<{ opens_at: Date; closes_at: Date }[]>`
         insert into asylon.consent_rounds
-          (id, kind, title, body, reasons, protected, follows, proposal_sha256, closes_at, opened_by)
+          (id, kind, title, body, reasons, protected, follows, proposal_sha256, terms, closes_at,
+           opened_by)
         values (${next}, ${p.kind}, ${p.title}, ${p.body}, ${p.reasons}, ${p.protected}, ${p.follows},
-                ${hash}, now() + make_interval(days => ${p.days}::int), ${by.memberId})
+                ${hash}, ${p.terms}, now() + make_interval(days => ${p.days}::int), ${by.memberId})
         returning opens_at, closes_at`;
       if (!r) throw new Error("The round was not written.");
       await tx`
@@ -282,6 +286,7 @@ export async function openConsentRound(
           protected: p.protected,
           follows: p.follows,
           proposal_sha256: hash,
+          terms_sha256: record.terms_sha256,
           opens_at: r.opens_at.toISOString(),
           closes_at: r.closes_at.toISOString(),
           roll,
@@ -554,8 +559,8 @@ export async function myAnswers(memberId: string) {
 /** The proposals the member opened, for their export. */
 export async function myProposals(memberId: string) {
   return pg()`
-    select id, kind, title, body, reasons, protected, follows, proposal_sha256, opens_at, closes_at,
-           closed_at, outcome
+    select id, kind, title, body, reasons, protected, follows, terms, proposal_sha256, opens_at,
+           closes_at, closed_at, outcome
       from asylon.consent_rounds where opened_by = ${memberId} order by id`;
 }
 

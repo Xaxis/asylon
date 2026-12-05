@@ -1394,9 +1394,14 @@ What the portal can usefully do is **check**, without holding anything sensitive
   hold, and any sighash but ALL. It shows which spending paths the transaction's locks leave open
   and how many signatures each coin still needs. For the dossier it gives the terms' SHA-256 and
   the transaction's id, which for SegWit inputs is fixed before anyone signs and stays the id of
-  the signed spend. Until the register records treasury resolutions, the terms stand in for the
-  resolution. Values are as the PSBT states them; a PSBT that carries each coin's whole parent
-  transaction lets the page check them against the coin's id.
+  the signed spend. From the same day a decision by consent can carry such terms as a treasury
+  resolution: the portal reads them as the checker does, shows them to the founding circle only,
+  and puts their SHA-256 into the proposal's fingerprint, so the ledger holds it from the round's
+  opening and the public record names it without the payees' addresses. A signer opens the checker
+  from the adopted decision with its terms filled in, carried in the link's fragment, which no
+  server sees, and the hash the checker shows must match the record's. Values are as the PSBT
+  states them; a PSBT that carries each coin's whole parent transaction lets the page check them
+  against the coin's id.
 - **A spend dossier in the register.** For every treasury spend: the resolution hash, the hash of
   the unsigned PSBT that was checked, the signers' key fingerprints and the final txid, so anyone
   can later confirm that what was signed is what was resolved.

@@ -208,6 +208,26 @@ export default async function Decisions({
                     defaultValue={follow?.from.reasons ?? ""}
                   />
                 </label>
+                {kind !== "amendment" ? (
+                  <label className="field">
+                    <span>Spend terms, for a resolution of the treasury (optional)</span>
+                    <textarea
+                      name="terms"
+                      rows={3}
+                      maxLength={LIMITS.terms.max}
+                      spellCheck={false}
+                      placeholder={"Pay 40,000 sats to tb1q...\nFee at most 1,000 sats"}
+                      defaultValue={follow?.from.terms ?? ""}
+                    />
+                    <span className="hint">
+                      One line for each payment and one fee cap, as the{" "}
+                      <Link href="/treasury/check">spend checker</Link> reads them, on test networks
+                      for now{follow ? "" : "; a decision only, never an amendment"}. Put addresses
+                      here, not in the words: the words are published when it closes, the terms only
+                      by their hash, and members on the roll see them in the portal.
+                    </span>
+                  </label>
+                ) : null}
                 <label className="field">
                   <span>Days it is open</span>
                   <input
