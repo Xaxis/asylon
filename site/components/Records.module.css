@@ -1,5 +1,5 @@
-/* Records kept in the portal: the circle's parcel checks and the exchange's entries, each an item
-   in a list with its standing as a toned tag. */
+/* Records kept in the portal: the circle's parcel checks, the exchange's entries and a member's
+   refresh reminders, each an item in a list with its standing as a toned tag. */
 
 .list {
   list-style: none;
@@ -79,8 +79,23 @@
 }
 
 /* Two answers to one entry, side by side while they fit. */
+/* Answers side by side, their buttons on one line when a form has a field above its button. */
 .answers {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: 0.75rem;
+}
+
+/* A reminder's dates, in order; those already emailed are quieter. */
+.dates {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  display: grid;
+  gap: 0.15rem;
+}
+.dates [data-sent] {
+  color: var(--ink-3);
 }

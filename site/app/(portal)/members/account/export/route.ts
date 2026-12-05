@@ -3,6 +3,7 @@ import { myAnswers, myProposals } from "@/server/consent";
 import { pg } from "@/server/db";
 import { myExchangeRecords } from "@/server/exchange";
 import { myParcelRecords } from "@/server/parcel-checks";
+import { myReminderRecords } from "@/server/reminders";
 import { mySpends } from "@/server/spends";
 import { myBallots } from "@/server/vote";
 
@@ -59,6 +60,7 @@ export async function GET(req: Request) {
     treasury_spends: await mySpends(id),
     parcel_checks: await myParcelRecords(id),
     exchange: await myExchangeRecords(id),
+    refresh_reminders: await myReminderRecords(id),
   };
   return new Response(`${JSON.stringify(out, null, 2)}\n`, {
     headers: {

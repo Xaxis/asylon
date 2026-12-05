@@ -149,6 +149,12 @@ async function asMember(who: Who, path: string): Promise<{ status: number; body:
   return { status: res.status(), body: await res.text() };
 }
 
+/** What the overview lists as waiting on `who`, by kind (`data-waits`). */
+async function waitsOn(who: Who): Promise<string[]> {
+  const html = (await asMember(who, "/members")).body;
+  return [...html.matchAll(/data-waits="([a-z]+)"/g)].map((m) => m[1] as string);
+}
+
 /** A UTC minute as a datetime-local input takes it, at or after `ms`. */
 const minute = (ms: number) => new Date(Math.ceil(ms / 60_000) * 60_000);
 const field = (d: Date) => d.toISOString().slice(0, 16);
@@ -420,8 +426,14 @@ try {
     ),
     "the candidate is told their ballot counts",
   );
+  check(
+    (await waitsOn(v1)).join() === "vote" &&
+      (await asMember(v1, "/members")).body.includes('href="/members/vote"'),
+    "the candidate's overview says round 1 waits for their ballot, with the link",
+  );
   const c1 = await cast(v1, { [s1]: 1, [s0]: 2 }, chosen, "Cast my ballot");
   check(c1.startsWith("Your ballot is cast."), `the candidate casts: "${c1}"`);
+  check((await waitsOn(v1)).length === 0, "once cast, the round leaves the candidate's overview");
   const b1 = await stored(1, v1.id);
   check(
     JSON.stringify(b1.ranking) === JSON.stringify([[s1], [s0]]) && b1.changes === 0,

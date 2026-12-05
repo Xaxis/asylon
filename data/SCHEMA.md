@@ -535,15 +535,32 @@ the limits the design inputs `exchange_debit_limit_hours` and `exchange_credit_l
   (`pending`, `confirmed`, `declined` or `cancelled`; a pending entry older than 14 days reads as
   lapsed), `answered_at`, `salt` (64 hex, never public), `entry_sha256` (SHA-256 of the canonical
   JSON of `entryRecord`, fixed when recorded), `ledger_seq` (once confirmed), `told_at` and
-  `reminded_at` (when the member who answers it was emailed, and reminded two days before it
-  lapses; migration 0023). A trigger refuses an
-  entry recorded other than pending, any change to one but its one answer or an erased side's link,
-  and a confirmation after 14 days or with a side gone.
+  `reminded_at` (when the member who answers it was emailed, and reminded two days before it lapses;
+  migration 0023). A trigger refuses an entry recorded other than pending, any change to one but its
+  one answer or an erased side's link, and a confirmation after 14 days or with a side gone.
 
 A balance is the sum of a member's confirmed entries; an erased side's sum is shown as former
 members', so every balance together is zero. Ledger kind `exchange` (`exchange_confirmed`: entry,
 `entry_sha256`, at), under no member. Every member in the exchange sees every balance; only an
 entry's two sides read what it says.
+
+## Refresh reminders: `asylon.refresh_reminders`
+
+Not files: rows in the database (migration `site/db/migrations/0024_refresh_reminders.sql`), written
+by `site/server/reminders.ts`; the rules are `site/lib/reminders.ts` (research/bitcoin-contracts.md
+2.11), the schedule the treasury's `refresh` in `data/contracts.json` scaled to each lock.
+
+- `refresh_reminders`: `member_id` (deleted with the account), `label` (the member's own name for
+  the wallet, 3 to 60 characters, shown in the portal only), `lock_blocks` (the wallet's shortest
+  relative lock, 1,008 to 65,535 blocks), `moved_on` (the day its coins last moved, set again by a
+  refresh), `sent` (how many of this `moved_on`'s reminders were emailed), `next_due_at` (when the
+  next falls due; null once the last is sent), `created_at`, `refreshed_at`. At most 10 a member.
+  Nothing that finds the wallet: no address, descriptor or amount.
+
+A reminder's dates are the rule's planned refresh and alerts at the same shares of its lock, then
+the lock's estimated opening, each counted at 144 blocks a day from the start of `moved_on` in UTC.
+A run emails only the latest one due and moves `sent` on only if no other run has. The emails name
+the dates, never `label`.
 
 ## Parcel facts: `data/derived/parcel-facts.json`
 

@@ -162,6 +162,12 @@ async function asMember(who: Who, path: string): Promise<{ status: number; body:
   return { status: res.status(), body: await res.text() };
 }
 
+/** What the overview lists as waiting on `who`, by kind (`data-waits`). */
+async function waitsOn(who: Who): Promise<string[]> {
+  const html = (await asMember(who, "/members")).body;
+  return [...html.matchAll(/data-waits="([a-z]+)"/g)].map((m) => m[1] as string);
+}
+
 /** Stands in for the wait: the round's closing, fixed when it opened, moves into the past. */
 async function pastClosing(id: number) {
   await db.query("alter table asylon.consent_rounds disable trigger consent_rounds_frozen");
@@ -463,7 +469,16 @@ try {
     ) && (await ed.page.locator("section[data-my-answer] form").count()) === 0,
     "the candidate is told they are not on the roll and has no answer form",
   );
+  const adaHome = (await asMember(ada, "/members")).body;
+  check(
+    (await waitsOn(ada)).join() === "proposal" &&
+      adaHome.includes(`href="/members/decisions/${p1}"`) &&
+      !adaHome.includes("Adopt the charter") &&
+      (await waitsOn(ed)).length === 0,
+    "Ada's overview says the proposal waits for their answer, with its link and not its words; the candidate's says none",
+  );
   check((await answer(ada, p1, "consent")).startsWith("Your consent is recorded."), "Ada consents");
+  check((await waitsOn(ada)).length === 0, "once Ada answers, it leaves their overview");
   const bobNoReason = await answer(bo, p1, "object", "");
   check(
     bobNoReason.includes("in at least 20 characters") &&

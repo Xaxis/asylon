@@ -113,6 +113,7 @@
         "site/test/pathway.test.ts",
         "site/test/pick.test.ts",
         "site/test/register.test.ts",
+        "site/test/reminders.test.ts",
         "site/test/settings.test.ts",
         "site/test/spends.test.ts",
         "site/test/vote.test.ts",
@@ -318,7 +319,9 @@
       "entry": "tools/site/exchange.ts",
       "reach": "node tools/site/exchange.ts (local DATABASE_URL only; see members.md)",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/notices.test.ts"
+      ]
     },
     {
       "id": "cli:geo-population",
@@ -401,6 +404,14 @@
       "entry": "scripts/pull-proposals.ts",
       "reach": "node --env-file=.env scripts/pull-proposals.ts",
       "area": "location",
+      "tests": []
+    },
+    {
+      "id": "cli:reminders-e2e",
+      "kind": "cli",
+      "entry": "tools/site/reminders.ts",
+      "reach": "node tools/site/reminders.ts (local DATABASE_URL only; see members.md)",
+      "area": "members",
       "tests": []
     },
     {
@@ -615,7 +626,8 @@
       "area": "members",
       "tests": [
         "site/test/crumbs.test.ts",
-        "site/test/notices.test.ts"
+        "site/test/notices.test.ts",
+        "site/test/reminders.test.ts"
       ]
     },
     {
@@ -798,7 +810,9 @@
       "entry": "site/app/(portal)/members/exchange/page.tsx",
       "reach": "http://localhost:4610/members/exchange",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/notices.test.ts"
+      ]
     },
     {
       "id": "page:/members/keys",
@@ -861,6 +875,14 @@
       "kind": "page",
       "entry": "site/app/(portal)/members/receipts/page.tsx",
       "reach": "http://localhost:4610/members/receipts",
+      "area": "members",
+      "tests": []
+    },
+    {
+      "id": "page:/members/reminders",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/reminders/page.tsx",
+      "reach": "http://localhost:4610/members/reminders",
       "area": "members",
       "tests": []
     },
@@ -1021,6 +1043,7 @@
       "tests": [
         "site/test/check.test.ts",
         "site/test/crumbs.test.ts",
+        "site/test/reminders.test.ts",
         "site/test/spends.test.ts"
       ]
     },
@@ -1033,6 +1056,7 @@
       "tests": [
         "site/test/check.test.ts",
         "site/test/crumbs.test.ts",
+        "site/test/reminders.test.ts",
         "site/test/spends.test.ts"
       ]
     },

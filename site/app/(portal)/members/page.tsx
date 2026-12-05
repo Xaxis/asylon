@@ -3,22 +3,29 @@ import Link from "next/link";
 import { Milestone } from "@/components/portal/Milestone";
 import { Journey, NextStep } from "@/components/portal/Path";
 import { acceptance, asStage } from "@/lib/pathway";
+import { dayName } from "@/lib/reminders";
 import { stageOf } from "@/lib/stages";
 import { standing } from "@/server/applications";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { progress } from "@/server/members";
+import { waitingFor } from "@/server/waiting";
 
 export const metadata: Metadata = { title: "Members" };
 export const dynamic = "force-dynamic";
 
 const fmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+const until = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeStyle: "short",
+  timeZone: "UTC",
+});
 /** How long after a move the home still marks it, the first time it is opened. */
 const MILESTONE_DAYS = 30;
 
 export default async function Overview() {
   const viewer = await requireViewer();
-  const [st, p, notices, history] = await Promise.all([
+  const [st, p, notices, history, waiting] = await Promise.all([
     standing(viewer.memberId),
     progress(viewer.memberId),
     pg()<{ id: string; title: string; body: string; created_at: Date }[]>`
@@ -26,7 +33,48 @@ export default async function Overview() {
     pg()<{ from_stage: string | null; to_stage: string; at: Date }[]>`
       select from_stage, to_stage, at from asylon.stage_history
        where member_id = ${viewer.memberId} order by at`,
+    waitingFor(viewer.memberId),
   ]);
+  const waits: { kind: string; href: string; text: string; cta?: string }[] = [
+    ...waiting.proposals.map((r) => ({
+      kind: "proposal",
+      href: `/members/decisions/${r.id}`,
+      text:
+        r.kind === "vote"
+          ? `Proposal ${r.id} is put to a vote of 75 percent, and waits for your vote until ${until.format(r.closes_at)} UTC.`
+          : `Proposal ${r.id} waits for your answer until ${until.format(r.closes_at)} UTC.`,
+    })),
+    ...(waiting.vote
+      ? [
+          {
+            kind: "vote",
+            href: "/members/vote",
+            text: `Round ${waiting.vote.id} of the vote on the location waits for your ballot until ${until.format(waiting.vote.closes_at)} UTC.`,
+          },
+        ]
+      : []),
+    ...(waiting.entries.count && waiting.entries.lapses_at
+      ? [
+          {
+            kind: "exchange",
+            href: "/members/exchange",
+            text:
+              waiting.entries.count === 1
+                ? `An entry in the exchange waits for you to confirm or decline it, until ${until.format(waiting.entries.lapses_at)} UTC.`
+                : `${waiting.entries.count} entries in the exchange wait for you to confirm or decline them; the first lapses ${until.format(waiting.entries.lapses_at)} UTC.`,
+          },
+        ]
+      : []),
+    ...waiting.refresh.map((r) => ({
+      kind: "refresh",
+      href: `/members/reminders#reminder-${r.id}`,
+      cta: "See it",
+      text:
+        r.state === "open"
+          ? `"${r.label}" may be open to its other path since about ${dayName(r.opens_at)}: refresh it, or mark it refreshed if you have.`
+          : `"${r.label}" is due a refresh: its lock opens about ${dayName(r.opens_at)}.`,
+    })),
+  ];
   const member = st.member;
   const stage = stageOf(member.stage);
   // When each stage was last reached: the first stage is reached on joining.
@@ -60,6 +108,19 @@ export default async function Overview() {
               : `Since ${fmt.format(moved.at)}. ${stage.next || stage.short}`
           }
         />
+      ) : null}
+
+      {waits.length ? (
+        <section className="panel stack" aria-labelledby="waiting" data-waiting-for={waits.length}>
+          <h2 id="waiting">Waiting for you</h2>
+          <ul className="stack" style={{ margin: 0 }}>
+            {waits.map((w) => (
+              <li key={w.href + w.kind} data-waits={w.kind}>
+                {w.text} <Link href={w.href}>{w.cta ?? "Answer it"}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
 
       <NextStep standing={st} />

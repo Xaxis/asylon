@@ -17,6 +17,7 @@ export const MEMBERS_NAV: readonly NavItem[] = [
   { href: "/members/agreements", label: "Agreements" },
   { href: "/members/pledges", label: "Pledges" },
   { href: "/members/keys", label: "Bitcoin keys" },
+  { href: "/members/reminders", label: "Reminders" },
   { href: "/members/receipts", label: "Receipts" },
   { href: "/members/directory", label: "Directory" },
   { href: "/members/places", label: "Places" },

@@ -3,6 +3,7 @@
  * to whoever has not answered once its close is near (site/lib/notices.ts has the texts and the
  * hours). Rounds are proposals (decisions by consent) and rounds of the vote on the location. An
  * entry in the exchange is told the same way to the one member who answers it, before it lapses.
+ * Refresh reminders go last: each member's own, on its schedule (lib/reminders.ts).
  *
  * Each notice is claimed in the database first (its `told_at` or `reminded_at` set, under
  * `for update skip locked`) and released if the send fails, so runs that overlap never send one
@@ -25,9 +26,11 @@ import {
   type Roll,
   SETTLE_HOURS,
 } from "@/lib/notices";
+import { reminderMail, schedule, toSend } from "@/lib/reminders";
 import { esc, frame, MailNotConfigured, sendMail } from "./auth/mail";
 import { pg } from "./db";
 import { env } from "./env";
+import { refreshRule } from "./reminders";
 
 /** At most this many notices a run; the rest go on the next. */
 const CAP = 40;
@@ -161,18 +164,82 @@ async function release(roll: Roll, notice: Notice, d: Due): Promise<void> {
 }
 
 function mailOf(roll: Roll, notice: Notice, d: Due, origin: string) {
-  const t = noticeText(roll, notice, d, d.member_id, origin);
+  return asMail(d.email, noticeText(roll, notice, d, d.member_id, origin), origin);
+}
+
+/** A notice's text as the mail that carries it: its paragraphs, then the link as a button. */
+function asMail(
+  to: string,
+  t: { subject: string; lines: string[]; link: string; key: string },
+  origin: string,
+) {
   const p = (s: string) =>
     `<p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:#3a403b;">${esc(s)}</p>`;
   const body = `${t.lines.map(p).join("\n")}
 <p style="margin:4px 0 18px;"><a href="${esc(t.link)}" style="display:inline-block;padding:10px 18px;background:#3f5b45;color:#f8f6f0;border-radius:6px;text-decoration:none;font-size:15px;">Open it in the portal</a></p>`;
   return {
-    to: d.email,
+    to,
     subject: t.subject,
     text: `${t.lines.join("\n\n")}\n\n${t.link}\n`,
     html: frame(t.subject, body, origin),
     key: t.key,
   };
+}
+
+interface DueReminder {
+  id: number;
+  lock_blocks: number;
+  moved_on: string;
+  sent: number;
+  next_due_at: Date;
+  email: string;
+}
+
+/**
+ * Sends the refresh reminders due, up to `limit`: for each, only the latest one due. Each is claimed
+ * by moving its count on, only if no other run has (the count and day it was read with), and put
+ * back if the send fails.
+ */
+async function sendReminders(limit: number, origin: string, run: NoticeRun): Promise<boolean> {
+  if (limit <= 0) return true;
+  const sql = pg();
+  const rule = refreshRule();
+  const due = await sql<DueReminder[]>`
+    select r.id::int as id, r.lock_blocks, to_char(r.moved_on, 'YYYY-MM-DD') as moved_on, r.sent,
+           r.next_due_at, m.email
+      from asylon.refresh_reminders r join asylon.members m on m.id = r.member_id
+     where r.next_due_at <= now() and m.email is not null
+     order by r.next_due_at, r.id limit ${limit}`;
+  for (const [i, r] of due.entries()) {
+    const now = new Date();
+    const s = schedule(r.lock_blocks, r.moved_on, rule);
+    const index = toSend(s, r.sent, now);
+    const next = index === null ? (s[r.sent]?.at ?? null) : (s[index + 1]?.at ?? null);
+    const claimed = await sql`
+      update asylon.refresh_reminders set sent = ${index === null ? r.sent : index + 1},
+             next_due_at = ${next}
+       where id = ${r.id} and sent = ${r.sent} and moved_on = ${r.moved_on}::date`;
+    if (!claimed.count || index === null) continue;
+    try {
+      await sendMail(
+        asMail(
+          r.email,
+          reminderMail({ id: r.id, movedOn: r.moved_on }, s, index, now, origin),
+          origin,
+        ),
+      );
+      run.sent++;
+    } catch (e) {
+      await sql`
+        update asylon.refresh_reminders set sent = ${r.sent}, next_due_at = ${r.next_due_at}
+         where id = ${r.id} and sent = ${index + 1} and moved_on = ${r.moved_on}::date`;
+      run.failed++;
+      if (e instanceof MailNotConfigured) return false;
+      console.error("refresh reminder failed", r.id, (e as Error).message);
+    }
+    if (i < due.length - 1) await new Promise((res) => setTimeout(res, GAP_MS));
+  }
+  return true;
 }
 
 export interface NoticeRun {
@@ -216,6 +283,7 @@ export async function sendNotices(): Promise<NoticeRun> {
       if (i < due.length - 1) await new Promise((r) => setTimeout(r, GAP_MS));
     }
   }
+  await sendReminders(CAP - run.sent - run.failed, origin, run);
   return run;
 }
 

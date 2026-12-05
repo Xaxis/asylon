@@ -96,6 +96,12 @@ function latestCode(email: string, after: number): string {
   throw new Error(`No sign-in mail for ${email}`);
 }
 
+/** What the overview lists as waiting on `who`, by kind (`data-waits`). */
+async function waitsOn(who: Who): Promise<string[]> {
+  const html = (await asMember(who, "/members")).body;
+  return [...html.matchAll(/data-waits="([a-z]+)"/g)].map((m) => m[1] as string);
+}
+
 /** Every mail in MAIL_DIR to `email` whose subject matches. */
 function mailsTo(email: string, subject: RegExp): string[] {
   return readdirSync(MAIL_DIR as string)
@@ -375,6 +381,16 @@ try {
     "Ada may withdraw what they recorded, and cannot confirm it themselves",
   );
 
+  const boHome = (await asMember(bo, "/members")).body;
+  check(
+    (await waitsOn(bo)).join() === "exchange" &&
+      boHome.includes('href="/members/exchange"') &&
+      !WORDS.some((w) => boHome.includes(w)) &&
+      (await waitsOn(ada)).length === 0,
+    "Bo's overview says an entry waits for them, with the link and without its words; Ada's says none",
+  );
+  await look(bo.ctx, "/members", "overview-waiting");
+
   // Bo confirms: both balances move, they sum to zero, and the ledger holds only the salted hash.
   await bo.page.goto("/members/exchange");
   check(
@@ -410,6 +426,7 @@ try {
       !JSON.stringify(leaf.record).includes(ada.id),
     "Bo confirms: the ledger holds the entry's salted hash under no member, never who or what",
   );
+  check((await waitsOn(bo)).length === 0, "once answered, it leaves Bo's overview");
   check(
     (await balanceOf(bo)) === -120 && (await balanceOf(ada)) === 120,
     "Bo's balance goes to -2 h and Ada's to 2 h",

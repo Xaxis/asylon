@@ -1025,6 +1025,16 @@ reminders; a one-year lock is long enough to notice); heirs lack the descriptor 
 will). **Maturity:** production; Liana, Nunchuk and Bitcoin Keeper all ship this shape
 [@wizardsardine2026web] [@nunchuk2026desktop] [@bithyve2026keeper]. **Phase 0.**
 
+**In the portal, from 2026-12-05.** A member sets refresh reminders for a wallet of their own: its
+name, its shortest relative lock in blocks (the template's locks are offered) and the day its coins
+last moved. The portal keeps nothing that finds the wallet, no address, descriptor or amount, so it
+cannot see a refresh: the member marks one, and the dates start again from that day. The dates
+follow the treasury's refresh rule (2.3) scaled to the lock, a planned refresh and alerts at the
+same shares of it as the treasury's, then one when it may be open, counted at 144 blocks a day from
+the start of the day the coins moved, so each is an estimate. Each is one email that names the
+dates, never the wallet; a reminder set late sends only the latest one due. Only a relative lock
+restarts when the coins move; a lock to a date opens on its date whatever the owner does.
+
 ### 2.12 Mutual aid pool
 
 **Purpose.** Help a member through illness, injury or loss, paid from member contributions.
