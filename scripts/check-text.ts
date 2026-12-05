@@ -187,6 +187,14 @@ for (const f of files) {
     }
   });
 
+  // In the Register a heading only starts a line. One run into a paragraph, as a careless rewrap
+  // leaves it, reads as body text, and a published text can never be mended.
+  if (/^agreements\/.*\.md$/.test(f))
+    lines.forEach((line, i) => {
+      const at = line.search(/\S\s+#{2,6} \S/);
+      if (at >= 0) report(`${f}:${i + 1} heading run into a line: ${clip(line, at)}`);
+    });
+
   const record = RECORD_FILES.some((re) => re.test(f));
   if (PHRASE_SCOPE.test(f) && !record) {
     if (f.endsWith(".json")) {
@@ -232,5 +240,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `check:text: ${files.length} files, no banned dashes, no superseded phrases, no field names in prose`,
+  `check:text: ${files.length} files, no banned dashes, no superseded phrases, no field names in prose, no heading run into a line`,
 );
