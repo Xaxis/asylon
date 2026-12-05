@@ -114,6 +114,7 @@
         "site/test/pick.test.ts",
         "site/test/register.test.ts",
         "site/test/settings.test.ts",
+        "site/test/spends.test.ts",
         "site/test/vote.test.ts",
         "model/test/capacity.test.ts",
         "model/test/choose.test.ts",
@@ -299,7 +300,8 @@
       "area": "ledger",
       "tests": [
         "site/test/check.test.ts",
-        "site/test/oc-attest.test.ts"
+        "site/test/oc-attest.test.ts",
+        "site/test/spends.test.ts"
       ]
     },
     {
@@ -978,7 +980,8 @@
       "area": "treasury",
       "tests": [
         "site/test/check.test.ts",
-        "site/test/crumbs.test.ts"
+        "site/test/crumbs.test.ts",
+        "site/test/spends.test.ts"
       ]
     },
     {
@@ -989,7 +992,8 @@
       "area": "treasury",
       "tests": [
         "site/test/check.test.ts",
-        "site/test/crumbs.test.ts"
+        "site/test/crumbs.test.ts",
+        "site/test/spends.test.ts"
       ]
     },
     {

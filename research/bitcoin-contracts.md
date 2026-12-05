@@ -1405,6 +1405,21 @@ What the portal can usefully do is **check**, without holding anything sensitive
 - **A spend dossier in the register.** For every treasury spend: the resolution hash, the hash of
   the unsigned PSBT that was checked, the signers' key fingerprints and the final txid, so anyone
   can later confirm that what was signed is what was resolved.
+
+  **In the portal, from 2026-12-05,** for test networks. Under an adopted resolution, a founding
+  member or the founder records each spend from its PSBT once every signer has signed and before it
+  is finalized, since finalizing drops who signed. The register reads it against the resolution's
+  terms without the contract, which stays off any public host (6.3): every payment at its amount,
+  the fee within the cap from coins whose value the PSBT states, every input SegWit so the id is the
+  spend's, and every signature holding for this transaction with `SIGHASH_ALL`. A difference refuses
+  the record. Outputs the terms do not name are the change, which only a reading with the contract
+  can confirm, so the recorder attests that the spend checker read it and named no difference. The
+  register keeps the transaction's id, the PSBT's SHA-256, the fee and the signers by the master
+  fingerprint the PSBT gives each key; a ledger entry ties the id to the terms' hash. The founding
+  circle sees each spend in the portal; the decision's public record gives only how many and when,
+  and the ledger only the entry's salted fingerprint, for the reason 2.9 dropped the resolution hash
+  from the spend itself: a public link from a decision to its transaction would mark the treasury's
+  coins. The id kept is the unsigned one; for SegWit inputs it is the id of the signed spend too.
 - **Refresh reminders without balances.** Alerts that a quarterly refresh is due, sent by email,
   name no amounts or addresses, since email is the weakest channel the portal uses.
 

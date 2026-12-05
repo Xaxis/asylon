@@ -7,6 +7,7 @@ import { KIND_LABEL, outcomeWords, roundState, ruleWords } from "@/lib/consent";
 import { trails } from "@/lib/crumbs";
 import { termsHash } from "@/lib/terms";
 import { chainAround, closeDueConsent, consentRound, tallyOf } from "@/server/consent";
+import { spendsOf } from "@/server/spends";
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +59,7 @@ export default async function DecisionPage({ params }: { params: Promise<{ id: s
     );
   const t = tallyOf(r);
   const chain = (await chainAround(r.id)).filter((c) => c.outcome !== null);
+  const spends = r.terms && r.outcome === "adopted" ? await spendsOf(r.id) : [];
   return (
     <>
       <PageHead
@@ -110,6 +112,20 @@ export default async function DecisionPage({ params }: { params: Promise<{ id: s
                 <span className="mono-break">{termsHash(r.terms)}</span>. Before signing a spend
                 under it, each signer reads the spend against them in the{" "}
                 <Link href="/treasury/check">spend checker</Link>, which shows the same hash.
+              </p>
+            </div>
+          ) : null}
+          {r.terms && r.outcome === "adopted" ? (
+            <div className="stack" data-spends={spends.length}>
+              <h2 style={{ marginBottom: 0 }}>Spends under it</h2>
+              <p className="prose" style={{ marginBottom: 0 }}>
+                {spends.length
+                  ? `${spends.length === 1 ? "One spend is" : `${spends.length} spends are`} recorded under it, the latest on ${when.format(spends.at(-1)?.recorded_at ?? new Date())} UTC, each as a salted fingerprint on the public ledger.`
+                  : "No spend is recorded under it yet."}{" "}
+                Each spend&apos;s transaction, who signed it and the PSBT they signed are kept for
+                the founding circle, who check them against the terms: a public link from this
+                decision to its transaction would mark the treasury&apos;s coins, and so its
+                balance, for anyone to watch.
               </p>
             </div>
           ) : null}

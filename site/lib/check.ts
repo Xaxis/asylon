@@ -396,6 +396,54 @@ function signaturesOf(
 }
 
 /**
+ * What a PSBT says the coin an input spends is worth and whose it is: from the whole transaction that
+ * made it, else from its one output. A coin stated two ways that disagree is worth nothing a reader
+ * can trust, so it counts as unknown and no fee is worked out from it.
+ */
+function statedCoin(
+  data: PsbtInput,
+  txid: string,
+  vout: number,
+  n: number,
+): {
+  value: number | null;
+  script: Uint8Array | undefined;
+  stated: InputRead["stated"];
+  problem?: Problem;
+} {
+  const unknown = (text: string) => ({
+    value: null,
+    script: undefined,
+    stated: "none" as const,
+    problem: { kind: "value-mismatch" as const, text },
+  });
+  const prev = data.nonWitnessUtxo ? Transaction.fromBuffer(data.nonWitnessUtxo) : undefined;
+  const made = prev?.outs[vout];
+  const w = data.witnessUtxo;
+  if (prev && (prev.getId() !== txid || !made))
+    return unknown(
+      `Input ${n} includes a transaction other than the one whose coin it spends, so its value cannot be trusted.`,
+    );
+  if (made) {
+    if (w && (Number(w.value) !== Number(made.value) || hex(w.script) !== hex(made.script)))
+      return unknown(
+        `Input ${n} states its coin twice and the two disagree: ${sats(Number(w.value))} in one, ${sats(Number(made.value))} in the other.`,
+      );
+    return { value: Number(made.value), script: made.script, stated: "transaction" };
+  }
+  if (w) return { value: Number(w.value), script: w.script, stated: "output" };
+  return {
+    value: null,
+    script: undefined,
+    stated: "none",
+    problem: {
+      kind: "value-unknown",
+      text: `Input ${n} does not say what its coin is worth or whose it is, so neither the fee nor the spender can be known.`,
+    },
+  };
+}
+
+/**
  * Reads a spend against the contracts it spends and its terms. A spend usually spends one contract;
  * an escrow round's closing spends every member's escrow, so `descriptors` takes each. `label` names
  * a key (by its public key) in what the reading says; the lab passes its key names, and a pasted
@@ -429,44 +477,9 @@ export async function readSpend(args: {
     const txid = hex(Uint8Array.from(txin.hash).reverse());
     const vout = txin.index;
     const sequence = txin.sequence ?? FINAL;
-    let value: number | null = null;
-    let script: Uint8Array | undefined;
-    let stated: InputRead["stated"] = "none";
-    // A coin stated two ways that disagree is worth nothing this page can trust, so it counts as
-    // unknown: no fee is worked out from it.
-    const distrust = (text: string) => {
-      problems.push({ kind: "value-mismatch", text });
-      value = null;
-      script = undefined;
-      stated = "none";
-    };
-    const prev = data.nonWitnessUtxo ? Transaction.fromBuffer(data.nonWitnessUtxo) : undefined;
-    const made = prev?.outs[vout];
-    if (prev && (prev.getId() !== txid || !made))
-      distrust(
-        `Input ${n} includes a transaction other than the one whose coin it spends, so its value cannot be trusted.`,
-      );
-    else if (made) {
-      value = Number(made.value);
-      script = made.script;
-      stated = "transaction";
-    }
-    const w = data.witnessUtxo;
-    if (w && stated === "transaction") {
-      if (Number(w.value) !== value || hex(w.script) !== hex(script as Uint8Array))
-        distrust(
-          `Input ${n} states its coin twice and the two disagree: ${sats(Number(w.value))} in one, ${sats(value ?? 0)} in the other.`,
-        );
-    } else if (w && !prev) {
-      value = Number(w.value);
-      script = w.script;
-      stated = "output";
-    }
-    if (!prev && !w)
-      problems.push({
-        kind: "value-unknown",
-        text: `Input ${n} does not say what its coin is worth or whose it is, so neither the fee nor the spender can be known.`,
-      });
+    const coin = statedCoin(data, txid, vout, n);
+    const { value, script, stated } = coin;
+    if (coin.problem) problems.push(coin.problem);
 
     const holder = script ? await find(hex(script), data) : null;
     if (script && !holder)
@@ -613,5 +626,124 @@ export async function readSpend(args: {
     fee,
     problems,
     fingerprints: prints,
+  };
+}
+
+// The spend dossier
+
+/** A spend as the register records it under the resolution it carries out. */
+export type SpendRecord = {
+  /** The transaction's id, fixed before anyone signs for SegWit inputs, so the id of the spend. */
+  txid: string;
+  fee: number;
+  /** Who signed, by the master fingerprint the PSBT gives each key, else by the key's first bytes. */
+  signers: string[];
+  /** Outputs the terms do not name: the change, which only a reading with the contract can confirm. */
+  others: { output: number; address: string | null; sats: number }[];
+};
+
+/** Whether a script is a SegWit output (version 0 or 1), whose spend's id signatures cannot change. */
+const segwit = (s: Uint8Array) =>
+  (s[0] === 0x00 && (s.length === 22 || s.length === 34)) || (s[0] === 0x51 && s.length === 34);
+
+/**
+ * Reads a signed spend for the register, without the contract it spends: the treasury's descriptor
+ * stays off any public host (research/bitcoin-contracts.md 6.3), so this checks only what a PSBT
+ * shows on its own. Every payment the terms make, at its amount; the fee within the cap, from coins
+ * whose value the PSBT states; every input SegWit, signed, not yet finalized (finalizing drops who
+ * signed), and every signature holding for this transaction with SIGHASH_ALL. Any difference is
+ * named and nothing is recorded. Outputs the terms do not name are listed: whether they are change
+ * to the contract is what the signers' own reading in the spend checker confirmed.
+ */
+export function readRecord(
+  psbt: InstanceType<typeof Psbt>,
+  terms: Terms,
+): { ok: true; record: SpendRecord } | { ok: false; problems: string[] } {
+  const problems: string[] = [];
+  const signers = new Set<string>();
+  let held = 0;
+  for (const [i, txin] of psbt.txInputs.entries()) {
+    const n = i + 1;
+    const data = psbt.data.inputs[i] as PsbtInput;
+    const coin = statedCoin(data, hex(Uint8Array.from(txin.hash).reverse()), txin.index, n);
+    if (coin.problem) problems.push(coin.problem.text);
+    if (coin.value !== null) held += coin.value;
+    if (coin.script && !segwit(coin.script))
+      problems.push(
+        `Input ${n} spends a coin that is not SegWit, so its id would change once it is signed.`,
+      );
+    if (data.finalScriptWitness || data.finalScriptSig) {
+      problems.push(
+        `Input ${n} is finalized, which drops who signed it: record the spend from its PSBT before it is finalized.`,
+      );
+      continue;
+    }
+    if (data.sighashType !== undefined && !isAll(data.sighashType))
+      problems.push(`Input ${n} asks its signers for ${sighashText(data.sighashType)}.`);
+    const outputKey =
+      coin.script && coin.script[0] === 0x51 && coin.script.length === 34
+        ? coin.script.slice(2)
+        : undefined;
+    const sigs = signaturesOf(psbt, i, data, outputKey);
+    if (!sigs.length) problems.push(`Input ${n} is not signed yet.`);
+    const origins = [...(data.bip32Derivation ?? []), ...(data.tapBip32Derivation ?? [])];
+    for (const s of sigs) {
+      const origin = origins.find((d) => hex(d.pubkey) === s.key);
+      const who = origin
+        ? `fingerprint ${hex(origin.masterFingerprint)}`
+        : `key ${s.key.slice(0, 8)}`;
+      if (!s.valid) problems.push(`The signature by ${who} on input ${n} does not hold.`);
+      else if (!isAll(s.sighash))
+        problems.push(`${who} signed input ${n} with ${sighashText(s.sighash)}.`);
+      else signers.add(who);
+    }
+  }
+
+  const others: SpendRecord["others"] = [];
+  const used = new Set<number>();
+  let paid = 0;
+  for (const [j, txout] of psbt.txOutputs.entries()) {
+    const script = hex(txout.script);
+    const value = Number(txout.value);
+    paid += value;
+    const line = terms.pays.findIndex((p, k) => !used.has(k) && p.script === script);
+    if (line >= 0) {
+      used.add(line);
+      const want = terms.pays[line] as Terms["pays"][number];
+      if (want.sats !== value)
+        problems.push(
+          `Output ${j + 1} pays ${want.address} ${sats(value)}; the terms say ${sats(want.sats)}.`,
+        );
+      continue;
+    }
+    let address: string | null = null;
+    try {
+      address = baddress.fromOutputScript(txout.script, NET);
+    } catch {}
+    others.push({ output: j + 1, address, sats: value });
+  }
+  terms.pays.forEach((p, k) => {
+    if (!used.has(k))
+      problems.push(`The terms pay ${sats(p.sats)} to ${p.address}, and no output does.`);
+  });
+  const known = psbt.data.inputs.every((d, i) => {
+    const txin = psbt.txInputs[i];
+    return (
+      txin !== undefined &&
+      statedCoin(d, hex(Uint8Array.from(txin.hash).reverse()), txin.index, i + 1).value !== null
+    );
+  });
+  const fee = held - paid;
+  if (known && fee > terms.feeMax)
+    problems.push(`The fee is ${sats(fee)}; the terms allow at most ${sats(terms.feeMax)}.`);
+  if (known && fee < 0) problems.push(`The outputs pay ${sats(-fee)} more than the inputs hold.`);
+  if (!psbt.txInputs.length) problems.push("The spend has no inputs.");
+  if (problems.length) return { ok: false, problems };
+  const unsigned = Transaction.fromBuffer(
+    (psbt.data.globalMap.unsignedTx as unknown as { toBuffer(): Uint8Array }).toBuffer(),
+  );
+  return {
+    ok: true,
+    record: { txid: unsigned.getId(), fee, signers: [...signers].sort(), others },
   };
 }

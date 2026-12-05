@@ -1,6 +1,7 @@
 import { apiViewer } from "@/server/auth/viewer";
 import { myAnswers, myProposals } from "@/server/consent";
 import { pg } from "@/server/db";
+import { mySpends } from "@/server/spends";
 import { myBallots } from "@/server/vote";
 
 export const dynamic = "force-dynamic";
@@ -52,6 +53,8 @@ export async function GET(req: Request) {
     // The proposals the member brought to the circle, and their own answers with each salt.
     decision_proposals: await myProposals(id),
     decision_answers: await myAnswers(id),
+    // The treasury spends the member recorded under a resolution: the dossier's rows.
+    treasury_spends: await mySpends(id),
   };
   return new Response(`${JSON.stringify(out, null, 2)}\n`, {
     headers: {

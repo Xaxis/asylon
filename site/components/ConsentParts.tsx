@@ -1,9 +1,11 @@
 /**
- * The parts of a proposal the portal and the public pages both show: its text, its counts and the
- * chain of rounds it belongs to. Server components; they read nothing themselves.
+ * The parts of a proposal the portal and the public pages both show: its text, its counts, the
+ * chain of rounds it belongs to and the spends recorded under it. Server components; they read
+ * nothing themselves.
  */
 import Link from "next/link";
 import { type ChainRound, type Kind, OUTCOME_SHORT, paragraphs } from "@/lib/consent";
+import { explorerUrl, NETWORK_LABEL, type Network } from "@/lib/spends";
 import styles from "./Consent.module.css";
 import vote from "./Vote.module.css";
 
@@ -95,5 +97,68 @@ export function Chain({
         </li>
       ))}
     </ol>
+  );
+}
+
+const recorded = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeStyle: "short",
+  timeZone: "UTC",
+});
+
+/**
+ * The spends recorded under a resolution, oldest first: the spend dossier (research 6.4), for the
+ * founding circle's view only. Never on a public page: a public link from a decision to its
+ * transaction would mark the treasury's coins.
+ */
+export function SpendList({
+  spends,
+}: {
+  spends: {
+    id: number;
+    network: Network;
+    txid: string;
+    psbt_sha256: string;
+    fee_sats: number;
+    signers: string[];
+    recorded_at: Date;
+    recorded_by: string | null;
+  }[];
+}) {
+  if (!spends.length)
+    return (
+      <p style={{ marginBottom: 0 }} data-spends="0">
+        No spend is recorded under it yet.
+      </p>
+    );
+  return (
+    <ul className={styles.list} data-spends={spends.length}>
+      {spends.map((s) => {
+        const url = explorerUrl(s.network, s.txid);
+        return (
+          <li key={s.id} className={styles.item} data-spend={s.txid}>
+            <h3>
+              Transaction{" "}
+              {url ? (
+                <a href={url} className="mono-break" rel="noopener noreferrer">
+                  {s.txid}
+                </a>
+              ) : (
+                <span className="mono-break">{s.txid}</span>
+              )}
+            </h3>
+            <p className={styles.meta}>
+              {NETWORK_LABEL[s.network]}, recorded {recorded.format(s.recorded_at)} UTC
+              {s.recorded_by ? ` by ${s.recorded_by}` : ""}. Fee{" "}
+              {s.fee_sats.toLocaleString("en-US")} sats.
+            </p>
+            <p>Signed by {s.signers.join(", ")}.</p>
+            <p className={styles.meta}>
+              The PSBT as signed, SHA-256: <span className="mono-break">{s.psbt_sha256}</span>
+            </p>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

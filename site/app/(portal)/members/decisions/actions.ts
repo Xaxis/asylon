@@ -5,9 +5,11 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { type ActionState, done, failed } from "@/lib/action";
 import { parseProposal, parseResponse } from "@/lib/consent";
+import { parseSpendForm } from "@/lib/spends";
 import { requireViewer } from "@/server/auth/viewer";
 import { answerRound, consentRound, openConsentRound, withdrawRound } from "@/server/consent";
 import { sendNoticesQuietly } from "@/server/notices";
+import { recordSpend } from "@/server/spends";
 
 const roundId = (form: FormData) => {
   const id = Number(form.get("round"));
@@ -55,4 +57,19 @@ export async function withdrawAction(_prev: ActionState, form: FormData): Promis
   if (!out.ok) return failed(out.message);
   // The section with this form goes once the proposal is withdrawn: the page itself says so.
   redirect(`/members/decisions/${id}`);
+}
+
+/**
+ * Records a spend under an adopted resolution, from its signed PSBT (lib/spends.ts reads the form,
+ * server/spends.ts reads the PSBT against the terms and writes it).
+ */
+export async function recordSpendAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const viewer = await requireViewer();
+  const parsed = await parseSpendForm(form);
+  if (!parsed.ok) return failed(parsed.message);
+  const out = await recordSpend(viewer, parsed.round, parsed.network, parsed.psbt);
+  if (!out.ok) return failed(out.message);
+  revalidatePath(`/members/decisions/${parsed.round}`);
+  revalidatePath(`/ledger/decisions/${parsed.round}`);
+  return done(out.message);
 }

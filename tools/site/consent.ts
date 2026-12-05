@@ -14,19 +14,23 @@
 // account leaves the decisions as they were. A round's closing is fixed when it opens, days ahead,
 // so the run moves it into the past in this local database to stand in for the wait. Each roll is
 // told by email when its round opens and reminded near the close, read here from MAIL_DIR.
-import { mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
 import { canonical } from "../../model/src/canonical.ts";
 import { leafHash } from "../../model/src/merkle.ts";
 import { proposalRecord, responseRecord } from "../../site/lib/consent.ts";
+import { build, sampleSpend } from "../../site/lib/lab/contract.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS, hydrated, withoutHotReload } from "../lib/chromium.ts";
 import { clearTestLimits } from "../lib/limits.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const pg = createRequire(join(ROOT, "site/package.json"))("pg") as typeof import("pg");
+const { Psbt, Transaction } = createRequire(join(ROOT, "site/package.json"))(
+  "bitcoinjs-lib",
+) as typeof import("bitcoinjs-lib");
 const { createHash } = await import("node:crypto");
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -889,6 +893,141 @@ try {
     "once the terms are edited, the checker no longer says they came from the proposal",
   );
 
+  // The spend dossier: a founding member records the spend that carries out proposal 4, from its
+  // signed PSBT, and the register keeps it under the resolution.
+  const lab = build(
+    "treasury",
+    (
+      JSON.parse(readFileSync(join(ROOT, "data/contracts.json"), "utf8")) as {
+        id: string;
+        onchain: { miniscript: string };
+      }[]
+    ).find((c) => c.id === "treasury")?.onchain.miniscript ?? "",
+    1000,
+    "signet",
+  );
+  const spendOf = (sign: string[]) =>
+    sampleSpend({
+      contract: lab,
+      path: { signers: ["C1", "C2", "C3"] },
+      value: 300_000,
+      pays: [
+        { address: taproot, sats: 250_000 },
+        { address: wpkh, sats: 1_200 },
+      ],
+      fee: 1_500,
+      sign,
+    });
+  const signedPsbt = spendOf(["C1", "C2", "C3"]);
+  const psbtFile = join(SHOTS, "proposal-4-spend.psbt");
+  writeFileSync(psbtFile, Buffer.from(signedPsbt, "base64"));
+  const spendsNow = () => count("select 1 from asylon.treasury_spends");
+  await ada.page.goto(`/members/decisions/${p4}`);
+  const recordForm = ada.page.locator("#record-spend form");
+  await hydrated(recordForm.getByRole("button", { name: "Record the spend" }));
+  check(
+    (await ada.page.locator("[data-spends]").getAttribute("data-spends")) === "0",
+    "an adopted resolution offers the founding circle a form to record its spend, and lists none yet",
+  );
+  await recordForm.getByLabel("The signed PSBT, in base64 or hex").fill(spendOf([]));
+  await recordForm.getByRole("checkbox").check();
+  check(
+    (await send(recordForm, "Record the spend")).includes("Input 1 is not signed yet.") &&
+      (await spendsNow()) === 0,
+    "an unsigned spend is refused by the register, and nothing is recorded",
+  );
+  await recordForm.getByLabel("The signed PSBT, in base64 or hex").fill("");
+  await recordForm.getByLabel("Or its file").setInputFiles(psbtFile);
+  await recordForm.getByRole("checkbox").uncheck();
+  check(
+    (await send(recordForm, "Record the spend")).includes("Tick the box") &&
+      (await spendsNow()) === 0,
+    "a spend is recorded only once the recorder attests the checker read it",
+  );
+  await recordForm.getByLabel("Or its file").setInputFiles(psbtFile);
+  await recordForm.getByRole("checkbox").check();
+  const recorded = await send(recordForm, "Record the spend");
+  const spend = await one<{
+    txid: string;
+    psbt_sha256: string;
+    fee_sats: string;
+    signers: string[];
+    recorded_by: string;
+    network: string;
+    ledger_seq: string;
+  }>(
+    "select txid, psbt_sha256, fee_sats, signers, recorded_by, network, ledger_seq from asylon.treasury_spends",
+  );
+  const unsignedTx = Transaction.fromBuffer(
+    (
+      Psbt.fromBase64(signedPsbt).data.globalMap.unsignedTx as unknown as {
+        toBuffer(): Uint8Array;
+      }
+    ).toBuffer(),
+  );
+  check(
+    recorded.startsWith(`Recorded ${unsignedTx.getId().slice(0, 12)}`) &&
+      spend.txid === unsignedTx.getId() &&
+      spend.psbt_sha256 === createHash("sha256").update(readFileSync(psbtFile)).digest("hex") &&
+      Number(spend.fee_sats) === 1_500 &&
+      spend.signers.length === 3 &&
+      spend.recorded_by === ada.id &&
+      spend.network === "signet",
+    "the signed PSBT, opened as a file, is recorded: its id, its hash, the fee and three signers, by Ada",
+  );
+  const spendEntry = await one<{ record: Record<string, unknown>; member_id: string | null }>(
+    "select record, member_id from asylon.ledger_entries where seq = $1",
+    [Number(spend.ledger_seq)],
+  );
+  check(
+    spendEntry.record.type === "spend_recorded" &&
+      spendEntry.record.round === p4 &&
+      spendEntry.record.txid === spend.txid &&
+      spendEntry.record.terms_sha256 === sha256(terms4) &&
+      spendEntry.record.psbt_sha256 === spend.psbt_sha256 &&
+      spendEntry.member_id === null &&
+      (await count(
+        "select 1 from asylon.audit_log where action = 'spend.recorded' and actor = $1",
+        [ada.email],
+      )) === 1,
+    "a spend ledger entry, under no member, ties the transaction to the terms' hash, and an audit row names Ada",
+  );
+  await ada.page.reload();
+  const listed = ada.page.locator(`[data-spend="${spend.txid}"]`);
+  await listed.waitFor({ timeout: 60_000 });
+  check(
+    (await listed.locator(`a[href="https://mempool.space/signet/tx/${spend.txid}"]`).count()) ===
+      1 && ((await listed.textContent()) ?? "").includes("by Ada Test"),
+    "the portal lists the spend with its explorer link and, for the circle, who recorded it",
+  );
+  await hydrated(recordForm.getByRole("button", { name: "Record the spend" }));
+  await recordForm.getByLabel("The signed PSBT, in base64 or hex").fill(signedPsbt);
+  await recordForm.getByRole("checkbox").check();
+  check(
+    (await send(recordForm, "Record the spend")).includes(
+      `That spend is recorded already, under proposal ${p4}.`,
+    ) && (await spendsNow()) === 1,
+    "the same transaction is never recorded twice",
+  );
+  const edSpend = (await asMember(ed, `/members/decisions/${p4}`)).body;
+  check(
+    textOf(edSpend).includes("One spend is recorded under it.") &&
+      !edSpend.includes(spend.txid) &&
+      !edSpend.includes("Ada Test") &&
+      !edSpend.includes("record-spend"),
+    "a candidate learns only that one spend is recorded: not its transaction, who recorded it or the form",
+  );
+  const publicSpend = await publicPage(`/ledger/decisions/${p4}`);
+  check(
+    publicSpend.text.includes("One spend is recorded under it") &&
+      !publicSpend.html.includes(spend.txid) &&
+      !publicSpend.html.includes(spend.psbt_sha256) &&
+      !spend.signers.some((x) => publicSpend.html.includes(x)) &&
+      !publicSpend.html.includes("Ada"),
+    "the public record gives only that one spend is recorded and when, never its transaction, PSBT or signers",
+  );
+  await look(ada.ctx, `/members/decisions/${p4}`, "consent-spend");
+
   // Proposal 5: brought by Di and withdrawn.
   const p5 = await propose(di, {
     title: "Meet every second Sunday",
@@ -1016,11 +1155,22 @@ try {
   const exported = (await (await ada.ctx.request.get("/members/account/export")).json()) as {
     decision_proposals: { id: number }[];
     decision_answers: { round_id: number; response: string }[];
+    treasury_spends: { txid: string }[];
   };
   check(
     exported.decision_proposals.map((p) => p.id).join(",") === `${p1},${p2},${p3}` &&
-      exported.decision_answers.length === 5,
-    "Ada's export holds the three proposals they brought and their five answers",
+      exported.decision_answers.length === 5 &&
+      exported.treasury_spends.map((x) => x.txid).join(",") === spend.txid,
+    "Ada's export holds the three proposals they brought, their five answers and the spend they recorded",
+  );
+  const founderExport = (await (
+    await founder.ctx.request.get("/members/account/export")
+  ).json()) as {
+    decision_proposals: { id: number; terms: string | null }[];
+  };
+  check(
+    founderExport.decision_proposals.find((p) => p.id === p4)?.terms === terms4,
+    "the founder's export holds proposal 4 with its spend terms",
   );
 
   // A member who leaves: their answers go, the decisions stay as counted, their proposals stay unlinked.
@@ -1051,13 +1201,16 @@ try {
   // Everything this run made: the proposals (their rolls and answers go with them), the ledger
   // entries not yet sealed, the audit rows, and the test members. The run starts only on a database
   // with no proposal, so every proposal is its own.
+  await db.query("delete from asylon.treasury_spends");
   const gone = await db.query("delete from asylon.consent_rounds");
   await db.query("delete from asylon.vote_rounds");
   const entries = await db.query(
-    "delete from asylon.ledger_entries where seq > $1 and batch_id is null and kind in ('consent', 'response')",
+    "delete from asylon.ledger_entries where seq > $1 and batch_id is null and kind in ('consent', 'response', 'spend')",
     [startSeq],
   );
-  await db.query("delete from asylon.audit_log where action like 'consent.%'");
+  await db.query(
+    "delete from asylon.audit_log where action like 'consent.%' or action = 'spend.recorded'",
+  );
   const left = await q<{ id: string }>("select id from asylon.members where email = any($1)", [
     EMAILS,
   ]);

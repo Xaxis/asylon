@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { after } from "next/server";
 import styles from "@/components/Consent.module.css";
-import { Chain, ProposalText, RoundCounts } from "@/components/ConsentParts";
+import { Chain, ProposalText, RoundCounts, SpendList } from "@/components/ConsentParts";
 import { Crumbs } from "@/components/Crumbs";
 import { ActionForm } from "@/components/portal/ActionForm";
 import {
@@ -19,6 +19,7 @@ import {
   voteOpen,
 } from "@/lib/consent";
 import { trails } from "@/lib/crumbs";
+import { ATTESTATION, NETWORK_LABEL, NETWORKS } from "@/lib/spends";
 import { termsHash } from "@/lib/terms";
 import { checkLink } from "@/lib/terms-link";
 import { requireViewer } from "@/server/auth/viewer";
@@ -35,7 +36,8 @@ import {
 } from "@/server/consent";
 import { getMember } from "@/server/members";
 import { sendNoticesQuietly } from "@/server/notices";
-import { answerAction, withdrawAction } from "../actions";
+import { spendsOf } from "@/server/spends";
+import { answerAction, recordSpendAction, withdrawAction } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -92,6 +94,8 @@ export default async function Proposal({ params }: { params: Promise<{ id: strin
   // Spend terms name addresses: the founding circle sees them, whoever was on the roll, and the
   // founder. Everyone else, as the public, sees only their hash.
   const seesTerms = roll || mayPropose;
+  const resolution = r.terms !== null && r.outcome === "adopted";
+  const spends = resolution ? await spendsOf(r.id) : [];
 
   return (
     <>
@@ -195,6 +199,70 @@ export default async function Proposal({ params }: { params: Promise<{ id: strin
           </p>
         ) : null}
       </section>
+
+      {resolution ? (
+        <section className="stack" aria-labelledby="spends">
+          <h2 id="spends">Spends under it</h2>
+          <p className="muted" style={{ marginBottom: 0 }}>
+            The spend dossier: each spend that carries out this resolution, with its transaction,
+            who signed it by key fingerprint and the PSBT they signed, so the circle can later
+            confirm that what was signed is what was resolved. The public record gives only how many
+            and when: a public link to the transaction would mark the treasury&apos;s coins.
+          </p>
+          {seesTerms ? (
+            <SpendList spends={spends} />
+          ) : (
+            <p style={{ marginBottom: 0 }} data-spends={spends.length}>
+              {spends.length
+                ? `${spends.length === 1 ? "One spend is" : `${spends.length} spends are`} recorded under it.`
+                : "No spend is recorded under it yet."}{" "}
+              Its transaction and signers are shown to the founding circle, like its terms.
+            </p>
+          )}
+          {mayPropose ? (
+            <div className="panel stack" id="record-spend">
+              <h3 style={{ marginBottom: 0 }}>Record a spend under it</h3>
+              <p className="muted" style={{ marginBottom: 0 }}>
+                Once every signer has signed, and before the PSBT is finalized, which drops who
+                signed. The register reads its payments and fee against the terms and checks every
+                signature; that its other outputs are the treasury&apos;s change is what the signers
+                confirmed in the spend checker, with the contract this site never holds.
+              </p>
+              <ActionForm action={recordSpendAction} submit="Record the spend" busy="Recording…">
+                <input type="hidden" name="round" value={r.id} />
+                <label className="field">
+                  <span>The test network it is on</span>
+                  <select name="network" defaultValue="signet">
+                    {NETWORKS.map((n) => (
+                      <option key={n} value={n}>
+                        {NETWORK_LABEL[n]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  <span>The signed PSBT, in base64 or hex</span>
+                  <textarea
+                    name="psbt"
+                    rows={4}
+                    spellCheck={false}
+                    autoComplete="off"
+                    className="watch-descriptor"
+                  />
+                </label>
+                <label className="field">
+                  <span>Or its file</span>
+                  <input type="file" name="file" accept=".psbt,.txt,application/octet-stream" />
+                </label>
+                <label className="check">
+                  <input type="checkbox" name="attest" />
+                  <span>{ATTESTATION}</span>
+                </label>
+              </ActionForm>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       <section
         className="panel stack"

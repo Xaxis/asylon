@@ -66,7 +66,8 @@ export type EntryKind =
   | "ballot"
   | "vote"
   | "consent"
-  | "response";
+  | "response"
+  | "spend";
 
 /**
  * Records hold only strings, integers, booleans and nulls, so they survive jsonb unchanged and
