@@ -24,6 +24,8 @@ const WHAT: Record<string, (r: Record<string, unknown>) => string> = {
   steward: (r) => (r.change === "removed" ? "No longer a steward" : "Appointed a steward"),
   ballot: (r) =>
     `${Number(r.change) > 0 ? "Changed your ballot" : "Cast a ballot"} in round ${String(r.round)}`,
+  response: (r) =>
+    `${Number(r.change) > 0 ? "Changed your answer" : "Answered"} on proposal ${String(r.round)}`,
 };
 
 export default async function Receipts() {

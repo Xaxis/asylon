@@ -217,6 +217,16 @@ export default async function LedgerPage() {
               </p>
             </div>
           </div>
+
+          <div className="prose" data-decisions-link="">
+            <h2>Decisions of the circle</h2>
+            <p>
+              The founding circle decides by consent, and the charter writes every decision in the
+              Register with its reasons. Each proposal, its count and what came of it are on{" "}
+              <Link href="/ledger/decisions">their own page</Link> once it closes; the fingerprints
+              of the proposal and of every answer are in the batches above.
+            </p>
+          </div>
         </div>
       </section>
     </>

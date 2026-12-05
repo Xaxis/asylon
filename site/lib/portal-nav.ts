@@ -21,6 +21,7 @@ export const MEMBERS_NAV: readonly NavItem[] = [
   { href: "/members/directory", label: "Directory" },
   { href: "/members/places", label: "Places" },
   { href: "/members/vote", label: "Vote" },
+  { href: "/members/decisions", label: "Decisions" },
   { href: "/members/account", label: "Account" },
 ];
 export const STEWARDS_NAV: NavItem = { href: "/members/stewards", label: "Stewards" };

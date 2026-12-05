@@ -70,6 +70,11 @@ test("the pages under Location, Roadmap, Treasury and the ledger", () => {
   assert.deepEqual(leads(trails.receipt), ["/ledger"]);
   assert.equal(reads(trails.voteRound(3)), "Location / The founding circle's vote / Round 3");
   assert.deepEqual(leads(trails.voteRound(3)), ["/location", "/location#vote"]);
+  assert.equal(reads(trails.decisions), "Public ledger / Decisions of the circle");
+  assert.equal(reads(trails.decision(4)), "Public ledger / Decisions of the circle / Proposal 4");
+  assert.deepEqual(leads(trails.decision(4)), ["/ledger", "/ledger/decisions"]);
+  assert.equal(reads(trails.memberDecision(4)), "Members / Decisions / Proposal 4");
+  assert.deepEqual(leads(trails.memberDecision(4)), ["/members", "/members/decisions"]);
 });
 
 test("a charter document: Charter, then its title without the draft", () => {

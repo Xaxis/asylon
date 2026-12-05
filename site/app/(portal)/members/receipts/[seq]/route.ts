@@ -1,4 +1,5 @@
 import { apiViewer } from "@/server/auth/viewer";
+import { answerForEntry } from "@/server/consent";
 import { receiptFor } from "@/server/ledger";
 import { signedPledgeText } from "@/server/pledges";
 import { ballotForEntry } from "@/server/vote";
@@ -22,23 +23,33 @@ export async function GET(req: Request, { params }: { params: Promise<{ seq: str
     receipt.kind === "pledge" && typeof receipt.record.key_signature === "string"
       ? await signedPledgeText(viewer.memberId, String(receipt.record.pledge))
       : null;
+  // An answer's receipt carries the answer, its reason and its salt, which rebuild the record's hash.
+  const answer = receipt.kind === "response" ? await answerForEntry(viewer.memberId, n) : null;
   const body =
-    receipt.kind !== "ballot"
-      ? pledgeText
-        ? {
-            ...receipt,
-            pledge: { statement: pledgeText },
-            how_to_check_the_pledge:
-              "The pledge is signed with a key: pledge.statement is the exact text signed (the record's statement_sha256 is its SHA-256), and the record's key_signature is a BIP-322 signature of it by key_address, which any BIP-322 verifier checks. The text names the amount and the conditions the record holds, and says the pledge binds no one.",
-          }
-        : receipt
-      : {
+    receipt.kind === "response"
+      ? {
           ...receipt,
-          ballot: ballot ?? null,
-          how_to_check_the_ballot: ballot
-            ? `The record's ballot_sha256 is SHA-256 of the canonical JSON of {"ranking": ballot.ranking, "round": ballot.round, "salt": ballot.salt} (keys sorted, no spaces, as the ledger hashes records). The round's page at https://asylon.space/location/vote/${ballot.round} lists this receipt's leaf among the ballots counted once the round closes, and its count can be checked against the ballots voters choose to show.${ballot.statement ? " The ballot is also signed with a key: ballot.statement is the exact text signed (the record's statement_sha256 is its SHA-256), and the record's key_signature is a BIP-322 signature of it by key_address, which any BIP-322 verifier checks. The text names every region with its id and the salt, so it rebuilds ballot_sha256 by itself." : ""}`
-            : "This version of the ballot was changed later: the newer one is the one counted, and has its own receipt.",
-        };
+          answer: answer ?? null,
+          how_to_check_the_answer: answer
+            ? `The record's response_sha256 is SHA-256 of the canonical JSON of {"reason": answer.reason, "response": answer.response, "round": answer.round, "salt": answer.salt} (keys sorted, no spaces, as the ledger hashes records). The proposal's page at https://asylon.space/ledger/decisions/${answer.round} gives its count once it closes.`
+            : "This answer was changed later: the newer one is the one counted, and has its own receipt.",
+        }
+      : receipt.kind !== "ballot"
+        ? pledgeText
+          ? {
+              ...receipt,
+              pledge: { statement: pledgeText },
+              how_to_check_the_pledge:
+                "The pledge is signed with a key: pledge.statement is the exact text signed (the record's statement_sha256 is its SHA-256), and the record's key_signature is a BIP-322 signature of it by key_address, which any BIP-322 verifier checks. The text names the amount and the conditions the record holds, and says the pledge binds no one.",
+            }
+          : receipt
+        : {
+            ...receipt,
+            ballot: ballot ?? null,
+            how_to_check_the_ballot: ballot
+              ? `The record's ballot_sha256 is SHA-256 of the canonical JSON of {"ranking": ballot.ranking, "round": ballot.round, "salt": ballot.salt} (keys sorted, no spaces, as the ledger hashes records). The round's page at https://asylon.space/location/vote/${ballot.round} lists this receipt's leaf among the ballots counted once the round closes, and its count can be checked against the ballots voters choose to show.${ballot.statement ? " The ballot is also signed with a key: ballot.statement is the exact text signed (the record's statement_sha256 is its SHA-256), and the record's key_signature is a BIP-322 signature of it by key_address, which any BIP-322 verifier checks. The text names every region with its id and the salt, so it rebuilds ballot_sha256 by itself." : ""}`
+              : "This version of the ballot was changed later: the newer one is the one counted, and has its own receipt.",
+          };
   return new Response(`${JSON.stringify(body, null, 2)}\n`, {
     headers: {
       "content-type": "application/json; charset=utf-8",

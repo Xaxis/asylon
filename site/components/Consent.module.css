@@ -1,0 +1,79 @@
+/* Decisions by consent: the list of proposals, a proposal's text, and the circle's answers. */
+
+/* A list of proposals, one card each. */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.item {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.item h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.item p {
+  margin: 0;
+}
+.meta {
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+
+/* The proposal as written, set apart from the page's own words. */
+/* A blockquote: no indent of its own, and the stack it sits in sets the space above it. */
+.text {
+  margin-inline: 0;
+  margin-bottom: 0;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-raised);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  overflow-wrap: anywhere;
+}
+.text p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* The circle's answers, one a line, each objection with its reason under it. */
+.answers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.answers li {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.reason {
+  margin: 0;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--rule);
+  color: var(--ink-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* The rounds a proposal's chain holds, oldest first. */
+.chain {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.3rem;
+}

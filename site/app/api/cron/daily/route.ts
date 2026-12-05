@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { after } from "next/server";
 import { audit } from "@/server/audit";
 import { sweep } from "@/server/auth/sessions";
+import { closeDueConsent } from "@/server/consent";
 import { env } from "@/server/env";
 import { beat, heartbeatUrl } from "@/server/heartbeat";
 import { sealBatch, stampBatch, stampLedger, upgradeBatches } from "@/server/ledger";
@@ -64,6 +65,10 @@ export async function GET(req: Request) {
   const votes = await closeDue("cron");
   out.votes_closed = votes.closed;
   if (votes.failed.length) out.vote_error = `not counted: ${votes.failed.join(", ")}`;
+  // Decisions by consent: count any proposal past its closing time, the same way.
+  const decisions = await closeDueConsent("cron");
+  out.decisions_closed = decisions.closed;
+  if (decisions.failed.length) out.decision_error = `not counted: ${decisions.failed.join(", ")}`;
   await audit({ actor: "cron", action: "cron.daily", detail: out });
   const failed = Object.keys(out).some((k) => k.endsWith("_error"));
   if (!failed) after(() => beat(heartbeatUrl(process.env)));

@@ -1,4 +1,5 @@
 import { apiViewer } from "@/server/auth/viewer";
+import { myAnswers, myProposals } from "@/server/consent";
 import { pg } from "@/server/db";
 import { myBallots } from "@/server/vote";
 
@@ -48,6 +49,9 @@ export async function GET(req: Request) {
       await pg()`select at, action, detail from asylon.audit_log where actor = ${viewer.actor} order by at`,
     // The member's own ballot in each round, as last cast: only they ever see it.
     ballots: await myBallots(id),
+    // The proposals the member brought to the circle, and their own answers with each salt.
+    decision_proposals: await myProposals(id),
+    decision_answers: await myAnswers(id),
   };
   return new Response(`${JSON.stringify(out, null, 2)}\n`, {
     headers: {

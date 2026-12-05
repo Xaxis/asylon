@@ -44,6 +44,8 @@ function portal(items: readonly NavItem[], href: string): Crumb {
 
 /** The ledger is a section the footer lists, not the header. Its page's own title. */
 const LEDGER: Crumb = { name: "Public ledger", href: "/ledger" };
+/** The circle's decisions, under the ledger. */
+const DECISIONS: Crumb = { name: "Decisions of the circle", href: "/ledger/decisions" };
 /** The portal's overview, named as the header's button and the page's title name it. */
 const MEMBERS: Crumb = { name: "Members", href: "/members" };
 const ADMIN: Crumb[] = [MEMBERS, crumb(ADMIN_LINK)];
@@ -115,6 +117,15 @@ export const trails = {
     here: d.title,
   }),
   receipt: { up: [LEDGER], here: "Check a receipt" } satisfies Trail,
+  /** /ledger/decisions: the circle's decisions, which the charter writes in the Register. */
+  decisions: { up: [LEDGER], here: DECISIONS.name } satisfies Trail,
+  /** /ledger/decisions/<n>: one proposal and what the circle decided. */
+  decision: (n: number): Trail => ({ up: [LEDGER, DECISIONS], here: `Proposal ${n}` }),
+  /** /members/decisions/<n>: one proposal, where the roll answers it. */
+  memberDecision: (n: number): Trail => ({
+    up: [MEMBERS, portal(MEMBERS_NAV, "/members/decisions")],
+    here: `Proposal ${n}`,
+  }),
 
   /** /members/agreements/<id>: the document a member reads and signs. */
   agreement: (d: { title: string }): Trail => ({

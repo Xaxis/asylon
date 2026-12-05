@@ -865,6 +865,25 @@ used to test guesses at a ranking without that salt (section 2.10). The portal c
 against the member's proven keys before it writes the ballot; the count, and what is published, do
 not change.
 
+**Decisions by consent, in the portal from 2026-12-05.** The circle's other decisions follow the
+charter's sections 4 and 15 the same way. A member at founding or resident, or the founder, opens a
+proposal with its words and its reasons; its roll is every member then at founding or resident,
+fixed when it opens, and the ledger records its hash. Each member on the roll consents, or objects
+with a reason saying how the proposal would harm the village's purpose, and may change the answer
+until the round closes. The charter sets no quorum for consent, so the portal adds one: a decision
+passes only when more than half the roll has answered and no one objects, so that silence never
+counts as consent. An amendment stays open at least 30 days and needs no objection and 75 percent of
+the whole roll consenting, or 90 percent for the purpose, leaving and due process; where the
+Landholder's consent is also needed, it is recorded outside the portal. An objected proposal may be
+revised, and after two objected rounds a vote decides, passing when 75 percent of the whole roll
+votes yes. The roll and the founder see who answered and each objection's reason, as a meeting would;
+in a vote they see only the counts. Every answer goes on the ledger as a salted hash, never the
+answer or the member, and the member's receipt holds what rebuilds it; the Register publishes each
+closed proposal with its words, reasons, counts and outcome, naming no one. As in the location vote,
+the record made through the member's email sign-in is their signature. The server still knows who
+voted how: a vote's secrecy holds against other members, not against whoever runs the portal, and a
+vote that must be secret from them too uses paper.
+
 **Why not OC Vote.** OrangeCheck's vote protocol was weighed for these votes and not used. A ballot
 names one option and is weighed by the Bitcoin its address holds, or as one vote for any address
 that passes a holdings threshold; anyone with an address may cast one; polls and ballots go to

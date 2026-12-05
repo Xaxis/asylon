@@ -281,6 +281,16 @@
       "tests": []
     },
     {
+      "id": "cli:consent-e2e",
+      "kind": "cli",
+      "entry": "tools/site/consent.ts",
+      "reach": "node tools/site/consent.ts (local DATABASE_URL only; see members.md)",
+      "area": "members",
+      "tests": [
+        "site/test/consent.test.ts"
+      ]
+    },
+    {
       "id": "cli:contracts-regtest",
       "kind": "cli",
       "entry": "tools/contracts/regtest.ts",
@@ -406,7 +416,9 @@
       "entry": "tools/site/vote.ts",
       "reach": "node tools/site/vote.ts (local DATABASE_URL only; see members.md)",
       "area": "members",
-      "tests": []
+      "tests": [
+        "site/test/consent.test.ts"
+      ]
     },
     {
       "id": "export:@asylon/model",
@@ -423,6 +435,7 @@
       "reach": "import from '@asylon/model/canonical'",
       "area": "exports",
       "tests": [
+        "site/test/consent.test.ts",
         "site/test/oc-attest.test.ts",
         "site/test/vote.test.ts"
       ]
@@ -458,6 +471,7 @@
       "reach": "http://localhost:4610/charter",
       "area": "charter",
       "tests": [
+        "site/test/consent.test.ts",
         "site/test/crumbs.test.ts",
         "site/test/pathway.test.ts",
         "site/test/pledges.test.ts",
@@ -471,6 +485,7 @@
       "reach": "http://localhost:4610/charter/[doc]",
       "area": "charter",
       "tests": [
+        "site/test/consent.test.ts",
         "site/test/crumbs.test.ts",
         "site/test/pathway.test.ts",
         "site/test/pledges.test.ts",
@@ -484,7 +499,8 @@
       "reach": "http://localhost:4610/decisions",
       "area": "decisions",
       "tests": [
-        "site/test/decisions.test.ts"
+        "site/test/decisions.test.ts",
+        "site/test/crumbs.test.ts"
       ]
     },
     {
@@ -504,6 +520,26 @@
       "tests": [
         "site/test/crumbs.test.ts",
         "site/test/oc-stamp.test.ts"
+      ]
+    },
+    {
+      "id": "page:/ledger/decisions",
+      "kind": "page",
+      "entry": "site/app/(site)/ledger/decisions/page.tsx",
+      "reach": "http://localhost:4610/ledger/decisions",
+      "area": "ledger",
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
+    },
+    {
+      "id": "page:/ledger/decisions/[id]",
+      "kind": "page",
+      "entry": "site/app/(site)/ledger/decisions/[id]/page.tsx",
+      "reach": "http://localhost:4610/ledger/decisions/[id]",
+      "area": "ledger",
+      "tests": [
+        "site/test/crumbs.test.ts"
       ]
     },
     {
@@ -703,6 +739,26 @@
       "reach": "http://localhost:4610/members/apply",
       "area": "members",
       "tests": []
+    },
+    {
+      "id": "page:/members/decisions",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/decisions/page.tsx",
+      "reach": "http://localhost:4610/members/decisions",
+      "area": "members",
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
+    },
+    {
+      "id": "page:/members/decisions/[id]",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/decisions/[id]/page.tsx",
+      "reach": "http://localhost:4610/members/decisions/[id]",
+      "area": "members",
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
     },
     {
       "id": "page:/members/directory",
