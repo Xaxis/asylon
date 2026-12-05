@@ -56,7 +56,7 @@ export type Outcome = (typeof OUTCOMES)[number];
 export const KIND_LABEL: Record<Kind, string> = {
   decision: "Decision",
   amendment: "Charter amendment",
-  vote: "Vote of 75 percent",
+  vote: `Vote of ${SHARE.vote} percent`,
 };
 
 /** An outcome in a few words, for a list of rounds. */
@@ -134,7 +134,7 @@ export function ruleWords(r: RoundRules, roll: number): string {
   if (r.kind === "decision")
     return `It is adopted when no one on the roll objects and more than half the roll answers: ${need} of ${roll}. Silence is not consent.`;
   if (r.kind === "vote")
-    return `It is adopted when 75 percent of the whole roll votes yes: ${need} of ${roll}, however many vote.`;
+    return `It is adopted when ${SHARE.vote} percent of the whole roll votes yes: ${need} of ${roll}, however many vote.`;
   return `It is adopted when no one on the roll objects and ${r.protected ? SHARE.protected : SHARE.amendment} percent of the whole roll consents: ${need} of ${roll}.${r.protected ? " Where the body that holds the land is separate, it must consent too, outside the portal." : ""}`;
 }
 
@@ -153,7 +153,7 @@ export function outcomeWords(r: RoundRules, t: Tally): string {
         ? `Not adopted: no one objected, but only ${of}, and more than half the roll (${t.needed}) must answer.`
         : `Not adopted: no one objected, but ${t.consents} of ${t.roll} consented, and ${t.needed} were needed.`;
     case "rejected":
-      return `Not adopted: ${t.yes} of ${t.roll} said yes, and 75 percent of the roll (${t.needed}) was needed.`;
+      return `Not adopted: ${t.yes} of ${t.roll} said yes, and ${SHARE.vote} percent of the roll (${t.needed}) was needed.`;
   }
 }
 

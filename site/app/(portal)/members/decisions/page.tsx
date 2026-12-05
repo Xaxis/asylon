@@ -10,6 +10,7 @@ import {
   mayFollow,
   OUTCOME_LABEL,
   ROLL_STAGES,
+  SHARE,
   WINDOW_DAYS,
 } from "@/lib/consent";
 import { stageOf } from "@/lib/stages";
@@ -82,8 +83,8 @@ export default async function Decisions({
           a proposal passes when no one on the roll has a reasoned objection, one that says how the
           proposal would harm the village&apos;s purpose. The roll of each proposal is every member
           at {roll} when it opens. An objection is answered with a revised proposal; when two rounds
-          on one proposal end in objections, a vote of 75 percent of the roll decides. Every
-          proposal and what came of it is written in the{" "}
+          on one proposal end in objections, a vote of {SHARE.vote} percent of the roll decides.
+          Every proposal and what came of it is written in the{" "}
           <Link href="/ledger/decisions">Register</Link>, without names.
         </p>
       </header>
@@ -99,13 +100,14 @@ export default async function Decisions({
           </li>
           <li>
             <strong>A charter amendment</strong> (section 15) is open for comment at least{" "}
-            {WINDOW_DAYS.amendment.min} days and passes when no one objects and 75 percent of the
-            whole roll consents; 90 percent if it changes the purpose, leaving or due process.
+            {WINDOW_DAYS.amendment.min} days and passes when no one objects and {SHARE.amendment}{" "}
+            percent of the whole roll consents; {SHARE.protected} percent if it changes the purpose,
+            leaving or due process.
           </li>
           <li>
             <strong>A vote</strong> (section 4.3) decides a proposal two rounds could not reach
-            consent on. It passes when 75 percent of the whole roll votes yes, and it is secret:
-            only its counts are shown.
+            consent on. It passes when {SHARE.vote} percent of the whole roll votes yes, and it is
+            secret: only its counts are shown.
           </li>
         </ul>
         <p className="muted" style={{ marginBottom: 0 }} data-standing="">
@@ -159,7 +161,7 @@ export default async function Decisions({
               <p className="muted" style={{ marginBottom: 0 }}>
                 {follow
                   ? follow.kind === "vote"
-                    ? "Two rounds on this proposal ended in objections, so a vote of 75 percent of the roll may decide it. Its words start as the last round's; say in the reasons why it should pass despite the objections."
+                    ? `Two rounds on this proposal ended in objections, so a vote of ${SHARE.vote} percent of the roll may decide it. Its words start as the last round's; say in the reasons why it should pass despite the objections.`
                     : "It starts from the earlier proposal's words: change what answers the objections, and say how in the reasons."
                   : "Write what the circle decides and why. Once open, its words and dates are fixed: to change them, withdraw it and bring a revised one."}
               </p>
@@ -253,7 +255,7 @@ export default async function Decisions({
                     />
                     <span>
                       An amendment that changes the purpose (section 1), leaving (section 8) or due
-                      process (section 9): it needs 90 percent.
+                      process (section 9): it needs {SHARE.protected} percent.
                     </span>
                   </label>
                 ) : null}

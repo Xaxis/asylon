@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Milestone } from "@/components/portal/Milestone";
 import { Journey, NextStep } from "@/components/portal/Path";
+import { SHARE } from "@/lib/consent";
 import { acceptance, asStage } from "@/lib/pathway";
 import { dayName } from "@/lib/reminders";
 import { stageOf } from "@/lib/stages";
@@ -41,7 +42,7 @@ export default async function Overview() {
       href: `/members/decisions/${r.id}`,
       text:
         r.kind === "vote"
-          ? `Proposal ${r.id} is put to a vote of 75 percent, and waits for your vote until ${until.format(r.closes_at)} UTC.`
+          ? `Proposal ${r.id} is put to a vote of ${SHARE.vote} percent, and waits for your vote until ${until.format(r.closes_at)} UTC.`
           : `Proposal ${r.id} waits for your answer until ${until.format(r.closes_at)} UTC.`,
     })),
     ...(waiting.vote

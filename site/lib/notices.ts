@@ -3,7 +3,7 @@
 // them). Each names the round's or entry's number, when it closes and where to answer, never a
 // proposal's words, a region, a member or what an entry says: email is the weakest channel the
 // portal uses, so what members decide and trade stays in the portal.
-import type { Kind } from "./consent.ts";
+import { type Kind, SHARE } from "./consent.ts";
 
 /**
  * Which roll: a proposal's (decisions by consent), a round of the vote on the location, or the one
@@ -54,9 +54,8 @@ export interface NoticeText {
 const RULE: Record<Kind, string> = {
   decision:
     "Read it in the portal, then consent, or object with a reason saying how it would harm the village's purpose. Silence is not consent: it is adopted only when more than half the roll answers and no one objects.",
-  amendment:
-    "Read it in the portal, then consent, or object with a reason. A charter amendment needs no objection and the consent of 75 percent of the roll, or 90 percent where it touches the purpose, leaving or due process.",
-  vote: "Read it in the portal and vote yes or no. It passes only when 75 percent of the whole roll votes yes, so a vote not cast weighs the same as a no.",
+  amendment: `Read it in the portal, then consent, or object with a reason. A charter amendment needs no objection and the consent of ${SHARE.amendment} percent of the roll, or ${SHARE.protected} percent where it touches the purpose, leaving or due process.`,
+  vote: `Read it in the portal and vote yes or no. It passes only when ${SHARE.vote} percent of the whole roll votes yes, so a vote not cast weighs the same as a no.`,
 };
 
 /** The text of one notice to one member of a roll. */
@@ -124,7 +123,7 @@ export function noticeText(
     ? {
         subject:
           kind === "vote"
-            ? `Proposal ${r.id} goes to a vote of 75 percent`
+            ? `Proposal ${r.id} goes to a vote of ${SHARE.vote} percent`
             : `Proposal ${r.id} is open for your answer`,
         lines: [
           kind === "vote"

@@ -16,6 +16,7 @@ import {
   ROLL_STAGES,
   roundState,
   ruleWords,
+  SHARE,
   voteOpen,
 } from "@/lib/consent";
 import { trails } from "@/lib/crumbs";
@@ -410,7 +411,7 @@ export default async function Proposal({ params }: { params: Promise<{ id: strin
             {votable ? (
               <li>
                 <Link href={`/members/decisions?follows=${r.id}&kind=vote#propose`}>
-                  Put it to a vote of 75 percent
+                  Put it to a vote of {SHARE.vote} percent
                 </Link>
                 : two rounds on it ended in objections (charter section 4.3).
               </li>
