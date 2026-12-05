@@ -267,19 +267,10 @@ export function pathsFor(all: LabPath[], chosen: string[]): LabPath[] {
 export type Spend = { hex: string; txid: string; fee: number; path: LabPath };
 
 /**
- * Spends one coin of the contract to `to`, signed by exactly the path's keys. The library picks the
- * branch from the signers, and sets the locktime and sequence that branch needs.
+ * The contract as one path spends it: the descriptor with that path's keys as its signers, so the
+ * library picks the branch and sets the locktime and sequence it needs, and their key pairs.
  */
-export function spend(args: {
-  contract: LabContract;
-  path: LabPath;
-  txHex: string;
-  vout: number;
-  value: number;
-  to: string;
-  feeRate?: number;
-}): Spend {
-  const { contract, path, txHex, vout, value, to } = args;
+function spender(contract: LabContract, path: LabPath) {
   const n = net(contract.network);
   const byName = new Map(contract.keys.map((k) => [k.name, k]));
   const signing = path.signers.map((s) => byName.get(s) as LabKey);
@@ -297,6 +288,25 @@ export function spend(args: {
     signersPubKeys: signing.map((k) => bytes(tr ? k.pub.slice(2) : k.pub)),
     ...(tr ? { taprootSpendPath: keyPath ? ("key" as const) : ("script" as const) } : {}),
   });
+  const pair = (name: string) => ECPair.fromWIF((byName.get(name) as LabKey).wif, n);
+  return { n, tr, keyPath, output, pair };
+}
+
+/**
+ * Spends one coin of the contract to `to`, signed by exactly the path's keys. The library picks the
+ * branch from the signers, and sets the locktime and sequence that branch needs.
+ */
+export function spend(args: {
+  contract: LabContract;
+  path: LabPath;
+  txHex: string;
+  vout: number;
+  value: number;
+  to: string;
+  feeRate?: number;
+}): Spend {
+  const { contract, path, txHex, vout, value, to } = args;
+  const { n, tr, keyPath, output, pair } = spender(contract, path);
   const vbytes = Math.ceil(
     (output.inputWeight(true, "DANGEROUSLY_USE_FAKE_SIGNATURES") + 4 * 43 + 4 * 11) / 4,
   );
@@ -309,12 +319,62 @@ export function spend(args: {
     psbt,
     value: BigInt(value - fee),
   });
-  const pairs = signing.map((k) => ECPair.fromWIF(k.wif, n));
+  const pairs = path.signers.map(pair);
   if (tr) signTaproot(psbt, output, pairs, keyPath);
   else for (const ecpair of pairs) sign.signECPair({ psbt, ecpair });
   finalize({ psbt });
   const tx = psbt.extractTransaction();
   return { hex: tx.toHex(), txid: tx.getId(), fee, path };
+}
+
+/** A fresh address on the contract's network that nobody in the lab holds a key to: a stand-in payee. */
+export function testAddress(network: LabNetwork): string {
+  const n = net(network);
+  return new Output({
+    descriptor: `wpkh(${hex(ECPair.makeRandom({ network: n }).publicKey)})`,
+    network: n,
+  }).getAddress();
+}
+
+/**
+ * A proposed spend for the spend checker to read, as a PSBT in base64: a made-up coin of `value`
+ * sats held by the contract, paying `pays` with `fee` and the rest back to the contract, set up for
+ * `path` and signed by those of its keys named in `sign` (none leaves it unsigned). The coin's
+ * transaction is invented, so the PSBT can be read but never broadcast.
+ */
+export function sampleSpend(args: {
+  contract: LabContract;
+  path: LabPath;
+  value: number;
+  pays: { address: string; sats: number }[];
+  fee: number;
+  sign?: string[];
+}): string {
+  const { contract, path, value, pays, fee } = args;
+  const { n, tr, keyPath, output, pair } = spender(contract, path);
+  const coin = new Transaction();
+  coin.version = 2;
+  coin.addInput(new Uint8Array(32).fill(1), 0);
+  coin.addOutput(output.getScriptPubKey(), BigInt(value));
+  const psbt = new Psbt({ network: n });
+  output.updatePsbtAsInput({ psbt, txHex: coin.toHex(), vout: 0 });
+  for (const p of pays)
+    new Output({ descriptor: `addr(${p.address})`, network: n }).updatePsbtAsOutput({
+      psbt,
+      value: BigInt(p.sats),
+    });
+  const change = value - fee - pays.reduce((s, p) => s + p.sats, 0);
+  if (change >= 330)
+    new Output({ descriptor: contract.descriptor, network: n }).updatePsbtAsOutput({
+      psbt,
+      value: BigInt(change),
+    });
+  const pairs = (args.sign ?? []).map(pair);
+  if (pairs.length) {
+    if (tr) signTaproot(psbt, output, pairs, keyPath);
+    else for (const ecpair of pairs) sign.signECPair({ psbt, ecpair });
+  }
+  return psbt.toBase64();
 }
 
 const bytes = (h: string) => Uint8Array.from(h.match(/../g) ?? [], (x) => parseInt(x, 16));
@@ -333,7 +393,7 @@ const equal = (a: Uint8Array, b: Uint8Array) =>
 const compactSize = (n: number) =>
   n < 253 ? Uint8Array.of(n) : Uint8Array.of(253, n & 255, (n >> 8) & 255);
 /** A leaf's hash under BIP-341: tagged TapLeaf over its version and its length-prefixed script. */
-const leafHash = (version: number, script: Uint8Array) =>
+export const leafHash = (version: number, script: Uint8Array) =>
   bcrypto.taggedHash(
     "TapLeaf",
     concat([Uint8Array.of(version), compactSize(script.length), script]),

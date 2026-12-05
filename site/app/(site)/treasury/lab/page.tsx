@@ -90,7 +90,8 @@ export default function LabPage() {
                 browser asks the test network's public explorer for blocks and coins directly;
                 Asylon sees none of it. A contract built here can also be{" "}
                 <Link href="/treasury/watch">watched without its keys</Link>, as members will watch
-                the real treasury.
+                the real treasury, and its spends <Link href="/treasury/check">checked</Link> before
+                anyone signs.
               </li>
             </ul>
           </div>

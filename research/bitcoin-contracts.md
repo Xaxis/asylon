@@ -1298,7 +1298,8 @@ a registered key.
 
 ### 6.2 Later
 
-- A spend checker that runs in the member's browser (6.4).
+- A spend checker that runs in the member's browser (6.4). On the site for test networks from
+  2026-12-05; checking real spends waits for village-controlled infrastructure (6.3).
 - Escrow orchestration (2.2): wallet-policy files for each party's device and an all-or-nothing
   closing builder that emits one PSBT for the parties to pass among themselves. The portal builds
   and checks; it never signs, and it does not relay treasury PSBTs (6.4).
@@ -1342,6 +1343,19 @@ What the portal can usefully do is **check**, without holding anything sensitive
   the resolution, flagging any difference. Written on a different codebase from Liana (Rust) and
   Bitcoin Core (C++), it is a third, independent reading of every spend, the implementation
   diversity whose absence cost Liquid [@blockstream2026liquid].
+
+  **On the site, from 2026-12-05,** for test networks. The check page takes a PSBT, a descriptor
+  (built in the lab or pasted with public keys only) and the resolution's terms, written one per
+  line as payments and a fee cap, and reads them in the visitor's browser with bitcoinjs, sending
+  nothing anywhere. It names an output the terms do not name and the contract does not own, a
+  payment missing or of the wrong amount, a fee over the cap, a coin from outside the contract, a
+  coin whose stated value disagrees with the transaction it came from, a signature that does not
+  hold, and any sighash but ALL. It shows which spending paths the transaction's locks leave open
+  and how many signatures each coin still needs. For the dossier it gives the terms' SHA-256 and
+  the transaction's id, which for SegWit inputs is fixed before anyone signs and stays the id of
+  the signed spend. Until the register records treasury resolutions, the terms stand in for the
+  resolution. Values are as the PSBT states them; a PSBT that carries each coin's whole parent
+  transaction lets the page check them against the coin's id.
 - **A spend dossier in the register.** For every treasury spend: the resolution hash, the hash of
   the unsigned PSBT that was checked, the signers' key fingerprints and the final txid, so anyone
   can later confirm that what was signed is what was resolved.

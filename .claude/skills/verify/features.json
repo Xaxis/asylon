@@ -103,6 +103,7 @@
       "reach": "GET http://localhost:4610/data/[file]",
       "area": "data",
       "tests": [
+        "site/test/check.test.ts",
         "site/test/crumbs.test.ts",
         "site/test/decisions.test.ts",
         "site/test/farms.test.ts",
@@ -910,6 +911,7 @@
       "reach": "http://localhost:4610/treasury",
       "area": "treasury",
       "tests": [
+        "site/test/check.test.ts",
         "site/test/crumbs.test.ts"
       ]
     },
@@ -920,8 +922,17 @@
       "reach": "http://localhost:4610/treasury/[id]",
       "area": "treasury",
       "tests": [
+        "site/test/check.test.ts",
         "site/test/crumbs.test.ts"
       ]
+    },
+    {
+      "id": "page:/treasury/check",
+      "kind": "page",
+      "entry": "site/app/(site)/treasury/check/page.tsx",
+      "reach": "http://localhost:4610/treasury/check",
+      "area": "treasury",
+      "tests": []
     },
     {
       "id": "page:/treasury/lab",

@@ -8,9 +8,9 @@ import { networks, Output } from "@bitcoinerlab/descriptors";
 /** Bitcoin's target of a block every ten minutes. */
 export const BLOCKS_PER_DAY = 144;
 /** At or above this an absolute timelock is a Unix time, below it a block height (BIP-65). */
-const LOCKTIME_THRESHOLD = 500_000_000;
+export const LOCKTIME_THRESHOLD = 500_000_000;
 /** BIP-68: a relative lock with this bit set counts units of 512 seconds, not blocks. */
-const TIME_FLAG = 1 << 22;
+export const TIME_FLAG = 1 << 22;
 /** Unused addresses in a row before a ranged descriptor's scan stops (BIP-44's gap limit is 20). */
 export const GAP = 10;
 /** The most addresses a scan derives on each chain of a ranged descriptor. */

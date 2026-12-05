@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { type Built, CHAINS, type Chain, isChain, loadLab } from "@/lib/lab/chains";
+import { type Choice, DescriptorChoice, firstChoice } from "@/components/DescriptorChoice";
+import { TableScroll } from "@/components/TableScroll";
+import { type Built, builtContracts, CHAINS, type Chain } from "@/lib/lab/chains";
 import type { Coin, Lock, Mark, Refresh, Stage } from "@/lib/watch";
 
 type Lib = typeof import("@/lib/watch");
@@ -75,9 +76,7 @@ export function WatchOnly({
 }) {
   const [lib, setLib] = useState<Lib | null>(null);
   const [built, setBuilt] = useState<Record<string, Built>>({});
-  const [source, setSource] = useState<"lab" | "paste">("paste");
-  const [labKey, setLabKey] = useState("");
-  const [text, setText] = useState("");
+  const [choice, setChoice] = useState<Choice>(firstChoice({}));
   const [chain, setChain] = useState<Chain>("mutinynet");
   const [watching, setWatching] = useState<Watching | null>(null);
   const [tip, setTip] = useState<number | null>(null);
@@ -88,16 +87,9 @@ export function WatchOnly({
 
   useEffect(() => {
     import("@/lib/watch").then(setLib);
-    const s = loadLab();
-    const b = Object.fromEntries(
-      Object.entries(s.built ?? {}).filter(([, v]) => v && isChain(v.chain) && v.descriptor),
-    );
+    const b = builtContracts();
     setBuilt(b);
-    const first = Object.keys(b)[0];
-    if (first) {
-      setLabKey(first);
-      setSource("lab");
-    }
+    setChoice(firstChoice(b));
   }, []);
 
   const net = CHAINS[watching?.chain ?? chain];
@@ -143,15 +135,15 @@ export function WatchOnly({
     if (!lib) return;
     setCoins(null);
     setTip(null);
-    if (source === "lab") {
-      const b = built[labKey];
+    if (choice.source === "lab") {
+      const b = built[choice.labKey];
       if (!b) return setError("Choose a contract you built in the lab.");
       setError(null);
       return setWatching({ descriptor: b.descriptor, chain: b.chain, built: b });
     }
-    const refused = lib.refusal(text);
+    const refused = lib.refusal(choice.text);
     if (refused) return setError(refused);
-    const d = lib.withoutChecksum(text);
+    const d = lib.withoutChecksum(choice.text);
     try {
       lib.addressAt(d, lib.isMultipath(d) ? 0 : undefined, lib.isRanged(d) ? 0 : undefined);
     } catch (e) {
@@ -178,7 +170,6 @@ export function WatchOnly({
     return { all, shortest, marks: m, receive, stages, worst: lib.worst(stages) };
   }, [lib, watching, rule, tip, coins]);
 
-  const labList = Object.entries(built);
   const lockDays = rule.older / 144;
   const confirmed = (coins ?? []).filter((c) => c.height !== null);
   const waiting = (coins ?? []).filter((c) => c.height === null);
@@ -190,78 +181,22 @@ export function WatchOnly({
       <div className="card lab-step">
         <p className="eyebrow">Step 1</p>
         <h3>Choose what to watch</h3>
-        <fieldset className="watch-source">
-          <legend className="control-label">Descriptor</legend>
-          <label>
-            <input
-              type="radio"
-              name="source"
-              checked={source === "lab"}
-              disabled={!labList.length}
-              onChange={() => setSource("lab")}
-            />{" "}
-            A contract you built in the lab
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="source"
-              checked={source === "paste"}
-              onChange={() => setSource("paste")}
-            />{" "}
-            One you paste
-          </label>
-        </fieldset>
-        {source === "lab" ? (
-          labList.length ? (
-            <label className="field">
-              <span>Contract</span>
-              <select value={labKey} onChange={(e) => setLabKey(e.target.value)}>
-                {labList.map(([k, b]) => (
-                  <option key={k} value={k}>
-                    {names[b.id] ?? b.id}, on {CHAINS[b.chain].label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : null
-        ) : (
-          <>
-            <label className="field">
-              <span>Descriptor, with public keys only</span>
-              <textarea
-                name="descriptor"
-                rows={3}
-                spellCheck={false}
-                autoComplete="off"
-                className="watch-descriptor"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                placeholder="wsh(or_d(pk(tpub.../<0;1>/*),and_v(v:pkh(tpub.../<0;1>/*),older(144))))"
-              />
-            </label>
-            <fieldset className="watch-source">
-              <legend className="control-label">Network</legend>
-              {(Object.keys(CHAINS) as Chain[]).map((k) => (
-                <label key={k}>
-                  <input
-                    type="radio"
-                    name="chain"
-                    checked={chain === k}
-                    onChange={() => setChain(k)}
-                  />{" "}
-                  {CHAINS[k].label} <span className="muted">({CHAINS[k].note})</span>
-                </label>
-              ))}
-            </fieldset>
-          </>
-        )}
-        {!labList.length ? (
-          <p className="muted">
-            No contract built in this browser yet.{" "}
-            <Link href="/treasury/lab">Build one in the lab</Link> and it appears here.
-          </p>
-        ) : null}
+        <DescriptorChoice built={built} names={names} choice={choice} onChange={setChoice}>
+          <fieldset className="watch-source">
+            <legend className="control-label">Network</legend>
+            {(Object.keys(CHAINS) as Chain[]).map((k) => (
+              <label key={k}>
+                <input
+                  type="radio"
+                  name="chain"
+                  checked={chain === k}
+                  onChange={() => setChain(k)}
+                />{" "}
+                {CHAINS[k].label} <span className="muted">({CHAINS[k].note})</span>
+              </label>
+            ))}
+          </fieldset>
+        </DescriptorChoice>
         <div>
           <button type="button" className="btn" onClick={start} disabled={!lib}>
             {lib ? "Watch it" : "Loading..."}
@@ -317,7 +252,7 @@ export function WatchOnly({
           />
 
           {coins?.length ? (
-            <div className="table-scroll">
+            <TableScroll label="Coins the contract holds">
               <table className="data watch-coins">
                 <caption className="sr-only">Coins the contract holds, oldest first</caption>
                 <thead>
@@ -384,7 +319,7 @@ export function WatchOnly({
                   })}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
           ) : null}
 
           <div className="watch-receive">

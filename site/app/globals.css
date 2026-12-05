@@ -4571,6 +4571,60 @@ a.question:hover .q-go {
 .watch-receive .lab-address code {
   overflow-wrap: anywhere;
 }
+/* The spend checker (/treasury/check). The verdict says itself in words; the rule repeats it. */
+.check-verdict {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+.check-verdict > * {
+  margin: 0;
+}
+.check-verdict[data-verdict="differs"] {
+  border-left-color: var(--signal);
+}
+/* Wide enough that an address wraps in a few lines, not one character to a line: on a phone the
+   table scrolls sideways inside its frame instead. */
+.check-table {
+  min-width: 42rem;
+}
+.check-table td {
+  vertical-align: top;
+}
+.check-table code {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.check-table .num,
+.check-table .check-coin {
+  white-space: nowrap;
+}
+[data-check] > h4 {
+  margin-top: 0.8rem;
+}
+.check-dossier {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+.check-dossier dt {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.check-dossier dd {
+  margin: 0.15rem 0 0;
+}
+.check-dossier code {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
 .lab-code summary {
   cursor: pointer;
   font-weight: 560;

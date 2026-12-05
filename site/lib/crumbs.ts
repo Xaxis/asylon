@@ -107,6 +107,7 @@ export const trails = {
   }),
   lab: { up: [section("/treasury")], here: "Try the contracts" } satisfies Trail,
   watch: { up: [section("/treasury")], here: "Watch a contract" } satisfies Trail,
+  check: { up: [section("/treasury")], here: "Check a spend" } satisfies Trail,
   /** /research/<slug>: Research, the write-up's group on the research page, the write-up. */
   research: (d: { title: string; group: string }): Trail => ({
     up: [section("/research"), { name: d.group, href: `/research#${groupAnchor(d.group)}` }],

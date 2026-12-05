@@ -44,3 +44,10 @@ export function saveLab(v: { chain: Chain; built: Record<string, Built> }) {
     localStorage.setItem(STORE, JSON.stringify(v));
   } catch {}
 }
+
+/** The contracts built in this browser that another page can read: on a known network, with a descriptor. */
+export function builtContracts(): Record<string, Built> {
+  return Object.fromEntries(
+    Object.entries(loadLab().built ?? {}).filter(([, v]) => v && isChain(v.chain) && v.descriptor),
+  );
+}
