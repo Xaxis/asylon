@@ -1345,6 +1345,53 @@ The question can be reopened if the village grows to many funds signing weekly. 
 the server cannot read (end-to-end encrypted to the signers, as Nunchuk's is) and that every signer
 cross-checks in the spend checker would be the shape to build.
 
+### 6.5 Should the portal encrypt private documents end to end?
+
+Not now, and not with OC Lock, orangecheck's protocol for encrypting a file so that only the holder
+of a named Bitcoin address can open it. Each recipient binds a key on each of their devices to
+their address with one BIP-322 signature and publishes the binding on Nostr; a sender seals the
+file to every live device of every recipient, and no server in between can read it
+[@oclock2026spec]. It is built for one person handing a file to another who holds a Bitcoin wallet
+[@oclock2026why]. The portal's private records are a different case (checked 2026-12-05):
+
+- **The portal has to read what it keeps.** Its private records are applications, ballots and
+  pledges. The stewards decide an application on a written criterion and must be able to show it
+  again when the applicant asks them to reconsider (legal track, section 6.7); a round is counted
+  from its ballots; members see pledges as totals. A record no one at the portal can read can do
+  none of these jobs, and a ballot sealed to whoever counts it is readable by that counter, which
+  is the protection the portal already gives.
+- **An archive sealed to devices outlives the devices.** A device key never leaves its browser, the
+  protocol recommends replacing it every 90 days, and a sealed file names its recipients inside
+  what the sender signed [@oclock2026spec]. A file sealed for a steward who loses a laptop, or who
+  steps down, has to be opened and sealed again for whoever follows, by someone who can still open
+  it.
+- **Most members hold no key.** A member who signs in by email code, or whose orangecheck account
+  was made for them, has no Bitcoin key today. Encryption only key holders can use would give
+  members two levels of privacy.
+- **It would publish what is now private.** Each device binding is a public Nostr event that names
+  the address, and a sealed file carries its sender's and recipients' addresses in plain text
+  [@oclock2026spec]. Today a member's proven keys are seen only by that member and the founder.
+- **It is not built for long keeping.** It uses X25519 key agreement with long-lived device keys,
+  without forward secrecy and without a post-quantum layer, and its authors say so plainly
+  [@oclock2026spec] [@oclock2026why]. A file meant to stay private for decades, copied today, could
+  be opened if a large enough quantum computer is ever built: the long-exposure risk section 6.3
+  already weighs for public keys.
+- **Sealing waits on public relays.** A sender may seal only once enough Nostr relays have answered
+  in full: four of five, in the reference set [@oclock2026spec]. That would make a core portal
+  action wait on servers no one here runs.
+
+What the portal does instead is keep the most sensitive material out of itself. Treasury
+descriptors stay off hosted servers (section 6.3), and their encrypted copies use BIP-138, whose
+key derives from the wallet's own public keys, so only someone who holds one of them can read a
+copy [@bip138]. The portal never asks for a seller's personal details or a member's address: a
+profile holds only a region and a country, in the member's own words.
+
+The question reopens under section 6.4's condition: if the treasury ever signs often enough to need
+a relay the server cannot read, OC Lock sealed to each signer's devices, with every PSBT checked
+again in the spend checker, is the first shape to weigh. Its signers already hold keys, and a PSBT
+needs to stay private only until its transaction confirms. It would also reopen if members asked
+to send each other files the portal should not be able to read.
+
 ## 7. Open questions
 
 - Which escrow agent will hold a key, and whether the chosen state treats that as money

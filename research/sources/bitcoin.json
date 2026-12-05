@@ -1946,5 +1946,29 @@
     "type": "web",
     "accessed": "2026-12-05",
     "note": "Free-text trust-me propositions and signed but unverifiable promises are out of scope: a pledge whose truth requires the swearer's word is not a pledge in the protocol and might be a contract, a marketing claim or a private commitment, which have other venues; the bond is a public signal, its enforcement public exposure of a broken pledge in a permanent ledger, never slashing or custody."
+  },
+  {
+    "key": "oclock2026spec",
+    "title": "OC Lock Protocol v2.7: Specification",
+    "authors": "OrangeCheck",
+    "publisher": "GitHub orangecheck/oc-lock-protocol",
+    "date": "2026-12-02",
+    "url": "https://github.com/orangecheck/oc-lock-protocol/blob/main/SPEC.md",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-05",
+    "note": "Status Stable. A recipient binds an X25519 device key to a Bitcoin address with a BIP-322 signature and publishes it to Nostr as a kind 30078 event tagged with the address (3.2, 3.3); the device secret must not leave the device (3.1); a sender seals a content key to every live device and the envelope id covers the recipients (4.1, 4.2); a sender may seal only after complete answers from a read floor of relays, four of five (3.5); sender and recipient addresses and the hint are plaintext (7.2); device keys are long-lived with no forward secrecy and should be rotated, reference every 90 days (7.4)."
+  },
+  {
+    "key": "oclock2026why",
+    "title": "Why OC Lock v2 exists: a postmortem of v1",
+    "authors": "OrangeCheck",
+    "publisher": "GitHub orangecheck/oc-lock-protocol",
+    "date": "2026-04-22",
+    "url": "https://github.com/orangecheck/oc-lock-protocol/blob/main/WHY.md",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-05",
+    "note": "v2 drops on-chain transactions, adaptor signatures and PSBT round trips for the default case, keeps Bitcoin addresses as identities with BIP-322 proof of control, and uses one signing ceremony per device; it lists as not yet achieved trustless payment mode, full forward secrecy with zero server state, and post-quantum readiness."
   }
 ]
