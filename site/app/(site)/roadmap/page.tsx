@@ -111,8 +111,8 @@ function Afford() {
       </p>
       <p className="muted">
         How much of the share a household pays at once and how much the cooperative borrows is set
-        by the financing plan in Phase 1. <Link href="#money">Each payment, step by step</Link> ·{" "}
-        <Link href="/village">Where the money goes</Link>.
+        by the financing plan in Phase 1. <Link href="/join#money">Each payment, step by step</Link>{" "}
+        · <Link href="/village">Where the money goes</Link>.
       </p>
     </div>
   );
@@ -143,6 +143,11 @@ export default function RoadmapPage() {
         eyebrow="Roadmap"
         title="From one household to a village"
         lede="Four phases. Each has a goal, a checklist and a gate it must pass before the next begins, and each is worth doing even if the next never happens."
+        contents={[
+          { id: "timeline", label: "The timeline" },
+          ...r.phases.map((p) => ({ id: `phase-${p.id}`, label: `${p.label}: ${p.title}` })),
+          { id: "afford", label: "What it asks of a household" },
+        ]}
       >
         <p className="head-actions">
           <Link className="btn" href="/roadmap/phase-0">
@@ -352,14 +357,10 @@ export default function RoadmapPage() {
           </section>
         );
       })}
-      <section className="section" aria-labelledby="money">
-        <div className="wrap">
-          <MoneyPath />
-        </div>
-      </section>
       <section className="section" aria-labelledby="afford">
         <div className="wrap stack" style={{ "--stack": "2.5rem" } as React.CSSProperties}>
           <Afford />
+          <MoneyPath variant="summary" href="/join#money" />
           <SourceList keys={[...keys, "fed2026scf"]} />
         </div>
       </section>

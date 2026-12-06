@@ -38,6 +38,12 @@ export default async function VillagePage() {
         eyebrow="Village"
         title="What a village needs, and what it costs"
         lede="Water, food, power, heat, homes and care for 10 to 100 people, sized from sourced inputs rather than guesses. Every figure carries its range, and what nobody could price is listed instead of being counted as free."
+        contents={[
+          { id: "size", label: "Size it yourself" },
+          { id: "systems", label: "How the systems fit together" },
+          { id: "choices", label: "The choices behind each system" },
+          { id: "read", label: "How to read the numbers" },
+        ]}
       >
         {primary && !chosen ? (
           <p className="note" data-default-region={defaultRegion}>
@@ -52,8 +58,15 @@ export default async function VillagePage() {
           </p>
         ) : null}
       </PageHead>
-      <section className="section">
-        <div className="wrap">
+      <section className="section" aria-labelledby="size">
+        <div className="wrap stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
+          <div className="prose">
+            <h2 id="size">Size it yourself</h2>
+            <p>
+              Choose how many people, what they eat and where, and every figure below follows: what
+              each system costs to build, the land it needs, and what moves the cost most.
+            </p>
+          </div>
           <VillageCalculator
             inputs={v.inputs}
             climates={v.climates}

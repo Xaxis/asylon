@@ -4,7 +4,9 @@ import { CitedText, Cites } from "@/components/Cites";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { SettingsNotice } from "@/components/SettingsNotice";
+import { SourceList } from "@/components/SourceList";
 import { choice, headline } from "@/lib/choice";
+import { citedKeys } from "@/lib/cite";
 import { longDate, usd } from "@/lib/format";
 import { householdTotal, moneyPath, scf } from "@/lib/money";
 import { parcelChecklist } from "@/lib/parcel";
@@ -19,6 +21,14 @@ export const metadata: Metadata = {
   title: "The plan on one page",
   description:
     "Where the village would be and why, what it asks of a household, the three risks most likely to stop it, and what has to be decided next.",
+};
+
+/** What the risks cite, named once for the sentence and for the page's source list. */
+const RISK_SOURCES = {
+  people: ["christian2003creating"],
+  fairness: ["rubin2019success"],
+  wealth: ["fed2026scf"],
+  rezoning: ["impo2008ley18308uy"],
 };
 
 const times = (a: number, b: number) =>
@@ -45,6 +55,22 @@ export default async function SummaryPage() {
   if (!founding) throw new Error("data/roadmap.json has no Phase 1");
   const all = threats();
   const beyond = all.filter((t) => t.defensibility.level === 0 && t.severity >= 4);
+  // Every source a pill on this page cites, in the order they appear, for the list that closes it.
+  const keys = [
+    ...(w
+      ? w.why.slice(0, 3).flatMap((x) => x.sources)
+      : primary.region.strengths.slice(0, 3).flatMap(citedKeys)),
+    ...RISK_SOURCES.people,
+    ...RISK_SOURCES.fairness,
+    ...(total ? RISK_SOURCES.wealth : []),
+    ...RISK_SOURCES.rezoning,
+    ...(firstAgainst
+      ? firstAgainst.sources
+      : primary.region.weaknesses[0]
+        ? citedKeys(primary.region.weaknesses[0])
+        : []),
+    ...(checklist && farms ? farms.summary.sources : []),
+  ];
   return (
     <>
       <PageHead
@@ -166,12 +192,11 @@ export default async function SummaryPage() {
               Most groups that set out to form a community never become one: an experienced founder
               who interviewed dozens of them puts the share that succeed at about one in ten, most
               of the rest ending in conflict.
-              <Cites keys={["christian2003creating"]} /> Among modern communities, what predicted
-              members' sense of success was decision-making built to be fair, not how much members
-              gave up.
-              <Cites keys={["rubin2019success"]} /> The plan answers with written admission criteria
-              that every blocking objection must name, decisions by consent with a vote when consent
-              fails, and a charter adopted before anyone pledges capital.{" "}
+              <Cites keys={RISK_SOURCES.people} /> Among modern communities, what predicted members'
+              sense of success was decision-making built to be fair, not how much members gave up.
+              <Cites keys={RISK_SOURCES.fairness} /> The plan answers with written admission
+              criteria that every blocking objection must name, decisions by consent with a vote
+              when consent fails, and a charter adopted before anyone pledges capital.{" "}
               <Link href="/charter">The charter</Link>
             </p>
             <h3>2. The money, and the approvals it waits on</h3>
@@ -181,7 +206,7 @@ export default async function SummaryPage() {
                   A founding household in the first homes pays in all about {usd(total[0])} to{" "}
                   {usd(total[1])}, {times(total[0], median)} the whole net worth of the median US
                   family.
-                  <Cites keys={["fed2026scf"]} />{" "}
+                  <Cites keys={RISK_SOURCES.wealth} />{" "}
                 </>
               ) : null}
               The founding fund is spent before there is land and can be lost, money can be asked
@@ -191,7 +216,7 @@ export default async function SummaryPage() {
               land also needs the land rezoned. Unless the land is already marked as potentially
               transformable, the department must declare the change of departmental interest after
               the law&apos;s full public procedure, and it may refuse.
-              <Cites keys={["impo2008ley18308uy"]} /> The plan answers with gates: capital waits in
+              <Cites keys={RISK_SOURCES.rezoning} /> The plan answers with gates: capital waits in
               an escrow the member can reclaim until title, water, the written rules and a priced
               budget are all in hand. <Link href="/join#money">Each payment, step by step</Link>
             </p>
@@ -270,6 +295,11 @@ export default async function SummaryPage() {
               <Link href="/decisions">Every decision, with its strongest alternative</Link>
             </p>
           </div>
+        </div>
+      </section>
+      <section className="section section-sources" aria-label="Sources">
+        <div className="wrap">
+          <SourceList keys={keys} />
         </div>
       </section>
     </>

@@ -50,9 +50,9 @@ export function Footer() {
             </li>
           </ul>
         </nav>
-        <nav aria-labelledby="footer-part">
-          <h2 id="footer-part" className="footer-h">
-            Taking part
+        <nav aria-labelledby="footer-held">
+          <h2 id="footer-held" className="footer-h">
+            How it is held
           </h2>
           <ul>
             <li>
@@ -65,11 +65,18 @@ export function Footer() {
               <Link href="/ledger">Public ledger</Link>
             </li>
             <li>
-              <Link href="/research">Research and data</Link>
+              <Link href="/decisions">Every choice, argued again</Link>
             </li>
             <li>
-              <Link href="/decisions">Decisions, argued again</Link>
+              <Link href="/research">Research and data</Link>
             </li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-part">
+          <h2 id="footer-part" className="footer-h">
+            Taking part
+          </h2>
+          <ul>
             <li>
               <Link href="/join">Join</Link>
             </li>

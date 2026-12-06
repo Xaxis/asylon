@@ -58,6 +58,10 @@ export default async function DecisionsPage() {
         eyebrow="Decisions"
         title="Every choice, argued again"
         lede={`The plan's ${all.length} main choices, each set against the strongest alternative we could find and the newest evidence we could open, last on ${day(latest)}. Where the evidence moved a choice, it says so.`}
+        contents={areas.map((a) => ({
+          id: a,
+          label: `${AREAS[a]} (${all.filter((d) => d.area === a).length})`,
+        }))}
       >
         <SettingsNotice c={ch} />
       </PageHead>
@@ -72,13 +76,6 @@ export default async function DecisionsPage() {
               </div>
             ))}
           </div>
-          <nav className="decision-areas" aria-label="Decisions by area">
-            {areas.map((a) => (
-              <a key={a} href={`#${a}`}>
-                {AREAS[a]} <span>{all.filter((d) => d.area === a).length}</span>
-              </a>
-            ))}
-          </nav>
           {areas.map((a) => (
             <section key={a} id={a} className="decision-area" aria-labelledby={`${a}-h`}>
               <h2 id={`${a}-h`}>{AREAS[a]}</h2>

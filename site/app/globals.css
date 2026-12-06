@@ -915,6 +915,40 @@ table.data th.r {
   max-width: 40rem;
   margin-top: 1.25rem;
 }
+/* A long page's sections, listed under its head (PageHead's contents). */
+.page-contents {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+.page-contents ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.page-contents a {
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.page-contents a:hover,
+.page-contents a:focus-visible {
+  color: var(--accent-ink);
+  border-bottom-color: currentColor;
+}
+/* A heading reached by a link lands below the sticky header, not under it. */
+main [id] {
+  scroll-margin-top: 5rem;
+}
 
 /* Footer ---------------------------------------------------------------------------------------- */
 
@@ -936,7 +970,18 @@ table.data th.r {
 }
 @media (min-width: 720px) {
   .footer-grid {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1040px) {
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+  .footer-grid > :first-child {
+    grid-column: auto;
   }
 }
 .footer-brand {
@@ -1222,6 +1267,15 @@ table.data th.r {
   gap: 1.5rem;
   /* A grid item may otherwise grow to its widest child: the nav's single row on phones. */
   min-width: 0;
+  /* Taller than a laptop's window with every group, so it scrolls on its own: a sticky column
+     taller than the window hides its last links (Admin, Sign out) until the page ends. */
+  max-height: calc(100dvh - 6.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  /* Room inside the scroller for a focused link's ring, which would otherwise be clipped. */
+  padding: 6px;
+  margin: -6px;
 }
 .portal-nav {
   min-width: 0;
@@ -1246,6 +1300,20 @@ table.data th.r {
   justify-self: start;
   margin: 0;
 }
+.portal-groups {
+  display: grid;
+  gap: 1.1rem;
+}
+.portal-group-label {
+  margin: 0 0 0.3rem;
+  padding-inline: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
 .portal-nav ul {
   list-style: none;
   margin: 0;
@@ -1255,7 +1323,7 @@ table.data th.r {
 }
 .portal-nav a {
   display: block;
-  padding: 0.45rem 0.75rem;
+  padding: 0.38rem 0.75rem;
   border-radius: var(--radius);
   color: var(--ink-2);
   text-decoration: none;
@@ -1376,8 +1444,13 @@ table.data th.r {
   .portal-side {
     position: static;
     gap: 1rem;
+    max-height: none;
+    overflow-y: visible;
+    padding: 0;
+    margin: 0;
   }
-  .portal-nav ul {
+  /* One row that scrolls sideways: the groups and their lists give their links to the row. */
+  .portal-groups {
     display: flex;
     flex-wrap: nowrap;
     position: relative;
@@ -1385,6 +1458,13 @@ table.data th.r {
     gap: 0.25rem;
     padding-bottom: 0.25rem;
     scrollbar-width: thin;
+  }
+  .portal-group,
+  .portal-nav ul {
+    display: contents;
+  }
+  .portal-group-label {
+    display: none;
   }
   .portal-nav a {
     white-space: nowrap;
@@ -2596,6 +2676,26 @@ tr.is-withdrawn td:last-child {
 .rank-table tr[data-on] {
   background: var(--accent-wash);
 }
+.rank-table th .tag {
+  margin-left: 0.5rem;
+  vertical-align: 0.1em;
+}
+/* The chosen region and its backups, ringed on the map and tagged in the table, wherever they rank. */
+.map-ring {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
+.map-ring.chosen {
+  stroke: var(--earth);
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+.tag.chosen {
+  color: var(--earth);
+  border-color: currentColor;
+}
 .region-sub {
   display: block;
   font-size: 0.78rem;
@@ -3161,6 +3261,22 @@ tr.is-withdrawn td:last-child {
 /* The founder's settings, when any are in force, said under the credit. */
 .hero-credit p + p {
   margin-top: 0.5rem;
+}
+/* The data notices the ground's licences ask for, one click away from the picture they credit. */
+.hero-sources {
+  margin-top: 0.4rem;
+  font-size: var(--step--1);
+  color: var(--ink-3);
+}
+.hero-sources summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.hero-sources summary:hover {
+  color: var(--ink-2);
+}
+.hero-sources p {
+  margin-top: 0.4rem;
 }
 /* A region's role in the choice, at the head of its page. */
 .head-tags {
@@ -4684,32 +4800,6 @@ a.question:hover .q-go {
 .tag.verdict-refined {
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
   color: var(--accent-ink);
-}
-.decision-areas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.decision-areas a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.5rem;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  color: var(--ink-2);
-  text-decoration: none;
-  font-size: 0.92rem;
-}
-.decision-areas a:hover {
-  border-color: var(--accent);
-  color: var(--ink);
-}
-.decision-areas span {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--ink-3);
 }
 .decision-area {
   scroll-margin-top: 5rem;

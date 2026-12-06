@@ -1,6 +1,7 @@
 // Drives the page furniture: a page's sources fold under their count and open on a citation or a
 // shared #ref- link (the /location choice's at the page's end); sources with one short label share
-// a pill with a count; footer columns start level under their headings; /village shows its totals
+// a pill with a count; /location answers before its ranking, which tags the choice, and lists its
+// sections under the head; footer columns start level under their headings; /village shows its totals
 // under the controls, 44 px size presets and the tall diagram on a phone; the 404's text starts at
 // the page's left edge. Exit 0 when every line is "ok".
 //
@@ -29,6 +30,16 @@ try {
     return sections.at(-1)?.querySelector("details.source-list") !== null;
   });
   check(last, "the source list is in the page's last section");
+  // The answer before the evidence: the choice comes before the ranking, which marks it where it stands.
+  const firsts = await page.$eval("main", (m) => {
+    const at = (id) => [...m.querySelectorAll("h2[id]")].findIndex((h) => h.id === id);
+    return [at("choice"), at("explore")];
+  });
+  check(firsts[0] >= 0 && firsts[0] < firsts[1], `/location: the choice (h2 ${firsts[0]}) comes before the ranking (h2 ${firsts[1]})`);
+  const tags = await page.$$eval(".rank-table th .tag", (ts) => ts.map((t) => t.textContent.trim()));
+  check(tags.filter((t) => t === "Chosen").length === 1 && tags.includes("Backup"), `/location: the ranking tags the chosen region and its backups (${tags.join(", ")})`);
+  const contents = await page.$$eval(".page-contents a", (as) => as.map((a) => a.getAttribute("href")));
+  check(contents.length >= 5 && contents[0] === "#choice", `/location lists its sections under the head, the choice first (${contents.length})`);
   const choiceHasList = await page.$eval("[aria-labelledby=choice]", (s) => s.querySelector(".source-list") !== null);
   check(!choiceHasList, "no source list in the middle of the choice");
   // Merged pills: a label shows once with its count.
@@ -75,9 +86,9 @@ try {
   const f = await page.$$eval(".footer-grid > *", (els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   check(new Set(f).size === 1, `footer columns share a top (${f.join(",")})`);
   const heads = await page.$$eval(".site-footer h2.footer-h", (hs) => hs.map((h) => h.textContent));
-  check(heads.join() === "The plan,Taking part", `footer headings: ${heads.join(", ")}`);
+  check(heads.join() === "The plan,How it is held,Taking part", `footer headings: ${heads.join(", ")}`);
   const gaps = await page.$$eval(".footer-grid ul", (uls) => uls.map((u) => { const li = [...u.children]; return li.length > 1 ? Math.round(li[1].getBoundingClientRect().top - li[0].getBoundingClientRect().top) : 0; }));
-  check(gaps[0] === gaps[1], `both footer lists keep one rhythm (${gaps.join(",")} px)`);
+  check(new Set(gaps).size === 1, `every footer list keeps one rhythm (${gaps.join(",")} px)`);
   const footer = await page.$(".site-footer");
   await footer.screenshot({ path: `${out}-footer-1440.png` });
   // 7: /village.

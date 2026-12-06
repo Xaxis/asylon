@@ -34,6 +34,12 @@ export default async function LedgerPage() {
         eyebrow="Public ledger"
         title="A record no one can quietly rewrite"
         lede="Every signature, key, pledge and change of standing in the members' portal is written here as a salted fingerprint, sealed into a batch every night, and timestamped on Bitcoin. Members hold receipts that prove their own records without trusting us."
+        contents={[
+          { id: "batches", label: "Batches" },
+          { id: "signs", label: "Who signs" },
+          { id: "proves", label: "What it proves, and does not" },
+          { id: "circle", label: "Decisions of the circle" },
+        ]}
       />
       <section className="section">
         <div className="wrap stack" style={{ "--stack": "3rem" } as React.CSSProperties}>
@@ -71,7 +77,9 @@ export default async function LedgerPage() {
           </ol>
 
           <div>
-            <h2 style={{ fontSize: "1.5rem" }}>Batches</h2>
+            <h2 id="batches" style={{ fontSize: "1.5rem" }}>
+              Batches
+            </h2>
             <p className="muted">
               {batches.length
                 ? `${batches.length} batch${batches.length === 1 ? "" : "es"} holding ${entries.toLocaleString("en-US")} entries, newest first.`
@@ -168,7 +176,7 @@ export default async function LedgerPage() {
           </div>
 
           <div className="prose">
-            <h2>Who signs</h2>
+            <h2 id="signs">Who signs</h2>
             <p>
               Since {day(STAMPS_FROM)}, each batch is also described in a short JSON file (its
               entries, its roots, when it was sealed), and Asylon&apos;s ledger key signs that file
@@ -198,7 +206,7 @@ export default async function LedgerPage() {
 
           <div className="grid grid-2">
             <div className="prose">
-              <h2>What it proves</h2>
+              <h2 id="proves">What it proves</h2>
               <p>
                 That a record existed in exactly that form by the time of a Bitcoin block, and that
                 no batch has been dropped, reordered or edited since: each root commits to every one
@@ -219,7 +227,7 @@ export default async function LedgerPage() {
           </div>
 
           <div className="prose" data-decisions-link="">
-            <h2>Decisions of the circle</h2>
+            <h2 id="circle">Decisions of the circle</h2>
             <p>
               The founding circle decides by consent, and the charter writes every decision in the
               Register with its reasons. Each proposal, its count and what came of it are on{" "}

@@ -109,8 +109,8 @@ export default async function Home() {
         {village && land ? (
           <div className="wrap hero-credit">
             <p>
-              Real ground: <GroundCredit land={land} />. The village is drawn to the plan for{" "}
-              {plan.people}: {village.households} homes, the solar rows and the fields.{" "}
+              The village drawn to the plan for {plan.people}: {village.households} homes, the solar
+              rows and the fields, on the real ground of {land.place}.{" "}
               {!own && primary ? (
                 <>
                   No ground has been built for the {primary.region.name} yet, so the village stands
@@ -119,6 +119,12 @@ export default async function Home() {
               ) : null}
               <Link href="/location/parcel">What a parcel needs</Link>
             </p>
+            <details className="hero-sources">
+              <summary>Where the ground comes from</summary>
+              <p>
+                <GroundCredit land={land} />.
+              </p>
+            </details>
             <SettingsNotice c={plan} people className="" />
           </div>
         ) : null}

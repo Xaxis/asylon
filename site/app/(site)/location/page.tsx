@@ -106,6 +106,17 @@ export default async function LocationPage() {
         eyebrow="Location"
         title="Where a village has the best chance"
         lede={`${data.regions.length} regions in ${countries} countries, each scored on ${data.criteria.length} criteria by rules written down in advance. Protection comes from the threat model; practicality asks whether ordinary people can actually get there, settle and thrive. Change the weights and watch the ranking move.`}
+        contents={[
+          first && { id: "choice", label: "The choice" },
+          { id: VOTE_ANCHOR, label: "The circle's vote" },
+          { id: "settings", label: "The founder's settings" },
+          { id: "robust", label: "How robust it is" },
+          { id: "explore", label: "Every region, ranked" },
+          { id: "try", label: "Your own weights" },
+          { id: "redteam", label: "The red team" },
+          { id: "criteria", label: "What is scored" },
+          { id: "limits", label: "What it cannot tell you" },
+        ]}
         aside={
           <GlobeCanvas
             regions={globeRegions(shown)}
@@ -118,28 +129,9 @@ export default async function LocationPage() {
           <SettingsNotice c={ch} />
         </div>
       ) : null}
-      <section className="section" aria-labelledby="explore">
-        <div className="wrap stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
-          <div className="prose">
-            <h2 id="explore">Every region, ranked</h2>
-            <p>
-              The ranking as published, on a map and in a table. Move the balance between protection
-              and practicality, or change how much worse each level of severity counts, and the
-              order changes with it.
-            </p>
-          </div>
-          <SiteExplorer
-            regions={regions}
-            threats={weightThreats()}
-            views={mapViews()}
-            groups={GROUPS}
-          />
-        </div>
-      </section>
       <ChoiceSection ch={ch} />
-      <SettingsSection ch={ch} />
       <VoteSection />
-      <ProposedPlaces />
+      <SettingsSection ch={ch} />
 
       <section className="section" aria-labelledby="robust">
         <div className="wrap stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
@@ -210,6 +202,33 @@ export default async function LocationPage() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="explore">
+        <div className="wrap stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
+          <div className="prose">
+            <h2 id="explore">Every region, ranked</h2>
+            <p>
+              Every region on a map and in a table, by its overall score: protection and
+              practicality counted together. The choice is not simply the top of this table, so the
+              chosen region and its backups are marked where they stand;{" "}
+              <a href="#choice">the choice</a> says which rule made it. Move the balance between
+              protection and practicality, or change how much worse each level of severity counts,
+              and the order changes with it.
+            </p>
+          </div>
+          <SiteExplorer
+            regions={regions}
+            threats={weightThreats()}
+            views={mapViews()}
+            groups={GROUPS}
+            marks={Object.fromEntries([
+              [shown.primary, "Chosen" as const],
+              ...shown.backups.map((id) => [id, "Backup" as const] as const),
+            ])}
+          />
+        </div>
+      </section>
+      <ProposedPlaces />
+
       <section className="section" aria-labelledby="try">
         <div className="wrap stack stack-5">
           <div className="prose">
@@ -278,7 +297,7 @@ export default async function LocationPage() {
             </ul>
           </div>
           <div className="prose">
-            <h2>Where we kept our view</h2>
+            <h2 id="kept">Where we kept our view</h2>
             <p>
               The red team would count an Alpine Fault rupture, or any hazard whose probability is
               already local, as harmfully as a global catastrophe. We keep each threat&apos;s own
@@ -397,7 +416,7 @@ export default async function LocationPage() {
         <div className="wrap">
           <div className="grid grid-2">
             <div className="prose">
-              <h2>How the score is made</h2>
+              <h2 id="method">How the score is made</h2>
               <p>
                 Each axis is a weighted average of its criteria, out of 10. The overall score is
                 their geometric mean, so a place cannot win on one axis while failing the other.{" "}
@@ -410,7 +429,7 @@ export default async function LocationPage() {
               </p>
             </div>
             <div className="prose">
-              <h2>What it cannot tell you</h2>
+              <h2 id="limits">What it cannot tell you</h2>
               <p>
                 A region is not a parcel. Scores describe a valley floor in each region&apos;s
                 likely settling area; the parcel decides the rest. Residency and land rules are

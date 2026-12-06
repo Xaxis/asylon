@@ -41,6 +41,27 @@ const MONTH: Record<string, string> = {
   Dec: "December",
 };
 
+/** The sources each table's note cites under it, so the page's source list names them too. */
+const NOTE_SOURCES = {
+  soils: ["wiki2026ozarks", "nrcs2026sdafarmland"],
+  coneat: ["mgap2026coneatuy", "mgap2026coneatservice"],
+  flow: ["dinagua2026catalogo", "dinagua2022nivel2019"],
+  gauges: ["usgs2026nwis"],
+};
+
+/** The notes' sources for the tables this region shows, by the same tests the tables make. */
+function noteSources(p: ParcelChecklist): string[] {
+  const f = p.facts;
+  const land = !!p.rows.find((r) => r.need.id === "land")?.need.value.value;
+  const needs = new Set(p.rows.map((r) => r.need.id));
+  return [
+    ...(needs.has("cropland") && land && f?.soils?.length ? NOTE_SOURCES.soils : []),
+    ...(needs.has("cropland") && land && f?.coneat?.length ? NOTE_SOURCES.coneat : []),
+    ...(needs.has("stream") && f?.flow_gauges?.length ? NOTE_SOURCES.flow : []),
+    ...(needs.has("stream") && f?.gauges?.length ? NOTE_SOURCES.gauges : []),
+  ];
+}
+
 function Soils({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
   const soils = p.facts?.soils;
   const land = p.rows.find((r) => r.need.id === "land")?.need.value.value;
@@ -86,7 +107,7 @@ function Soils({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
         The upland soils are rocky and cherty, so look for a parcel with more good ground than its
         county's mix, or benches where beds can be built up. A soil class describes a map unit's
         main soils, not every acre in it.
-        <Cites keys={["wiki2026ozarks", "nrcs2026sdafarmland"]} />
+        <Cites keys={NOTE_SOURCES.soils} />
       </p>
     </div>
   );
@@ -142,7 +163,7 @@ function Coneat({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
         The index rates a padrón&apos;s capacity for beef, mutton and wool, averaged over its soil
         groups, so it marks good ground rather than proving cropland. Shares are of the land in
         rural padrones, weighted by their cadastral area.
-        <Cites keys={["mgap2026coneatuy", "mgap2026coneatservice"]} />
+        <Cites keys={NOTE_SOURCES.coneat} />
       </p>
     </div>
   );
@@ -188,7 +209,7 @@ function FlowGauges({ p }: { p: ParcelChecklist }) {
         Their flow records are not in the open data catalogue, which holds only water levels for
         2017 to 2019, so this page shows no flows. A big river&apos;s gauge says little about a
         parcel&apos;s own stream: measure that one at its lowest.
-        <Cites keys={["dinagua2026catalogo", "dinagua2022nivel2019"]} />
+        <Cites keys={NOTE_SOURCES.flow} />
       </p>
     </div>
   );
@@ -244,7 +265,7 @@ function Gauges({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
         Even the lowest month in each record carried far more than the{" "}
         {parcelValue("L/s", row.need.value.value)} the village needs. What needs measuring is a
         parcel's own spring or branch, and a big creek's flood is the other side of its flow.
-        <Cites keys={["usgs2026nwis"]} />
+        <Cites keys={NOTE_SOURCES.gauges} />
       </p>
     </div>
   );
@@ -324,6 +345,7 @@ export default async function ParcelPage() {
     ...(p.facts?.sources ?? []),
     ...(w?.parcel.conditions.flatMap((x) => x.sources) ?? []),
     ...(farms?.sources ?? []),
+    ...noteSources(p),
   ];
   return (
     <>

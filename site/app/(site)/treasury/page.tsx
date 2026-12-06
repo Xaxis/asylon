@@ -20,7 +20,12 @@ export default function TreasuryPage() {
       <PageHead
         eyebrow="Treasury"
         title="Money no single person can take, and promises anyone can check"
-        lede="Every arrangement the village makes about money comes in two halves. A Bitcoin contract enforces what keys and time can enforce, built so that no single person, device maker or disaster can take the money. A plain-language agreement, bound to it by its fingerprint, covers what only people and courts can: intentions, duties and fairness. Neither makes money safe from every loss, and the path below says when a household's money is at risk."
+        lede="Every arrangement the village makes about money comes in two halves. A Bitcoin contract enforces what keys and time can enforce, built so that no single person, device maker or disaster can take the money. A plain-language agreement, bound to it by its fingerprint, covers what only people and courts can: intentions, duties and fairness. Neither makes money safe from every loss, and each arrangement below says what can go wrong."
+        contents={[
+          { id: "household", label: "What a household pays" },
+          { id: "contracts", label: "Every arrangement, by phase" },
+          ...phases.map((p) => ({ id: phaseAnchor(p), label: PHASES[p]?.label ?? `Phase ${p}` })),
+        ]}
       >
         <p className="head-actions">
           <Link className="btn" href="/treasury/lab">
@@ -70,7 +75,10 @@ export default function TreasuryPage() {
             </li>
           </ol>
 
-          <MoneyPath />
+          <div className="stack" style={{ "--stack": "1.25rem" } as React.CSSProperties}>
+            <h2 id="household">What a household pays</h2>
+            <MoneyPath variant="summary" href="/join#money" />
+          </div>
 
           <div className="prose">
             <h2 id="contracts">Every arrangement, by phase</h2>

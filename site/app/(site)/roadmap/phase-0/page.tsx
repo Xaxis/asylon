@@ -204,7 +204,17 @@ export default function Phase0Page() {
 
   return (
     <>
-      <PageHead trail={trails.phase0} title="Start where you are" lede={fill(data.note)}>
+      <PageHead
+        trail={trails.phase0}
+        title="Start where you are"
+        lede={fill(data.note)}
+        contents={[
+          { id: "p0-plan", label: "The goal" },
+          ...PHASE0_WHEN.map((w) => ({ id: `p0-${w}`, label: PHASE0_WHEN_LABEL[w] })),
+          { id: "p0-sizes", label: "Totals by household size" },
+          { id: "household", label: "How, for a household" },
+        ]}
+      >
         <p className="head-actions no-print">
           <PrintButton />
           <PortalLink className="btn quiet" href="/members/phase-0">

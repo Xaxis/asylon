@@ -6,7 +6,8 @@
 // block keeps a side gutter. No heading may sit on the box it introduces, nor a section heading be
 // crammed under the box before it (tools/lib/spacing.ts). axe checks WCAG 2.2 A and AA; a serious
 // or critical finding fails, as does anything the Content-Security-Policy refuses, and any
-// overflowing scroller with an opaque background, which stalls the capture (tools/lib/scrollers.ts).
+// overflowing scroller with an opaque background, which stalls the capture (tools/lib/scrollers.ts),
+// and a link to a place on the page (#id) with nothing there to land on.
 //
 // A page is captured in segments of SEGMENT px, written <page>-<width>-<scheme>-<n>.png from the
 // top (one segment: no -<n>). A single full-page capture wraps under SwiftShader past 8,192 px.
@@ -99,6 +100,17 @@ try {
         // Layout is the same in either scheme, so the rhythm is checked once per width.
         if (scheme === "light")
           for (const c of await page.evaluate(crampedBlocks)) problem(`${path} ${label}: ${c}`);
+        // Every link to a place on the page lands on something: a page's contents, a "tested
+        // below", a criterion named in a sentence. Checked once a page, on the first capture.
+        if (label === "desktop" && scheme === "light")
+          for (const href of await page.evaluate(() =>
+            [...document.querySelectorAll<HTMLAnchorElement>('main a[href^="#"]')]
+              .map((a) => a.getAttribute("href") ?? "")
+              .filter(
+                (h) => h.length > 1 && !document.getElementById(decodeURIComponent(h.slice(1))),
+              ),
+          ))
+            problem(`${path}: the link to ${href} has nothing on the page to land on`);
         if (width === 390) {
           widthAt390 = Math.max(
             widthAt390,

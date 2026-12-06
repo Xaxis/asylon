@@ -41,6 +41,12 @@ export default function CharterPage() {
         eyebrow="Charter"
         title="Who owns the land, who decides, and how anyone leaves"
         lede="Three layers, each with one job, and a charter all of them answer to. It is a draft for discussion: it binds no one until a cooperative adopts it, after a lawyer in the place where the land lies has reviewed it."
+        contents={[
+          { id: "structure", label: "The structure" },
+          charter && { id: "text", label: `The charter, draft ${charter.version}` },
+          { id: "forms", label: "Why these forms" },
+          { id: "others", label: "The other documents" },
+        ]}
       />
       <section className="section" aria-labelledby="structure">
         <div className="wrap structure-grid">

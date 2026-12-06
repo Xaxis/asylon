@@ -138,6 +138,15 @@ try {
   const { ctx, page } = await signIn(browser, member);
   check(page.url().endsWith("/members/welcome"), "a new member lands on the welcome page");
   await audit(page, "welcome");
+  // The side navigation groups its pages by what they are for, and a member sees no role's group.
+  const groups = await page
+    .locator(".portal-nav .portal-group-label")
+    .allTextContents()
+    .then((t) => t.map((x) => x.trim()));
+  check(
+    groups.join() === "You,Commitments,The circle",
+    `the side navigation's groups: ${groups.join(", ")}`,
+  );
 
   await page.goto("/members/profile");
   await page.getByLabel("Name you go by").fill("Portal Test");

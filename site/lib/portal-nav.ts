@@ -9,24 +9,50 @@ export interface NavItem {
   label: string;
 }
 
-export const MEMBERS_NAV: readonly NavItem[] = [
-  { href: "/members", label: "Overview" },
-  { href: "/members/profile", label: "Profile" },
-  { href: "/members/skills", label: "Skills" },
-  { href: "/members/phase-0", label: "Phase 0" },
-  { href: "/members/agreements", label: "Agreements" },
-  { href: "/members/pledges", label: "Pledges" },
-  { href: "/members/keys", label: "Bitcoin keys" },
-  { href: "/members/reminders", label: "Reminders" },
-  { href: "/members/receipts", label: "Receipts" },
-  { href: "/members/directory", label: "Directory" },
-  { href: "/members/places", label: "Places" },
-  { href: "/members/vote", label: "Vote" },
-  { href: "/members/decisions", label: "Decisions" },
-  { href: "/members/parcels", label: "Parcels" },
-  { href: "/members/exchange", label: "Exchange" },
-  { href: "/members/account", label: "Account" },
+export interface NavGroup {
+  /** Shown above the group's links on a wide screen; null for the overview, which stands alone. */
+  label: string | null;
+  items: readonly NavItem[];
+}
+
+/**
+ * The side navigation in groups, so a member finds a page by what it is for: their own record,
+ * what they have signed and hold, and what the circle does together.
+ */
+export const MEMBERS_GROUPS: readonly NavGroup[] = [
+  { label: null, items: [{ href: "/members", label: "Overview" }] },
+  {
+    label: "You",
+    items: [
+      { href: "/members/profile", label: "Profile" },
+      { href: "/members/skills", label: "Skills" },
+      { href: "/members/phase-0", label: "Phase 0" },
+      { href: "/members/account", label: "Account" },
+    ],
+  },
+  {
+    label: "Commitments",
+    items: [
+      { href: "/members/agreements", label: "Agreements" },
+      { href: "/members/pledges", label: "Pledges" },
+      { href: "/members/keys", label: "Bitcoin keys" },
+      { href: "/members/reminders", label: "Reminders" },
+      { href: "/members/receipts", label: "Receipts" },
+    ],
+  },
+  {
+    label: "The circle",
+    items: [
+      { href: "/members/directory", label: "Directory" },
+      { href: "/members/decisions", label: "Decisions" },
+      { href: "/members/vote", label: "Vote" },
+      { href: "/members/places", label: "Places" },
+      { href: "/members/parcels", label: "Parcels" },
+      { href: "/members/exchange", label: "Exchange" },
+    ],
+  },
 ];
+export const MEMBERS_NAV: readonly NavItem[] = MEMBERS_GROUPS.flatMap((g) => g.items);
 export const STEWARDS_NAV: NavItem = { href: "/members/stewards", label: "Stewards" };
 export const ADMIN_LINK: NavItem = { href: "/members/admin", label: "Admin" };
 

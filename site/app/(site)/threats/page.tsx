@@ -75,6 +75,11 @@ export default function ThreatsPage() {
         eyebrow="Threat model"
         title="What we are preparing for"
         lede={`${all.length} threats across ${cats.length} fields, each with the best estimate we could source of how likely it is in the next 25 years, how bad it would be, and, honestly, what a village can and cannot do about it.`}
+        contents={[
+          { id: "chart-h", label: "The chart" },
+          { id: "cannot", label: "What a village cannot do" },
+          ...cats.map((c) => ({ id: fieldAnchor(c), label: categoryLabel(c) })),
+        ]}
       />
       <section className="section" aria-labelledby="chart-h">
         <div className="wrap">
@@ -96,7 +101,7 @@ export default function ThreatsPage() {
             <ThreatChart groups={groups} />
           </figure>
           <div className="prose tc-after">
-            <h2>What a village cannot do</h2>
+            <h2 id="cannot">What a village cannot do</h2>
             <p>
               Some dangers are beyond any place&apos;s reach:{" "}
               {cannot.map((t) => t.name.toLowerCase()).join(" and ")}. If they come, where you live

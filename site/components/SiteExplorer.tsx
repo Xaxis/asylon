@@ -78,11 +78,14 @@ export function SiteExplorer({
   threats,
   views,
   groups,
+  marks = {},
 }: {
   regions: ExplorerRegion[];
   threats: ThreatForWeights[];
   views: MapView[];
   groups: Record<string, string>;
+  /** Regions to mark wherever they stand, by id: the chosen region and its backups. */
+  marks?: Record<string, "Chosen" | "Backup">;
 }) {
   const [balance, setBalance] = useState(DEFAULT.balance);
   const [step, setStep] = useState(DEFAULT.step);
@@ -114,7 +117,8 @@ export function SiteExplorer({
   const changed =
     balance !== DEFAULT.balance || step !== DEFAULT.step || unknown !== DEFAULT.unknown;
   const quartile = (r: number) => Math.min(3, Math.floor(((r - 1) / ranked.length) * 4));
-  const shown = all ? ranked : ranked.slice(0, 15);
+  // The top 15, and a marked region wherever it stands, so the choice is always in the table.
+  const shown = all ? ranked : ranked.filter((r) => r.rank <= 15 || marks[r.id]);
   const active = hover ? rankOf.get(hover) : undefined;
   const activeAt = hover && view ? view.at[hover] : null;
 
@@ -231,6 +235,14 @@ export function SiteExplorer({
                     onMouseLeave={() => setHover((h) => (h === r.id ? null : h))}
                   >
                     <circle cx={at[0]} cy={at[1]} r={14} className="map-hit" />
+                    {marks[r.id] ? (
+                      <circle
+                        cx={at[0]}
+                        cy={at[1]}
+                        r={top ? 11 : 9}
+                        className={`map-ring${marks[r.id] === "Chosen" ? " chosen" : ""}`}
+                      />
+                    ) : null}
                     <circle
                       cx={at[0]}
                       cy={at[1]}
@@ -257,6 +269,7 @@ export function SiteExplorer({
               >
                 <p className="map-tip-cat">
                   {groups[byId.get(active.id)?.group ?? ""]} · rank {active.rank}
+                  {marks[active.id] ? ` · ${marks[active.id]}` : ""}
                 </p>
                 <p className="map-tip-name">{byId.get(active.id)?.name}</p>
                 <dl>
@@ -280,6 +293,22 @@ export function SiteExplorer({
                 {q}
               </span>
             ))}
+            {Object.values(marks).includes("Chosen") ? (
+              <span className="tm-key">
+                <svg viewBox="-10 -10 20 20" width="18" height="18" aria-hidden="true">
+                  <circle r={8} className="map-ring chosen" />
+                </svg>
+                Chosen
+              </span>
+            ) : null}
+            {Object.values(marks).includes("Backup") ? (
+              <span className="tm-key">
+                <svg viewBox="-10 -10 20 20" width="18" height="18" aria-hidden="true">
+                  <circle r={8} className="map-ring" />
+                </svg>
+                Backup
+              </span>
+            ) : null}
           </figcaption>
         </figure>
       ) : null}
@@ -329,6 +358,11 @@ export function SiteExplorer({
                   </td>
                   <th scope="row">
                     <Link href={`/location/${r.id}`}>{regionShortName(reg?.name ?? r.id)}</Link>
+                    {marks[r.id] ? (
+                      <span className={`tag${marks[r.id] === "Chosen" ? " chosen" : " quiet"}`}>
+                        {marks[r.id]}
+                      </span>
+                    ) : null}
                     <span className="muted region-sub">
                       {(reg && subName(reg.name)) ?? groups[reg?.group ?? ""]}
                     </span>

@@ -62,6 +62,15 @@ export default function JoinPage() {
         eyebrow="Join"
         title="A way in, with the money in plain sight"
         lede="Joining starts with reading and costs nothing. You move along at your own pace, and the founding circle forms by mutual consent. Money comes later and in a set order: the cooperative forms first, then a small founding fund that can be lost, then your share of the land in an escrow of your own, which you alone can take back after a set date if the land is not bought."
+        contents={[
+          { id: "cost", label: "What it would cost" },
+          { id: "path", label: "The path" },
+          { id: "how", label: "How joining works" },
+          { id: "money", label: "Your money, step by step" },
+          { id: "ask", label: "What we ask" },
+          { id: "skills", label: "Skills" },
+          { id: "start", label: "Start" },
+        ]}
       >
         <p className="head-actions">
           <PortalLink className="btn" href="/signin">
@@ -120,7 +129,7 @@ export default function JoinPage() {
       <section className="section" aria-label="What we ask, and what we will not">
         <div className="wrap grid grid-2">
           <div className="limit defend">
-            <h2>What we ask</h2>
+            <h2 id="ask">What we ask</h2>
             <ul>
               {ask.map(([k, a]) => (
                 <li key={k}>{a}</li>
@@ -144,7 +153,8 @@ export default function JoinPage() {
             <h2 id="skills">Skills the village will need</h2>
             <p>
               Nobody needs all of them, and most can be learned. In the portal you can say which you
-              have and at what level, so the founding circle can see where the gaps are.
+              have and at what level, so the founding circle can see where the gaps are.{" "}
+              <Link href="/roadmap/skills">How many of each the village needs, and when</Link>
             </p>
           </div>
           <div className="grid grid-2 skill-groups">
