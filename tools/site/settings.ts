@@ -55,7 +55,6 @@ const sites = read<{
 const writeUp = read<{ plan_people: number; regions: { id: string; role: string }[] }>(
   "data/site-choice.json",
 );
-const grounds = new Set(read<{ regions: string[] }>("site/public/terrain/index.json").regions);
 const name = (id: string) => sites.regions.find((r) => r.id === id)?.name ?? id;
 const country = (id: string) => sites.regions.find((r) => r.id === id)?.country;
 const PUBLISHED = sites.choice.primary;
@@ -415,7 +414,7 @@ try {
     "the new pick's page is tagged Chosen",
   );
   const contoursRanked = await svgHash();
-  if (grounds.has(pickId) && pickId !== PUBLISHED)
+  if (pickId !== PUBLISHED)
     check(contoursRanked !== contoursBefore, "the page-head contours follow the new pick's ground");
 
   // The earlier balanced rule, from the published ranking otherwise.
@@ -459,15 +458,15 @@ try {
     "home names the balanced rule's pick",
   );
 
-  // The founder's own pin, overriding the ranking: a region with no write-up and no ground, with
-  // a backup in its own country (warned, not refused).
+  // The founder's own pin, overriding the ranking: a region with no write-up, with a backup in its
+  // own country (warned, not refused). It has ground of its own, as every scored region does.
   const pinned = sites.regions.find(
     (r) =>
-      !grounds.has(r.id) &&
       !writeUp.regions.some((w) => w.id === r.id) &&
       sites.regions.some((o) => o.id !== r.id && o.country === r.country),
   );
-  if (!pinned) throw new Error("no region without ground and write-up shares a country");
+  if (!pinned) throw new Error("no region without a write-up shares a country");
+  const pinnedPlace = read<{ place: string }>(`site/public/terrain/${pinned.id}.json`).place;
   const home = sites.regions.find((o) => o.id !== pinned.id && o.country === pinned.country);
   const abroad = BACKUPS.find((b) => country(b) !== pinned.country) ?? sites.choice.backups[0];
   if (!home || !abroad) throw new Error("no backups to pin");
@@ -499,15 +498,15 @@ try {
     (t) =>
       t.includes(`First village · ${pinned.name}`) &&
       t.includes("Chosen by the founder, from the") &&
-      t.includes(`No ground has been built for the ${pinned.name} yet`),
-    "home names the pin and says the 3D village stands on the research's ground",
+      t.includes(`on the real ground of ${pinnedPlace}`),
+    "home names the pin and draws the 3D village on its own ground",
   );
   await until(
     "/village",
-    (t) => t.includes(`has no ground built for the 3D village yet`),
-    "the village calculator says why it opens on another region",
+    (t) => t.includes(pinnedPlace),
+    "the village calculator opens on the pin's own ground",
   );
-  check((await svgHash()) === contoursBefore, "the contours fall back to the research's ground");
+  check((await svgHash()) !== contoursBefore, "the contours follow the pin's ground");
 
   // The village size.
   const ppl = form("plan.people");
@@ -520,7 +519,7 @@ try {
   await until(
     "/",
     (t) =>
-      t.includes("The village is drawn to the plan for 50") &&
+      t.includes("The village drawn to the plan for 50") &&
       t.includes(
         `Planned for 50 people, the founder's choice; the research plans for ${writeUp.plan_people}.`,
       ) &&
@@ -600,7 +599,7 @@ try {
     (t) =>
       t.includes(`First village · ${name(PUBLISHED)}`) &&
       !t.includes("founder's") &&
-      t.includes(`The village is drawn to the plan for ${writeUp.plan_people}`),
+      t.includes(`The village drawn to the plan for ${writeUp.plan_people}`),
     "home is back to the published pick and size, with no notice",
   );
   check((await svgHash()) === contoursBefore, "the contours are the research's ground again");

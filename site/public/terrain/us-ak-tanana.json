@@ -1,0 +1,84 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "us-ak-tanana",
+  "source": "usgs2026_3dep",
+  "attribution": null,
+  "point": "the region's scored point, 64.04, -145.73",
+  "place": "Interior Alaska: Tanana Valley (Delta Junction), around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square on open land (at most 10% of it water or built-up in WorldCover) in the square (none stands well above a creek here); the village drawn there is illustrative.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 338.3,
+  "max_m": 369.1,
+  "creek_m": 338.4,
+  "bbox": [
+    -145.75462568270856,
+    64.02922026590011,
+    -145.70537431729142,
+    64.0507797340999
+  ],
+  "bench": {
+    "x": 142,
+    "y": 114,
+    "cells": 35,
+    "mean_m": 352.9,
+    "mean_slope": 0.013,
+    "above_creek": false,
+    "open_land": true
+  },
+  "land": {
+    "source": "esa2026worldcover",
+    "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "note": "us-ak-tanana.land.bin holds the square's land cover, a cell in four bits (two a byte, the low half first), each an index into classes, which are ESA WorldCover codes (0 no data, 10 tree cover, 20 shrubland, 30 grassland, 40 cropland, 50 built-up, 60 bare or sparse vegetation, 70 snow and ice, 80 permanent water, 90 herbaceous wetland, 95 mangroves, 100 moss and lichen): the class most of the 10 m pixels in the cell have. Then the ring's heights and its land cover in the same forms. share is each class's part of the square.",
+    "classes": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      95,
+      100
+    ],
+    "share": {
+      "10": 0.459,
+      "20": 0,
+      "30": 0.154,
+      "50": 0.089,
+      "60": 0.193,
+      "80": 0.071,
+      "100": 0.034
+    }
+  },
+  "ring": {
+    "note": "The land around the square: 121 by 121 cells of 150 m centred on it, heights in decimetres above min_m as Uint16 (row 0 is north), each the mean of the finer heights in the cell, then the land cover as for the square. share is each class's part of the ring.",
+    "n": 121,
+    "cell_m": 150,
+    "min_m": 289.8,
+    "max_m": 615.6,
+    "bbox": [
+      -145.9162317254835,
+      63.95847826086957,
+      -145.54376827451648,
+      64.12152173913044
+    ],
+    "sources": [
+      "usgs2026_3dep"
+    ],
+    "attribution": null,
+    "share": {
+      "10": 0.721,
+      "20": 0.007,
+      "30": 0.148,
+      "50": 0.017,
+      "60": 0.023,
+      "80": 0.063,
+      "90": 0,
+      "100": 0.021
+    }
+  }
+}

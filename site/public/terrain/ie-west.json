@@ -1,0 +1,81 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "ie-west",
+  "source": "copernicus2026glo30",
+  "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "point": "the region's scored point, 53.7, -9.2",
+  "place": "West of Ireland (Mayo and Galway), around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square on open land (at most 10% of it water or built-up in WorldCover) in the square (none stands well above a creek here); the village drawn there is illustrative. Copernicus GLO-30 is a surface model: heights include trees and buildings.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 16.5,
+  "max_m": 38.8,
+  "creek_m": 16.5,
+  "bbox": [
+    -9.218208604953283,
+    53.68922026590011,
+    -9.181791395046716,
+    53.710779734099894
+  ],
+  "bench": {
+    "x": 84,
+    "y": 130,
+    "cells": 35,
+    "mean_m": 18.8,
+    "mean_slope": 0.011,
+    "above_creek": false,
+    "open_land": true
+  },
+  "land": {
+    "source": "esa2026worldcover",
+    "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "note": "ie-west.land.bin holds the square's land cover, a cell in four bits (two a byte, the low half first), each an index into classes, which are ESA WorldCover codes (0 no data, 10 tree cover, 20 shrubland, 30 grassland, 40 cropland, 50 built-up, 60 bare or sparse vegetation, 70 snow and ice, 80 permanent water, 90 herbaceous wetland, 95 mangroves, 100 moss and lichen): the class most of the 10 m pixels in the cell have. Then the ring's heights and its land cover in the same forms. share is each class's part of the square.",
+    "classes": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      95,
+      100
+    ],
+    "share": {
+      "10": 0.121,
+      "30": 0.784,
+      "40": 0.009,
+      "50": 0.002,
+      "80": 0.083,
+      "90": 0.001
+    }
+  },
+  "ring": {
+    "note": "The land around the square: 121 by 121 cells of 150 m centred on it, heights in decimetres above min_m as Uint16 (row 0 is north), each the mean of the finer heights in the cell, then the land cover as for the square. share is each class's part of the ring.",
+    "n": 121,
+    "cell_m": 150,
+    "min_m": 15.5,
+    "max_m": 70.6,
+    "bbox": [
+      -9.3377025749592,
+      53.618478260869566,
+      -9.062297425040798,
+      53.78152173913044
+    ],
+    "sources": [
+      "copernicus2026glo30"
+    ],
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "share": {
+      "10": 0.079,
+      "30": 0.799,
+      "40": 0.001,
+      "50": 0.002,
+      "80": 0.119,
+      "90": 0
+    }
+  }
+}

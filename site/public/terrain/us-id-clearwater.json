@@ -1,0 +1,81 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "us-id-clearwater",
+  "source": "usgs2026_3dep",
+  "attribution": null,
+  "point": "the region's scored point, 46.2, -116",
+  "place": "Clearwater Country, Idaho (Kamiah, Grangeville), around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square on open land (at most 10% of it water or built-up in WorldCover) at least 12 m above the creek; the village drawn there is illustrative.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 360.1,
+  "max_m": 815.3,
+  "creek_m": 360.2,
+  "bbox": [
+    -116.01557442810511,
+    46.18922026590011,
+    -115.98442557189489,
+    46.210779734099894
+  ],
+  "bench": {
+    "x": 8,
+    "y": 106,
+    "cells": 35,
+    "mean_m": 390.6,
+    "mean_slope": 0.095,
+    "above_creek": true,
+    "open_land": true
+  },
+  "land": {
+    "source": "esa2026worldcover",
+    "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "note": "us-id-clearwater.land.bin holds the square's land cover, a cell in four bits (two a byte, the low half first), each an index into classes, which are ESA WorldCover codes (0 no data, 10 tree cover, 20 shrubland, 30 grassland, 40 cropland, 50 built-up, 60 bare or sparse vegetation, 70 snow and ice, 80 permanent water, 90 herbaceous wetland, 95 mangroves, 100 moss and lichen): the class most of the 10 m pixels in the cell have. Then the ring's heights and its land cover in the same forms. share is each class's part of the square.",
+    "classes": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      95,
+      100
+    ],
+    "share": {
+      "10": 0.61,
+      "30": 0.317,
+      "40": 0.012,
+      "50": 0.026,
+      "60": 0.004,
+      "80": 0.031
+    }
+  },
+  "ring": {
+    "note": "The land around the square: 121 by 121 cells of 150 m centred on it, heights in decimetres above min_m as Uint16 (row 0 is north), each the mean of the finer heights in the cell, then the land cover as for the square. share is each class's part of the ring.",
+    "n": 121,
+    "cell_m": 150,
+    "min_m": 346,
+    "max_m": 1048.8,
+    "bbox": [
+      -116.11778161254495,
+      46.118478260869566,
+      -115.88221838745505,
+      46.28152173913044
+    ],
+    "sources": [
+      "usgs2026_3dep"
+    ],
+    "attribution": null,
+    "share": {
+      "10": 0.37,
+      "30": 0.544,
+      "40": 0.066,
+      "50": 0.005,
+      "60": 0.001,
+      "80": 0.014
+    }
+  }
+}

@@ -87,7 +87,7 @@ export function VillageCalculator({
   const [diet, setDiet] = useState<Diet>("plant");
   const [region, setRegion] = useState(defaultRegion);
   const climate = climates[region] ?? climates[defaultRegion];
-  // The ground follows the region where one was built for it, else the default region's.
+  // The ground of the region picked (check-data: every scored region has one).
   const land = grounds[region] ?? grounds[defaultRegion];
 
   const p: Plan | null = useMemo(
@@ -224,9 +224,6 @@ export function VillageCalculator({
             {households} homes, {Math.round(panelM2).toLocaleString("en-US")} m² of panels and{" "}
             {num(p.land.cropland_acres.value, "acres")} of fields, drawn to scale on{" "}
             <GroundCredit land={land} />. Drag to turn it.
-            {land.id === region
-              ? null
-              : " No ground has been built for this region yet, so the village stands on the default region's."}
           </figcaption>
         </figure>
       ) : null}

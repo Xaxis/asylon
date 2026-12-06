@@ -4,9 +4,9 @@
  * flattest bench above the floodplain, where the scene places the village. The village drawn there
  * illustrates the plan's size; it is not a parcel anyone owns or is buying.
  *
- * Which regions: each one chosen, or in the top five under any variant of either ranking rule in
- * data/derived/sites.json, so that whichever the owner or a rule chooses has its ground (check-data
- * fails if one is missing).
+ * Which regions: every region in data/derived/sites.json, so that whichever region a visitor picks
+ * in the village calculator, and whichever the owner or a rule chooses, stands on its own ground
+ * (check-data fails if one has none).
  * Where: the Missouri Ozarks is centred on the USGS gauge on Bryant Creek near Tecumseh
  * (data/derived/parcel-facts.json), as before; Uruguay's Lavalleja hills on Solís de Mataojo, the
  * parcel search area its write-up names; every other region on its scored point.
@@ -709,24 +709,15 @@ async function build(
   );
 }
 
-// The candidates: every region in the top five under any variant of the last ranking.
+// The candidates: every scored region.
 const sites = JSON.parse(await readFile(join(DERIVED, "sites.json"), "utf8")) as {
-  choice: { primary: string; backups: string[] };
-  regions: {
-    id: string;
-    variant_ranks: (number | null)[];
-    protection_variant_ranks?: (number | null)[];
-  }[];
+  regions: { id: string }[];
 };
 const only = process.argv.includes("--only")
   ? process.argv[process.argv.indexOf("--only") + 1]?.split(",")
   : undefined;
 const all = await regions();
-const top5 = (ranks: (number | null)[] = []) => ranks.some((v) => v !== null && v <= 5);
-const chosen = new Set([sites.choice.primary, ...sites.choice.backups]);
-const candidates = sites.regions
-  .filter((r) => chosen.has(r.id) || top5(r.variant_ranks) || top5(r.protection_variant_ranks))
-  .map((r) => r.id);
+const candidates = sites.regions.map((r) => r.id);
 // Solís de Mataojo, the parcel search area named in data/site-choice.json, at Wikipedia's
 // coordinates (wikipedia2026solismataojo).
 const SOLIS = { lat: -34.6, lon: -55.466667 };
@@ -764,6 +755,6 @@ for (const id of candidates) {
 }
 await writeJson(join(OUT, "index.json"), {
   computed_by: "scripts/geo-terrain.ts",
-  note: "Regions with terrain: every chosen region, and every region in the top five under any variant of either ranking rule. Each has <id>.json, <id>.bin and <id>.land.bin.",
+  note: "Regions with terrain: every scored region. Each has <id>.json, <id>.bin and <id>.land.bin.",
   regions: candidates.filter((id) => existsSync(join(OUT, `${id}.json`))),
 });

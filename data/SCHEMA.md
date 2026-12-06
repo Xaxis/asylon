@@ -691,9 +691,8 @@ the primary in force is `region`.
 
 ## Terrain: `site/public/terrain/<region id>.{bin,land.bin,json}` and `index.json`
 
-Written by `scripts/geo-terrain.ts` for every chosen region and every region in the top five under
-any variant of either ranking rule in `data/derived/sites.json`, so whichever region is chosen has its
-ground: a 2.4 km square around the region's scored point (the Missouri Ozarks: around the USGS gauge
+Written by `scripts/geo-terrain.ts` for every region in `data/derived/sites.json`, so whichever
+region is chosen, and whichever a visitor picks in the village calculator, has its own ground: a 2.4 km square around the region's scored point (the Missouri Ozarks: around the USGS gauge
 on Bryant Creek; Uruguay's Lavalleja hills: around Solís de Mataojo, its parcel search area). Heights
 come from USGS 3DEP in the United States, Uruguay's national terrain model (IDE Uruguay, bare earth,
 2.5 m, each cell the mean of the pixels inside it) in Uruguay, the West Coast LiDAR survey (LINZ,

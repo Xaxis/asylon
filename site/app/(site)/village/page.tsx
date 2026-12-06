@@ -8,7 +8,7 @@ import { choice } from "@/lib/choice";
 import { borrowedNote, choicesNote } from "@/lib/decision-country";
 import { decisionsFor, VERDICTS } from "@/lib/decisions";
 import { countryName } from "@/lib/proposals";
-import { ground, grounds } from "@/lib/terrain";
+import { grounds } from "@/lib/terrain";
 import { INPUT_LABELS, villageData } from "@/lib/village";
 import { readSettings } from "@/server/settings";
 
@@ -22,11 +22,14 @@ export default async function VillagePage() {
   const v = villageData();
   const ch = choice(await readSettings());
   const primary = ch.regions[0];
-  // The calculator opens on the chosen region where it has ground for the 3D village, else on the
-  // research's choice, and says so.
-  const chosen = primary && v.climates[primary.id] && ground(primary.id) ? primary.id : null;
-  const fallback = v.climates[ch.published.primary] ? ch.published.primary : v.region.id;
-  const defaultRegion = chosen ?? fallback;
+  // The calculator opens on the chosen region (check-data: every scored region has a climate and
+  // ground), else on the research's choice.
+  const defaultRegion =
+    primary && v.climates[primary.id]
+      ? primary.id
+      : v.climates[ch.published.primary]
+        ? ch.published.primary
+        : v.region.id;
   // The systems' decisions as argued for the country of the region in force (data/SCHEMA.md).
   const country = primary?.region.country ?? "";
   const where = countryName(country) ?? country;
@@ -45,12 +48,6 @@ export default async function VillagePage() {
           { id: "read", label: "How to read the numbers" },
         ]}
       >
-        {primary && !chosen ? (
-          <p className="note" data-default-region={defaultRegion}>
-            The calculator opens on the {ch.names[defaultRegion] ?? defaultRegion}: the chosen
-            region, the {primary.region.name}, has no ground built for the 3D village yet.
-          </p>
-        ) : null}
         <SettingsNotice c={ch} />
         {borrowed ? (
           <p className="note" data-borrowed-choices="">

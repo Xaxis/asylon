@@ -186,8 +186,10 @@ const PALETTE = {
     shrub: 0x7b7d4b,
     crop: 0xb3a865,
     cropB: 0xa0ab62,
-    // Roofs and roads: a cool grey, so a town does not read as bare earth.
+    // Roofs and roads seen from afar, in the ring: a cool grey, so a town does not read as bare
+    // earth. In the square, where its houses are drawn, the ground between them is yards.
     built: 0x8a8d91,
+    yards: 0x9b9d7c,
     bare: 0xb8ab8c,
     snow: 0xeef1f3,
     wetland: 0x6e8a63,
@@ -201,6 +203,8 @@ const PALETTE = {
     village: 0x9fae62,
     walls: 0xe9e1cf,
     roof: 0x4a4f52,
+    townWalls: 0xd8cfbd,
+    townRoofs: [0x8a6556, 0x6f6a66, 0x7f5f52, 0x5f6468, 0x96705c],
     window: 0x2b3438,
     panel: 0x1d2a44,
     frame: 0xb9bcbf,
@@ -230,6 +234,7 @@ const PALETTE = {
     crop: 0x646548,
     cropB: 0x5a6447,
     built: 0x4d4741,
+    yards: 0x4c5444,
     bare: 0x6b6758,
     snow: 0xb9c3d6,
     wetland: 0x3f5248,
@@ -242,6 +247,8 @@ const PALETTE = {
     village: 0x5a684e,
     walls: 0xd6cdb6,
     roof: 0x3b434b,
+    townWalls: 0xa59d8b,
+    townRoofs: [0x3d3b3c, 0x34383d, 0x403a38, 0x383a3a],
     window: 0xffc777,
     panel: 0x1d2a4a,
     frame: 0x6d7076,
@@ -442,6 +449,7 @@ export async function createVillageScene(
   let villageGroup: THREE.Group | null = null;
   let trees: THREE.InstancedMesh | null = null;
   let treeCount = 0; // trees first in the instances, then shrubs
+  let townRoofs: THREE.InstancedMesh | null = null;
   let windows: THREE.InstancedMesh | null = null;
   let glow: THREE.Points | null = null;
   const glowTex = (() => {
@@ -473,6 +481,8 @@ export async function createVillageScene(
     panel: new THREE.MeshPhongMaterial({ shininess: 80, specular: 0x8899aa }),
     frame: new THREE.MeshLambertMaterial(),
     tree: new THREE.MeshLambertMaterial({ vertexColors: false }),
+    townWalls: new THREE.MeshLambertMaterial(),
+    townRoof: new THREE.MeshLambertMaterial(),
   };
   let palette: Palette = opts.dark ? PALETTE.night : PALETTE.day;
 
@@ -652,22 +662,32 @@ export async function createVillageScene(
     const crown = mergeVertices(new THREE.IcosahedronGeometry(1, 0).deleteAttribute("normal"));
     crown.computeVertexNormals();
     crown.translate(0, 0.9, 0);
+    // Towns where WorldCover has built-up land: a small house in most blocks built up throughout,
+    // a garden tree in some of the rest, so a town reads as homes among gardens, not pavement. A
+    // block only partly built, a road or a lone farmyard crossing it, gets neither.
     const step = small ? 3 : 2;
     const tree: number[] = [];
     const bush: number[] = [];
+    const town: number[] = [];
     for (let rr = 0; rr < n; rr += step)
       for (let c = 0; c < n; c += step) {
         const woods: number[] = [];
         const scrub: number[] = [];
+        const built: number[] = [];
         for (let y = rr; y < Math.min(n, rr + step); y++)
           for (let x = c; x < Math.min(n, c + step); x++) {
             const i = y * n + x;
             if (kind[i] === K.woods) woods.push(i);
             else if (kind[i] === K.shrub) scrub.push(i);
+            else if (kind[i] === K.built) built.push(i);
           }
         const pick = (list: number[]) => list[Math.floor(r() * list.length)] ?? 0;
         if (woods.length && r() < (0.88 * woods.length) / (step * step)) tree.push(pick(woods));
         else if (scrub.length && r() < (0.6 * scrub.length) / (step * step)) bush.push(pick(scrub));
+        if (built.length >= Math.ceil(0.75 * step * step)) {
+          if (r() < 0.55) town.push(pick(built));
+          else if (r() < 0.35) tree.push(pick(built));
+        }
       }
     treeCount = tree.length;
     trees = new THREE.InstancedMesh(crown, mats.tree, Math.max(1, tree.length + bush.length));
@@ -688,6 +708,27 @@ export async function createVillageScene(
       trees?.setMatrixAt(k, m);
     });
     g.add(trees);
+    // The town's houses: smaller than the village's, set square to one another as streets set
+    // them, each on the ground at its own centre.
+    const townWalls = new THREE.InstancedMesh(wallGeo, mats.townWalls, Math.max(1, town.length));
+    townRoofs = new THREE.InstancedMesh(roofGeo, mats.townRoof, Math.max(1, town.length));
+    townWalls.count = townRoofs.count = town.length;
+    town.forEach((i, k) => {
+      const x = wx((i % n) + r() - 0.5);
+      const z = wz(Math.floor(i / n) + r() - 0.5);
+      const w = 7 + r() * 4;
+      const d = 6 + r() * 2.5;
+      const h = 3 + r() * 0.8;
+      const y = heightAt(x, z);
+      q.setFromAxisAngle(up, (r() < 0.5 ? 0 : Math.PI / 2) + (r() - 0.5) * 0.12);
+      m.compose(new THREE.Vector3(x, y - 1, z), q, new THREE.Vector3(w, h + 1, d));
+      townWalls.setMatrixAt(k, m);
+      m.compose(new THREE.Vector3(x, y + h, z), q, new THREE.Vector3(w, w * 0.8, d));
+      townRoofs?.setMatrixAt(k, m);
+    });
+    townWalls.castShadow = townRoofs.castShadow = true;
+    townWalls.receiveShadow = townRoofs.receiveShadow = true;
+    g.add(townWalls, townRoofs);
     villageGroup = g;
     scene.add(g);
     paint();
@@ -764,6 +805,7 @@ export async function createVillageScene(
       else if (k === K.field)
         c.setHex(tints[(Math.floor(col / 3) * 7 + Math.floor(row / 2) * 3) % 3] ?? p.fieldA);
       else if (k === K.woods) c.setHex(steep(i) > 0.06 ? p.slope : p.forestFloor);
+      else if (k === K.built) c.setHex(p.yards);
       else c.setHex(open(k, steep(i) > 0.06, col, row));
       colors.set([c.r, c.g, c.b], i * 3);
     }
@@ -784,6 +826,13 @@ export async function createVillageScene(
         trees.setColorAt(k, c.setHex(set[Math.floor(r() * set.length)] ?? 0));
       }
       if (trees.instanceColor) trees.instanceColor.needsUpdate = true;
+    }
+    mats.townWalls.color.setHex(p.townWalls);
+    if (townRoofs) {
+      const r = rng(7);
+      for (let k = 0; k < townRoofs.count; k++)
+        townRoofs.setColorAt(k, c.setHex(p.townRoofs[Math.floor(r() * p.townRoofs.length)] ?? 0));
+      if (townRoofs.instanceColor) townRoofs.instanceColor.needsUpdate = true;
     }
   }
 

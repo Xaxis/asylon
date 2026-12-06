@@ -1,0 +1,80 @@
+{
+  "computed_by": "scripts/geo-terrain.ts",
+  "region": "br-serra-gaucha",
+  "source": "copernicus2026glo30",
+  "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "point": "the region's scored point, -29.17, -51.18",
+  "place": "Serra Gaucha, southern Brazil, around the point the region is scored at",
+  "note": "Heights in decimetres above min_m as Uint16 (row 0 is north), then one flow byte a cell (log of upstream cells, 0 to 255). The bench is the flattest village-sized square of any land (none here is open) in the square (none stands well above a creek here); the village drawn there is illustrative. Copernicus GLO-30 is a surface model: heights include trees and buildings.",
+  "n": 256,
+  "cell_m": 9.375,
+  "min_m": 704,
+  "max_m": 819.9,
+  "creek_m": 704,
+  "bbox": [
+    -51.19234541124855,
+    -29.180779734099893,
+    -51.16765458875145,
+    -29.15922026590011
+  ],
+  "bench": {
+    "x": 104,
+    "y": 22,
+    "cells": 35,
+    "mean_m": 750.7,
+    "mean_slope": 0.064,
+    "above_creek": false,
+    "open_land": false
+  },
+  "land": {
+    "source": "esa2026worldcover",
+    "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "note": "br-serra-gaucha.land.bin holds the square's land cover, a cell in four bits (two a byte, the low half first), each an index into classes, which are ESA WorldCover codes (0 no data, 10 tree cover, 20 shrubland, 30 grassland, 40 cropland, 50 built-up, 60 bare or sparse vegetation, 70 snow and ice, 80 permanent water, 90 herbaceous wetland, 95 mangroves, 100 moss and lichen): the class most of the 10 m pixels in the cell have. Then the ring's heights and its land cover in the same forms. share is each class's part of the square.",
+    "classes": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      95,
+      100
+    ],
+    "share": {
+      "10": 0.107,
+      "30": 0.01,
+      "40": 0.001,
+      "50": 0.882,
+      "60": 0.001
+    }
+  },
+  "ring": {
+    "note": "The land around the square: 121 by 121 cells of 150 m centred on it, heights in decimetres above min_m as Uint16 (row 0 is north), each the mean of the finer heights in the cell, then the land cover as for the square. share is each class's part of the ring.",
+    "n": 121,
+    "cell_m": 150,
+    "min_m": 157.6,
+    "max_m": 888.9,
+    "bbox": [
+      -51.27336217256717,
+      -29.251521739130435,
+      -51.08663782743283,
+      -29.088478260869568
+    ],
+    "sources": [
+      "copernicus2026glo30"
+    ],
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "share": {
+      "10": 0.681,
+      "30": 0.091,
+      "40": 0.006,
+      "50": 0.217,
+      "60": 0.001,
+      "80": 0.003
+    }
+  }
+}

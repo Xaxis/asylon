@@ -932,32 +932,22 @@ for (const t of money?.terms ?? [])
 }
 
 // Terrain -----------------------------------------------------------------------------------------
-// Every region that is chosen or could be (top five under any variant of either ranking rule) has
-// its ground for the 3D village and the page heads, each file names its dataset, and a Copernicus or
-// IDE Uruguay square carries the notice its licence asks for (data/SCHEMA.md).
+// Every scored region has its ground for the 3D village and the page heads, so the region a visitor
+// or the founder picks is the one drawn; each file names its dataset, and a Copernicus or IDE
+// Uruguay square carries the notice its licence asks for (data/SCHEMA.md).
 {
   const sites = readJson(join(ROOT, "data", "derived", "sites.json")) as
-    | {
-        choice?: { primary: string; backups: string[] };
-        regions: {
-          id: string;
-          variant_ranks: (number | null)[];
-          protection_variant_ranks?: (number | null)[];
-        }[];
-      }
+    | { regions: { id: string }[] }
     | undefined;
-  const top5 = (ranks: (number | null)[] = []) => ranks.some((v) => v !== null && v <= 5);
-  const chosen = new Set([sites?.choice?.primary, ...(sites?.choice?.backups ?? [])]);
   const dir = join(ROOT, "site", "public", "terrain");
   const index = readJson(join(dir, "index.json")) as { regions: string[] } | undefined;
   const listed = new Set(index?.regions ?? []);
   for (const r of sites?.regions ?? []) {
-    if (!chosen.has(r.id) && !top5(r.variant_ranks) && !top5(r.protection_variant_ranks)) continue;
     const where = `site/public/terrain/${r.id}`;
     if (!listed.has(r.id))
       fail(
         "site/public/terrain/index.json",
-        `${r.id} is a candidate but has no terrain; run node scripts/geo-terrain.ts`,
+        `${r.id} is a scored region but has no terrain; run node scripts/geo-terrain.ts`,
       );
     if (!existsSync(`${join(dir, r.id)}.bin`)) {
       fail(where, "no .bin");

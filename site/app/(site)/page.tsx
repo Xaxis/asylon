@@ -63,9 +63,8 @@ export default async function Home() {
   const abroad = backups.every((b) => b.region.country !== primary?.region.country);
   const countries = new Set(data.regions.map((r) => r.country)).size;
   const village = primary ? villageSizes(plan.people, primary.id) : null;
-  // The village stands on the chosen region's ground where one was built, else the research's.
-  const own = primary ? ground(primary.id) : null;
-  const land = own ?? ground(plan.published.primary);
+  // The village stands on the chosen region's own ground (check-data: every scored region has one).
+  const land = primary ? ground(primary.id) : null;
   // The sizes the roadmap builds to, in order: 10, then 30, then 100.
   const sizes = [
     ...new Set(
@@ -111,12 +110,6 @@ export default async function Home() {
             <p>
               The village drawn to the plan for {plan.people}: {village.households} homes, the solar
               rows and the fields, on the real ground of {land.place}.{" "}
-              {!own && primary ? (
-                <>
-                  No ground has been built for the {primary.region.name} yet, so the village stands
-                  on the {plan.names[plan.published.primary]}&apos;s.{" "}
-                </>
-              ) : null}
               <Link href="/location/parcel">What a parcel needs</Link>
             </p>
             <details className="hero-sources">
