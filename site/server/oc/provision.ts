@@ -1,5 +1,5 @@
-// Every member gets an orangecheck identity through OC Connect as soon as their account is made,
-// keyed by the member's opaque id and nothing else: no email, so orangecheck learns nothing about
+// Every member gets an orangecheck identity through OC Connect as soon as their account is made
+// (or, if that try failed, at their next sign-in or the daily job, whichever comes first), keyed by the member's opaque id and nothing else: no email, so orangecheck learns nothing about
 // who they are, and no consent flag, so the account can hold no money. It stays with orangecheck
 // until the member claims it at ochk.app.
 //

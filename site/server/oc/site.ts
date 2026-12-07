@@ -35,10 +35,11 @@ const deps = (): OcDeps => ({ connect: oc().connect, store: pgStore(pg()) });
 const said = (e: unknown) => (e instanceof Error ? e.message : "unknown error");
 
 /**
- * A member's account was just made: their orangecheck identity follows, after the response. Never
- * throws, so a sign-in cannot fail because of it.
+ * A member just signed in: if they still have no orangecheck identity (a new account, or an earlier
+ * try that failed), it follows after the response. One with an identity, or whose Connect account
+ * was deleted, is skipped. Never throws, so a sign-in cannot fail because of it.
  */
-export function provisionNewMember(memberId: string): void {
+export function provisionAtSignIn(memberId: string): void {
   try {
     provisionLater(memberId, after, deps());
   } catch (e) {

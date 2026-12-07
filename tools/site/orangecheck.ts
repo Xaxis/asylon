@@ -9,6 +9,8 @@
 // It checks the sign-in page (the button, its words, the opener policy), then:
 // - a member who joins by email gets an orangecheck identity through Connect after their sign-in,
 //   by their member id alone; a second sign-in sends nothing; Connect answers the same did:oc;
+// - a member who already has an account but no identity (an earlier try failed) gets one when
+//   they next sign in, without waiting for the daily job;
 // - erasing them deletes it on Connect, which then refuses to provision that id (410);
 // - a member whose Connect account was deleted while they stayed is refused, kept refused, and
 //   never sent again (the backfill script, as the owner would run it);
@@ -23,7 +25,13 @@ import { mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { addressFromPrivateKey, signMessage } from "@orangecheck/bip322";
-import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
+import {
+  type Browser,
+  type BrowserContext,
+  chromium,
+  type Frame,
+  type Page,
+} from "playwright-core";
 import { TEST_ORIGIN } from "../../site/server/oc/config.ts";
 import { connectDelete, connectProvision } from "../../site/server/oc/connect.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
@@ -56,6 +64,7 @@ const stamp = Date.now();
 const memberA = `test-oc-a-${stamp}@example.com`;
 const memberB = `test-oc-b-${stamp}@example.com`;
 const memberC = `test-oc-c-${stamp}@example.com`;
+const memberD = `test-oc-d-${stamp}@example.com`;
 const connect = { apiKey: KEY, origin: TEST_ORIGIN } as const;
 /** Where the test stack's claim links point: its ochk.app. */
 const CLAIM_HOST = "oc-app-test.vercel.app";
@@ -148,9 +157,13 @@ async function popupSign(page: Page, button: ReturnType<Page["locator"]>, key: s
       new URL(popup.url()).searchParams.get("opener_origin") === ORIGIN,
     `the popup opens orangecheck's sign-in for ${ORIGIN}`,
   );
-  await popup.getByRole("tab", { name: "Bitcoin wallet" }).click();
+  // A click on the tab before orangecheck's page has hydrated does nothing, and on a busy machine
+  // the wallet form then never shows.
+  const tab = popup.getByRole("tab", { name: "Bitcoin wallet" });
+  await hydrated(tab);
+  await tab.click();
   const address = addressFromPrivateKey(key, "p2wpkh", "mainnet");
-  await popup.getByLabel("Bitcoin address").fill(address);
+  await popup.getByLabel("Bitcoin address").fill(address, { timeout: 60_000 });
   await popup.getByRole("button", { name: /Get the message to sign/ }).click();
   const manual = popup.locator("[data-oc-signin-wallet-manual]");
   await manual.waitFor();
@@ -276,12 +289,25 @@ try {
   await look(a.ctx, "/members/account", "account-connect");
   const button = claim.getByRole("button", { name: "Claim it on ochk.app" });
   await hydrated(button);
+  // The address as the claim page arrives: the page may take its one-time link out of the address
+  // bar as soon as it runs, so reading the URL afterwards can miss it.
+  const arrived = new Promise<URL>((done) => {
+    const seen = (f: Frame) => {
+      const u = new URL(f.url());
+      if (f === a2.page.mainFrame() && u.host === CLAIM_HOST) {
+        a2.page.off("framenavigated", seen);
+        done(u);
+      }
+    };
+    a2.page.on("framenavigated", seen);
+  });
   await button.click();
-  await a2.page.waitForURL((u) => u.host === CLAIM_HOST, { waitUntil: "commit", timeout: 30_000 });
-  const landed = new URL(a2.page.url());
+  const landed = await Promise.race([arrived, wait(30_000).then(() => new URL(a2.page.url()))]);
+  // Its shape only, never the link itself.
+  const shape = `${landed.origin}${landed.pathname}${landed.search ? ` ?${[...landed.searchParams.keys()].join("&")}` : ""}${landed.hash ? ` ${landed.hash.slice(0, 3)}...` : " (no fragment)"}`;
   check(
     landed.pathname === "/connect/claim" && /^#t=.+/.test(landed.hash),
-    `the claim button lands on ${landed.origin}${landed.pathname}, with its one-time link`,
+    `the claim button lands on ${shape}, with its one-time link`,
   );
   const claimed = await one<{ n: string }>(
     "select count(*) as n from asylon.audit_log where actor = $1 and action = 'oc.claim_link'",
@@ -299,6 +325,34 @@ try {
     "after the erasure Connect refuses to provision that id again (410 account_deleted)",
   );
   await a.ctx.close();
+
+  // Member D already has an account, but its first try at an identity failed a day ago: signing in
+  // gives them one, without waiting for the daily job.
+  await db.query(
+    "insert into asylon.members (id, email, oc_tried_at) values ($1, $2, now() - interval '1 day')",
+    [`m_d_${stamp}`, memberD],
+  );
+  const d = await emailSignIn(browser, memberD);
+  const rowD = await until(async () => {
+    const r = await memberRow("email", memberD);
+    return r?.did_oc ? r : undefined;
+  }, "member D's did:oc");
+  made.push({
+    did: rowD.did_oc as string,
+    how: "connect (member D)",
+    userId: rowD.id,
+    deleted: false,
+  });
+  check(
+    rowD.did_oc_from === "connect" &&
+      (rowD.oc_tried_at?.getTime() ?? 0) > Date.now() - 10 * 60_000 &&
+      /^did:oc:[0-9a-f]{32}$/.test(rowD.did_oc ?? ""),
+    `member D, who had no identity, was provisioned at their next sign-in (answered in ${d.ms} ms): ${rowD.did_oc}`,
+  );
+  await deleteAccount(d.page, memberD, /Type your email address to confirm/);
+  await until(async () => ((await queued(rowD.id)) === 0 ? true : undefined), "D's deletion sent");
+  for (const m of made) if (m.userId === rowD.id) m.deleted = true;
+  await d.ctx.close();
 
   // Member B's Connect account is deleted while they stay: refused, kept refused, never sent again.
   const b = await emailSignIn(browser, memberB);
@@ -547,7 +601,7 @@ try {
   // A run that stopped early: delete its members here. The trigger queues any Connect account,
   // and the queue is sent now.
   await db.query("delete from asylon.members where email = any($1) or did_oc_from = 'signin'", [
-    [memberA, memberB, memberC],
+    [memberA, memberB, memberC, memberD],
   ]);
   for (const { user_id } of (await db.query("select user_id from asylon.oc_deletions")).rows as {
     user_id: string;
