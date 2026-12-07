@@ -49,6 +49,7 @@ import { pg } from "./db";
 import { env } from "./env";
 import { checkKeySignature, type KeySignature, NOT_YOUR_KEY, signedFields } from "./key-sign";
 import { appendEntry } from "./ledger";
+import { keyHolder, notCountedMessage } from "./oc/key-holder";
 import { settingsContext, writeSetting } from "./settings";
 
 export interface Round {
@@ -281,6 +282,11 @@ export async function castBallot(
 ): Promise<Outcome & { seq?: number }> {
   if (key && !isBallotSalt(key.salt))
     return { ok: false, message: "This ballot page is out of date. Reload it and sign again." };
+  // Who holds the key is read before the transaction. A signature that does not count leaves the
+  // ballot cast and counted, unsigned: a ballot is never dropped for its key.
+  const holder = key ? await keyHolder("ballot", key.address) : null;
+  const signer = holder?.counts ? key : undefined;
+  const unsigned = holder && !holder.counts ? ` ${notCountedMessage(holder.why, "ballot")}` : "";
   try {
     return await pg().begin(async (tx) => {
       const [r] = await tx<{ shortlist: string[]; open: boolean }[]>`
@@ -299,16 +305,16 @@ export async function castBallot(
       }
       if (!ballot.length) return { ok: false, message: "Rank at least one region." } as const;
       let statement: string | null = null;
-      if (key) {
+      if (signer) {
         statement = ballotStatement({
           origin: env().PUBLIC_ORIGIN,
           round: id,
           shortlist: r.shortlist,
           ballot,
           names: regionNames(),
-          salt: key.salt,
+          salt: signer.salt,
         });
-        const signed = await checkKeySignature(tx, by.memberId, key, statement);
+        const signed = await checkKeySignature(tx, by.memberId, signer, statement);
         if (signed === "not_your_key") return { ok: false, message: NOT_YOUR_KEY } as const;
         if (signed === "bad_signature")
           return {
@@ -321,7 +327,7 @@ export async function castBallot(
         select changes from asylon.vote_ballots
          where round_id = ${id} and member_id = ${by.memberId} for update`;
       const change = before ? before.changes + 1 : 0;
-      const salt = key?.salt ?? randomBytes(32).toString("hex");
+      const salt = signer?.salt ?? randomBytes(32).toString("hex");
       const hash = ballotHash(id, ballot, salt);
       const { seq } = await appendEntry(tx, {
         kind: "ballot",
@@ -333,7 +339,7 @@ export async function castBallot(
           ballot_sha256: hash,
           change,
           // An unsigned ballot's record keeps the shape it always had.
-          ...(key && statement !== null ? signedFields(key, statement) : {}),
+          ...(signer && statement !== null ? signedFields(signer, statement) : {}),
           at: new Date().toISOString(),
         },
       });
@@ -341,14 +347,14 @@ export async function castBallot(
         insert into asylon.vote_ballots
           (round_id, member_id, ranking, salt, ballot_sha256, ledger_seq, key_address, key_signature, statement)
         values (${id}, ${by.memberId}, ${tx.json(ballot)}, ${salt}, ${hash}, ${seq},
-                ${key?.address ?? null}, ${key?.signature ?? null}, ${statement})
+                ${signer?.address ?? null}, ${signer?.signature ?? null}, ${statement})
         on conflict (round_id, member_id) do update
           set ranking = excluded.ranking, salt = excluded.salt,
               ballot_sha256 = excluded.ballot_sha256, ledger_seq = excluded.ledger_seq,
               key_address = excluded.key_address, key_signature = excluded.key_signature,
               statement = excluded.statement,
               changed_at = now(), changes = asylon.vote_ballots.changes + 1`;
-      const signed = key ? ` It is signed with your key ${key.address}.` : "";
+      const signed = signer ? ` It is signed with your key ${signer.address}.` : unsigned;
       return {
         ok: true,
         seq,

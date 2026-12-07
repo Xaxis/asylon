@@ -12,6 +12,7 @@ import { pg } from "@/server/db";
 import { checkKeySignature, keyFromForm, NOT_YOUR_KEY } from "@/server/key-sign";
 import { appendEntry } from "@/server/ledger";
 import { maybePromote, newId } from "@/server/members";
+import { keyHolder, notCountedMessage } from "@/server/oc/key-holder";
 import { latestDoc } from "@/server/register";
 
 const DAY_MS = 24 * 3600 * 1000;
@@ -55,6 +56,10 @@ export async function signDocument(_prev: ActionState, form: FormData): Promise<
   const key = parsedKey.key;
   const address = key?.address ?? "";
   const keySig = key?.signature ?? "";
+  if (key) {
+    const holder = await keyHolder("agreement", key.address);
+    if (!holder.counts) return failed(notCountedMessage(holder.why, "agreement"));
+  }
 
   const sigId = newId("s");
   try {

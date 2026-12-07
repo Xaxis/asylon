@@ -18,6 +18,7 @@ import { env } from "@/server/env";
 import { checkKeySignature, keyFromForm, NOT_YOUR_KEY, signedFields } from "@/server/key-sign";
 import { appendEntry } from "@/server/ledger";
 import { newId } from "@/server/members";
+import { keyHolder, notCountedMessage } from "@/server/oc/key-holder";
 
 const Pledge = z.object({
   what: z.enum(Object.keys(PLEDGE_KINDS) as [PledgeWhat, ...PledgeWhat[]], {
@@ -61,6 +62,10 @@ export async function addPledge(_prev: ActionState, form: FormData): Promise<Act
   const statement = key
     ? pledgeStatement({ origin: env().PUBLIC_ORIGIN, what, amount, condition, nonce })
     : null;
+  if (key) {
+    const holder = await keyHolder("pledge", key.address);
+    if (!holder.counts) return failed(notCountedMessage(holder.why, "pledge"));
+  }
   const id = newId("p");
   let refused: string | null;
   try {

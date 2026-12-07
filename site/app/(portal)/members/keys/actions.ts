@@ -19,6 +19,7 @@ import { pg } from "@/server/db";
 import { env } from "@/server/env";
 import { appendEntry } from "@/server/ledger";
 import { newId } from "@/server/members";
+import { keyHolder, notCountedMessage } from "@/server/oc/key-holder";
 
 /** What "Get the message" answers: the attestation to sign, or why there is none. */
 export type DraftState =
@@ -98,6 +99,9 @@ export async function proveKey(_prev: ActionState, form: FormData): Promise<Acti
   const { address, message } = draft;
   const decoded = decodeAddress(address);
   if (!decoded) return failed("That isn't a Bitcoin address this page can read.");
+  // Read outside the transaction: the message stays unused, so an unread key can try again.
+  const holder = await keyHolder("key_proof", address);
+  if (!holder.counts) return failed(notCountedMessage(holder.why, "key_proof"));
   const recorded = await pg().begin(async (tx) => {
     const used = await tx`
       delete from asylon.key_attestations where id = ${id} and member_id = ${viewer.memberId}`;
