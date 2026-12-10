@@ -52,8 +52,9 @@ const num = (n: number, unit: string) => {
   if (unit === "fraction") return `${Math.round(n * 100)}%`;
   const digits = Math.abs(n) >= 100 ? 0 : Math.abs(n) >= 10 ? 1 : 2;
   const shown = n.toLocaleString("en-US", { maximumFractionDigits: digits });
-  // "1 cabins" reads as a typo: a count of exactly one takes the singular unit.
-  return `${shown} ${shown === "1" ? unit.replace(/s$/, "") : unit}`;
+  // "1 cabins" reads as a typo: a count of exactly one takes the singular unit ("1 entity").
+  const one = /ies$/.test(unit) ? unit.replace(/ies$/, "y") : unit.replace(/s$/, "");
+  return `${shown} ${shown === "1" ? one : unit}`;
 };
 /** Model labels are written to follow a colon in prose; as a list item they start a sentence. */
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
