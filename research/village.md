@@ -57,11 +57,11 @@ it, the model prices a design length of 0.4 km, a quarter-mile lane from the cou
 buildings set back from it, with 0.1 and 1 km as its range.
 
 **What the totals leave out.** Where no input prices a thing, the model lists it as unpriced and
-leaves it out of the totals rather than count it as zero. Today that includes title insurance and
-closing costs; buried power cable to the homes; the slow sand filter beds; dressings and clinic
+leaves it out of the totals rather than count it as zero. Today that includes title insurance, and
+outside Uruguay the other closing costs; buried power cable to the homes; the slow sand filter beds; dressings and clinic
 supplies beyond protective gear; digging the root cellar below grade; and farm tools and the first
-year's seed, which the model cannot list until it plans crop by crop. Outside the United States it
-adds property tax, whose input is American law; legal costs, except where a country's own fees for
+year's seed, which the model cannot list until it plans crop by crop. Outside the United States and
+Uruguay it adds property tax, whose inputs are those two countries' law; legal costs, except where a country's own fees for
 the co-operative are priced and only lawyers' fees are left out; what the law asks of a shared
 drinking water supply once 15 connections or 25 people share it; where a region has no measured
 wells, drilling and casing the well, and where it has no measured yields, any wells beyond the
@@ -758,8 +758,9 @@ median US farm household lost money farming [@ers2026householdincome] and most e
 off the farm [@ers2026glance]. A producing village can add community-supported agriculture, courses
 and farm stays [@petesgreens2026csa; @lostvalley2026pdc]. Once food, heat and power come from the
 land, the cash need shrinks to the running costs the plan prices, which include property tax at the
-median effective rate of the candidate states [@taxfoundation2026property], home insurance and the
-entities' filings. Hydro power the village
+median effective rate of the candidate states [@taxfoundation2026property], or in Uruguay the rural
+contribution of 1.25 percent of Catastro's value of the land [@impo1986ley15809uy;
+@dgi2026ieplavallejauy], home insurance and the entities' filings. Hydro power the village
 cannot use can mine bitcoin [@luxor2026hashrateindex], but only water that would otherwise spill,
 never ahead of heat, food or medicine; revenue falls with every halving [@bitcoincore2026consensus]
 and with the price, which fell from 77,521 USD on 2026-11-01 to 59,749 USD on 2026-11-30, about
