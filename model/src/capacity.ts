@@ -1069,7 +1069,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     unpriced.push({
       system: "water",
       what: "What else the law may ask of the village's drinking water",
-      why: "Its laboratory tests are priced; whether the supply is regulated, and the water safety plan that would bring, waits on a legal reading.",
+      why: "Its laboratory tests are priced. Whether a new members' system may run itself, must be agreed with OSE or must pass to OSE, and the water safety plan the regulator would then ask for, waits on a lawyer's reading.",
     });
   else if (publicSystem && !usPublicSystem)
     unpriced.push({

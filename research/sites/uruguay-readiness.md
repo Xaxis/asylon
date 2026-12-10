@@ -244,10 +244,58 @@ environmental authorisation.
   approval of the works and a right of use [@dinagua2025instructivo], and every well must be drilled
   by a registered firm [@impo2004dec86pozosuy]. A village well that also waters gardens needs it.
 
-What was not settled, and needs a Uruguayan lawyer's written reading before the purchase: whether a
-co-operative piping water from its own well to its members' homes is supplying "third parties";
-whether that makes it a public service reserved to the state, so that OSE must supply or consent;
-and whether the Ministry of Public Health must approve it. No source opened answers these.
+### What the state did with private systems after the reform
+
+Read on 2026-12-10, the record of 2003 to 2009 shows how the state has treated systems like the
+village's, though none of it settles a new one.
+
+- **Supplying others is a public service.** In 2003 the regulator held that supplying drinking
+  water "a terceros en forma regular y permanente" is a public service which "sólo pueden cumplirse
+  por el Estado o en régimen de concesión", and gave every provider other than OSE and concession
+  holders ninety days to file with it, counting the homes each served [@ursea2003res9uy].
+- **Neighbours' associations and gated neighbourhoods were counted as supplying others.** It then
+  listed among those providers a neighbours' civil association on the Canelones coast
+  [@ursea2005res54uy] and a company supplying a gated neighbourhood, "barrio privado", saying the
+  list only records facts and gives no right [@ursea2006res14uy].
+- **The state took over the for-profit ones.** In 2005 the government told the environment
+  ministry, OSE and the regulator to take over "en forma directa y exclusiva" every non-state
+  provider without a contract or with only precarious standing [@impo2005dec157uy]. OSE's survey
+  found three kinds: non-profit neighbours' associations and co-operatives, commercial companies,
+  and gated neighbourhoods with their own systems. Its legal report, which its board approved, held
+  that the commercial companies, "independientemente del número de conexiones", clearly breach the
+  Constitution, but that "no resulta en absoluto claro" the non-profit associations do; taking those
+  over was left to a "segundo orden de prelación", after study [@ose2006rd591uy]. The ministry
+  ordered only six commercial companies taken over [@ursea2023tcn6uy], and OSE bought the largest,
+  about 5,800 users at El Pinar, for its investments not yet written off [@ose2006rd1462uy].
+- **New systems pass to OSE.** Water systems built at rural schools, even those reaching nearby
+  homes, become "un nuevo servicio a operar y mantener" by OSE [@ose2014rd1419uy], and the rural
+  housing agency MEVIR's systems that OSE does not yet run were to pass to it by 18 October 2026
+  [@ose2025rd1407uy].
+- **No size and no health ministry step.** No rule found sets a number of homes or people below
+  which a system is not regulated: the regulator's water safety plan rule reaches every provider of
+  piped drinking water and only lightens the plan under 2,000 people [@ursea2022textoordenado]. No
+  approval or registration by the Ministry of Public Health was found; it sets the quality standard
+  [@impo2011dec375uy].
+- **A route through OSE.** OSE's founding law lets it make agreements "con los Gobiernos
+  Departamentales y/o comisiones vecinales" for local water works, both sides contributing
+  [@impo1952ley11907uy].
+
+**What it means for the village.** The tolerance of 2006 covered non-profit systems that already
+existed, and OSE's own report reads the Constitution's "serán" as setting how the service is given
+from then on [@ose2006rd591uy]. A members' co-operative that starts piping its well water to its
+homes now is close to the associations the state let be, but nothing protects a new one. The plan
+should assume one of three outcomes and budget for the hardest: the village builds the system and
+runs it as a tolerated non-profit; it builds it under an agreement with OSE; or it builds it and OSE
+receives and runs it, as with rural schools and MEVIR. The well, the tanks, the filters and the
+chlorinator stay on the land in every case, so the water the village drinks does not change. What
+changes is who holds the system and answers for it. A dry tap in a crisis would then be OSE's to
+answer for, which the village should plan around, keeping its hand pump and household filters.
+
+What still needs a Uruguayan lawyer's written reading before the purchase: whether a co-operative
+piping water from its own well to its members' homes is supplying "terceros"; whether, as a new
+system, it is a public service only the state may give, so that OSE must run it or agree; whether
+the regulator would register it and ask for a safety plan; and whether OSE would tolerate, take
+over or refuse it. No source opened answers these.
 
 ### Suggested gate wording
 
@@ -268,7 +316,8 @@ roadmap's owner; the roadmap itself is unchanged.
 - **Phase 2, gate 3**, in Uruguay, and better moved to Phase 1, since nothing waits for a size:
   "Before the village pipes drinking water to its homes, it holds DINAGUA's right of use for the
   source, its water meets the national drinking water standard, and it has the written legal
-  reading on whether its supply is regulated or must come through OSE."
+  reading on whether its supply is regulated or must come through OSE, and, if it must, OSE's written
+  agreement."
 
 ## 5. Who keeps the water, sewage and waste safe
 

@@ -250,7 +250,7 @@
     "url": "https://www.impo.com.uy/bases/leyes/11907-1952",
     "type": "law",
     "accessed": "2026-12-01",
-    "note": "Art. 2 A): OSE is charged with 'La prestación del servicio de agua potable en todo el territorio de la República'."
+    "note": "Art. 2 A): OSE is charged with 'La prestación del servicio de agua potable en todo el territorio de la República'. Art. 2 C): OSE may 'Celebrar convenios con los Gobiernos Departamentales y/o comisiones vecinales para realizar obras de alcantarillado o abastecimiento de agua potable de interés local, mediante contribución de las partes'."
   },
   {
     "key": "impo2002ley17598uy",
@@ -529,5 +529,113 @@
     "type": "law",
     "accessed": "2026-12-01",
     "note": "19 CSR 20-3.080(1)(E): an installer is 'any individual, other than a homeowner, who installs a system for their own personal use, who alters, extends, repairs, or constructs an OWTS' on behalf of or under contract with the property owner. (4): 'An individual must be registered with the department, with the exception of a homeowner meeting the requirements of section 701.055, RSMo, to install an OWTS', and only registered advanced installers install advanced systems. The rule also keeps the lists of qualified percolation testers and on-site soils evaluators."
+  },
+  {
+    "key": "ursea2003res9uy",
+    "title": "Resolución N° 9/2003: servicios de suministro de agua potable a terceros",
+    "authors": "URSEA",
+    "publisher": "Unidad Reguladora de Servicios de Energía y Agua",
+    "date": "2003-06-11",
+    "url": "http://www.ursea.gub.uy/web/eresolucionv21.nsf/07AB713E647641F783257967004F3845/$file/RE%20-%2009-2003%20Suministro%20de%20agua%20potable%20a%20terceros.pdf?OpenElement",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-10",
+    "note": "Scanned, read as images. Resultando I: 'las actividades de suministro de agua potable y saneamiento a terceros en forma regular y permanente constituyen servicio público'; IV: 'en tanto servicio público, las actividades sólo pueden cumplirse por el Estado o en régimen de concesión'. Art. 1 gives every provider of such supply to third parties other than OSE and concession holders ninety days to file its papers with URSEA, among them the 'número de unidades habitacionales servidas'; art. 2 makes those who do not liable to sanctions under Ley 17.598 art. 14 M."
+  },
+  {
+    "key": "ursea2005res54uy",
+    "title": "Resolución 54/005: Asociación Civil Titagua I, incorporación al registro",
+    "authors": "URSEA",
+    "publisher": "Unidad Reguladora de Servicios de Energía y Agua",
+    "date": "2005-08-05",
+    "url": "http://www.ursea.gub.uy/web/eresolucionv21.nsf/D1E9A489EF87869E83257967004EA742/$file/Res.%20Titagua%20I.doc?OpenElement",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-10",
+    "note": "A neighbours' civil association supplying drinking water in Balneario Los Titanes, Canelones: 'Incorporar al registro de prestadores de servicios de agua potable y saneamiento a terceros en forma regular y permanente llevado por esta Unidad, a la Asociación Civil Titagua I'."
+  },
+  {
+    "key": "ursea2006res14uy",
+    "title": "Resolución 14/006: LENIRCO S.A., incorporación al registro",
+    "authors": "URSEA",
+    "publisher": "Unidad Reguladora de Servicios de Energía y Agua",
+    "date": "2006-05-12",
+    "url": "http://www.ursea.gub.uy/web/eresolucionv21.nsf/EAC5D506944733A083257967004D5CE8/$file/LENIRCO.%20incorporaci%C3%B3n%20al%20registro%20agua%20potable.doc?OpenElement",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-10",
+    "note": "A company supplying 'al barrio privado Lomas de Carrasco', Canelones, is put on URSEA's list of providers without a concession, the list being 'a los sólos efectos de constatar situaciones, y no tiene carácter atributivo de ningún derecho'."
+  },
+  {
+    "key": "impo2005dec157uy",
+    "title": "Decreto N° 157/005: prestación de los servicios públicos de agua potable y saneamiento",
+    "authors": "Poder Ejecutivo",
+    "publisher": "IMPO",
+    "date": "2005-05-20",
+    "url": "https://www.impo.com.uy/bases/decretos/157-2005",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-10",
+    "note": "Art. 1: private providers under contracts made before the 2004 reform keep supplying until the contract ends. Art. 2 tasks the environment ministry, OSE and URSEA with 'la adopción inmediata de las medidas conducentes a asumir en forma directa y exclusiva la prestación del servicio público de saneamiento y el servicio público de abastecimiento de agua para el consumo humano que al presente estén siendo suministrados por prestadores no estatales sin plazo contractual o con carácter precario'. In force on IMPO, read 2026-12-10."
+  },
+  {
+    "key": "ose2006rd591uy",
+    "title": "Resolución de Directorio N° 591/2006: informe del Grupo de Trabajo sobre prestadores no estatales",
+    "authors": "OSE",
+    "publisher": "Administración de las Obras Sanitarias del Estado",
+    "date": "2006-05-17",
+    "url": "https://historicoacuerdos.ose.com.uy/acuerdos/sad.nsf/a4d2150276ba6bf5832577ad004c34bf/752e812323a417a70325717f004ff00f?OpenDocument",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-10",
+    "note": "OSE's board approves its working group's survey of non-state providers. The for-profit companies, 'independientemente del número de conexiones que tenga cada una', are 'las que vulneran claramente' article 47; 'no resulta en absoluto claro que estén vulnerado los citados principios constitucionales la actividad de las asociaciones civiles sin fines de lucro'; and 'en un segundo orden de prelación el Estado deberá comenzar a realizar los estudios tendientes a asumir los servicios que brindan el resto de los prestadores privados ... (cooperativas, asociaciones civiles)'. It reads article 47's 'serán' as setting how the service is provided 'hacia el futuro'."
+  },
+  {
+    "key": "ursea2023tcn6uy",
+    "title": "Texto compilado de normas: Agua y Saneamiento (TCN6), setiembre 2023",
+    "authors": "URSEA",
+    "publisher": "Unidad Reguladora de Servicios de Energía y Agua",
+    "date": "2023-09",
+    "url": "https://www.gub.uy/unidad-reguladora-servicios-energia-agua/sites/unidad-reguladora-servicios-energia-agua/files/2023-10/TCN6%20URSEA%20Agua%20y%20Saneamiento%202023.%20setiembre.pdf",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-10",
+    "note": "Prints Resolución MVOTMA N° 696/06 of 27 December 2006 (pp. 130 and 131): the survey found '(a) organizaciones de vecinos ... bajo la forma de sociedades civiles, cooperativas o sociedades de hecho, las cuales carecen de fines de lucro; b) empresas que prestan dicho servicio bajo la forma de sociedades comerciales; c) la prestación de estos servicios en barrios privados que poseen instalaciones propias', and the ministry named only six commercial companies (TARSE, HIDROPRES, Club del Agua Punta Ballena, CARKING, RIVELSUR and FRELCOR) as breaching article 47, whose services a state entity was to take over."
+  },
+  {
+    "key": "ose2006rd1462uy",
+    "title": "Resolución de Directorio N° 1462/2006: acuerdo entre OSE y TARSE S.A.",
+    "authors": "OSE",
+    "publisher": "Administración de las Obras Sanitarias del Estado",
+    "date": "2006-12-14",
+    "url": "https://historicoacuerdos.ose.com.uy/acuerdos/sad.nsf/a4d2150276ba6bf5832577ad004c34bf/1c756411698a9b310325724a005479aa?OpenDocument",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-10",
+    "note": "OSE takes over the drinking water of Balneario El Pinar, Canelones, from TARSE S.A., 'la única Empresa privada que hoy brinda el servicio ... a aproximadamente 5.800 usuarios', at a price 'representativo de las inversiones no amortizadas'."
+  },
+  {
+    "key": "ose2014rd1419uy",
+    "title": "Resolución de Directorio N° 1419/14: convenio OSE y ANEP sobre obras de agua en predios escolares",
+    "authors": "OSE",
+    "publisher": "Administración de las Obras Sanitarias del Estado",
+    "date": "2014-11-25",
+    "url": "https://acuerdos.ose.com.uy/igdoc/publicaciones.nsf/c2ec08410b28233a83257ca6006b7eed/83257cb300450de283257d950054a016?OpenDocument",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-10",
+    "note": "Water systems built at rural schools: 'una vez habilitado el sistema de agua potable -ya sea para la escuela sola o para la misma y las viviendas aledañas- se genera para O.S.E. un nuevo servicio a operar y mantener como el resto de los sistemas del País'."
+  },
+  {
+    "key": "ose2025rd1407uy",
+    "title": "Resolución de Directorio N° 1407/25: adenda al convenio marco entre MEVIR y OSE",
+    "authors": "OSE",
+    "publisher": "Administración de las Obras Sanitarias del Estado",
+    "date": "2025-12-23",
+    "url": "https://acuerdos.ose.com.uy/igdoc/publicaciones.nsf/c2ec08410b28233a83257ca6006b7eed/83257e580045e7af03258d5a00728bbc?OpenDocument",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-10",
+    "note": "Under the 2023 framework agreement, MEVIR's rural housing water systems 'que no cuentan con Acta de Recepción de OSE y no son gestionados por OSE (Lista L1)' were to pass to OSE by 18/10/26; the addendum changes those terms."
   }
 ]
