@@ -1565,11 +1565,37 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   const roadUsd = roadKm * get("road_usd_per_km_gravel");
   const surveyUsd = get("survey_parcel_usd");
   const usLaw = c.country === LAW_PRICED_IN;
-  // Property tax on the market value, taken as the land's price plus what the buildings cost.
+  const uyLaw = lawOf(c) === "UY";
+  // In Uruguay rural land is taxed on Catastro's value of it, never on its price. Outside Montevideo
+  // that value is the land plus a fixed 20 percent for improvements, so the homes add nothing.
+  const cadastralUsd = uyLaw
+    ? ((totalAcres * M2_PER_ACRE) / M2_PER_HA) *
+      (get("uy_rural_valor_real_uyu_per_ha") / get("fx_uyu_per_usd"))
+    : 0;
+  // Property tax on the land alone: in the United States on its price, in Uruguay the rural
+  // contribution on its cadastral value. The holding costs read it before anything is built.
+  const landTaxUsd =
+    usLaw && landPrice !== null
+      ? (purchaseUsd * get("property_tax_pct_of_value")) / 100
+      : uyLaw
+        ? (cadastralUsd * get("uy_rural_contribution_pct")) / 100
+        : 0;
+  // Closing in Uruguay: the notary's 3 percent of the greater of the price and the cadastral
+  // value, with IVA on it, counted all on the village; the buyer's transfer tax on the lesser of
+  // the two; and the registry's fee for the deed. Bought with the land, from the founders' escrow.
+  const closingUsd =
+    uyLaw && landPrice !== null
+      ? ((Math.max(purchaseUsd, cadastralUsd) * get("uy_land_purchase_notary_pct")) / 100) *
+          (1 + get("uy_vat_pct") / 100) +
+        (Math.min(purchaseUsd, cadastralUsd) * get("uy_itp_buyer_pct")) / 100 +
+        get("uy_registry_document_fee_uyu") / get("fx_uyu_per_usd")
+      : 0;
+  // Once built: in the United States on the market value, taken as the land's price plus what the
+  // buildings cost; in Uruguay the same contribution as before.
   const propertyTaxUsd =
     usLaw && landPrice !== null
       ? ((purchaseUsd + shelter.capex) * get("property_tax_pct_of_value")) / 100
-      : 0;
+      : landTaxUsd;
   const landQs = [
     q("cropland_acres", "Cropland", "acres", croplandAcres),
     q("pasture_acres", "Pasture", "acres", pastureAcres),
@@ -1617,13 +1643,33 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       roadKm,
     ),
   );
-  if (!usLaw)
+  if (uyLaw)
+    landQs.push(
+      q(
+        "cadastral_value_usd",
+        "The land's cadastral value (valor real), on which it is taxed",
+        "USD",
+        cadastralUsd,
+      ),
+    );
+  if (usLaw ? landPrice !== null : uyLaw)
+    landQs.push(q("land_tax_usd_year", "Property tax on the land alone", "USD/year", landTaxUsd));
+  if (uyLaw && landPrice !== null)
+    landQs.push(
+      q(
+        "closing_usd",
+        "Notary with IVA, transfer tax and registry when the land is bought",
+        "USD",
+        closingUsd,
+      ),
+    );
+  if (!usLaw && !uyLaw)
     unpriced.push({
       system: "land",
       what: "Property tax",
-      why: `The property tax input is for the United States, not ${c.country}.`,
+      why: `The property tax inputs are for the United States and Uruguay, not ${c.country}.`,
     });
-  else if (landPrice === null)
+  else if (usLaw && landPrice === null)
     unpriced.push({
       system: "land",
       what: "Property tax",
@@ -1671,14 +1717,22 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
         get("fx_uyu_per_usd"),
     });
   }
-  unpriced.push({
-    system: "land",
-    what: "Title insurance and closing costs",
-    why: "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced.",
-  });
+  unpriced.push(
+    uyLaw && landPrice !== null
+      ? {
+          system: "land",
+          what: "Title insurance",
+          why: "No insurer's rate for Uruguayan land was found. The notary's fee, the transfer tax and the registry fee at closing are priced with the land, and so is the survey.",
+        }
+      : {
+          system: "land",
+          what: "Title insurance and closing costs",
+          why: "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced.",
+        },
+  );
   const land: Part = {
     quantities: landQs,
-    capex: purchaseUsd + surveyUsd + sitePrepUsd + roadUsd,
+    capex: purchaseUsd + closingUsd + surveyUsd + sitePrepUsd + roadUsd,
     opex: propertyTaxUsd,
     note: "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top.",
   };
@@ -1795,14 +1849,15 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     pct: get(`escrow_fee_tier${i + 1}_pct`),
     min: maybe(`escrow_fee_tier${i + 1}_min_usd`),
   }));
-  const tier = tiers.find((t) => t.max === null || purchaseUsd <= t.max);
-  const escrowUsd =
-    purchaseUsd > 0 && tier ? Math.max(tier.min ?? 0, (purchaseUsd * tier.pct) / 100) : 0;
+  // The escrow holds the land's price and its closing costs (the capital escrow agreement's Target).
+  const heldUsd = purchaseUsd + closingUsd;
+  const tier = tiers.find((t) => t.max === null || heldUsd <= t.max);
+  const escrowUsd = heldUsd > 0 && tier ? Math.max(tier.min ?? 0, (heldUsd * tier.pct) / 100) : 0;
   const legalQs = [q("entities", entitiesLabel, "entities", entities)];
   if (law === "US")
     legalQs.push(q("attorney_hours", "Attorney hours to form them", "hours", attorneyHours));
   if (landPrice !== null)
-    legalQs.push(q("escrow_held_usd", "Founding capital held in escrow", "USD", purchaseUsd));
+    legalQs.push(q("escrow_held_usd", "Founding capital held in escrow", "USD", heldUsd));
   legalQs.push(...uyLegalQs);
   const legal: Part = {
     quantities: legalQs,

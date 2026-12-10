@@ -1066,5 +1066,41 @@
     "type": "government",
     "accessed": "2026-11-30",
     "note": "Undated page (footer 2026). Financial services provided by virtual asset service providers fall within the existing definition of a financial institution in the AML/CFT Act 2009; the five recognised kinds include wallet providers that store virtual assets on behalf of others. Duties: report suspicious activities and certain transactions, verify customers' identity, assess and mitigate risk. DIA is the supervisor for most; the FMA for a few."
+  },
+  {
+    "key": "impo2024todgi2023uy",
+    "title": "Texto Ordenado de la DGI 2023 (Decreto 101/024)",
+    "authors": "Poder Ejecutivo",
+    "publisher": "IMPO",
+    "date": "2024-04-08",
+    "url": "https://www.impo.com.uy/bases/todgi2023/101-2024",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-10",
+    "note": "The consolidated tax code. Título 1 art. 24: 'El valor real de los inmuebles rurales de los departamentos del interior, será solamente el de la tierra más el 20% (veinte por ciento) por concepto de mejoras', fixed by the Dirección Nacional de Catastro every three years and adjustable yearly. Título 10 (IVA) art. 1 taxes 'la prestación de servicios dentro del territorio nacional'; art. 6 C makes taxpayers of 'Quienes perciban retribuciones por servicios personales prestados fuera de la relación de dependencia'; art. 34 A sets the basic rate, 'Básica del 22%'; the title exempts no notary's fee (its one notarial mention makes the Caja Notarial a taxpayer). Título 19 (ITP) art. 5 A: the base for real estate is the valor real, updated by consumer prices, and if that 'determinare un valor mayor que el precio', the price; art. 7: 'a) enajenante 2% (dos por ciento); b) adquirente 2% (dos por ciento)'; art. 8 C exempts only housing co-operatives' first sales and purchases for their programmes."
+  },
+  {
+    "key": "impo2025dec334uy",
+    "title": "Decreto 334/025: valores reales de los inmuebles y mínimo no imponible del Impuesto al Patrimonio",
+    "authors": "Poder Ejecutivo",
+    "publisher": "IMPO",
+    "date": "2025-12-30",
+    "url": "https://www.impo.com.uy/bases/decretos/334-2025",
+    "doi": null,
+    "type": "law",
+    "accessed": "2026-12-10",
+    "note": "Art. 1: 'El valor real de los inmuebles para el año 2025, se determinará aplicando el coeficiente 1,0425 ... a los valores reales de 2024', and the payers of the Impuesto al Patrimonio, the ITP and the primary-school tax 'tomarán como base ... el importe resultante de promediar los valores reales fijados por la Dirección Nacional de Catastro para los últimos 2 (dos) años', each updated."
+  },
+  {
+    "key": "dgi2026ieplavallejauy",
+    "title": "Impuesto de Enseñanza Primaria, padrones rurales: información para el cálculo, ejercicio 2026 (Lavalleja)",
+    "authors": "Dirección General Impositiva",
+    "publisher": "Dirección General Impositiva",
+    "date": "2025-12-26",
+    "url": "https://www.gub.uy/direccion-general-impositiva/sites/direccion-general-impositiva/files/2026-01/Lavalleja%202026_0.pdf",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-10",
+    "note": "Listed from the page https://www.gub.uy/direccion-general-impositiva/impuesto-primaria/padrones-rurales/informacion-para-calculo-ejercicio-2026, which gives 'los valores catastrales, Índices CONEAT del MGAP y superficie de los padrones' for the 2026 tax year. Lavalleja's file, 342 pages, lists 15,726 rural padrones: their cadastral values total UYU 22,878,716,730 over 969,431.8 ha, UYU 23,600 a hectare, at an area-weighted CONEAT index of 79.7. The 11,442 padrones of 7.3 to 177 ha total UYU 12,132,038,366 over 494,913.3 ha: UYU 24,513 a hectare at an index of 81.1, with the 10th and 90th percentiles of their values a hectare at 12,350 and 41,173. Totals computed from every row of the file."
   }
 ]

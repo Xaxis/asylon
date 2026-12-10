@@ -323,8 +323,28 @@ of 2026-11-16) [@bcu2026cotizaciones].
   [@aeu2025arancel]; a signature certificate UYU 3,843 plus UYU 730 [@aeu2026honorarios2s]; and half
   the UYU 2,530 registry fee [@dgr2026portal] [@inacoop2026pasosformalizar]
   (`uy_coop_formation_uyu`).
-- **Buying land:** the notarial fee for a purchase deed is 3 percent of the base value
-  [@aeu2025arancel] (`uy_land_purchase_notary_pct`).
+- **Buying land:** the notarial fee for a purchase deed is 3 percent of the base value, which is the
+  greater of the price and Catastro's cadastral value (valor real) [@aeu2025arancel]
+  (`uy_land_purchase_notary_pct`); for farmland bought at a market price that is the price. The
+  tariff does not say whether buyer or seller bears it, so the plan counts all of it on the village.
+  IVA at 22 percent goes on top: the VAT title taxes services given in Uruguay by professionals paid
+  outside employment and exempts no notary's fee [@impo2024todgi2023uy] (`uy_vat_pct`). The buyer
+  also pays the transfer tax (ITP), 2 percent of the cadastral value updated by consumer prices, or
+  of the price where that is lower [@impo2024todgi2023uy]; an agrarian co-operative is exempt from
+  half of every national tax but IVA and IMESI [@impo2008ley18407uy], so the plan counts 1 percent,
+  2 at the high end, since no source opened applies that article to the ITP by name
+  (`uy_itp_buyer_pct`). And the registry's fee for the deed [@dgr2026portal]. Title insurance is not
+  priced: no insurer's rate for Uruguayan land was found.
+- **Holding land:** the rural contribution (Contribución Inmobiliaria Rural), 1.25 percent a year of
+  the cadastral value [@impo1986ley15809uy] (`uy_rural_contribution_pct`). Outside Montevideo a rural
+  property's cadastral value is its land plus a fixed 20 percent for improvements, so the homes do
+  not raise it [@impo2024todgi2023uy]. In Lavalleja the 11,442 rural padrones of 7.3 to 177 ha, the
+  range the parcel search reads, carry UYU 24,513 a hectare (12,350 to 41,173 between the 10th and
+  90th percentiles) in the DGI's 2026 list [@dgi2026ieplavallejauy] [@impo2025dec334uy]
+  (`uy_rural_valor_real_uyu_per_ha`). The exemption on the first 50 ha is for registered family
+  producers [@impo2001ley17296uy], which a co-operative is not taken to be. A holding under 300 ha at
+  CONEAT 100 owes no primary-school tax [@impo2025decreto140uy], and farmland worth under UI 12
+  million owes no wealth tax [@impo2024todgi2023uy], so neither is counted.
 - **Each year:** accountants charge at least UYU 5,382 an hour plus tax [@cceau2026arancel]; at an
   assumed 8 to 40 hours that is UYU 43,000 to 215,000 (`uy_coop_annual_uyu`). The AIN and MVOT
   filings are free [@gubuy2025visacioncoop] [@gubuy2025certregularidadvivienda].

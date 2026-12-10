@@ -132,11 +132,69 @@
     "high": null,
     "unit": "percent of base value",
     "kind": "price",
-    "note": "Official notarial tariff, art. 1 I A: 3 percent of the base value for a purchase deed, and the same for constituting a fideicomiso. Who bears it between buyer and seller was not checked.",
+    "note": "Official notarial tariff, art. 1 I A: 3 percent of the base value for a purchase deed, and the same for constituting a fideicomiso. Art. 5 A: the base is the greater of the price the parties give and the Dirección Nacional de Catastro's valor real for the transfer tax, so for land bought at a market price far above its valor real, the price. The tariff does not say whether buyer or seller bears it, and no source opened did; the plan counts all of it on the village, the cautious case, which the promise to buy settles.",
     "sources": [
       "aeu2025arancel"
     ],
     "date": "2025-10"
+  },
+  {
+    "id": "uy_rural_valor_real_uyu_per_ha",
+    "value": 24513,
+    "low": 12350,
+    "high": 41173,
+    "unit": "UYU/ha",
+    "kind": "measured",
+    "note": "The Dirección Nacional de Catastro's cadastral value (valor real) of rural land in Lavalleja, the base of the rural contribution and of the transfer tax, as the DGI lists it padrón by padrón for the 2026 primary-school tax: the 11,442 padrones of 7.3 to 177 ha, the range of holdings the parcel search reads (from the land the first village of 30 needs to the high end for 100 eating more meat), total UYU 12,132,038,366 over 494,913.3 ha, so 24,513 a hectare at an average CONEAT index of 81.1. Low and high are the 10th and 90th percentiles of their values a hectare. All 15,726 rural padrones in the department average 23,600. Outside Montevideo a rural property's valor real is its land plus a fixed 20 percent for improvements (Texto Ordenado 2023, Título 1 art. 24), so homes built on it do not raise it. Decreto 334/025 raised the 2024 values by 1.0425 and has the transfer tax use the average of the last two years' values.",
+    "sources": [
+      "dgi2026ieplavallejauy",
+      "impo2024todgi2023uy",
+      "impo2025dec334uy"
+    ],
+    "date": "2026-01"
+  },
+  {
+    "id": "uy_rural_contribution_pct",
+    "value": 1.25,
+    "low": null,
+    "high": null,
+    "unit": "percent of valor real per year",
+    "kind": "spec",
+    "note": "Contribución Inmobiliaria Rural: Ley 15.809 art. 652 fixes the rate at 1.25 percent of the valor real. The exemption on the first 50 ha at CONEAT 100 (Ley 17.296 art. 448) is for registered family producers only, which a co-operative is not taken to be. A holding under 300 ha at CONEAT 100 owes no primary-school tax (Decreto 140/025 art. 5 f), and rural land worth under UI 12,000,000 used for farming owes no Impuesto al Patrimonio (Texto Ordenado 2023, Título 14 art. 38), so neither is counted.",
+    "sources": [
+      "impo1986ley15809uy",
+      "impo2001ley17296uy",
+      "impo2025decreto140uy",
+      "impo2024todgi2023uy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "uy_itp_buyer_pct",
+    "value": 1,
+    "low": null,
+    "high": 2,
+    "unit": "percent of valor real",
+    "kind": "estimate",
+    "note": "The transfer tax (ITP) the buyer pays on rural land: 2 percent (Texto Ordenado 2023, Título 19 art. 7 b), on the valor real updated by consumer prices, or on the price if that is lower (art. 5 A). An agrarian co-operative is exempt from 'un 50% de todo otro gravamen, contribución, impuestos nacionales directos o indirectos', IVA and IMESI excepted (Ley 18.407 art. 114), so it pays 1 percent; no source opened applies the article to the ITP by name, so high is the full 2 percent. The co-operative must be agrarian by its object (art. 108) for the relief to hold.",
+    "sources": [
+      "impo2024todgi2023uy",
+      "impo2008ley18407uy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "uy_vat_pct",
+    "value": 22,
+    "low": null,
+    "high": null,
+    "unit": "percent",
+    "kind": "spec",
+    "note": "IVA's basic rate (Texto Ordenado 2023, Título 10 art. 34 A), charged on services given in Uruguay (art. 1) by professionals paid outside employment (art. 6 C). The title exempts no notary's fee, so the plan adds it to the notary's.",
+    "sources": [
+      "impo2024todgi2023uy"
+    ],
+    "date": "2026-12"
   },
   {
     "id": "uy_accountant_uyu_per_hour",

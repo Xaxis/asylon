@@ -1,11 +1,11 @@
 {
   "computed_by": "scripts/build-skills.ts",
   "model": "model/src/skills.ts",
-  "built": "2026-12-03",
+  "built": "2026-12-10",
   "region": {
     "id": "uy-sierras",
     "name": "Uruguay interior hills (Lavalleja)",
-    "rank": 3,
+    "rank": 4,
     "chosen_by": "choice.primary",
     "measured": [
       "well_depth_ft",

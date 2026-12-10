@@ -114,6 +114,17 @@ test("holding the land is the entities' upkeep and property tax on the land alon
   const village = plan(INPUTS, nz, { people: 30, diet: "plant" });
   const nzLegal = village.systems.find((s) => s.system === "legal")?.opex_year.value ?? 0;
   close(fig(money(6, first, village), "holding").usd.value, nzLegal / 6 / 12, "no property tax");
+  // In Uruguay the land is taxed on its cadastral value, which the plan carries.
+  const uy: SiteClimate = { ...SITE, id: "uy-test", country: "UY" };
+  const uyVillage = plan(INPUTS, uy, { people: 30, diet: "plant" });
+  const uyLegal = uyVillage.systems.find((s) => s.system === "legal")?.opex_year.value ?? 0;
+  const uyTax = qty(uyVillage, "land", "land_tax_usd_year");
+  assert.ok(uyTax > 0);
+  close(
+    fig(money(6, plan(INPUTS, uy, { people: 10, diet: "plant" }), uyVillage), "holding").usd.value,
+    (uyLegal + uyTax) / 6 / 12,
+    "the rural contribution",
+  );
 });
 
 test("a dearer land price raises the founders' land share and the build share stays put", () => {

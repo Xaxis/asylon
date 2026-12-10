@@ -67,11 +67,6 @@ const per = (r: Range, n: number): Range => ({
   value: r.value / n,
   high: r.high / n,
 });
-const times = (a: Range, b: Range): Range => ({
-  low: a.low * b.low,
-  value: a.value * b.value,
-  high: a.high * b.high,
-});
 
 function input(inputs: InputMap, id: string): Range {
   const e = inputs[id];
@@ -100,7 +95,10 @@ function households(p: Plan): number {
  */
 const foundingCosts = (p: Plan, inputs: InputMap) =>
   add(system(p, "legal").capex, input(inputs, "survey_parcel_usd"));
-/** The land's purchase price, which the founders' escrow holds: zero where it is unpriced. */
+/**
+ * What the founders' escrow holds: the land's price and, where the plan prices them (Uruguay), its
+ * closing costs, as the capital escrow agreement's Target does. Zero where the land is unpriced.
+ */
 const landPrice = (p: Plan) => quantity(p, "legal", "escrow_held_usd") ?? ZERO;
 
 /**
@@ -138,8 +136,7 @@ export function householdMoney(o: {
 
   const fund = foundingCosts(village, inputs);
   const land = landPrice(village);
-  const taxed = system(village, "land").opex_year.value > 0;
-  const landTax = taxed ? times(land, per(input(inputs, "property_tax_pct_of_value"), 100)) : ZERO;
+  const landTax = quantity(village, "land", "land_tax_usd_year") ?? ZERO;
   const holdingYear = add(system(village, "legal").opex_year, landTax);
   const buildFirst = less(first.totals.capex, foundingCosts(first, inputs), landPrice(first));
   const buildVillage = less(village.totals.capex, fund, land);

@@ -1,11 +1,11 @@
 {
   "computed_by": "scripts/build-plan.ts",
   "model": "model/src/capacity.ts",
-  "built": "2026-12-03",
+  "built": "2026-12-10",
   "region": {
     "id": "uy-sierras",
     "name": "Uruguay interior hills (Lavalleja)",
-    "rank": 3,
+    "rank": 4,
     "chosen_by": "choice.primary",
     "measured": [
       "well_depth_ft",
@@ -253,6 +253,110 @@
               ]
             },
             {
+              "id": "cadastral_value_usd",
+              "label": "The land's cadastral value (valor real), on which it is taxed",
+              "value": {
+                "low": 642.9,
+                "value": 1462,
+                "high": 2687
+              },
+              "unit": "USD",
+              "inputs": [
+                "floor_m2_clinic_min",
+                "floor_m2_common_house_min",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_min",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_unit_area_sqft",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "land_tax_usd_year",
+              "label": "Property tax on the land alone",
+              "value": {
+                "low": 8.037,
+                "value": 18.28,
+                "high": 33.59
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "floor_m2_clinic_min",
+                "floor_m2_common_house_min",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_min",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_unit_area_sqft",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "closing_usd",
+              "label": "Notary with IVA, transfer tax and registry when the land is bought",
+              "value": {
+                "low": 336.8,
+                "value": 440.3,
+                "high": 626.3
+              },
+              "unit": "USD",
+              "inputs": [
+                "floor_m2_clinic_min",
+                "floor_m2_common_house_min",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_min",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_unit_area_sqft",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
+                "vf_wetland_m2_per_person",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
               "id": "art38_ceded_acres",
               "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
               "value": {
@@ -286,14 +390,14 @@
             }
           ],
           "capex": {
-            "low": 21360,
-            "value": 80630,
-            "high": 177900
+            "low": 21800,
+            "value": 81070,
+            "high": 178400
           },
           "opex_year": {
-            "low": 0,
-            "value": 0,
-            "high": 0
+            "low": 8.037,
+            "value": 18.28,
+            "high": 33.59
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
@@ -2099,9 +2203,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 41230,
-                "value": 47410,
-                "high": 74320
+                "low": 41250,
+                "value": 47430,
+                "high": 74340
               },
               "unit": "USD/year",
               "inputs": [
@@ -2144,19 +2248,27 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_unit_area_sqft",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
                 "septic_sludge_l_per_person_year",
@@ -2169,11 +2281,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -2194,9 +2311,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 13580,
+                "low": 13590,
                 "value": 24320,
-                "high": 42870
+                "high": 42880
               },
               "unit": "USD/year",
               "inputs": [
@@ -2239,20 +2356,28 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "need_age_share_19_64",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
@@ -2266,11 +2391,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -2330,9 +2460,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 7345,
-                "value": 9930,
-                "high": 14790
+                "low": 7687,
+                "value": 10370,
+                "high": 15420
               },
               "unit": "USD",
               "inputs": [
@@ -2344,6 +2474,7 @@
                 "floor_m2_storage_per_person",
                 "floor_m2_workshop_min",
                 "floor_school_age_fraction",
+                "fx_uyu_per_usd",
                 "kcal_per_person_day",
                 "land_per_person_acres_plant_dairy_eggs",
                 "land_peters2016_diet_kcal_basis",
@@ -2352,6 +2483,11 @@
                 "plot_n_loss_fraction",
                 "plot_n_uptake_kg_ha_year",
                 "quarantine_unit_area_sqft",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "vf_wetland_m2_per_person",
                 "ww_n_g_per_person_day",
                 "ww_n_removed_fraction"
@@ -2385,9 +2521,9 @@
             }
           ],
           "capex": {
-            "low": 2203,
-            "value": 3596,
-            "high": 4992
+            "low": 2214,
+            "value": 3607,
+            "high": 5003
           },
           "opex_year": {
             "low": 1060,
@@ -2427,23 +2563,23 @@
       "totals": {
         "capex": {
           "low": 1385000,
-          "value": 1657000,
-          "high": 2223000
+          "value": 1658000,
+          "high": 2224000
         },
         "opex_year": {
-          "low": 41230,
-          "value": 47410,
-          "high": 74320
+          "low": 41250,
+          "value": 47430,
+          "high": 74340
         },
         "capex_per_person": {
           "low": 138500,
-          "value": 165700,
-          "high": 222300
+          "value": 165800,
+          "high": 222400
         },
         "opex_per_person_year": {
-          "low": 4123,
-          "value": 4741,
-          "high": 7432
+          "low": 4125,
+          "value": 4743,
+          "high": 7434
         }
       },
       "drivers": [
@@ -2752,11 +2888,17 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
+        "uy_land_purchase_notary_pct",
         "uy_lawyer_fees_uyu",
+        "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_rural_contribution_pct",
+        "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -2857,13 +2999,8 @@
         },
         {
           "system": "land",
-          "what": "Property tax",
-          "why": "The property tax input is for the United States, not UY."
-        },
-        {
-          "system": "land",
-          "what": "Title insurance and closing costs",
-          "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
+          "what": "Title insurance",
+          "why": "No insurer's rate for Uruguayan land was found. The notary's fee, the transfer tax and the registry fee at closing are priced with the land, and so is the survey."
         },
         {
           "system": "legal",
@@ -3078,6 +3215,116 @@
               ]
             },
             {
+              "id": "cadastral_value_usd",
+              "label": "The land's cadastral value (valor real), on which it is taxed",
+              "value": {
+                "low": 1924,
+                "value": 4378,
+                "high": 8048
+              },
+              "unit": "USD",
+              "inputs": [
+                "floor_m2_clinic_min",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "land_tax_usd_year",
+              "label": "Property tax on the land alone",
+              "value": {
+                "low": 24.04,
+                "value": 54.72,
+                "high": 100.6
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "floor_m2_clinic_min",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "closing_usd",
+              "label": "Notary with IVA, transfer tax and registry when the land is bought",
+              "value": {
+                "low": 896.3,
+                "value": 1194,
+                "high": 1752
+              },
+              "unit": "USD",
+              "inputs": [
+                "floor_m2_clinic_min",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
               "id": "art38_ceded_acres",
               "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
               "value": {
@@ -3112,14 +3359,14 @@
             }
           ],
           "capex": {
-            "low": 41570,
-            "value": 101300,
-            "high": 199600
+            "low": 42720,
+            "value": 102500,
+            "high": 200800
           },
           "opex_year": {
-            "low": 0,
-            "value": 0,
-            "high": 0
+            "low": 24.04,
+            "value": 54.72,
+            "high": 100.6
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
@@ -4971,9 +5218,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 91640,
-                "value": 108300,
-                "high": 178500
+                "low": 91700,
+                "value": 108400,
+                "high": 178600
               },
               "unit": "USD/year",
               "inputs": [
@@ -5016,19 +5263,28 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
                 "septic_sludge_l_per_person_year",
@@ -5042,11 +5298,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -5067,9 +5328,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 10200,
+                "low": 10210,
                 "value": 18520,
-                "high": 33790
+                "high": 33800
               },
               "unit": "USD/year",
               "inputs": [
@@ -5112,20 +5373,29 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "need_age_share_19_64",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
@@ -5140,11 +5410,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -5204,9 +5479,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 21970,
-                "value": 29730,
-                "high": 44320
+                "low": 22870,
+                "value": 30920,
+                "high": 46070
               },
               "unit": "USD",
               "inputs": [
@@ -5218,6 +5493,7 @@
                 "floor_m2_storage_per_person",
                 "floor_m2_workshop_per_person",
                 "floor_school_age_fraction",
+                "fx_uyu_per_usd",
                 "kcal_per_person_day",
                 "land_per_person_acres_plant_dairy_eggs",
                 "land_peters2016_diet_kcal_basis",
@@ -5227,6 +5503,11 @@
                 "plot_n_uptake_kg_ha_year",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "vf_wetland_m2_per_person",
                 "woodlot_cords_per_acre_year",
                 "ww_n_g_per_person_day",
@@ -5259,9 +5540,9 @@
             }
           ],
           "capex": {
-            "low": 2668,
-            "value": 4071,
-            "high": 5506
+            "low": 2695,
+            "value": 4100,
+            "high": 5538
           },
           "opex_year": {
             "low": 1060,
@@ -5300,24 +5581,24 @@
       },
       "totals": {
         "capex": {
-          "low": 3281000,
-          "value": 4063000,
-          "high": 5653000
+          "low": 3282000,
+          "value": 4064000,
+          "high": 5654000
         },
         "opex_year": {
-          "low": 91640,
-          "value": 108300,
-          "high": 178500
+          "low": 91700,
+          "value": 108400,
+          "high": 178600
         },
         "capex_per_person": {
           "low": 109400,
-          "value": 135400,
-          "high": 188400
+          "value": 135500,
+          "high": 188500
         },
         "opex_per_person_year": {
-          "low": 3055,
-          "value": 3610,
-          "high": 5950
+          "low": 3057,
+          "value": 3612,
+          "high": 5952
         }
       },
       "drivers": [
@@ -5626,11 +5907,17 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
+        "uy_land_purchase_notary_pct",
         "uy_lawyer_fees_uyu",
+        "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_rural_contribution_pct",
+        "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -5731,13 +6018,8 @@
         },
         {
           "system": "land",
-          "what": "Property tax",
-          "why": "The property tax input is for the United States, not UY."
-        },
-        {
-          "system": "land",
-          "what": "Title insurance and closing costs",
-          "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
+          "what": "Title insurance",
+          "why": "No insurer's rate for Uruguayan land was found. The notary's fee, the transfer tax and the registry fee at closing are priced with the land, and so is the survey."
         },
         {
           "system": "legal",
@@ -5949,6 +6231,118 @@
               ]
             },
             {
+              "id": "cadastral_value_usd",
+              "label": "The land's cadastral value (valor real), on which it is taxed",
+              "value": {
+                "low": 6412,
+                "value": 14590,
+                "high": 26830
+              },
+              "unit": "USD",
+              "inputs": [
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "heat_wh_per_m2_hdd_passive",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "land_tax_usd_year",
+              "label": "Property tax on the land alone",
+              "value": {
+                "low": 80.15,
+                "value": 182.4,
+                "high": 335.3
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "closing_usd",
+              "label": "Notary with IVA, transfer tax and registry when the land is bought",
+              "value": {
+                "low": 2848,
+                "value": 3835,
+                "high": 5695
+              },
+              "unit": "USD",
+              "inputs": [
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "heat_wh_per_m2_hdd_passive",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
               "id": "art38_ceded_acres",
               "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
               "value": {
@@ -5982,14 +6376,14 @@
             }
           ],
           "capex": {
-            "low": 109100,
-            "value": 173900,
-            "high": 282600
+            "low": 112600,
+            "value": 177700,
+            "high": 287300
           },
           "opex_year": {
-            "low": 0,
-            "value": 0,
-            "high": 0
+            "low": 80.15,
+            "value": 182.4,
+            "high": 335.3
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
@@ -7822,9 +8216,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 281500,
-                "value": 336400,
-                "high": 568800
+                "low": 281700,
+                "value": 336600,
+                "high": 568900
               },
               "unit": "USD/year",
               "inputs": [
@@ -7866,19 +8260,28 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
                 "septic_sludge_l_per_person_year",
@@ -7892,11 +8295,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -7917,9 +8325,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 9453,
-                "value": 17250,
-                "high": 32070
+                "low": 9458,
+                "value": 17260,
+                "high": 32080
               },
               "unit": "USD/year",
               "inputs": [
@@ -7961,20 +8369,29 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "need_age_share_19_64",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
@@ -7989,11 +8406,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -8053,9 +8475,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 73240,
-                "value": 99090,
-                "high": 147700
+                "low": 76090,
+                "value": 102900,
+                "high": 153400
               },
               "unit": "USD",
               "inputs": [
@@ -8067,6 +8489,7 @@
                 "floor_m2_storage_per_person",
                 "floor_m2_workshop_per_person",
                 "floor_school_age_fraction",
+                "fx_uyu_per_usd",
                 "heat_wh_per_m2_hdd_passive",
                 "kcal_per_person_day",
                 "land_per_person_acres_plant_dairy_eggs",
@@ -8078,6 +8501,11 @@
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
                 "stove_efficiency_epa_certified",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "vf_wetland_m2_per_person",
                 "woodlot_cords_per_acre_year",
                 "ww_n_g_per_person_day",
@@ -8110,9 +8538,9 @@
             }
           ],
           "capex": {
-            "low": 3765,
-            "value": 5240,
-            "high": 6911
+            "low": 3832,
+            "value": 5313,
+            "high": 7003
           },
           "opex_year": {
             "low": 1060,
@@ -8151,24 +8579,24 @@
       },
       "totals": {
         "capex": {
-          "low": 10440000,
-          "value": 13040000,
+          "low": 10450000,
+          "value": 13050000,
           "high": 18320000
         },
         "opex_year": {
-          "low": 281500,
-          "value": 336400,
-          "high": 568800
+          "low": 281700,
+          "value": 336600,
+          "high": 568900
         },
         "capex_per_person": {
-          "low": 104400,
-          "value": 130400,
+          "low": 104500,
+          "value": 130500,
           "high": 183200
         },
         "opex_per_person_year": {
-          "low": 2815,
-          "value": 3364,
-          "high": 5688
+          "low": 2817,
+          "value": 3366,
+          "high": 5689
         }
       },
       "drivers": [
@@ -8477,11 +8905,17 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
+        "uy_land_purchase_notary_pct",
         "uy_lawyer_fees_uyu",
+        "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_rural_contribution_pct",
+        "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -8582,13 +9016,8 @@
         },
         {
           "system": "land",
-          "what": "Property tax",
-          "why": "The property tax input is for the United States, not UY."
-        },
-        {
-          "system": "land",
-          "what": "Title insurance and closing costs",
-          "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
+          "what": "Title insurance",
+          "why": "No insurer's rate for Uruguayan land was found. The notary's fee, the transfer tax and the registry fee at closing are priced with the land, and so is the survey."
         },
         {
           "system": "legal",
@@ -8809,6 +9238,119 @@
               ]
             },
             {
+              "id": "cadastral_value_usd",
+              "label": "The land's cadastral value (valor real), on which it is taxed",
+              "value": {
+                "low": 3858,
+                "value": 9030,
+                "high": 15390
+              },
+              "unit": "USD",
+              "inputs": [
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_min",
+                "floor_m2_common_house_min",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_min",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "heat_wh_per_m2_hdd_passive",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "land_tax_usd_year",
+              "label": "Property tax on the land alone",
+              "value": {
+                "low": 48.22,
+                "value": 112.9,
+                "high": 192.3
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_min",
+                "floor_m2_common_house_min",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_min",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "heat_wh_per_m2_hdd_passive",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "closing_usd",
+              "label": "Notary with IVA, transfer tax and registry when the land is bought",
+              "value": {
+                "low": 1727,
+                "value": 2397,
+                "high": 2838
+              },
+              "unit": "USD",
+              "inputs": [
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_min",
+                "floor_m2_common_house_min",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_min",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "heat_wh_per_m2_hdd_passive",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
+                "vf_wetland_m2_per_person",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
               "id": "art38_ceded_acres",
               "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
               "value": {
@@ -8842,14 +9384,14 @@
             }
           ],
           "capex": {
-            "low": 70270,
-            "value": 132000,
-            "high": 229800
+            "low": 72470,
+            "value": 134400,
+            "high": 232300
           },
           "opex_year": {
-            "low": 0,
-            "value": 0,
-            "high": 0
+            "low": 48.22,
+            "value": 112.9,
+            "high": 192.3
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
@@ -10662,9 +11204,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 41390,
-                "value": 47410,
-                "high": 74320
+                "low": 41500,
+                "value": 47530,
+                "high": 74440
               },
               "unit": "USD/year",
               "inputs": [
@@ -10706,19 +11248,27 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_unit_area_sqft",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
                 "septic_sludge_l_per_person_year",
@@ -10731,11 +11281,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -10756,9 +11311,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 13610,
-                "value": 24320,
-                "high": 42870
+                "low": 13640,
+                "value": 24370,
+                "high": 42950
               },
               "unit": "USD/year",
               "inputs": [
@@ -10800,20 +11355,28 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "need_age_share_19_64",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
@@ -10827,11 +11390,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -10891,9 +11459,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 43770,
-                "value": 61320,
-                "high": 72530
+                "low": 45500,
+                "value": 63720,
+                "high": 75360
               },
               "unit": "USD",
               "inputs": [
@@ -10906,6 +11474,7 @@
                 "floor_m2_storage_per_person",
                 "floor_m2_workshop_min",
                 "floor_school_age_fraction",
+                "fx_uyu_per_usd",
                 "heat_wh_per_m2_hdd_passive",
                 "kcal_per_person_day",
                 "land_per_person_acres_more_meat",
@@ -10917,6 +11486,11 @@
                 "plot_n_uptake_kg_ha_year",
                 "quarantine_unit_area_sqft",
                 "stove_efficiency_epa_certified",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "vf_wetland_m2_per_person",
                 "ww_n_g_per_person_day",
                 "ww_n_removed_fraction"
@@ -10950,9 +11524,9 @@
             }
           ],
           "capex": {
-            "low": 3163,
-            "value": 4558,
-            "high": 5958
+            "low": 3175,
+            "value": 4568,
+            "high": 5977
           },
           "opex_year": {
             "low": 1060,
@@ -10991,24 +11565,24 @@
       },
       "totals": {
         "capex": {
-          "low": 1447000,
-          "value": 1720000,
-          "high": 2286000
+          "low": 1449000,
+          "value": 1723000,
+          "high": 2289000
         },
         "opex_year": {
-          "low": 41390,
-          "value": 47410,
-          "high": 74320
+          "low": 41500,
+          "value": 47530,
+          "high": 74440
         },
         "capex_per_person": {
-          "low": 144700,
-          "value": 172000,
-          "high": 228600
+          "low": 144900,
+          "value": 172300,
+          "high": 228900
         },
         "opex_per_person_year": {
-          "low": 4139,
-          "value": 4741,
-          "high": 7432
+          "low": 4150,
+          "value": 4753,
+          "high": 7444
         }
       },
       "drivers": [
@@ -11318,11 +11892,17 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
+        "uy_land_purchase_notary_pct",
         "uy_lawyer_fees_uyu",
+        "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_rural_contribution_pct",
+        "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -11423,13 +12003,8 @@
         },
         {
           "system": "land",
-          "what": "Property tax",
-          "why": "The property tax input is for the United States, not UY."
-        },
-        {
-          "system": "land",
-          "what": "Title insurance and closing costs",
-          "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
+          "what": "Title insurance",
+          "why": "No insurer's rate for Uruguayan land was found. The notary's fee, the transfer tax and the registry fee at closing are priced with the land, and so is the survey."
         },
         {
           "system": "legal",
@@ -11654,6 +12229,121 @@
               ]
             },
             {
+              "id": "cadastral_value_usd",
+              "label": "The land's cadastral value (valor real), on which it is taxed",
+              "value": {
+                "low": 11570,
+                "value": 27080,
+                "high": 46140
+              },
+              "unit": "USD",
+              "inputs": [
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_min",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "heat_wh_per_m2_hdd_passive",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "land_tax_usd_year",
+              "label": "Property tax on the land alone",
+              "value": {
+                "low": 144.6,
+                "value": 338.5,
+                "high": 576.8
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_min",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "heat_wh_per_m2_hdd_passive",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "closing_usd",
+              "label": "Notary with IVA, transfer tax and registry when the land is bought",
+              "value": {
+                "low": 5055,
+                "value": 7064,
+                "high": 8386
+              },
+              "unit": "USD",
+              "inputs": [
+                "floor_m2_clinic_min",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
+                "vf_wetland_m2_per_person",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
               "id": "art38_ceded_acres",
               "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
               "value": {
@@ -11688,14 +12378,14 @@
             }
           ],
           "capex": {
-            "low": 176200,
-            "value": 255500,
-            "high": 358300
+            "low": 181900,
+            "value": 262500,
+            "high": 365800
           },
           "opex_year": {
-            "low": 0,
-            "value": 0,
-            "high": 0
+            "low": 144.6,
+            "value": 338.5,
+            "high": 576.8
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
@@ -13552,9 +14242,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 91700,
-                "value": 108300,
-                "high": 178500
+                "low": 92040,
+                "value": 108700,
+                "high": 178800
               },
               "unit": "USD/year",
               "inputs": [
@@ -13596,19 +14286,28 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
                 "septic_sludge_l_per_person_year",
@@ -13622,11 +14321,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -13647,9 +14351,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 10210,
-                "value": 18520,
-                "high": 33790
+                "low": 10240,
+                "value": 18570,
+                "high": 33860
               },
               "unit": "USD/year",
               "inputs": [
@@ -13691,20 +14395,29 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "need_age_share_19_64",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
@@ -13719,11 +14432,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -13783,9 +14501,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 131300,
-                "value": 183900,
-                "high": 217500
+                "low": 136300,
+                "value": 191000,
+                "high": 225900
               },
               "unit": "USD",
               "inputs": [
@@ -13797,6 +14515,7 @@
                 "floor_m2_storage_per_person",
                 "floor_m2_workshop_per_person",
                 "floor_school_age_fraction",
+                "fx_uyu_per_usd",
                 "kcal_per_person_day",
                 "land_per_person_acres_more_meat",
                 "land_peters2016_diet_kcal_basis",
@@ -13806,6 +14525,11 @@
                 "plot_n_uptake_kg_ha_year",
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "vf_wetland_m2_per_person",
                 "ww_n_g_per_person_day",
                 "ww_n_removed_fraction"
@@ -13837,9 +14561,9 @@
             }
           ],
           "capex": {
-            "low": 5138,
-            "value": 6852,
-            "high": 8328
+            "low": 5250,
+            "value": 6986,
+            "high": 8409
           },
           "opex_year": {
             "low": 1060,
@@ -13878,24 +14602,24 @@
       },
       "totals": {
         "capex": {
-          "low": 3454000,
-          "value": 4239000,
-          "high": 5829000
+          "low": 3461000,
+          "value": 4246000,
+          "high": 5836000
         },
         "opex_year": {
-          "low": 91700,
-          "value": 108300,
-          "high": 178500
+          "low": 92040,
+          "value": 108700,
+          "high": 178800
         },
         "capex_per_person": {
-          "low": 115100,
-          "value": 141300,
-          "high": 194300
+          "low": 115400,
+          "value": 141500,
+          "high": 194500
         },
         "opex_per_person_year": {
-          "low": 3057,
-          "value": 3610,
-          "high": 5950
+          "low": 3068,
+          "value": 3622,
+          "high": 5961
         }
       },
       "drivers": [
@@ -14205,11 +14929,17 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
+        "uy_land_purchase_notary_pct",
         "uy_lawyer_fees_uyu",
+        "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_rural_contribution_pct",
+        "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -14310,13 +15040,8 @@
         },
         {
           "system": "land",
-          "what": "Property tax",
-          "why": "The property tax input is for the United States, not UY."
-        },
-        {
-          "system": "land",
-          "what": "Title insurance and closing costs",
-          "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
+          "what": "Title insurance",
+          "why": "No insurer's rate for Uruguayan land was found. The notary's fee, the transfer tax and the registry fee at closing are priced with the land, and so is the survey."
         },
         {
           "system": "legal",
@@ -14536,6 +15261,115 @@
               ]
             },
             {
+              "id": "cadastral_value_usd",
+              "label": "The land's cadastral value (valor real), on which it is taxed",
+              "value": {
+                "low": 38560,
+                "value": 90270,
+                "high": 153800
+              },
+              "unit": "USD",
+              "inputs": [
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "land_tax_usd_year",
+              "label": "Property tax on the land alone",
+              "value": {
+                "low": 482,
+                "value": 1128,
+                "high": 1923
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
+                "vf_wetland_m2_per_person",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
+              "id": "closing_usd",
+              "label": "Notary with IVA, transfer tax and registry when the land is bought",
+              "value": {
+                "low": 16710,
+                "value": 23400,
+                "high": 27810
+              },
+              "unit": "USD",
+              "inputs": [
+                "firewood_mbtu_per_cord_softwood",
+                "floor_m2_clinic_per_person",
+                "floor_m2_common_house_per_person",
+                "floor_m2_private_per_person",
+                "floor_m2_school_per_pupil",
+                "floor_m2_storage_per_person",
+                "floor_m2_workshop_per_person",
+                "floor_school_age_fraction",
+                "fx_uyu_per_usd",
+                "heat_wh_per_m2_hdd_passive",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_per_person_acres_plant_dairy_eggs",
+                "land_peters2016_diet_kcal_basis",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
+                "stove_efficiency_epa_certified",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
+                "vf_wetland_m2_per_person",
+                "woodlot_cords_per_acre_year",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
+              ]
+            },
+            {
               "id": "art38_ceded_acres",
               "label": "Ground ceded if the homes count as a new urbanisation (Ley 18.308 art. 38)",
               "value": {
@@ -14569,14 +15403,14 @@
             }
           ],
           "capex": {
-            "low": 502500,
-            "value": 687800,
-            "high": 836200
+            "low": 519600,
+            "value": 711200,
+            "high": 862900
           },
           "opex_year": {
-            "low": 0,
-            "value": 0,
-            "high": 0
+            "low": 482,
+            "value": 1128,
+            "high": 1923
           },
           "note": "Cropland and pasture to feed the village, a woodlot to heat it, and the buildings' footprint, surveyed, cleared and graded, with a gravel road in. Where the state sets a smallest home site for a septic system, the home sites are counted at that size. Paths, yards and wild margins come on top."
         },
@@ -16409,9 +17243,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 281500,
-                "value": 336400,
-                "high": 568800
+                "low": 282700,
+                "value": 337600,
+                "high": 569900
               },
               "unit": "USD/year",
               "inputs": [
@@ -16452,19 +17286,28 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
                 "septic_sludge_l_per_person_year",
@@ -16478,11 +17321,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -16503,9 +17351,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 9453,
-                "value": 17250,
-                "high": 32070
+                "low": 9488,
+                "value": 17310,
+                "high": 32140
               },
               "unit": "USD/year",
               "inputs": [
@@ -16546,20 +17394,29 @@
                 "insurance_usd_per_home_year",
                 "inverter_expected_life_years",
                 "inverter_usd_per_kw",
+                "kcal_per_person_day",
+                "land_per_person_acres_more_meat",
+                "land_peters2016_diet_kcal_basis",
                 "lfp_calendar_life_years",
                 "lfp_round_trip_efficiency_ac",
                 "lfp_usable_dod_fraction",
                 "lfp_usd_per_kwh_retail",
                 "lgd_usd_per_year",
                 "llm_box_watts",
+                "loss_planting_margin_fraction",
+                "loss_postharvest_fraction",
                 "med_stock_cost_usd_per_person_year",
                 "minisplit_heating_cop",
                 "need_age_share_19_64",
                 "nitrile_glove_box_price_usd",
                 "nitrile_glove_boxes_per_person",
                 "node_watts",
+                "plot_n_loss_fraction",
+                "plot_n_uptake_kg_ha_year",
                 "pv_om_usd_per_kwdc_year",
                 "pv_snow_loss_annual_fraction_general",
+                "quarantine_people_per_unit",
+                "quarantine_unit_area_sqft",
                 "remote_work_village_earner_share",
                 "safe_room_usd",
                 "septic_pump_at_fraction",
@@ -16574,11 +17431,16 @@
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
                 "uy_coop_annual_uyu",
+                "uy_rural_contribution_pct",
+                "uy_rural_valor_real_uyu_per_ha",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
                 "uyu_per_ur",
-                "wifi_outdoor_ap_power_w"
+                "vf_wetland_m2_per_person",
+                "wifi_outdoor_ap_power_w",
+                "ww_n_g_per_person_day",
+                "ww_n_removed_fraction"
               ]
             },
             {
@@ -16638,9 +17500,9 @@
               "id": "escrow_held_usd",
               "label": "Founding capital held in escrow",
               "value": {
-                "low": 437500,
-                "value": 613000,
-                "high": 725100
+                "low": 454200,
+                "value": 636400,
+                "high": 752800
               },
               "unit": "USD",
               "inputs": [
@@ -16652,6 +17514,7 @@
                 "floor_m2_storage_per_person",
                 "floor_m2_workshop_per_person",
                 "floor_school_age_fraction",
+                "fx_uyu_per_usd",
                 "heat_wh_per_m2_hdd_passive",
                 "kcal_per_person_day",
                 "land_per_person_acres_more_meat",
@@ -16664,6 +17527,11 @@
                 "quarantine_people_per_unit",
                 "quarantine_unit_area_sqft",
                 "stove_efficiency_epa_certified",
+                "uy_itp_buyer_pct",
+                "uy_land_purchase_notary_pct",
+                "uy_registry_document_fee_uyu",
+                "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "vf_wetland_m2_per_person",
                 "woodlot_cords_per_acre_year",
                 "ww_n_g_per_person_day",
@@ -16696,9 +17564,9 @@
             }
           ],
           "capex": {
-            "low": 9323,
-            "value": 10860,
-            "high": 12640
+            "low": 9488,
+            "value": 10990,
+            "high": 12970
           },
           "opex_year": {
             "low": 1060,
@@ -16737,24 +17605,24 @@
       },
       "totals": {
         "capex": {
-          "low": 10980000,
-          "value": 13590000,
-          "high": 18860000
+          "low": 11000000,
+          "value": 13610000,
+          "high": 18890000
         },
         "opex_year": {
-          "low": 281500,
-          "value": 336400,
-          "high": 568800
+          "low": 282700,
+          "value": 337600,
+          "high": 569900
         },
         "capex_per_person": {
-          "low": 109800,
-          "value": 135900,
-          "high": 188600
+          "low": 110000,
+          "value": 136100,
+          "high": 188900
         },
         "opex_per_person_year": {
-          "low": 2815,
-          "value": 3364,
-          "high": 5688
+          "low": 2827,
+          "value": 3376,
+          "high": 5699
         }
       },
       "drivers": [
@@ -17064,11 +17932,17 @@
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
+        "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
+        "uy_land_purchase_notary_pct",
         "uy_lawyer_fees_uyu",
+        "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_rural_contribution_pct",
+        "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
@@ -17169,13 +18043,8 @@
         },
         {
           "system": "land",
-          "what": "Property tax",
-          "why": "The property tax input is for the United States, not UY."
-        },
-        {
-          "system": "land",
-          "what": "Title insurance and closing costs",
-          "why": "No source we could open gives title insurance rates or closing fees for a rural purchase. The survey is priced."
+          "what": "Title insurance",
+          "why": "No insurer's rate for Uruguayan land was found. The notary's fee, the transfer tax and the registry fee at closing are priced with the land, and so is the survey."
         },
         {
           "system": "legal",
@@ -17277,6 +18146,39 @@
       }
     },
     {
+      "id": "nz-west-coast",
+      "country": "NZ",
+      "gdd5": 2219,
+      "precip_mm": 1943,
+      "solar_kwh_m2_day": 3.6,
+      "solar_worst_month_kwh_m2_day": 1.34,
+      "temp_mean_c": 11.1,
+      "hdd18": 2529,
+      "temp_monthly_c": [
+        14.8,
+        15.1,
+        14,
+        11.9,
+        10.1,
+        8.1,
+        7.1,
+        7.9,
+        9,
+        10,
+        11.6,
+        13.6
+      ],
+      "land_cost_usd_acre": 3900,
+      "regional": {
+        "build_cost_region_factor": {
+          "value": 0.8937,
+          "low": null,
+          "high": null,
+          "unit": "ratio"
+        }
+      }
+    },
+    {
       "id": "us-wv-highlands",
       "country": "US",
       "gdd5": 2508,
@@ -17361,37 +18263,29 @@
       }
     },
     {
-      "id": "nz-west-coast",
-      "country": "NZ",
-      "gdd5": 2219,
-      "precip_mm": 1943,
-      "solar_kwh_m2_day": 3.6,
-      "solar_worst_month_kwh_m2_day": 1.34,
-      "temp_mean_c": 11.1,
-      "hdd18": 2529,
+      "id": "us-ak-lynn-canal",
+      "country": "US",
+      "gdd5": 387,
+      "precip_mm": 3351,
+      "solar_kwh_m2_day": 2.53,
+      "solar_worst_month_kwh_m2_day": 0.2,
+      "temp_mean_c": 0.1,
+      "hdd18": 6538,
       "temp_monthly_c": [
-        14.8,
-        15.1,
-        14,
-        11.9,
+        -7.5,
+        -7.4,
+        -6.3,
+        -1.3,
+        2.5,
+        6.8,
         10.1,
-        8.1,
-        7.1,
-        7.9,
-        9,
-        10,
-        11.6,
-        13.6
+        9.7,
+        6,
+        1,
+        -5.5,
+        -7.1
       ],
-      "land_cost_usd_acre": 3900,
-      "regional": {
-        "build_cost_region_factor": {
-          "value": 0.8937,
-          "low": null,
-          "high": null,
-          "unit": "ratio"
-        }
-      }
+      "land_cost_usd_acre": 3000
     },
     {
       "id": "nz-nelson-tasman",
@@ -17477,31 +18371,6 @@
       "land_cost_usd_acre": 3778.5
     },
     {
-      "id": "us-ak-lynn-canal",
-      "country": "US",
-      "gdd5": 387,
-      "precip_mm": 3351,
-      "solar_kwh_m2_day": 2.53,
-      "solar_worst_month_kwh_m2_day": 0.2,
-      "temp_mean_c": 0.1,
-      "hdd18": 6538,
-      "temp_monthly_c": [
-        -7.5,
-        -7.4,
-        -6.3,
-        -1.3,
-        2.5,
-        6.8,
-        10.1,
-        9.7,
-        6,
-        1,
-        -5.5,
-        -7.1
-      ],
-      "land_cost_usd_acre": null
-    },
-    {
       "id": "au-nsw-new-england",
       "country": "AU",
       "gdd5": 3279,
@@ -17550,6 +18419,31 @@
         -8.4
       ],
       "land_cost_usd_acre": 4858
+    },
+    {
+      "id": "ie-west",
+      "country": "IE",
+      "gdd5": 1729,
+      "precip_mm": 1336,
+      "solar_kwh_m2_day": 2.7,
+      "solar_worst_month_kwh_m2_day": 0.5,
+      "temp_mean_c": 9.7,
+      "hdd18": 3019,
+      "temp_monthly_c": [
+        5.5,
+        5.3,
+        6.2,
+        8.4,
+        11.1,
+        13.6,
+        14.8,
+        14.6,
+        13.2,
+        10.4,
+        7.7,
+        5.9
+      ],
+      "land_cost_usd_acre": 9039
     },
     {
       "id": "us-mi-up",
@@ -17608,31 +18502,6 @@
         -7.5
       ],
       "land_cost_usd_acre": 1593
-    },
-    {
-      "id": "ie-west",
-      "country": "IE",
-      "gdd5": 1729,
-      "precip_mm": 1336,
-      "solar_kwh_m2_day": 2.7,
-      "solar_worst_month_kwh_m2_day": 0.5,
-      "temp_mean_c": 9.7,
-      "hdd18": 3019,
-      "temp_monthly_c": [
-        5.5,
-        5.3,
-        6.2,
-        8.4,
-        11.1,
-        13.6,
-        14.8,
-        14.6,
-        13.2,
-        10.4,
-        7.7,
-        5.9
-      ],
-      "land_cost_usd_acre": 9039
     },
     {
       "id": "cl-los-lagos",
@@ -17926,31 +18795,6 @@
       "land_cost_usd_acre": 6200
     },
     {
-      "id": "br-serra-gaucha",
-      "country": "BR",
-      "gdd5": 4431,
-      "precip_mm": 1667,
-      "solar_kwh_m2_day": 4.52,
-      "solar_worst_month_kwh_m2_day": 2.45,
-      "temp_mean_c": 17.1,
-      "hdd18": 724,
-      "temp_monthly_c": [
-        21.8,
-        21.7,
-        20.3,
-        17.7,
-        14.1,
-        12.5,
-        11.9,
-        13.5,
-        15.1,
-        17.5,
-        18.9,
-        20.9
-      ],
-      "land_cost_usd_acre": 7292.5
-    },
-    {
       "id": "nz-canterbury",
       "country": "NZ",
       "gdd5": 1844,
@@ -17974,6 +18818,31 @@
         14.2
       ],
       "land_cost_usd_acre": 10350
+    },
+    {
+      "id": "br-serra-gaucha",
+      "country": "BR",
+      "gdd5": 4431,
+      "precip_mm": 1667,
+      "solar_kwh_m2_day": 4.52,
+      "solar_worst_month_kwh_m2_day": 2.45,
+      "temp_mean_c": 17.1,
+      "hdd18": 724,
+      "temp_monthly_c": [
+        21.8,
+        21.7,
+        20.3,
+        17.7,
+        14.1,
+        12.5,
+        11.9,
+        13.5,
+        15.1,
+        17.5,
+        18.9,
+        20.9
+      ],
+      "land_cost_usd_acre": 7292.5
     },
     {
       "id": "au-tas-northwest",
@@ -18051,6 +18920,81 @@
       "land_cost_usd_acre": 2245
     },
     {
+      "id": "ca-ns-annapolis",
+      "country": "CA",
+      "gdd5": 1605,
+      "precip_mm": 1168,
+      "solar_kwh_m2_day": 3.49,
+      "solar_worst_month_kwh_m2_day": 1.11,
+      "temp_mean_c": 6.6,
+      "hdd18": 4166,
+      "temp_monthly_c": [
+        -4.9,
+        -4.5,
+        -1.2,
+        3.9,
+        9.1,
+        13.8,
+        17.7,
+        17.6,
+        14.6,
+        9.6,
+        4,
+        -1.2
+      ],
+      "land_cost_usd_acre": 5769.5
+    },
+    {
+      "id": "ca-bc-bulkley",
+      "country": "CA",
+      "gdd5": 647,
+      "precip_mm": 850,
+      "solar_kwh_m2_day": 2.95,
+      "solar_worst_month_kwh_m2_day": 0.48,
+      "temp_mean_c": -0.1,
+      "hdd18": 6625,
+      "temp_monthly_c": [
+        -11.1,
+        -10.6,
+        -6.8,
+        -1.7,
+        5.5,
+        9.9,
+        12.1,
+        11.6,
+        7,
+        0.6,
+        -6.9,
+        -11.9
+      ],
+      "land_cost_usd_acre": 2420
+    },
+    {
+      "id": "ca-bc-vancouver-island",
+      "country": "CA",
+      "gdd5": 1502,
+      "precip_mm": 1074,
+      "solar_kwh_m2_day": 3.26,
+      "solar_worst_month_kwh_m2_day": 0.67,
+      "temp_mean_c": 8,
+      "hdd18": 3640,
+      "temp_monthly_c": [
+        1.7,
+        1.8,
+        3.6,
+        6.4,
+        10.8,
+        13.4,
+        16.2,
+        16.3,
+        12.9,
+        8.1,
+        3.8,
+        1.1
+      ],
+      "land_cost_usd_acre": 25970
+    },
+    {
       "id": "us-or-umpqua",
       "country": "US",
       "gdd5": 2039,
@@ -18076,54 +19020,37 @@
       "land_cost_usd_acre": 4660
     },
     {
-      "id": "ca-bc-vancouver-island",
-      "country": "CA",
-      "gdd5": 1502,
-      "precip_mm": 1074,
-      "solar_kwh_m2_day": 3.26,
-      "solar_worst_month_kwh_m2_day": 0.67,
-      "temp_mean_c": 8,
-      "hdd18": 3640,
+      "id": "us-mn-arrowhead",
+      "country": "US",
+      "gdd5": 1682,
+      "precip_mm": 698,
+      "solar_kwh_m2_day": 3.5,
+      "solar_worst_month_kwh_m2_day": 0.95,
+      "temp_mean_c": 3.7,
+      "hdd18": 5321,
       "temp_monthly_c": [
-        1.7,
-        1.8,
+        -14.7,
+        -13,
+        -4.4,
         3.6,
-        6.4,
-        10.8,
-        13.4,
-        16.2,
-        16.3,
-        12.9,
-        8.1,
-        3.8,
-        1.1
+        10.6,
+        16.5,
+        19.9,
+        18.8,
+        13.9,
+        5.3,
+        -2.5,
+        -10.8
       ],
-      "land_cost_usd_acre": 37000
-    },
-    {
-      "id": "ca-bc-bulkley",
-      "country": "CA",
-      "gdd5": 647,
-      "precip_mm": 850,
-      "solar_kwh_m2_day": 2.95,
-      "solar_worst_month_kwh_m2_day": 0.48,
-      "temp_mean_c": -0.1,
-      "hdd18": 6625,
-      "temp_monthly_c": [
-        -11.1,
-        -10.6,
-        -6.8,
-        -1.7,
-        5.5,
-        9.9,
-        12.1,
-        11.6,
-        7,
-        0.6,
-        -6.9,
-        -11.9
-      ],
-      "land_cost_usd_acre": 3450
+      "land_cost_usd_acre": 5188.5,
+      "regional": {
+        "build_cost_region_factor": {
+          "value": 1.0904,
+          "low": null,
+          "high": null,
+          "unit": "ratio"
+        }
+      }
     },
     {
       "id": "us-or-wallowa",
@@ -18201,54 +19128,29 @@
       "land_cost_usd_acre": 3566
     },
     {
-      "id": "ca-ns-annapolis",
+      "id": "ca-bc-kootenay",
       "country": "CA",
-      "gdd5": 1605,
-      "precip_mm": 1168,
-      "solar_kwh_m2_day": 3.49,
-      "solar_worst_month_kwh_m2_day": 1.11,
-      "temp_mean_c": 6.6,
-      "hdd18": 4166,
+      "gdd5": 1143,
+      "precip_mm": 792,
+      "solar_kwh_m2_day": 3.41,
+      "solar_worst_month_kwh_m2_day": 0.77,
+      "temp_mean_c": 2.4,
+      "hdd18": 5710,
       "temp_monthly_c": [
-        -4.9,
-        -4.5,
-        -1.2,
-        3.9,
-        9.1,
-        13.8,
-        17.7,
-        17.6,
-        14.6,
-        9.6,
-        4,
-        -1.2
+        -9.5,
+        -8.9,
+        -4.6,
+        0.6,
+        8.2,
+        11.9,
+        16.3,
+        15.6,
+        10.3,
+        2.8,
+        -4.7,
+        -10.4
       ],
-      "land_cost_usd_acre": 5769.5
-    },
-    {
-      "id": "pt-centro",
-      "country": "PT",
-      "gdd5": 3550,
-      "precip_mm": 899,
-      "solar_kwh_m2_day": 4.59,
-      "solar_worst_month_kwh_m2_day": 1.81,
-      "temp_mean_c": 14.7,
-      "hdd18": 1819,
-      "temp_monthly_c": [
-        6.3,
-        7.1,
-        9.7,
-        12.5,
-        16.2,
-        21.1,
-        24.6,
-        25,
-        21.6,
-        15.8,
-        9.7,
-        6.6
-      ],
-      "land_cost_usd_acre": null
+      "land_cost_usd_acre": 6490
     },
     {
       "id": "us-co-north-fork",
@@ -18301,64 +19203,6 @@
       "land_cost_usd_acre": 4300
     },
     {
-      "id": "us-mn-arrowhead",
-      "country": "US",
-      "gdd5": 1682,
-      "precip_mm": 698,
-      "solar_kwh_m2_day": 3.5,
-      "solar_worst_month_kwh_m2_day": 0.95,
-      "temp_mean_c": 3.7,
-      "hdd18": 5321,
-      "temp_monthly_c": [
-        -14.7,
-        -13,
-        -4.4,
-        3.6,
-        10.6,
-        16.5,
-        19.9,
-        18.8,
-        13.9,
-        5.3,
-        -2.5,
-        -10.8
-      ],
-      "land_cost_usd_acre": 5188.5,
-      "regional": {
-        "build_cost_region_factor": {
-          "value": 1.0904,
-          "low": null,
-          "high": null,
-          "unit": "ratio"
-        }
-      }
-    },
-    {
-      "id": "ca-bc-kootenay",
-      "country": "CA",
-      "gdd5": 1143,
-      "precip_mm": 792,
-      "solar_kwh_m2_day": 3.41,
-      "solar_worst_month_kwh_m2_day": 0.77,
-      "temp_mean_c": 2.4,
-      "hdd18": 5710,
-      "temp_monthly_c": [
-        -9.5,
-        -8.9,
-        -4.6,
-        0.6,
-        8.2,
-        11.9,
-        16.3,
-        15.6,
-        10.3,
-        2.8,
-        -4.7,
-        -10.4
-      ],
-      "land_cost_usd_acre": 9250
-    },
-    {
       "id": "nz-otago-southland",
       "country": "NZ",
       "gdd5": 1013,
@@ -18406,7 +19250,7 @@
         -13.7,
         -16
       ],
-      "land_cost_usd_acre": null
+      "land_cost_usd_acre": 4356
     },
     {
       "id": "ca-on-north",
@@ -18431,7 +19275,32 @@
         -1.6,
         -9.8
       ],
-      "land_cost_usd_acre": null
+      "land_cost_usd_acre": 2731
+    },
+    {
+      "id": "pt-centro",
+      "country": "PT",
+      "gdd5": 3550,
+      "precip_mm": 899,
+      "solar_kwh_m2_day": 4.59,
+      "solar_worst_month_kwh_m2_day": 1.81,
+      "temp_mean_c": 14.7,
+      "hdd18": 1819,
+      "temp_monthly_c": [
+        6.3,
+        7.1,
+        9.7,
+        12.5,
+        16.2,
+        21.1,
+        24.6,
+        25,
+        21.6,
+        15.8,
+        9.7,
+        6.6
+      ],
+      "land_cost_usd_acre": 19509.5
     },
     {
       "id": "ar-patagonia",
@@ -18456,7 +19325,7 @@
         8.6,
         11.5
       ],
-      "land_cost_usd_acre": null
+      "land_cost_usd_acre": 8094
     },
     {
       "id": "no-trondelag",
@@ -18531,7 +19400,7 @@
         5,
         3.1
       ],
-      "land_cost_usd_acre": null
+      "land_cost_usd_acre": 4533.5
     },
     {
       "id": "at-alps",
@@ -22453,6 +23322,18 @@
       ]
     },
     {
+      "id": "uy_itp_buyer_pct",
+      "value": 1,
+      "low": null,
+      "high": 2,
+      "unit": "percent of valor real",
+      "kind": "estimate",
+      "sources": [
+        "impo2024todgi2023uy",
+        "impo2008ley18407uy"
+      ]
+    },
+    {
       "id": "uy_kerb_gutter_uyu_per_m",
       "value": 5490.48,
       "low": null,
@@ -22464,6 +23345,17 @@
       ]
     },
     {
+      "id": "uy_land_purchase_notary_pct",
+      "value": 3,
+      "low": null,
+      "high": null,
+      "unit": "percent of base value",
+      "kind": "price",
+      "sources": [
+        "aeu2025arancel"
+      ]
+    },
+    {
       "id": "uy_lawyer_fees_uyu",
       "value": null,
       "low": null,
@@ -22471,6 +23363,18 @@
       "unit": "UYU",
       "kind": "estimate",
       "sources": []
+    },
+    {
+      "id": "uy_registry_document_fee_uyu",
+      "value": 2530,
+      "low": 1265,
+      "high": 2530,
+      "unit": "UYU",
+      "kind": "price",
+      "sources": [
+        "dgr2026portal",
+        "inacoop2026pasosformalizar"
+      ]
     },
     {
       "id": "uy_road_bitumen_uyu_per_m2",
@@ -22496,6 +23400,33 @@
       ]
     },
     {
+      "id": "uy_rural_contribution_pct",
+      "value": 1.25,
+      "low": null,
+      "high": null,
+      "unit": "percent of valor real per year",
+      "kind": "spec",
+      "sources": [
+        "impo1986ley15809uy",
+        "impo2001ley17296uy",
+        "impo2025decreto140uy",
+        "impo2024todgi2023uy"
+      ]
+    },
+    {
+      "id": "uy_rural_valor_real_uyu_per_ha",
+      "value": 24513,
+      "low": 12350,
+      "high": 41173,
+      "unit": "UYU/ha",
+      "kind": "measured",
+      "sources": [
+        "dgi2026ieplavallejauy",
+        "impo2024todgi2023uy",
+        "impo2025dec334uy"
+      ]
+    },
+    {
       "id": "uy_street_lighting_uyu_per_m",
       "value": 4135.11,
       "low": 4090.33,
@@ -22505,6 +23436,17 @@
       "sources": [
         "arce2026maldonadola28uy",
         "arce2024saltola29919uy"
+      ]
+    },
+    {
+      "id": "uy_vat_pct",
+      "value": 22,
+      "low": null,
+      "high": null,
+      "unit": "percent",
+      "kind": "spec",
+      "sources": [
+        "impo2024todgi2023uy"
       ]
     },
     {

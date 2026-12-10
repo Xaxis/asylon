@@ -500,6 +500,55 @@ test("United States law is priced only in the United States", () => {
   assert.throws(() => plan(INPUTS, site({ country: "" }), opts()), /country/);
 });
 
+test("Uruguayan land is taxed on its cadastral value, and its closing costs are priced", () => {
+  const uy = plan(INPUTS, site({ id: "uy-test", country: "UY" }), opts());
+  const fx = v("fx_uyu_per_usd");
+  const ha = (qty(uy, "land", "total_acres") * 4046.8564224) / 10000;
+  const cadastral = (ha * v("uy_rural_valor_real_uyu_per_ha")) / fx;
+  near(qty(uy, "land", "cadastral_value_usd"), cadastral, 1e-9, "the land's valor real");
+  // The rural contribution on that value, before and after the homes: they add nothing to it.
+  const tax = (cadastral * v("uy_rural_contribution_pct")) / 100;
+  near(qty(uy, "land", "land_tax_usd_year"), tax, 1e-9, "the contribution on the land");
+  near(sys(uy, "land").opex_year.value, tax, 1e-9, "the land's yearly cost is the contribution");
+  assert.ok(!uy.unpriced.some((u) => u.what === "Property tax"));
+  // Closing: the notary on the greater of price and cadastral value with IVA, the buyer's
+  // transfer tax on the lesser, and the registry's fee.
+  const price = qty(uy, "land", "total_acres") * qty(uy, "land", "price_usd_acre");
+  assert.ok(price > cadastral, "fixture: land bought above its cadastral value");
+  const closing =
+    ((price * v("uy_land_purchase_notary_pct")) / 100) * (1 + v("uy_vat_pct") / 100) +
+    (cadastral * v("uy_itp_buyer_pct")) / 100 +
+    v("uy_registry_document_fee_uyu") / fx;
+  near(qty(uy, "land", "closing_usd"), closing, 1e-9, "closing costs");
+  // They are bought with the land, and the founders' escrow holds them with its price.
+  near(qty(uy, "legal", "escrow_held_usd"), price + closing, 1e-9, "the escrow's Target");
+  const unclosed = plan(
+    withValue(withValue(INPUTS, "uy_land_purchase_notary_pct", 0), "uy_itp_buyer_pct", 0),
+    site({ id: "uy-test", country: "UY" }),
+    opts(),
+  );
+  near(
+    sys(uy, "land").capex.value - sys(unclosed, "land").capex.value,
+    closing - v("uy_registry_document_fee_uyu") / fx,
+    1e-9,
+    "the notary and the transfer tax are in the land's capital cost",
+  );
+  // Title insurance alone stays unpriced there; elsewhere closing costs do too.
+  assert.ok(uy.unpriced.some((u) => u.what === "Title insurance"));
+  assert.ok(!uy.unpriced.some((u) => /closing costs/.test(u.what)));
+  const nz = plan(INPUTS, site({ id: "nz-test", country: "NZ" }), opts());
+  assert.ok(nz.unpriced.some((u) => u.what === "Title insurance and closing costs"));
+  assert.ok(nz.unpriced.some((u) => u.what === "Property tax"));
+  // The United States taxes the land alone on its price until the homes are built.
+  const us = plan(INPUTS, SITE, opts());
+  near(
+    qty(us, "land", "land_tax_usd_year"),
+    (qty(us, "legal", "escrow_held_usd") * v("property_tax_pct_of_value")) / 100,
+    1e-9,
+    "US land tax on its price",
+  );
+});
+
 test("Uruguayan, New Zealand and New South Wales law are priced from their own inputs, lawyers left unpriced", () => {
   const uy = plan(INPUTS, site({ id: "uy-test", country: "UY" }), opts());
   const nz = plan(INPUTS, site({ id: "nz-test", country: "NZ" }), opts());
