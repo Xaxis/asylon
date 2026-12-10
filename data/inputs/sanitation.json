@@ -424,21 +424,25 @@
     "high": null,
     "unit": "UYU/year",
     "kind": "estimate",
-    "note": "Open: what a registered professional charges to answer for a small system each year. The engineers' association's fee scale sets fees by hours and by a share of the works, but its hourly unit is a 2004 value indexed monthly and no current value is published.",
+    "note": "Open: what a registered professional charges to answer for a small system each year. The engineers' association's fee scale sets fees by hours and by a share of the works, but its hourly unit is a 2004 value indexed monthly and no current value is published. The one yearly price found is a whole operation contract: a public school's plant at Atlántida, run under a hydraulic engineer with monthly checks, quarterly tests and two pump-outs, for UYU 312,564 a year with IVA (2025). It does not say what the engineer's part costs, and the plan has members do those checks and prices the tests and tankers on their own, so it is the most it would cost to hand the whole job to a firm, not the professional's fee.",
     "sources": [
-      "aiu2004aranceluy"
+      "aiu2004aranceluy",
+      "anep2024atlantidaptaruy"
     ],
     "date": "2026-12"
   },
   {
-    "id": "liner_usd_per_m2",
-    "value": null,
-    "low": null,
-    "high": null,
-    "unit": "USD/m2",
-    "kind": "estimate",
-    "note": "Open: a geomembrane liner's price in Uruguay. No retailer's listing was found.",
-    "sources": [],
+    "id": "liner_uyu_per_m2",
+    "value": 239.9,
+    "low": 209,
+    "high": 275.6,
+    "unit": "UYU/m2",
+    "kind": "price",
+    "note": "An asphalt waterproofing membrane over the filter's floor and walls, as the state's own reed bed at Melilla was lined in 2025, 'membrana asfáltica en el fondo y terraplenes'. A 40 kg roll covering 10 m2 at Sodimac on 2026-12-10: Megaflex's Nocrack Plus UYU 2,399; low its aluminium-faced roll, UYU 2,090; high Sika's 3.8 mm roll, UYU 2,756. Supply only: the laps where rolls overlap, and the torch and gas that seal them, are not counted. No geomembrane was found for sale in Uruguay with a price; the professional may choose one instead.",
+    "sources": [
+      "sodimac2026membranauy",
+      "dinacia2025totorasuy"
+    ],
     "date": "2026-12"
   },
   {

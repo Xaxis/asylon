@@ -163,6 +163,7 @@ and lists what it cannot price. The totals and their ranges are on the [Village 
 | Siphon chamber | One dose, at the same price a litre | [@sodimac2026tanqueenterrableuy] |
 | Sewer | The water line's length of 110 mm PVC, UYU 1,099 for 3 m | [@sodimac2026tubopvc110uy] |
 | Sand and gravel | The bed's volumes at their dry densities, at UYU 74 and 83 a 25 kg bag | [@sodimac2026arenauy; @sodimac2026pedregullouy; @engtoolbox2026soildensity] |
+| Liner | The bed's floor and walls in asphalt membrane, as the state lined its own reed bed at Melilla in 2025, at UYU 2,399 a 10 m2 roll (2,090 to 2,756) | [@sodimac2026membranauy; @dinacia2025totorasuy] |
 | Design and approvals | Once: what a public technical school paid in 2025 for the design of its sewage system and treatment plant, UYU 65,800 | [@utu2025proyectosanitariouy] |
 | Tankers | Each year: the septage over a 10,000 L load, at UYU 1,830 a load from a 2026 contract for a school in Minas (1,076 to 2,642) | [@anep2026barometricauy; @anep2025barometricauy; @florida2024tarifasuy] |
 | Effluent tests | Each year: four samples, at OSE's UR 15.5 for its residual analysis, nitrogen and fats | [@ose2026tarifasuy] |
@@ -175,9 +176,20 @@ price is for a town; a rural site adds the trip, which Florida's Intendencia cha
 stamp, UYU 270 a filing in 2026 [@ambiente2026saduy; @cjppu2026timbresuy]. Four samples a year is
 an assumption until the ministry sets the frequency.
 
+The liner is an asphalt membrane, not a geomembrane, because the civil aviation agency specified one
+for the floor and banks of its own 160 m2 reed bed, "para evitar la posibilidad de infiltración de
+agua hacia el terreno" [@dinacia2025totorasuy], and no geomembrane was found for sale in Uruguay
+with a price. The rolls, seen on 2026-12-10, are priced for their area alone: the laps where they overlap, and the torch
+that seals them, are not counted [@sodimac2026membranauy]. The professional may choose a
+geomembrane instead.
+
 **Not priced.** The professional's yearly responsibility: the engineers' fee scale counts in an
 hourly unit last published for 2004 and indexed since [@aiu2004aranceluy], and no quote was found.
-The liner: no geomembrane price was found in Uruguay. The pipes and fittings inside the filter and
+The one yearly price found is a whole operation contract: a public school's plant at Atlántida, run
+under a hydraulic engineer with monthly checks, quarterly tests and two pump-outs a year, for
+UYU 312,564 with IVA in 2025 [@anep2024atlantidaptaruy]. It does not separate the engineer's part,
+and the plan has members do the checks and prices the tests and tankers on their own, so it is the
+most it would cost to hand the whole job to a firm, not the professional's fee. The pipes and fittings inside the filter and
 across the plot, and the siphon, follow a layout only the design sets. The store for wet weeks waits
 on the water balance. Hiring a digger, delivery and members' labour are not counted.
 
@@ -257,7 +269,7 @@ are listed as unpriced there.
   professional's case to make in the application plan.
 - The ministry's sampling frequency, its list of which housing groups need an authorisation, and its
   criteria for MEVIR's rural groups, none published.
-- Prices for the liner, the professional's yearly fee, a digger and a tanker's trip to the site.
+- Prices for the professional's yearly fee, a digger, and a tanker's trip out to a rural site.
 - Eucalyptus's uptake, and the site's soils, slopes and water balance, which set the plot and the
   store.
 - Members' hours to build it.

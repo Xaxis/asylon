@@ -1488,16 +1488,27 @@ test("sanitation: a septic system for each household where only that is priced, 
       `design at ${people}`,
     );
 
-  // A price nobody published is listed, not counted; once found, it is priced.
-  assert.equal(INPUTS.liner_usd_per_m2?.value, null, "fixture: no liner price");
-  assert.ok(uy.unpriced.some((u) => u.system === "sanitation" && /liner/i.test(u.what)));
-  const lined = at(withValue(INPUTS, "liner_usd_per_m2", 10));
-  assert.ok(!lined.unpriced.some((u) => /liner/i.test(u.what)));
-  assert.ok(
-    sys(lined, "sanitation").capex.value - sys(uy, "sanitation").capex.value >
-      10 * qty(uy, "sanitation", "wetland_m2"),
-    "the liner covers the floor and more",
+  // The liner covers the bed's floor and its walls, at the membrane's price a square metre.
+  const linerM2 = qty(uy, "sanitation", "liner_m2");
+  assert.ok(linerM2 > qty(uy, "sanitation", "wetland_m2"), "the liner covers the floor and more");
+  assert.ok(!uy.unpriced.some((u) => /liner/i.test(u.what)));
+  near(
+    sys(uy, "sanitation").capex.value -
+      sys(at(withValue(INPUTS, "liner_uyu_per_m2", 0)), "sanitation").capex.value,
+    (linerM2 * v("liner_uyu_per_m2")) / uyu,
+    1e-9,
+    "liner",
   );
+  // A price nobody published is listed, not counted; once found, it is priced.
+  assert.equal(
+    INPUTS.sanitation_professional_uyu_per_year?.value,
+    null,
+    "fixture: no yearly fee for the professional",
+  );
+  assert.ok(uy.unpriced.some((u) => u.system === "sanitation" && /professional/i.test(u.what)));
+  const retained = withValue(INPUTS, "sanitation_professional_uyu_per_year", 1000);
+  assert.ok(!at(retained).unpriced.some((u) => /professional/i.test(u.what)));
+  near(opex(retained) - opex(INPUTS), 1000 / uyu, 1e-9, "the professional's yearly fee");
 
   // Household waste is the same everywhere: the national rate, split into compost and dry waste.
   for (const p of [base, uy])

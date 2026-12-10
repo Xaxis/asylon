@@ -777,6 +777,22 @@
               ]
             },
             {
+              "id": "liner_m2",
+              "label": "Liner over the filter's floor and walls",
+              "value": {
+                "low": 33.4,
+                "value": 36.99,
+                "high": 65.53
+              },
+              "unit": "m2",
+              "inputs": [
+                "vf_freeboard_m",
+                "vf_gravel_depth_m",
+                "vf_sand_depth_m",
+                "vf_wetland_m2_per_person"
+              ]
+            },
+            {
               "id": "filter_sand_t",
               "label": "Sand for the filter",
               "value": {
@@ -937,9 +953,9 @@
             }
           ],
           "capex": {
-            "low": 15570,
-            "value": 15910,
-            "high": 21950
+            "low": 15770,
+            "value": 16120,
+            "high": 22230
           },
           "opex_year": {
             "low": 1491,
@@ -2562,7 +2578,7 @@
       },
       "totals": {
         "capex": {
-          "low": 1385000,
+          "low": 1386000,
           "value": 1658000,
           "high": 2224000
         },
@@ -2572,7 +2588,7 @@
           "high": 74340
         },
         "capex_per_person": {
-          "low": 138500,
+          "low": 138600,
           "value": 165800,
           "high": 222400
         },
@@ -2779,7 +2795,7 @@
         "library_atl_usd",
         "library_medical_shelf_usd",
         "light_shielded_motion_usd",
-        "liner_usd_per_m2",
+        "liner_uyu_per_m2",
         "live_goat_doe_usd",
         "live_goat_kcal_per_year",
         "live_hay_price_usd_per_short_ton",
@@ -2975,12 +2991,7 @@
         {
           "system": "sanitation",
           "what": "The registered professional's yearly responsibility",
-          "why": "No current fee scale or quote for a professional to answer for a small system each year was found."
-        },
-        {
-          "system": "sanitation",
-          "what": "A liner for the planted filter",
-          "why": "No seller's price for a geomembrane in Uruguay was found."
+          "why": "No fee scale or quote for the professional's part alone was found: the one yearly contract found also pays a firm for the checks, tests and pump-outs the plan has members do or prices on its own."
         },
         {
           "system": "sanitation",
@@ -3749,6 +3760,22 @@
               ]
             },
             {
+              "id": "liner_m2",
+              "label": "Liner over the filter's floor and walls",
+              "value": {
+                "low": 80.03,
+                "value": 89.43,
+                "high": 163.3
+              },
+              "unit": "m2",
+              "inputs": [
+                "vf_freeboard_m",
+                "vf_gravel_depth_m",
+                "vf_sand_depth_m",
+                "vf_wetland_m2_per_person"
+              ]
+            },
+            {
               "id": "filter_sand_t",
               "label": "Sand for the filter",
               "value": {
@@ -3909,9 +3936,9 @@
             }
           ],
           "capex": {
-            "low": 38760,
-            "value": 39780,
-            "high": 55860
+            "low": 39240,
+            "value": 40300,
+            "high": 56570
           },
           "opex_year": {
             "low": 1500,
@@ -5582,7 +5609,7 @@
       "totals": {
         "capex": {
           "low": 3282000,
-          "value": 4064000,
+          "value": 4065000,
           "high": 5654000
         },
         "opex_year": {
@@ -5798,7 +5825,7 @@
         "library_atl_usd",
         "library_medical_shelf_usd",
         "light_shielded_motion_usd",
-        "liner_usd_per_m2",
+        "liner_uyu_per_m2",
         "live_goat_doe_usd",
         "live_goat_kcal_per_year",
         "live_hay_price_usd_per_short_ton",
@@ -5994,12 +6021,7 @@
         {
           "system": "sanitation",
           "what": "The registered professional's yearly responsibility",
-          "why": "No current fee scale or quote for a professional to answer for a small system each year was found."
-        },
-        {
-          "system": "sanitation",
-          "what": "A liner for the planted filter",
-          "why": "No seller's price for a geomembrane in Uruguay was found."
+          "why": "No fee scale or quote for the professional's part alone was found: the one yearly contract found also pays a firm for the checks, tests and pump-outs the plan has members do or prices on its own."
         },
         {
           "system": "sanitation",
@@ -6781,6 +6803,22 @@
               ]
             },
             {
+              "id": "liner_m2",
+              "label": "Liner over the filter's floor and walls",
+              "value": {
+                "low": 225.3,
+                "value": 253.7,
+                "high": 477.9
+              },
+              "unit": "m2",
+              "inputs": [
+                "vf_freeboard_m",
+                "vf_gravel_depth_m",
+                "vf_sand_depth_m",
+                "vf_wetland_m2_per_person"
+              ]
+            },
+            {
               "id": "filter_sand_t",
               "label": "Sand for the filter",
               "value": {
@@ -6941,9 +6979,9 @@
             }
           ],
           "capex": {
-            "low": 127000,
-            "value": 130400,
-            "high": 184700
+            "low": 128400,
+            "value": 131900,
+            "high": 186700
           },
           "opex_year": {
             "low": 1530,
@@ -8796,7 +8834,7 @@
         "library_atl_usd",
         "library_medical_shelf_usd",
         "light_shielded_motion_usd",
-        "liner_usd_per_m2",
+        "liner_uyu_per_m2",
         "live_goat_doe_usd",
         "live_goat_kcal_per_year",
         "live_hay_price_usd_per_short_ton",
@@ -8992,12 +9030,7 @@
         {
           "system": "sanitation",
           "what": "The registered professional's yearly responsibility",
-          "why": "No current fee scale or quote for a professional to answer for a small system each year was found."
-        },
-        {
-          "system": "sanitation",
-          "what": "A liner for the planted filter",
-          "why": "No seller's price for a geomembrane in Uruguay was found."
+          "why": "No fee scale or quote for the professional's part alone was found: the one yearly contract found also pays a firm for the checks, tests and pump-outs the plan has members do or prices on its own."
         },
         {
           "system": "sanitation",
@@ -9771,6 +9804,22 @@
               ]
             },
             {
+              "id": "liner_m2",
+              "label": "Liner over the filter's floor and walls",
+              "value": {
+                "low": 33.4,
+                "value": 36.99,
+                "high": 65.53
+              },
+              "unit": "m2",
+              "inputs": [
+                "vf_freeboard_m",
+                "vf_gravel_depth_m",
+                "vf_sand_depth_m",
+                "vf_wetland_m2_per_person"
+              ]
+            },
+            {
               "id": "filter_sand_t",
               "label": "Sand for the filter",
               "value": {
@@ -9931,9 +9980,9 @@
             }
           ],
           "capex": {
-            "low": 15570,
-            "value": 15910,
-            "high": 21950
+            "low": 15770,
+            "value": 16120,
+            "high": 22230
           },
           "opex_year": {
             "low": 1491,
@@ -11565,7 +11614,7 @@
       },
       "totals": {
         "capex": {
-          "low": 1449000,
+          "low": 1450000,
           "value": 1723000,
           "high": 2289000
         },
@@ -11575,7 +11624,7 @@
           "high": 74440
         },
         "capex_per_person": {
-          "low": 144900,
+          "low": 145000,
           "value": 172300,
           "high": 228900
         },
@@ -11783,7 +11832,7 @@
         "library_atl_usd",
         "library_medical_shelf_usd",
         "light_shielded_motion_usd",
-        "liner_usd_per_m2",
+        "liner_uyu_per_m2",
         "live_goat_doe_usd",
         "live_goat_kcal_per_year",
         "live_hay_price_usd_per_short_ton",
@@ -11979,12 +12028,7 @@
         {
           "system": "sanitation",
           "what": "The registered professional's yearly responsibility",
-          "why": "No current fee scale or quote for a professional to answer for a small system each year was found."
-        },
-        {
-          "system": "sanitation",
-          "what": "A liner for the planted filter",
-          "why": "No seller's price for a geomembrane in Uruguay was found."
+          "why": "No fee scale or quote for the professional's part alone was found: the one yearly contract found also pays a firm for the checks, tests and pump-outs the plan has members do or prices on its own."
         },
         {
           "system": "sanitation",
@@ -12767,6 +12811,22 @@
               ]
             },
             {
+              "id": "liner_m2",
+              "label": "Liner over the filter's floor and walls",
+              "value": {
+                "low": 80.03,
+                "value": 89.43,
+                "high": 163.3
+              },
+              "unit": "m2",
+              "inputs": [
+                "vf_freeboard_m",
+                "vf_gravel_depth_m",
+                "vf_sand_depth_m",
+                "vf_wetland_m2_per_person"
+              ]
+            },
+            {
               "id": "filter_sand_t",
               "label": "Sand for the filter",
               "value": {
@@ -12927,9 +12987,9 @@
             }
           ],
           "capex": {
-            "low": 38760,
-            "value": 39780,
-            "high": 55860
+            "low": 39240,
+            "value": 40300,
+            "high": 56570
           },
           "opex_year": {
             "low": 1500,
@@ -14603,7 +14663,7 @@
       "totals": {
         "capex": {
           "low": 3461000,
-          "value": 4246000,
+          "value": 4247000,
           "high": 5836000
         },
         "opex_year": {
@@ -14613,7 +14673,7 @@
         },
         "capex_per_person": {
           "low": 115400,
-          "value": 141500,
+          "value": 141600,
           "high": 194500
         },
         "opex_per_person_year": {
@@ -14820,7 +14880,7 @@
         "library_atl_usd",
         "library_medical_shelf_usd",
         "light_shielded_motion_usd",
-        "liner_usd_per_m2",
+        "liner_uyu_per_m2",
         "live_goat_doe_usd",
         "live_goat_kcal_per_year",
         "live_hay_price_usd_per_short_ton",
@@ -15016,12 +15076,7 @@
         {
           "system": "sanitation",
           "what": "The registered professional's yearly responsibility",
-          "why": "No current fee scale or quote for a professional to answer for a small system each year was found."
-        },
-        {
-          "system": "sanitation",
-          "what": "A liner for the planted filter",
-          "why": "No seller's price for a geomembrane in Uruguay was found."
+          "why": "No fee scale or quote for the professional's part alone was found: the one yearly contract found also pays a firm for the checks, tests and pump-outs the plan has members do or prices on its own."
         },
         {
           "system": "sanitation",
@@ -15802,6 +15857,22 @@
               ]
             },
             {
+              "id": "liner_m2",
+              "label": "Liner over the filter's floor and walls",
+              "value": {
+                "low": 225.3,
+                "value": 253.7,
+                "high": 477.9
+              },
+              "unit": "m2",
+              "inputs": [
+                "vf_freeboard_m",
+                "vf_gravel_depth_m",
+                "vf_sand_depth_m",
+                "vf_wetland_m2_per_person"
+              ]
+            },
+            {
               "id": "filter_sand_t",
               "label": "Sand for the filter",
               "value": {
@@ -15962,9 +16033,9 @@
             }
           ],
           "capex": {
-            "low": 127000,
-            "value": 130400,
-            "high": 184700
+            "low": 128400,
+            "value": 131900,
+            "high": 186700
           },
           "opex_year": {
             "low": 1530,
@@ -17823,7 +17894,7 @@
         "library_atl_usd",
         "library_medical_shelf_usd",
         "light_shielded_motion_usd",
-        "liner_usd_per_m2",
+        "liner_uyu_per_m2",
         "live_goat_doe_usd",
         "live_goat_kcal_per_year",
         "live_hay_price_usd_per_short_ton",
@@ -18019,12 +18090,7 @@
         {
           "system": "sanitation",
           "what": "The registered professional's yearly responsibility",
-          "why": "No current fee scale or quote for a professional to answer for a small system each year was found."
-        },
-        {
-          "system": "sanitation",
-          "what": "A liner for the planted filter",
-          "why": "No seller's price for a geomembrane in Uruguay was found."
+          "why": "No fee scale or quote for the professional's part alone was found: the one yearly contract found also pays a firm for the checks, tests and pump-outs the plan has members do or prices on its own."
         },
         {
           "system": "sanitation",
@@ -21773,13 +21839,16 @@
       ]
     },
     {
-      "id": "liner_usd_per_m2",
-      "value": null,
-      "low": null,
-      "high": null,
-      "unit": "USD/m2",
-      "kind": "estimate",
-      "sources": []
+      "id": "liner_uyu_per_m2",
+      "value": 239.9,
+      "low": 209,
+      "high": 275.6,
+      "unit": "UYU/m2",
+      "kind": "price",
+      "sources": [
+        "sodimac2026membranauy",
+        "dinacia2025totorasuy"
+      ]
     },
     {
       "id": "live_goat_doe_usd",
@@ -22777,7 +22846,8 @@
       "unit": "UYU/year",
       "kind": "estimate",
       "sources": [
-        "aiu2004aranceluy"
+        "aiu2004aranceluy",
+        "anep2024atlantidaptaruy"
       ]
     },
     {

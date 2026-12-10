@@ -51,6 +51,7 @@ export const INPUT_LABELS: Record<string, string> = {
   uy_rural_valor_real_uyu_per_ha: "Cadastral value of rural land per hectare",
   uy_land_purchase_notary_pct: "Notary's fee on buying the land",
   uy_itp_buyer_pct: "Transfer tax on buying the land",
+  liner_uyu_per_m2: "Liner for the planted filter",
   insurance_usd_per_home_year: "Home insurance",
   legal_attorney_usd_per_hour: "Lawyer's hourly rate",
   legal_formation_attorney_hours: "Lawyer's hours to form the entities",

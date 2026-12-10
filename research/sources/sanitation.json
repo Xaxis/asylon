@@ -346,5 +346,41 @@
     "type": "report",
     "accessed": "2026-12-02",
     "note": "Adopted 21/10/2004 and still linked from the association's documents page. Its hourly unit, 'FHo = $ 1.250,00 Valor correspondiente a Setiembre 2004', is indexed monthly, 30 percent to the dollar and 70 percent to consumer prices; no current value is published. Design and supervision are 8 percent of the project's cost up to 600 units, falling by bracket; design alone is 0.65 of that."
+  },
+  {
+    "key": "sodimac2026membranauy",
+    "title": "Membrana asfáltica: search results and product pages",
+    "authors": "Sodimac Uruguay",
+    "publisher": "sodimac.com.uy",
+    "date": "2026-12-10",
+    "url": "https://www.sodimac.com.uy/sodimac-uy/search?Ntt=membrana%20asfaltica",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-10",
+    "note": "Retail rolls of asphalt waterproofing membrane, seen 2026-12-10, supply only; the pages do not say whether IVA is included. Megaflex 'con recubrimiento de aluminio 40 kg' (product 3297950): UYU 2,090, 'rendimiento de 10 m2 por rollo'. Megaflex 'Nocrack Plus 40 kg' (3260011): UYU 2,399, 'rendimiento de 10 m2 por rollo', 1 m by 10 m. Sika 'con aluminio 40kg 10m2 AP-NC' (2154919): UYU 2,756, 1 m by 10 m, 3.8 mm thick. A search for 'geomembrana' found no geomembrane."
+  },
+  {
+    "key": "dinacia2025totorasuy",
+    "title": "Memoria técnica: Obras en 'Jardín de Totoras', Instituto de Adiestramiento Aeronáutico (Melilla) 2025 (Concurso de Precios 40/2025)",
+    "authors": "DINACIA, División Arquitectura",
+    "publisher": "Agencia Reguladora de Compras Estatales",
+    "date": "2025-06-12",
+    "url": "https://www.comprasestatales.gub.uy/Pliegos/pliego_1260882.pdf",
+    "doi": null,
+    "type": "report",
+    "accessed": "2026-12-10",
+    "note": "The civil aviation agency's own reed bed, a 'Sistema Natural para Depuración de Aguas' fed from a septic tank, 32 m by 5 m (160 m2), rebuilt in 2025: 'Colocación de membrana asfáltica en el fondo y terraplenes para evitar la posibilidad de infiltración de agua hacia el terreno durante el proceso de depuración. Metraje 238m2', laid on 5 cm of compacted tosca. The whole job was awarded at UYU 792,760 before tax (Resolución 383/2025, 19/08/2025, https://www.comprasestatales.gub.uy/consultas/detalle/id/1260882); the winning bid's price per item is not published."
+  },
+  {
+    "key": "anep2024atlantidaptaruy",
+    "title": "Licitación Abreviada 39/2024: Mantenimiento de la Planta de tratamiento de efluentes, Complejo Educativo de Atlántida, 2025-2026",
+    "authors": "ANEP, Consejo Directivo Central",
+    "publisher": "Agencia Reguladora de Compras Estatales",
+    "date": "2025-01-02",
+    "url": "https://www.comprasestatales.gub.uy/consultas/detalle/id/1185821",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-10",
+    "note": "Awarded by Resolución 389/2025 of 02/01/2025: 'Cantidad: 12,00 UNIDAD Precio unitario sin impuestos: $ 21.350,00 Monto total con impuestos: $ 312.564,00'. The tender (Pliego Particular LA 39-24, in the call's zip) asks for a price 'cotizado por monto fijo anual' plus 22 percent IVA, runs to 31 December 2025 with one automatic year's renewal, and names the firm's 'Representante Técnico', a hydraulic civil engineer. Its schedule: monthly checks of the pumps and the chlorine dosing (about 225 L of sodium hypochlorite a month), a quarterly 'Análisis completo de aguas residuales (DBO5, sólidos, PH y bacteriológico)' of the final effluent, and a partial emptying of the septic tank by a 10 m3 tanker twice a year."
   }
 ]

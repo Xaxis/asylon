@@ -135,8 +135,9 @@ least 6 hours apart. Sand and gravel are priced by the 25 kg bag, `sand_uyu_per_
 `gravel_uyu_per_t` UYU 3,320 (2,840 to 5,160) [@sodimac2026arenauy; @sodimac2026pedregullouy], at
 dry densities of 1.555 and 1.68 t a m3 [@engtoolbox2026soildensity]; a truckload is likely cheaper,
 washed and graded filter sand dearer. `pipe_pvc_110_uyu_per_m` is UYU 366 a metre of 110 mm PVC
-made in Uruguay [@sodimac2026tubopvc110uy]. `liner_usd_per_m2` is null: no geomembrane price was
-found.
+made in Uruguay [@sodimac2026tubopvc110uy]. `liner_uyu_per_m2` is UYU 239.90 a m2 (209 to 275.60)
+for a 40 kg asphalt membrane roll covering 10 m2 [@sodimac2026membranauy], the liner the state used
+for its own reed bed at Melilla [@dinacia2025totorasuy]; no geomembrane price was found.
 
 **The plot.** `ww_n_g_per_person_day` is 11.2 g (6 to 17) [@epa2002owts];
 `ww_n_removed_fraction` 0.30 (0.18 to 0.40) [@hoffmann2011wetlands; @epa2002owts;
@@ -159,7 +160,9 @@ farmhouse bed [@dotro2017wetlands].
 2025 for the design of its sewage system and treatment plant [@utu2025proyectosanitariouy]; the
 ministry charges no fee, only a UYU 270 professional stamp a filing [@ambiente2026saduy;
 @cjppu2026timbresuy]. `sanitation_professional_uyu_per_year` is null: the engineers' fee scale's
-hourly unit has no published current value [@aiu2004aranceluy].
+hourly unit has no published current value [@aiu2004aranceluy], and the one yearly contract found,
+UYU 312,564 with IVA for a firm to run a school's plant at Atlántida under its engineer, also pays
+for the checks, tests and pump-outs the plan counts elsewhere [@anep2024atlantidaptaruy].
 
 **Household waste.** `waste_kg_per_person_day` is 1.0 kg, `waste_organic_fraction` 0.45 and
 `waste_dry_fraction` 0.38, from Uruguay's national waste plan [@mambiente2024pngruy].

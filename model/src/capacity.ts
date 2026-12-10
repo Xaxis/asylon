@@ -657,12 +657,12 @@ function sanitationPart(
   const yearlyProUyu = priced(
     "sanitation_professional_uyu_per_year",
     "The registered professional's yearly responsibility",
-    "No current fee scale or quote for a professional to answer for a small system each year was found.",
+    "No fee scale or quote for the professional's part alone was found: the one yearly contract found also pays a firm for the checks, tests and pump-outs the plan has members do or prices on its own.",
   );
-  const linerUsd = priced(
-    "liner_usd_per_m2",
+  const linerUyu = priced(
+    "liner_uyu_per_m2",
     "A liner for the planted filter",
-    "No seller's price for a geomembrane in Uruguay was found.",
+    "No seller's price for a liner in Uruguay was found.",
   );
   v.unpriced.push(
     {
@@ -678,8 +678,8 @@ function sanitationPart(
   );
   const capex =
     (v.households * tankL + doseL) * tankUsdPerL +
-    linerM2 * linerUsd +
-    (v.sewerM * get("pipe_pvc_110_uyu_per_m") +
+    (linerM2 * linerUyu +
+      v.sewerM * get("pipe_pvc_110_uyu_per_m") +
       sandT * get("sand_uyu_per_t") +
       gravelT * get("gravel_uyu_per_t") +
       designUyu) /
@@ -691,6 +691,7 @@ function sanitationPart(
       q("septic_tank_l", "Each home's septic tank", "L", tankL),
       q("sewer_m", "Small sewer for the settled water", "m", v.sewerM),
       q("wetland_m2", "Planted sand filter (vertical-flow wetland)", "m2", wetlandM2),
+      q("liner_m2", "Liner over the filter's floor and walls", "m2", linerM2),
       q("filter_sand_t", "Sand for the filter", "t", sandT),
       q("filter_gravel_t", "Gravel for the filter", "t", gravelT),
       q("dose_l", "Siphon chamber, one dose", "L", doseL),
