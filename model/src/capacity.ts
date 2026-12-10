@@ -950,10 +950,22 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       : wellYieldM3h === null || wellYieldM3h <= 0
         ? 1
         : Math.max(1, Math.ceil(yieldNeededM3h / wellYieldM3h));
+  // In Uruguay at Lavalleja's own tender, with IVA: the metres drilled, PVC casing, and what each
+  // well needs besides (the rig, the sanitary seal, slab, cap and house, and its registration).
+  const uyWellUsd = (depthM: number, cased: number) =>
+    ((depthM * get("uy_well_drill_uyu_per_m") +
+      cased * get("uy_well_casing_pvc_uyu_per_m") +
+      get("uy_well_per_well_uyu")) *
+      (1 + get("uy_vat_pct") / 100)) /
+    get("fx_uyu_per_usd");
   const wellUsd =
     wells *
-    ((wellDepthM === null ? 0 : wellDepthM * get("well_drilled_usd_per_m")) +
-      (casingM === null ? 0 : casingM * FT_PER_M * get("well_casing_steel_usd_per_ft")));
+    (lawOf(c) === "UY"
+      ? wellDepthM === null
+        ? 0
+        : uyWellUsd(wellDepthM, casingM ?? 0)
+      : (wellDepthM === null ? 0 : wellDepthM * get("well_drilled_usd_per_m")) +
+        (casingM === null ? 0 : casingM * FT_PER_M * get("well_casing_steel_usd_per_ft")));
   // The water line: a branch to each home as long as the spacing between homes, which is a home's
   // width (a square of its private floor) plus the inner fire zone kept lean around each. The
   // contracted price includes the trench; members laying their own pay for the pipe.
@@ -1088,6 +1100,13 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       system: "water",
       what: "The well's casing",
       why: "This region has no measured casing lengths, and how much of a well is cased depends on its rock.",
+    });
+  // Uruguay's casing is the construction rule's least, which is certain; any more is not.
+  else if (o.water_source === "well" && lawOf(c) === "UY")
+    unpriced.push({
+      system: "water",
+      what: "Any casing deeper than the construction rule's least",
+      why: "The rule casts the seal at least that far down, to where the casing meets sound rock, and the plan prices that least; where sound rock lies deeper the casing does too, which only the driller's log will show.",
     });
   if (o.water_source === "rain")
     unpriced.push({

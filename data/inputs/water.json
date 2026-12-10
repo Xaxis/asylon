@@ -1123,12 +1123,66 @@
     "high": 190,
     "unit": "ft",
     "kind": "measured",
-    "note": "Total depth of wells in Lavalleja department in Dinagua's public records, read 2026-12-01: the 181 wells registered with a use permit (permits starting 2015 to 2026) and 178 more declared to its inventory of works, leaving out 8 declared wells that repeat a registered one at the same place and depth. Of the 359, the median depth is 45 m (148 ft); low and high are the quartiles, 31 and 58 m (102 and 190 ft). The 61 wells declared for domestic use have a median of 40 m (131 ft). Most are drilled in fissured rock, and many serve farms, bottlers and small towns rather than a household. The plan uses it for the Lavalleja hills unless the parcel's own depth is given. Uruguay's construction rule requires a registered driller and, in a partly cased well, a cement seal at least 10 m deep; casing lengths are not in the records, so the casing stays unpriced.",
+    "note": "Total depth of wells in Lavalleja department in Dinagua's public records, read 2026-12-01: the 181 wells registered with a use permit (permits starting 2015 to 2026) and 178 more declared to its inventory of works, leaving out 8 declared wells that repeat a registered one at the same place and depth. Of the 359, the median depth is 45 m (148 ft); low and high are the quartiles, 31 and 58 m (102 and 190 ft). The 61 wells declared for domestic use have a median of 40 m (131 ft). Most are drilled in fissured rock, and many serve farms, bottlers and small towns rather than a household. The plan uses it for the Lavalleja hills unless the parcel's own depth is given. Uruguay's construction rule requires a registered driller and, in a partly cased well, a cement seal at least 10 m deep; casing lengths are not in the records, so the plan prices the least that rule allows (`well_casing_ft_uy_sierras`) and lists any more as unpriced.",
     "sources": [
       "dinagua2026pozosgs",
       "impo2004dec86pozosuy"
     ],
     "date": "2026-12"
+  },
+  {
+    "id": "well_casing_ft_uy_sierras",
+    "value": 32.81,
+    "low": 32.81,
+    "high": 32.81,
+    "unit": "ft",
+    "kind": "spec",
+    "note": "The least casing Uruguay's rule allows in a rock well, 10 m (32.81 ft). It cements a partly cased well 'hasta el encaje del tubo de revestimiento con la roca sana, alcanzando como mínimo una longitud de 10 (diez) metros desde la superficie del terreno', so the casing reaches at least 10 m, and Lavalleja's 2025 tender for 15 rural wells prices each with one 'Sello sanitario (10 metros)'. It is a floor, not a typical length: where sound rock lies deeper the casing does too, which only the driller's log will show, so the plan lists any deeper casing as unpriced. Dinagua's records hold no casing lengths.",
+    "sources": [
+      "impo2004dec86pozosuy",
+      "idl2025pozosuy",
+      "dinagua2026pozosgs"
+    ],
+    "date": "2025-02"
+  },
+  {
+    "id": "uy_well_drill_uyu_per_m",
+    "value": 4400,
+    "low": 4400,
+    "high": 4400,
+    "unit": "UYU/m",
+    "kind": "price",
+    "note": "Drilling a well in crystalline rock, 6 or 8 inches, before IVA: Lavalleja's award of February 2025 for up to 15 rural wells, 'Perforado ... cristalino metro 4.400 + IVA'.",
+    "sources": [
+      "idl2025pozosuy"
+    ],
+    "date": "2025-02"
+  },
+  {
+    "id": "uy_well_casing_pvc_uyu_per_m",
+    "value": 1980,
+    "low": 1980,
+    "high": 1980,
+    "unit": "UYU/m",
+    "kind": "price",
+    "note": "6 inch PVC casing, before IVA, in the same award: 'Tubería de 6\" // PVC metro 1.980 + IVA'.",
+    "sources": [
+      "idl2025pozosuy"
+    ],
+    "date": "2025-02"
+  },
+  {
+    "id": "uy_well_per_well_uyu",
+    "value": 64680,
+    "low": 64680,
+    "high": 64680,
+    "unit": "UYU/well",
+    "kind": "price",
+    "note": "What each well costs beyond its metres, before IVA, in the same award: setting up the rig 26,400 (the award lists it by the metre, read here as once a well, since at 26,400 a metre it alone would pass the whole award of UYU 5,075,560), the 10 m sanitary seal 8,800, the sanitary slab 2,200, a cap with a piezometer port 880, a protective well house 8,800, and registration with the water authority 17,600.",
+    "sources": [
+      "idl2025pozosuy"
+    ],
+    "date": "2025-02"
   },
   {
     "id": "well_casing_ft",

@@ -13,7 +13,7 @@ legal advice.
 | Piece | Result |
 | --- | --- |
 | Well depth | measured: `well_depth_ft_uy_sierras` 148 ft (102 to 190), from 359 wells in Dinagua's public records |
-| Well casing | not measured: the construction rule sets a cement seal of at least 10 m, but no record gives casing lengths, so the casing stays unpriced |
+| Well casing | the rule's least: `well_casing_ft_uy_sierras` 10 m, since the construction rule casts a cement seal at least 10 m deep to where the casing meets sound rock; no record gives casing lengths, so any deeper casing is listed as unpriced |
 | Building price | measured: `build_cost_region_factor_uy_sierras` 1.0289, from the housing ministry's turnkey contract for 30 homes in Minas |
 | Woodlot growth | measured: `woodlot_cords_per_acre_year_uy_sierras` 2.16 (1.51 to 3.22), planted eucalyptus regrowing after cutting in the southeast |
 | Septic site area | no rule found: no Uruguayan or Lavalleja rule sets a least area of ground for an onsite system, so both septic inputs stay absent |
@@ -43,7 +43,9 @@ production test of at least 12 hours (24 for a public supply), chlorine disinfec
 partly cased well, a cement seal from the surface "hasta el encaje del tubo de revestimiento con la
 roca sana, alcanzando como mínimo una longitud de 10 (diez) metros" [@impo2004dec86pozosuy]. That
 sets the least casing a rock well can have, not a typical length, and the records hold no casing
-lengths. So `well_casing_ft_uy_sierras` is left out and the plan lists the casing as unpriced.
+lengths. Lavalleja's own 2025 tender for 15 rural wells prices each with one "Sello sanitario (10
+metros)" [@idl2025pozosuy]. So `well_casing_ft_uy_sierras` is that least, 10 m, which every well
+must have, and the plan lists any casing deeper than that as unpriced.
 The national layer of all works, which might carry more detail, failed for Lavalleja with a numeric
 error on Dinagua's server.
 
@@ -436,7 +438,7 @@ Uruguay.
 ## What is still a stand-in
 
 - **The well's casing.** The rule sets a least seal, not a length, and the records hold no casing
-  lengths; the plan leaves the casing unpriced.
+  lengths; the plan prices the least, 10 m, and lists any deeper casing as unpriced.
 - **Septic ground.** No least area for an onsite system, so the plan leaves it unpriced; suburban
   land's 2,000 m2 a home would be a larger need if the homes are built there.
 - **Every other price.** The plan is still priced in United States dollars at United States prices

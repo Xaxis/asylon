@@ -183,12 +183,17 @@ freeze where they are not buried below the frost line. Drilling costs 25 to 65 U
 [@oldani2025driller], and steel casing 33 to 130 [@maday2023bobvila]. Lavalleja's own 2025 tender
 for up to 15 rural wells paid 4,400 pesos a metre, plus IVA, to drill in crystalline rock, about 33
 USD a foot at the exchange rate the model uses and so inside that range, and 1,980 pesos a metre for
-6 inch PVC casing [@idl2025pozosuy; @bcu2026cotizaciones]. A well's depth belongs to its parcel, but
+6 inch PVC casing [@idl2025pozosuy; @bcu2026cotizaciones]. In Uruguay the model prices wells at
+that tender, with IVA, and adds what each well needs besides its metres: setting up the rig, the
+sanitary seal, slab, cap and well house, and registration with the water authority
+[@idl2025pozosuy; @impo2024todgi2023uy]. A well's depth belongs to its parcel, but
 public records show what is typical, and the model prices that well for the region until the
 calculator is given the parcel's own depth; a region without such records leaves it unpriced. In
 Lavalleja that is DINAGUA's median of 45 m. No record there gives the length of casing, and wells in
-fractured rock "se entuban parcialmente" (are only partly cased) [@mgap2012manualaguauy], so the
-casing stays unpriced there until a driller's quote for the parcel gives its length. In the Missouri
+fractured rock "se entuban parcialmente" (are only partly cased) [@mgap2012manualaguauy]. The
+construction rule casts a cement seal at least 10 m down to where the casing meets sound rock
+[@impo2004dec86pozosuy], so the model prices those 10 m and lists any deeper casing as unpriced
+until a driller's log for the parcel gives its length. In the Missouri
 Ozarks, a backup, domestic wells drilled since 2010 in Ozark and Douglas counties have a median depth
 of 370 ft, half of them between 306 and 440, with about 84 ft of steel casing
 [@mdnr2026waterwells]. Water there stands a median 160 ft below the ground, so the hand pump, priced

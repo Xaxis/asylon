@@ -9,13 +9,12 @@
     "chosen_by": "choice.primary",
     "measured": [
       "well_depth_ft",
+      "well_casing_ft",
       "well_yield_m3_h",
       "build_cost_region_factor",
       "woodlot_cords_per_acre_year"
     ],
-    "standing_in": [
-      "well_casing_ft"
-    ]
+    "standing_in": []
   },
   "notes": [
     "Each range is the central value with the inputs' one-at-a-time swings to their low and high combined by root-sum-square, assuming the inputs vary independently.",
@@ -699,6 +698,19 @@
               ]
             },
             {
+              "id": "well_casing_m",
+              "label": "Well casing",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "m",
+              "inputs": [
+                "well_casing_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -711,9 +723,9 @@
             }
           ],
           "capex": {
-            "low": 51060,
-            "value": 73220,
-            "high": 98900
+            "low": 53100,
+            "value": 75040,
+            "high": 100500
           },
           "opex_year": {
             "low": 1291,
@@ -2578,9 +2590,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1386000,
-          "value": 1658000,
-          "high": 2224000
+          "low": 1387000,
+          "value": 1660000,
+          "high": 2226000
         },
         "opex_year": {
           "low": 41250,
@@ -2588,9 +2600,9 @@
           "high": 74340
         },
         "capex_per_person": {
-          "low": 138600,
-          "value": 165800,
-          "high": 222400
+          "low": 138700,
+          "value": 166000,
+          "high": 222600
         },
         "opex_per_person_year": {
           "low": 4125,
@@ -2918,6 +2930,9 @@
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
+        "uy_well_casing_pvc_uyu_per_m",
+        "uy_well_drill_uyu_per_m",
+        "uy_well_per_well_uyu",
         "uyu_per_ur",
         "vf_check_hours_per_month",
         "vf_doses_per_day",
@@ -2938,7 +2953,6 @@
         "water_storage_days_autonomy",
         "well_casing_ft",
         "well_depth_ft",
-        "well_drilled_usd_per_m",
         "well_pumping_hours_per_day",
         "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
@@ -2975,8 +2989,8 @@
         },
         {
           "system": "water",
-          "what": "The well's casing",
-          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
+          "what": "Any casing deeper than the construction rule's least",
+          "why": "The rule casts the seal at least that far down, to where the casing meets sound rock, and the plan prices that least; where sound rock lies deeper the casing does too, which only the driller's log will show."
         },
         {
           "system": "water",
@@ -3679,6 +3693,19 @@
               ]
             },
             {
+              "id": "well_casing_m",
+              "label": "Well casing",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "m",
+              "inputs": [
+                "well_casing_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -3694,9 +3721,9 @@
             }
           ],
           "capex": {
-            "low": 99700,
-            "value": 158700,
-            "high": 221200
+            "low": 101600,
+            "value": 160600,
+            "high": 223000
           },
           "opex_year": {
             "low": 1291,
@@ -5608,9 +5635,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3282000,
-          "value": 4065000,
-          "high": 5654000
+          "low": 3284000,
+          "value": 4067000,
+          "high": 5656000
         },
         "opex_year": {
           "low": 91700,
@@ -5618,8 +5645,8 @@
           "high": 178600
         },
         "capex_per_person": {
-          "low": 109400,
-          "value": 135500,
+          "low": 109500,
+          "value": 135600,
           "high": 188500
         },
         "opex_per_person_year": {
@@ -5948,6 +5975,9 @@
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
+        "uy_well_casing_pvc_uyu_per_m",
+        "uy_well_drill_uyu_per_m",
+        "uy_well_per_well_uyu",
         "uyu_per_ur",
         "vf_check_hours_per_month",
         "vf_doses_per_day",
@@ -5968,7 +5998,6 @@
         "water_storage_days_autonomy",
         "well_casing_ft",
         "well_depth_ft",
-        "well_drilled_usd_per_m",
         "well_pumping_hours_per_day",
         "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
@@ -6005,8 +6034,8 @@
         },
         {
           "system": "water",
-          "what": "The well's casing",
-          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
+          "what": "Any casing deeper than the construction rule's least",
+          "why": "The rule casts the seal at least that far down, to where the casing meets sound rock, and the plan prices that least; where sound rock lies deeper the casing does too, which only the driller's log will show."
         },
         {
           "system": "water",
@@ -6715,6 +6744,19 @@
               ]
             },
             {
+              "id": "well_casing_m",
+              "label": "Well casing",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "m",
+              "inputs": [
+                "well_casing_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -6737,9 +6779,9 @@
             }
           ],
           "capex": {
-            "low": 284000,
-            "value": 483200,
-            "high": 687600
+            "low": 287200,
+            "value": 486800,
+            "high": 691200
           },
           "opex_year": {
             "low": 1291,
@@ -8619,7 +8661,7 @@
         "capex": {
           "low": 10450000,
           "value": 13050000,
-          "high": 18320000
+          "high": 18330000
         },
         "opex_year": {
           "low": 281700,
@@ -8629,7 +8671,7 @@
         "capex_per_person": {
           "low": 104500,
           "value": 130500,
-          "high": 183200
+          "high": 183300
         },
         "opex_per_person_year": {
           "low": 2817,
@@ -8957,6 +8999,9 @@
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
+        "uy_well_casing_pvc_uyu_per_m",
+        "uy_well_drill_uyu_per_m",
+        "uy_well_per_well_uyu",
         "uyu_per_ur",
         "vf_check_hours_per_month",
         "vf_doses_per_day",
@@ -8977,7 +9022,6 @@
         "water_storage_days_autonomy",
         "well_casing_ft",
         "well_depth_ft",
-        "well_drilled_usd_per_m",
         "well_pumping_hours_per_day",
         "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
@@ -9014,8 +9058,8 @@
         },
         {
           "system": "water",
-          "what": "The well's casing",
-          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
+          "what": "Any casing deeper than the construction rule's least",
+          "why": "The rule casts the seal at least that far down, to where the casing meets sound rock, and the plan prices that least; where sound rock lies deeper the casing does too, which only the driller's log will show."
         },
         {
           "system": "water",
@@ -9726,6 +9770,19 @@
               ]
             },
             {
+              "id": "well_casing_m",
+              "label": "Well casing",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "m",
+              "inputs": [
+                "well_casing_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -9738,9 +9795,9 @@
             }
           ],
           "capex": {
-            "low": 51070,
-            "value": 73240,
-            "high": 98920
+            "low": 53120,
+            "value": 75060,
+            "high": 100600
           },
           "opex_year": {
             "low": 1291,
@@ -11614,9 +11671,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1450000,
-          "value": 1723000,
-          "high": 2289000
+          "low": 1452000,
+          "value": 1725000,
+          "high": 2291000
         },
         "opex_year": {
           "low": 41500,
@@ -11624,9 +11681,9 @@
           "high": 74440
         },
         "capex_per_person": {
-          "low": 145000,
-          "value": 172300,
-          "high": 228900
+          "low": 145200,
+          "value": 172500,
+          "high": 229100
         },
         "opex_per_person_year": {
           "low": 4150,
@@ -11955,6 +12012,9 @@
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
+        "uy_well_casing_pvc_uyu_per_m",
+        "uy_well_drill_uyu_per_m",
+        "uy_well_per_well_uyu",
         "uyu_per_ur",
         "vf_check_hours_per_month",
         "vf_doses_per_day",
@@ -11975,7 +12035,6 @@
         "water_storage_days_autonomy",
         "well_casing_ft",
         "well_depth_ft",
-        "well_drilled_usd_per_m",
         "well_pumping_hours_per_day",
         "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
@@ -12012,8 +12071,8 @@
         },
         {
           "system": "water",
-          "what": "The well's casing",
-          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
+          "what": "Any casing deeper than the construction rule's least",
+          "why": "The rule casts the seal at least that far down, to where the casing meets sound rock, and the plan prices that least; where sound rock lies deeper the casing does too, which only the driller's log will show."
         },
         {
           "system": "water",
@@ -12731,6 +12790,19 @@
               ]
             },
             {
+              "id": "well_casing_m",
+              "label": "Well casing",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "m",
+              "inputs": [
+                "well_casing_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -12745,9 +12817,9 @@
             }
           ],
           "capex": {
-            "low": 99750,
-            "value": 158800,
-            "high": 220900
+            "low": 101700,
+            "value": 160600,
+            "high": 222700
           },
           "opex_year": {
             "low": 1291,
@@ -14662,9 +14734,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3461000,
-          "value": 4247000,
-          "high": 5836000
+          "low": 3463000,
+          "value": 4249000,
+          "high": 5838000
         },
         "opex_year": {
           "low": 92040,
@@ -14674,7 +14746,7 @@
         "capex_per_person": {
           "low": 115400,
           "value": 141600,
-          "high": 194500
+          "high": 194600
         },
         "opex_per_person_year": {
           "low": 3068,
@@ -15003,6 +15075,9 @@
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
+        "uy_well_casing_pvc_uyu_per_m",
+        "uy_well_drill_uyu_per_m",
+        "uy_well_per_well_uyu",
         "uyu_per_ur",
         "vf_check_hours_per_month",
         "vf_doses_per_day",
@@ -15023,7 +15098,6 @@
         "water_storage_days_autonomy",
         "well_casing_ft",
         "well_depth_ft",
-        "well_drilled_usd_per_m",
         "well_pumping_hours_per_day",
         "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
@@ -15060,8 +15134,8 @@
         },
         {
           "system": "water",
-          "what": "The well's casing",
-          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
+          "what": "Any casing deeper than the construction rule's least",
+          "why": "The rule casts the seal at least that far down, to where the casing meets sound rock, and the plan prices that least; where sound rock lies deeper the casing does too, which only the driller's log will show."
         },
         {
           "system": "water",
@@ -15769,6 +15843,19 @@
               ]
             },
             {
+              "id": "well_casing_m",
+              "label": "Well casing",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 10
+              },
+              "unit": "m",
+              "inputs": [
+                "well_casing_ft"
+              ]
+            },
+            {
               "id": "solar_pumps",
               "label": "Solar well pumps",
               "value": {
@@ -15791,9 +15878,9 @@
             }
           ],
           "capex": {
-            "low": 274000,
-            "value": 472000,
-            "high": 676300
+            "low": 275800,
+            "value": 473800,
+            "high": 678600
           },
           "opex_year": {
             "low": 1291,
@@ -18017,6 +18104,9 @@
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
         "uy_water_test_ur",
+        "uy_well_casing_pvc_uyu_per_m",
+        "uy_well_drill_uyu_per_m",
+        "uy_well_per_well_uyu",
         "uyu_per_ur",
         "vf_check_hours_per_month",
         "vf_doses_per_day",
@@ -18037,7 +18127,6 @@
         "water_storage_days_autonomy",
         "well_casing_ft",
         "well_depth_ft",
-        "well_drilled_usd_per_m",
         "well_pumping_hours_per_day",
         "well_yield_m3_h",
         "wifi_outdoor_ap_coverage_m2",
@@ -18074,8 +18163,8 @@
         },
         {
           "system": "water",
-          "what": "The well's casing",
-          "why": "This region has no measured casing lengths, and how much of a well is cased depends on its rock."
+          "what": "Any casing deeper than the construction rule's least",
+          "why": "The rule casts the seal at least that far down, to where the casing meets sound rock, and the plan prices that least; where sound rock lies deeper the casing does too, which only the driller's log will show."
         },
         {
           "system": "water",
@@ -18306,6 +18395,12 @@
           "value": 148,
           "low": 102,
           "high": 190,
+          "unit": "ft"
+        },
+        "well_casing_ft": {
+          "value": 32.81,
+          "low": 32.81,
+          "high": 32.81,
           "unit": "ft"
         },
         "well_yield_m3_h": {
@@ -23551,6 +23646,39 @@
       "sources": [
         "ose2026tarifasuy",
         "lavalleja2026analisisaguauy"
+      ]
+    },
+    {
+      "id": "uy_well_casing_pvc_uyu_per_m",
+      "value": 1980,
+      "low": 1980,
+      "high": 1980,
+      "unit": "UYU/m",
+      "kind": "price",
+      "sources": [
+        "idl2025pozosuy"
+      ]
+    },
+    {
+      "id": "uy_well_drill_uyu_per_m",
+      "value": 4400,
+      "low": 4400,
+      "high": 4400,
+      "unit": "UYU/m",
+      "kind": "price",
+      "sources": [
+        "idl2025pozosuy"
+      ]
+    },
+    {
+      "id": "uy_well_per_well_uyu",
+      "value": 64680,
+      "low": 64680,
+      "high": 64680,
+      "unit": "UYU/well",
+      "kind": "price",
+      "sources": [
+        "idl2025pozosuy"
       ]
     },
     {

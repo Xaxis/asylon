@@ -873,6 +873,63 @@ test("a region's measured inputs stand in for the general ones, ranges and all",
   );
 });
 
+test("in Uruguay a well is priced at Lavalleja's tender: metres drilled, PVC casing and each well's fixed items, with IVA", () => {
+  const ft = 3.280839895;
+  const regional = {
+    well_depth_ft: { value: 148, low: 102, high: 190, unit: "ft" },
+    well_casing_ft: { value: 32.81, low: 32.81, high: 32.81, unit: "ft" },
+  };
+  const uy = plan(INPUTS, site({ id: "uy-test", country: "UY", regional }), opts());
+  const depth = qty(uy, "water", "well_depth_m");
+  const casing = qty(uy, "water", "well_casing_m");
+  near(casing, 32.81 / ft, 1e-9, "casing at the region's length");
+  const one =
+    ((depth * v("uy_well_drill_uyu_per_m") +
+      casing * v("uy_well_casing_pvc_uyu_per_m") +
+      v("uy_well_per_well_uyu")) *
+      (1 + v("uy_vat_pct") / 100)) /
+    v("fx_uyu_per_usd");
+  const free = (inputs: InputMap) =>
+    plan(
+      withValue(
+        withValue(
+          withValue(inputs, "uy_well_drill_uyu_per_m", 0),
+          "uy_well_casing_pvc_uyu_per_m",
+          0,
+        ),
+        "uy_well_per_well_uyu",
+        0,
+      ),
+      site({ id: "uy-test", country: "UY", regional }),
+      opts(),
+    );
+  near(
+    sys(uy, "water").capex.value - sys(free(INPUTS), "water").capex.value,
+    qty(uy, "water", "wells") * one,
+    1e-9,
+    "each well at the tender's prices",
+  );
+  // The United States' drilling and steel casing prices play no part in Uruguay.
+  near(
+    sys(
+      plan(
+        withValue(INPUTS, "well_drilled_usd_per_m", 0),
+        site({ id: "uy-test", country: "UY", regional }),
+        opts(),
+      ),
+      "water",
+    ).capex.value,
+    sys(uy, "water").capex.value,
+    1e-9,
+    "no US drilling price",
+  );
+  // The casing priced is the rule's least, so anything deeper is listed, not counted.
+  assert.ok(!uy.unpriced.some((u) => /drilling|^the well's casing/i.test(u.what)));
+  assert.ok(
+    uy.unpriced.some((u) => u.what === "Any casing deeper than the construction rule's least"),
+  );
+});
+
 test("wells are counted from the busiest day over the pumping hours at the region's yield, and each is priced", () => {
   const ft = 3.280839895;
   const hours = v("well_pumping_hours_per_day");

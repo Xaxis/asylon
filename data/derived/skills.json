@@ -9,13 +9,12 @@
     "chosen_by": "choice.primary",
     "measured": [
       "well_depth_ft",
+      "well_casing_ft",
       "well_yield_m3_h",
       "build_cost_region_factor",
       "woodlot_cords_per_acre_year"
     ],
-    "standing_in": [
-      "well_casing_ft"
-    ]
+    "standing_in": []
   },
   "diet": "plant",
   "sizes": [
