@@ -791,11 +791,6 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     what: "Digging the root cellar below grade",
     why: "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room.",
   });
-  unpriced.push({
-    system: "shelter",
-    what: "Buried power cable to each home",
-    why: "No source we could open prices buried feeder cable. It runs in the water line's trench, which is priced.",
-  });
 
   // Food -----------------------------------------------------------------------------------------
   // Land per person comes from Peters et al. 2016 at 2,153 kcal a day; it is scaled to the
@@ -1472,6 +1467,57 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       q("hydro_kw", "Micro-hydro", "kW", hydroKw),
       q("hydro_kwh_day", "Micro-hydro output", "kWh/day", hydroKwhDay),
     );
+  // Power to the homes runs in the water line's trench. In Uruguay it is three-phase, in copper in
+  // buried conduit, each feeder's section from UTE's formula S = LW/(KeV) for the inverter-chargers'
+  // full output (1 kW per kWp) shared evenly by the homes, at its far home. The plant stands at the
+  // centre of the homes with a feeder each way, and the line splits into more feeders until none
+  // needs more than UTE's connection rule allows a shared line; that limit is also the largest
+  // section priced.
+  const uyPower = lawOf(c) === "UY";
+  let feeders = 0;
+  let cableMm2 = 0;
+  let powerLineUsd = 0;
+  let cableTooThick = false;
+  if (uyPower) {
+    const cables = [
+      { mm2: 6, uyuPerM: get("uy_cable_cu_4x6_uyu_per_m") },
+      { mm2: 10, uyuPerM: get("uy_cable_cu_4x10_uyu_per_m") },
+      { mm2: 16, uyuPerM: get("uy_cable_cu_4x16_uyu_per_m") },
+    ];
+    const spacingM = lineM / households;
+    const needMm2 = (n: number) => {
+      const homes = Math.ceil(households / n);
+      const momentWm = (((pvKwp * 1000) / households) * spacingM * homes * (homes + 1)) / 2;
+      const v = get("lv_three_phase_v");
+      return (
+        momentWm /
+        (get("rbt_copper_conductivity") * (get("rbt_voltage_drop_lighting_pct") / 100) * v * v)
+      );
+    };
+    feeders = Math.min(2, households);
+    while (feeders < households && needMm2(feeders) > get("ute_shared_line_max_mm2")) feeders++;
+    const need = needMm2(feeders);
+    // The thinnest priced section that carries it; the thinnest priced, 6 mm2, is the least UTE's
+    // regulation allows a distribution line. Only a feeder serving a single home can need more than
+    // the shared-line limit, and then the cable is listed, not counted.
+    const cable = cables.find((k) => k.mm2 >= need);
+    cableTooThick = cable === undefined;
+    cableMm2 = cable?.mm2 ?? need;
+    powerLineUsd =
+      ((cable === undefined ? 0 : lineM * cable.uyuPerM * (1 + get("uy_vat_pct") / 100)) +
+        lineM * get("uy_conduit_pvc63_uyu_per_m")) /
+      get("fx_uyu_per_usd");
+    energyQs.push(
+      q(
+        "power_feeders",
+        "Power feeders from the plant at the centre of the homes",
+        "feeders",
+        feeders,
+      ),
+      q("power_cable_mm2", "Copper in each of a feeder's four cores", "mm2", cableMm2),
+      q("power_cable_m", "Buried power cable in conduit, in the water line's trench", "m", lineM),
+    );
+  }
   const energy: Part = {
     quantities: energyQs,
     // The spares budget includes a dual-fuel backup generator (spares_fraction_of_system_cost).
@@ -1484,7 +1530,8 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       reserveL * fuelUsdPerL +
       fuelTankUsd +
       stovesUsd +
-      heatPumpsUsd,
+      heatPumpsUsd +
+      powerLineUsd,
     opex:
       fuelBoughtLYear * fuelUsdPerL +
       pvKwp * get("pv_om_usd_per_kwdc_year") +
@@ -1497,8 +1544,30 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       (hydro ? ", with micro-hydro carrying what it can." : ".") +
       (homesByHeatPump
         ? " A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove."
-        : " Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer."),
+        : " Heat comes from wood in certified stoves, one in every home and one in the common house, grown in the village's own woodlot; a small heat pump in each home cools it in summer.") +
+      (uyPower
+        ? " Power reaches the homes on buried three-phase feeders from the plant at their centre."
+        : ""),
   };
+  unpriced.push(
+    uyPower
+      ? {
+          system: "energy",
+          what: "The splice where each home taps its feeder",
+          why: "The splices a state tender bought tap a street lamp's small cable, not a home's 6 mm2 branch, and no price for that was found. The cable and its conduit are priced.",
+        }
+      : {
+          system: "energy",
+          what: "Buried power cable to each home",
+          why: "No source we could open prices buried feeder cable. It runs in the water line's trench, which is priced.",
+        },
+  );
+  if (cableTooThick)
+    unpriced.push({
+      system: "energy",
+      what: "Power cable thicker than the sections priced",
+      why: "Even with a feeder for each home, the line needs more copper than the thickest cable priced; its conduit is priced.",
+    });
   if (fuel === "diesel" && gensetUsdPerKw === null)
     unpriced.push({
       system: "energy",

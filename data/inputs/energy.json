@@ -3065,5 +3065,114 @@
     "note": "No figure, so the value stays null. No retailer price for a 5 to 20 kW diesel generator could be opened on 2026-11-30 (Northern Tool, Home Depot, Zoro and Power Equipment Direct refused automated access; Generator Supercenter and Signature Solar list no diesel units; Kubota's GL11000 spec sheet has no price, see gen_price_usd_diesel_10kw). For comparison only, gen_price_usd_propane_standby_13kw is about USD 330 per kW. Fill from a dealer quote (then kind price).",
     "sources": [],
     "date": "2026-11"
+  },
+  {
+    "id": "lv_three_phase_v",
+    "value": 400,
+    "low": 400,
+    "high": 400,
+    "unit": "V",
+    "kind": "spec",
+    "note": "Uruguay's low-voltage network between phases: URSEA's distribution quality rule set 230 V and 400 V from January 2004, in place of the 220 V and 380 V the installation regulation still prints. The village's power line runs three-phase at this voltage.",
+    "sources": [
+      "ute2026normativauy"
+    ],
+    "date": "2004-01"
+  },
+  {
+    "id": "rbt_copper_conductivity",
+    "value": 56.9,
+    "low": 56.9,
+    "high": 56.9,
+    "unit": "m/(ohm mm2)",
+    "kind": "spec",
+    "note": "Copper's conductivity in UTE's low-voltage regulation, at 25 C, for its section formula S = LW/(KeV) on a three-phase line (aluminium 34.7).",
+    "sources": [
+      "ute2001rbtcap2anexouy"
+    ],
+    "date": "2001-06"
+  },
+  {
+    "id": "rbt_voltage_drop_lighting_pct",
+    "value": 3,
+    "low": 3,
+    "high": 3,
+    "unit": "percent",
+    "kind": "spec",
+    "note": "UTE's low-voltage regulation: the drop from the installation's origin to any point of use is at most 3 percent for lighting circuits and 5 percent for other uses. The plan gives the village's power line the 3 percent, so each home's own wiring keeps room under the 5.",
+    "sources": [
+      "ute2001rbtcap2anexouy"
+    ],
+    "date": "2001-06"
+  },
+  {
+    "id": "ute_shared_line_max_mm2",
+    "value": 16,
+    "low": 16,
+    "high": 16,
+    "unit": "mm2",
+    "kind": "spec",
+    "note": "UTE's service connection rule counts one meter point for a private neighbourhood as unworkable where the line to the homes would need conductors over 16 mm2 for its voltage drop, and then splits the homes into groups. The plan splits its power line into feeders the same way, until none needs more than this.",
+    "sources": [
+      "ute2026enlacebtuy"
+    ],
+    "date": "2026-08"
+  },
+  {
+    "id": "uy_cable_cu_4x6_uyu_per_m",
+    "value": 238.04,
+    "low": 238.04,
+    "high": 238.04,
+    "unit": "UYU/m",
+    "kind": "price",
+    "note": "Four-core copper cable, 4 x 6 mm2, XLPE, 0.6/1 kV, before IVA: Cerro Largo's May 2026 award for 1,300 m, 'apto para uso directamente enterrado (XLPE - Clase 5 ...)'. A public body's price for a large order, so a village buying less may pay more. 6 mm2 is the least section UTE's low-voltage regulation allows a distribution line ('Líneas repartidoras 6 mm²') or a home's own branch, so it is the thinnest the plan prices.",
+    "sources": [
+      "arce2026cerrolargola25uy",
+      "ute2001rbtcap2anexouy"
+    ],
+    "date": "2026-05"
+  },
+  {
+    "id": "uy_cable_cu_4x10_uyu_per_m",
+    "value": 386.59,
+    "low": 350,
+    "high": 392.1,
+    "unit": "UYU/m",
+    "kind": "price",
+    "note": "Four-core copper cable, 4 x 10 mm2, XLPE, 0.6/1 kV, before IVA, from three Cerro Largo awards of 2026: 386.59 a metre for 1,500 m (May), 350 for 4,000 m and 392.10 for 2,000 m (October). The value is the middle one.",
+    "sources": [
+      "arce2026cerrolargola25uy",
+      "arce2026cerrolargolp2uy",
+      "arce2026cerrolargola39uy"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "uy_cable_cu_4x16_uyu_per_m",
+    "value": 580,
+    "low": 580,
+    "high": 768.6,
+    "unit": "UYU/m",
+    "kind": "price",
+    "note": "Four-core copper cable, 4 x 16 mm2, XLPE, before IVA: Cerro Largo's October 2026 award for 200 m at 580 a metre; high is its award for 100 m that also carries a fifth, 16 mm2 earth conductor, 768.60.",
+    "sources": [
+      "arce2026cerrolargolp2uy",
+      "arce2026cerrolargola39uy"
+    ],
+    "date": "2026-10"
+  },
+  {
+    "id": "uy_conduit_pvc63_uyu_per_m",
+    "value": 241.67,
+    "low": 241.67,
+    "high": 241.67,
+    "unit": "UYU/m",
+    "kind": "price",
+    "note": "PVC tube 63 mm across with a 3.2 mm wall, UYU 725 for 3 m at Sodimac Uruguay on 2026-12-10, retail with IVA, so 241.67 a metre. Its bore clears the 50 mm least UTE's regulation sets for conduit buried outdoors at 0.50 m. It is sold for sanitary use; UTE asks for tubes it has approved, which may cost more.",
+    "sources": [
+      "sodimac2026tubo63uy",
+      "ute2001rbtcap3uy"
+    ],
+    "date": "2026-12"
   }
 ]

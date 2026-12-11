@@ -1614,19 +1614,55 @@
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
+            },
+            {
+              "id": "power_feeders",
+              "label": "Power feeders from the plant at the centre of the homes",
+              "value": {
+                "low": 2,
+                "value": 2,
+                "high": 2
+              },
+              "unit": "feeders",
+              "inputs": []
+            },
+            {
+              "id": "power_cable_mm2",
+              "label": "Copper in each of a feeder's four cores",
+              "value": {
+                "low": 6,
+                "value": 6,
+                "high": 6
+              },
+              "unit": "mm2",
+              "inputs": []
+            },
+            {
+              "id": "power_cable_m",
+              "label": "Buried power cable in conduit, in the water line's trench",
+              "value": {
+                "low": 81.08,
+                "value": 87.55,
+                "high": 95.72
+              },
+              "unit": "m",
+              "inputs": [
+                "defensible_space_zone1_ft",
+                "floor_m2_private_per_person"
+              ]
             }
           ],
           "capex": {
-            "low": 189900,
-            "value": 235100,
-            "high": 423500
+            "low": 191100,
+            "value": 236200,
+            "high": 424700
           },
           "opex_year": {
             "low": 3409,
             "value": 5072,
             "high": 10530
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove. Power reaches the homes on buried three-phase feeders from the plant at their centre."
         },
         {
           "system": "shelter",
@@ -2590,9 +2626,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1387000,
-          "value": 1660000,
-          "high": 2226000
+          "low": 1389000,
+          "value": 1661000,
+          "high": 2227000
         },
         "opex_year": {
           "low": 41250,
@@ -2600,9 +2636,9 @@
           "high": 74340
         },
         "capex_per_person": {
-          "low": 138700,
-          "value": 166000,
-          "high": 222600
+          "low": 138900,
+          "value": 166100,
+          "high": 222700
         },
         "opex_per_person_year": {
           "low": 4125,
@@ -2613,7 +2649,7 @@
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 558000,
+          "swing_usd": 558200,
           "direction": "high raises"
         },
         {
@@ -2823,6 +2859,7 @@
         "llm_box_watts",
         "loss_planting_margin_fraction",
         "loss_postharvest_fraction",
+        "lv_three_phase_v",
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
@@ -2867,6 +2904,8 @@
         "rain_runoff_coefficient_metal_roof",
         "rain_system_efficiency",
         "rain_yield_l_per_m2_per_mm",
+        "rbt_copper_conductivity",
+        "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
@@ -2908,11 +2947,16 @@
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
         "upkeep_pct_of_building_value_year",
+        "ute_shared_line_max_mm2",
         "uv_energy_kwh_per_year",
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
         "uy_art38_cession_share",
+        "uy_cable_cu_4x10_uyu_per_m",
+        "uy_cable_cu_4x16_uyu_per_m",
+        "uy_cable_cu_4x6_uyu_per_m",
+        "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
@@ -2973,11 +3017,6 @@
           "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
         },
         {
-          "system": "shelter",
-          "what": "Buried power cable to each home",
-          "why": "No source we could open prices buried feeder cable. It runs in the water line's trench, which is priced."
-        },
-        {
           "system": "food",
           "what": "Farm tools and the first year's seed",
           "why": "The model sizes the cropland from land per person, not crop by crop, so it cannot yet say which tools and seed to buy."
@@ -3021,6 +3060,11 @@
           "system": "health",
           "what": "Dressings and clinic supplies beyond protective gear",
           "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+        },
+        {
+          "system": "energy",
+          "what": "The splice where each home taps its feeder",
+          "why": "The splices a state tender bought tap a street lamp's small cable, not a home's 6 mm2 branch, and no price for that was found. The cable and its conduit are priced."
         },
         {
           "system": "land",
@@ -4647,19 +4691,61 @@
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
+            },
+            {
+              "id": "power_feeders",
+              "label": "Power feeders from the plant at the centre of the homes",
+              "value": {
+                "low": 2,
+                "value": 2,
+                "high": 3
+              },
+              "unit": "feeders",
+              "inputs": [
+                "elec_kwh_per_person_day"
+              ]
+            },
+            {
+              "id": "power_cable_mm2",
+              "label": "Copper in each of a feeder's four cores",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 20.39
+              },
+              "unit": "mm2",
+              "inputs": [
+                "elec_dhw_heat_pump_kwh_per_person_day",
+                "floor_m2_private_per_person",
+                "pv_snow_loss_annual_fraction_general"
+              ]
+            },
+            {
+              "id": "power_cable_m",
+              "label": "Buried power cable in conduit, in the water line's trench",
+              "value": {
+                "low": 217.6,
+                "value": 235.7,
+                "high": 258.5
+              },
+              "unit": "m",
+              "inputs": [
+                "defensible_space_zone1_ft",
+                "floor_m2_private_per_person"
+              ]
             }
           ],
           "capex": {
-            "low": 488700,
-            "value": 607700,
-            "high": 1148000
+            "low": 492700,
+            "value": 611800,
+            "high": 1152000
           },
           "opex_year": {
             "low": 8868,
             "value": 13230,
             "high": 28460
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove. Power reaches the homes on buried three-phase feeders from the plant at their centre."
         },
         {
           "system": "shelter",
@@ -5635,9 +5721,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3284000,
-          "value": 4067000,
-          "high": 5656000
+          "low": 3288000,
+          "value": 4071000,
+          "high": 5662000
         },
         "opex_year": {
           "low": 91700,
@@ -5645,9 +5731,9 @@
           "high": 178600
         },
         "capex_per_person": {
-          "low": 109500,
-          "value": 135600,
-          "high": 188500
+          "low": 109600,
+          "value": 135700,
+          "high": 188700
         },
         "opex_per_person_year": {
           "low": 3057,
@@ -5658,7 +5744,7 @@
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 1670000,
+          "swing_usd": 1672000,
           "direction": "high raises"
         },
         {
@@ -5703,7 +5789,7 @@
         },
         {
           "id": "elec_dhw_heat_pump_kwh_per_person_day",
-          "swing_usd": 126400,
+          "swing_usd": 127800,
           "direction": "high raises"
         }
       ],
@@ -5868,6 +5954,7 @@
         "llm_box_watts",
         "loss_planting_margin_fraction",
         "loss_postharvest_fraction",
+        "lv_three_phase_v",
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
@@ -5912,6 +5999,8 @@
         "rain_runoff_coefficient_metal_roof",
         "rain_system_efficiency",
         "rain_yield_l_per_m2_per_mm",
+        "rbt_copper_conductivity",
+        "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
@@ -5953,11 +6042,16 @@
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
         "upkeep_pct_of_building_value_year",
+        "ute_shared_line_max_mm2",
         "uv_energy_kwh_per_year",
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
         "uy_art38_cession_share",
+        "uy_cable_cu_4x10_uyu_per_m",
+        "uy_cable_cu_4x16_uyu_per_m",
+        "uy_cable_cu_4x6_uyu_per_m",
+        "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
@@ -6018,11 +6112,6 @@
           "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
         },
         {
-          "system": "shelter",
-          "what": "Buried power cable to each home",
-          "why": "No source we could open prices buried feeder cable. It runs in the water line's trench, which is priced."
-        },
-        {
           "system": "food",
           "what": "Farm tools and the first year's seed",
           "why": "The model sizes the cropland from land per person, not crop by crop, so it cannot yet say which tools and seed to buy."
@@ -6066,6 +6155,11 @@
           "system": "health",
           "what": "Dressings and clinic supplies beyond protective gear",
           "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+        },
+        {
+          "system": "energy",
+          "what": "The splice where each home taps its feeder",
+          "why": "The splices a state tender bought tap a street lamp's small cable, not a home's 6 mm2 branch, and no price for that was found. The cable and its conduit are priced."
         },
         {
           "system": "land",
@@ -7675,19 +7769,59 @@
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
+            },
+            {
+              "id": "power_feeders",
+              "label": "Power feeders from the plant at the centre of the homes",
+              "value": {
+                "low": 5,
+                "value": 5,
+                "high": 8.317
+              },
+              "unit": "feeders",
+              "inputs": [
+                "elec_dhw_heat_pump_kwh_per_person_day",
+                "elec_kwh_per_person_day",
+                "floor_m2_private_per_person"
+              ]
+            },
+            {
+              "id": "power_cable_mm2",
+              "label": "Copper in each of a feeder's four cores",
+              "value": {
+                "low": 16,
+                "value": 16,
+                "high": 16
+              },
+              "unit": "mm2",
+              "inputs": []
+            },
+            {
+              "id": "power_cable_m",
+              "label": "Buried power cable in conduit, in the water line's trench",
+              "value": {
+                "low": 734,
+                "value": 794.8,
+                "high": 871.4
+              },
+              "unit": "m",
+              "inputs": [
+                "defensible_space_zone1_ft",
+                "floor_m2_private_per_person"
+              ]
             }
           ],
           "capex": {
-            "low": 1544000,
-            "value": 1925000,
-            "high": 3699000
+            "low": 1563000,
+            "value": 1944000,
+            "high": 3717000
           },
           "opex_year": {
             "low": 27960,
             "value": 41770,
             "high": 91260
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove. Power reaches the homes on buried three-phase feeders from the plant at their centre."
         },
         {
           "system": "shelter",
@@ -8659,9 +8793,9 @@
       },
       "totals": {
         "capex": {
-          "low": 10450000,
-          "value": 13050000,
-          "high": 18330000
+          "low": 10470000,
+          "value": 13070000,
+          "high": 18350000
         },
         "opex_year": {
           "low": 281700,
@@ -8669,9 +8803,9 @@
           "high": 568900
         },
         "capex_per_person": {
-          "low": 104500,
-          "value": 130500,
-          "high": 183300
+          "low": 104700,
+          "value": 130700,
+          "high": 183500
         },
         "opex_per_person_year": {
           "low": 2817,
@@ -8682,7 +8816,7 @@
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 5563000,
+          "swing_usd": 5566000,
           "direction": "high raises"
         },
         {
@@ -8892,6 +9026,7 @@
         "llm_box_watts",
         "loss_planting_margin_fraction",
         "loss_postharvest_fraction",
+        "lv_three_phase_v",
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
@@ -8936,6 +9071,8 @@
         "rain_runoff_coefficient_metal_roof",
         "rain_system_efficiency",
         "rain_yield_l_per_m2_per_mm",
+        "rbt_copper_conductivity",
+        "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
@@ -8977,11 +9114,16 @@
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
         "upkeep_pct_of_building_value_year",
+        "ute_shared_line_max_mm2",
         "uv_energy_kwh_per_year",
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
         "uy_art38_cession_share",
+        "uy_cable_cu_4x10_uyu_per_m",
+        "uy_cable_cu_4x16_uyu_per_m",
+        "uy_cable_cu_4x6_uyu_per_m",
+        "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
@@ -9042,11 +9184,6 @@
           "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
         },
         {
-          "system": "shelter",
-          "what": "Buried power cable to each home",
-          "why": "No source we could open prices buried feeder cable. It runs in the water line's trench, which is priced."
-        },
-        {
           "system": "food",
           "what": "Farm tools and the first year's seed",
           "why": "The model sizes the cropland from land per person, not crop by crop, so it cannot yet say which tools and seed to buy."
@@ -9090,6 +9227,11 @@
           "system": "health",
           "what": "Dressings and clinic supplies beyond protective gear",
           "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+        },
+        {
+          "system": "energy",
+          "what": "The splice where each home taps its feeder",
+          "why": "The splices a state tender bought tap a street lamp's small cable, not a home's 6 mm2 branch, and no price for that was found. The cable and its conduit are priced."
         },
         {
           "system": "land",
@@ -10694,19 +10836,55 @@
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
+            },
+            {
+              "id": "power_feeders",
+              "label": "Power feeders from the plant at the centre of the homes",
+              "value": {
+                "low": 2,
+                "value": 2,
+                "high": 2
+              },
+              "unit": "feeders",
+              "inputs": []
+            },
+            {
+              "id": "power_cable_mm2",
+              "label": "Copper in each of a feeder's four cores",
+              "value": {
+                "low": 6,
+                "value": 6,
+                "high": 6
+              },
+              "unit": "mm2",
+              "inputs": []
+            },
+            {
+              "id": "power_cable_m",
+              "label": "Buried power cable in conduit, in the water line's trench",
+              "value": {
+                "low": 81.08,
+                "value": 87.55,
+                "high": 95.72
+              },
+              "unit": "m",
+              "inputs": [
+                "defensible_space_zone1_ft",
+                "floor_m2_private_per_person"
+              ]
             }
           ],
           "capex": {
-            "low": 189900,
-            "value": 235100,
-            "high": 423500
+            "low": 191100,
+            "value": 236200,
+            "high": 424700
           },
           "opex_year": {
             "low": 3409,
             "value": 5072,
             "high": 10530
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove. Power reaches the homes on buried three-phase feeders from the plant at their centre."
         },
         {
           "system": "shelter",
@@ -11671,9 +11849,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1452000,
-          "value": 1725000,
-          "high": 2291000
+          "low": 1453000,
+          "value": 1726000,
+          "high": 2292000
         },
         "opex_year": {
           "low": 41500,
@@ -11681,9 +11859,9 @@
           "high": 74440
         },
         "capex_per_person": {
-          "low": 145200,
-          "value": 172500,
-          "high": 229100
+          "low": 145300,
+          "value": 172600,
+          "high": 229200
         },
         "opex_per_person_year": {
           "low": 4150,
@@ -11694,7 +11872,7 @@
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 558000,
+          "swing_usd": 558200,
           "direction": "high raises"
         },
         {
@@ -11905,6 +12083,7 @@
         "llm_box_watts",
         "loss_planting_margin_fraction",
         "loss_postharvest_fraction",
+        "lv_three_phase_v",
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
@@ -11949,6 +12128,8 @@
         "rain_runoff_coefficient_metal_roof",
         "rain_system_efficiency",
         "rain_yield_l_per_m2_per_mm",
+        "rbt_copper_conductivity",
+        "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
@@ -11990,11 +12171,16 @@
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
         "upkeep_pct_of_building_value_year",
+        "ute_shared_line_max_mm2",
         "uv_energy_kwh_per_year",
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
         "uy_art38_cession_share",
+        "uy_cable_cu_4x10_uyu_per_m",
+        "uy_cable_cu_4x16_uyu_per_m",
+        "uy_cable_cu_4x6_uyu_per_m",
+        "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
@@ -12055,11 +12241,6 @@
           "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
         },
         {
-          "system": "shelter",
-          "what": "Buried power cable to each home",
-          "why": "No source we could open prices buried feeder cable. It runs in the water line's trench, which is priced."
-        },
-        {
           "system": "food",
           "what": "Farm tools and the first year's seed",
           "why": "The model sizes the cropland from land per person, not crop by crop, so it cannot yet say which tools and seed to buy."
@@ -12103,6 +12284,11 @@
           "system": "health",
           "what": "Dressings and clinic supplies beyond protective gear",
           "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+        },
+        {
+          "system": "energy",
+          "what": "The splice where each home taps its feeder",
+          "why": "The splices a state tender bought tap a street lamp's small cable, not a home's 6 mm2 branch, and no price for that was found. The cable and its conduit are priced."
         },
         {
           "system": "land",
@@ -13751,19 +13937,61 @@
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
+            },
+            {
+              "id": "power_feeders",
+              "label": "Power feeders from the plant at the centre of the homes",
+              "value": {
+                "low": 2,
+                "value": 2,
+                "high": 3
+              },
+              "unit": "feeders",
+              "inputs": [
+                "elec_kwh_per_person_day"
+              ]
+            },
+            {
+              "id": "power_cable_mm2",
+              "label": "Copper in each of a feeder's four cores",
+              "value": {
+                "low": 10,
+                "value": 10,
+                "high": 20.39
+              },
+              "unit": "mm2",
+              "inputs": [
+                "elec_dhw_heat_pump_kwh_per_person_day",
+                "floor_m2_private_per_person",
+                "pv_snow_loss_annual_fraction_general"
+              ]
+            },
+            {
+              "id": "power_cable_m",
+              "label": "Buried power cable in conduit, in the water line's trench",
+              "value": {
+                "low": 217.6,
+                "value": 235.7,
+                "high": 258.5
+              },
+              "unit": "m",
+              "inputs": [
+                "defensible_space_zone1_ft",
+                "floor_m2_private_per_person"
+              ]
             }
           ],
           "capex": {
-            "low": 488700,
-            "value": 607700,
-            "high": 1148000
+            "low": 492700,
+            "value": 611800,
+            "high": 1152000
           },
           "opex_year": {
             "low": 8868,
             "value": 13230,
             "high": 28460
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove. Power reaches the homes on buried three-phase feeders from the plant at their centre."
         },
         {
           "system": "shelter",
@@ -14734,9 +14962,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3463000,
-          "value": 4249000,
-          "high": 5838000
+          "low": 3467000,
+          "value": 4253000,
+          "high": 5844000
         },
         "opex_year": {
           "low": 92040,
@@ -14744,9 +14972,9 @@
           "high": 178800
         },
         "capex_per_person": {
-          "low": 115400,
-          "value": 141600,
-          "high": 194600
+          "low": 115600,
+          "value": 141800,
+          "high": 194800
         },
         "opex_per_person_year": {
           "low": 3068,
@@ -14757,7 +14985,7 @@
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 1670000,
+          "swing_usd": 1672000,
           "direction": "high raises"
         },
         {
@@ -14802,7 +15030,7 @@
         },
         {
           "id": "elec_dhw_heat_pump_kwh_per_person_day",
-          "swing_usd": 126400,
+          "swing_usd": 127800,
           "direction": "high raises"
         }
       ],
@@ -14968,6 +15196,7 @@
         "llm_box_watts",
         "loss_planting_margin_fraction",
         "loss_postharvest_fraction",
+        "lv_three_phase_v",
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
@@ -15012,6 +15241,8 @@
         "rain_runoff_coefficient_metal_roof",
         "rain_system_efficiency",
         "rain_yield_l_per_m2_per_mm",
+        "rbt_copper_conductivity",
+        "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
@@ -15053,11 +15284,16 @@
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
         "upkeep_pct_of_building_value_year",
+        "ute_shared_line_max_mm2",
         "uv_energy_kwh_per_year",
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
         "uy_art38_cession_share",
+        "uy_cable_cu_4x10_uyu_per_m",
+        "uy_cable_cu_4x16_uyu_per_m",
+        "uy_cable_cu_4x6_uyu_per_m",
+        "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
@@ -15118,11 +15354,6 @@
           "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
         },
         {
-          "system": "shelter",
-          "what": "Buried power cable to each home",
-          "why": "No source we could open prices buried feeder cable. It runs in the water line's trench, which is priced."
-        },
-        {
           "system": "food",
           "what": "Farm tools and the first year's seed",
           "why": "The model sizes the cropland from land per person, not crop by crop, so it cannot yet say which tools and seed to buy."
@@ -15166,6 +15397,11 @@
           "system": "health",
           "what": "Dressings and clinic supplies beyond protective gear",
           "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+        },
+        {
+          "system": "energy",
+          "what": "The splice where each home taps its feeder",
+          "why": "The splices a state tender bought tap a street lamp's small cable, not a home's 6 mm2 branch, and no price for that was found. The cable and its conduit are priced."
         },
         {
           "system": "land",
@@ -16782,19 +17018,59 @@
                 "stove_efficiency_epa_certified",
                 "woodlot_cords_per_acre_year"
               ]
+            },
+            {
+              "id": "power_feeders",
+              "label": "Power feeders from the plant at the centre of the homes",
+              "value": {
+                "low": 5,
+                "value": 5,
+                "high": 8.317
+              },
+              "unit": "feeders",
+              "inputs": [
+                "elec_dhw_heat_pump_kwh_per_person_day",
+                "elec_kwh_per_person_day",
+                "floor_m2_private_per_person"
+              ]
+            },
+            {
+              "id": "power_cable_mm2",
+              "label": "Copper in each of a feeder's four cores",
+              "value": {
+                "low": 16,
+                "value": 16,
+                "high": 16
+              },
+              "unit": "mm2",
+              "inputs": []
+            },
+            {
+              "id": "power_cable_m",
+              "label": "Buried power cable in conduit, in the water line's trench",
+              "value": {
+                "low": 734,
+                "value": 794.8,
+                "high": 871.4
+              },
+              "unit": "m",
+              "inputs": [
+                "defensible_space_zone1_ft",
+                "floor_m2_private_per_person"
+              ]
             }
           ],
           "capex": {
-            "low": 1544000,
-            "value": 1925000,
-            "high": 3699000
+            "low": 1563000,
+            "value": 1944000,
+            "high": 3717000
           },
           "opex_year": {
             "low": 27960,
             "value": 41770,
             "high": 91260
           },
-          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove."
+          "note": "Solar sized for the darkest month, a battery for sunless days, and a generator with a week of propane for longer dark spells. A small heat pump in each home heats it through the mild winter and cools it in summer, on the array's power; wood from the village's own woodlot heats the common house in a certified stove. Power reaches the homes on buried three-phase feeders from the plant at their centre."
         },
         {
           "system": "shelter",
@@ -17763,9 +18039,9 @@
       },
       "totals": {
         "capex": {
-          "low": 11000000,
-          "value": 13610000,
-          "high": 18890000
+          "low": 11020000,
+          "value": 13630000,
+          "high": 18910000
         },
         "opex_year": {
           "low": 282700,
@@ -17773,9 +18049,9 @@
           "high": 569900
         },
         "capex_per_person": {
-          "low": 110000,
-          "value": 136100,
-          "high": 188900
+          "low": 110200,
+          "value": 136300,
+          "high": 189100
         },
         "opex_per_person_year": {
           "low": 2827,
@@ -17786,7 +18062,7 @@
       "drivers": [
         {
           "id": "floor_m2_private_per_person",
-          "swing_usd": 5563000,
+          "swing_usd": 5566000,
           "direction": "high raises"
         },
         {
@@ -17997,6 +18273,7 @@
         "llm_box_watts",
         "loss_planting_margin_fraction",
         "loss_postharvest_fraction",
+        "lv_three_phase_v",
         "med_stock_cost_usd_per_person_year",
         "med_supply_months_chronic",
         "mesh_node_usd",
@@ -18041,6 +18318,8 @@
         "rain_runoff_coefficient_metal_roof",
         "rain_system_efficiency",
         "rain_yield_l_per_m2_per_mm",
+        "rbt_copper_conductivity",
+        "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
         "road_usd_per_km_gravel",
@@ -18082,11 +18361,16 @@
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
         "upkeep_pct_of_building_value_year",
+        "ute_shared_line_max_mm2",
         "uv_energy_kwh_per_year",
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
         "uy_art38_cession_share",
+        "uy_cable_cu_4x10_uyu_per_m",
+        "uy_cable_cu_4x16_uyu_per_m",
+        "uy_cable_cu_4x6_uyu_per_m",
+        "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
         "uy_housing_coop_min_members",
@@ -18147,11 +18431,6 @@
           "why": "The cellar's floor is priced as a post-frame store; no opened source prices the extra excavation and walls of a below-grade room."
         },
         {
-          "system": "shelter",
-          "what": "Buried power cable to each home",
-          "why": "No source we could open prices buried feeder cable. It runs in the water line's trench, which is priced."
-        },
-        {
           "system": "food",
           "what": "Farm tools and the first year's seed",
           "why": "The model sizes the cropland from land per person, not crop by crop, so it cannot yet say which tools and seed to buy."
@@ -18195,6 +18474,11 @@
           "system": "health",
           "what": "Dressings and clinic supplies beyond protective gear",
           "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+        },
+        {
+          "system": "energy",
+          "what": "The splice where each home taps its feeder",
+          "why": "The splices a state tender bought tap a street lamp's small cable, not a home's 6 mm2 branch, and no price for that was found. The cable and its conduit are priced."
         },
         {
           "system": "land",
@@ -22144,6 +22428,17 @@
       ]
     },
     {
+      "id": "lv_three_phase_v",
+      "value": 400,
+      "low": 400,
+      "high": 400,
+      "unit": "V",
+      "kind": "spec",
+      "sources": [
+        "ute2026normativauy"
+      ]
+    },
+    {
       "id": "med_stock_cost_usd_per_person_year",
       "value": 25.4,
       "low": 12.9,
@@ -22838,6 +23133,28 @@
       ]
     },
     {
+      "id": "rbt_copper_conductivity",
+      "value": 56.9,
+      "low": 56.9,
+      "high": 56.9,
+      "unit": "m/(ohm mm2)",
+      "kind": "spec",
+      "sources": [
+        "ute2001rbtcap2anexouy"
+      ]
+    },
+    {
+      "id": "rbt_voltage_drop_lighting_pct",
+      "value": 3,
+      "low": 3,
+      "high": 3,
+      "unit": "percent",
+      "kind": "spec",
+      "sources": [
+        "ute2001rbtcap2anexouy"
+      ]
+    },
+    {
       "id": "remote_work_village_earner_share",
       "value": 0.3,
       "low": 0.2,
@@ -23374,6 +23691,17 @@
       ]
     },
     {
+      "id": "ute_shared_line_max_mm2",
+      "value": 16,
+      "low": 16,
+      "high": 16,
+      "unit": "mm2",
+      "kind": "spec",
+      "sources": [
+        "ute2026enlacebtuy"
+      ]
+    },
+    {
       "id": "uv_energy_kwh_per_year",
       "value": 526,
       "low": 429,
@@ -23442,6 +23770,55 @@
       "kind": "spec",
       "sources": [
         "impo2008ley18308uy"
+      ]
+    },
+    {
+      "id": "uy_cable_cu_4x10_uyu_per_m",
+      "value": 386.59,
+      "low": 350,
+      "high": 392.1,
+      "unit": "UYU/m",
+      "kind": "price",
+      "sources": [
+        "arce2026cerrolargola25uy",
+        "arce2026cerrolargolp2uy",
+        "arce2026cerrolargola39uy"
+      ]
+    },
+    {
+      "id": "uy_cable_cu_4x16_uyu_per_m",
+      "value": 580,
+      "low": 580,
+      "high": 768.6,
+      "unit": "UYU/m",
+      "kind": "price",
+      "sources": [
+        "arce2026cerrolargolp2uy",
+        "arce2026cerrolargola39uy"
+      ]
+    },
+    {
+      "id": "uy_cable_cu_4x6_uyu_per_m",
+      "value": 238.04,
+      "low": 238.04,
+      "high": 238.04,
+      "unit": "UYU/m",
+      "kind": "price",
+      "sources": [
+        "arce2026cerrolargola25uy",
+        "ute2001rbtcap2anexouy"
+      ]
+    },
+    {
+      "id": "uy_conduit_pvc63_uyu_per_m",
+      "value": 241.67,
+      "low": 241.67,
+      "high": 241.67,
+      "unit": "UYU/m",
+      "kind": "price",
+      "sources": [
+        "sodimac2026tubo63uy",
+        "ute2001rbtcap3uy"
       ]
     },
     {

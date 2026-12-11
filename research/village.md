@@ -58,7 +58,7 @@ buildings set back from it, with 0.1 and 1 km as its range.
 
 **What the totals leave out.** Where no input prices a thing, the model lists it as unpriced and
 leaves it out of the totals rather than count it as zero. Today that includes title insurance, and
-outside Uruguay the other closing costs; buried power cable to the homes; the slow sand filter beds; dressings and clinic
+outside Uruguay the other closing costs and the buried power cable to the homes; the slow sand filter beds; dressings and clinic
 supplies beyond protective gear; digging the root cellar below grade; and farm tools and the first
 year's seed, which the model cannot list until it plans crop by crop. Outside the United States and
 Uruguay it adds property tax, whose inputs are those two countries' law; legal costs, except where a country's own fees for
@@ -433,6 +433,20 @@ darkest, a month apart in Minas (June for sun, July for cold) [@nasa2026powermin
 toward a larger system. The
 calculator shows what it costs for each size: a larger array and battery, against the stoves and
 chimneys not bought and a smaller woodlot.
+
+**Power to the homes in Lavalleja.** One plant feeds every home through cable in the water line's
+trench, and in Uruguay the model designs it to UTE's low-voltage rules. The line is three-phase at
+400 V [@ute2026normativauy], in copper in buried PVC conduit, since the regulation lets only
+armoured cable lie straight in the ground [@ute2001rbtcap3uy]. Each feeder's section comes from the
+regulation's own formula, at the inverter-chargers' full output shared by the homes, with a drop of
+at most 3 percent at the far home, the limit for lighting, so each home's wiring keeps room under the
+5 percent for other uses [@ute2001rbtcap2anexouy]. The plant stands at the centre of the homes, as
+UTE asks of a neighbourhood's meter point, and the line splits into more feeders until none needs
+more than 16 mm2, past which UTE counts one shared line as unworkable [@ute2026enlacebtuy]. The
+cable is priced at what a departmental council paid in 2026 [@arce2026cerrolargola25uy;
+@arce2026cerrolargolp2uy; @arce2026cerrolargola39uy] and the conduit at retail
+[@sodimac2026tubo63uy]. The calculator shows the feeders and the copper for each size; the splice
+where each home taps its feeder is listed as unpriced.
 
 **Grid or no grid.** The strongest alternative to a village wholly off the grid is one connected to
 the grid, with the array and battery built to island when it fails. In Lavalleja the grid is UTE's.

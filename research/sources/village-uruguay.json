@@ -779,5 +779,101 @@
     "type": "law",
     "accessed": "2026-12-03",
     "note": "118 pages with a text layer. Art. 26: land with the 'Atributo Potencialmente Transformable' is transformed through a Programa de Actuación Integrada. Art. 35: 'Rural Productivo Potencialmente Transformable a Suburbano Turístico Residencial' is the land of three polygons (RC, RD, RE) and of padrones listed by number, whole or in part ('(p)'), 'Todo según surge del plano adjunto identificado con el Nº 23 Fajas de Rutas Potencialmente Transformables'. Art. 64: a subdivision's road project must give a granular structure of 'espesor mínimo exigido e=0,20 m' and 'Ancho de firme (mínimo exigido 7 m)' (a road surface at least 7 m wide). Art. 79, Cuadro 1: every Suburbano zone needs 'Red Energía Eléctrica', 'Calzadas de Pavimento', 'Red Alcantarillado', 'Evacuación de pluviales y red de canalización', 'Cordón Cuneta' and 'Agua potable y saneamiento (soluciones técnicamente viables)'. Art. 93: 'El ancho mínimo de las calles será el ancho legal de 17 (diecisiete) metros' (15 m where the department allows). Art. 95: all the works on the streets ('calzadas, pavimentación, alcantarillado, canalización de pluviales') 'serán realizadas por el emprendedor (fraccionador)'. Decreto 3854 of 2023-11-01 amends arts. 63, 66, 71 to 74, 79, 80, 82 to 84, 87, 91, 96, 98 and 100 to 103 (its art. 22), not these."
+  },
+  {
+    "key": "ute2001rbtcap2anexouy",
+    "title": "Reglamento de Baja Tensión, Capítulo II (Instalaciones interiores o receptoras), Anexo",
+    "authors": "UTE",
+    "publisher": "Administración Nacional de Usinas y Trasmisiones Eléctricas",
+    "date": "2001-06",
+    "url": "https://portal.ute.com.uy/sites/default/files/files-cuerpo-paginas/C-02-anexo.pdf",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-10",
+    "note": "Section 8, 'Caídas de Tensión': 'La caída de tensión entre el origen de la instalación y cualquier punto de utilización, será como máximo 3 % para circuitos de alumbrado y 5 % para otros usos.' For three-phase lines S = LW/(KeV), S the section in mm2, L the length in metres, W the power in watts, 'K = conductividad del metal (cobre, 56,9; aluminio, 34,7; para una temperatura de 25 °C)', e the allowed drop in V and V the supply voltage. Section 9, least sections: 'Líneas repartidoras 6 mm²', 'Derivaciones individuales 6 mm²'. Section 10: 'Las alimentaciones trifásicas serán en general ejecutadas en cable subterráneo con aislación XLPE o PVC dentro de ductos.' Footer 'N.5 / ANEXO - JUNIO' 01'."
+  },
+  {
+    "key": "ute2001rbtcap3uy",
+    "title": "Reglamento de Baja Tensión, Capítulo III (Canalizaciones)",
+    "authors": "UTE",
+    "publisher": "Administración Nacional de Usinas y Trasmisiones Eléctricas",
+    "date": "2001-06",
+    "url": "https://portal.ute.com.uy/sites/default/files/files-cuerpo-paginas/C-03.pdf",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-10",
+    "note": "C) Externas, 1: 'Podrá usarse al exterior el sistema indicado en el apartado 8.2 de A, (Instalaciones Bajo Techo), con la salvedad de poner los conductos a 0,50 m. de profundidad y a 0,80 m, como mínimo, cuando hay pasajes de vehículos', with insulation 'apta para \"bolsas de agua\"'. Section 8.2: 'El diámetro interior mínimo admitido para los caños, será de 50 mm (2\").' C) 2: armoured cable alone may lie 'en contacto directo con tierra, en zanjas de 0,50 m de profundidad por 0,30 m de ancho', on and under 0,05 m of sand with a row of bricks."
+  },
+  {
+    "key": "ute2026enlacebtuy",
+    "title": "Norma de Instalaciones de Enlace de Baja Tensión (NO-DYC-RE-0001/03)",
+    "authors": "UTE",
+    "publisher": "Administración Nacional de Usinas y Trasmisiones Eléctricas",
+    "date": "2026-08-13",
+    "url": "https://portal.ute.com.uy/sites/default/files/memorias/Norma%20de%20Instalaciones%20de%20Enlace%20de%20BT%20version%20agosto%202026.pdf",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-10",
+    "note": "'VIGENCIA: 2026-08-13'; kept by UTE 'con el aval de la URSEA'. The Línea General connects the meter point to the home and 'Forma parte de la instalación interior o receptora'. For private neighbourhoods, meter points are split into groups where one would be 'inviable por razones técnicas', which is 'cuando dentro del barrio se encuentren casas o edificios separados por distancias relativas de tal extensión, que se requiera, por caída de tensión para la Línea General, la utilización de conductores de sección mayor a 16 mm2', and 'Se debe procurar que el punto de Centralización se aproxime, en lo posible, con el centro de cargas'."
+  },
+  {
+    "key": "ute2026normativauy",
+    "title": "Normativa: Reglamento de Baja Tensión",
+    "authors": "UTE",
+    "publisher": "portal.ute.com.uy",
+    "date": "2026",
+    "url": "https://portal.ute.com.uy/firmas-y-tecnicos-instaladores/normativa",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-10",
+    "note": "The regulation names 220 V and 380 V, the values when it was written; 'A partir de enero de 2004 entró en vigencia el Reglamento de Calidad del Servicio de Distribución, aprobado por la URSEA, donde se establecen los valores para esos niveles de tensión en 230 V y 400 V.'"
+  },
+  {
+    "key": "arce2026cerrolargola25uy",
+    "title": "Licitación Abreviada 25/2026: adquisición de materiales eléctricos y lumínicos (Resolución 483/2026)",
+    "authors": "Intendencia Departamental de Cerro Largo",
+    "publisher": "Agencia Reguladora de Compras Estatales",
+    "date": "2026-05-14",
+    "url": "https://www.comprasestatales.gub.uy/consultas/detalle/id/1334610",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-10",
+    "note": "Awarded to FIVISA, unit prices without taxes. Matched to the tender's items by quantity, since the award page's item descriptions are misaligned: 'Cable de cobre 4x10mm2 apto para uso directamente enterrado (XLPE - Clase 5 - Antillana - 0,6/1,1kV). Normas UNIT IEC 60502', 1,500 m, UYU 386.59 a metre; the same in 4x6mm2, 1,300 m, UYU 238.04; 4x95mm2 400 m, UYU 4,513.60; 4x120mm2 200 m, UYU 6,217.12."
+  },
+  {
+    "key": "arce2026cerrolargolp2uy",
+    "title": "Licitación Pública 2/2026: adquisición de materiales eléctricos (Resolución 972/2026)",
+    "authors": "Intendencia Departamental de Cerro Largo",
+    "publisher": "Agencia Reguladora de Compras Estatales",
+    "date": "2026-10-28",
+    "url": "https://www.comprasestatales.gub.uy/consultas/detalle/id/1365949",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-10",
+    "note": "Awarded to SUDEL, unit prices without taxes, matched to the tender's items by number and quantity: item 15 'cable SP Cu 4x16mm2 XLPE', 200 m, UYU 580; item 18 'cable CU 4x10mm2 enterrado XLPE', 4,000 m, UYU 350; item 19 'cable Cu 4x4mm2 enterrado XLPE', 6,000 m, UYU 142. The tender's cables are 'aislados en Polietileno Reticulado, X.L.P.E. para tensión 0,6/1 kV'."
+  },
+  {
+    "key": "arce2026cerrolargola39uy",
+    "title": "Licitación Abreviada 39/2026: adquisición de materiales eléctricos (Resolución 914/2026)",
+    "authors": "Intendencia Departamental de Cerro Largo",
+    "publisher": "Agencia Reguladora de Compras Estatales",
+    "date": "2026-10-13",
+    "url": "https://www.comprasestatales.gub.uy/consultas/detalle/id/1367612",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-10",
+    "note": "Awarded to FIVISA, unit prices without taxes, matched to the tender's items by number and quantity: item 12 'cable Cobre 4x10mm2 XLPE ... Directamente enterrado', 2,000 m, UYU 392.10; item 9 'cable Super Plástico COBRE 4x16mm2+16T XLPE', with a fifth conductor for earth, 100 m, UYU 768.60. Item 11 is a resin-cast Y splice 'para cables de entrada 4x10mm2 y salidas a protecciones luminarias', a street lamp's tap."
+  },
+  {
+    "key": "sodimac2026tubo63uy",
+    "title": "Tubo 3 m x 63 x 3.2 mm (Eterplast)",
+    "authors": "Sodimac Uruguay",
+    "publisher": "sodimac.com.uy",
+    "date": "2026-12-10",
+    "url": "https://www.sodimac.com.uy/sodimac-uy/product/1917536/tubo-3-m-x-63-x-32-mm/1917536/",
+    "doi": null,
+    "type": "web",
+    "accessed": "2026-12-10",
+    "note": "UYU 725 for a 3 m PVC tube, 63 mm across with a 3.2 mm wall, made in Uruguay, sold for sanitary use, seen 2026-12-10. Its bore, about 56.6 mm, clears the low-voltage rule's 50 mm least for buried conduit; UTE asks for tubes it has approved, which this listing does not claim to be."
   }
 ]

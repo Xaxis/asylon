@@ -930,6 +930,67 @@ test("in Uruguay a well is priced at Lavalleja's tender: metres drilled, PVC cas
   );
 });
 
+test("in Uruguay power reaches the homes on copper feeders in conduit, each sized by UTE's formula at the inverters' output, split until none needs more than a shared line may carry", () => {
+  const uySite = site({ id: "uy-test", country: "UY" });
+  const priced: Record<number, string> = {
+    6: "uy_cable_cu_4x6_uyu_per_m",
+    10: "uy_cable_cu_4x10_uyu_per_m",
+    16: "uy_cable_cu_4x16_uyu_per_m",
+  };
+  const free = Object.values(priced)
+    .concat("uy_conduit_pvc63_uyu_per_m")
+    .reduce((inputs, id) => withValue(inputs, id, 0), INPUTS);
+  const limit = v("ute_shared_line_max_mm2");
+  const sections = [10, 30, 100].map((people) => {
+    const p = plan(INPUTS, uySite, opts({ people }));
+    const homes = qty(p, "shelter", "households");
+    const lineM = qty(p, "water", "water_line_m");
+    const feeders = qty(p, "energy", "power_feeders");
+    const mm2 = qty(p, "energy", "power_cable_mm2");
+    // S = LW/(KeV) at the far home of the fullest feeder, each home drawing an equal share.
+    const need = (n: number) => {
+      const per = Math.ceil(homes / n);
+      const momentWm =
+        (((qty(p, "energy", "pv_kwp") * 1000) / homes) * (lineM / homes) * per * (per + 1)) / 2;
+      const volts = v("lv_three_phase_v");
+      return (
+        momentWm /
+        (v("rbt_copper_conductivity") * (v("rbt_voltage_drop_lighting_pct") / 100) * volts * volts)
+      );
+    };
+    assert.ok(need(feeders) <= limit, `${people} people: no feeder over the shared-line limit`);
+    if (feeders > 2) assert.ok(need(feeders - 1) > limit, `${people} people: no spare feeder`);
+    const carry = need(feeders);
+    assert.ok(mm2 >= carry, `${people} people: the section carries the line`);
+    for (const s of Object.keys(priced).map(Number))
+      if (s < mm2) assert.ok(s < carry, `${people} people: ${s} mm2 would not carry it`);
+    assert.equal(qty(p, "energy", "power_cable_m"), lineM);
+    // Every metre of the water line's trench carries cable, with IVA, and its conduit.
+    near(
+      sys(p, "energy").capex.value -
+        sys(plan(free, uySite, opts({ people })), "energy").capex.value,
+      (lineM *
+        (v(priced[mm2] ?? "") * (1 + v("uy_vat_pct") / 100) + v("uy_conduit_pvc63_uyu_per_m"))) /
+        v("fx_uyu_per_usd"),
+      1e-9,
+      `${people} people's line`,
+    );
+    return mm2;
+  });
+  assert.deepEqual(
+    sections,
+    [...sections].sort((a, b) => a - b),
+    "a bigger village never gets thinner copper",
+  );
+  assert.ok(new Set(sections).size > 1, "the section follows the village's size");
+  // In Uruguay only the splices are listed; elsewhere the whole cable is, and nothing is sized.
+  const uy = plan(INPUTS, uySite, opts());
+  assert.ok(uy.unpriced.some((u) => u.what === "The splice where each home taps its feeder"));
+  assert.ok(!uy.unpriced.some((u) => u.what === "Buried power cable to each home"));
+  assert.ok(base.unpriced.some((u) => u.what === "Buried power cable to each home"));
+  assert.ok(!sys(base, "energy").quantities.some((q) => q.id.startsWith("power_")));
+});
+
 test("wells are counted from the busiest day over the pumping hours at the region's yield, and each is priced", () => {
   const ft = 3.280839895;
   const hours = v("well_pumping_hours_per_day");
