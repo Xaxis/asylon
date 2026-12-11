@@ -930,6 +930,58 @@ test("in Uruguay a well is priced at Lavalleja's tender: metres drilled, PVC cas
   );
 });
 
+test("in Uruguay the clinic's dressings follow WHO's emergency kit at public prices: a year's use and a stock for the closed months", () => {
+  const uySite = site({ id: "uy-test", country: "UY" });
+  const uy = plan(INPUTS, uySite, opts());
+  const prices = [
+    ["iehk_gauze_compress", "uy_gauze_compress_uyu"],
+    ["iehk_gauze_bandage_rolls", "uy_gauze_bandage_uyu"],
+    ["iehk_elastic_bandage_rolls", "uy_elastic_bandage_uyu"],
+    ["iehk_tape_rolls", "uy_adhesive_tape_uyu"],
+    ["iehk_cotton_wool_kg", "uy_cotton_wool_uyu_per_kg"],
+  ] as const;
+  // The kit's basic module serves its people for its months; the village uses it at that rate.
+  const modulesYear = (uy.people * 12) / (v("iehk_basic_people") * v("iehk_basic_months"));
+  const uyuPerModule = prices.reduce((s, [n, p]) => s + v(n) * v(p), 0);
+  const year = (modulesYear * uyuPerModule * (1 + v("uy_vat_pct") / 100)) / v("fx_uyu_per_usd");
+  assert.ok(year > 0);
+  near(qty(uy, "health", "dressings_usd_year"), year, 1e-9, "a year of dressings");
+  let free = INPUTS;
+  for (const [, p] of prices) free = withValue(free, p, 0);
+  const none = plan(free, uySite, opts());
+  near(
+    sys(uy, "health").opex_year.value - sys(none, "health").opex_year.value,
+    year,
+    1e-9,
+    "the running cost is a year's use",
+  );
+  // The stock is a year's use scaled to the months the village can stay closed, here set apart
+  // from the medicines' months.
+  const closed = (inputs: InputMap) =>
+    plan(withValue(inputs, "isolation_capability_months", 4), uySite, opts());
+  near(
+    sys(closed(INPUTS), "health").capex.value - sys(closed(free), "health").capex.value,
+    (year * 4) / 12,
+    1e-9,
+    "the stock covers the months the village can stay closed",
+  );
+  // Twice the people, twice the dressings.
+  near(
+    qty(plan(INPUTS, uySite, opts({ people: uy.people * 2 })), "health", "dressings_usd_year"),
+    2 * year,
+    1e-9,
+    "in proportion to the people",
+  );
+  const old = "Dressings and clinic supplies beyond protective gear";
+  assert.ok(!uy.unpriced.some((u) => u.what === old));
+  assert.ok(
+    uy.unpriced.some((u) => u.what === "Clinic supplies beyond the emergency kit's dressings"),
+  );
+  // Elsewhere no seller's price was found: nothing is counted and the dressings stay listed.
+  assert.ok(!sys(base, "health").quantities.some((x) => x.id === "dressings_usd_year"));
+  assert.ok(base.unpriced.some((u) => u.what === old));
+});
+
 test("in Uruguay the lane and the survey are priced in pesos at public awards, in place of the US prices", () => {
   const uySite = site({ id: "uy-test", country: "UY" });
   const uy = plan(INPUTS, uySite, opts());

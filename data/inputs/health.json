@@ -1093,5 +1093,166 @@
       "wem2026expedition"
     ],
     "date": "2026-11"
+  },
+  {
+    "id": "iehk_basic_people",
+    "value": 1000,
+    "low": 1000,
+    "high": 1000,
+    "unit": "people",
+    "kind": "spec",
+    "note": "The people one basic module of WHO's emergency health kit serves, 'for 1000 people for three months'. The kit is meant for the early phase of an emergency and not for re-supply, so its rates are an emergency floor, not measured use.",
+    "sources": [
+      "who2019iehk2017"
+    ],
+    "date": "2017"
+  },
+  {
+    "id": "iehk_basic_months",
+    "value": 3,
+    "low": 3,
+    "high": 3,
+    "unit": "months",
+    "kind": "spec",
+    "note": "The months one basic module of WHO's emergency health kit lasts.",
+    "sources": [
+      "who2019iehk2017"
+    ],
+    "date": "2017"
+  },
+  {
+    "id": "iehk_gauze_compress",
+    "value": 500,
+    "low": 500,
+    "high": 500,
+    "unit": "compresses per basic module",
+    "kind": "spec",
+    "note": "'Compress, gauze, 10 x 10 cm, non-sterile': 500 in the basic module.",
+    "sources": [
+      "who2019iehk2017"
+    ],
+    "date": "2017"
+  },
+  {
+    "id": "iehk_gauze_bandage_rolls",
+    "value": 200,
+    "low": 200,
+    "high": 200,
+    "unit": "rolls per basic module",
+    "kind": "spec",
+    "note": "'Bandage, gauze, 8 cm x 4 m, roll': 200 in the basic module.",
+    "sources": [
+      "who2019iehk2017"
+    ],
+    "date": "2017"
+  },
+  {
+    "id": "iehk_elastic_bandage_rolls",
+    "value": 20,
+    "low": 20,
+    "high": 20,
+    "unit": "rolls per basic module",
+    "kind": "spec",
+    "note": "'Bandage, elastic, 7.5 cm x 5 m, roll': 20 in the basic module.",
+    "sources": [
+      "who2019iehk2017"
+    ],
+    "date": "2017"
+  },
+  {
+    "id": "iehk_tape_rolls",
+    "value": 30,
+    "low": 30,
+    "high": 30,
+    "unit": "rolls per basic module",
+    "kind": "spec",
+    "note": "'Tape, adhesive, zinc oxide, 2.5 cm x 5 m': 30 in the basic module.",
+    "sources": [
+      "who2019iehk2017"
+    ],
+    "date": "2017"
+  },
+  {
+    "id": "iehk_cotton_wool_kg",
+    "value": 1,
+    "low": 1,
+    "high": 1,
+    "unit": "kg per basic module",
+    "kind": "spec",
+    "note": "'Cotton wool, 500 g, roll, non-sterile': 2 rolls, 1 kg, in the basic module.",
+    "sources": [
+      "who2019iehk2017"
+    ],
+    "date": "2017"
+  },
+  {
+    "id": "uy_gauze_compress_uyu",
+    "value": 1.61,
+    "low": 1.29,
+    "high": 1.61,
+    "unit": "UYU per compress",
+    "kind": "price",
+    "note": "Folded non-sterile gauze, 10 x 10 cm, before IVA: the Hospital de Clínicas paid UYU 1.61 for 45,500 in August 2026 and 1.29 for 100,000 in September 2026. A village buys far fewer.",
+    "sources": [
+      "udelar2026gasaclinicasuy"
+    ],
+    "date": "2026-09"
+  },
+  {
+    "id": "uy_gauze_bandage_uyu",
+    "value": 5.4932,
+    "low": 4.49,
+    "high": 5.4932,
+    "unit": "UYU per roll",
+    "kind": "price",
+    "note": "Gauze bandage 10 cm wide, before IVA: UYU 5.4932 for a 3 m roll under the state's framework agreement in Lavalleja (December 2026), and 4.49 paid by ASSE in Rocha in November 2026. Uruguay buys 10 cm rolls, wider and shorter than the kit's 8 cm x 4 m.",
+    "sources": [
+      "arce2023cm5materialblancouy",
+      "asse2026rochainsumosuy"
+    ],
+    "date": "2026-12"
+  },
+  {
+    "id": "uy_elastic_bandage_uyu",
+    "value": 32.7,
+    "low": 14.0,
+    "high": 44.7869,
+    "unit": "UYU per roll",
+    "kind": "price",
+    "note": "Elastic bandage, before IVA: UYU 32.70 for the 7.5 cm width the kit names, paid by ASSE in Salto in May 2026; low 14.00 for a 10 cm roll in Bella Unión (May 2026), high 44.7869 for a 10 cm roll in Flores (October 2025). The awards do not give the length.",
+    "sources": [
+      "asse2026saltovendasuy",
+      "asse2026bellaunionuy",
+      "asse2025floresvendasuy"
+    ],
+    "date": "2026-05"
+  },
+  {
+    "id": "uy_adhesive_tape_uyu",
+    "value": 39.0,
+    "low": 31.1,
+    "high": 39.0,
+    "unit": "UYU per roll",
+    "kind": "price",
+    "note": "Cloth adhesive tape 2.5 cm wide, before IVA: UYU 39.00 paid by ASSE's Hospital del Cerro in April 2026, 31.10 by ASSE in Rocha in November 2026. No award names zinc oxide tape, the kit's kind, and none gives the length.",
+    "sources": [
+      "asse2026cerroinsumosuy",
+      "asse2026rochainsumosuy"
+    ],
+    "date": "2026-11"
+  },
+  {
+    "id": "uy_cotton_wool_uyu_per_kg",
+    "value": 195,
+    "low": 184.13,
+    "high": 238.22,
+    "unit": "UYU per kg",
+    "kind": "price",
+    "note": "Hydrophilic cotton in 400 g packs, before IVA: UYU 78.00 a pack paid by ASSE in San José in June 2025, so 195 a kg; the framework agreement's Lavalleja prices run from 73.653 to 95.2893 a pack (184.13 to 238.22 a kg).",
+    "sources": [
+      "asse2025sanjosealgodonuy",
+      "arce2023cm5materialblancouy"
+    ],
+    "date": "2026-12"
   }
 ]

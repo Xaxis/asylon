@@ -59,7 +59,7 @@ buildings set back from it, with 0.1 and 1 km as its range.
 **What the totals leave out.** Where no input prices a thing, the model lists it as unpriced and
 leaves it out of the totals rather than count it as zero. Today that includes title insurance, and
 outside Uruguay the other closing costs and the buried power cable to the homes; the slow sand filter beds; dressings and clinic
-supplies beyond protective gear; digging the root cellar below grade; and farm tools and the first
+supplies beyond protective gear (in Uruguay, beyond the dressings); digging the root cellar below grade; and farm tools and the first
 year's seed, which the model cannot list until it plans crop by crop. Outside the United States and
 Uruguay it adds property tax, whose inputs are those two countries' law; legal costs, except where a country's own fees for
 the co-operative are priced and only lawyers' fees are left out; what the law asks of a shared
@@ -621,6 +621,20 @@ and bought again each year as it is used. Properly stored, most
 lots tested in the US stockpile program stayed usable at least a year past their dates
 [@lyon2006slep], which argues for careful storage and rotation, not for keeping expired drugs
 [@fda2024expired].
+
+In Uruguay the clinic's dressings are priced too. WHO's emergency health kit gives a basic module
+"for 1000 people for three months", meant for health workers with limited training, with gauze
+compresses, gauze and elastic bandages, adhesive tape and cotton wool [@who2019iehk2017]. The model
+uses that rate for a year and keeps a stock for the months the village can stay closed, at what
+Uruguay's public hospitals paid for each item in 2025 and 2026 [@udelar2026gasaclinicasuy;
+@arce2023cm5materialblancouy; @asse2026rochainsumosuy; @asse2026cerroinsumosuy;
+@asse2026saltovendasuy; @asse2025floresvendasuy; @asse2026bellaunionuy; @asse2025sanjosealgodonuy],
+with IVA. The kit is made for the first weeks of an emergency and "not intended as re-supply kits",
+so its rate is a floor, not a measure of what a farming village uses. The calculator shows the
+cost a year; it is small beside the medicines, so a village that used several times as much would
+barely notice it.
+Syringes, needles, sutures and the rest of the kit's module for physicians are not priced, and
+outside Uruguay no seller's price for dressings was found.
 
 **What we chose and why.** Disease is a large threat against which a small village that can close
 its doors has real leverage, so health spends on keeping infection out and clean air in, and on

@@ -1223,6 +1223,21 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   // keeps and then bought again each year as it is used and rotated.
   const medsYearUsd = N * get("med_stock_cost_usd_per_person_year");
   const medsStockUsd = (medsYearUsd * get("med_supply_months_chronic")) / MONTHS_PER_YEAR;
+  // Dressings in Uruguay: the renewable dressings of WHO's emergency health kit's basic module, at
+  // its rate for its people and months, bought at Uruguayan public prices with IVA. A year's use
+  // is a running cost, and a stock for the months the village can stay closed is bought at the
+  // start, as the protective gear is. Elsewhere no seller's price was found.
+  const uyHealth = lawOf(c) === "UY";
+  const dressingsYearUsd = uyHealth
+    ? (((N * MONTHS_PER_YEAR) / (get("iehk_basic_people") * get("iehk_basic_months"))) *
+        (get("iehk_gauze_compress") * get("uy_gauze_compress_uyu") +
+          get("iehk_gauze_bandage_rolls") * get("uy_gauze_bandage_uyu") +
+          get("iehk_elastic_bandage_rolls") * get("uy_elastic_bandage_uyu") +
+          get("iehk_tape_rolls") * get("uy_adhesive_tape_uyu") +
+          get("iehk_cotton_wool_kg") * get("uy_cotton_wool_uyu_per_kg")) *
+        (1 + get("uy_vat_pct") / 100)) /
+      get("fx_uyu_per_usd")
+    : 0;
   const health: Part = {
     quantities: [
       q("quarantine_units", "Quarantine cabins", "cabins", quarantineUnits),
@@ -1255,20 +1270,39 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       get("staff_midwifery_min") * get("course_cpm_tuition_usd") +
       // The dentistry course is priced in pounds.
       (get("staff_dental_trained_min") * get("course_dental_price_gbp")) / get("fx_gbp_per_usd") +
-      medsStockUsd,
+      medsStockUsd +
+      dressingsYearUsd * isolationYears,
     opex:
       medsYearUsd +
+      dressingsYearUsd +
       hepaUnits * get("hepa_filter_cost_usd_per_year") +
       (wfrs * get("course_wfr_price_usd")) / get("course_wfr_valid_years") +
       (emts * get("course_emt_price_usd")) / get("course_emt_recert_years") +
       N * get("nitrile_glove_boxes_per_person") * get("nitrile_glove_box_price_usd"),
     note: "A clinic with emergency equipment, quarantine cabins, clean air in every shared room, respirators and protective gear for the isolation period, a year of medicines for every member, and trained members: first responders, EMTs, a midwife and emergency dentistry.",
   };
-  unpriced.push({
-    system: "health",
-    what: "Dressings and clinic supplies beyond protective gear",
-    why: "Every supplier page we tried refused our request. The medicines and protective gear are priced.",
-  });
+  if (uyHealth)
+    health.quantities.push(
+      q(
+        "dressings_usd_year",
+        "Dressings a year, at WHO's emergency kit's rate",
+        "USD/year",
+        dressingsYearUsd,
+      ),
+    );
+  unpriced.push(
+    uyHealth
+      ? {
+          system: "health",
+          what: "Clinic supplies beyond the emergency kit's dressings",
+          why: "The dressings are priced at the rate of WHO's emergency kit for health workers with limited training, an emergency floor rather than measured use. Syringes, needles, sutures and the other supplies of its module for physicians are not priced.",
+        }
+      : {
+          system: "health",
+          what: "Dressings and clinic supplies beyond protective gear",
+          why: "Every supplier page we tried refused our request. The medicines and protective gear are priced.",
+        },
+  );
 
   // Energy ---------------------------------------------------------------------------------------
   // Electricity: per-person loads (less the per-person comms share, which the comms kit replaces),

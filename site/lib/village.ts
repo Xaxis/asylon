@@ -62,6 +62,8 @@ export const INPUT_LABELS: Record<string, string> = {
   legal_attorney_usd_per_hour: "Lawyer's hourly rate",
   legal_formation_attorney_hours: "Lawyer's hours to form the entities",
   med_stock_cost_usd_per_person_year: "Medicines per person",
+  uy_elastic_bandage_uyu: "Elastic bandage, a roll",
+  uy_adhesive_tape_uyu: "Adhesive tape, a roll",
   elec_dhw_heat_pump_kwh_per_person_day: "Hot water electricity per person",
   pv_installed_usd_per_w_offgrid_contracted: "Solar installed cost per watt",
   pv_snow_loss_annual_fraction_general: "Solar lost to snow",

@@ -1971,17 +1971,43 @@
               "inputs": [
                 "isolation_capability_months"
               ]
+            },
+            {
+              "id": "dressings_usd_year",
+              "label": "Dressings a year, at WHO's emergency kit's rate",
+              "value": {
+                "low": 4.097,
+                "value": 4.712,
+                "high": 5.007
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
+                "uy_adhesive_tape_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
+                "uy_vat_pct"
+              ]
             }
           ],
           "capex": {
-            "low": 94940,
+            "low": 94950,
             "value": 110100,
             "high": 136200
           },
           "opex_year": {
-            "low": 2389,
-            "value": 2646,
-            "high": 6135
+            "low": 2394,
+            "value": 2651,
+            "high": 6139
           },
           "note": "A clinic with emergency equipment, quarantine cabins, clean air in every shared room, respirators and protective gear for the isolation period, a year of medicines for every member, and trained members: first responders, EMTs, a midwife and emergency dentistry."
         },
@@ -2281,9 +2307,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 41250,
-                "value": 47430,
-                "high": 74340
+                "low": 41260,
+                "value": 47440,
+                "high": 74350
               },
               "unit": "USD/year",
               "inputs": [
@@ -2321,6 +2347,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -2358,9 +2391,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -2390,8 +2429,8 @@
               "label": "Cash need per remote earner",
               "value": {
                 "low": 13590,
-                "value": 24320,
-                "high": 42880
+                "value": 24330,
+                "high": 42890
               },
               "unit": "USD/year",
               "inputs": [
@@ -2429,6 +2468,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -2468,9 +2514,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -2645,9 +2697,9 @@
           "high": 2183000
         },
         "opex_year": {
-          "low": 41250,
-          "value": 47430,
-          "high": 74340
+          "low": 41260,
+          "value": 47440,
+          "high": 74350
         },
         "capex_per_person": {
           "low": 135600,
@@ -2655,9 +2707,9 @@
           "high": 218300
         },
         "opex_per_person_year": {
-          "low": 4125,
-          "value": 4743,
-          "high": 7434
+          "low": 4126,
+          "value": 4744,
+          "high": 7435
         }
       },
       "drivers": [
@@ -2835,6 +2887,13 @@
         "hepa_purifier_coverage_sqft",
         "hepa_purifier_price_usd",
         "homeschool_curriculum_usd_per_child_year",
+        "iehk_basic_months",
+        "iehk_basic_people",
+        "iehk_cotton_wool_kg",
+        "iehk_elastic_bandage_rolls",
+        "iehk_gauze_bandage_rolls",
+        "iehk_gauze_compress",
+        "iehk_tape_rolls",
         "insul_passivehouse_cost_premium",
         "insurance_shared_buildings_usd_per_year",
         "insurance_usd_per_home_year",
@@ -2964,6 +3023,7 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_adhesive_tape_uyu",
         "uy_art38_cession_share",
         "uy_cable_cu_4x10_uyu_per_m",
         "uy_cable_cu_4x16_uyu_per_m",
@@ -2971,6 +3031,10 @@
         "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_cotton_wool_uyu_per_kg",
+        "uy_elastic_bandage_uyu",
+        "uy_gauze_bandage_uyu",
+        "uy_gauze_compress_uyu",
         "uy_housing_coop_min_members",
         "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
@@ -3072,8 +3136,8 @@
         },
         {
           "system": "health",
-          "what": "Dressings and clinic supplies beyond protective gear",
-          "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+          "what": "Clinic supplies beyond the emergency kit's dressings",
+          "why": "The dressings are priced at the rate of WHO's emergency kit for health workers with limited training, an emergency floor rather than measured use. Syringes, needles, sutures and the other supplies of its module for physicians are not priced."
         },
         {
           "system": "energy",
@@ -5072,6 +5136,32 @@
               "inputs": [
                 "isolation_capability_months"
               ]
+            },
+            {
+              "id": "dressings_usd_year",
+              "label": "Dressings a year, at WHO's emergency kit's rate",
+              "value": {
+                "low": 12.29,
+                "value": 14.13,
+                "high": 15.02
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
+                "uy_adhesive_tape_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
+                "uy_vat_pct"
+              ]
             }
           ],
           "capex": {
@@ -5080,9 +5170,9 @@
             "high": 174400
           },
           "opex_year": {
-            "low": 4210,
-            "value": 5134,
-            "high": 9024
+            "low": 4224,
+            "value": 5149,
+            "high": 9038
           },
           "note": "A clinic with emergency equipment, quarantine cabins, clean air in every shared room, respirators and protective gear for the isolation period, a year of medicines for every member, and trained members: first responders, EMTs, a midwife and emergency dentistry."
         },
@@ -5386,7 +5476,7 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 91700,
+                "low": 91710,
                 "value": 108400,
                 "high": 178600
               },
@@ -5426,6 +5516,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -5465,9 +5562,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -5497,7 +5600,7 @@
               "label": "Cash need per remote earner",
               "value": {
                 "low": 10210,
-                "value": 18520,
+                "value": 18530,
                 "high": 33800
               },
               "unit": "USD/year",
@@ -5536,6 +5639,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -5577,9 +5687,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -5754,7 +5870,7 @@
           "high": 5622000
         },
         "opex_year": {
-          "low": 91700,
+          "low": 91710,
           "value": 108400,
           "high": 178600
         },
@@ -5765,7 +5881,7 @@
         },
         "opex_per_person_year": {
           "low": 3057,
-          "value": 3612,
+          "value": 3613,
           "high": 5952
         }
       },
@@ -5944,6 +6060,13 @@
         "hepa_purifier_coverage_sqft",
         "hepa_purifier_price_usd",
         "homeschool_curriculum_usd_per_child_year",
+        "iehk_basic_months",
+        "iehk_basic_people",
+        "iehk_cotton_wool_kg",
+        "iehk_elastic_bandage_rolls",
+        "iehk_gauze_bandage_rolls",
+        "iehk_gauze_compress",
+        "iehk_tape_rolls",
         "insul_passivehouse_cost_premium",
         "insurance_shared_buildings_usd_per_year",
         "insurance_usd_per_home_year",
@@ -6073,6 +6196,7 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_adhesive_tape_uyu",
         "uy_art38_cession_share",
         "uy_cable_cu_4x10_uyu_per_m",
         "uy_cable_cu_4x16_uyu_per_m",
@@ -6080,6 +6204,10 @@
         "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_cotton_wool_uyu_per_kg",
+        "uy_elastic_bandage_uyu",
+        "uy_gauze_bandage_uyu",
+        "uy_gauze_compress_uyu",
         "uy_housing_coop_min_members",
         "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
@@ -6181,8 +6309,8 @@
         },
         {
           "system": "health",
-          "what": "Dressings and clinic supplies beyond protective gear",
-          "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+          "what": "Clinic supplies beyond the emergency kit's dressings",
+          "why": "The dressings are priced at the rate of WHO's emergency kit for health workers with limited training, an emergency floor rather than measured use. Syringes, needles, sutures and the other supplies of its module for physicians are not priced."
         },
         {
           "system": "energy",
@@ -8158,17 +8286,43 @@
               "inputs": [
                 "isolation_capability_months"
               ]
+            },
+            {
+              "id": "dressings_usd_year",
+              "label": "Dressings a year, at WHO's emergency kit's rate",
+              "value": {
+                "low": 40.97,
+                "value": 47.12,
+                "high": 50.07
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
+                "uy_adhesive_tape_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
+                "uy_vat_pct"
+              ]
             }
           ],
           "capex": {
-            "low": 190600,
-            "value": 307800,
+            "low": 190700,
+            "value": 307900,
             "high": 423400
           },
           "opex_year": {
-            "low": 13890,
-            "value": 17840,
-            "high": 32210
+            "low": 13940,
+            "value": 17890,
+            "high": 32260
           },
           "note": "A clinic with emergency equipment, quarantine cabins, clean air in every shared room, respirators and protective gear for the isolation period, a year of medicines for every member, and trained members: first responders, EMTs, a midwife and emergency dentistry."
         },
@@ -8473,8 +8627,8 @@
               "label": "Cash the priced running costs need",
               "value": {
                 "low": 281700,
-                "value": 336600,
-                "high": 568900
+                "value": 336700,
+                "high": 569000
               },
               "unit": "USD/year",
               "inputs": [
@@ -8511,6 +8665,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -8550,9 +8711,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -8581,8 +8748,8 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 9458,
-                "value": 17260,
+                "low": 9460,
+                "value": 17270,
                 "high": 32080
               },
               "unit": "USD/year",
@@ -8620,6 +8787,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -8661,9 +8835,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -8841,8 +9021,8 @@
         },
         "opex_year": {
           "low": 281700,
-          "value": 336600,
-          "high": 568900
+          "value": 336700,
+          "high": 569000
         },
         "capex_per_person": {
           "low": 104300,
@@ -8851,8 +9031,8 @@
         },
         "opex_per_person_year": {
           "low": 2817,
-          "value": 3366,
-          "high": 5689
+          "value": 3367,
+          "high": 5690
         }
       },
       "drivers": [
@@ -9030,6 +9210,13 @@
         "hepa_purifier_coverage_sqft",
         "hepa_purifier_price_usd",
         "homeschool_curriculum_usd_per_child_year",
+        "iehk_basic_months",
+        "iehk_basic_people",
+        "iehk_cotton_wool_kg",
+        "iehk_elastic_bandage_rolls",
+        "iehk_gauze_bandage_rolls",
+        "iehk_gauze_compress",
+        "iehk_tape_rolls",
         "insul_passivehouse_cost_premium",
         "insurance_shared_buildings_usd_per_year",
         "insurance_usd_per_home_year",
@@ -9159,6 +9346,7 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_adhesive_tape_uyu",
         "uy_art38_cession_share",
         "uy_cable_cu_4x10_uyu_per_m",
         "uy_cable_cu_4x16_uyu_per_m",
@@ -9166,6 +9354,10 @@
         "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_cotton_wool_uyu_per_kg",
+        "uy_elastic_bandage_uyu",
+        "uy_gauze_bandage_uyu",
+        "uy_gauze_compress_uyu",
         "uy_housing_coop_min_members",
         "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
@@ -9267,8 +9459,8 @@
         },
         {
           "system": "health",
-          "what": "Dressings and clinic supplies beyond protective gear",
-          "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+          "what": "Clinic supplies beyond the emergency kit's dressings",
+          "why": "The dressings are priced at the rate of WHO's emergency kit for health workers with limited training, an emergency floor rather than measured use. Syringes, needles, sutures and the other supplies of its module for physicians are not priced."
         },
         {
           "system": "energy",
@@ -11235,17 +11427,43 @@
               "inputs": [
                 "isolation_capability_months"
               ]
+            },
+            {
+              "id": "dressings_usd_year",
+              "label": "Dressings a year, at WHO's emergency kit's rate",
+              "value": {
+                "low": 4.097,
+                "value": 4.712,
+                "high": 5.007
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
+                "uy_adhesive_tape_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
+                "uy_vat_pct"
+              ]
             }
           ],
           "capex": {
-            "low": 94940,
+            "low": 94950,
             "value": 110100,
             "high": 136200
           },
           "opex_year": {
-            "low": 2389,
-            "value": 2646,
-            "high": 6135
+            "low": 2394,
+            "value": 2651,
+            "high": 6139
           },
           "note": "A clinic with emergency equipment, quarantine cabins, clean air in every shared room, respirators and protective gear for the isolation period, a year of medicines for every member, and trained members: first responders, EMTs, a midwife and emergency dentistry."
         },
@@ -11544,7 +11762,7 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 41500,
+                "low": 41510,
                 "value": 47530,
                 "high": 74440
               },
@@ -11583,6 +11801,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -11620,9 +11845,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -11652,7 +11883,7 @@
               "label": "Cash need per remote earner",
               "value": {
                 "low": 13640,
-                "value": 24370,
+                "value": 24380,
                 "high": 42950
               },
               "unit": "USD/year",
@@ -11690,6 +11921,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -11729,9 +11967,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -11910,7 +12154,7 @@
           "high": 2248000
         },
         "opex_year": {
-          "low": 41500,
+          "low": 41510,
           "value": 47530,
           "high": 74440
         },
@@ -11920,7 +12164,7 @@
           "high": 224800
         },
         "opex_per_person_year": {
-          "low": 4150,
+          "low": 4151,
           "value": 4753,
           "high": 7444
         }
@@ -12100,6 +12344,13 @@
         "hepa_purifier_coverage_sqft",
         "hepa_purifier_price_usd",
         "homeschool_curriculum_usd_per_child_year",
+        "iehk_basic_months",
+        "iehk_basic_people",
+        "iehk_cotton_wool_kg",
+        "iehk_elastic_bandage_rolls",
+        "iehk_gauze_bandage_rolls",
+        "iehk_gauze_compress",
+        "iehk_tape_rolls",
         "insul_passivehouse_cost_premium",
         "insurance_shared_buildings_usd_per_year",
         "insurance_usd_per_home_year",
@@ -12230,6 +12481,7 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_adhesive_tape_uyu",
         "uy_art38_cession_share",
         "uy_cable_cu_4x10_uyu_per_m",
         "uy_cable_cu_4x16_uyu_per_m",
@@ -12237,6 +12489,10 @@
         "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_cotton_wool_uyu_per_kg",
+        "uy_elastic_bandage_uyu",
+        "uy_gauze_bandage_uyu",
+        "uy_gauze_compress_uyu",
         "uy_housing_coop_min_members",
         "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
@@ -12338,8 +12594,8 @@
         },
         {
           "system": "health",
-          "what": "Dressings and clinic supplies beyond protective gear",
-          "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+          "what": "Clinic supplies beyond the emergency kit's dressings",
+          "why": "The dressings are priced at the rate of WHO's emergency kit for health workers with limited training, an emergency floor rather than measured use. Syringes, needles, sutures and the other supplies of its module for physicians are not priced."
         },
         {
           "system": "energy",
@@ -14360,6 +14616,32 @@
               "inputs": [
                 "isolation_capability_months"
               ]
+            },
+            {
+              "id": "dressings_usd_year",
+              "label": "Dressings a year, at WHO's emergency kit's rate",
+              "value": {
+                "low": 12.29,
+                "value": 14.13,
+                "high": 15.02
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
+                "uy_adhesive_tape_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
+                "uy_vat_pct"
+              ]
             }
           ],
           "capex": {
@@ -14368,9 +14650,9 @@
             "high": 174400
           },
           "opex_year": {
-            "low": 4210,
-            "value": 5134,
-            "high": 9024
+            "low": 4224,
+            "value": 5149,
+            "high": 9038
           },
           "note": "A clinic with emergency equipment, quarantine cabins, clean air in every shared room, respirators and protective gear for the isolation period, a year of medicines for every member, and trained members: first responders, EMTs, a midwife and emergency dentistry."
         },
@@ -14672,9 +14954,9 @@
               "id": "cash_need_usd_year",
               "label": "Cash the priced running costs need",
               "value": {
-                "low": 92040,
+                "low": 92050,
                 "value": 108700,
-                "high": 178800
+                "high": 178900
               },
               "unit": "USD/year",
               "inputs": [
@@ -14711,6 +14993,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -14750,9 +15039,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -14782,8 +15077,8 @@
               "label": "Cash need per remote earner",
               "value": {
                 "low": 10240,
-                "value": 18570,
-                "high": 33860
+                "value": 18580,
+                "high": 33870
               },
               "unit": "USD/year",
               "inputs": [
@@ -14820,6 +15115,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -14861,9 +15163,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -15037,9 +15345,9 @@
           "high": 5804000
         },
         "opex_year": {
-          "low": 92040,
+          "low": 92050,
           "value": 108700,
-          "high": 178800
+          "high": 178900
         },
         "capex_per_person": {
           "low": 114400,
@@ -15049,7 +15357,7 @@
         "opex_per_person_year": {
           "low": 3068,
           "value": 3622,
-          "high": 5961
+          "high": 5962
         }
       },
       "drivers": [
@@ -15227,6 +15535,13 @@
         "hepa_purifier_coverage_sqft",
         "hepa_purifier_price_usd",
         "homeschool_curriculum_usd_per_child_year",
+        "iehk_basic_months",
+        "iehk_basic_people",
+        "iehk_cotton_wool_kg",
+        "iehk_elastic_bandage_rolls",
+        "iehk_gauze_bandage_rolls",
+        "iehk_gauze_compress",
+        "iehk_tape_rolls",
         "insul_passivehouse_cost_premium",
         "insurance_shared_buildings_usd_per_year",
         "insurance_usd_per_home_year",
@@ -15357,6 +15672,7 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_adhesive_tape_uyu",
         "uy_art38_cession_share",
         "uy_cable_cu_4x10_uyu_per_m",
         "uy_cable_cu_4x16_uyu_per_m",
@@ -15364,6 +15680,10 @@
         "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_cotton_wool_uyu_per_kg",
+        "uy_elastic_bandage_uyu",
+        "uy_gauze_bandage_uyu",
+        "uy_gauze_compress_uyu",
         "uy_housing_coop_min_members",
         "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
@@ -15465,8 +15785,8 @@
         },
         {
           "system": "health",
-          "what": "Dressings and clinic supplies beyond protective gear",
-          "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+          "what": "Clinic supplies beyond the emergency kit's dressings",
+          "why": "The dressings are priced at the rate of WHO's emergency kit for health workers with limited training, an emergency floor rather than measured use. Syringes, needles, sutures and the other supplies of its module for physicians are not priced."
         },
         {
           "system": "energy",
@@ -17449,17 +17769,43 @@
               "inputs": [
                 "isolation_capability_months"
               ]
+            },
+            {
+              "id": "dressings_usd_year",
+              "label": "Dressings a year, at WHO's emergency kit's rate",
+              "value": {
+                "low": 40.97,
+                "value": 47.12,
+                "high": 50.07
+              },
+              "unit": "USD/year",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
+                "uy_adhesive_tape_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
+                "uy_vat_pct"
+              ]
             }
           ],
           "capex": {
-            "low": 190600,
-            "value": 307800,
+            "low": 190700,
+            "value": 307900,
             "high": 423400
           },
           "opex_year": {
-            "low": 13890,
-            "value": 17840,
-            "high": 32210
+            "low": 13940,
+            "value": 17890,
+            "high": 32260
           },
           "note": "A clinic with emergency equipment, quarantine cabins, clean air in every shared room, respirators and protective gear for the isolation period, a year of medicines for every member, and trained members: first responders, EMTs, a midwife and emergency dentistry."
         },
@@ -17799,6 +18145,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -17838,9 +18191,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -17869,9 +18228,9 @@
               "id": "cash_need_per_earner",
               "label": "Cash need per remote earner",
               "value": {
-                "low": 9488,
+                "low": 9489,
                 "value": 17310,
-                "high": 32140
+                "high": 32150
               },
               "unit": "USD/year",
               "inputs": [
@@ -17907,6 +18266,13 @@
                 "heat_wh_per_m2_hdd_passive",
                 "hepa_filter_cost_usd_per_year",
                 "homeschool_curriculum_usd_per_child_year",
+                "iehk_basic_months",
+                "iehk_basic_people",
+                "iehk_cotton_wool_kg",
+                "iehk_elastic_bandage_rolls",
+                "iehk_gauze_bandage_rolls",
+                "iehk_gauze_compress",
+                "iehk_tape_rolls",
                 "insul_passivehouse_cost_premium",
                 "insurance_shared_buildings_usd_per_year",
                 "insurance_usd_per_home_year",
@@ -17948,9 +18314,15 @@
                 "uv_energy_kwh_per_year",
                 "uv_lamp_interval_h",
                 "uv_lamp_price_usd",
+                "uy_adhesive_tape_uyu",
                 "uy_coop_annual_uyu",
+                "uy_cotton_wool_uyu_per_kg",
+                "uy_elastic_bandage_uyu",
+                "uy_gauze_bandage_uyu",
+                "uy_gauze_compress_uyu",
                 "uy_rural_contribution_pct",
                 "uy_rural_valor_real_uyu_per_ha",
+                "uy_vat_pct",
                 "uy_water_chemistry_samples_per_year",
                 "uy_water_faecal_samples_per_year",
                 "uy_water_test_ur",
@@ -18318,6 +18690,13 @@
         "hepa_purifier_coverage_sqft",
         "hepa_purifier_price_usd",
         "homeschool_curriculum_usd_per_child_year",
+        "iehk_basic_months",
+        "iehk_basic_people",
+        "iehk_cotton_wool_kg",
+        "iehk_elastic_bandage_rolls",
+        "iehk_gauze_bandage_rolls",
+        "iehk_gauze_compress",
+        "iehk_tape_rolls",
         "insul_passivehouse_cost_premium",
         "insurance_shared_buildings_usd_per_year",
         "insurance_usd_per_home_year",
@@ -18448,6 +18827,7 @@
         "uv_lamp_interval_h",
         "uv_lamp_price_usd",
         "uv_system_14gpm_usd",
+        "uy_adhesive_tape_uyu",
         "uy_art38_cession_share",
         "uy_cable_cu_4x10_uyu_per_m",
         "uy_cable_cu_4x16_uyu_per_m",
@@ -18455,6 +18835,10 @@
         "uy_conduit_pvc63_uyu_per_m",
         "uy_coop_annual_uyu",
         "uy_coop_formation_uyu",
+        "uy_cotton_wool_uyu_per_kg",
+        "uy_elastic_bandage_uyu",
+        "uy_gauze_bandage_uyu",
+        "uy_gauze_compress_uyu",
         "uy_housing_coop_min_members",
         "uy_itp_buyer_pct",
         "uy_kerb_gutter_uyu_per_m",
@@ -18556,8 +18940,8 @@
         },
         {
           "system": "health",
-          "what": "Dressings and clinic supplies beyond protective gear",
-          "why": "Every supplier page we tried refused our request. The medicines and protective gear are priced."
+          "what": "Clinic supplies beyond the emergency kit's dressings",
+          "why": "The dressings are priced at the rate of WHO's emergency kit for health workers with limited training, an emergency floor rather than measured use. Syringes, needles, sutures and the other supplies of its module for physicians are not priced."
         },
         {
           "system": "energy",
@@ -21879,6 +22263,83 @@
       ]
     },
     {
+      "id": "iehk_basic_months",
+      "value": 3,
+      "low": 3,
+      "high": 3,
+      "unit": "months",
+      "kind": "spec",
+      "sources": [
+        "who2019iehk2017"
+      ]
+    },
+    {
+      "id": "iehk_basic_people",
+      "value": 1000,
+      "low": 1000,
+      "high": 1000,
+      "unit": "people",
+      "kind": "spec",
+      "sources": [
+        "who2019iehk2017"
+      ]
+    },
+    {
+      "id": "iehk_cotton_wool_kg",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "unit": "kg per basic module",
+      "kind": "spec",
+      "sources": [
+        "who2019iehk2017"
+      ]
+    },
+    {
+      "id": "iehk_elastic_bandage_rolls",
+      "value": 20,
+      "low": 20,
+      "high": 20,
+      "unit": "rolls per basic module",
+      "kind": "spec",
+      "sources": [
+        "who2019iehk2017"
+      ]
+    },
+    {
+      "id": "iehk_gauze_bandage_rolls",
+      "value": 200,
+      "low": 200,
+      "high": 200,
+      "unit": "rolls per basic module",
+      "kind": "spec",
+      "sources": [
+        "who2019iehk2017"
+      ]
+    },
+    {
+      "id": "iehk_gauze_compress",
+      "value": 500,
+      "low": 500,
+      "high": 500,
+      "unit": "compresses per basic module",
+      "kind": "spec",
+      "sources": [
+        "who2019iehk2017"
+      ]
+    },
+    {
+      "id": "iehk_tape_rolls",
+      "value": 30,
+      "low": 30,
+      "high": 30,
+      "unit": "rolls per basic module",
+      "kind": "spec",
+      "sources": [
+        "who2019iehk2017"
+      ]
+    },
+    {
       "id": "insul_passivehouse_cost_premium",
       "value": 0.045,
       "low": 0.02,
@@ -23846,6 +24307,18 @@
       ]
     },
     {
+      "id": "uy_adhesive_tape_uyu",
+      "value": 39,
+      "low": 31.1,
+      "high": 39,
+      "unit": "UYU per roll",
+      "kind": "price",
+      "sources": [
+        "asse2026cerroinsumosuy",
+        "asse2026rochainsumosuy"
+      ]
+    },
+    {
       "id": "uy_art38_cession_share",
       "value": 0.1,
       "low": 0.08,
@@ -23934,6 +24407,54 @@
         "inacoop2026pasosformalizar",
         "bcu2026cotizaciones",
         "gubuy2025inscripcioncoop"
+      ]
+    },
+    {
+      "id": "uy_cotton_wool_uyu_per_kg",
+      "value": 195,
+      "low": 184.13,
+      "high": 238.22,
+      "unit": "UYU per kg",
+      "kind": "price",
+      "sources": [
+        "asse2025sanjosealgodonuy",
+        "arce2023cm5materialblancouy"
+      ]
+    },
+    {
+      "id": "uy_elastic_bandage_uyu",
+      "value": 32.7,
+      "low": 14,
+      "high": 44.7869,
+      "unit": "UYU per roll",
+      "kind": "price",
+      "sources": [
+        "asse2026saltovendasuy",
+        "asse2026bellaunionuy",
+        "asse2025floresvendasuy"
+      ]
+    },
+    {
+      "id": "uy_gauze_bandage_uyu",
+      "value": 5.4932,
+      "low": 4.49,
+      "high": 5.4932,
+      "unit": "UYU per roll",
+      "kind": "price",
+      "sources": [
+        "arce2023cm5materialblancouy",
+        "asse2026rochainsumosuy"
+      ]
+    },
+    {
+      "id": "uy_gauze_compress_uyu",
+      "value": 1.61,
+      "low": 1.29,
+      "high": 1.61,
+      "unit": "UYU per compress",
+      "kind": "price",
+      "sources": [
+        "udelar2026gasaclinicasuy"
       ]
     },
     {
