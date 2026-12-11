@@ -185,5 +185,33 @@
       "lavalleja2019dec3571gubuy"
     ],
     "date": "2019"
+  },
+  {
+    "id": "uy_road_uyu_per_km",
+    "value": 3081023,
+    "low": 2626815,
+    "high": 4166013,
+    "unit": "UYU/km",
+    "kind": "price",
+    "note": "A 5 m gravel lane on a 30 cm granular base (CBR 60), with its earthworks, ditches, culverts and turning circles, with IVA and the social security on its site labour: the three bids for the national land-settlement agency's 2.65 km of access lanes in the Rosengurtt farm colony, awarded December 2025, with granular material from an outside quarry. Value is the middle bid (8,164,712.20 for the job); low the winning bid (6,961,061), whose social security INC found far below the others'; high the dearest (11,039,933.93). Not brought forward from December 2025.",
+    "sources": [
+      "inc2025rosengurttuy"
+    ],
+    "date": "2025-12"
+  },
+  {
+    "id": "uy_survey_uyu",
+    "value": 86276,
+    "low": 86276,
+    "high": 133700,
+    "unit": "UYU",
+    "kind": "price",
+    "note": "A surveyor's mensura of a rural padrón, with IVA: ANEP paid UYU 54,900 in August 2019 for a rural school's land in San José, which its works office found in line with what it usually pays, brought to November 2026 by the consumer price index (76.4803 to 120.1898). High is a 2025 urban job that also redrew the lots, UYU 133,700. The parcel's own size and terrain set the real fee.",
+    "sources": [
+      "anep2019mensurauy",
+      "pj2025mensurauy",
+      "ine2026ipcuy"
+    ],
+    "date": "2026-11"
   }
 ]

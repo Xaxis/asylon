@@ -930,6 +930,38 @@ test("in Uruguay a well is priced at Lavalleja's tender: metres drilled, PVC cas
   );
 });
 
+test("in Uruguay the lane and the survey are priced in pesos at public awards, in place of the US prices", () => {
+  const uySite = site({ id: "uy-test", country: "UY" });
+  const uy = plan(INPUTS, uySite, opts());
+  const fx = v("fx_uyu_per_usd");
+  near(qty(uy, "land", "survey_usd"), v("uy_survey_uyu") / fx, 1e-12, "the survey in pesos");
+  // The lane's price per km at its length; the US prices play no part.
+  const noUs = withValue(withValue(INPUTS, "road_usd_per_km_gravel", 0), "survey_parcel_usd", 0);
+  near(
+    sys(plan(noUs, uySite, opts()), "land").capex.value,
+    sys(uy, "land").capex.value,
+    1e-12,
+    "no US price",
+  );
+  const free = withValue(withValue(INPUTS, "uy_road_uyu_per_km", 0), "uy_survey_uyu", 0);
+  near(
+    sys(uy, "land").capex.value - sys(plan(free, uySite, opts()), "land").capex.value,
+    (qty(uy, "land", "road_km") * v("uy_road_uyu_per_km") + v("uy_survey_uyu")) / fx,
+    1e-9,
+    "lane and survey in pesos",
+  );
+  // A longer lane costs in proportion.
+  const long = plan(INPUTS, uySite, opts({ road_km: 1 }));
+  near(
+    sys(long, "land").capex.value - sys(uy, "land").capex.value,
+    ((1 - qty(uy, "land", "road_km")) * v("uy_road_uyu_per_km")) / fx,
+    1e-9,
+    "a kilometre of lane",
+  );
+  // Elsewhere the US prices stand.
+  near(qty(base, "land", "survey_usd"), v("survey_parcel_usd"), 1e-12, "the US survey");
+});
+
 test("in Uruguay power reaches the homes on copper feeders in conduit, each sized by UTE's formula at the inverters' output, split until none needs more than a shared line may carry", () => {
   const uySite = site({ id: "uy-test", country: "UY" });
   const priced: Record<number, string> = {

@@ -87,7 +87,7 @@ export function moneyPath(): MoneyPath {
     return p;
   };
   const [first, village] = [at(firstSize), at(villageSize)];
-  const run = (founders: number) => householdMoney({ first, village, inputs: v.inputs, founders });
+  const run = (founders: number) => householdMoney({ first, village, founders });
   const [fewest, most] = [run(circle[0]), run(circle[1])];
   const figures: MoneyPath["figures"] = {};
   for (const m of most.figures) {

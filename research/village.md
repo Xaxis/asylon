@@ -76,7 +76,8 @@ least a tenth of the sector it transforms. The second is the urban works it woul
 build at its own cost: Lavalleja asks a road surface at least 7 m wide on a granular base, paved,
 with kerb and gutter, culverts and drains, all built by the developer (Decreto 3571 arts. 64, 79 and
 95) [@lavalleja2019dec3571gubuy], and the national law adds street lighting. The model paves the
-road it already prices to that width with a double bituminous treatment over its gravel, at
+road it already prices to that width with a double bituminous treatment over its gravel, whose
+5 m leaves the base under the other 2 m uncounted, at
 Paysandú's award for the streets of a rural housing scheme [@arce2024paysandula40uy], kerbs it on
 both sides at Colonia's award [@arce2025coloniala11uy], and lights one side at Maldonado's award for
 an avenue with Salto's luminaire price added [@arce2026maldonadola28uy; @arce2024saltola29919uy].
@@ -447,6 +448,23 @@ cable is priced at what a departmental council paid in 2026 [@arce2026cerrolargo
 @arce2026cerrolargolp2uy; @arce2026cerrolargola39uy] and the conduit at retail
 [@sodimac2026tubo63uy]. The calculator shows the feeders and the copper for each size; the splice
 where each home taps its feeder is listed as unpriced.
+
+**The lane and the survey in Lavalleja.** In Uruguay the model prices the lane in at what a public
+body there paid for one, not at the US guide. The national land-settlement agency, INC, let a
+contract in December 2025 for 2.65 km of lanes inside a farm colony in Colonia, branches to the
+homes and dairies included, built for the daily milk truck: a carriageway 5 m wide on a 30 cm
+granular base, with the earthworks, ditches, culverts and turning circles, and the granular material
+from an outside quarry. Its board's minutes give all three bids with IVA and the social security on
+the site labour [@inc2025rosengurttuy]. The model prices a kilometre at the middle bid, UYU 8,164,712
+for the whole job, with the winning bid, whose social security INC found far below the others', as
+the low and the dearest as the high. A lane on the village's own parcel may cost less where its
+ground needs little cutting, and more where it crosses a stream. The survey is a surveyor's mensura
+of a rural padrón: ANEP paid UYU 54,900 with IVA in 2019 for a rural school's land in San José,
+which its works office found in line with what it usually pays [@anep2019mensurauy]. The model
+brings that to November 2026 by the consumer price index [@ine2026ipcuy], and takes a 2025 urban job
+that also redrew the lots, UYU 133,700, as the high [@pj2025mensurauy]. The real fee follows the
+parcel's size and terrain. Clearing and grading the building footprint stays at the US price an
+acre: no Uruguayan price for it was found.
 
 **Grid or no grid.** The strongest alternative to a village wholly off the grid is one connected to
 the grid, with the array and battery built to island when it fails. In Lavalleja the grid is UTE's.

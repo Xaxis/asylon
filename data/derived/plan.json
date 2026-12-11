@@ -252,6 +252,20 @@
               ]
             },
             {
+              "id": "survey_usd",
+              "label": "Surveying the parcel when it is bought",
+              "value": {
+                "low": 2123,
+                "value": 2124,
+                "high": 3291
+              },
+              "unit": "USD",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "uy_survey_uyu"
+              ]
+            },
+            {
               "id": "cadastral_value_usd",
               "label": "The land's cadastral value (valor real), on which it is taxed",
               "value": {
@@ -389,9 +403,9 @@
             }
           ],
           "capex": {
-            "low": 21800,
-            "value": 81070,
-            "high": 178400
+            "low": 19990,
+            "value": 43330,
+            "high": 90360
           },
           "opex_year": {
             "low": 8.037,
@@ -2626,9 +2640,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1389000,
-          "value": 1661000,
-          "high": 2227000
+          "low": 1356000,
+          "value": 1623000,
+          "high": 2183000
         },
         "opex_year": {
           "low": 41250,
@@ -2636,9 +2650,9 @@
           "high": 74340
         },
         "capex_per_person": {
-          "low": 138900,
-          "value": 166100,
-          "high": 222700
+          "low": 135600,
+          "value": 162300,
+          "high": 218300
         },
         "opex_per_person_year": {
           "low": 4125,
@@ -2663,13 +2677,13 @@
           "direction": "high raises"
         },
         {
-          "id": "road_km_default",
-          "swing_usd": 142200,
+          "id": "battery_installed_usd_per_kwh",
+          "swing_usd": 132000,
           "direction": "high raises"
         },
         {
-          "id": "battery_installed_usd_per_kwh",
-          "swing_usd": 132000,
+          "id": "road_km_default",
+          "swing_usd": 68250,
           "direction": "high raises"
         },
         {
@@ -2683,11 +2697,6 @@
           "direction": "high raises"
         },
         {
-          "id": "road_usd_per_km_gravel",
-          "swing_usd": 56400,
-          "direction": "high raises"
-        },
-        {
           "id": "floor_m2_clinic_min",
           "swing_usd": 52850,
           "direction": "high raises"
@@ -2695,6 +2704,11 @@
         {
           "id": "fire_resistant_house_cost_premium",
           "swing_usd": 49960,
+          "direction": "high raises"
+        },
+        {
+          "id": "insul_passivehouse_cost_premium",
+          "swing_usd": 48760,
           "direction": "high raises"
         }
       ],
@@ -2908,7 +2922,6 @@
         "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
-        "road_usd_per_km_gravel",
         "safe_room_occupants",
         "safe_room_usd",
         "sand_dry_t_per_m3",
@@ -2942,7 +2955,6 @@
         "store_kg_per_person_year",
         "stove_efficiency_epa_certified",
         "stove_wood_epa_usd",
-        "survey_parcel_usd",
         "tank_poly_usd_per_l",
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
@@ -2967,9 +2979,11 @@
         "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_road_uyu_per_km",
         "uy_rural_contribution_pct",
         "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_survey_uyu",
         "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -3096,7 +3110,7 @@
         {
           "system": "land",
           "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
-          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The lane the plan prices is narrower gravel, so the base under the extra width is not counted, and the kerb's price leaves out social charges, so those err low; the lights' price is an avenue's, so it errs high.",
           "usd": {
             "low": 47690,
             "value": 191000,
@@ -3284,6 +3298,20 @@
               ]
             },
             {
+              "id": "survey_usd",
+              "label": "Surveying the parcel when it is bought",
+              "value": {
+                "low": 2123,
+                "value": 2124,
+                "high": 3291
+              },
+              "unit": "USD",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "uy_survey_uyu"
+              ]
+            },
+            {
               "id": "cadastral_value_usd",
               "label": "The land's cadastral value (valor real), on which it is taxed",
               "value": {
@@ -3428,9 +3456,9 @@
             }
           ],
           "capex": {
-            "low": 42720,
-            "value": 102500,
-            "high": 200800
+            "low": 40170,
+            "value": 64750,
+            "high": 113900
           },
           "opex_year": {
             "low": 24.04,
@@ -5721,9 +5749,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3288000,
-          "value": 4071000,
-          "high": 5662000
+          "low": 3252000,
+          "value": 4033000,
+          "high": 5622000
         },
         "opex_year": {
           "low": 91700,
@@ -5731,9 +5759,9 @@
           "high": 178600
         },
         "capex_per_person": {
-          "low": 109600,
-          "value": 135700,
-          "high": 188700
+          "low": 108400,
+          "value": 134400,
+          "high": 187400
         },
         "opex_per_person_year": {
           "low": 3057,
@@ -5773,11 +5801,6 @@
           "direction": "high raises"
         },
         {
-          "id": "road_km_default",
-          "swing_usd": 142200,
-          "direction": "high raises"
-        },
-        {
           "id": "fire_resistant_house_cost_premium",
           "swing_usd": 138500,
           "direction": "high raises"
@@ -5790,6 +5813,11 @@
         {
           "id": "elec_dhw_heat_pump_kwh_per_person_day",
           "swing_usd": 127800,
+          "direction": "high raises"
+        },
+        {
+          "id": "water_line_installed_usd_per_ft",
+          "swing_usd": 116000,
           "direction": "high raises"
         }
       ],
@@ -6003,7 +6031,6 @@
         "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
-        "road_usd_per_km_gravel",
         "safe_room_occupants",
         "safe_room_usd",
         "sand_dry_t_per_m3",
@@ -6037,7 +6064,6 @@
         "store_kg_per_person_year",
         "stove_efficiency_epa_certified",
         "stove_wood_epa_usd",
-        "survey_parcel_usd",
         "tank_poly_usd_per_l",
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
@@ -6062,9 +6088,11 @@
         "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_road_uyu_per_km",
         "uy_rural_contribution_pct",
         "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_survey_uyu",
         "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -6191,7 +6219,7 @@
         {
           "system": "land",
           "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
-          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The lane the plan prices is narrower gravel, so the base under the extra width is not counted, and the kerb's price leaves out social charges, so those err low; the lights' price is an avenue's, so it errs high.",
           "usd": {
             "low": 47690,
             "value": 191000,
@@ -6376,6 +6404,20 @@
               ]
             },
             {
+              "id": "survey_usd",
+              "label": "Surveying the parcel when it is bought",
+              "value": {
+                "low": 2123,
+                "value": 2124,
+                "high": 3291
+              },
+              "unit": "USD",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "uy_survey_uyu"
+              ]
+            },
+            {
               "id": "cadastral_value_usd",
               "label": "The land's cadastral value (valor real), on which it is taxed",
               "value": {
@@ -6521,9 +6563,9 @@
             }
           ],
           "capex": {
-            "low": 112600,
-            "value": 177700,
-            "high": 287300
+            "low": 104300,
+            "value": 140000,
+            "high": 208900
           },
           "opex_year": {
             "low": 80.15,
@@ -8793,9 +8835,9 @@
       },
       "totals": {
         "capex": {
-          "low": 10470000,
-          "value": 13070000,
-          "high": 18350000
+          "low": 10430000,
+          "value": 13030000,
+          "high": 18310000
         },
         "opex_year": {
           "low": 281700,
@@ -8803,9 +8845,9 @@
           "high": 568900
         },
         "capex_per_person": {
-          "low": 104700,
-          "value": 130700,
-          "high": 183500
+          "low": 104300,
+          "value": 130300,
+          "high": 183100
         },
         "opex_per_person_year": {
           "low": 2817,
@@ -9075,7 +9117,6 @@
         "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
-        "road_usd_per_km_gravel",
         "safe_room_occupants",
         "safe_room_usd",
         "sand_dry_t_per_m3",
@@ -9109,7 +9150,6 @@
         "store_kg_per_person_year",
         "stove_efficiency_epa_certified",
         "stove_wood_epa_usd",
-        "survey_parcel_usd",
         "tank_poly_usd_per_l",
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
@@ -9134,9 +9174,11 @@
         "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_road_uyu_per_km",
         "uy_rural_contribution_pct",
         "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_survey_uyu",
         "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -9263,7 +9305,7 @@
         {
           "system": "land",
           "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
-          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The lane the plan prices is narrower gravel, so the base under the extra width is not counted, and the kerb's price leaves out social charges, so those err low; the lights' price is an avenue's, so it errs high.",
           "usd": {
             "low": 47690,
             "value": 191000,
@@ -9457,6 +9499,20 @@
               ]
             },
             {
+              "id": "survey_usd",
+              "label": "Surveying the parcel when it is bought",
+              "value": {
+                "low": 2123,
+                "value": 2124,
+                "high": 3291
+              },
+              "unit": "USD",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "uy_survey_uyu"
+              ]
+            },
+            {
               "id": "cadastral_value_usd",
               "label": "The land's cadastral value (valor real), on which it is taxed",
               "value": {
@@ -9603,9 +9659,9 @@
             }
           ],
           "capex": {
-            "low": 72470,
-            "value": 134400,
-            "high": 232300
+            "low": 67190,
+            "value": 96680,
+            "high": 144900
           },
           "opex_year": {
             "low": 48.22,
@@ -11849,9 +11905,9 @@
       },
       "totals": {
         "capex": {
-          "low": 1453000,
-          "value": 1726000,
-          "high": 2292000
+          "low": 1420000,
+          "value": 1688000,
+          "high": 2248000
         },
         "opex_year": {
           "low": 41500,
@@ -11859,9 +11915,9 @@
           "high": 74440
         },
         "capex_per_person": {
-          "low": 145300,
-          "value": 172600,
-          "high": 229200
+          "low": 142000,
+          "value": 168800,
+          "high": 224800
         },
         "opex_per_person_year": {
           "low": 4150,
@@ -11886,13 +11942,13 @@
           "direction": "high raises"
         },
         {
-          "id": "road_km_default",
-          "swing_usd": 142200,
+          "id": "battery_installed_usd_per_kwh",
+          "swing_usd": 132000,
           "direction": "high raises"
         },
         {
-          "id": "battery_installed_usd_per_kwh",
-          "swing_usd": 132000,
+          "id": "road_km_default",
+          "swing_usd": 68250,
           "direction": "high raises"
         },
         {
@@ -11906,11 +11962,6 @@
           "direction": "high raises"
         },
         {
-          "id": "road_usd_per_km_gravel",
-          "swing_usd": 56400,
-          "direction": "high raises"
-        },
-        {
           "id": "floor_m2_clinic_min",
           "swing_usd": 52850,
           "direction": "high raises"
@@ -11918,6 +11969,11 @@
         {
           "id": "fire_resistant_house_cost_premium",
           "swing_usd": 49960,
+          "direction": "high raises"
+        },
+        {
+          "id": "insul_passivehouse_cost_premium",
+          "swing_usd": 48760,
           "direction": "high raises"
         }
       ],
@@ -12132,7 +12188,6 @@
         "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
-        "road_usd_per_km_gravel",
         "safe_room_occupants",
         "safe_room_usd",
         "sand_dry_t_per_m3",
@@ -12166,7 +12221,6 @@
         "store_kg_per_person_year",
         "stove_efficiency_epa_certified",
         "stove_wood_epa_usd",
-        "survey_parcel_usd",
         "tank_poly_usd_per_l",
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
@@ -12191,9 +12245,11 @@
         "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_road_uyu_per_km",
         "uy_rural_contribution_pct",
         "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_survey_uyu",
         "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -12320,7 +12376,7 @@
         {
           "system": "land",
           "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
-          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The lane the plan prices is narrower gravel, so the base under the extra width is not counted, and the kerb's price leaves out social charges, so those err low; the lights' price is an avenue's, so it errs high.",
           "usd": {
             "low": 47690,
             "value": 191000,
@@ -12518,6 +12574,20 @@
               ]
             },
             {
+              "id": "survey_usd",
+              "label": "Surveying the parcel when it is bought",
+              "value": {
+                "low": 2123,
+                "value": 2124,
+                "high": 3291
+              },
+              "unit": "USD",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "uy_survey_uyu"
+              ]
+            },
+            {
               "id": "cadastral_value_usd",
               "label": "The land's cadastral value (valor real), on which it is taxed",
               "value": {
@@ -12667,9 +12737,9 @@
             }
           ],
           "capex": {
-            "low": 181900,
-            "value": 262500,
-            "high": 365800
+            "low": 165400,
+            "value": 224800,
+            "high": 283200
           },
           "opex_year": {
             "low": 144.6,
@@ -14962,9 +15032,9 @@
       },
       "totals": {
         "capex": {
-          "low": 3467000,
-          "value": 4253000,
-          "high": 5844000
+          "low": 3431000,
+          "value": 4215000,
+          "high": 5804000
         },
         "opex_year": {
           "low": 92040,
@@ -14972,9 +15042,9 @@
           "high": 178800
         },
         "capex_per_person": {
-          "low": 115600,
-          "value": 141800,
-          "high": 194800
+          "low": 114400,
+          "value": 140500,
+          "high": 193500
         },
         "opex_per_person_year": {
           "low": 3068,
@@ -15014,11 +15084,6 @@
           "direction": "high raises"
         },
         {
-          "id": "road_km_default",
-          "swing_usd": 142200,
-          "direction": "high raises"
-        },
-        {
           "id": "fire_resistant_house_cost_premium",
           "swing_usd": 138500,
           "direction": "high raises"
@@ -15031,6 +15096,11 @@
         {
           "id": "elec_dhw_heat_pump_kwh_per_person_day",
           "swing_usd": 127800,
+          "direction": "high raises"
+        },
+        {
+          "id": "water_line_installed_usd_per_ft",
+          "swing_usd": 116000,
           "direction": "high raises"
         }
       ],
@@ -15245,7 +15315,6 @@
         "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
-        "road_usd_per_km_gravel",
         "safe_room_occupants",
         "safe_room_usd",
         "sand_dry_t_per_m3",
@@ -15279,7 +15348,6 @@
         "store_kg_per_person_year",
         "stove_efficiency_epa_certified",
         "stove_wood_epa_usd",
-        "survey_parcel_usd",
         "tank_poly_usd_per_l",
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
@@ -15304,9 +15372,11 @@
         "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_road_uyu_per_km",
         "uy_rural_contribution_pct",
         "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_survey_uyu",
         "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -15433,7 +15503,7 @@
         {
           "system": "land",
           "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
-          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The lane the plan prices is narrower gravel, so the base under the extra width is not counted, and the kerb's price leaves out social charges, so those err low; the lights' price is an avenue's, so it errs high.",
           "usd": {
             "low": 47690,
             "value": 191000,
@@ -15626,6 +15696,20 @@
               ]
             },
             {
+              "id": "survey_usd",
+              "label": "Surveying the parcel when it is bought",
+              "value": {
+                "low": 2123,
+                "value": 2124,
+                "high": 3291
+              },
+              "unit": "USD",
+              "inputs": [
+                "fx_uyu_per_usd",
+                "uy_survey_uyu"
+              ]
+            },
+            {
               "id": "cadastral_value_usd",
               "label": "The land's cadastral value (valor real), on which it is taxed",
               "value": {
@@ -15768,9 +15852,9 @@
             }
           ],
           "capex": {
-            "low": 519600,
-            "value": 711200,
-            "high": 862900
+            "low": 489800,
+            "value": 673400,
+            "high": 799000
           },
           "opex_year": {
             "low": 482,
@@ -18039,9 +18123,9 @@
       },
       "totals": {
         "capex": {
-          "low": 11020000,
-          "value": 13630000,
-          "high": 18910000
+          "low": 10980000,
+          "value": 13600000,
+          "high": 18870000
         },
         "opex_year": {
           "low": 282700,
@@ -18049,9 +18133,9 @@
           "high": 569900
         },
         "capex_per_person": {
-          "low": 110200,
-          "value": 136300,
-          "high": 189100
+          "low": 109800,
+          "value": 136000,
+          "high": 188700
         },
         "opex_per_person_year": {
           "low": 2827,
@@ -18322,7 +18406,6 @@
         "rbt_voltage_drop_lighting_pct",
         "remote_work_village_earner_share",
         "road_km_default",
-        "road_usd_per_km_gravel",
         "safe_room_occupants",
         "safe_room_usd",
         "sand_dry_t_per_m3",
@@ -18356,7 +18439,6 @@
         "store_kg_per_person_year",
         "stove_efficiency_epa_certified",
         "stove_wood_epa_usd",
-        "survey_parcel_usd",
         "tank_poly_usd_per_l",
         "tanker_m3_per_trip",
         "tanker_uyu_per_trip",
@@ -18381,9 +18463,11 @@
         "uy_registry_document_fee_uyu",
         "uy_road_bitumen_uyu_per_m2",
         "uy_road_firm_width_m",
+        "uy_road_uyu_per_km",
         "uy_rural_contribution_pct",
         "uy_rural_valor_real_uyu_per_ha",
         "uy_street_lighting_uyu_per_m",
+        "uy_survey_uyu",
         "uy_vat_pct",
         "uy_water_chemistry_samples_per_year",
         "uy_water_faecal_samples_per_year",
@@ -18510,7 +18594,7 @@
         {
           "system": "land",
           "what": "The paved road, kerbs, drains and street lights art. 38 would have the village build",
-          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+          "if": "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The lane the plan prices is narrower gravel, so the base under the extra width is not counted, and the kerb's price leaves out social charges, so those err low; the lights' price is an avenue's, so it errs high.",
           "usd": {
             "low": 47690,
             "value": 191000,
@@ -23942,6 +24026,17 @@
       ]
     },
     {
+      "id": "uy_road_uyu_per_km",
+      "value": 3081023,
+      "low": 2626815,
+      "high": 4166013,
+      "unit": "UYU/km",
+      "kind": "price",
+      "sources": [
+        "inc2025rosengurttuy"
+      ]
+    },
+    {
       "id": "uy_rural_contribution_pct",
       "value": 1.25,
       "low": null,
@@ -23978,6 +24073,19 @@
       "sources": [
         "arce2026maldonadola28uy",
         "arce2024saltola29919uy"
+      ]
+    },
+    {
+      "id": "uy_survey_uyu",
+      "value": 86276,
+      "low": 86276,
+      "high": 133700,
+      "unit": "UYU",
+      "kind": "price",
+      "sources": [
+        "anep2019mensurauy",
+        "pj2025mensurauy",
+        "ine2026ipcuy"
       ]
     },
     {

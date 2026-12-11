@@ -1,10 +1,10 @@
 // What one household pays, when, and what it could lose, for a village the capacity model has
-// planned. Pure: it reads two plans and the inputs, and follows the money path in data/money.json.
+// planned. Pure: it reads two plans and follows the money path in data/money.json.
 // The founding circle shares a founding fund for the checks on land and the price of the land; the
 // first cluster's households then pay for building it, later households for building the rest; and
 // everyone who lives there shares the running costs. Every amount comes from plan(); nothing here
 // is a price of its own, and no loan payment is shown, because no lender's rate is an input.
-import type { InputMap, Plan, Range, Unpriced } from "./capacity.ts";
+import type { Plan, Range, Unpriced } from "./capacity.ts";
 
 /** The household figures, in the order the money path reaches them. */
 export const HOUSEHOLD_FIGURES = [
@@ -68,12 +68,6 @@ const per = (r: Range, n: number): Range => ({
   high: r.high / n,
 });
 
-function input(inputs: InputMap, id: string): Range {
-  const e = inputs[id];
-  if (!e || typeof e.value !== "number")
-    throw new RangeError(`household: input ${id} has no value`);
-  return { low: e.low ?? e.value, value: e.value, high: e.high ?? e.value };
-}
 function system(p: Plan, s: string) {
   const out = p.systems.find((x) => x.system === s);
   if (!out) throw new RangeError(`household: the plan has no ${s} system`);
@@ -91,10 +85,14 @@ function households(p: Plan): number {
  * The checks and formation the founding fund pays for: forming the bodies that hold the land and
  * the homes in the region's law (a land trust and a cooperative in the United States, an agrarian
  * co-operative in Uruguay) and the escrow agent's fee (the plan's legal capital cost), and a
- * boundary survey of the parcel. Title insurance and the water and soil tests are not priced, and are listed as such.
+ * boundary survey of the parcel at the plan's price for the region (`land.survey_usd`). Title
+ * insurance and the water and soil tests are not priced, and are listed as such.
  */
-const foundingCosts = (p: Plan, inputs: InputMap) =>
-  add(system(p, "legal").capex, input(inputs, "survey_parcel_usd"));
+const foundingCosts = (p: Plan) => {
+  const survey = quantity(p, "land", "survey_usd");
+  if (!survey) throw new RangeError("household: the plan has no survey");
+  return add(system(p, "legal").capex, survey);
+};
 /**
  * What the founders' escrow holds: the land's price and, where the plan prices them (Uruguay), its
  * closing costs, as the capital escrow agreement's Target does. Zero where the land is unpriced.
@@ -119,10 +117,9 @@ const landPrice = (p: Plan) => quantity(p, "legal", "escrow_held_usd") ?? ZERO;
 export function householdMoney(o: {
   first: Plan;
   village: Plan;
-  inputs: InputMap;
   founders: number;
 }): HouseholdMoney {
-  const { first, village, inputs, founders } = o;
+  const { first, village, founders } = o;
   if (first.region !== village.region || first.diet !== village.diet)
     throw new RangeError("household: the two plans must share a region and a diet");
   if (first.people > village.people)
@@ -134,11 +131,11 @@ export function householdMoney(o: {
       `household: a founding circle of ${founders} households cannot fill a first cluster of ${hFirst}`,
     );
 
-  const fund = foundingCosts(village, inputs);
+  const fund = foundingCosts(village);
   const land = landPrice(village);
   const landTax = quantity(village, "land", "land_tax_usd_year") ?? ZERO;
   const holdingYear = add(system(village, "legal").opex_year, landTax);
-  const buildFirst = less(first.totals.capex, foundingCosts(first, inputs), landPrice(first));
+  const buildFirst = less(first.totals.capex, foundingCosts(first), landPrice(first));
   const buildVillage = less(village.totals.capex, fund, land);
   const later = hVillage - hFirst;
 

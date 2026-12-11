@@ -66,6 +66,8 @@ export const INPUT_LABELS: Record<string, string> = {
   pv_installed_usd_per_w_offgrid_contracted: "Solar installed cost per watt",
   pv_snow_loss_annual_fraction_general: "Solar lost to snow",
   road_km_default: "Length of road to build",
+  uy_road_uyu_per_km: "Gravel lane in Uruguay, a kilometre",
+  uy_survey_uyu: "Surveying the parcel in Uruguay",
   woodlot_cords_per_acre_year: "Firewood grown per acre",
   yield_reference_gdd5: "Growing season the yields were measured in",
   loss_planting_margin_fraction: "Extra planted for losses and bad years",

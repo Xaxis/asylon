@@ -29,7 +29,7 @@ const SITE: SiteClimate = {
 const FIRST = plan(INPUTS, SITE, { people: 10, diet: "plant" });
 const VILLAGE = plan(INPUTS, SITE, { people: 30, diet: "plant" });
 const money = (founders: number, first: Plan = FIRST, village: Plan = VILLAGE) =>
-  householdMoney({ first, village, inputs: INPUTS, founders });
+  householdMoney({ first, village, founders });
 const fig = (m: HouseholdMoney, id: HouseholdFigureId) => {
   const f = m.figures.find((x) => x.id === id);
   assert.ok(f, `the money has ${id}`);
@@ -98,6 +98,27 @@ test("dues are each plan's running cost shared among its households, a month", (
   );
   assert.equal(m.first.households, qty(FIRST, "shelter", "households"));
   assert.equal(m.village.households, qty(VILLAGE, "shelter", "households"));
+});
+
+test("the founding fund is the plan's legal capital cost and its survey, at the region's price", () => {
+  const legal = (p: Plan) => p.systems.find((s) => s.system === "legal")?.capex.value ?? 0;
+  for (const [site, survey] of [
+    [SITE, INPUTS.survey_parcel_usd?.value ?? 0],
+    [
+      { ...SITE, id: "uy-test", country: "UY" } as SiteClimate,
+      (INPUTS.uy_survey_uyu?.value ?? 0) / (INPUTS.fx_uyu_per_usd?.value ?? 1),
+    ],
+  ] as const) {
+    const first = plan(INPUTS, site, { people: 10, diet: "plant" });
+    const village = plan(INPUTS, site, { people: 30, diet: "plant" });
+    assert.ok(survey > 0);
+    close(qty(village, "land", "survey_usd"), survey, `${site.country} survey`);
+    close(
+      fig(money(6, first, village), "founding_fund").usd.value,
+      (legal(village) + survey) / 6,
+      `${site.country} founding fund`,
+    );
+  }
 });
 
 test("holding the land is the entities' upkeep and property tax on the land alone", () => {

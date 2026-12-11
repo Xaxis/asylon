@@ -1651,10 +1651,15 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   const purchaseUsd = landPrice === null ? 0 : totalAcres * landPrice;
   const sitePrepUsd = footprintAcres * get("site_prep_usd_per_acre");
   const roadKm = o.road_km ?? get("road_km_default");
-  const roadUsd = roadKm * get("road_usd_per_km_gravel");
-  const surveyUsd = get("survey_parcel_usd");
   const usLaw = c.country === LAW_PRICED_IN;
   const uyLaw = lawOf(c) === "UY";
+  // In Uruguay the lane and the survey are priced at what public bodies there paid, in pesos:
+  // a farm colony's 5 m access lanes, earthworks, ditches and culverts included, and a surveyor's
+  // mensura of a rural padrón. Elsewhere the US surfacing and survey prices.
+  const roadUsd =
+    roadKm *
+    (uyLaw ? get("uy_road_uyu_per_km") / get("fx_uyu_per_usd") : get("road_usd_per_km_gravel"));
+  const surveyUsd = uyLaw ? get("uy_survey_uyu") / get("fx_uyu_per_usd") : get("survey_parcel_usd");
   // In Uruguay rural land is taxed on Catastro's value of it, never on its price. Outside Montevideo
   // that value is the land plus a fixed 20 percent for improvements, so the homes add nothing.
   const cadastralUsd = uyLaw
@@ -1731,6 +1736,8 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       "km",
       roadKm,
     ),
+    // The founding fund pays for the survey, so it reads it here.
+    q("survey_usd", "Surveying the parcel when it is bought", "USD", surveyUsd),
   );
   if (uyLaw)
     landQs.push(
@@ -1792,12 +1799,12 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
     // the services of art. 32 a). Lavalleja asks a paved road surface at least the firm width, kerb
     // and gutter, drains and power (Decreto 3571 arts. 64, 79 and 95), and art. 32 a adds street
     // lighting. The road the plan prices is paved to that width over its gravel, kerbed on both
-    // sides and lit on one.
+    // sides and lit on one; the gravel under the width beyond the priced lane's is not counted.
     const roadM = roadKm * 1000;
     conditional.push({
       system: "land",
       what: "The paved road, kerbs, drains and street lights art. 38 would have the village build",
-      if: "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The kerb's price leaves out social charges and the lights' is an avenue's, so one errs low and the other high.",
+      if: "If the cluster of homes counts as a new urbanisation under Ley 18.308 art. 38, which since Ley 20.446 of 2025 names developments in horizontal property too: the road the plan prices, surfaced 7 m wide (Lavalleja's least) with a double bituminous treatment on its gravel, with concrete kerb and gutter on both sides and lights on one, each priced at one recent award by an Intendencia. The lane the plan prices is narrower gravel, so the base under the extra width is not counted, and the kerb's price leaves out social charges, so those err low; the lights' price is an avenue's, so it errs high.",
       usd:
         (roadM *
           (get("uy_road_firm_width_m") * get("uy_road_bitumen_uyu_per_m2") +

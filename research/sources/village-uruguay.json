@@ -875,5 +875,41 @@
     "type": "web",
     "accessed": "2026-12-10",
     "note": "UYU 725 for a 3 m PVC tube, 63 mm across with a 3.2 mm wall, made in Uruguay, sold for sanitary use, seen 2026-12-10. Its bore, about 56.6 mm, clears the low-voltage rule's 50 mm least for buried conduit; UTE asks for tubes it has approved, which this listing does not claim to be."
+  },
+  {
+    "key": "inc2025rosengurttuy",
+    "title": "Licitación Abreviada Ampliada 2/2025: construcción de caminos de acceso a fracciones de la Colonia Profesor Ingeniero Agrónomo Bernardo Rosengurtt (Resolución 5774/2025)",
+    "authors": "Instituto Nacional de Colonización",
+    "publisher": "Agencia Reguladora de Compras Estatales",
+    "date": "2025-12-09",
+    "url": "https://www.comprasestatales.gub.uy/consultas/detalle/id/1272202",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-11",
+    "note": "About 2,650 m of gravel lanes inside a farm colony in Colonia, 'incluidos los ramales de acceso a las viviendas y salas de ordeñe', for the daily milk truck. The tender's memoria (July 2025): 'Los anchos de calzada de los caminos son de 5 metros', 'Base CBR 60; espesor = 30 cm', with topsoil stripping, cut and fill, ditches, culverts and turning circles. INC chose the option with granular material from an outside quarry, 'de manera de que la realización de la obra sea mas rápida'. Its board's minutes (acta 5774, 9 December 2025) give the three bids for 2.65 km with that option, with IVA and before social security on site labour: GOLDEN SAND 6,673,461 plus 287,600 social security, awarded at 'un costo total de $ 6.961.061 (IVA y' social security; NUAMERICA 7,343,558.20 plus 821,154; LIPIN 10,151,968.94 plus 887,964.99. The winner's social security was 'significativamente inferior' to the others', which the firm confirmed when asked."
+  },
+  {
+    "key": "anep2019mensurauy",
+    "title": "Contratación Directa 546/2019: mensura del padrón 1835, zona rural, San José (Acta 49, Resolución 29)",
+    "authors": "Administración Nacional de Educación Pública",
+    "publisher": "Agencia Reguladora de Compras Estatales",
+    "date": "2019-08-20",
+    "url": "https://www.comprasestatales.gub.uy/consultas/detalle/id/751044",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-11",
+    "note": "ANEP's central council hires a surveyor (ingeniero agrimensor) 'para realizar mensura del padrón N°1835, 3ª sección catastral, zona rural', a rural school's land in San José, 'por un monto de $54.900 (pesos uruguayos cincuenta y cuatro mil novecientos) IVA incluido'; its works office found the one quote received 'ajustada al costo promedial manejado por la DSI'. The padrón's area is not given."
+  },
+  {
+    "key": "pj2025mensurauy",
+    "title": "Compra Directa 56/2025: plano de mensura y reparcelamiento, padrón 6599, Rivera",
+    "authors": "Poder Judicial",
+    "publisher": "Agencia Reguladora de Compras Estatales",
+    "date": "2025-04",
+    "url": "https://www.comprasestatales.gub.uy/consultas/detalle/id/1228137",
+    "doi": null,
+    "type": "government",
+    "accessed": "2026-12-11",
+    "note": "'Contratación de servicio de Ingeniero Agrimensor para confección de nuevo plano de mensura' and 'reparcelamiento', joining part of an urban padrón of 294 m2 to another: one unit at UYU 109,590.164 before tax, 133,700 with it."
   }
 ]
