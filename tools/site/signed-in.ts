@@ -176,6 +176,28 @@ try {
   await menu.click();
   check(await visible(page, ".menu-panel", "Your portal"), "a member's phone menu: Your portal");
   check(!(await visible(page, ".menu-panel", "Join")), "a member's phone menu: no Join");
+  // The portal's links are one sideways row on a phone: a page far along it shows its own link.
+  for (const tab of ["/members/receipts", "/members/places"]) {
+    await page.goto(tab);
+    const here = page.locator('.portal-nav a[aria-current="page"]');
+    await hydrated(here);
+    await page
+      .waitForFunction(
+        () => {
+          const a = document.querySelector('.portal-nav a[aria-current="page"]');
+          const r = a?.getBoundingClientRect();
+          return !!r && r.left >= 0 && r.right <= window.innerWidth;
+        },
+        undefined,
+        { timeout: 10_000 },
+      )
+      .catch(() => {});
+    const box = await here.boundingBox();
+    check(
+      !!box && box.x >= 0 && box.x + box.width <= 390,
+      `a member at 390 px on ${tab}: its own link is in sight (${box ? Math.round(box.x) : "none"})`,
+    );
+  }
   await page.setViewportSize(DESK);
 
   await page.goto("/members");

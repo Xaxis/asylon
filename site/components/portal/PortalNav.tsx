@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { ADMIN_LINK, MEMBERS_GROUPS, type NavGroup, STEWARDS_NAV } from "@/lib/portal-nav";
 
 /**
@@ -10,6 +11,15 @@ import { ADMIN_LINK, MEMBERS_GROUPS, type NavGroup, STEWARDS_NAV } from "@/lib/p
  */
 export function PortalNav({ steward, admin }: { steward: boolean; admin: boolean }) {
   const path = usePathname();
+  const row = useRef<HTMLDivElement>(null);
+  // On a phone the row scrolls sideways, so a page far along it opened with its own link out of
+  // sight. Bring that link to the middle of the row, scrolling the row alone, never the page.
+  useEffect(() => {
+    const strip = row.current;
+    const here = strip?.querySelector<HTMLElement>('a[aria-current="page"]');
+    if (!strip || !here || path === null || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollLeft = Math.max(0, here.offsetLeft - (strip.clientWidth - here.offsetWidth) / 2);
+  }, [path]);
   const roles = [...(steward ? [STEWARDS_NAV] : []), ...(admin ? [ADMIN_LINK] : [])];
   const groups: NavGroup[] = [
     ...MEMBERS_GROUPS,
@@ -17,7 +27,7 @@ export function PortalNav({ steward, admin }: { steward: boolean; admin: boolean
   ];
   return (
     <nav className="portal-nav" aria-label="Members">
-      <div className="portal-groups">
+      <div className="portal-groups" ref={row}>
         {groups.map((g) => (
           <div key={g.label ?? "top"} className="portal-group">
             {g.label ? <p className="portal-group-label">{g.label}</p> : null}
