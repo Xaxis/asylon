@@ -1742,7 +1742,7 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
       ? {
           system: "land",
           what: "Title insurance",
-          why: "No insurer's rate for Uruguayan land was found. The notary's fee, the transfer tax and the registry fee at closing are priced with the land, and so is the survey.",
+          why: "No insurer's rate for Uruguayan land was found. The notary who authorizes the deed studies the title at no fee beyond the deed's, and that fee, the transfer tax and the registry fee at closing are priced with the land, and so is the survey.",
         }
       : {
           system: "land",

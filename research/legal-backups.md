@@ -333,8 +333,12 @@ of 2026-11-16) [@bcu2026cotizaciones].
   of the price where that is lower [@impo2024todgi2023uy]; an agrarian co-operative is exempt from
   half of every national tax but IVA and IMESI [@impo2008ley18407uy], so the plan counts 1 percent,
   2 at the high end, since no source opened applies that article to the ITP by name
-  (`uy_itp_buyer_pct`). And the registry's fee for the deed [@dgr2026portal]. Title insurance is not
-  priced: no insurer's rate for Uruguayan land was found.
+  (`uy_itp_buyer_pct`). And the registry's fee for the deed [@dgr2026portal]. The study of the
+  title, the check a buyer relies on, costs nothing more when the notary who studies it also
+  authorizes the deed: the tariff charges UR 8 up to 1 percent of the base value for it alone, but
+  not "cuando el mismo escribano autorice el acto o contrato que las motivó" [@aeu2025arancel]. So
+  the plan has one notary do both. Title insurance is not priced: no insurer's rate for Uruguayan
+  land was found.
 - **Holding land:** the rural contribution (Contribución Inmobiliaria Rural), 1.25 percent a year of
   the cadastral value [@impo1986ley15809uy] (`uy_rural_contribution_pct`). Outside Montevideo a rural
   property's cadastral value is its land plus a fixed 20 percent for improvements, so the homes do

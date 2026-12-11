@@ -1,7 +1,7 @@
 {
   "computed_by": "scripts/build-skills.ts",
   "model": "model/src/skills.ts",
-  "built": "2026-12-10",
+  "built": "2026-12-11",
   "region": {
     "id": "uy-sierras",
     "name": "Uruguay interior hills (Lavalleja)",
