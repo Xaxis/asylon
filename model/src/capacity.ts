@@ -1112,7 +1112,10 @@ function core(get: Get, maybe: Maybe, c: SiteClimate, o: Options): Core {
   unpriced.push({
     system: "water",
     what: "Slow sand filter beds",
-    why: "No source we could open prices sand graded for slow sand filtration or a built filter box.",
+    why:
+      lawOf(c) === "UY"
+        ? "The filter sand OSE buys is graded for rapid filters, coarser than a slow sand bed needs, and no seller of the finer grade or of a built filter box was found."
+        : "No source we could open prices sand graded for slow sand filtration or a built filter box.",
   });
 
   // Sanitation -----------------------------------------------------------------------------------
