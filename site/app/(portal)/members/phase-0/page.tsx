@@ -32,7 +32,7 @@ export default async function Phase0() {
       <div className="meter" role="img" aria-label={`${done.size} of ${total} done`}>
         <span style={{ width: `${(done.size / total) * 100}%` }} />
       </div>
-      <ActionForm action={saveChecklist} submit="Save progress">
+      <ActionForm action={saveChecklist} submit="Save progress" sticky>
         {groups.map((g) => (
           <fieldset key={g.id} className="panel skill-group">
             <legend>{fillTarget(g.label, target)}</legend>

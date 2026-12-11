@@ -212,6 +212,27 @@ try {
   await menu.click();
   check(await visible(page, ".menu-panel", "Your portal"), "a member's phone menu: Your portal");
   check(!(await visible(page, ".menu-panel", "Join")), "a member's phone menu: no Join");
+  // A long form keeps its button on screen: skills runs ten phone screens.
+  await page.goto("/members/skills");
+  const save = page.getByRole("button", { name: "Save skills" });
+  await hydrated(save);
+  const inView = async () => {
+    const b = await save.boundingBox();
+    return !!b && b.y >= 0 && b.y + b.height <= 844;
+  };
+  check(await inView(), "a member at 390 px on Skills: Save skills is on screen without scrolling");
+  await page.getByLabel("Market gardening").selectOption("2");
+  await save.click();
+  const said = page.locator(".form-foot-sticky .form-ok");
+  await said.waitFor({ timeout: 30_000 });
+  const saidBox = await said.boundingBox();
+  check(
+    /Saved 1 skill/.test((await said.textContent()) ?? "") &&
+      !!saidBox &&
+      saidBox.y + saidBox.height <= 844 &&
+      (await inView()),
+    "saving from the top of Skills shows what was saved on screen",
+  );
   // The portal's links are one sideways row on a phone: a page far along it shows its own link.
   for (const tab of ["/members/receipts", "/members/places"]) {
     await page.goto(tab);

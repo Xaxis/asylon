@@ -30,7 +30,7 @@ export default async function Skills() {
           <Link href="/roadmap/skills">the skills matrix</Link>.
         </p>
       </header>
-      <ActionForm action={saveSkills} submit="Save skills">
+      <ActionForm action={saveSkills} submit="Save skills" sticky>
         <p className="muted" style={{ margin: 0, fontSize: "0.9rem" }}>
           {note.split(". How many")[0]}.
         </p>

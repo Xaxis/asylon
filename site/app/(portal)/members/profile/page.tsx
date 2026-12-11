@@ -22,7 +22,7 @@ export default async function ProfilePage() {
           email is never shown to other members.
         </p>
       </header>
-      <ActionForm action={saveProfile} submit="Save profile">
+      <ActionForm action={saveProfile} submit="Save profile" sticky>
         <section className="panel stack">
           <h2>Who you are</h2>
           <div className="fields">

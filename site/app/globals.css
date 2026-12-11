@@ -1389,6 +1389,17 @@ main [id] {
   align-items: center;
   gap: 0.75rem 1.25rem;
 }
+/* A long form (skills, Phase 0, the profile) keeps its button in reach: on a phone the skills form
+   runs ten screens, and its only button was at the end. The foot stays at the bottom of the screen
+   while the form is on it, with what the save said beside the button. */
+.form-foot-sticky {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding-block: 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+}
 .form-ok,
 .form-error {
   margin: 0;
@@ -1677,11 +1688,17 @@ main [id] {
   display: grid;
   gap: 0;
 }
+/* The group's name heads the panel inside it, as every other panel's heading does: notched into
+   the border, a long name (Phase 0's run to three lines on a phone) had the border cross it. A
+   floated legend leaves the border. */
 .skill-group legend {
+  float: left;
+  width: 100%;
   font-family: var(--serif);
   font-size: 1.3rem;
-  padding: 0 0.4rem;
-  margin-left: -0.4rem;
+  line-height: 1.25;
+  padding: 0;
+  margin: 0 0 0.5rem;
 }
 .skill-row {
   display: grid;

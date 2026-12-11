@@ -13,6 +13,7 @@ export function ActionForm({
   submit,
   busy = "Saving…",
   quiet = false,
+  sticky = false,
   className = "stack",
   children,
 }: {
@@ -20,6 +21,8 @@ export function ActionForm({
   submit: string;
   busy?: string;
   quiet?: boolean;
+  /** A long form: its button and result stay at the foot of the screen while the form is on it. */
+  sticky?: boolean;
   className?: string;
   children?: React.ReactNode;
 }) {
@@ -27,7 +30,7 @@ export function ActionForm({
   return (
     <form {...form} className={className}>
       {children}
-      <div className="form-foot">
+      <div className={sticky ? "form-foot form-foot-sticky" : "form-foot"}>
         <button type="submit" className={quiet ? "btn quiet" : "btn"} disabled={pending}>
           {pending ? busy : submit}
         </button>
