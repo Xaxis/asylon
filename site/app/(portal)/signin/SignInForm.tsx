@@ -150,7 +150,7 @@ export function SignInForm({ next, children }: { next: string; children?: React.
           <h2 style={{ fontSize: "1.6rem" }}>Check your email</h2>
           <p className="muted" style={{ margin: 0 }}>
             A code is on its way to <strong style={{ color: "var(--ink)" }}>{step.email}</strong>.
-            It works once, for 10 minutes.
+            It works once, for 10 minutes. Not there? Look in spam or junk.
           </p>
           <label className="field">
             <span>Code</span>
@@ -185,8 +185,11 @@ export function SignInForm({ next, children }: { next: string; children?: React.
               type="button"
               className="linkish"
               onClick={() => {
+                // The wait was for the address just used. The server keeps its own per address
+                // and names it, so another address is not held up by this one's.
                 setStep({ kind: "email" });
                 setError(null);
+                setCooldown(0);
               }}
             >
               Different email

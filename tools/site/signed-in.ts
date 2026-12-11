@@ -56,6 +56,17 @@ function latestCode(after: number): string {
 async function signIn(page: Page): Promise<void> {
   await page.goto("/signin", { timeout: 180_000 });
   await hydrated(page.getByRole("button", { name: "Email me a code" }));
+  // A mistyped address first: going back to fix it must not leave the new one waiting out the
+  // old one's resend countdown.
+  await page.getByLabel("Email").fill(EMAIL.replace("@", "-typo@"));
+  await page.getByRole("button", { name: "Email me a code" }).click();
+  await page.getByLabel("Code").waitFor({ timeout: 90_000 });
+  await page.getByRole("button", { name: "Different email" }).click();
+  const send = page.getByRole("button", { name: "Email me a code" });
+  check(
+    (await send.isVisible()) && (await send.isEnabled()),
+    "after Different email, a new address can be sent a code at once",
+  );
   await page.getByLabel("Email").fill(EMAIL);
   const sent = Date.now() - 1000;
   await page.getByRole("button", { name: "Email me a code" }).click();
