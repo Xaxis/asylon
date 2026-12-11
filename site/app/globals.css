@@ -462,6 +462,13 @@ p {
   color: var(--ink);
   border-bottom-color: var(--accent);
 }
+/* Each prompt to join or sign in has a member's twin: the head script marks a signed-in browser
+   before the first paint (lib/signed-in.ts), so only one of the pair is ever drawn. Three classes
+   deep, so it outranks the two-deep rules that show a button (.header-tools .header-join). */
+:root[data-signed-in] .if-out,
+:root:not([data-signed-in]) .if-in {
+  display: none;
+}
 .header-tools {
   display: flex;
   align-items: center;
@@ -1300,6 +1307,15 @@ main [id] {
   justify-self: start;
   margin: 0;
 }
+.portal-who-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.portal-who-row form {
+  margin: 0;
+}
 .portal-groups {
   display: grid;
   gap: 1.1rem;
@@ -1804,9 +1820,11 @@ tr.is-withdrawn td:last-child {
   font-variant-numeric: tabular-nums;
 }
 /* The same legend as figures: the count large above each swatch and its words. */
+/* Narrow enough that the three levels stay one row in a phone's panel, where 7rem left the last
+   one alone on a second row under the other two. */
 .level-figures {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(5.25rem, 1fr));
   gap: var(--space-4);
 }
 .level-figures li {
@@ -3885,6 +3903,18 @@ tr.is-withdrawn td:last-child {
 .calc > *,
 .calc-grid > * {
   min-width: 0;
+}
+.signin-how {
+  font-size: 0.9rem;
+}
+.signin-how summary {
+  cursor: pointer;
+  color: var(--ink-2);
+  /* A 44 px touch on a line of small text (WCAG 2.5.5). */
+  padding-block: 0.7rem;
+}
+.signin-how p {
+  margin: 0.25rem 0 0;
 }
 .calc-detail summary {
   cursor: pointer;

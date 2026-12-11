@@ -217,8 +217,11 @@ export default function Phase0Page() {
       >
         <p className="head-actions no-print">
           <PrintButton />
-          <PortalLink className="btn quiet" href="/members/phase-0">
-            Members: track it in the portal
+          <PortalLink className="btn quiet if-out" href="/signin?next=/members/phase-0">
+            Track it with an account
+          </PortalLink>
+          <PortalLink className="btn quiet if-in" href="/members/phase-0">
+            Track it in your portal
           </PortalLink>
         </p>
       </PageHead>

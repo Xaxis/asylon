@@ -73,12 +73,18 @@ export function OcSignIn({ popupOrigin, next }: { popupOrigin: string; next: str
       >
         {busy ? "Signing in…" : "Sign in with orangecheck"}
       </button>
+      {/* The one thing to know before choosing: which door reaches an account made by email. */}
       <p className="muted" style={{ margin: 0, fontSize: "0.9rem" }}>
-        Sign-in tokens are issued by ochk.io and checked here against its public keys. Asylon gets
-        your orangecheck id, not your email. If no account here has that id, a new one opens with no
-        email address, so we send you no mail. To reach an account you have by email, sign in with
-        your email once and link orangecheck on its Account page.
+        Joined with your email? Sign in with it, then link orangecheck on your Account page.
       </p>
+      <details className="signin-how">
+        <summary>How orangecheck sign-in works</summary>
+        <p className="muted">
+          Sign-in tokens are issued by ochk.io and checked here against its public keys. Asylon gets
+          your orangecheck id, not your email. If no account here has that id, a new one opens with
+          no email address, so we send you no mail.
+        </p>
+      </details>
       {error ? (
         <p role="alert" className="note" style={{ margin: 0, borderColor: "var(--signal)" }}>
           {error}

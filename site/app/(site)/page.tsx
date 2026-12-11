@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GlobeCanvas } from "@/components/GlobeCanvas";
 import { GroundCredit } from "@/components/GroundCredit";
 import { HomeCost } from "@/components/HomeCost";
+import { PortalLink } from "@/components/PortalLink";
 import { SealDiagram } from "@/components/SealDiagram";
 import { SettingsNotice } from "@/components/SettingsNotice";
 import { VillageCanvas } from "@/components/VillageCanvas";
@@ -100,9 +101,12 @@ export default async function Home() {
             <Link className="btn" href="/threats">
               Start with the threats
             </Link>
-            <Link className="btn quiet" href="/join">
+            <Link className="btn quiet if-out" href="/join">
               Join
             </Link>
+            <PortalLink className="btn quiet if-in" href="/members">
+              Your portal
+            </PortalLink>
           </p>
         </div>
         {village && land ? (
@@ -314,9 +318,12 @@ export default async function Home() {
             <a className="btn quiet" href={SITE.repo}>
               The source
             </a>
-            <Link className="btn quiet" href="/join">
+            <Link className="btn quiet if-out" href="/join">
               Join
             </Link>
+            <PortalLink className="btn quiet if-in" href="/members">
+              Your portal
+            </PortalLink>
           </p>
         </div>
       </section>

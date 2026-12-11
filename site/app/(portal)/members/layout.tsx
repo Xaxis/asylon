@@ -12,14 +12,17 @@ export default async function MembersLayout({ children }: { children: React.Reac
         <div className="portal-who">
           <p className="label">Signed in</p>
           <p className="portal-name">{member.display_name || member.email || "Member"}</p>
-          <p className="tag">{stageOf(member.stage).label}</p>
+          <div className="portal-who-row">
+            <p className="tag">{stageOf(member.stage).label}</p>
+            {/* Beside the name, where a member looks for it, not below a list that scrolls. */}
+            <form method="post" action="/api/auth/signout">
+              <button type="submit" className="linkish">
+                Sign out
+              </button>
+            </form>
+          </div>
         </div>
         <PortalNav steward={viewer.steward} admin={viewer.admin} />
-        <form method="post" action="/api/auth/signout">
-          <button type="submit" className="linkish">
-            Sign out
-          </button>
-        </form>
       </aside>
       <div className="portal-main">{children}</div>
     </div>

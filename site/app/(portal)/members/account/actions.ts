@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { type ActionState, done, failed, firstIssue } from "@/lib/action";
 import { SCOPES } from "@/lib/scopes";
+import { SIGNED_IN_COOKIE } from "@/lib/signed-in";
 import { DAY_CHOICES } from "@/lib/tokens";
 import { audit } from "@/server/audit";
 import { COOKIE, endSession } from "@/server/auth/sessions";
@@ -14,6 +15,16 @@ import { pg } from "@/server/db";
 import { eraseMember, getMember } from "@/server/members";
 import { claimLink, unlinkOc } from "@/server/oc/site";
 import { createToken, revokeAllTokens, revokeToken, TokenLimit } from "@/server/tokens";
+
+/**
+ * Ends this browser's session cookie and the mark the public pages read (lib/signed-in.ts). Both
+ * are __Host- cookies, which a browser only replaces with one that is Secure on path /.
+ */
+async function forgetThisBrowser(): Promise<void> {
+  const jar = await cookies();
+  for (const name of [COOKIE, SIGNED_IN_COOKIE])
+    jar.set(name, "", { path: "/", maxAge: 0, secure: true, sameSite: "lax" });
+}
 
 export async function endOne(_prev: ActionState, form: FormData): Promise<ActionState> {
   const viewer = await requireViewer();
@@ -122,7 +133,7 @@ export async function deleteAccount(_prev: ActionState, form: FormData): Promise
   }
   await eraseMember(viewer.memberId);
   await audit({ actor: null, action: "member.deleted", detail: { memberId: viewer.memberId } });
-  (await cookies()).delete(COOKIE);
+  await forgetThisBrowser();
   redirect("/?goodbye=1");
 }
 
@@ -162,6 +173,6 @@ export async function unlinkAction(_prev: ActionState): Promise<ActionState> {
 export async function signInAgain(_prev: ActionState): Promise<ActionState> {
   const viewer = await requireViewer();
   await endSession(viewer.session.id, viewer.memberId);
-  (await cookies()).delete(COOKIE);
+  await forgetThisBrowser();
   redirect("/signin?next=/members/account");
 }

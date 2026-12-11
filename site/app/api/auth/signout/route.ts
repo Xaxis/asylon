@@ -1,3 +1,4 @@
+import { signedInCookie } from "@/lib/signed-in";
 import { audit } from "@/server/audit";
 import { CLEAR_COOKIE, endSessionByToken, findSession } from "@/server/auth/sessions";
 import { readSessionCookie } from "@/server/auth/viewer";
@@ -13,8 +14,8 @@ export async function POST(req: Request) {
       detail: { session: found.session.id },
     });
   }
-  return new Response(null, {
-    status: 303,
-    headers: { location: "/", "set-cookie": CLEAR_COOKIE },
-  });
+  const headers = new Headers({ location: "/" });
+  headers.append("set-cookie", CLEAR_COOKIE);
+  headers.append("set-cookie", signedInCookie(0));
+  return new Response(null, { status: 303, headers });
 }

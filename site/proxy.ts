@@ -8,7 +8,8 @@
  */
 import { type NextRequest, NextResponse } from "next/server";
 import { redirectProblem } from "./lib/oauth";
-import { COOKIE, findSession } from "./server/auth/sessions";
+import { SIGNED_IN_COOKIE, signedInCookie } from "./lib/signed-in";
+import { COOKIE, findSession, IDLE_SEC } from "./server/auth/sessions";
 import { sha256 } from "./server/crypto";
 
 const OPEN: RegExp[] = [
@@ -124,7 +125,10 @@ export async function proxy(req: NextRequest) {
       const url = req.nextUrl.clone();
       url.pathname = "/signin";
       url.search = pathname === "/members" ? "" : `?next=${encodeURIComponent(pathname + search)}`;
-      return NextResponse.redirect(url);
+      const res = NextResponse.redirect(url);
+      // A browser still marked as signed in (lib/signed-in.ts) is not: the public pages say so.
+      if (req.cookies.has(SIGNED_IN_COOKIE)) res.headers.append("set-cookie", signedInCookie(0));
+      return res;
     }
     return NextResponse.json(
       { error: "signed_out", message: "Sign in first." },
@@ -145,6 +149,8 @@ export async function proxy(req: NextRequest) {
   headers.set("content-security-policy", csp);
   const res = NextResponse.next({ request: { headers } });
   res.headers.set("content-security-policy", csp);
+  // Each portal page renews the mark the prerendered public pages read (lib/signed-in.ts).
+  if (session) res.headers.append("set-cookie", signedInCookie(IDLE_SEC));
   return res;
 }
 

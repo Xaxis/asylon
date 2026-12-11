@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { PortalLink } from "@/components/PortalLink";
 import { Mark } from "./Mark";
-import { JoinLink, Menu, NavLinks } from "./Nav";
+import { AccountLinks, Menu, NavLinks } from "./Nav";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
@@ -14,10 +13,7 @@ export function Header() {
         </Link>
         <NavLinks />
         <div className="header-tools">
-          <JoinLink />
-          <PortalLink href="/members" className="btn small quiet">
-            Members
-          </PortalLink>
+          <AccountLinks />
           <ThemeToggle />
           <Menu />
         </div>

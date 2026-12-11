@@ -1,0 +1,207 @@
+// Drives the site's two faces, a visitor's and a signed-in member's, in a real browser against a
+// running local server whose sign-in mail goes to MAIL_DIR (never a real inbox):
+//
+//   pnpm dev      (in another terminal)
+//   node --env-file=.env tools/site/signed-in.ts [--email test-signed-in@example.com]
+//
+// The public pages are prerendered for everyone, so they learn a member is signed in from a mark
+// the portal sets (site/lib/signed-in.ts). This checks that a visitor is offered Join and Sign in;
+// that once signed in the header, the phone menu, the footer, home, /join and the Phase 0 checklist
+// offer the member's own portal and never Join; that Sign out is in the portal's first screen; and
+// that signing out, a mark left by a session that ended elsewhere, and deleting the account each
+// give the visitor's face back. It deletes its test account however it ends.
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { type BrowserContext, chromium, type Page } from "playwright-core";
+import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
+import { CHROMIUM_ARGS, hydrated, withoutHotReload } from "../lib/chromium.ts";
+import { clearTestLimits } from "../lib/limits.ts";
+
+const pg = createRequire(resolve(import.meta.dirname, "../../site/package.json"))(
+  "pg",
+) as typeof import("pg");
+
+const ORIGIN = process.env.ORIGIN ?? "http://localhost:4610";
+const { MAIL_DIR, DATABASE_URL } = process.env;
+if (!MAIL_DIR || !DATABASE_URL)
+  throw new Error("MAIL_DIR and DATABASE_URL must be set (node --env-file=.env).");
+const { values } = parseArgs({ options: { email: { type: "string" } } });
+const EMAIL = values.email ?? "test-signed-in@example.com";
+const MARK = "__Host-asylon_in";
+const DESK = { width: 1440, height: 900 };
+
+const problems: string[] = [];
+function check(ok: boolean, what: string): void {
+  console.log(`${ok ? "ok  " : "FAIL"} ${what}`);
+  if (!ok) problems.push(what);
+}
+
+function latestCode(after: number): string {
+  for (let i = 0; i < 80; i++) {
+    const last = readdirSync(MAIL_DIR as string)
+      .filter((f) => f.endsWith(`-${EMAIL}.txt`))
+      .map((f) => join(MAIL_DIR as string, f))
+      .filter((f) => statSync(f).mtimeMs >= after)
+      .sort()
+      .at(-1);
+    const code = last && /^\s{4}(\d{6})$/m.exec(readFileSync(last, "utf8"))?.[1];
+    if (code) return code;
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+  }
+  throw new Error(`No sign-in mail for ${EMAIL}`);
+}
+
+async function signIn(page: Page): Promise<void> {
+  await page.goto("/signin", { timeout: 180_000 });
+  await hydrated(page.getByRole("button", { name: "Email me a code" }));
+  await page.getByLabel("Email").fill(EMAIL);
+  const sent = Date.now() - 1000;
+  await page.getByRole("button", { name: "Email me a code" }).click();
+  await page.getByLabel("Code").waitFor({ timeout: 90_000 });
+  await page.getByLabel("Code").fill(latestCode(sent));
+  await page.waitForURL(/\/members/, { timeout: 120_000 });
+}
+
+const visible = (page: Page, where: string, name: string) =>
+  page.locator(where).getByRole("link", { name, exact: true }).first().isVisible();
+
+/** The header as a visitor or a member should find it, and the mark the head script left. */
+async function face(page: Page, label: string, member: boolean): Promise<void> {
+  const marked = await page.evaluate(() => document.documentElement.hasAttribute("data-signed-in"));
+  check(marked === member, `${label}: the page is marked ${member ? "signed in" : "a visitor's"}`);
+  const header = "header.site-header";
+  check(
+    (await visible(page, header, "Your portal")) === member,
+    `${label}: the header ${member ? "offers" : "hides"} Your portal`,
+  );
+  check(
+    (await visible(page, header, "Sign in")) === !member,
+    `${label}: the header ${member ? "hides" : "offers"} Sign in`,
+  );
+  if (member) check(!(await visible(page, header, "Join")), `${label}: the header hides Join`);
+}
+
+const db = new pg.Client({
+  connectionString: DATABASE_URL,
+  ssl: /@(localhost|127\.0\.0\.1)[:/]/.test(DATABASE_URL)
+    ? false
+    : { ca: SUPABASE_ROOT_CA, rejectUnauthorized: true },
+});
+await db.connect();
+await clearTestLimits(db, [EMAIL]);
+const browser = await chromium.launch({ args: CHROMIUM_ARGS });
+const context = (): Promise<BrowserContext> =>
+  browser
+    .newContext({ baseURL: ORIGIN, viewport: DESK, reducedMotion: "reduce" })
+    .then(withoutHotReload);
+
+try {
+  const ctx = await context();
+  const page = await ctx.newPage();
+  await page.goto("/", { timeout: 180_000 });
+  await face(page, "a visitor on /", false);
+  check(
+    await visible(page, "header.site-header", "Join"),
+    "a visitor on /: the header offers Join",
+  );
+
+  await signIn(page);
+  await page.waitForLoadState("networkidle");
+  await face(page, `a new member on ${new URL(page.url()).pathname}`, true);
+  const out = await page
+    .getByRole("button", { name: "Sign out", exact: true })
+    .first()
+    .boundingBox();
+  check(!!out && out.y + out.height <= DESK.height, "Sign out is in the portal's first screen");
+
+  await page.goto("/");
+  await face(page, "a member on /", true);
+  check(await visible(page, "main", "Your portal"), "a member on /: home offers Your portal");
+  check(!(await visible(page, "main", "Join")), "a member on /: home hides Join");
+  await page.goto("/join");
+  check(await visible(page, "main", "Your next step"), "a member on /join: Your next step");
+  check(
+    !(await visible(page, "main", "Create an account")),
+    "a member on /join: no Create an account",
+  );
+  await page.goto("/roadmap/phase-0");
+  check(
+    await visible(page, "main", "Track it in your portal"),
+    "a member on the Phase 0 checklist: Track it in your portal",
+  );
+  check(await visible(page, "footer", "Your portal"), "a member's footer: Your portal");
+  check(!(await visible(page, "footer", "Sign in")), "a member's footer: no Sign in");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  check(
+    await visible(page, "header.site-header", "Your portal"),
+    "a member at 390 px: the header offers Your portal",
+  );
+  const menu = page.locator("summary[aria-label=Menu]");
+  await hydrated(menu);
+  await menu.click();
+  check(await visible(page, ".menu-panel", "Your portal"), "a member's phone menu: Your portal");
+  check(!(await visible(page, ".menu-panel", "Join")), "a member's phone menu: no Join");
+  await page.setViewportSize(DESK);
+
+  await page.goto("/members");
+  await page.getByRole("button", { name: "Sign out", exact: true }).first().click();
+  await page.waitForURL(`${ORIGIN}/`);
+  await face(page, "after signing out", false);
+  check(!(await ctx.cookies()).some((c) => c.name === MARK), "signing out clears the mark");
+
+  // A mark outliving its session (signed out elsewhere, or idle too long): the public pages trust
+  // it until the portal finds no session, asks for a sign-in and clears it.
+  const staleCtx = await context();
+  await staleCtx.addCookies([
+    { name: MARK, value: "1", domain: new URL(ORIGIN).hostname, path: "/", secure: true },
+  ]);
+  const stale = await staleCtx.newPage();
+  await stale.goto("/");
+  await face(stale, "a stale mark on /", true);
+  await stale.goto("/members");
+  check(new URL(stale.url()).pathname === "/signin", "a stale mark: the portal asks for a sign-in");
+  await stale.goto("/");
+  await face(stale, "a stale mark once the portal has seen it", false);
+  await staleCtx.close();
+
+  await clearTestLimits(db, [EMAIL]);
+  await signIn(page);
+  await page.goto("/members/account");
+  await hydrated(page.getByRole("button", { name: "Delete my account" }));
+  await page.getByLabel("Type your email address to confirm").fill(EMAIL);
+  await page.getByRole("button", { name: "Delete my account" }).click();
+  await page.waitForURL(/\/\?goodbye=1$/, { timeout: 60_000 });
+  await face(page, "after deleting the account", false);
+  check(
+    !(await ctx.cookies()).some((c) => c.name === MARK),
+    "deleting the account clears the mark",
+  );
+  await ctx.close();
+} finally {
+  await browser.close();
+  // A run that stopped early has not deleted its member: erase it here, as eraseMember does.
+  const left = await db.query<{ id: string }>("select id from asylon.members where email = $1", [
+    EMAIL,
+  ]);
+  for (const { id } of left.rows) {
+    await db.query("update asylon.ledger_entries set record = $2, salt = '' where member_id = $1", [
+      id,
+      JSON.stringify({ erased: true }),
+    ]);
+    await db.query("delete from asylon.sessions where member_id = $1", [id]);
+    await db.query("delete from asylon.members where id = $1", [id]);
+  }
+  await db.end();
+}
+
+if (problems.length) {
+  console.log(`\n${problems.length} problem(s):`);
+  for (const p of problems) console.log(`  ${p}`);
+  process.exitCode = 1;
+} else {
+  console.log("\nall checks passed");
+}

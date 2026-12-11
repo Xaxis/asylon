@@ -522,6 +522,14 @@
       "tests": []
     },
     {
+      "id": "cli:signed-in-e2e",
+      "kind": "cli",
+      "entry": "tools/site/signed-in.ts",
+      "reach": "node --env-file=.env tools/site/signed-in.ts [--email test-...@example.com]",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "cli:verify-receipt",
       "kind": "cli",
       "entry": "scripts/verify-receipt.ts",

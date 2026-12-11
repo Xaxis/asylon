@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
+import { SIGNED_IN_SCRIPT } from "@/lib/signed-in";
 import { SITE } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/theme";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
-import { THEME_SCRIPT } from "./ThemeToggle";
 
 const serif = Newsreader({
   subsets: ["latin"],
@@ -29,6 +30,8 @@ export const baseMetadata: Metadata = {
   other: { "asylon-build": process.env.ASYLON_BUILD ?? "dev" },
 };
 
+const HEAD_SCRIPT = THEME_SCRIPT + SIGNED_IN_SCRIPT;
+
 export const baseViewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f3f0e8" },
@@ -49,8 +52,9 @@ export function Shell({ children, nonce }: { children: React.ReactNode; nonce?: 
     >
       {/* biome-ignore lint/style/noHeadElement: the App Router's root layout owns <head>; the rule is for the pages router */}
       <head>
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string, no input */}
-        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* Before the first paint: the reader's theme, and whether this browser is signed in. */}
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: fixed strings, no input */}
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       </head>
       <body>
         <a className="skip" href="#main">

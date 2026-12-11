@@ -73,8 +73,11 @@ export default function JoinPage() {
         ]}
       >
         <p className="head-actions">
-          <PortalLink className="btn" href="/signin">
+          <PortalLink className="btn if-out" href="/signin">
             Create an account
+          </PortalLink>
+          <PortalLink className="btn if-in" href="/members">
+            Your next step
           </PortalLink>
           <Link className="btn quiet" href="/roadmap/phase-0">
             Start your Phase 0
@@ -178,14 +181,23 @@ export default function JoinPage() {
         <div className="wrap">
           <div className="prose">
             <h2 id="start">Start</h2>
-            <p>
+            <p className="if-in">
+              You are signed in. Your portal shows where you are on the path, what is waiting for
+              you, and the next step.
+            </p>
+            <p className="if-in">
+              <PortalLink className="btn" href="/members">
+                Your next step
+              </PortalLink>
+            </p>
+            <p className="if-out">
               Sign in with your email: we send a one-time code, there is no password to keep. Your
               profile, skills and signatures are yours to export or delete at any time; the{" "}
               <Link href="/privacy">privacy notice</Link> says exactly what is stored. Read the{" "}
               <Link href="/charter">charter</Link> and the <Link href="/treasury">treasury</Link>{" "}
               first if you want to know what you would be joining.
             </p>
-            <p>
+            <p className="if-out">
               <PortalLink className="btn" href="/signin">
                 Create an account
               </PortalLink>

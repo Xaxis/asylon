@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { THEME_KEY } from "@/lib/theme";
 
 type Theme = "light" | "dark";
 
@@ -18,7 +19,7 @@ export function ThemeToggle() {
     const next: Theme = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("asylon-theme", next);
+      localStorage.setItem(THEME_KEY, next);
     } catch {
       // Private windows may refuse storage; the choice then lasts this page.
     }
@@ -54,9 +55,3 @@ export function ThemeToggle() {
     </button>
   );
 }
-
-/**
- * Runs before first paint so a remembered theme never flashes. Inline, so it is allowed by the
- * static pages' policy ('unsafe-inline' scripts from this origin) and given the nonce on portal pages.
- */
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("asylon-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;

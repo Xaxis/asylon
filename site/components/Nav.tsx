@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { NAV } from "@/lib/site";
+import { PortalLink } from "./PortalLink";
 
 /**
  * Whether a link is the page being read ("page"), the section it belongs to ("true", so
@@ -28,15 +29,41 @@ export function NavLinks() {
   );
 }
 
-/** Join, as a small button beside Members on a wide screen. */
-export function JoinLink() {
+/**
+ * The header's way in. A visitor gets Join (on a wide screen) and Sign in; a signed-in member gets
+ * their portal instead (lib/signed-in.ts says how the page knows before it is drawn).
+ */
+export function AccountLinks() {
   const path = usePathname() ?? "";
   return (
-    <Link href="/join" className="btn small header-join" aria-current={current(path, "/join")}>
-      Join
-    </Link>
+    <>
+      <Link
+        href="/join"
+        className="btn small header-join if-out"
+        aria-current={current(path, "/join")}
+      >
+        Join
+      </Link>
+      <PortalLink href="/signin" className="btn small quiet if-out">
+        Sign in
+      </PortalLink>
+      <PortalLink
+        href="/members"
+        className="btn small if-in"
+        aria-current={current(path, "/members")}
+      >
+        Your portal
+      </PortalLink>
+    </>
   );
 }
+
+/** The phone menu's way in, after the sections: the same choice the header makes. */
+const MENU_WAY_IN = [
+  { href: "/join", label: "Join", when: "if-out", portal: false },
+  { href: "/signin", label: "Sign in", when: "if-out", portal: true },
+  { href: "/members", label: "Your portal", when: "if-in", portal: true },
+] as const;
 
 /**
  * The phone menu. It closes when the page changes (a link, or back and forward), when a link to
@@ -82,11 +109,25 @@ export function Menu() {
         </svg>
       </summary>
       <nav className="menu-panel" aria-label="Main">
-        {[...NAV, { href: "/join", label: "Join" }].map((n) => (
+        {NAV.map((n) => (
           <Link key={n.href} href={n.href} aria-current={current(path, n.href)} onClick={close}>
             {n.label}
           </Link>
         ))}
+        {MENU_WAY_IN.map((n) => {
+          const Way = n.portal ? PortalLink : Link;
+          return (
+            <Way
+              key={n.href}
+              href={n.href}
+              className={n.when}
+              aria-current={current(path, n.href)}
+              onClick={close}
+            >
+              {n.label}
+            </Way>
+          );
+        })}
       </nav>
     </details>
   );

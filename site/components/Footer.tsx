@@ -80,8 +80,11 @@ export function Footer() {
             <li>
               <Link href="/join">Join</Link>
             </li>
-            <li>
-              <PortalLink href="/members">Members</PortalLink>
+            <li className="if-out">
+              <PortalLink href="/signin">Sign in</PortalLink>
+            </li>
+            <li className="if-in">
+              <PortalLink href="/members">Your portal</PortalLink>
             </li>
             <li>
               <Link href="/privacy">Privacy</Link>
