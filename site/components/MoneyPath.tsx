@@ -130,7 +130,7 @@ function Summary({ m, href }: { m: Path; href: string }) {
     items.push([
       "Your share of building",
       amount(f.build_first),
-      "Once, when building begins, for a household in the first homes. At risk until the village is built.",
+      `Once, when building begins: the first homes and what they share, for ${say(m.first.people)} people, split among their ${say(m.first.households)} households. At risk until the village is built.`,
     ]);
   if (f.dues_first) items.push(["Running costs", amount(f.dues_first), "Once you live there."]);
   return (
