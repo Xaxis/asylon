@@ -153,6 +153,7 @@
         "site/test/lab.test.ts",
         "site/test/pathway.test.ts",
         "site/test/pick.test.ts",
+        "site/test/regional.test.ts",
         "site/test/register.test.ts",
         "site/test/reminders.test.ts",
         "site/test/settings.test.ts",

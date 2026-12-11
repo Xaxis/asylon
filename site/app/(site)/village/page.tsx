@@ -66,6 +66,7 @@ export default async function VillagePage() {
           </div>
           <VillageCalculator
             inputs={v.inputs}
+            prices={v.prices}
             climates={v.climates}
             regions={v.regions}
             defaultRegion={defaultRegion}

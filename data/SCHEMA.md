@@ -398,7 +398,9 @@ regional inputs (`REGIONAL_INPUTS` in `model/src/capacity.ts`) the region has `m
 and those where the general value is `standing_in`; pages that show a cost say which stand in.
 Each plan lists `unpriced` (needed, no price, left out of the totals) and `conditional` (priced, but
 due only if a reading the research has not settled goes against the village, also left out of the
-totals), each with the system, what it is and why or when.
+totals), each with the system, what it is and why or when. Each of its `inputs` carries the `area`
+it is written in (`data/inputs/<area>.json`), so a page can say which costs a region prices in its
+own currency.
 
 ## The founder's settings: `asylon.settings_versions`
 

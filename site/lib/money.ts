@@ -109,7 +109,7 @@ export function moneyPath(): MoneyPath {
     village: most.village,
     // The region the plan's numbers were computed for, which is not always the chosen one.
     region: v.region.name,
-    prices: pricesNote(v.climates[v.region.id], v.inputs),
+    prices: pricesNote(v.climates[v.region.id], v.inputs, village.inputs_used, v.prices),
     phases: Object.fromEntries(r.phases.map((p) => [p.id, { label: p.label, title: p.title }])),
     figures,
     unpriced: most.unpriced,

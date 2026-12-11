@@ -15,7 +15,7 @@ import { TableScroll } from "@/components/TableScroll";
 import { VillageCanvas } from "@/components/VillageCanvas";
 import { usd } from "@/lib/format";
 import { parcelValue } from "@/lib/parcel-format";
-import { pricesNote } from "@/lib/regional";
+import { type LocalPrices, pricesNote } from "@/lib/regional";
 import type { Ground } from "@/lib/terrain";
 
 const SYSTEM_LABEL: Record<string, string> = {
@@ -69,6 +69,7 @@ export interface RegionOption {
 
 export function VillageCalculator({
   inputs,
+  prices,
   climates,
   regions,
   defaultRegion,
@@ -76,6 +77,8 @@ export function VillageCalculator({
   grounds,
 }: {
   inputs: InputMap;
+  /** The price inputs written in another currency than the dollar (site/lib/village.ts). */
+  prices: LocalPrices;
   climates: Record<string, SiteClimate>;
   regions: RegionOption[];
   defaultRegion: string;
@@ -181,7 +184,7 @@ export function VillageCalculator({
               </option>
             ))}
           </select>
-          <p className="facts-note">{pricesNote(climate, inputs)}</p>
+          <p className="facts-note">{pricesNote(climate, inputs, p?.inputs_used ?? [], prices)}</p>
         </div>
       </div>
 

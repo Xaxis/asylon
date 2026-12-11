@@ -45,11 +45,14 @@ const json = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T
 
 // Inputs: every area's file except fallout.json, which the site scoring reads.
 const entries = new Map<string, InputEntry>();
+// The area file each input is written in, so a page can say which costs a region prices itself.
+const areas = new Map<string, string>();
 for (const f of readdirSync(join(DATA, "inputs")).filter((f) => f.endsWith(".json"))) {
   if (f === "fallout.json") continue;
   for (const e of json<InputEntry[]>(join(DATA, "inputs", f))) {
     if (entries.has(e.id)) throw new Error(`input ${e.id} appears twice (again in ${f})`);
     entries.set(e.id, e);
+    areas.set(e.id, f.slice(0, -".json".length));
   }
 }
 
@@ -190,6 +193,7 @@ await writeJson(join(DERIVED, "plan.json"), {
       high: e.high ?? null,
       unit: e.unit,
       kind: e.kind,
+      area: areas.get(id),
       sources: e.sources,
       ...(NOT_A_SWING[id] ? { not_a_swing: NOT_A_SWING[id] } : {}),
     };

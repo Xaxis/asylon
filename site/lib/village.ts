@@ -1,6 +1,7 @@
 import "server-only";
 import type { InputMap, Plan, SiteClimate } from "@asylon/model";
 import { siteData } from "./location";
+import { currencyOf, type LocalPrices } from "./regional";
 import { readJson } from "./repo";
 
 interface PlanFile {
@@ -8,7 +9,7 @@ interface PlanFile {
   region: { id: string; name: string; rank: number };
   plans: Plan[];
   climates: SiteClimate[];
-  inputs: ({ id: string } & InputMap[string])[];
+  inputs: ({ id: string; kind?: string; area?: string } & InputMap[string])[];
 }
 
 /** The capacity model's output (scripts/build-plan.ts): plans, every region's climate, the inputs. */
@@ -17,11 +18,26 @@ export function villageData() {
   const inputs: InputMap = Object.fromEntries(
     file.inputs.map(({ id, value, low, high, unit }) => [id, { value, low, high, unit }]),
   );
+  // The prices written in another currency than the dollar, for saying which a region prices itself.
+  const prices: LocalPrices = {};
+  for (const i of file.inputs) {
+    const currency = currencyOf(i.unit);
+    if (i.kind === "price" && i.area && currency && currency !== "USD")
+      prices[i.id] = { area: i.area, currency };
+  }
   const climates = Object.fromEntries(file.climates.map((c) => [c.id, c]));
   const regions = siteData()
     .regions.filter((r) => climates[r.id])
     .map((r) => ({ id: r.id, name: r.name, rank: r.rank }));
-  return { built: file.built, region: file.region, plans: file.plans, inputs, climates, regions };
+  return {
+    built: file.built,
+    region: file.region,
+    plans: file.plans,
+    inputs,
+    prices,
+    climates,
+    regions,
+  };
 }
 
 /** Plain names for the inputs that move the cost most, for the drivers chart. */

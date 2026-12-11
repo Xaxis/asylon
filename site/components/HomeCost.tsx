@@ -2,7 +2,7 @@ import { plan } from "@asylon/model";
 import Link from "next/link";
 import type { Choice } from "@/lib/choice";
 import { usd } from "@/lib/format";
-import { standingIn } from "@/lib/regional";
+import { countryOf, pricedThere, standingIn } from "@/lib/regional";
 import { listText } from "@/lib/text";
 import { villageData } from "@/lib/village";
 
@@ -17,8 +17,10 @@ export function HomeCost({ c }: { c: Choice }) {
   const v = villageData();
   const climate = primary ? v.climates[primary.id] : undefined;
   if (!climate) return null;
-  const each = plan(v.inputs, climate, { people: c.people, diet: "plant" }).totals.capex_per_person;
+  const p = plan(v.inputs, climate, { people: c.people, diet: "plant" });
+  const each = p.totals.capex_per_person;
   const { borrowed, unpriced } = standingIn(climate, v.inputs);
+  const there = pricedThere(climate, p.inputs_used, v.prices).length > 0;
   return (
     <li>
       <Link className="answer" href="/village">
@@ -26,9 +28,12 @@ export function HomeCost({ c }: { c: Choice }) {
         <span className="answer-a">{usd(each.value)} a person</span>
         <span className="answer-note">
           To build a village of {c.people}, from {usd(each.low)} to {usd(each.high)}, at US prices
-          {borrowed.length ? `, with US values for the ${listText(borrowed)} for now` : ""}
+          {there ? `, with some costs priced in ${countryOf(climate)}` : ""}
+          {borrowed.length
+            ? `${there ? ", and" : ", with"} US values for the ${listText(borrowed)} for now`
+            : ""}
           {unpriced.length
-            ? `${borrowed.length ? ", and" : ", with"} no figure yet for the ${listText(unpriced)}`
+            ? `${borrowed.length || there ? ", and" : ", with"} no figure yet for the ${listText(unpriced)}`
             : ""}
           . <span className="answer-go">Size it yourself</span>
         </span>
