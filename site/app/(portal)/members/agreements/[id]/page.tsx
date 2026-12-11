@@ -73,13 +73,15 @@ export default async function AgreementPage({
         <span className="label">Version {doc.version} · SHA-256</span>
         <code className="mono-break">{doc.sha256}</code>
         <CopyButton text={doc.sha256} label="Copy hash" />
+        <a href="#sign">{signed ? "Your signature" : "Go to signing"}</a>
       </div>
-      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be reachable by keyboard */}
-      <section className="document" tabIndex={0} aria-label={`${doc.title}, full text`}>
+      {/* The whole text in the page, read before the signature that follows it: a box that scrolls
+          on its own hid most of it, and on a phone trapped the finger that scrolled the page. */}
+      <section className="document" aria-label={`${doc.title}, full text`}>
         <Markdown source={body} references={false} />
       </section>
       {signed ? (
-        <section className="panel stack">
+        <section className="panel stack" id="sign">
           {just ? (
             <p role="status" className="form-ok" style={{ fontSize: "1rem" }}>
               {just === "promoted"

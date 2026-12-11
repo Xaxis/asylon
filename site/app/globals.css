@@ -1555,17 +1555,11 @@ main [id] {
   font-size: 1.15rem;
   margin: 1.5rem 0 0.4rem;
 }
-.document:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
 .document {
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--bg-raised);
   padding: clamp(1.25rem, 4vw, 2.5rem);
-  max-height: 34rem;
-  overflow-y: auto;
 }
 .statement {
   font-family: var(--mono);

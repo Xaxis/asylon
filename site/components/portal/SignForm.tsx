@@ -29,7 +29,7 @@ export function SignForm({
     [doc, name, memberId, at],
   );
   return (
-    <form {...form} className="panel stack">
+    <form {...form} className="panel stack" id="sign">
       <h2>Sign</h2>
       <input type="hidden" name="doc_id" value={doc.id} />
       <input type="hidden" name="doc_version" value={doc.version} />

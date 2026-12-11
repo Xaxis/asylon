@@ -53,12 +53,15 @@ function latestCode(after: number): string {
   throw new Error(`No sign-in mail for ${EMAIL}`);
 }
 
+/** The address each sign-in mistypes first, a test address of its own with its own limits. */
+const TYPO = EMAIL.replace("@", "-typo@");
+
 async function signIn(page: Page): Promise<void> {
   await page.goto("/signin", { timeout: 180_000 });
   await hydrated(page.getByRole("button", { name: "Email me a code" }));
   // A mistyped address first: going back to fix it must not leave the new one waiting out the
   // old one's resend countdown.
-  await page.getByLabel("Email").fill(EMAIL.replace("@", "-typo@"));
+  await page.getByLabel("Email").fill(TYPO);
   await page.getByRole("button", { name: "Email me a code" }).click();
   await page.getByLabel("Code").waitFor({ timeout: 90_000 });
   await page.getByRole("button", { name: "Different email" }).click();
@@ -101,7 +104,7 @@ const db = new pg.Client({
     : { ca: SUPABASE_ROOT_CA, rejectUnauthorized: true },
 });
 await db.connect();
-await clearTestLimits(db, [EMAIL]);
+await clearTestLimits(db, [EMAIL, TYPO]);
 const browser = await chromium.launch({ args: CHROMIUM_ARGS });
 const context = (): Promise<BrowserContext> =>
   browser
@@ -157,6 +160,28 @@ try {
   }
   await page.goto("/members/agreements/letter-of-intent");
   check((await after.count()) === 0, "the letter's own page points nowhere else while unsigned");
+  // The letter runs in the page, whole, with the signature after it; nothing scrolls on its own.
+  const text = page.locator("section.document");
+  check(
+    await text.evaluate((e) => e.scrollHeight <= e.clientHeight + 1),
+    "the letter's whole text is in the page, not cut off in a box that scrolls",
+  );
+  await page.getByRole("link", { name: "Go to signing" }).click();
+  await page
+    .waitForFunction(
+      () => {
+        const r = document.getElementById("sign")?.getBoundingClientRect();
+        return !!r && r.top >= 0 && r.top < window.innerHeight;
+      },
+      undefined,
+      { timeout: 10_000 },
+    )
+    .catch(() => {});
+  const form = await page.locator("#sign").boundingBox();
+  check(
+    !!form && form.y >= 0 && form.y < DESK.height,
+    "Go to signing brings the signature form into view",
+  );
 
   await page.goto("/");
   await face(page, "a member on /", true);
@@ -232,7 +257,7 @@ try {
   await face(stale, "a stale mark once the portal has seen it", false);
   await staleCtx.close();
 
-  await clearTestLimits(db, [EMAIL]);
+  await clearTestLimits(db, [EMAIL, TYPO]);
   await signIn(page);
   await page.goto("/members/account");
   await hydrated(page.getByRole("button", { name: "Delete my account" }));
