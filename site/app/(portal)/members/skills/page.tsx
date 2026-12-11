@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ActionForm } from "@/components/portal/ActionForm";
+import { PathNext } from "@/components/portal/Path";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { skills } from "@/server/skills";
@@ -62,6 +63,7 @@ export default async function Skills() {
           </fieldset>
         ))}
       </ActionForm>
+      <PathNext here="/members/skills" />
     </>
   );
 }

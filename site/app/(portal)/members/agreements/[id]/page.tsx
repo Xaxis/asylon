@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Crumbs } from "@/components/Crumbs";
 import { Markdown } from "@/components/Markdown";
 import { CopyButton } from "@/components/portal/CopyButton";
+import { PathNext } from "@/components/portal/Path";
 import { SignForm } from "@/components/portal/SignForm";
 import { registerDoc } from "@/lib/agreements";
 import { trails } from "@/lib/crumbs";
@@ -115,6 +116,7 @@ export default async function AgreementPage({
           />
         </>
       )}
+      <PathNext here={`/members/agreements/${doc.id}`} />
     </>
   );
 }

@@ -116,6 +116,37 @@ try {
     .boundingBox();
   check(!!out && out.y + out.height <= DESK.height, "Sign out is in the portal's first screen");
 
+  // The way on from a step's own page: nothing while the step waits, then the next one once saved,
+  // and from a page that is no step of the stage, the next step as it stands.
+  const after = page.locator('aside[aria-labelledby="path-next"]');
+  await page.goto("/members/profile");
+  check((await after.count()) === 0, "an empty profile points nowhere else: it is the step");
+  await hydrated(page.getByRole("button", { name: "Save profile" }));
+  await page.getByLabel("Name you go by").fill("Signed In Test");
+  await page.getByLabel("Where you live, roughly").fill("Test Valley");
+  await page
+    .getByLabel("Why you are here")
+    .fill("Checking the way on from each step, as a member.");
+  await page.getByRole("button", { name: "Save profile" }).click();
+  await after.waitFor({ timeout: 30_000 });
+  const letter = after.getByRole("link", { name: "Sign the letter of intent" });
+  check(
+    /^Done here\. Next on your path · 1 of 2 done/.test(
+      (await after.textContent())?.trim() ?? "",
+    ) && (await letter.getAttribute("href")) === "/members/agreements/letter-of-intent",
+    `a saved profile points on to the letter of intent ("${((await after.textContent()) ?? "").replace(/\s+/g, " ")}")`,
+  );
+  for (const other of ["/members/skills", "/members/phase-0", "/members/keys"]) {
+    await page.goto(other);
+    check(
+      /^Next on your path/.test((await after.textContent())?.trim() ?? "") &&
+        (await letter.count()) === 1,
+      `${other}, no step of the stage yet, points to the next step`,
+    );
+  }
+  await page.goto("/members/agreements/letter-of-intent");
+  check((await after.count()) === 0, "the letter's own page points nowhere else while unsigned");
+
   await page.goto("/");
   await face(page, "a member on /", true);
   check(await visible(page, "main", "Your portal"), "a member on /: home offers Your portal");

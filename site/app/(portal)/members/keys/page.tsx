@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { KeyProof } from "@/components/portal/KeyProof";
+import { PathNext } from "@/components/portal/Path";
 import { ATTEST_TTL_MINUTES, attestationId, isAttestation } from "@/lib/attest";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
@@ -90,6 +91,7 @@ export default async function Keys() {
         </section>
       ) : null}
       <KeyProof prepare={prepareKey} prove={proveKey} minutes={ATTEST_TTL_MINUTES} />
+      <PathNext here="/members/keys" />
     </>
   );
 }

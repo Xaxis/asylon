@@ -17,6 +17,17 @@
 .next p {
   margin: 0;
 }
+/* The same mark, smaller, at the foot of a step's own page: where to go once it is done. */
+.after {
+  margin-top: var(--space-6);
+}
+.afterTitle {
+  font-family: var(--serif);
+  font-size: var(--step-1);
+}
+.afterTitle a::after {
+  content: " \2192";
+}
 .nextActions {
   display: flex;
   flex-wrap: wrap;

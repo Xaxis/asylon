@@ -2,6 +2,7 @@ import { fillTarget } from "@asylon/model";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ActionForm } from "@/components/portal/ActionForm";
+import { PathNext } from "@/components/portal/Path";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { phase0, phase0Href } from "@/server/phase0";
@@ -64,6 +65,7 @@ export default async function Phase0() {
         The printable version, sized and priced for your household, with sources, is at{" "}
         <Link href="/roadmap/phase-0">Roadmap, Phase 0</Link>.
       </p>
+      <PathNext here="/members/phase-0" />
     </>
   );
 }

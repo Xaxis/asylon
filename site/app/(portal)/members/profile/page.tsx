@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/portal/ActionForm";
+import { PathNext } from "@/components/portal/Path";
 import { CAPITAL, PHASES, RELOCATE } from "@/lib/stages";
 import { requireViewer } from "@/server/auth/viewer";
 import { getMember, profileComplete } from "@/server/members";
@@ -168,6 +169,7 @@ export default async function ProfilePage() {
           </p>
         ) : null}
       </ActionForm>
+      <PathNext here="/members/profile" />
     </>
   );
 }

@@ -11,7 +11,8 @@ import {
 } from "@/lib/pathway";
 import { pathway } from "@/lib/pathway-data";
 import { STAGES, stageOf } from "@/lib/stages";
-import type { ApplicationEvent, Standing } from "@/server/applications";
+import { type ApplicationEvent, type Standing, standing } from "@/server/applications";
+import { requireViewer } from "@/server/auth/viewer";
 import s from "./Path.module.css";
 
 const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
@@ -93,6 +94,48 @@ export function NextStep({ standing }: { standing: Standing }) {
         </p>
       ) : null}
     </section>
+  );
+}
+
+/**
+ * Where to go from a step's own page (`here`, the page a step names, as `questHref` gives it): the
+ * application once every step is done, or else the first step not done that lives on another
+ * page. A member who has just saved a profile or signed a letter is pointed on, not left to find
+ * the overview. Nothing while this page's own step is still to do, while an application is with
+ * the stewards, or when nothing on the path is next.
+ */
+export async function PathNext({ here }: { here: string }) {
+  const viewer = await requireViewer();
+  const { steps, check, applications } = await standing(viewer.memberId);
+  if (applications.some((a) => isOpen(a.status))) return null;
+  const own = steps.find((q) => questHref(q.quest.evidence) === here);
+  if (own && !own.done) return null;
+  const later = steps.find((q) => {
+    const href = questHref(q.quest.evidence);
+    return !q.done && href !== null && href !== here;
+  });
+  const next = check.ok
+    ? { href: "/members/apply", title: `Apply to ${applyFor(check.to)}` }
+    : later
+      ? { href: questHref(later.quest.evidence) as string, title: later.title }
+      : null;
+  if (!next) return null;
+  const done = steps.filter((q) => q.done).length;
+  return (
+    <aside className={`panel ${s.next} ${s.after}`} aria-labelledby="path-next">
+      <p className="label" style={{ margin: 0 }}>
+        {own ? "Done here. " : ""}Next on your path
+        {steps.length ? (
+          <span className="muted">
+            {" "}
+            · {done} of {steps.length} done for this stage
+          </span>
+        ) : null}
+      </p>
+      <p id="path-next" className={s.afterTitle}>
+        <Link href={next.href}>{next.title}</Link>
+      </p>
+    </aside>
   );
 }
 
