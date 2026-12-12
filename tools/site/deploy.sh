@@ -37,7 +37,8 @@
 #
 # Needs VERCEL_TOKEN, from the environment or from .env in this checkout or the main checkout
 # (worktrees have no .env). Run it directly: only the browser checks take a slot from
-# ~/.claude/claude-core/bin/heavy, so a deploy waiting on Vercel's build holds none.
+# ~/.claude/claude-core/bin/heavy, so a deploy waiting on Vercel's build holds none. On a busy box
+# the whole run takes half an hour or more: cap it at 2 hours (timeout 7200), never less.
 set -euo pipefail
 heavy=()
 [[ -x "$HOME/.claude/claude-core/bin/heavy" ]] && heavy=("$HOME/.claude/claude-core/bin/heavy")
@@ -76,6 +77,23 @@ fail() {
 . "$root/tools/lib/vercel.sh"
 work="$(mktemp -d "${TMPDIR:-/tmp}/asylon-site.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
+# A signal stops the run with a plain account of what went live. It is most often an outer
+# `timeout`, which signals its whole process group: Chromium dies first, and shots.ts then reports
+# "Target page, context or browser has been closed", which reads like a broken page but is the cap.
+# On a busy box the shots alone take half an hour or more (twice in 2026-12 a shorter cap cut them).
+deploying=0
+deployment=""
+stopped() { # stopped NAME NUMBER
+  echo "deploy.sh: stopped by SIG$1 before its checks finished; an outer timeout? Give the whole run 2 hours (timeout 7200)." >&2
+  if [[ -n "${deployment:-}" ]]; then
+    echo "deploy.sh: $sha already went up as $deployment; prove it with tools/site/deploy.sh --check $sha" >&2
+  elif [[ $deploying == 1 ]]; then
+    echo "deploy.sh: $sha was going up and may go live anyway; see with tools/site/deploy.sh --check $sha" >&2
+  fi
+  exit $((128 + $2))
+}
+trap 'stopped TERM 15' TERM
+trap 'stopped INT 2' INT
 as_vercel_auth "$root" "$work" || fail "no token"
 api() { as_api "$@"; }
 body() { as_body "$@"; }
@@ -185,6 +203,7 @@ if [[ $check_only == 0 ]]; then
 
   as_vercel_cli
   echo "deploying $sha to $project (production) ..."
+  deploying=1
   if ! "${as_vercel[@]}" deploy --prod --yes --global-config "$work/vercel" --cwd "$work/src" \
     --build-env "ASYLON_BUILD=$sha" --meta "commit=$sha" >"$work/deploy.log" 2>&1; then
     tail -n 40 "$work/deploy.log" >&2
