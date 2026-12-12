@@ -31,8 +31,8 @@ export function LinkOc({ popupOrigin }: { popupOrigin: string }) {
       }
       const res = await fetch("/api/auth/oc/link", {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ token: outcome.token }),
+        // The header is the one place the token travels (ochk.io/docs/me/quickstart, step 2).
+        headers: { authorization: `Bearer ${outcome.token}` },
         credentials: "same-origin",
       });
       let data: Record<string, unknown> = {};

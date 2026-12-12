@@ -1,4 +1,4 @@
-import { readBody } from "@/server/auth/flow";
+import { readBearer } from "@/server/auth/flow";
 import { take } from "@/server/auth/limits";
 import { clientIp, ipPrefix } from "@/server/auth/people";
 import { apiViewer } from "@/server/auth/viewer";
@@ -14,8 +14,8 @@ function json(status: number, body: unknown): Response {
 }
 
 /**
- * Link orangecheck: a member signed in by email in the last ten minutes posts the token
- * orangecheck's sign-in window handed them, and that orangecheck account reaches their account from
+ * Link orangecheck: a member signed in by email in the last ten minutes sends the token
+ * orangecheck's sign-in window handed them, in Authorization: Bearer, and that orangecheck account reaches their account from
  * then on (server/oc/exchange.ts, link). Who is asking is checked before the token is spent. Not
  * found while sign-in with orangecheck is off.
  */
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
       message: "Linking needs a sign-in from the last 10 minutes. Sign in again, then link.",
     });
   }
-  const input = await readBody(req);
+  const input = readBearer(req);
   if (input instanceof Response) return input;
   const ip = ipPrefix(clientIp(req.headers));
   const taken = await take([

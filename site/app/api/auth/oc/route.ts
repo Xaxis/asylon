@@ -1,4 +1,4 @@
-import { readBody } from "@/server/auth/flow";
+import { readBearer } from "@/server/auth/flow";
 import { take } from "@/server/auth/limits";
 import { browserName, clientIp, ipPrefix } from "@/server/auth/people";
 import { exchangeToken, oc } from "@/server/oc/site";
@@ -14,12 +14,12 @@ function json(status: number, body: unknown, cookie?: string): Response {
 }
 
 /**
- * Sign in with orangecheck: the page posts the token the popup handed it, and gets an Asylon
- * session for it (server/oc/exchange.ts). Not found while sign-in with orangecheck is off.
+ * Sign in with orangecheck: the page sends the token the popup handed it, in Authorization: Bearer,
+ * and gets an Asylon session for it (server/oc/exchange.ts). Not found while sign-in with orangecheck is off.
  */
 export async function POST(req: Request) {
   if (!oc().signIn) return json(404, { error: "not_found", message: "There's nothing here." });
-  const input = await readBody(req);
+  const input = readBearer(req);
   if (input instanceof Response) return input;
   const ip = ipPrefix(clientIp(req.headers));
   const taken = await take([

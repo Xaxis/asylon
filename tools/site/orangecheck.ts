@@ -136,16 +136,19 @@ async function emailSignIn(browser: Browser, email: string, given?: BrowserConte
 }
 
 /** Signs in with orangecheck through the popup, with the wallet path and a key of our own. */
-async function walletSignIn(page: Page, key: string): Promise<{ token: string }> {
+async function walletSignIn(page: Page, key: string): Promise<{ token: string; body: string }> {
   let token = "";
+  let body = "";
   await page.route("**/api/auth/oc", async (route) => {
-    token = String((JSON.parse(route.request().postData() ?? "{}") as { token?: unknown }).token);
+    const sent = /^Bearer (\S+)$/.exec((await route.request().allHeaders()).authorization ?? "");
+    token = sent?.[1] ?? "";
+    body = route.request().postData() ?? "";
     await route.continue();
   });
   await page.goto("/signin");
   await popupSign(page, page.locator("[data-oc-sign-in]:not([disabled])"), key);
   await page.waitForURL(/\/members/);
-  return { token };
+  return { token, body };
 }
 
 /** Clicks `button`, which opens orangecheck's window, and signs its message with `key` there. */
@@ -407,10 +410,14 @@ try {
   const spentBefore = await one<{ n: number }>("select count(*)::int as n from asylon.oc_spent");
   const w = await context(browser);
   const wp = await w.newPage();
-  const { token } = await walletSignIn(wp, WALLET);
+  const { token, body } = await walletSignIn(wp, WALLET);
   check(
     wp.url().endsWith("/members/welcome"),
     "a new orangecheck sign-in lands on the welcome page",
+  );
+  check(
+    token.length > 0 && body === "",
+    "the page sends the sign-in token in Authorization: Bearer and nowhere else",
   );
   const own = await until(
     () =>
@@ -432,12 +439,20 @@ try {
   );
   const replay = await fetch(`${ORIGIN}/api/auth/oc`, {
     method: "POST",
-    headers: { "content-type": "application/json", origin: ORIGIN },
-    body: JSON.stringify({ token }),
+    headers: { authorization: `Bearer ${token}`, origin: ORIGIN },
   });
   check(
     replay.status === 409 && ((await replay.json()) as { error?: string }).error === "token_spent",
     "the same token is refused a second time (409 token_spent)",
+  );
+  const inBody = await fetch(`${ORIGIN}/api/auth/oc`, {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: ORIGIN },
+    body: JSON.stringify({ token }),
+  });
+  check(
+    inBody.status === 400 && ((await inBody.json()) as { error?: string }).error === "bad_request",
+    "a token in the request's body is never read, only one in Authorization: Bearer (400)",
   );
   await wp.goto("/members/profile");
   await wp.getByLabel("Name you go by").fill("Orangecheck Test");
@@ -467,6 +482,17 @@ try {
   );
   await wp.locator("form[action='/api/auth/signout'] button").click();
   await wp.waitForURL((u) => u.pathname === "/");
+  const out = await one<{ sessions: number; audited: number }>(
+    `select (select count(*)::int from asylon.sessions where member_id = $1) as sessions,
+      (select count(*)::int from asylon.audit_log where actor = $1 and action = 'auth.signed_out') as audited`,
+    [own.id],
+  );
+  check(
+    out?.sessions === 0 &&
+      out.audited === 1 &&
+      !(await w.cookies(ORIGIN)).some((k) => k.name.includes("asylon_session")),
+    "signing out ends the orangecheck session and clears its cookie, the audit naming the member id",
+  );
   const again2 = await walletSignIn(wp, WALLET);
   check(
     wp.url().endsWith("/members") && again2.token !== token,
@@ -498,8 +524,7 @@ try {
         (
           await fetch("/api/auth/oc/link", {
             method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ token: "not-a-token" }),
+            headers: { authorization: "Bearer not-a-token" },
           })
         ).status,
     );

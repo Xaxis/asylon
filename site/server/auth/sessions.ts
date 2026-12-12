@@ -163,9 +163,15 @@ export async function findSession(
   return { session: { ...s, seenAt: now, idleUntil }, touched: true };
 }
 
-export async function endSessionByToken(token: string | undefined): Promise<void> {
-  if (!token || !TOKEN.test(token)) return;
-  await pg()`delete from asylon.sessions where token_hash = ${sha256(token)}`;
+/** Ends the session behind a cookie token, live or not, and says whose it was. */
+export async function endSessionByToken(
+  token: string | undefined,
+): Promise<{ id: string; actor: string } | undefined> {
+  if (!token || !TOKEN.test(token)) return undefined;
+  const [ended] = await pg()<{ id: string; actor: string }[]>`
+    delete from asylon.sessions where token_hash = ${sha256(token)}
+    returning id, coalesce(email, member_id::text) as actor`;
+  return ended;
 }
 
 export async function endSession(id: string, memberId: string): Promise<void> {

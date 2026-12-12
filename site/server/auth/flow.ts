@@ -43,16 +43,22 @@ function refuse(status: number, code: string, message: string, extra?: Record<st
   return json(status, { error: code, message, ...extra });
 }
 
-/** Same-origin JSON POSTs only: blocks cross-site form posts and other origins outright. */
-export async function readBody(
-  req: Request,
-  max = 4096,
-): Promise<Record<string, unknown> | Response> {
+/** Requests from Asylon's own pages only: blocks cross-site form posts and other origins outright. */
+function crossSite(req: Request): Response | undefined {
   const origin = req.headers.get("origin");
   const allowed = new Set([env().PUBLIC_ORIGIN, new URL(req.url).origin]);
   if (!origin || !allowed.has(origin) || req.headers.get("sec-fetch-site") === "cross-site") {
     return refuse(403, "cross_site", "This request has to come from Asylon itself.");
   }
+}
+
+/** Same-origin JSON POSTs only. */
+export async function readBody(
+  req: Request,
+  max = 4096,
+): Promise<Record<string, unknown> | Response> {
+  const refused = crossSite(req);
+  if (refused) return refused;
   if (!req.headers.get("content-type")?.includes("application/json")) {
     return refuse(415, "bad_request", "Send JSON.");
   }
@@ -64,6 +70,18 @@ export async function readBody(
   } catch {
     return refuse(400, "bad_request", "That isn't JSON.");
   }
+}
+
+/**
+ * The bearer token one of Asylon's own pages sends in the Authorization header, the one place a
+ * sign-in token travels (ochk.io/docs/me/quickstart, step 2); undefined when there is none, which the
+ * caller refuses as it would a bad token.
+ */
+export function readBearer(req: Request): { token: string | undefined } | Response {
+  const refused = crossSite(req);
+  if (refused) return refused;
+  const m = /^Bearer (\S+)$/i.exec(req.headers.get("authorization") ?? "");
+  return { token: m?.[1] };
 }
 
 function slowDown(retryAfterSec: number): Response {

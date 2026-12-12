@@ -30,8 +30,8 @@ export function OcSignIn({ popupOrigin, next }: { popupOrigin: string; next: str
       }
       const res = await fetch("/api/auth/oc", {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ token: outcome.token }),
+        // The header is the one place the token travels (ochk.io/docs/me/quickstart, step 2).
+        headers: { authorization: `Bearer ${outcome.token}` },
         credentials: "same-origin",
       });
       let data: Record<string, unknown> = {};
