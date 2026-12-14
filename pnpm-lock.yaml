@@ -56,8 +56,8 @@ importers:
         specifier: 1.3.0
         version: 1.3.0
       '@orangecheck/keys':
-        specifier: 0.5.0
-        version: 0.5.0
+        specifier: 0.10.0
+        version: 0.10.0
       '@orangecheck/me-client':
         specifier: 0.68.0
         version: 0.68.0(express@5.3.0)(hono@4.13.23)(react@19.3.1)
@@ -551,8 +551,8 @@ packages:
     resolution: {integrity: sha512-gxMKnQDRY9dts/iZ8A25kgl5jqmTnbCrAHpTUYmD2S+ssKmE0DAnQDhtdJz8ejDWDySnJJsUDLugnJSmQ0M1FQ==}
     engines: {node: '>=18'}
 
-  '@orangecheck/keys@0.5.0':
-    resolution: {integrity: sha512-dtlqTNtVSpKnS6XYQ6hrIGSw3h+H54FlQxzdw7ypct+747nzseutdzDEa/aIbhloVACJCD8bsMkS6a9DHPE6oQ==}
+  '@orangecheck/keys@0.10.0':
+    resolution: {integrity: sha512-B+5LMTIUCKR16EvLVmU123VuDQwPmoMBuJwrdVW8BeLs6+9c7F2LpChnO0hoBpvSJos7fdPRq88IymNI1eqfhg==}
     engines: {node: '>=18'}
 
   '@orangecheck/me-client@0.68.0':
@@ -571,6 +571,9 @@ packages:
 
   '@orangecheck/nostr-core@0.8.3':
     resolution: {integrity: sha512-YSqOiL8iLkgwFWQ7yL16d1iO7yYAM1QpNgoSB9q3ZuBP80yppKI/E8zCXQurjf1DhGdgv3TscxXZY8W6b5WLUA==}
+
+  '@orangecheck/nostr-core@0.9.3':
+    resolution: {integrity: sha512-T8uJ9i+kPRHDklr12ar40SMDaoRCQ5E/vbFY4FNng20E4eZjZC9ou0m4cfKTEgEbXw47Nv4IGNZ/NsjbhBEGug==}
 
   '@orangecheck/sdk@1.29.0':
     resolution: {integrity: sha512-YG5C2qpXGUDksKXawv3Jm9JRzpBeVACmSqF9XNnQYaIx2I/nd0PvduS9B6hZPbEUExpPcZD8ELg6XDiGoDp9Fg==}
@@ -2033,7 +2036,7 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@scure/base': 1.2.6
 
-  '@orangecheck/keys@0.5.0':
+  '@orangecheck/keys@0.10.0':
     dependencies:
       '@hpke/core': 1.10.1
       '@hpke/dhkem-x25519': 1.8.1
@@ -2042,7 +2045,7 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@orangecheck/auth-core': 2.36.0
       '@orangecheck/bip322': 1.3.0
-      '@orangecheck/nostr-core': 0.8.3
+      '@orangecheck/nostr-core': 0.9.3
       '@orangecheck/stamp-ots': 0.7.0
       '@scure/base': 1.2.6
       '@scure/bip32': 1.7.0
@@ -2057,6 +2060,11 @@ snapshots:
       react: 19.3.1
 
   '@orangecheck/nostr-core@0.8.3':
+    dependencies:
+      '@noble/curves': 1.9.7
+      '@noble/hashes': 1.8.0
+
+  '@orangecheck/nostr-core@0.9.3':
     dependencies:
       '@noble/curves': 1.9.7
       '@noble/hashes': 1.8.0

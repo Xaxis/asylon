@@ -77,19 +77,15 @@ export async function keyHolder(
 
 export type JudgeFor = (rule: KeyHolderRule, surface: KeySurface) => Promise<Judge | undefined>;
 
-/** Where block headers are read: ochk.io's choice, a cold read from Vercel in about 0.35 s. */
-export const KEY_HOLDER_HEADERS = "https://blockstream.info/api";
-
 /**
- * orangecheck's own judge over the public relays it publishes to (nostr-core's default five, which
- * ochk.io's production sets no override of) and blockstream.info's block headers. Its entry carries
- * the relay and OpenTimestamps code, so it is loaded only when the rule is on.
+ * orangecheck's own judge, as every site of its family runs it (keys 0.10): the public relays it
+ * publishes to (nostr-core's defaults, which ochk.io's production sets no override of), a relay whose
+ * first connection fails dialled once more, and blockstream.info's block headers with a 4 s read,
+ * the package's default since 0.9.2 (a cold read from Vercel in about 0.35 s). Its entry carries the
+ * relay and OpenTimestamps code, so it is loaded only when the rule is on.
  */
 const hostJudge: JudgeFor = async (rule, surface) => {
-  const [{ hostKeyHolder, HEADER_READ_MS }, { mempoolHeaderSource }] = await Promise.all([
-    import("@orangecheck/keys/host"),
-    import("@orangecheck/stamp-ots"),
-  ]);
+  const { hostKeyHolder } = await import("@orangecheck/keys/host");
   return hostKeyHolder({
     rule,
     issuer: KEY_HOLDER_ISSUER,
@@ -97,11 +93,10 @@ const hostJudge: JudgeFor = async (rule, surface) => {
     budgetMs: KEY_HOLDER_BUDGET_MS,
     log: logLine,
     unknown: (what) => console.error(`key-holder: the ${what} setting is not one the judge reads`),
-    headers: mempoolHeaderSource({ baseUrl: KEY_HOLDER_HEADERS, timeoutMs: HEADER_READ_MS }),
   });
 };
 
-/** One line per read: the surface, the verdict's kind and how long it took. Never an address. */
+/** One line per read: the surface, the verdict's kind, the refusals and how long it took. Never an address. */
 function logLine(line: KeyHolderRuleLine) {
   console.log(`key-holder ${JSON.stringify(line)}`);
 }

@@ -26,7 +26,7 @@ description: Verify Asylon (Next.js 16 site with public pages, an OTP members po
 | typecheck | `pnpm typecheck` | types in `model/` (with `scripts/`) and `site/` | passes, 4s |
 | test | `pnpm test` | model tests (scoring, site choice, capacity, the Schulze count, Merkle receipts, OpenTimestamps) and site tests (stage criteria, BIP-322 vectors, the path to join, which version a member is told to sign, the cron heartbeat, the portal's signed events to Overlook, orangecheck, no session-level SET through the pooler, every kind of page's breadcrumb trail, the vote's shortlist, ballots, quorum and pick, which version of a decision the region in force's country is shown) | 125 and 162 pass on 2026-12-02, a few seconds |
 | verify | `pnpm check` | all of the above in order | passes, about 15s |
-| build | `heavy pnpm build` | production build of `site/` | passes, a few minutes under load; no "Dynamic filesystem access" warnings |
+| build | `cd site && set -a && . ../.env && set +a && heavy pnpm exec next build` | production build of `site/` | passes, a few minutes under load; no "Dynamic filesystem access" warnings. Without `.env` it compiles, then stops prerendering `/ledger` (it reads the database: "asylon is missing or has invalid settings", 2026-12-14) |
 
 Known pre-existing failures: none.
 

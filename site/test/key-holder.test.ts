@@ -78,6 +78,11 @@ test("report refuses nothing and logs the verdict's kind; enforce refuses it", a
       ["ballot", "enforce", "refused"],
     ],
   );
+  // Each line names why the key was refused (keys 0.10), so report mode shows what enforce would do.
+  assert.deepEqual(
+    lines.map((l) => l.refusals),
+    [["orangecheck_held"], ["orangecheck_held"]],
+  );
   // A line carries how long the read took, never whose key it was.
   for (const l of lines) {
     assert.equal(typeof l.judge_ms, "number");
