@@ -66,6 +66,11 @@ export function RoundForm({
         <legend>
           On the ballot: {ids.length} of the {regions.length} regions that pass the floors
         </legend>
+        <p className="muted" style={{ margin: 0, fontSize: "0.9rem" }} data-order="">
+          In the research&apos;s order: first by how many ways of weighing protection put a region
+          in the top five, then by its rank under the published weighing. The score beside each is
+          its protection score under that weighing, so a lower score can stand above a higher one.
+        </p>
         <ul className={styles.checks} data-shortlist="">
           {regions.map((r, i) => (
             <li key={r.id}>

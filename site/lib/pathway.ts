@@ -383,6 +383,10 @@ export const STATUSES = ["pending", "more_info", "approved", "declined", "withdr
 export type Status = (typeof STATUSES)[number];
 export const isOpen = (s: Status) => s === "pending" || s === "more_info";
 
+/** Who moved a member, in words: a move the portal makes itself is stored as "system". */
+export const mover = (by: string | null | undefined) =>
+  !by || by === "system" ? "the portal, on its own" : by;
+
 /** "a candidate", "a founding member": a person at a stage. */
 export const asStage = (stage: string) => `a ${stageOf(stage).label.toLowerCase()}`;
 /** "become a candidate", "be a founding member": what an application to a stage asks for. */

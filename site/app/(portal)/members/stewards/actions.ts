@@ -20,11 +20,15 @@ export async function changeStage(_prev: ActionState, form: FormData): Promise<A
     .trim()
     .slice(0, 500);
   const criterion = String(form.get("criterion") ?? "") as Criterion;
+  // As no one decides their own application, no steward moves themselves; the founder may, since
+  // they could appoint a steward to do it, and the move is on the ledger like any other.
+  if (memberId === steward.memberId && !steward.admin)
+    return failed("Another steward moves you: no one changes their own stage.");
   if (!STAGE_IDS.includes(to)) return failed("Choose a stage.");
   if (!CRITERION_IDS.includes(criterion))
     return failed("Name the written criterion this rests on.");
   if (to !== "interested" && to !== "correspondent" && note.length < 3)
-    return failed("Say briefly why, for the record.");
+    return failed("Say briefly why. They can read it in their own records.");
   // An open application decides the move: deciding it in the queue tells them by email and closes
   // it. A move made here around it left the application open and blocked the next one.
   const [open] = await pg()<{ stage: string }[]>`

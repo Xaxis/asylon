@@ -253,14 +253,14 @@ try {
   if (noticeHeld?.n === 0)
     check(
       ((await admin.page.locator("[data-unpublished]").textContent()) ?? "").includes(
-        `privacy v${MESSAGES_NOTICE} (opens Messages between members and the stewards)`,
+        `(privacy v${MESSAGES_NOTICE}), which opens Messages between members and the stewards`,
       ),
       `the overview names privacy v${MESSAGES_NOTICE} as not yet published, and what it opens`,
     );
   const sub = admin.page.getByRole("navigation", { name: "Admin" });
   check(
     (await sub.getByRole("link").allTextContents()).join(",") ===
-      "Overview,Applications,Documents,Appoint stewards,Members,Settings,Candidates,Votes,Tokens,Audit",
+      "Overview,Applications,Documents,Appoint stewards,Members,Settings,Proposed places,Votes,Tokens,Audit",
     "the admin's own navigation lists every section",
   );
 
@@ -506,6 +506,62 @@ try {
   );
   for (const path of ["/members/admin", `/members/admin/members/${member.id}`])
     check(await looksMissing(steward, path), `the steward gets the ordinary 404 at ${path}`);
+
+  // No steward moves themselves or records their own steps, as no one decides their own
+  // application; the founder may, and is told the move goes on the ledger like any other.
+  await steward.page.goto("/members/stewards");
+  const ownRow = steward.page.locator(`tr[data-member-row="${STEWARD}"]`);
+  check(
+    ((await ownRow.textContent()) ?? "").includes(
+      "This is you: another steward moves you and records your steps.",
+    ) &&
+      (await ownRow.locator("summary", { hasText: "Change stage" }).count()) === 0 &&
+      (await ownRow.locator("summary", { hasText: "Record a step" }).count()) === 0,
+    "the steward's own row offers no move and no step to record",
+  );
+  const plainRow = steward.page.locator(`tr[data-member-row="${PLAIN}"]`);
+  await plainRow.locator("summary", { hasText: "Change stage" }).click();
+  await plainRow.getByLabel("New stage").selectOption("correspondent");
+  await plainRow.getByLabel("Criterion").selectOption({ index: 1 });
+  const moved = await send(plainRow.locator("form").first(), "Move");
+  check(
+    moved.text === "Moved to correspondent.",
+    `the steward moves another member: "${moved.text}"`,
+  );
+  const [stewardRow] = await q<{ id: string; stage: string }>(
+    "select id, stage from asylon.members where email = $1",
+    [STEWARD],
+  );
+  const selfPost = {
+    ...moved.post,
+    body: moved.post.body
+      ? Buffer.from(
+          moved.post.body.toString("latin1").replaceAll(plain.id, stewardRow?.id ?? ""),
+          "latin1",
+        )
+      : null,
+  };
+  const selfRes = await steward.ctx.request.post(selfPost.url, {
+    headers: selfPost.headers,
+    data: selfPost.body ?? undefined,
+  });
+  const [stewardAfter] = await q<{ stage: string }>(
+    "select stage from asylon.members where email = $1",
+    [STEWARD],
+  );
+  check(
+    (await selfRes.text()).includes("Another steward moves you") &&
+      stewardAfter?.stage === stewardRow?.stage,
+    "the same move posted for the steward themselves is refused, and their stage is unchanged",
+  );
+  await admin.page.goto("/members/stewards");
+  check(
+    ((await admin.page.locator(`tr[data-member-row="${ADMIN}"]`).textContent()) ?? "").includes(
+      "As the founder you may move yourself",
+    ),
+    "the founder's own row offers the move, saying it goes on the ledger like any other",
+  );
+  await admin.page.goto(`/members/admin/members/${member.id}`);
   const asSteward = await replay(steward, appointPost);
   const asPlain = await replay(plain, appointPost);
   const reopened = await q<{ n: number }>(

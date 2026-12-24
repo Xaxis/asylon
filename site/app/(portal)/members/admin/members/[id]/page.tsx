@@ -5,10 +5,10 @@ import { Crumbs } from "@/components/Crumbs";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
 import { trails } from "@/lib/crumbs";
-import { applyFor, isOpen, STATUS_LABEL } from "@/lib/pathway";
+import { applyFor, isOpen, mover, STATUS_LABEL } from "@/lib/pathway";
 import { formatAmount } from "@/lib/pledges";
 import { CAPITAL, CRITERIA, RELOCATE, stageOf } from "@/lib/stages";
-import { memberRecord } from "@/server/admin";
+import { memberRecord, titleOf } from "@/server/admin";
 import { standing } from "@/server/applications";
 import { limitsOf } from "@/server/auth/limits";
 import { isSettingsSteward } from "@/server/auth/stewards";
@@ -16,6 +16,7 @@ import { requireAdmin } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import styles from "../../admin.module.css";
 import { Fact, Facts } from "../../Facts";
+import { appoint } from "../../stewards/actions";
 import { clearLimits, endSessions, erase } from "../actions";
 
 export const metadata: Metadata = { title: "Admin: member" };
@@ -88,6 +89,22 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
             <Fact label="Ledger entries">{r.counts.entries}</Fact>
           </Facts>
           {m.about ? <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{m.about}</p> : null}
+          {steward === "No" ? (
+            <details>
+              <summary className="linkish">Appoint as a steward</summary>
+              <ActionForm action={appoint} submit="Appoint" busy="Appointing…" quiet>
+                <input type="hidden" name="member_id" value={m.id} />
+                <label className="field">
+                  <span>Note, for the record</span>
+                  <input name="note" maxLength={500} required />
+                </label>
+                <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
+                  They will decide applications and see every member&apos;s record. Remove them
+                  again from <Link href="/members/admin/stewards">Appoint stewards</Link>.
+                </p>
+              </ActionForm>
+            </details>
+          ) : null}
         </section>
 
         <section className="panel stack" aria-labelledby="path">
@@ -153,7 +170,7 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
                       {stageOf(h.to_stage).label}
                     </p>
                     <p className="muted" style={{ fontSize: "0.9rem" }}>
-                      {when.format(h.at)} UTC, by {h.by_email ?? "the portal"}
+                      {when.format(h.at)} UTC, by {mover(h.by_email)}
                     </p>
                     {h.criterion ? (
                       <p style={{ fontSize: "0.9rem" }}>
@@ -189,8 +206,11 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
                 {r.signatures.map((s) => (
                   <tr key={`${s.doc_id}@${s.doc_version}`}>
                     <td>
-                      {s.doc_id} v{s.doc_version}
-                      {s.key_address ? " (with a key)" : ""}
+                      {titleOf(s.doc_id, s.doc_version)}{" "}
+                      <span className="muted">
+                        ({s.doc_id} v{s.doc_version})
+                      </span>
+                      {s.key_address ? ", with a key" : ""}
                       {s.revoked_at ? `, withdrawn ${day.format(s.revoked_at)}` : ""}
                     </td>
                     <td>{s.signed_name}</td>
@@ -234,7 +254,7 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
                 <div className={styles.rowMain}>
                   <p>
                     {KIND[p.kind] ?? p.kind}: {formatAmount(p.amount, p.unit)}
-                    {p.condition ? `, if ${p.condition}` : ""}
+                    {p.condition ? ` (condition: ${p.condition})` : ""}
                   </p>
                   <p className="muted" style={{ fontSize: "0.9rem" }}>
                     Pledged {day.format(p.created_at)}
@@ -242,7 +262,9 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
                     {p.withdrawn_at ? `, withdrawn ${day.format(p.withdrawn_at)}` : ""}
                   </p>
                 </div>
-                <span className={p.status === "active" ? "tag defend" : "tag"}>{p.status}</span>
+                <span className={p.status === "active" ? "tag defend" : "tag"}>
+                  {p.status === "active" ? "Active" : "Withdrawn"}
+                </span>
               </li>
             ))}
           </ul>

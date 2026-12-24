@@ -1,7 +1,15 @@
 import Link from "next/link";
 import { decideApplication } from "@/app/(portal)/members/stewards/applications/actions";
 import { ActionForm } from "@/components/portal/ActionForm";
-import { type AnswerId, AVAILABILITY, acceptance, applyFor, MEANS } from "@/lib/pathway";
+import {
+  type AnswerId,
+  AVAILABILITY,
+  acceptance,
+  applyFor,
+  MEANS,
+  mover,
+  STATUS_LABEL,
+} from "@/lib/pathway";
 import { pathway } from "@/lib/pathway-data";
 import {
   CRITERIA,
@@ -103,7 +111,7 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
           {first.decision_note ? <p>The reason given: {first.decision_note}</p> : null}
           <p className="muted">
             Their reasons for looking again are in the thread below. Decide it afresh on the same
-            criteria; a second decline is final until the waiting period ends.
+            criteria; a second decline is final until the cooling period ends.
           </p>
         </section>
       ) : null}
@@ -165,7 +173,8 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
         </div>
       ) : (
         <p className="form-error">
-          These answers no longer read as an application; see the database.
+          These answers can&apos;t be shown: they no longer match the application form. Ask the
+          founder, or ask the applicant to answer again.
         </p>
       )}
 
@@ -178,7 +187,7 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
           {history.map((h) => (
             <li key={`${h.at.toISOString()}-${h.to_stage}`}>
               {h.from_stage ? `${stageOf(h.from_stage).label} to ` : ""}
-              {stageOf(h.to_stage).label}, {day.format(h.at)}, by {h.by_email ?? "the portal"}
+              {stageOf(h.to_stage).label}, {day.format(h.at)}, by {mover(h.by_email)}
               {h.criterion
                 ? `, on ${CRITERION_SHORT[h.criterion as Criterion] ?? h.criterion}`
                 : ""}
@@ -188,7 +197,7 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
           {earlier.map((e) => (
             <li key={e.id}>
               An application to {applyFor(e.stage)}, {day.format(e.created_at)}:{" "}
-              {e.status.replace("_", " ")}
+              {STATUS_LABEL[e.status].toLowerCase()}
               {e.criterion ? `, on ${CRITERION_SHORT[e.criterion]}` : ""}.
             </li>
           ))}
@@ -252,8 +261,8 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
               </label>
               <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
                 {app.reconsiders
-                  ? `This is final until ${pathway().cooling_days} days after the first decline; then they can apply again.`
-                  : `They can ask you to reconsider, once, or apply again after ${pathway().cooling_days} days.`}
+                  ? `This is final until the ${pathway().cooling_days}-day cooling period from the first decline ends; then they can apply again.`
+                  : `They can ask you to reconsider, once, or apply again after the ${pathway().cooling_days}-day cooling period.`}
               </p>
             </ActionForm>
           </details>

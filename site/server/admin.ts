@@ -12,6 +12,11 @@ import { publishedVersions, type RegisterFile, readRegister } from "./documents"
 import { env } from "./env";
 import type { Member } from "./members";
 
+/** A version's title as its file gives it ("Code of conduct"), or its id if the file is gone. */
+export function titleOf(id: string, version: number): string {
+  return readRegister(ROOT).find((f) => f.id === id && f.version === version)?.title ?? id;
+}
+
 /** A version in agreements/ and what the database holds of it. */
 export type DocState =
   | { state: "published"; at: Date }

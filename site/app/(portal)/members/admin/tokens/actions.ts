@@ -10,6 +10,7 @@ import { revokeToken } from "@/server/tokens";
 export async function revokeAny(_prev: ActionState, form: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
   const id = String(form.get("id") ?? "");
+  if (form.get("confirm") !== "on") return failed("Tick the box to refuse this token.");
   const ended = await revokeToken(id, "admin");
   if (!ended) return failed("That token is already revoked, or there is no such token.");
   await audit({

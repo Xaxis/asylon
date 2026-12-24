@@ -64,7 +64,7 @@ export const ADMIN_NAV: readonly NavItem[] = [
   { href: "/members/admin/stewards", label: "Appoint stewards" },
   { href: "/members/admin/members", label: "Members" },
   { href: "/members/admin/settings", label: "Settings" },
-  { href: "/members/admin/candidates", label: "Candidates" },
+  { href: "/members/admin/candidates", label: "Proposed places" },
   { href: "/members/admin/votes", label: "Votes" },
   { href: "/members/admin/tokens", label: "Tokens" },
   { href: "/members/admin/audit", label: "Audit" },

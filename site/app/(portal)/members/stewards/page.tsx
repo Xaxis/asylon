@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { RowForm } from "@/components/portal/RowForm";
 import { TableScroll } from "@/components/TableScroll";
+import { MESSAGES_NOTICE } from "@/lib/messages";
 import { applyFor, STATUS_LABEL, type Status, stewardMarks } from "@/lib/pathway";
 import { pathway } from "@/lib/pathway-data";
 import { CRITERIA, STAGES, stageOf } from "@/lib/stages";
@@ -117,7 +118,8 @@ export default async function Stewards({
         <p className="label">Stewards</p>
         <h1>Stewarding</h1>
         <p className="lede">
-          Every stage change is recorded with your note and anchored on the ledger.
+          Every stage change and every step you record keeps your note, which the member can read in
+          their own records. Each move is anchored on the ledger.
         </p>
       </header>
 
@@ -186,27 +188,39 @@ export default async function Stewards({
                         Joined with orangecheck and has no email:{" "}
                         <Link href={`/members/stewards/messages/${d.id}`}>write to them</Link>.
                       </>
+                    ) : viewer.admin ? (
+                      <>
+                        Joined with orangecheck and has no email: until Messages opens, only a
+                        notice reaches them. Messages opens when you publish privacy notice v
+                        {MESSAGES_NOTICE} in <Link href="/members/admin/documents">Documents</Link>.
+                      </>
                     ) : (
-                      "Joined with orangecheck and has no email: reach them through a notice."
+                      "Joined with orangecheck and has no email: until Messages opens, only a notice reaches them."
                     )}
                   </p>
                 </div>
-                <RowForm
-                  action={recordStep}
-                  submit="Record it"
-                  busy="Recording…"
-                  open={!d.recorded}
-                  className="stack due-form"
-                >
-                  <input type="hidden" name="member_id" value={d.id} />
-                  <input type="hidden" name="mark" value={d.mark} />
-                  <input
-                    name="note"
-                    placeholder="When it happened, for the record"
-                    maxLength={500}
-                    aria-label={`${d.title} with ${d.name || "this member"}: when, for the record`}
-                  />
-                </RowForm>
+                {d.id === viewer.memberId && !viewer.admin ? (
+                  <p className="muted due-form" data-own="">
+                    This is you: another steward records it.
+                  </p>
+                ) : (
+                  <RowForm
+                    action={recordStep}
+                    submit="Record it"
+                    busy="Recording…"
+                    open={!d.recorded}
+                    className="stack due-form"
+                  >
+                    <input type="hidden" name="member_id" value={d.id} />
+                    <input type="hidden" name="mark" value={d.mark} />
+                    <input
+                      name="note"
+                      placeholder="When it happened, which they can read"
+                      maxLength={500}
+                      aria-label={`${d.title} with ${d.name || "this member"}: when it happened, which they can read`}
+                    />
+                  </RowForm>
+                )}
               </li>
             ))}
           </ul>
@@ -308,11 +322,14 @@ export default async function Stewards({
                       {m.skills} · {m.signed} · {m.pledges}
                     </td>
                     <td>
-                      {m.applied ? (
-                        <p style={{ margin: 0 }}>{stageOf(m.stage).label}</p>
+                      <p style={{ margin: 0 }}>{stageOf(m.stage).label}</p>
+                      {m.applied ? null : m.id === viewer.memberId && !viewer.admin ? (
+                        <p className="muted" style={{ margin: "0.35rem 0 0", fontSize: "0.85rem" }}>
+                          This is you: another steward moves you and records your steps.
+                        </p>
                       ) : (
                         <details>
-                          <summary className="linkish">{stageOf(m.stage).label}</summary>
+                          <summary className="linkish">Change stage</summary>
                           <ActionForm
                             action={changeStage}
                             submit="Move"
@@ -350,10 +367,17 @@ export default async function Stewards({
                             </select>
                             <input
                               name="note"
-                              placeholder="Why, for the record"
+                              placeholder="Why, which they can read"
                               maxLength={500}
-                              aria-label="Note"
+                              aria-label="Why, which they can read"
                             />
+                            <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
+                              {m.id === viewer.memberId
+                                ? "This is you. As the founder you may move yourself; it goes on the ledger like any other move. "
+                                : ""}
+                              They are not emailed: an application tells them by email, a move made
+                              here does not, so tell them yourself.
+                            </p>
                           </ActionForm>
                         </details>
                       )}
@@ -369,6 +393,7 @@ export default async function Stewards({
                     </td>
                     <td>
                       {steps.map((k) => {
+                        const own = m.id === viewer.memberId && !viewer.admin;
                         const r = m.marks.find((x) => x.mark === k.mark);
                         if (!r) return null;
                         return (
@@ -380,30 +405,33 @@ export default async function Stewards({
                                 {r.note ? `: ${r.note}` : ""}
                               </span>
                             </p>
-                            <details>
-                              <summary className="linkish">Recorded in error?</summary>
-                              <ActionForm
-                                action={clearStep}
-                                submit="Clear it"
-                                busy="Clearing…"
-                                quiet
-                                className="stack stage-form"
-                              >
-                                <input type="hidden" name="member_id" value={m.id} />
-                                <input type="hidden" name="mark" value={k.mark} />
-                                <label className="check">
-                                  <input type="checkbox" name="confirm" required />
-                                  <span>
-                                    Clear &ldquo;{k.title}&rdquo; for{" "}
-                                    {m.display_name || "this member"}: it shows as not done again
-                                  </span>
-                                </label>
-                              </ActionForm>
-                            </details>
+                            {own ? null : (
+                              <details>
+                                <summary className="linkish">Recorded in error?</summary>
+                                <ActionForm
+                                  action={clearStep}
+                                  submit="Clear it"
+                                  busy="Clearing…"
+                                  quiet
+                                  className="stack stage-form"
+                                >
+                                  <input type="hidden" name="member_id" value={m.id} />
+                                  <input type="hidden" name="mark" value={k.mark} />
+                                  <label className="check">
+                                    <input type="checkbox" name="confirm" required />
+                                    <span>
+                                      Clear &ldquo;{k.title}&rdquo; for{" "}
+                                      {m.display_name || "this member"}: it shows as not done again
+                                    </span>
+                                  </label>
+                                </ActionForm>
+                              </details>
+                            )}
                           </div>
                         );
                       })}
-                      {steps.some((k) => !m.marks.some((x) => x.mark === k.mark)) ? (
+                      {!(m.id === viewer.memberId && !viewer.admin) &&
+                      steps.some((k) => !m.marks.some((x) => x.mark === k.mark)) ? (
                         <details>
                           <summary className="linkish">Record a step</summary>
                           <ActionForm
@@ -428,9 +456,9 @@ export default async function Stewards({
                             </select>
                             <input
                               name="note"
-                              placeholder="When, for the record"
+                              placeholder="When it happened, which they can read"
                               maxLength={500}
-                              aria-label="Step note"
+                              aria-label="When it happened, which they can read"
                             />
                           </ActionForm>
                         </details>

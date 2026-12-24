@@ -52,20 +52,32 @@ export async function appointments(): Promise<Appointment[]> {
 export type Change = { ok: true; memberId: string } | { ok: false; reason: string };
 
 /**
- * Appoints a member a steward, with its ledger entry, like a stage change. The address must belong
- * to a member; a steward by the site's settings, or one already appointed, is refused.
+ * Appoints a member a steward, with its ledger entry, like a stage change. The member is named by
+ * their address, or by their id when they joined with orangecheck and gave none (the Members
+ * record). A steward by the site's settings, or one already appointed, is refused.
  */
-export async function appointSteward(email: string, note: string, by: string): Promise<Change> {
-  if (isSettingsSteward(email))
+export async function appointSteward(
+  who: string | { memberId: string },
+  note: string,
+  by: string,
+): Promise<Change> {
+  if (typeof who === "string" && isSettingsSteward(who))
     return { ok: false, reason: "That address is already a steward by the site's settings." };
   return pg().begin(async (tx) => {
-    const [m] = await tx<{ id: string }[]>`
-      select id from asylon.members where email = ${email.toLowerCase()} for update`;
+    const [m] = await tx<{ id: string; email: string | null }[]>`
+      select id, email from asylon.members
+       where ${typeof who === "string" ? tx`email = ${who.toLowerCase()}` : tx`id = ${who.memberId}`}
+         for update`;
     if (!m)
       return {
         ok: false,
-        reason: "No member has that address. They sign in once to become a member first.",
+        reason:
+          typeof who === "string"
+            ? "No member has that address. They sign in once to become a member first."
+            : "There is no such member.",
       };
+    if (m.email && isSettingsSteward(m.email))
+      return { ok: false, reason: "They are already a steward by the site's settings." };
     const [open] = await tx<{ id: number }[]>`
       select id from asylon.steward_appointments where member_id = ${m.id} and removed_at is null`;
     if (open) return { ok: false, reason: "That member is already a steward." };

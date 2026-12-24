@@ -126,7 +126,7 @@ export default async function Settings() {
 
       <section className="panel stack stack-5" aria-labelledby="pin">
         <div>
-          <h2 id="pin">Choose the regions yourself</h2>
+          <h2 id="pin">{SETTING_LABELS["location.pin"]}</h2>
           <p className="muted" style={{ margin: 0 }}>
             Your own first choice and two backups, in place of the rule&apos;s. The public pages say
             the regions are chosen by the founder, give your reason, and name what the

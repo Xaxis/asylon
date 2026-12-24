@@ -512,9 +512,10 @@ try {
   // The steward moves the member along and posts a notice.
   await steward.page.goto("/members/stewards");
   const row = steward.page.getByRole("row", { name: new RegExp(member.replace(/[.+]/g, "\\$&")) });
-  await row.locator("summary", { hasText: "Correspondent" }).click();
+  // The stage reads as text; the form to change it opens under "Change stage".
+  await row.locator("summary", { hasText: "Change stage" }).click();
   await row.getByLabel("New stage").selectOption("candidate");
-  await row.getByLabel("Note", { exact: true }).fill("Visited and invited, in the test.");
+  await row.getByLabel("Why, which they can read").fill("Visited and invited, in the test.");
   // A move must name the written criterion it rests on: the server refuses one that does not,
   // even when the browser's own required check is taken away.
   await row.getByLabel("Criterion").evaluate((el) => el.removeAttribute("required"));
@@ -524,14 +525,17 @@ try {
   await row.getByLabel("Criterion").selectOption("participation");
   await row.getByRole("button", { name: "Move" }).click();
   await row.getByText("Moved to candidate.").waitFor();
-  await row.locator("summary", { hasText: "Candidate" }).waitFor();
+  await row
+    .locator("td > p")
+    .filter({ hasText: /^Candidate$/ })
+    .waitFor();
   check(
     (await row.getByLabel("New stage").inputValue()) === "candidate",
     "the steward moves the member to candidate, and the stage form shows candidate",
   );
   // Moving them where they already are says so, and writes nothing.
   await row.getByLabel("Criterion").selectOption("participation");
-  await row.getByLabel("Note", { exact: true }).fill("Again, in the test.");
+  await row.getByLabel("Why, which they can read").fill("Again, in the test.");
   await row.getByRole("button", { name: "Move" }).click();
   await row.getByText("They are already at candidate; nothing changed.").waitFor();
   ok("a move to the stage they are at changes nothing, and says so");

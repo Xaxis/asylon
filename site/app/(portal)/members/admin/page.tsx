@@ -5,7 +5,7 @@ import { TableScroll } from "@/components/TableScroll";
 import { formatAmount } from "@/lib/pledges";
 import { SITE } from "@/lib/site";
 import { STAGES } from "@/lib/stages";
-import { overview, register } from "@/server/admin";
+import { overview, register, titleOf } from "@/server/admin";
 import { openCounts } from "@/server/applications";
 import { requireAdmin } from "@/server/auth/viewer";
 import { sealNow, stampNow } from "./actions";
@@ -90,7 +90,10 @@ export default async function Admin() {
                   {o.signatures.map((s) => (
                     <tr key={`${s.doc_id}@${s.doc_version}`}>
                       <td>
-                        {s.doc_id} v{s.doc_version}
+                        {titleOf(s.doc_id, s.doc_version)}{" "}
+                        <span className="muted">
+                          ({s.doc_id} v{s.doc_version})
+                        </span>
                       </td>
                       <td className="num r">{n(s.signed)}</td>
                       <td className="num r">{n(s.withdrawn)}</td>
@@ -108,9 +111,12 @@ export default async function Admin() {
           <p style={{ margin: 0 }} data-unpublished={unpublished.length}>
             {unpublished.length
               ? `Not yet published: ${unpublished
-                  .map((d) => `${d.id} v${d.version}${d.opens ? ` (opens ${d.opens})` : ""}`)
-                  .join(", ")}. `
-              : "Every version in agreements/ is published. "}
+                  .map(
+                    (d) =>
+                      `${d.title} (${d.id} v${d.version})${d.opens ? `, which opens ${d.opens}` : ""}`,
+                  )
+                  .join("; ")}. `
+              : "Every version of every document is published. "}
             <Link href="/members/admin/documents">Documents</Link>
           </p>
           {changed.length ? (

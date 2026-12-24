@@ -725,6 +725,8 @@ export async function recordMark(
   mark: string,
   note: string,
 ): Promise<Result> {
+  if (memberId === a.memberId && !a.admin)
+    return { ok: false, message: "Another steward records your steps." };
   const known = stewardMarks(pathway()).find((m) => m.mark === mark);
   if (!known) return { ok: false, message: "Choose a step to record." };
   const [m] = await pg()<{ id: string }[]>`select id from asylon.members where id = ${memberId}`;
@@ -739,8 +741,10 @@ export async function recordMark(
   return { ok: true, message: `Recorded: ${known.title}.` };
 }
 
-/** Takes back a step recorded in error. */
+/** Takes back a step recorded in error. A steward never records or clears their own, but the founder may. */
 export async function clearMark(a: Actor, memberId: string, mark: string): Promise<Result> {
+  if (memberId === a.memberId && !a.admin)
+    return { ok: false, message: "Another steward clears your steps." };
   const [gone] = await pg()<{ at: Date; by_email: string; note: string }[]>`
     delete from asylon.member_marks where member_id = ${memberId} and mark = ${mark}
     returning at, by_email, note`;

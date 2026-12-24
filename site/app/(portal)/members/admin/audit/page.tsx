@@ -4,6 +4,7 @@ import { Crumbs } from "@/components/Crumbs";
 import { trails } from "@/lib/crumbs";
 import { applyFor, stewardMarks } from "@/lib/pathway";
 import { pathway } from "@/lib/pathway-data";
+import { SETTING_LABELS, type SettingKey } from "@/lib/settings";
 import { CRITERIA, stageOf } from "@/lib/stages";
 import { requireAdmin } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
@@ -38,6 +39,8 @@ const via = (d: Record<string, unknown>) =>
 
 /** A step a steward records, by its title. */
 const mark = (v: unknown) => stewardMarks(pathway()).find((m) => m.mark === v)?.title ?? s(v);
+/** A setting by the name the Settings page gives it. */
+const setting = (v: unknown) => SETTING_LABELS[s(v) as SettingKey] ?? s(v);
 
 /** What each recorded action did, in a line. */
 function what(r: Row): string {
@@ -77,8 +80,8 @@ function what(r: Row): string {
       return "Erased a member";
     case "admin.setting_saved":
       return d.value === null
-        ? `Put ${s(d.key)} back to its published default (version ${s(d.version)})`
-        : `Saved ${s(d.key)} (version ${s(d.version)})`;
+        ? `Put "${setting(d.key)}" back to its published default (version ${s(d.version)})`
+        : `Saved "${setting(d.key)}" (version ${s(d.version)})`;
     case "member.stage":
       return `Moved a member to ${stageOf(s(d.to)).label}`;
     case "notice.posted":
@@ -95,6 +98,8 @@ function what(r: Row): string {
       return `Accepted an application to ${applyFor(s(d.stage))}${via(d)}`;
     case "application.declined":
       return `Declined an application to ${applyFor(s(d.stage))}${via(d)}`;
+    case "message.sent":
+      return "Wrote to a member in Messages";
     case "member.mark_recorded":
       return `Recorded: ${mark(d.mark)}`;
     case "member.mark_cleared":
@@ -115,7 +120,7 @@ export default async function Audit() {
       from asylon.audit_log a
       left join asylon.members m on m.id = a.detail->>'memberId'
      where a.action like 'admin.%' or a.action like 'notice.%'
-        or a.action in ('member.mark_recorded', 'member.mark_cleared',
+        or a.action in ('member.mark_recorded', 'member.mark_cleared', 'message.sent',
                         'application.asked', 'application.approved', 'application.declined')
         or (a.action = 'member.stage' and a.actor is distinct from 'system')
      order by a.at desc, a.id desc

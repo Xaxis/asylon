@@ -200,16 +200,17 @@ export default async function Candidates() {
     <>
       <header>
         <Crumbs trail={trails.admin("/members/admin/candidates")} />
-        <h1>Candidate places</h1>
+        <h1>Proposed places</h1>
         <p className="lede">
-          Places members proposed, here or through the MCP server. Featuring one shows it on the
-          public <Link href="/location#considering">Location</Link> page with your reason, its point
+          Places members proposed, on their <Link href="/members/places">Places</Link> page or
+          through the MCP server. Featuring one shows it on the public{" "}
+          <Link href="/location#considering">Location</Link> page with your reason, its point
           rounded to about 11 km and only what the point itself gives; never the proposer. It is
           scored only once its research is in data/ and pnpm data has run.
         </p>
       </header>
       <p className="muted" style={{ margin: 0 }}>
-        {list.length} proposals, {waiting} waiting.
+        {list.length} proposal{list.length === 1 ? "" : "s"}, {waiting} waiting for your decision.
       </p>
       {list.length ? (
         list.map((p) => <Candidate key={p.id} p={p} />)

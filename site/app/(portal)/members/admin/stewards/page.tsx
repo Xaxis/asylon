@@ -25,16 +25,19 @@ export default async function Stewards() {
         <Crumbs trail={trails.admin("/members/admin/stewards")} />
         <h1>Appoint stewards</h1>
         <p className="lede">
-          Stewards move members along the pathway and post notices. They are elected and change, so
-          you appoint and remove them here; each change is written to the audit log and to the
-          ledger.
+          Stewards decide applications, record calls and visits, move members between stages, post
+          notices and answer members in Messages. To do it they see every member&apos;s record,
+          address and conversation with the stewards. Until the co-operative elects them, you
+          appoint and remove them here; each change is written to the audit log and to the ledger.
         </p>
       </header>
 
       <ActionForm action={appoint} submit="Appoint" busy="Appointing…" className="panel stack">
         <h2>Appoint a steward</h2>
         <p className="muted" style={{ margin: 0 }}>
-          The address must belong to a member: someone who has signed in at least once.
+          The address must belong to a member: someone who has signed in at least once. A member who
+          joined with orangecheck and gave no address is appointed from their record in{" "}
+          <Link href="/members/admin/members">Members</Link>.
         </p>
         <div className="fields">
           <label className="field">

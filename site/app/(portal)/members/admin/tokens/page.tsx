@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Crumbs } from "@/components/Crumbs";
 import { RowForm } from "@/components/portal/RowForm";
 import { trails } from "@/lib/crumbs";
+import { SCOPE_LABEL, type Scope } from "@/lib/scopes";
 import { isLive } from "@/lib/tokens";
 import { requireAdmin } from "@/server/auth/viewer";
 import { allTokens } from "@/server/tokens";
@@ -39,9 +40,7 @@ export default async function Tokens() {
       </header>
 
       <section className="panel" aria-labelledby="tokens">
-        <h2 id="tokens">
-          {live.length} live of {list.length}
-        </h2>
+        <h2 id="tokens">{list.length ? `${live.length} live of ${list.length}` : "No tokens"}</h2>
         {list.length ? (
           <ul className={styles.rows}>
             {list.map((t) => {
@@ -58,8 +57,23 @@ export default async function Tokens() {
                         {t.email ?? "orangecheck, no email"}
                       </span>
                     </p>
+                    <p style={{ fontSize: "0.9rem" }} data-scopes={t.scopes.join(" ")}>
+                      {t.scopes.includes("admin") ? (
+                        <span className="tag cannot">Acts as the founder</span>
+                      ) : t.scopes.includes("steward") ? (
+                        <span className="tag soften">Acts as a steward</span>
+                      ) : null}{" "}
+                      May:{" "}
+                      {t.scopes
+                        .map((sc) => {
+                          const l = SCOPE_LABEL[sc as Scope] ?? sc;
+                          return l.charAt(0).toLowerCase() + l.slice(1);
+                        })
+                        .join("; ")}
+                      .
+                    </p>
                     <p className="muted" style={{ fontSize: "0.9rem" }}>
-                      {t.scopes.join(", ")} · made {day.format(t.created_at)} ·{" "}
+                      Made {day.format(t.created_at)} ·{" "}
                       {t.last_used_at ? `last used ${when.format(t.last_used_at)}` : "never used"} ·{" "}
                       {t.revoked_at
                         ? `revoked ${day.format(t.revoked_at)} (${WHY[t.revoked_why ?? ""] ?? ""})`
@@ -72,6 +86,10 @@ export default async function Tokens() {
                     </span>
                     <RowForm action={revokeAny} submit="Revoke" busy="Revoking…" open={on}>
                       <input type="hidden" name="id" value={t.id} />
+                      <label className="check">
+                        <input type="checkbox" name="confirm" required />
+                        <span>Refuse this token from now on</span>
+                      </label>
                     </RowForm>
                   </div>
                 </li>

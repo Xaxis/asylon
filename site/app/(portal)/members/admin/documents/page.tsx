@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Crumbs } from "@/components/Crumbs";
 import { RowForm } from "@/components/portal/RowForm";
 import { trails } from "@/lib/crumbs";
+import { repoLink } from "@/lib/site";
 import { register } from "@/server/admin";
 import { requireAdmin } from "@/server/auth/viewer";
 import styles from "../admin.module.css";
@@ -14,7 +15,20 @@ const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
 
 type Doc = Awaited<ReturnType<typeof register>>[number];
 
-function Rows({ docs }: { docs: Doc[] }) {
+/**
+ * Where the founder reads a version before publishing it. The site's own pages show each
+ * document's newest file, published or not; an older version is read in the repository.
+ */
+function readAt(d: Doc, newest: number): string {
+  if (d.version === newest) {
+    if (d.id === "privacy") return "/privacy";
+    if (d.id === "charter") return "/charter";
+    if (d.kind !== "privacy") return `/charter/${d.id}`;
+  }
+  return repoLink(d.file);
+}
+
+function Rows({ docs, newest }: { docs: Doc[]; newest: Map<string, number> }) {
   return (
     <ul className={styles.rows}>
       {docs.map((d) => (
@@ -27,7 +41,10 @@ function Rows({ docs }: { docs: Doc[] }) {
               </span>
             </p>
             <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
-              <code className={styles.wrapAny}>{d.file}</code> · SHA-256{" "}
+              <a href={readAt(d, newest.get(d.id) ?? d.version)} data-read="">
+                Read v{d.version}
+              </a>{" "}
+              · <code className={styles.wrapAny}>{d.file}</code> · SHA-256{" "}
               <code>{d.sha256.slice(0, 12)}…</code>
             </p>
             {d.state === "unpublished" ? (
@@ -75,10 +92,12 @@ export default async function Documents() {
   const docs = await register();
   // What waits on the founder first (a changed file, then each version not yet published), the
   // newest version of each document first; then the record, so old versions sit below the rest.
-  const newest = (a: Doc, b: Doc) => a.id.localeCompare(b.id) || b.version - a.version;
-  const changed = docs.filter((d) => d.state === "changed").sort(newest);
-  const waiting = docs.filter((d) => d.state === "unpublished").sort(newest);
-  const published = docs.filter((d) => d.state === "published").sort(newest);
+  const latestFirst = (a: Doc, b: Doc) => a.id.localeCompare(b.id) || b.version - a.version;
+  const newest = new Map<string, number>();
+  for (const d of docs) newest.set(d.id, Math.max(d.version, newest.get(d.id) ?? 0));
+  const changed = docs.filter((d) => d.state === "changed").sort(latestFirst);
+  const waiting = docs.filter((d) => d.state === "unpublished").sort(latestFirst);
+  const published = docs.filter((d) => d.state === "published").sort(latestFirst);
   return (
     <>
       <header>
@@ -99,7 +118,7 @@ export default async function Documents() {
             : "Every version in agreements/ is published."}
         </p>
         {/* One list, so a row keeps its confirmation when publishing moves it down among the rest. */}
-        <Rows docs={[...changed, ...waiting, ...published]} />
+        <Rows docs={[...changed, ...waiting, ...published]} newest={newest} />
       </section>
     </>
   );

@@ -14,11 +14,13 @@ const noteOf = (form: FormData) =>
 
 export async function appoint(_prev: ActionState, form: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
-  const email = parseEmail(form.get("email"));
-  if (!email) return failed("That doesn't look like an email address.");
+  // From a member's record the member is named by id, so one with no address can be appointed.
+  const memberId = String(form.get("member_id") ?? "");
+  const email = memberId ? null : parseEmail(form.get("email"));
+  if (!memberId && !email) return failed("That doesn't look like an email address.");
   const note = noteOf(form);
   if (note.length < 3) return failed("Say briefly why, for the record.");
-  const r = await appointSteward(email, note, admin.actor);
+  const r = await appointSteward(email ?? { memberId }, note, admin.actor);
   if (!r.ok) return failed(r.reason);
   await audit({
     actor: admin.actor,
@@ -26,7 +28,7 @@ export async function appoint(_prev: ActionState, form: FormData): Promise<Actio
     detail: { memberId: r.memberId, note },
   });
   revalidatePath("/members", "layout");
-  return done(`Appointed ${email} a steward.`);
+  return done(email ? `Appointed ${email} a steward.` : "Appointed them a steward.");
 }
 
 export async function remove(_prev: ActionState, form: FormData): Promise<ActionState> {
