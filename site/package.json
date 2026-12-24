@@ -16,7 +16,7 @@
     "test": "node --test test/*.test.ts",
     "migrate": "node --env-file=../.env scripts/migrate.ts",
     "publish-documents": "node --env-file=../.env scripts/publish-documents.ts",
-    "oc-backfill": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file=../.env scripts/oc-backfill.ts"
+    "oc-backfill": "node --env-file=../.env scripts/oc-backfill.ts"
   },
   "dependencies": {
     "@asylon/model": "workspace:*",

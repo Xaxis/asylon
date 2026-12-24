@@ -8,8 +8,7 @@
 //      pnpm --filter @asylon/site oc-backfill -- --send  (provisions)
 // Reads DATABASE_URL, OC_CONNECT_KEY and OC_ORIGIN from the repository's .env. Unlike a dev
 // server, it may use the production Connect app: running it is the explicit step. It prints
-// counts and member ids only, never a key or an address. It runs with type transforms, not just
-// type stripping, because server/sql.ts declares parameter properties.
+// counts and member ids only, never a key or an address.
 
 import pg from "pg";
 import { ocConfig } from "../server/oc/config.ts";

@@ -376,20 +376,11 @@ try {
     rowB.id,
   ]);
   const backfill = (send: boolean) =>
-    spawnSync(
-      "node",
-      [
-        "--experimental-transform-types",
-        "--disable-warning=ExperimentalWarning",
-        "scripts/oc-backfill.ts",
-        ...(send ? ["--send"] : []),
-      ],
-      {
-        cwd: resolve(import.meta.dirname, "../../site"),
-        encoding: "utf8",
-        env: { ...process.env, OC_ORIGIN: TEST_ORIGIN, OC_CONNECT_KEY: KEY },
-      },
-    );
+    spawnSync("node", ["scripts/oc-backfill.ts", ...(send ? ["--send"] : [])], {
+      cwd: resolve(import.meta.dirname, "../../site"),
+      encoding: "utf8",
+      env: { ...process.env, OC_ORIGIN: TEST_ORIGIN, OC_CONNECT_KEY: KEY },
+    });
   const sent = backfill(true);
   check(
     sent.status === 0 && /"refused":1/.test(sent.stdout),
