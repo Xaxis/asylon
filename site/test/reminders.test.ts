@@ -46,6 +46,7 @@ test("a reminder is read at the edge, and each bad field says what to fix", () =
   bad({ label: "x".repeat(61) }, /under 60/);
   bad({ lock: "a year" }, /in blocks/);
   bad({ lock: "other", blocks: "" }, /in blocks/);
+  bad({ blocks: "4320" }, /typed a lock length but chose one of the template's locks/);
   bad({ lock: String(LIMITS.blocks.min - 1) }, /a week to about 455 days/);
   bad({ lock: "65536" }, /a week to about 455 days/);
   bad({ moved_on: "2026-02-30" }, /day the coins last moved/);

@@ -30,7 +30,7 @@ import { closeDue, currentRound, myPart, rounds, turnout } from "@/server/vote";
 import { castBallotAction } from "./actions";
 import { BallotForm } from "./BallotForm";
 
-export const metadata: Metadata = { title: "Vote" };
+export const metadata: Metadata = { title: "Location vote" };
 export const dynamic = "force-dynamic";
 
 const SOURCE = "schulze2026method";
@@ -95,13 +95,12 @@ export default async function Vote() {
   const last = all.find((r) => r.closed_at);
   const intro = (
     <header>
-      <p className="label">Vote</p>
+      <p className="label">Location vote</p>
       <h1>Where the village goes</h1>
       <p className="lede">
-        The founding circle chooses where the village goes, by ranking the regions that pass the
-        research&apos;s floors. Facts are not voted on: a vote weighs values and never overrules a
-        floor. Every member at candidate, founding or resident when a round opens has one equal
-        ballot. {METHOD}
+        Members choose where the village goes, by ranking the regions that pass the research&apos;s
+        floors. Facts are not voted on: a vote weighs values and never overrules a floor. Every
+        member at candidate, founding or resident when a round opens has one equal ballot. {METHOD}
         <Cites keys={[SOURCE]} />
       </p>
     </header>

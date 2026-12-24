@@ -18,6 +18,7 @@ import { requireViewer } from "@/server/auth/viewer";
 import { sendNoticesQuietly } from "@/server/notices";
 import { presets, type Reminder, refreshRule, remindersOf } from "@/server/reminders";
 import { addAction, deleteAction, refreshedAction } from "./actions";
+import { LockField } from "./LockField";
 
 export const metadata: Metadata = { title: "Reminders" };
 export const dynamic = "force-dynamic";
@@ -37,8 +38,12 @@ const STATE = {
 const pct = (x: number) => `${Math.round(x * 100)} percent`;
 const days = (blocks: number) => Math.round(blocks / BLOCKS_PER_DAY).toLocaleString("en-US");
 
-export default async function Reminders() {
-  const viewer = await requireViewer();
+export default async function Reminders({
+  searchParams,
+}: {
+  searchParams: Promise<{ refreshed?: string; deleted?: string }>;
+}) {
+  const [viewer, done] = await Promise.all([requireViewer(), searchParams]);
   // Reminders already due go out after the page is sent, as the daily job would send them.
   after(sendNoticesQuietly);
   const rows = await remindersOf(viewer.memberId);
@@ -57,8 +62,19 @@ export default async function Reminders() {
           A wallet with a relative timelock, like the{" "}
           <Link href="/treasury/inheritance">inheritance template</Link>, lets its other path spend
           once the coins have sat unmoved for the lock&apos;s length. Tell the portal when they last
-          moved, and it emails you well before that day.
+          moved, and it emails you well before that day. Only for a wallet like that: without one,
+          there is nothing to do here.
         </p>
+        {done.deleted === "1" ? (
+          <p role="status" className="form-ok" style={{ marginTop: "0.75rem" }}>
+            Deleted. No more reminders go out for that wallet.
+          </p>
+        ) : done.refreshed ? (
+          <p role="status" className="form-ok" style={{ marginTop: "0.75rem" }}>
+            Marked refreshed. Its dates below start again from the day of the refresh: download them
+            again for your calendar.
+          </p>
+        ) : null}
       </header>
 
       <section className="panel stack" aria-labelledby="keeps-h">
@@ -91,7 +107,8 @@ export default async function Reminders() {
           </ul>
         ) : (
           <p className="muted" style={{ margin: 0 }} data-reminders="0">
-            None yet.
+            None yet. Set them below for a wallet with a relative timelock, or try such a wallet
+            first on a test network in the <Link href="/treasury/lab">contract lab</Link>.
           </p>
         )}
       </section>
@@ -117,36 +134,7 @@ export default async function Reminders() {
               />
               <span className="hint">Shown here only, never in an email.</span>
             </label>
-            <label className="field">
-              <span>The lock</span>
-              <select name="lock" required defaultValue={String(offered[0]?.blocks ?? "other")}>
-                {offered.map((p) => (
-                  <option key={p.blocks} value={p.blocks}>
-                    {p.label}
-                  </option>
-                ))}
-                <option value="other">Another relative lock, in blocks below</option>
-              </select>
-              <span className="hint">
-                If the wallet has more than one lock, choose the shortest: the first to open is the
-                one a refresh must beat.
-              </span>
-            </label>
-            <label className="field">
-              <span>Another lock, in blocks</span>
-              <input
-                name="blocks"
-                inputMode="numeric"
-                placeholder="4320"
-                autoComplete="off"
-                pattern="[0-9, ]*"
-              />
-              <span className="hint">
-                Only for another relative lock: the number in its <code>older()</code>, from{" "}
-                {LIMITS.blocks.min.toLocaleString("en-US")} to{" "}
-                {LIMITS.blocks.max.toLocaleString("en-US")}.
-              </span>
-            </label>
+            <LockField offered={offered} min={LIMITS.blocks.min} max={LIMITS.blocks.max} />
             <label className="field">
               <span>The day its coins last moved</span>
               <input type="date" name="moved_on" required defaultValue={isoDay(now)} />
@@ -224,9 +212,22 @@ function ReminderItem({ r, s, now }: { r: Reminder; s: Due[]; now: Date }) {
             <input type="date" name="moved_on" required defaultValue={isoDay(now)} />
           </label>
         </ActionForm>
-        <ActionForm action={deleteAction} submit="Delete it" busy="Deleting…" quiet>
-          <input type="hidden" name="reminder" value={r.id} />
-        </ActionForm>
+        <details>
+          <summary className="linkish">Delete…</summary>
+          <ActionForm
+            action={deleteAction}
+            submit="Delete it"
+            busy="Deleting…"
+            quiet
+            className="stack revoke"
+          >
+            <input type="hidden" name="reminder" value={r.id} />
+            <label className="check">
+              <input type="checkbox" name="confirm" required />
+              <span>Delete the reminders for &ldquo;{r.label}&rdquo;</span>
+            </label>
+          </ActionForm>
+        </details>
       </div>
     </li>
   );

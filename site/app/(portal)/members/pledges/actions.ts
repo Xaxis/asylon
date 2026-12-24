@@ -120,6 +120,7 @@ export async function addPledge(_prev: ActionState, form: FormData): Promise<Act
 
 export async function withdrawPledge(_prev: ActionState, form: FormData): Promise<ActionState> {
   const viewer = await requireViewer();
+  if (form.get("confirm") !== "on") return failed("Tick the box to withdraw it.");
   const id = String(form.get("id") ?? "");
   const ok = await pg().begin(async (tx) => {
     const rows = await tx<{ id: string }[]>`

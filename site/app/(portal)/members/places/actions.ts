@@ -41,6 +41,7 @@ export async function withdrawPlace(_prev: ActionState, form: FormData): Promise
   const viewer = await requireViewer();
   const id = proposalId.safeParse(form.get("id"));
   if (!id.success) return failed("That is not one of your proposals.");
+  if (form.get("confirm") !== "on") return failed("Tick the box to withdraw it.");
   const why = z
     .string()
     .max(1000)

@@ -40,6 +40,16 @@ export default async function Directory() {
           Correspondents and members who chose to be listed. Emails are never shown; to reach
           someone, reply to any email from us and the stewards will introduce you.
         </p>
+        {allowed ? (
+          <p className="muted" style={{ marginTop: "0.75rem" }} data-listed={me.directory_opt_in}>
+            {me.directory_opt_in && me.display_name
+              ? "You are listed here. "
+              : me.directory_opt_in
+                ? "You chose to be listed, but appear once your profile has a name. "
+                : "You are not listed. "}
+            <Link href="/members/profile#privacy">Change it in your profile</Link>.
+          </p>
+        ) : null}
       </header>
       {!allowed ? (
         <p className="panel" style={{ margin: 0 }}>
@@ -71,7 +81,10 @@ export default async function Directory() {
           ))}
         </div>
       ) : (
-        <p className="muted">No one has opted in yet. You can, from your profile.</p>
+        <p className="muted">
+          No one has chosen to be listed yet. You can, in your{" "}
+          <Link href="/members/profile#privacy">profile</Link>.
+        </p>
       )}
     </>
   );

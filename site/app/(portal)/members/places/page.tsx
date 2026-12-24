@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ActionForm } from "@/components/portal/ActionForm";
-import { countryName, STATUS_LABEL, TRANSITIONS } from "@/lib/proposals";
+import { countryName, PUBLIC_STATUSES, STATUS_LABEL, TRANSITIONS } from "@/lib/proposals";
 import { requireViewer } from "@/server/auth/viewer";
 import { myProposals } from "@/server/proposals";
 import { proposePlace, withdrawPlace } from "./actions";
@@ -83,6 +83,11 @@ export default async function Places() {
               />
             </label>
           </div>
+          <p className="hint" style={{ margin: 0 }}>
+            The middle of the area, roughly. In OpenStreetMap or Google Maps, right-click it (on a
+            phone, press and hold) to see its latitude and longitude, such as -34.9 and -56.2: south
+            and west are negative.
+          </p>
           <label className="field">
             <span>Why it deserves research</span>
             <textarea name="why" required minLength={20} maxLength={4000} rows={5} />
@@ -121,7 +126,7 @@ export default async function Places() {
               <li key={p.id} data-proposal={p.id}>
                 <div>
                   <strong>{p.name}</strong>{" "}
-                  <span className={p.status === "proposed" ? "tag" : "tag defend"}>
+                  <span className={PUBLIC_STATUSES.includes(p.status) ? "tag defend" : "tag"}>
                     {STATUS_LABEL[p.status]}
                   </span>
                   <p className="muted" style={{ margin: "0.15rem 0 0", fontSize: "0.85rem" }}>
@@ -143,15 +148,26 @@ export default async function Places() {
                   ) : null}
                 </div>
                 {TRANSITIONS.withdraw.from.includes(p.status) ? (
-                  <ActionForm
-                    action={withdrawPlace}
-                    submit="Withdraw"
-                    busy="…"
-                    quiet
-                    className="inline-form"
-                  >
-                    <input type="hidden" name="id" value={p.id} />
-                  </ActionForm>
+                  <details>
+                    <summary className="linkish">Withdraw</summary>
+                    <ActionForm
+                      action={withdrawPlace}
+                      submit="Withdraw it"
+                      busy="Withdrawing…"
+                      quiet
+                      className="stack revoke"
+                    >
+                      <input type="hidden" name="id" value={p.id} />
+                      <label className="check">
+                        <input type="checkbox" name="confirm" required />
+                        <span>
+                          {p.status === "featured"
+                            ? `Withdraw "${p.name}": it comes off the public Location page`
+                            : `Withdraw "${p.name}"`}
+                        </span>
+                      </label>
+                    </ActionForm>
+                  </details>
                 ) : null}
               </li>
             ))}

@@ -45,7 +45,7 @@ export const MEMBERS_GROUPS: readonly NavGroup[] = [
     items: [
       { href: "/members/directory", label: "Directory" },
       { href: "/members/decisions", label: "Decisions" },
-      { href: "/members/vote", label: "Vote" },
+      { href: "/members/vote", label: "Location vote" },
       { href: "/members/places", label: "Places" },
       { href: "/members/parcels", label: "Parcels" },
       { href: "/members/exchange", label: "Exchange" },

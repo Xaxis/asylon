@@ -19,7 +19,7 @@ import { verifyReceipt } from "../../model/src/merkle.ts";
 import { parseDetachedFile } from "../../model/src/ots.ts";
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
-import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
+import { CHROMIUM_ARGS, hydrated, withoutHotReload } from "../lib/chromium.ts";
 import { clearTestLimits } from "../lib/limits.ts";
 
 const pg = createRequire(resolve(import.meta.dirname, "../../site/package.json"))(
@@ -475,17 +475,19 @@ try {
     await open.close();
   }
   ok("the pledge's key part, open, photographed and checked with axe at 390 and 1440");
-  await page.getByRole("row", { name: /Work/ }).getByRole("button", { name: "Withdraw" }).click();
-  await page
-    .getByRole("row", { name: /Work/ })
-    .locator(".tag", { hasText: /^Withdrawn/ })
-    .waitFor();
+  // Withdrawing sits behind a disclosure and a tick, so one tap never withdraws.
+  const work = page.getByRole("row", { name: /Work/ });
+  await work.locator("summary", { hasText: "Withdraw" }).click();
+  await hydrated(work.getByRole("button", { name: "Withdraw it" }));
+  await work.getByRole("checkbox").check();
+  await work.getByRole("button", { name: "Withdraw it" }).click();
+  await work.locator(".tag", { hasText: /^Withdrawn/ }).waitFor();
   check(
     (await page
       .getByRole("row", { name: /Capital/ })
-      .getByRole("button", { name: "Withdraw" })
+      .locator("summary", { hasText: "Withdraw" })
       .count()) === 1,
-    "a pledge is withdrawn and the other stays active",
+    "a pledge is withdrawn after its tick, and the other stays active",
   );
 
   await page.goto("/members/phase-0");
@@ -579,7 +581,7 @@ try {
   check((await page.locator("tbody tr").count()) >= 7, "the receipts page lists every record");
   const download = page.waitForEvent("download");
   await page
-    .getByRole("row", { name: /Signed code-of-conduct/ })
+    .getByRole("row", { name: /Signed Code of conduct/ })
     .getByRole("link", { name: "Receipt" })
     .click();
   const receipt = JSON.parse(readFileSync((await (await download).path()) as string, "utf8"));

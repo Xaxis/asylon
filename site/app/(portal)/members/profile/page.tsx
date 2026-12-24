@@ -154,7 +154,7 @@ export default async function ProfilePage() {
           </div>
         </section>
 
-        <section className="panel stack">
+        <section className="panel stack" id="privacy">
           <h2>Privacy and email</h2>
           <label className="check">
             <input type="checkbox" name="directory_opt_in" defaultChecked={m.directory_opt_in} />

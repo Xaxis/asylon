@@ -256,7 +256,10 @@ const latestEntry = () =>
 async function answerEntry(who: Who, id: number, button: string, status: string) {
   await who.page.goto("/members/exchange");
   const item = who.page.locator(`li[data-entry="${id}"]`).first();
+  // Withdrawing sits behind a disclosure and a tick; confirming and declining do not.
+  if (button === "Withdraw it") await item.locator("summary", { hasText: "Withdraw" }).click();
   await hydrated(item.getByRole("button", { name: button, exact: true }));
+  if (button === "Withdraw it") await item.getByRole("checkbox").check();
   await item.getByRole("button", { name: button, exact: true }).click();
   await who.page.locator(`li#entry-${id}[data-status="${status}"]`).waitFor({ timeout: 240_000 });
 }
@@ -376,7 +379,7 @@ try {
   check(
     (await ada.page
       .locator(`li#entry-${e1.id}`)
-      .getByRole("button", { name: "Withdraw it" })
+      .locator("summary", { hasText: "Withdraw" })
       .count()) === 1 && (await ada.page.getByRole("button", { name: "Confirm it" }).count()) === 0,
     "Ada may withdraw what they recorded, and cannot confirm it themselves",
   );

@@ -96,6 +96,9 @@ export function SignForm({
           I have read &ldquo;{doc.title}&rdquo;, version {doc.version}, and I agree to it.
         </span>
       </label>
+      <p className="hint" style={{ margin: 0 }}>
+        A signature stays on the ledger once made: it records what you agreed to, and when.
+      </p>
       <div className="form-foot">
         <button type="submit" className="btn" disabled={pending}>
           {pending ? "Signing…" : "Sign"}

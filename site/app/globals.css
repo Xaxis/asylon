@@ -1406,6 +1406,8 @@ summary.linkish {
 .form-error {
   margin: 0;
   font-size: 0.9rem;
+  /* A message may name an address or a hash: one long token must wrap, not run off a phone. */
+  overflow-wrap: anywhere;
 }
 .form-ok {
   color: var(--accent-ink);

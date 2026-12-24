@@ -53,6 +53,8 @@ export async function answerAction(_prev: ActionState, form: FormData): Promise<
   if (!Number.isSafeInteger(id) || id <= 0) return failed("That entry is not yours to answer.");
   if (how !== "confirm" && how !== "decline" && how !== "withdraw")
     return failed("Choose to confirm, decline or withdraw it.");
+  if (how === "withdraw" && form.get("confirm") !== "on")
+    return failed("Tick the box to withdraw it.");
   const out = await answer(viewer, id, how, exchangeLimits());
   if (!out.ok) return failed(out.message);
   revalidatePath("/members/exchange");

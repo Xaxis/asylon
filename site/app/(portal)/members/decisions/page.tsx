@@ -107,7 +107,8 @@ export default async function Decisions({
           <li>
             <strong>A vote</strong> (section 4.3) decides a proposal two rounds could not reach
             consent on. It passes when {SHARE.vote} percent of the whole roll votes yes, and it is
-            secret: only its counts are shown.
+            secret: the portal shows only its counts, though those who run the database could read
+            each answer.
           </li>
         </ul>
         <p className="muted" style={{ marginBottom: 0 }} data-standing="">

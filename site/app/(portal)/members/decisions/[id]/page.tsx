@@ -335,7 +335,8 @@ export default async function Proposal({ params }: { params: Promise<{ id: strin
             ) : (
               <p className="muted" style={{ marginBottom: 0 }}>
                 The vote is secret: the portal shows how you voted to no one but you, and the count
-                only once the vote closes.
+                only once the vote closes. It is still kept in the village&apos;s database, which
+                those who run it could read: the software keeps it private, not cryptography.
               </p>
             )}
           </ActionForm>

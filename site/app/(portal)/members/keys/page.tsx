@@ -34,6 +34,7 @@ export default async function Keys() {
     select id, address, message, expires_at from asylon.key_attestations
      where member_id = ${viewer.memberId} and expires_at > now()
      order by expires_at desc limit 1`;
+  const active = keys.filter((k) => !k.revoked_at).length;
   const resume: DraftState = pending
     ? {
         ok: true,
@@ -50,8 +51,9 @@ export default async function Keys() {
         <h1>Keys you control</h1>
         <p className="lede">
           A proven key lets you sign agreements with a signature anyone can check, without trusting
-          Asylon or your email. Later, the same keys can hold a share of a village escrow or
-          treasury. Proving a key moves no money and reveals no balance.
+          Asylon or your email. Proving one is a candidate&apos;s step toward founding membership:
+          later, the same key is yours in a village escrow or treasury, where it signs; it never
+          needs to hold coins itself. Proving a key moves no money and reveals no balance.
         </p>
       </header>
       {keys.length ? (
@@ -94,6 +96,12 @@ export default async function Keys() {
                     className="stack revoke"
                   >
                     <input type="hidden" name="address" value={k.address} />
+                    {active === 1 ? (
+                      <p className="note" style={{ margin: 0 }} data-last-key="">
+                        This is your only proven key. Revoking it undoes the key step on your path
+                        until you prove another.
+                      </p>
+                    ) : null}
                     <label className="field">
                       <span>Why (optional, kept with the record)</span>
                       <input name="reason" maxLength={200} placeholder="Lost the device" />

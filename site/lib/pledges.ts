@@ -30,6 +30,13 @@ export const PLEDGE_KINDS = {
 } as const;
 
 export type PledgeWhat = keyof typeof PLEDGE_KINDS;
+
+/** A pledge's kind as a member reads it, in the pledges table and on their receipts. */
+export const PLEDGE_KIND_LABEL: Record<string, string> = {
+  capital: "Capital",
+  dues: "Dues",
+  labor: "Work",
+};
 export type PledgeUnit = (typeof PLEDGE_KINDS)[PledgeWhat]["unit"];
 
 export const isPledgeWhat = (s: string): s is PledgeWhat => Object.hasOwn(PLEDGE_KINDS, s);

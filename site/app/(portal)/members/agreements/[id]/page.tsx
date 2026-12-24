@@ -92,7 +92,12 @@ export default async function AgreementPage({
           <h2>You signed this version</h2>
           <p style={{ margin: 0 }}>
             On {fmt.format(signed.signed_at)} UTC
-            {signed.key_address ? `, also with the key ${signed.key_address}` : ""}.
+            {signed.key_address ? (
+              <>
+                , also with the key <span className="mono-break">{signed.key_address}</span>
+              </>
+            ) : null}
+            .
           </p>
           <pre className="statement">{signed.statement}</pre>
           <p style={{ margin: 0 }}>

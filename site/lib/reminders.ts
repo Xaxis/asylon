@@ -64,7 +64,16 @@ export function parseReminder(
   if (label.length > LIMITS.label.max)
     return { ok: false, message: `Keep the name under ${LIMITS.label.max} characters.` };
   const lock = text(form, "lock");
-  const raw = lock === "other" ? text(form, "blocks").replace(/[,\s]/g, "") : lock;
+  const typed = text(form, "blocks").replace(/[,\s]/g, "");
+  // Without JavaScript the length box shows beside any choice: a length typed there with one of
+  // the template's locks chosen would otherwise be dropped without a word.
+  if (lock !== "other" && typed)
+    return {
+      ok: false,
+      message:
+        'You typed a lock length but chose one of the template\'s locks. Choose "Another relative lock" to use your length, or clear it.',
+    };
+  const raw = lock === "other" ? typed : lock;
   const lockBlocks = /^\d{1,6}$/.test(raw) ? Number(raw) : Number.NaN;
   if (!Number.isInteger(lockBlocks))
     return { ok: false, message: "Give the lock's length in blocks, such as 52560." };

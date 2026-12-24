@@ -44,6 +44,7 @@ export async function deleteAction(_prev: ActionState, form: FormData): Promise<
   const viewer = await requireViewer();
   const id = idOf(form);
   if (!id) return failed("That reminder is not yours.");
+  if (form.get("confirm") !== "on") return failed("Tick the box to delete them.");
   const out = await deleteReminder(viewer, id);
   if (!out.ok) return failed(out.message);
   revalidatePath("/members/reminders");

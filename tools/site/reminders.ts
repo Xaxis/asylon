@@ -267,6 +267,18 @@ try {
       ),
     `the form offers the inheritance template's locks, the heirs' ${HEIRS} blocks first`,
   );
+  // The length box shows only for another lock, so a length is never typed beside a lock that
+  // ignores it; a saved form puts it away again with the select.
+  await hydrated(ada.page.locator("#add").getByRole("button", { name: "Set the reminders" }));
+  const lengthBox = ada.page.locator("#add input[name=blocks]");
+  const hiddenAtFirst = (await lengthBox.count()) === 0;
+  await lockField.selectOption("other");
+  const shownForOther = await lengthBox.isVisible();
+  await lockField.selectOption(String(HEIRS));
+  check(
+    hiddenAtFirst && shownForOther && (await lengthBox.count()) === 0,
+    "the lock's length box shows only while another lock is chosen",
+  );
 
   // Refused at the edge, nothing stored.
   const refusals = [
@@ -469,8 +481,18 @@ try {
     "another member's page shows only their own wallet, and none of Ada's",
   );
   await bo.page.goto("/members/reminders");
+  // Delete sits behind a disclosure and a tick, so one tap never deletes.
+  await bo.page.locator("li[id^=reminder-] summary", { hasText: "Delete" }).first().click();
   const boDelete = bo.page.locator("li[id^=reminder-] form").nth(1);
   await hydrated(boDelete.getByRole("button", { name: "Delete it" }));
+  await boDelete.evaluate((f) => {
+    (f as HTMLFormElement).noValidate = true;
+  });
+  check(
+    (await send(boDelete, "Delete it")) === "Tick the box to delete them.",
+    "a delete sent without its tick is refused by the server too",
+  );
+  await boDelete.getByRole("checkbox").check();
   await boDelete
     .locator("input[name=reminder]")
     .evaluate((el, id) => ((el as HTMLInputElement).value = String(id)), r1.id);
@@ -510,10 +532,24 @@ try {
 
   // Delete one, export the rest.
   const spare = await rowOf("Spare wallet 7");
+  await ada.page.locator(`li#reminder-${spare.id} summary`, { hasText: "Delete" }).click();
   const delForm = ada.page.locator(`li#reminder-${spare.id} form`).nth(1);
   await hydrated(delForm.getByRole("button", { name: "Delete it" }));
+  check(
+    await delForm
+      .getByRole("checkbox")
+      .evaluate((el) => (el as HTMLInputElement).validity.valueMissing),
+    "the browser holds a delete until its box is ticked",
+  );
+  await delForm.getByRole("checkbox").check();
   await delForm.getByRole("button", { name: "Delete it" }).click();
   await ada.page.waitForURL(/\/members\/reminders\?deleted=1$/, { timeout: 240_000 });
+  check(
+    /Deleted\. No more reminders go out for that wallet\./.test(
+      (await ada.page.getByRole("status").first().textContent()) ?? "",
+    ),
+    "after a delete the page says it is done",
+  );
   const exported = (await (await ada.ctx.request.get("/members/account/export")).json()) as {
     refresh_reminders: { label: string; lock_blocks: number; moved_on: string }[];
   };

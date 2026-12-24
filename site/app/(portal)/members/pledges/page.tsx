@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { MoneyPath } from "@/components/MoneyPath";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
-import { formatAmount } from "@/lib/pledges";
+import { formatAmount, PLEDGE_KIND_LABEL } from "@/lib/pledges";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { env } from "@/server/env";
@@ -15,7 +15,6 @@ export const metadata: Metadata = { title: "Pledges" };
 export const dynamic = "force-dynamic";
 
 const fmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
-const KIND = { capital: "Capital", dues: "Dues", labor: "Work" } as const;
 
 export default async function Pledges() {
   const viewer = await requireViewer();
@@ -23,7 +22,7 @@ export default async function Pledges() {
     pg()<
       {
         id: string;
-        kind: keyof typeof KIND;
+        kind: string;
         amount: number;
         unit: string;
         condition: string;
@@ -49,7 +48,8 @@ export default async function Pledges() {
         <p className="lede">
           A pledge is an honest indication, recorded and anchored so it can&apos;t be quietly
           inflated later. It binds no one and moves no money, and you can withdraw it at any time.
-          It is optional, and not a step on your path.
+          It is optional, and not a step on your path. It is not the escrow pledge further on, where
+          a founding member pledges their share of the land under signed terms of its own.
         </p>
         <p>
           A pledge here is not an offer to buy a membership. No one will ask you for money until the
@@ -97,7 +97,7 @@ export default async function Pledges() {
               <tbody>
                 {mine.map((p) => (
                   <tr key={p.id} className={p.status === "withdrawn" ? "is-withdrawn" : undefined}>
-                    <td>{KIND[p.kind]}</td>
+                    <td>{PLEDGE_KIND_LABEL[p.kind] ?? p.kind}</td>
                     <td className="num">{formatAmount(p.amount, p.unit)}</td>
                     <td>{p.condition || <span className="muted">None</span>}</td>
                     <td>
@@ -117,15 +117,24 @@ export default async function Pledges() {
                     </td>
                     <td>
                       {p.status === "active" ? (
-                        <ActionForm
-                          action={withdrawPledge}
-                          submit="Withdraw"
-                          busy="…"
-                          quiet
-                          className="inline-form"
-                        >
-                          <input type="hidden" name="id" value={p.id} />
-                        </ActionForm>
+                        <details>
+                          <summary className="linkish">Withdraw</summary>
+                          <ActionForm
+                            action={withdrawPledge}
+                            submit="Withdraw it"
+                            busy="Withdrawing…"
+                            quiet
+                            className="stack revoke"
+                          >
+                            <input type="hidden" name="id" value={p.id} />
+                            <label className="check">
+                              <input type="checkbox" name="confirm" required />
+                              <span>
+                                Withdraw this pledge: the ledger keeps it, marked withdrawn
+                              </span>
+                            </label>
+                          </ActionForm>
+                        </details>
                       ) : (
                         <span className="tag">
                           Withdrawn {p.withdrawn_at ? fmt.format(p.withdrawn_at) : ""}

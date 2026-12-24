@@ -359,10 +359,25 @@ function EntryItem({ e }: { e: EntryRow }) {
         {STATUS_LABEL[e.status]}
       </span>
       {e.status === "pending" && e.mine ? (
-        <ActionForm action={answerAction} submit="Withdraw it" busy="Withdrawing…" quiet>
-          <input type="hidden" name="entry" value={e.id} />
-          <input type="hidden" name="how" value="withdraw" />
-        </ActionForm>
+        <details>
+          <summary className="linkish">Withdraw…</summary>
+          <ActionForm
+            action={answerAction}
+            submit="Withdraw it"
+            busy="Withdrawing…"
+            quiet
+            className="stack revoke"
+          >
+            <input type="hidden" name="entry" value={e.id} />
+            <input type="hidden" name="how" value="withdraw" />
+            <label className="check">
+              <input type="checkbox" name="confirm" required />
+              <span>
+                Withdraw this entry before {e.other} answers it: it stays listed as withdrawn
+              </span>
+            </label>
+          </ActionForm>
+        </details>
       ) : null}
     </li>
   );
