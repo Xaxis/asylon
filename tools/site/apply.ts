@@ -458,12 +458,16 @@ async function introduce(who: Person, name: string) {
 /** A steward records the introductory call for a member, from the stewards' page. */
 async function recordCall(steward: Person, member: Person) {
   const page = await open(steward, "/members/stewards");
+  // "Calls and visits" lists them with the call their stage asks for, and records it in place.
+  check(
+    page.html.includes(`data-due="intro-call" data-member="${member.email}"`),
+    "the stewards' calls and visits list the member's introductory call",
+  );
   const forms = [...page.html.matchAll(/<form\b[^>]*>([\s\S]*?)<\/form>/g)]
     .map((m) => m[0])
-    .filter((f) => f.includes(`value="${member.id}"`) && />Record</.test(f));
-  check(forms.length === 1, "the stewards' page offers to record a step for the member");
-  const r = await post(steward, "/members/stewards", formWith(forms[0] as string, "Record"), {
-    mark: "intro-call",
+    .filter((f) => f.includes(`value="${member.id}"`) && />Record it</.test(f));
+  check(forms.length === 1, "the stewards' page offers to record the call for the member");
+  const r = await post(steward, "/members/stewards", formWith(forms[0] as string, "Record it"), {
     note: "Test call",
   });
   check(
@@ -1067,8 +1071,17 @@ try {
   await look(steward, "/members/stewards", "apply-stewards", { shot: false });
   const rowB = [...page.html.matchAll(/<form\b[^>]*>([\s\S]*?)<\/form>/g)]
     .map((m) => m[0])
-    .find((f) => f.includes(`value="${b.id}"`) && />Clear</.test(f));
-  r = await post(steward, "/members/stewards", formWith(rowB ?? "", "Clear"), {});
+    .find((f) => f.includes(`value="${b.id}"`) && />Clear it</.test(f));
+  // Clearing asks for a tick, on the server too.
+  r = await post(steward, "/members/stewards", formWith(rowB ?? "", "Clear it"), {});
+  check(
+    r.said.includes("Tick the box to clear it.") &&
+      (await q("select 1 from asylon.member_marks where member_id = $1", [b.id])).length === 1,
+    `clearing without the tick is refused and keeps the step: ${came(r)}`,
+  );
+  r = await post(steward, "/members/stewards", formWith(rowB ?? "", "Clear it"), {
+    confirm: "on",
+  });
   // The cleared step takes its form, and so its message, off the page: the proof is the database.
   check(
     inPlace(r) &&

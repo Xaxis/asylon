@@ -28,6 +28,7 @@ import {
   STATUSES,
   type Status,
   stageQuests,
+  stewardDue,
   stewardMarks,
 } from "../lib/pathway.ts";
 import { CRITERION_IDS, STAGE_IDS } from "../lib/stages.ts";
@@ -206,6 +207,36 @@ test("the next step shown is one the member can do now; a step the stewards reco
   assert.equal(waiting?.step, rest[at]);
   // Nothing left, nothing shown.
   assert.equal(nextQuest(all.map((q) => ({ ...q, done: true }))), null);
+});
+
+test("the stewards see who waits on them for a call or a visit, and who has nothing else left", () => {
+  for (const st of pathway.stages) {
+    const all = stageQuests(pathway, st.stage, nothing);
+    const own = all.filter((q) => q.quest.evidence.kind === "steward");
+    const due = stewardDue(all);
+    if (!own.length) {
+      // A stage with no call or visit never puts anyone on the stewards' list.
+      assert.equal(due, null, st.stage);
+      continue;
+    }
+    // Nothing done: the call or visit is due, with none of the rest done.
+    assert.equal(due?.step, own[0], st.stage);
+    assert.equal(due?.ready, false);
+    assert.equal(due?.done, 0);
+    assert.equal(due?.of, all.length - own.length);
+    // Everything else done: ready, and it is what the member's own home says waits on the stewards.
+    const rest = all.map((q) => (q.quest.evidence.kind === "steward" ? q : { ...q, done: true }));
+    const ready = stewardDue(rest);
+    assert.equal(ready?.ready, true);
+    assert.equal(ready?.done, ready?.of);
+    assert.equal(nextQuest(rest)?.stewards, true);
+    assert.equal(nextQuest(rest)?.step, ready?.step);
+    // Recorded: off the list.
+    assert.equal(
+      stewardDue(all.map((q) => ({ ...q, done: q.quest.evidence.kind === "steward" }))),
+      null,
+    );
+  }
 });
 
 test("a saved profile names what it still lacks to count as an introduction", () => {

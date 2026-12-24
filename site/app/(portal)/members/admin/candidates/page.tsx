@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Crumbs } from "@/components/Crumbs";
 import { PointMap } from "@/components/PointMap";
+import { RowForm } from "@/components/portal/RowForm";
 import { trails } from "@/lib/crumbs";
 import { pointReport } from "@/lib/point";
 import { countryName, type Decision, STATUS_LABEL, TRANSITIONS } from "@/lib/proposals";
 import { requireAdmin } from "@/server/auth/viewer";
 import { allProposals, type ProposalWithProposer } from "@/server/proposals";
-import { AdminForm } from "../AdminForm";
 import styles from "../admin.module.css";
 import { decideProposal } from "./actions";
 
@@ -161,13 +161,7 @@ function Candidate({ p }: { p: ProposalWithProposer }) {
       {open.length ? (
         <div className={styles.grid}>
           {open.map((a) => (
-            <AdminForm
-              key={a.decision}
-              action={decideProposal}
-              submit={a.submit}
-              busy={a.busy}
-              open
-            >
+            <RowForm key={a.decision} action={decideProposal} submit={a.submit} busy={a.busy} open>
               <input type="hidden" name="id" value={p.id} />
               <input type="hidden" name="decision" value={a.decision} />
               {a.decision === "score" ? (
@@ -190,7 +184,7 @@ function Candidate({ p }: { p: ProposalWithProposer }) {
                   <span className="hint">{a.hint}</span>
                 </label>
               )}
-            </AdminForm>
+            </RowForm>
           ))}
         </div>
       ) : null}

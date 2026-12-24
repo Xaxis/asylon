@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Crumbs } from "@/components/Crumbs";
 import { ActionForm } from "@/components/portal/ActionForm";
+import { RowForm } from "@/components/portal/RowForm";
 import { trails } from "@/lib/crumbs";
 import { appointments } from "@/server/auth/stewards";
 import { requireAdmin } from "@/server/auth/viewer";
 import { env } from "@/server/env";
-import { AdminForm } from "../AdminForm";
 import styles from "../admin.module.css";
 import { appoint, remove } from "./actions";
 
-export const metadata: Metadata = { title: "Admin: stewards" };
+export const metadata: Metadata = { title: "Admin: appoint stewards" };
 export const dynamic = "force-dynamic";
 
 const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
@@ -23,7 +23,7 @@ export default async function Stewards() {
     <>
       <header>
         <Crumbs trail={trails.admin("/members/admin/stewards")} />
-        <h1>Stewards</h1>
+        <h1>Appoint stewards</h1>
         <p className="lede">
           Stewards move members along the pathway and post notices. They are elected and change, so
           you appoint and remove them here; each change is written to the audit log and to the
@@ -76,7 +76,7 @@ export default async function Stewards() {
                   ) : (
                     <span className="tag defend">Steward</span>
                   )}
-                  <AdminForm
+                  <RowForm
                     action={remove}
                     submit="Remove"
                     busy="Removing…"
@@ -91,7 +91,7 @@ export default async function Stewards() {
                       <input type="checkbox" name="confirm" required />
                       <span>End their steward&apos;s role</span>
                     </label>
-                  </AdminForm>
+                  </RowForm>
                 </div>
               </li>
             ))}

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Crumbs } from "@/components/Crumbs";
+import { RowForm } from "@/components/portal/RowForm";
 import { trails } from "@/lib/crumbs";
 import { isLive } from "@/lib/tokens";
 import { requireAdmin } from "@/server/auth/viewer";
 import { allTokens } from "@/server/tokens";
-import { AdminForm } from "../AdminForm";
 import styles from "../admin.module.css";
 import { revokeAny } from "./actions";
 
@@ -70,9 +70,9 @@ export default async function Tokens() {
                     <span className={on ? "tag defend" : "tag"}>
                       {on ? "Live" : t.revoked_at ? "Revoked" : "Expired"}
                     </span>
-                    <AdminForm action={revokeAny} submit="Revoke" busy="Revoking…" open={on}>
+                    <RowForm action={revokeAny} submit="Revoke" busy="Revoking…" open={on}>
                       <input type="hidden" name="id" value={t.id} />
-                    </AdminForm>
+                    </RowForm>
                   </div>
                 </li>
               );

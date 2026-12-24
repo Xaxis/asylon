@@ -14,6 +14,8 @@ import { ballotRegions, openRound } from "@/server/vote";
  */
 export async function openRoundAction(_prev: ActionState, form: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
+  if (form.get("confirm") !== "on")
+    return failed("Tick the box: a round cannot be changed or called off once open.");
   const dates = roundDates.safeParse({
     opens: String(form.get("opens") ?? ""),
     closes: String(form.get("closes") ?? ""),

@@ -26,12 +26,14 @@ import {
   type Move,
   nextStatus,
   type PastApplication,
+  profileMissing,
   type QuestState,
   type ReconsiderCheck,
   STATUS_LABEL,
   type Status,
   StoredAnswers,
   stageQuests,
+  stewardDue,
   stewardMarks,
 } from "@/lib/pathway";
 import { pathway } from "@/lib/pathway-data";
@@ -198,7 +200,7 @@ export async function submit(a: Actor, answers: Answers): Promise<Result> {
        where member_id = ${m.id}`;
     const check = canApply(p, {
       stage: m.stage,
-      evidence: await evidenceOf(m),
+      evidence: await evidenceOf(m, tx),
       applications: past,
       now: new Date(),
     });
@@ -609,6 +611,113 @@ export async function openCounts(): Promise<{ pending: number; more_info: number
 
 // Steps a steward records ---------------------------------------------------------------------------
 
+/** How long a call or visit just recorded stays on the stewards' list, marked done. */
+const RECORDED_SHOWN_MS = 2 * 86_400_000;
+
+/** A member whose own stage asks for a step only a steward records: a call, a visit. */
+export interface StewardDueRow {
+  id: string;
+  email: string | null;
+  name: string;
+  stage: Stage;
+  /** When they reached the stage. */
+  since: Date;
+  mark: string;
+  title: string;
+  /** Every other step of their stage is done: only this stands before they can apply. */
+  ready: boolean;
+  done: number;
+  of: number;
+  /** Recorded in the last two days: kept on the list, marked done, so every steward sees it. */
+  recorded: { at: Date; by: string } | null;
+}
+
+/**
+ * Who waits on the stewards for a call or a visit, from the same steps their home page reads: those
+ * with nothing else left first, then those furthest along, then the longest at their stage. One
+ * query for everyone, however many.
+ */
+export async function stewardWork(): Promise<StewardDueRow[]> {
+  const p = pathway();
+  const stages = p.stages
+    .filter((s) => s.quests.some((q) => q.evidence.kind === "steward"))
+    .map((s) => s.stage);
+  const rows = await pg()<
+    (Pick<Member, "id" | "email" | "display_name" | "home_region" | "about" | "stage"> & {
+      stage_changed_at: Date;
+      skills: number;
+      phase0: number;
+      keys: number;
+      signed: string[];
+      marks: { mark: string; at: string; by: string }[];
+    })[]
+  >`
+    select m.id, m.email, m.display_name, m.home_region, m.about, m.stage, m.stage_changed_at,
+           (select count(*) from asylon.member_skills s where s.member_id = m.id) as skills,
+           (select count(*) from asylon.checklist c where c.member_id = m.id) as phase0,
+           (select count(*) from asylon.keys k where k.member_id = m.id and k.revoked_at is null) as keys,
+           array(select doc_id from asylon.signatures g
+                  where g.member_id = m.id and g.revoked_at is null) as signed,
+           coalesce((select json_agg(json_build_object('mark', k.mark, 'at', k.at, 'by', k.by_email))
+                       from asylon.member_marks k where k.member_id = m.id), '[]'::json) as marks
+      from asylon.members m where m.stage = any(${stages})`;
+  const now = Date.now();
+  const out: StewardDueRow[] = [];
+  for (const m of rows) {
+    const evidence: Evidence = {
+      profile: profileMissing(m).length === 0,
+      signed: m.signed,
+      skills: m.skills,
+      phase0: m.phase0,
+      keys: m.keys,
+      marks: m.marks.map((k) => k.mark),
+    };
+    const steps = stageQuests(p, m.stage, evidence);
+    const base = { id: m.id, email: m.email, name: m.display_name, stage: m.stage };
+    const due = stewardDue(steps);
+    if (due && due.step.quest.evidence.kind === "steward") {
+      const { mark } = due.step.quest.evidence;
+      out.push({
+        ...base,
+        since: m.stage_changed_at,
+        mark,
+        title: due.step.title,
+        ready: due.ready,
+        done: due.done,
+        of: due.of,
+        recorded: null,
+      });
+      continue;
+    }
+    // Recorded lately: the stage's own steward step, with when and by whom.
+    for (const q of steps) {
+      if (q.quest.evidence.kind !== "steward") continue;
+      const { mark } = q.quest.evidence;
+      const k = m.marks.find((r) => r.mark === mark);
+      if (!k || now - new Date(k.at).getTime() > RECORDED_SHOWN_MS) continue;
+      const others = steps.filter((o) => o.quest.evidence.kind !== "steward");
+      const done = others.filter((o) => o.done).length;
+      out.push({
+        ...base,
+        since: m.stage_changed_at,
+        mark,
+        title: q.title,
+        ready: done === others.length,
+        done,
+        of: others.length,
+        recorded: { at: new Date(k.at), by: k.by },
+      });
+    }
+  }
+  const rank = (d: StewardDueRow) => (d.recorded ? 2 : d.ready ? 0 : 1);
+  return out.sort(
+    (a, b) =>
+      rank(a) - rank(b) ||
+      b.done / (b.of || 1) - a.done / (a.of || 1) ||
+      a.since.getTime() - b.since.getTime(),
+  );
+}
+
 /** Records a step the portal cannot see (a call, a visit), once. */
 export async function recordMark(
   a: Actor,
@@ -632,9 +741,16 @@ export async function recordMark(
 
 /** Takes back a step recorded in error. */
 export async function clearMark(a: Actor, memberId: string, mark: string): Promise<Result> {
-  const gone = await pg()`
-    delete from asylon.member_marks where member_id = ${memberId} and mark = ${mark}`;
-  if (gone.count === 0) return { ok: false, message: "That step was not recorded." };
-  await audit({ actor: a.actor, action: "member.mark_cleared", detail: { memberId, mark } });
-  return { ok: true, message: "Cleared." };
+  const [gone] = await pg()<{ at: Date; by_email: string; note: string }[]>`
+    delete from asylon.member_marks where member_id = ${memberId} and mark = ${mark}
+    returning at, by_email, note`;
+  if (!gone) return { ok: false, message: "That step was not recorded." };
+  // What was removed stays in the audit: when it was recorded, by whom, and the note.
+  await audit({
+    actor: a.actor,
+    action: "member.mark_cleared",
+    detail: { memberId, mark, recorded: gone.at, by: gone.by_email, note: gone.note },
+  });
+  const known = stewardMarks(pathway()).find((m) => m.mark === mark);
+  return { ok: true, message: `Cleared: ${known?.title ?? mark}. It shows as not done again.` };
 }

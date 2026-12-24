@@ -60,7 +60,7 @@ export const ADMIN_NAV: readonly NavItem[] = [
   { href: "/members/admin", label: "Overview" },
   { href: "/members/admin/applications", label: "Applications" },
   { href: "/members/admin/documents", label: "Documents" },
-  { href: "/members/admin/stewards", label: "Stewards" },
+  { href: "/members/admin/stewards", label: "Appoint stewards" },
   { href: "/members/admin/members", label: "Members" },
   { href: "/members/admin/settings", label: "Settings" },
   { href: "/members/admin/candidates", label: "Candidates" },

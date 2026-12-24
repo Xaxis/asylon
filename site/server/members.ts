@@ -45,8 +45,8 @@ export async function getMember(id: string): Promise<Member> {
 }
 
 /** What a member has done so far, for the overview and for moving to correspondent. */
-export async function progress(memberId: string) {
-  const [row] = await pg()<
+export async function progress(memberId: string, q: Sql = pg()) {
+  const [row] = await q<
     {
       skills: number;
       checklist: number;
@@ -70,11 +70,14 @@ export function profileComplete(m: Member): boolean {
   return profileMissing(m).length === 0;
 }
 
-/** What the portal knows of a member for the published steps (data/pathway.json). */
-export async function evidenceOf(m: Member): Promise<Evidence> {
+/**
+ * What the portal knows of a member for the published steps (data/pathway.json). Inside a
+ * transaction, pass it: a read through the pool there waits on a second connection.
+ */
+export async function evidenceOf(m: Member, q: Sql = pg()): Promise<Evidence> {
   const [p, marks] = await Promise.all([
-    progress(m.id),
-    pg()<{ mark: string }[]>`select mark from asylon.member_marks where member_id = ${m.id}`,
+    progress(m.id, q),
+    q<{ mark: string }[]>`select mark from asylon.member_marks where member_id = ${m.id}`,
   ]);
   return {
     profile: profileComplete(m),
@@ -88,7 +91,8 @@ export async function evidenceOf(m: Member): Promise<Evidence> {
 
 /**
  * Moves a member to a stage, with history, an audit line and a ledger entry. A steward's move names
- * the written criterion it rests on; a move the portal makes itself has none.
+ * the written criterion it rests on; a move the portal makes itself has none. False when they were
+ * at that stage already: then nothing is written.
  */
 export async function setStage(
   memberId: string,
@@ -96,9 +100,11 @@ export async function setStage(
   by: string,
   note = "",
   criterion: Criterion | null = null,
-): Promise<void> {
-  await pg().begin((tx) => moveStage(tx, memberId, to, by, note, criterion));
+): Promise<boolean> {
+  const from = await pg().begin((tx) => moveStage(tx, memberId, to, by, note, criterion));
+  if (from === null) return false;
   await audit({ actor: by, action: "member.stage", detail: { memberId, to, note, criterion } });
+  return true;
 }
 
 /**
@@ -142,13 +148,13 @@ export async function maybePromote(memberId: string): Promise<boolean> {
   if (step?.advance !== "automatic") return false;
   const steps = stageQuests(pathway(), m.stage, await evidenceOf(m));
   if (!steps.every((s) => s.done)) return false;
-  await setStage(
+  // False if a second save got there first: only one of them says "you are now".
+  return setStage(
     memberId,
     step.next,
     "system",
     `The published steps are done: ${steps.map((s) => s.title).join("; ")}.`,
   );
-  return true;
 }
 
 /**

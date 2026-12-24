@@ -489,8 +489,11 @@ try {
   );
 
   await page.goto("/members/phase-0");
-  await page.getByLabel(/Know your neighbours/).check();
-  await page.getByLabel(/Take Stop the Bleed and a first aid and CPR course/).check();
+  // By role: each item's More link names the item too (its aria-label), so a label match finds two.
+  await page.getByRole("checkbox", { name: /Know your neighbours/ }).check();
+  await page
+    .getByRole("checkbox", { name: /Take Stop the Bleed and a first aid and CPR course/ })
+    .check();
   await submit(page, "Save progress", /^Saved\. 2 of \d+ done\.$/);
 
   await page.goto("/members");
@@ -518,12 +521,18 @@ try {
   ok("a move that names no criterion is refused");
   await row.getByLabel("Criterion").selectOption("participation");
   await row.getByRole("button", { name: "Move" }).click();
-  await row.getByText("Moved.").waitFor();
+  await row.getByText("Moved to candidate.").waitFor();
   await row.locator("summary", { hasText: "Candidate" }).waitFor();
   check(
     (await row.getByLabel("New stage").inputValue()) === "candidate",
     "the steward moves the member to candidate, and the stage form shows candidate",
   );
+  // Moving them where they already are says so, and writes nothing.
+  await row.getByLabel("Criterion").selectOption("participation");
+  await row.getByLabel("Note", { exact: true }).fill("Again, in the test.");
+  await row.getByRole("button", { name: "Move" }).click();
+  await row.getByText("They are already at candidate; nothing changed.").waitFor();
+  ok("a move to the stage they are at changes nothing, and says so");
   await steward.page.getByLabel("Title").fill(NOTICE_TITLE);
   await steward.page.getByLabel("Notice", { exact: true }).fill(NOTICE_BODY);
   await submit(steward.page, "Post notice", /^Posted\.$/);

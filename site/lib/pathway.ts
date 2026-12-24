@@ -331,6 +331,21 @@ export function nextQuest(
 }
 
 /** How long "why you are here" must be before a profile counts as an introduction. */
+/**
+ * The step a steward records (a call, a visit) that a member's own stage still asks of them, with
+ * how many of the stage's other steps they have done. `ready` when those are all done: then only
+ * the stewards stand between them and applying, and their home tells them so.
+ */
+export function stewardDue(
+  steps: readonly QuestState[],
+): { step: QuestState; ready: boolean; done: number; of: number } | null {
+  const step = steps.find((q) => !q.done && q.quest.evidence.kind === "steward");
+  if (!step) return null;
+  const others = steps.filter((q) => q.quest.evidence.kind !== "steward");
+  const done = others.filter((q) => q.done).length;
+  return { step, ready: done === others.length, done, of: others.length };
+}
+
 export const ABOUT_MIN = 40;
 
 /** What a profile still needs to count as an introduction, in words for the member; empty when it counts. */

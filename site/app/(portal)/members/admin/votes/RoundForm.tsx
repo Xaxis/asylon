@@ -28,7 +28,7 @@ export function RoundForm({
   opens,
   closes,
 }: {
-  /** False while a round is under way: then only the last message shows, as in AdminForm. */
+  /** False while a round is under way: then only the last message shows, as in RowForm. */
   open: boolean;
   action: (prev: ActionState, data: FormData) => Promise<ActionState>;
   regions: Choosable[];
@@ -104,6 +104,13 @@ export function RoundForm({
           <input name="closes" type="datetime-local" defaultValue={closes} step={60} required />
         </label>
       </div>
+      <label className="check">
+        <input type="checkbox" name="confirm" required />
+        <span>
+          Open it as set. A round cannot be changed or called off once open, and its roll is emailed
+          as it opens.
+        </span>
+      </label>
       <div className="form-foot">
         <button type="submit" className="btn" disabled={pending}>
           {pending ? "Opening…" : "Open the round"}

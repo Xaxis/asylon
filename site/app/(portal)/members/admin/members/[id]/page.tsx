@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs } from "@/components/Crumbs";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { TableScroll } from "@/components/TableScroll";
 import { trails } from "@/lib/crumbs";
+import { applyFor, isOpen, STATUS_LABEL } from "@/lib/pathway";
 import { formatAmount } from "@/lib/pledges";
 import { CAPITAL, CRITERIA, RELOCATE, stageOf } from "@/lib/stages";
 import { memberRecord } from "@/server/admin";
+import { standing } from "@/server/applications";
 import { limitsOf } from "@/server/auth/limits";
 import { isSettingsSteward } from "@/server/auth/stewards";
 import { requireAdmin } from "@/server/auth/viewer";
+import { pg } from "@/server/db";
 import styles from "../../admin.module.css";
 import { Fact, Facts } from "../../Facts";
 import { clearLimits, endSessions, erase } from "../actions";
@@ -33,6 +37,13 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
   const r = await memberRecord(id);
   if (!r) notFound();
   const m = r.member;
+  // Where they stand on this stage's steps, and who recorded a call or visit and when.
+  const [st, marks] = await Promise.all([
+    standing(m.id),
+    pg()<{ mark: string; at: Date; by_email: string; note: string }[]>`
+      select mark, at, by_email, note from asylon.member_marks where member_id = ${m.id}`,
+  ]);
+  const open = st.applications.find((a) => isOpen(a.status));
   // A member who joined with orangecheck and gave no address has no sign-in limits to clear.
   const limits = m.email ? await limitsOf(m.email) : [];
   const self = m.id === admin.memberId;
@@ -81,6 +92,57 @@ export default async function MemberRecord({ params }: { params: Promise<{ id: s
 
         <section className="panel stack" aria-labelledby="path">
           <h2 id="path">Path</h2>
+          {open ? (
+            <p style={{ margin: 0 }} data-open-application={open.status}>
+              Applied to {applyFor(open.stage)} {day.format(open.created_at)}:{" "}
+              {STATUS_LABEL[open.status].toLowerCase()}.{" "}
+              <Link href="/members/stewards/applications">The queue</Link>
+            </p>
+          ) : null}
+          {st.steps.length ? (
+            <>
+              <h3 style={{ fontSize: "1rem", margin: 0 }}>
+                Steps for {stageOf(m.stage).label.toLowerCase()}:{" "}
+                {st.steps.filter((q) => q.done).length} of {st.steps.length} done
+              </h3>
+              <ul className={styles.rows} data-steps="">
+                {st.steps.map((q) => {
+                  const k =
+                    q.quest.evidence.kind === "steward"
+                      ? marks.find((x) => x.mark === (q.quest.evidence as { mark: string }).mark)
+                      : undefined;
+                  return (
+                    <li
+                      key={q.quest.id}
+                      data-quest={q.quest.id}
+                      data-done={q.done ? "" : undefined}
+                    >
+                      <div className={styles.rowMain}>
+                        <p className={styles.rowTitle}>
+                          {q.done ? "Done: " : "Not yet: "}
+                          {q.title}
+                          {q.need > 1 && !q.done ? ` (${q.have} of ${q.need})` : ""}
+                        </p>
+                        {k ? (
+                          <p className="muted" style={{ fontSize: "0.9rem" }}>
+                            Recorded {when.format(k.at)} UTC by {k.by_email}
+                            {k.note ? `: ${k.note}` : ""}
+                          </p>
+                        ) : q.quest.evidence.kind === "steward" ? (
+                          <p style={{ fontSize: "0.9rem" }}>
+                            <Link href="/members/stewards#calls">
+                              Record it on the stewards page
+                            </Link>
+                          </p>
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              <h3 style={{ fontSize: "1rem", margin: 0 }}>How they got here</h3>
+            </>
+          ) : null}
           {r.history.length ? (
             <ul className={styles.rows}>
               {r.history.map((h) => (

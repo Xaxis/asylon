@@ -72,6 +72,7 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
   const free = questions.filter((q) => q.criterion === null);
   // A request to reconsider: the decline it asks about, as it was decided.
   const first = app.reconsiders ? earlier.find((e) => e.id === app.reconsiders) : undefined;
+  const asked = events.filter((e) => e.kind === "asked").at(-1);
   return (
     <article
       className={`panel ${s.item}`}
@@ -208,7 +209,7 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
               <input type="hidden" name="back" value={back} />
               <CriterionSelect />
               <label className="field">
-                <span>Why, for the record</span>
+                <span>Your note, which they read</span>
                 <textarea name="note" rows={3} maxLength={2000} minLength={3} required />
               </label>
               <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
@@ -218,18 +219,26 @@ function Item({ item, viewerId, back }: { item: QueueItem; viewerId: string; bac
               </p>
             </ActionForm>
           </details>
-          <details>
-            <summary>Ask for more</summary>
-            <ActionForm action={decideApplication} submit="Ask" busy="Sending…" quiet>
-              <input type="hidden" name="application_id" value={app.id} />
-              <input type="hidden" name="move" value="ask" />
-              <input type="hidden" name="back" value={back} />
-              <label className="field">
-                <span>Your question, which they read</span>
-                <textarea name="note" rows={3} maxLength={2000} minLength={10} required />
-              </label>
-            </ActionForm>
-          </details>
+          {app.status === "pending" ? (
+            <details>
+              <summary>Ask for more</summary>
+              <ActionForm action={decideApplication} submit="Ask" busy="Sending…" quiet>
+                <input type="hidden" name="application_id" value={app.id} />
+                <input type="hidden" name="move" value="ask" />
+                <input type="hidden" name="back" value={back} />
+                <label className="field">
+                  <span>Your question, which they read</span>
+                  <textarea name="note" rows={3} maxLength={2000} minLength={10} required />
+                </label>
+              </ActionForm>
+            </details>
+          ) : (
+            // One question at a time: a waiting application is asked again once they answer.
+            <p className="muted" style={{ margin: 0 }}>
+              {asked ? `Asked ${day.format(asked.at)}; ` : ""}waiting on their answer. You can still
+              accept or decline.
+            </p>
+          )}
           <details>
             <summary>Decline</summary>
             <ActionForm action={decideApplication} submit="Decline" busy="Declining…" quiet>

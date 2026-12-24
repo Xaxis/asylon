@@ -361,6 +361,13 @@ try {
     "two regions: the form says at least three before sending",
   );
   await openForm.getByLabel("Closes (UTC)").fill(field(minute(Date.now() + 300_000)));
+  // Opening asks for a tick first: a round cannot be changed or called off once open.
+  const tick = openForm.getByRole("checkbox", { name: /Open it as set/ });
+  check(
+    (await tick.count()) === 1 && (await tick.getAttribute("required")) !== null,
+    "opening a round asks for a tick that it cannot be called off",
+  );
+  await tick.check();
   const two = await send(openForm, "Open the round");
   check(
     two.startsWith("Put at least three regions on the ballot") &&
@@ -554,6 +561,7 @@ try {
   const close2 = new Date(open2.getTime() + 12 * 60_000);
   await openForm.getByLabel("Opens (UTC; blank or past is now)").fill(field(open2));
   await openForm.getByLabel("Closes (UTC)").fill(field(close2));
+  await tick.check();
   const opened2 = await send(openForm, "Open the round");
   check(
     opened2.startsWith("Round 2 is announced: ballots open at"),

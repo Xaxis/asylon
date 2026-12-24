@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Crumbs } from "@/components/Crumbs";
+import { RowForm } from "@/components/portal/RowForm";
 import { trails } from "@/lib/crumbs";
 import { register } from "@/server/admin";
 import { requireAdmin } from "@/server/auth/viewer";
-import { AdminForm } from "../AdminForm";
 import styles from "../admin.module.css";
 import { publishDocument } from "./actions";
 
@@ -58,7 +58,7 @@ export default async function Documents() {
                 ) : (
                   <span className="tag soften">Not published</span>
                 )}
-                <AdminForm
+                <RowForm
                   action={publishDocument}
                   submit={`Publish v${d.version}`}
                   busy="Publishing…"
@@ -70,7 +70,7 @@ export default async function Documents() {
                     <input type="checkbox" name="final" required />
                     <span>This text is final</span>
                   </label>
-                </AdminForm>
+                </RowForm>
               </div>
             </li>
           ))}

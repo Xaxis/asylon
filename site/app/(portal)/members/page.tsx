@@ -6,7 +6,7 @@ import { SHARE } from "@/lib/consent";
 import { acceptance, asStage } from "@/lib/pathway";
 import { dayName } from "@/lib/reminders";
 import { stageOf } from "@/lib/stages";
-import { standing } from "@/server/applications";
+import { openCounts, standing, stewardWork } from "@/server/applications";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { progress } from "@/server/members";
@@ -26,7 +26,7 @@ const MILESTONE_DAYS = 30;
 
 export default async function Overview() {
   const viewer = await requireViewer();
-  const [st, p, notices, history, waiting] = await Promise.all([
+  const [st, p, notices, history, waiting, stewarding] = await Promise.all([
     standing(viewer.memberId),
     progress(viewer.memberId),
     pg()<{ id: string; title: string; body: string; created_at: Date }[]>`
@@ -35,8 +35,38 @@ export default async function Overview() {
       select from_stage, to_stage, at from asylon.stage_history
        where member_id = ${viewer.memberId} order by at`,
     waitingFor(viewer.memberId),
+    // A steward's own work waits here too: applications to decide, calls and visits to record.
+    viewer.steward ? Promise.all([openCounts(), stewardWork()]) : null,
   ]);
+  const [apps, due] = stewarding ?? [null, []];
+  const ready = due.filter((d) => !d.recorded && d.ready).length;
   const waits: { kind: string; href: string; text: string; cta?: string }[] = [
+    ...(apps?.pending
+      ? [
+          {
+            kind: "applications",
+            href: "/members/stewards/applications",
+            cta: "Open the queue",
+            text:
+              apps.pending === 1
+                ? "An application waits for a steward's decision."
+                : `${apps.pending} applications wait for a steward's decision.`,
+          },
+        ]
+      : []),
+    ...(ready
+      ? [
+          {
+            kind: "calls",
+            href: "/members/stewards#calls",
+            cta: "See who",
+            text:
+              ready === 1
+                ? "A member has done everything else for their stage and waits on a call or a visit."
+                : `${ready} members have done everything else for their stage and wait on a call or a visit.`,
+          },
+        ]
+      : []),
     ...waiting.proposals.map((r) => ({
       kind: "proposal",
       href: `/members/decisions/${r.id}`,

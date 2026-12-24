@@ -1150,6 +1150,10 @@ main [id] {
   cursor: default;
   opacity: 0.7;
 }
+/* A disclosure styled as a link is still a target a finger must hit: 24px tall at least. */
+summary.linkish {
+  min-height: 1.5rem;
+}
 
 /* References ------------------------------------------------------------------------------------ */
 
@@ -4966,4 +4970,35 @@ a.question:hover .q-go {
 }
 .decision-borrowed {
   max-width: 70ch;
+}
+/* The stewards' calls and visits: who, what is left, and the form to record it. */
+.due-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.due-list > li {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--rule);
+}
+.due-list p {
+  margin: 0;
+}
+.due-who {
+  font-size: 1.05rem;
+}
+.due-contact {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.due-form {
+  --stack: 0.5rem;
+}
+@media (min-width: 48rem) {
+  .due-list > li {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+    align-items: start;
+  }
 }
