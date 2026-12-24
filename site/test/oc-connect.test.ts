@@ -33,7 +33,9 @@ test("provisioning posts the member id alone, with the key as a bearer, and foll
   const [{ url, init }] = seen as [Seen];
   assert.equal(url, "https://ochk.io/api/connect/provision");
   assert.equal(init.method, "POST");
-  assert.equal(init.redirect, "error", "a redirect could carry the key elsewhere");
+  // Never "follow": a redirect could carry the key elsewhere. Since me-client 0.71.1 a 3xx comes
+  // back unread ("manual") and counts as no answer, where it was refused ("error") before.
+  assert.equal(init.redirect, "manual", "a redirect could carry the key elsewhere");
   const headers = new Headers(init.headers);
   assert.equal(headers.get("authorization"), `Bearer ${KEY}`);
   assert.equal(headers.get("content-type"), "application/json");
@@ -47,7 +49,7 @@ test("the test stack is a configured host, and deleting posts the member id alon
   const r = await connectDelete({ apiKey: KEY, userId: "m_abc", origin: TEST_ORIGIN });
   assert.deepEqual(r, { ok: true, result: "deleted" });
   assert.equal(seen[0]?.url, "https://oc-www-test.vercel.app/api/connect/delete");
-  assert.equal(seen[0]?.init.redirect, "error");
+  assert.equal(seen[0]?.init.redirect, "manual");
   assert.deepEqual(JSON.parse(String(seen[0]?.init.body)), { user_id: "m_abc" });
 });
 
@@ -123,7 +125,6 @@ test("refusals keep Connect's reason when it is a known one, and anything else i
     [400, { ok: false, reason: "bad_request" }, "bad_request"],
     [418, { ok: false, reason: "made_up" }, "unavailable"],
     [500, "<html>oops</html>", "unavailable"],
-    [302, null, "unavailable"],
   ];
   for (const [status, body, reason] of cases) {
     answer(status, body);
@@ -131,6 +132,15 @@ test("refusals keep Connect's reason when it is a known one, and anything else i
       await connectProvision({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN }),
       { ok: false, reason, status },
       `${status} ${JSON.stringify(body)}`,
+    );
+  }
+  // A redirect is read as no answer, as an outage is: its status and body are not passed on.
+  for (const status of [301, 302, 307, 308]) {
+    answer(status, null);
+    assert.deepEqual(
+      await connectProvision({ apiKey: KEY, userId: "m", origin: LIVE_ORIGIN }),
+      { ok: false, reason: "unavailable", status: 0 },
+      `${status}`,
     );
   }
   answer(410, { ok: false, reason: "account_deleted" });
@@ -181,7 +191,7 @@ test("a claim link is asked for with the member id alone, and only an ochk.app l
   const r = await connectClaimLink(smuggled as Parameters<typeof connectClaimLink>[0]);
   assert.deepEqual(r, { ok: true, url, expires_at: "2026-12-04T18:00:00Z" });
   assert.equal(seen[0]?.url, "https://ochk.io/api/connect/claim-link");
-  assert.equal(seen[0]?.init.redirect, "error");
+  assert.equal(seen[0]?.init.redirect, "manual");
   assert.deepEqual(JSON.parse(String(seen[0]?.init.body)), { user_id: "m_abc" });
   // A link to anywhere else is not a link: the member is never sent off ochk.app.
   for (const other of [

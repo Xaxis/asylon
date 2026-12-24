@@ -59,8 +59,8 @@ importers:
         specifier: 0.10.5
         version: 0.10.5
       '@orangecheck/me-client':
-        specifier: 0.68.0
-        version: 0.68.0(express@5.3.0)(hono@4.13.23)(react@19.3.1)
+        specifier: 0.71.2
+        version: 0.71.2(express@5.3.0)(hono@4.13.23)(react@19.3.1)
       '@orangecheck/sdk':
         specifier: 1.29.0
         version: 1.29.0
@@ -555,8 +555,8 @@ packages:
     resolution: {integrity: sha512-FXUPl07J/lMECeEMiKTyODJZizashkVIvGbhwz0bLH+e+GNkpxoktd8SijVP9cTBnpisva9UYmEVPVsh5F1xCQ==}
     engines: {node: '>=18'}
 
-  '@orangecheck/me-client@0.68.0':
-    resolution: {integrity: sha512-qbuI/A76jy/vCQTUReZ+AMpQ3SfDMCo1O9ds1DmhrrN9GMAKAnLdBWp1Xal906kmHV40taysXtAYuEi0nlF0SQ==}
+  '@orangecheck/me-client@0.71.2':
+    resolution: {integrity: sha512-YMUUtMuF+V6WLZd9jSQ+RwjzmJj+wE9BK6AamW7MLTig0g+b4/DH4rsT4seEnrMV/Fdntxqxu+bPQW87wLVM1g==}
     peerDependencies:
       express: ^4.0.0 || ^5.0.0
       hono: ^3.0.0 || ^4.0.0
@@ -2051,7 +2051,7 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
 
-  '@orangecheck/me-client@0.68.0(express@5.3.0)(hono@4.13.23)(react@19.3.1)':
+  '@orangecheck/me-client@0.71.2(express@5.3.0)(hono@4.13.23)(react@19.3.1)':
     dependencies:
       '@orangecheck/auth-core': 2.36.0
     optionalDependencies:
