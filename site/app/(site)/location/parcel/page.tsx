@@ -122,8 +122,9 @@ function Coneat({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
       <p>
         How much of the ground is good in the search sections, by CONEAT, the ministry&apos;s
         productivity index, on which 100 is the national mean. A parcel of{" "}
-        {parcelValue("acres", land)} with each section&apos;s mix would hold the acres in the last
-        column rated 100 or more, against the {parcelValue("acres", row.need.value.value)} needed:
+        {parcelValue("acres", land, true)} with each section&apos;s mix would hold the land in the
+        last column rated 100 or more, against the{" "}
+        {parcelValue("acres", row.need.value.value, true)} needed:
       </p>
       <TableScroll label="CONEAT productivity in the search sections">
         <table className="data">
@@ -152,7 +153,7 @@ function Coneat({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
                 <td className="num">{pct(a.at_or_above_mean_pct)}</td>
                 <td className="num">{pct(a.below_50_pct)}</td>
                 <td className="num">
-                  {parcelValue("acres", (a.at_or_above_mean_pct / 100) * land)}
+                  {parcelValue("acres", (a.at_or_above_mean_pct / 100) * land, true)}
                 </td>
               </tr>
             ))}
@@ -272,6 +273,7 @@ function Gauges({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
 }
 
 function Need({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
+  const metric = p.region.region.country !== "US";
   const { need, grown } = row;
   const examples = hydroExamples(need);
   return (
@@ -282,14 +284,18 @@ function Need({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
         <dl className="parcel-nums">
           <div>
             <dt>For {p.people}</dt>
-            <dd>{parcelValue(need.unit, need.value.value)}</dd>
-            <dd className="facts-note">{parcelRange(need.unit, need.value)}</dd>
+            <dd>{parcelValue(need.unit, need.value.value, metric)}</dd>
+            {parcelRange(need.unit, need.value, metric) ? (
+              <dd className="facts-note">{parcelRange(need.unit, need.value, metric)}</dd>
+            ) : null}
           </div>
           {grown ? (
             <div>
               <dt>To grow to {p.grown}</dt>
-              <dd>{parcelValue(grown.unit, grown.value.value)}</dd>
-              <dd className="facts-note">{parcelRange(grown.unit, grown.value)}</dd>
+              <dd>{parcelValue(grown.unit, grown.value.value, metric)}</dd>
+              {parcelRange(grown.unit, grown.value, metric) ? (
+                <dd className="facts-note">{parcelRange(grown.unit, grown.value, metric)}</dd>
+              ) : null}
             </div>
           ) : null}
           <div className="print-only">
@@ -310,8 +316,8 @@ function Need({ p, row }: { p: ParcelChecklist; row: ParcelRow }) {
         ) : null}
         {need.id === "land" && p.meatLand ? (
           <p className="checklist-why">
-            With more meat in the diet, about {parcelValue("acres", p.meatLand.value.value)}, the
-            extra as pasture.
+            With more meat in the diet, about {parcelValue("acres", p.meatLand.value.value, metric)}
+            , the extra as pasture.
           </p>
         ) : null}
         <p>
@@ -344,6 +350,7 @@ export default async function ParcelPage() {
     ...p.rows.flatMap((x) => x.sources),
     ...(p.facts?.sources ?? []),
     ...(w?.parcel.conditions.flatMap((x) => x.sources) ?? []),
+    ...(w?.next.flatMap((x) => x.sources) ?? []),
     ...(farms?.sources ?? []),
     ...noteSources(p),
   ];
@@ -439,9 +446,12 @@ export default async function ParcelPage() {
               </h2>
               <ul>
                 {w.next.map((n) => (
-                  <li key={n}>
+                  <li key={n.text}>
                     <span className="box" aria-hidden="true" />
-                    <span>{n}</span>
+                    <span>
+                      {n.text}
+                      <Cites keys={n.sources} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -464,7 +474,8 @@ export default async function ParcelPage() {
           </div>
         </section>
       ) : null}
-      <section className="section">
+      {/* The sources stay on screen; the printed list is for the visit, with its pills to look up. */}
+      <section className="section no-print">
         <div className="wrap">
           <SourceList keys={keys} />
         </div>

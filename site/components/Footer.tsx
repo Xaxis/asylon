@@ -48,6 +48,12 @@ export function Footer() {
             <li>
               <Link href="/roadmap/skills">Skills the village needs</Link>
             </li>
+            <li>
+              <Link href="/decisions">Every choice, argued again</Link>
+            </li>
+            <li>
+              <Link href="/research">Research and data</Link>
+            </li>
           </ul>
         </nav>
         <nav aria-labelledby="footer-held">
@@ -63,12 +69,6 @@ export function Footer() {
             </li>
             <li>
               <Link href="/ledger">Public ledger</Link>
-            </li>
-            <li>
-              <Link href="/decisions">Every choice, argued again</Link>
-            </li>
-            <li>
-              <Link href="/research">Research and data</Link>
             </li>
           </ul>
         </nav>

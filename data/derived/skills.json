@@ -945,7 +945,7 @@
             "value": 0.4192988743448401,
             "high": 1.5360744524781451
           },
-          "note": "0.3 cords a year: about 0 hours a year (0 to 2), the work of less than 0.01 full-time members."
+          "note": "0.3 cords a year: under an hour a year (under 1 to 2), the work of less than 0.01 full-time members."
         },
         {
           "people": 30,
@@ -957,7 +957,7 @@
             "value": 0.9162821856521199,
             "high": 3.3233256772719284
           },
-          "note": "0.6 cords a year: about 1 hours a year (0 to 3), the work of less than 0.01 full-time members."
+          "note": "0.6 cords a year: about 1 hour a year (under 1 to 3), the work of less than 0.01 full-time members."
         },
         {
           "people": 100,
@@ -1522,7 +1522,7 @@
       "why": "Safe births in a village of young families.",
       "level": 3,
       "basis": "plan",
-      "text": "The plan's trained midwife, a certified professional midwife or a nurse-midwife, backed by an obstetric unit within transfer distance.",
+      "text": "The plan's trained midwife, backed by an obstetric unit within transfer distance. The training priced is a US one (a certified professional midwife, or a member who is a nurse-midwife); the route to practise in Uruguay is not yet researched.",
       "inputs": [
         "staff_midwifery_min"
       ],
@@ -2495,7 +2495,7 @@
       "group": "safety",
       "id": "emergency-management",
       "label": "Emergency planning",
-      "why": "Drills, stores, plans, and working with the county.",
+      "why": "Drills, stores, plans, and working with local government and its emergency services.",
       "level": null,
       "basis": "not-counted",
       "text": "No source we opened gives how many people a village of this size needs, so no number is given.",

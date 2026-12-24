@@ -130,8 +130,8 @@ async function check(text: string): Promise<Checked> {
     proof: ok ? saved : undefined,
     summary: ok
       ? height
-        ? `The receipt holds together. Asylon reports the batch in Bitcoin block ${height.toLocaleString("en-US")}; this page cannot read Bitcoin, so confirm the block yourself with the proof file below.`
-        : "The receipt holds together. Its proof is waiting on the calendars for a Bitcoin block, which usually takes a few hours: download the receipt again from your portal once its record shows a block."
+        ? `The receipt holds together: your record is in that day's ledger exactly as it was written. Asylon reports the day fixed in Bitcoin block ${height.toLocaleString("en-US")}; this page cannot read Bitcoin, so confirm the block yourself with the proof file below.`
+        : "The receipt holds together: your record is in that day's ledger exactly as it was written. The day is not yet fixed in a Bitcoin block, which usually takes a few hours: download the receipt again from your portal once its record shows a block."
       : "The receipt does not hold together. Something in it was changed, or it is not from this ledger.",
   };
 }

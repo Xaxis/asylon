@@ -18,7 +18,8 @@ export interface WriteUp {
   why: Claim[];
   against: Claim[];
   parcel: { search: { name: string; why: string; sources: string[] }[]; conditions: Claim[] };
-  next: string[];
+  /** What to settle before an offer, each step citing what it rests on (data/SCHEMA.md). */
+  next: Claim[];
 }
 interface ChoiceFile {
   decided: string;

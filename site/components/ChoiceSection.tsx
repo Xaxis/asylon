@@ -171,7 +171,10 @@ function Region({ c, ch }: { c: Chosen; ch: Choice }) {
                 <h4>{primary ? "Before buying" : "Next"}</h4>
                 <ul>
                   {w.next.map((n) => (
-                    <li key={n}>{n}</li>
+                    <li key={n.text}>
+                      {n.text}
+                      <Cites keys={n.sources} />
+                    </li>
                   ))}
                 </ul>
               </>
@@ -204,6 +207,7 @@ export function choiceSourceKeys(ch: Choice): string[] {
           ...c.writeUp.against.flatMap((w) => w.sources),
           ...c.writeUp.parcel.search.flatMap((s) => s.sources),
           ...c.writeUp.parcel.conditions.flatMap((w) => w.sources),
+          ...c.writeUp.next.flatMap((w) => w.sources),
         ]
       : [...c.region.strengths, ...c.region.weaknesses].flatMap(citedKeys),
   );

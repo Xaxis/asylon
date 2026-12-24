@@ -3,6 +3,7 @@
 import {
   CRITERION,
   DEFAULT_ASSUMPTIONS,
+  GATE_CAPS,
   rankUnder,
   type Scores,
   SEVERITY_STEP,
@@ -375,7 +376,8 @@ export function SiteExplorer({
                     <Bar value={r.feasibility} />
                     {r.gated ? (
                       <span className="gate-tag">
-                        Capped by {inSentence(CRITERION[r.gated]?.label ?? r.gated)}
+                        Capped:{" "}
+                        {GATE_CAPS[r.gated] ?? inSentence(CRITERION[r.gated]?.label ?? r.gated)}
                       </span>
                     ) : null}
                   </td>

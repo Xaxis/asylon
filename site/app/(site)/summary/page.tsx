@@ -76,6 +76,7 @@ export default async function SummaryPage() {
       : primary.region.weaknesses[0]
         ? citedKeys(primary.region.weaknesses[0])
         : []),
+    ...(w?.next.flatMap((x) => x.sources) ?? []),
     ...(checklist && farms ? farms.summary.sources : []),
   ];
   return (
@@ -275,7 +276,10 @@ export default async function SummaryPage() {
                 <p>Then, before an offer on land in {primary.region.name}:</p>
                 <ol>
                   {w.next.map((step) => (
-                    <li key={step}>{step}</li>
+                    <li key={step.text}>
+                      {step.text}
+                      <Cites keys={step.sources} />
+                    </li>
                   ))}
                 </ol>
                 {farms ? (

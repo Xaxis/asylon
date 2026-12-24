@@ -827,9 +827,9 @@
     "value": 1,
     "low": null,
     "high": null,
-    "unit": "trained midwife at Phase 3, plus 2 doula and newborn-resuscitation trained assistants",
+    "unit": "trained midwife from the first ten, plus 2 doula and newborn-resuscitation trained assistants",
     "kind": "design",
-    "note": "A Certified Professional Midwife or a member who is a nurse-midwife, backed by an obstetric unit within transfer distance.",
+    "note": "A Certified Professional Midwife or a member who is a nurse-midwife, backed by an obstetric unit within transfer distance. The training priced is this US route; the route to practise as a midwife in Uruguay is not yet researched.",
     "sources": [],
     "date": "2026-11"
   },

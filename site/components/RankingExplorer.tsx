@@ -11,6 +11,8 @@
 import {
   type ChoiceRule,
   chooseUnder,
+  GATE_FACTOR,
+  LEGAL_GATES,
   type LocationSettings,
   REACH_FLOORS,
   type ReachFloors,
@@ -213,7 +215,8 @@ export function RankingExplorer({
       </fieldset>
       <fieldset className={`control ${styles.floors}`} disabled={rule !== "protection"}>
         <legend className="control-label">
-          What a household of US citizens needs, of 10
+          The least score, out of 10, a region needs on each to count as one a household of US
+          citizens can reach
           {rule !== "protection" ? " (the protection rule only)" : ""}
         </legend>
         {FLOOR_KEYS.map((k) => (
@@ -304,7 +307,11 @@ export function RankingExplorer({
         <div className={`control ${styles.checks}`}>
           <label className="check">
             <input type="checkbox" checked={gate} onChange={(e) => setGate(e.target.checked)} />
-            <span>Cap practicality by the legal gates (as published)</span>
+            <span>
+              Cap practicality by the legal gates (as published): no more than{" "}
+              {timesWord(GATE_FACTOR)} the lowest of{" "}
+              {listText(LEGAL_GATES.map((g) => FLOOR_WORDS[g as keyof typeof FLOOR_WORDS] ?? g))}
+            </span>
           </label>
           <label className="check">
             <input type="checkbox" checked={equal} onChange={(e) => setEqual(e.target.checked)} />

@@ -84,8 +84,9 @@
       "sources": ["nrcan2004microhydro", "morev2026dams"],
       "by_country": {
         "UY": {
+          "why": "The plan counts on no hydro in Uruguay: no small scheme was found anywhere in the country to learn from. A stream with this much fall times dry-season flow would be a bonus that shrinks the solar array and battery, not a need.",
           "how": "Measure the fall with a pressure gauge on a water-filled hose: each metre of fall reads 9.8 kPa (1.42 psi). Multiply by the dry-season flow, and design on the lowest flow. Leave the stream its environmental flow, which DINAGUA requires before it grants the permit or concession that the intake and any weir need. A small turbine can sell its surplus to UTE's grid as a microgenerator, a scheme that covers mini-hydro.",
-          "sources": ["nrcan2004microhydro", "dinagua2025instructivo", "impo2018dec368uy", "impo2010dec173microgeneracionuy", "ute2026microgeneracionuy"]
+          "sources": ["nrcan2004microhydro", "dinagua2025instructivo", "impo2018dec368uy", "impo2010dec173microgeneracionuy", "ute2026microgeneracionuy", "miem2026balancepreliminar2025uy"]
         }
       }
     },
@@ -108,6 +109,7 @@
       "sources": ["modhss2026owtsfaq", "mocsr2026owtsstandards", "morev2026owtsexemption", "modhss2026owtspermits", "mocsr2026housingdev", "morev2026owtsdefs", "mocsr2026wwpermits"],
       "by_country": {
         "UY": {
+          "why": "A septic tank at each home, then one shared planted filter and the plot of trees its water feeds: the count is of homes needing a tank, and the ground the filter and the plot need is checked below.",
           "how": "The plan's design in Uruguay: a septic tank at each home, a small sewer for the settled water, one shared planted sand filter dosed by a siphon, and a plot of trees the treated water feeds, so look for ground that falls from the homes to the filter and on to the plot, which can be part of the woodlot. Lavalleja asks each home without a sewer for a suitable system, if possible in the front setback and at least 2 m from the boundary, drawn on the building permit with its capacity and its distance to the boundaries and to streams, and lets a housing group adopt another solution its technical offices accept. Water applied to a planted plot must keep to its nitrogen balance under an application plan, and never on floodable or saturated ground or within 50 m of a stream's flood plain; water let into the ground must meet limits a septic tank and filter cannot. A group of homes not connected to a public sewer needs the environment ministry's discharge authorisation, for at most 3 years at a time, and its sewage system needs national technical approval and the Intendencia's. Tankers unload only at an authorised plant. No rule sets a least area of ground for a home's system, so have a sanitary engineer test the soil, the slope and the wet-season water table where the filter and the plot would go before the offer.",
           "sources": ["lavalleja2019directricesdec3571", "lavalleja2023dec3854", "impo2025dec226uy", "impo2008ley18308uy", "jdl2019art65uy", "epa2006landtreatment"]
         }

@@ -65,6 +65,8 @@ export interface RegionOption {
   id: string;
   name: string;
   rank: number;
+  /** ISO code: outside the United States land shows in hectares first. */
+  country: string;
 }
 
 export function VillageCalculator({
@@ -73,6 +75,7 @@ export function VillageCalculator({
   climates,
   regions,
   defaultRegion,
+  defaultPeople,
   labels,
   grounds,
 }: {
@@ -82,14 +85,17 @@ export function VillageCalculator({
   climates: Record<string, SiteClimate>;
   regions: RegionOption[];
   defaultRegion: string;
+  /** The plan's size in force (the founder's setting, else the write-up's), where the slider starts. */
+  defaultPeople: number;
   /** Plain names for input ids, for the drivers chart. */
   labels: Record<string, string>;
   /** The regions with real ground for the 3D village, by id (site/lib/terrain.ts). */
   grounds: Record<string, Ground>;
 }) {
-  const [people, setPeople] = useState(30);
+  const [people, setPeople] = useState(defaultPeople);
   const [diet, setDiet] = useState<Diet>("plant");
   const [region, setRegion] = useState(defaultRegion);
+  const metric = (regions.find((r) => r.id === region)?.country ?? "US") !== "US";
   const climate = climates[region] ?? climates[defaultRegion];
   // The ground of the region picked (check-data: every scored region has one).
   const land = grounds[region] ?? grounds[defaultRegion];
@@ -299,7 +305,7 @@ export function VillageCalculator({
             {parcel.map((n) => (
               <div key={n.id}>
                 <dt>{n.label}</dt>
-                <dd>{parcelValue(n.unit, n.value.value)}</dd>
+                <dd>{parcelValue(n.unit, n.value.value, metric)}</dd>
               </div>
             ))}
           </dl>
@@ -308,6 +314,10 @@ export function VillageCalculator({
             <Link href="/location/parcel">the parcel checklist</Link>.
           </p>
           <h3 id="calc-drivers">What moves the cost most</h3>
+          <p className="muted calc-note" data-drivers-note="">
+            Roughly how far each input moves the cost to build either way: half the spread between
+            the cost with that input at its low and at its high, every other input held central.
+          </p>
           <ul className="hbars">
             {p.drivers.slice(0, 6).map((d) => (
               <li key={d.id}>

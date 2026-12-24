@@ -297,8 +297,9 @@ function FarmTable({
   onPadron: boolean;
 }) {
   if (!rows.length) return null;
+  // Every farm, for reading on screen; a printed checklist keeps only the two to visit.
   return (
-    <>
+    <div className="no-print">
       <h4 className={styles.tableHead}>
         {title} ({rows.length})
       </h4>
@@ -371,7 +372,7 @@ function FarmTable({
           </tbody>
         </table>
       </TableScroll>
-    </>
+    </div>
   );
 }
 

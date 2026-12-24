@@ -239,7 +239,7 @@
       "skills": [
         { "id": "firefighting", "label": "Firefighting", "why": "Structure and wildland fire, as a volunteer brigade." },
         { "id": "search-rescue", "label": "Search and rescue", "why": "Finding and carrying people out of rough country." },
-        { "id": "emergency-management", "label": "Emergency planning", "why": "Drills, stores, plans, and working with the county." },
+        { "id": "emergency-management", "label": "Emergency planning", "why": "Drills, stores, plans, and working with local government and its emergency services." },
         { "id": "cbrn", "label": "Radiation and hazmat awareness", "why": "Measuring fallout and sheltering well." }
       ]
     }

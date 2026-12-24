@@ -258,7 +258,7 @@ export async function recordFinding(by: By, scope: ParcelScope, f: FindingInput)
               : "it falls short of the plan's central figure";
         return {
           ok: true,
-          message: `Recorded: ${need.label.toLowerCase()}, ${parcelValue(need.unit, value)}. Against the plan, ${word}.`,
+          message: `Recorded: ${need.label.toLowerCase()}, ${parcelValue(need.unit, value, scope.country !== "US")}. Against the plan, ${word}.`,
         };
       }
       return {

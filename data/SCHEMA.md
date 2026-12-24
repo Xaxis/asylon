@@ -397,7 +397,9 @@ backups `data/site-choice.json` names, in its order. The build stops when the wr
 primary, or when a chosen region is unscored or shares a country with another.
 
 `data/site-choice.json` is the write-up: `regions`, in order, each with `role` (`primary` or
-`backup`), `headline`, `why` and `against` (each `{text, sources}`), `parcel` and `next`. Backups
+`backup`), `headline`, `why` and `against` (each `{text, sources}`), `parcel` and `next` (what to
+settle before an offer, each `{text, sources}`: a step that names a law, a figure or a finding cites
+it; a plain instruction may cite none). Backups
 are judgment, named for the ways the primary could fail; the site shows the rule's own runners-up
 beside them.
 

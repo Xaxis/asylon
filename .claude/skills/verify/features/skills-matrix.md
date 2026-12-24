@@ -38,6 +38,7 @@ Proves it when: build-skills, for the chosen region (Uruguay's Lavalleja hills s
 
 ## Gotchas
 
+- A labour note's hours never read "0" for work that exists: under one hour reads "under an hour a year", a range end "under 1"; "1 hour" is singular; a range whose ends read the same is left out. The midwife row names the US training it prices and says the route to practise in Uruguay is not yet researched.
 - Counts are floors, per skill and never summed: one member holds several skills, and a labour count is the work of full-time members, not the hands a harvest needs.
 - build-skills reads `data/derived/plan.json`; run build-plan first when the inputs change, or the matrix describes the old plan.
 - A skill added to `data/skills.json` with no rule shows as not counted with the general reason; a rule naming a skill the catalog lacks, or a skill with both a rule and a `not_counted` reason, throws.

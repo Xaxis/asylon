@@ -60,9 +60,9 @@
       "parcel": {
         "search": [
           {
-            "name": "Solís de Mataojo and Estación Solís",
-            "why": "Farms listed with CONEAT productivity indices of 96 and 120 (the national mean is 100), within about 10 km of Ruta 8.",
-            "sources": ["gallito2026solis46hauy", "gallito2026estsolis53hauy", "mgap2026coneatuy"]
+            "name": "The valleys around Minas, Solís de Mataojo and Villa Serrana",
+            "why": "Where the farms for sale in Lavalleja are listed. The two worth visiting first lie near Minas. Judge a farm's soil by its CONEAT index on the national map, not the figure a listing gives; the national mean is 100.",
+            "sources": ["gallito2026camposlavallejadec", "infocasas2026chacraslavalleja", "mgap2026coneatuy"]
           }
         ],
         "conditions": [
@@ -71,8 +71,8 @@
             "sources": ["impo2008ley18308uy", "lavalleja2019directricesdec3571"]
           },
           {
-            "text": "Valley soil for fields, and a well: an ordinary dug well on private land used only for drinking, hygiene and livestock needs no authorisation, but a drilled bore needs the Ministry's.",
-            "sources": ["mgap2019pnaagrouy", "impo1978codigoaguasuy"]
+            "text": "Valley soil for fields, and a well: a well used only for drinking, hygiene and livestock needs no authorisation from the Ministry, dug or drilled, though only a firm registered with the national water authority may drill it; water drawn to irrigate needs the Ministry's authorisation.",
+            "sources": ["mgap2019pnaagrouy", "impo2004dec86pozosuy"]
           },
           {
             "text": "A pumping test before purchase showing the parcel's wells together can give the busiest day's water at the village's planned size, since many wells in these rocks give little and the registers do not record the holes that found none.",
@@ -85,13 +85,34 @@
         ]
       },
       "next": [
-        "Ask Lavalleja's planning office, with a local urbanist, for a written reading of two or three candidate farms near Minas or Solís de Mataojo: their category, whether a Programa de Actuación Integrada for a co-operative's cluster of homes would be considered, and how long it takes. That answer decides whether Uruguay can lead.",
-        "Ask a Uruguayan lawyer for a written reading of three things the village's systems rest on: whether a water network that serves only the co-operative's members is a public service under article 47 of the constitution and needs OSE's consent; whether the regulator's draft minimum for chlorine in drinking water was ever adopted; and which terms UTE would give a co-operative's solar plant, Decreto 173/010's or Decreto 147/023's.",
-        "Ask the same urbanist whether article 38 of Ley 18.308 applies to a cluster on one title: whether a co-operative's homes on land it keeps whole count as a new urbanisation that must cede at least a tenth of the sector to the Intendencia and build its own paved roads, kerbs, drains and street lighting, which the plan prices beside its totals. Since Ley 20.446 of 2025 the article names horizontal property too, so that form of title is no way around it.",
-        "Ask a notary whether a couple's shared title in a housing co-operative counts once or twice toward the ten members Ley 18.407 requires (articles 119 and 127), which decides whether five couples can form one or ten households are needed.",
-        "Ask a notary whether an agrarian co-operative formed under Ley 18.407 qualifies under Ley 18.092 as a permitted owner of rural land, since that law's article 1 still names the co-operatives of Decreto-Ley 15.645, which Ley 18.407 repealed.",
-        "Ask two or three builders in Minas to price a masonry home built to the Passive House standard's airtightness, which the research found no example of in Uruguay, and its reinforced room; and ask the Intendencia what its building permit asks for.",
-        "Price a household's cover with the mutualistas in Minas, and ask the emergency services how far into the countryside their ambulances go and how fast."
+        {
+          "text": "Ask Lavalleja's planning office, with a local urbanist, for a written reading of two or three candidate farms near Minas or Solís de Mataojo: their category, whether a Programa de Actuación Integrada for a co-operative's cluster of homes would be considered, and how long it takes. That answer decides whether Uruguay can lead.",
+          "sources": ["impo2008ley18308uy", "lavalleja2019directricesdec3571"]
+        },
+        {
+          "text": "Ask a Uruguayan lawyer for a written reading of three things the village's systems rest on: whether a water network that serves only the co-operative's members is a public service under article 47 of the constitution and needs OSE's consent; whether the regulator's draft minimum for chlorine in drinking water was ever adopted; and which terms UTE would give a co-operative's solar plant, Decreto 173/010's or Decreto 147/023's.",
+          "sources": ["impo1967constitucionuy", "impo1952ley11907uy", "ursea2011recapouy", "impo2010dec173microgeneracionuy", "impo2023dec147uy"]
+        },
+        {
+          "text": "Ask the same urbanist whether article 38 of Ley 18.308 applies to a cluster on one title: whether a co-operative's homes on land it keeps whole count as a new urbanisation that must cede at least a tenth of the sector to the Intendencia and build its own paved roads, kerbs, drains and street lighting, which the plan prices beside its totals. Since Ley 20.446 of 2025 the article names horizontal property too, so that form of title is no way around it.",
+          "sources": ["impo2008ley18308uy", "impo2025ley20446uy"]
+        },
+        {
+          "text": "Ask a notary whether a couple's shared title in a housing co-operative counts once or twice toward the ten members Ley 18.407 requires (articles 119 and 127), which decides whether five couples can form one or ten households are needed.",
+          "sources": ["impo2008ley18407uy"]
+        },
+        {
+          "text": "Ask a notary whether an agrarian co-operative formed under Ley 18.407 qualifies under Ley 18.092 as a permitted owner of rural land, since that law's article 1 still names the co-operatives of Decreto-Ley 15.645, which Ley 18.407 repealed.",
+          "sources": ["impo2007ley18092uy", "impo2008ley18407uy"]
+        },
+        {
+          "text": "Ask two or three builders in Minas to price a masonry home built to the Passive House standard's airtightness, which the research found no example of in Uruguay, and its reinforced room; and ask the Intendencia what its building permit asks for.",
+          "sources": ["phi2023criteria", "gubuy2026permisolavallejauy"]
+        },
+        {
+          "text": "Price a household's cover with the mutualistas in Minas, and ask the emergency services how far into the countryside their ambulances go and how fast.",
+          "sources": ["impo2007ley18211uy", "msp2026registroambulanciasuy"]
+        }
       ]
     },
     {
@@ -158,8 +179,14 @@
         ]
       },
       "next": [
-        "Only for members who hold or can earn New Zealand residence: a route for chosen households, not the group as a whole.",
-        "Count the committed founding households that could win New Zealand residence on their own. If nearly all can, the West Coast's stronger protection argues for it to lead."
+        {
+          "text": "Only for members who hold or can earn New Zealand residence: a route for chosen households, not the group as a whole.",
+          "sources": ["inz2026skilledmigrant", "inz2026aipvisa", "inz2026retirementvisa"]
+        },
+        {
+          "text": "Count the committed founding households that could win New Zealand residence on their own. If nearly all can, the West Coast's stronger protection argues for it to lead.",
+          "sources": ["inz2026skilledmigrant", "inz2026businessinvestor"]
+        }
       ]
     },
     {
@@ -251,9 +278,18 @@
         ]
       },
       "next": [
-        "Confirm with each county clerk, in writing, that no zoning or building code applies to the parcels on the shortlist.",
-        "Measure dry-season spring and creek flow on each shortlisted parcel in late summer before an offer.",
-        "Have a Missouri lawyer review the land trust and cooperative structure in the charter."
+        {
+          "text": "Confirm with each county clerk, in writing, that no zoning or building code applies to the parcels on the shortlist.",
+          "sources": ["morev2026buildingcode", "morev2026countyzoning"]
+        },
+        {
+          "text": "Measure dry-season spring and creek flow on each shortlisted parcel in late summer before an offer.",
+          "sources": ["usgs1997ha730d", "noaa2025mo"]
+        },
+        {
+          "text": "Have a Missouri lawyer review the land trust and cooperative structure in the charter.",
+          "sources": []
+        }
       ]
     }
   ]

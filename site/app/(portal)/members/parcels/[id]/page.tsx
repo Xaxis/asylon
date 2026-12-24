@@ -76,6 +76,7 @@ export default async function Parcel({ params }: { params: Promise<{ id: string 
     );
 
   const scope = await parcelScope();
+  const metric = scope ? scope.country !== "US" : false;
   const farm = scope?.farms.get(id);
   const entries = (await shortlist()).filter((s) => s.parcel === id);
   if (!scope || !farm || !entries.length) notFound();
@@ -163,21 +164,27 @@ export default async function Parcel({ params }: { params: Promise<{ id: string 
                 <tr key={k.need.id} data-need={k.need.id} data-verdict={k.verdict}>
                   <th scope="row">{k.need.label}</th>
                   <td>
-                    {parcelValue(k.need.unit, k.need.value.value)}
-                    <br />
-                    <span className="muted">range {parcelRange(k.need.unit, k.need.value)}</span>
+                    {parcelValue(k.need.unit, k.need.value.value, metric)}
+                    {parcelRange(k.need.unit, k.need.value, metric) ? (
+                      <>
+                        <br />
+                        <span className="muted">
+                          range {parcelRange(k.need.unit, k.need.value, metric)}
+                        </span>
+                      </>
+                    ) : null}
                   </td>
                   <td>
                     {k.measured?.value != null ? (
                       <>
-                        {parcelValue(k.need.unit, k.measured.value)}, measured
+                        {parcelValue(k.need.unit, k.measured.value, metric)}, measured
                         <br />
                         <span className="muted">{day.format(k.measured.recorded_at)}</span>
                       </>
                     ) : k.fact && "have" in k.fact ? (
-                      `${parcelValue(k.need.unit, k.fact.have)}, from the listed area`
+                      `${parcelValue(k.need.unit, k.fact.have, metric)}, from the listed area`
                     ) : k.fact && "at_most" in k.fact ? (
-                      `At most ${parcelValue(k.need.unit, k.fact.at_most)}, the listed area`
+                      `At most ${parcelValue(k.need.unit, k.fact.at_most, metric)}, the listed area`
                     ) : (
                       "Not measured yet"
                     )}
@@ -314,7 +321,7 @@ export default async function Parcel({ params }: { params: Promise<{ id: string 
                 <h3>
                   {label(f.item)}:{" "}
                   {f.value !== null && f.unit
-                    ? parcelValue(f.unit, f.value)
+                    ? parcelValue(f.unit, f.value, metric)
                     : f.outcome
                       ? OUTCOME_LABEL[f.outcome].toLowerCase()
                       : ""}

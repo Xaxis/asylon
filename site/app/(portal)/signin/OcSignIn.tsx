@@ -80,9 +80,11 @@ export function OcSignIn({ popupOrigin, next }: { popupOrigin: string; next: str
       <details className="signin-how">
         <summary>How orangecheck sign-in works</summary>
         <p className="muted">
-          Sign-in tokens are issued by ochk.io and checked here against its public keys. Asylon gets
-          your orangecheck id, not your email. If no account here has that id, a new one opens with
-          no email address, so we send you no mail.
+          orangecheck (ochk.io) is a separate service that keeps a sign-in of its own, so you can
+          use the portal without giving us an email address. Sign-in tokens are issued by ochk.io
+          and checked here against its public keys. Asylon gets your orangecheck id, not your email.
+          If no account here has that id, a new one opens with no email address, so we send you no
+          mail.
         </p>
       </details>
       {error ? (

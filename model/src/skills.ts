@@ -199,9 +199,18 @@ function fromLabour(
 const at = (r: Range | undefined, s: "low" | "value" | "high") => (r ? r[s] : 0);
 const input = (c: Ctx, id: string, s: "low" | "value" | "high") =>
   s === "value" ? c.get(id) : c.side(id, s);
+/** Hours rounded for reading: "under 1" for a small amount, never "0" unless it is none at all. */
+const hoursAbout = (x: number) => (x > 0 && about(x) === "0" ? "under 1" : about(x));
 const fteNote = (hours: Range, fte: number) => {
   const n = fte < 0.01 ? "less than 0.01" : fmt(fte, fte < 0.1 ? 2 : 1);
-  return `about ${about(hours.value)} hours a year (${about(hours.low)} to ${about(hours.high)}), the work of ${n} full-time ${n === "1" ? "member" : "members"}`;
+  const c = hoursAbout(hours.value);
+  const central =
+    c === "under 1" ? "under an hour" : c === "1" ? "about 1 hour" : `about ${c} hours`;
+  const span =
+    hoursAbout(hours.low) === hoursAbout(hours.high)
+      ? ""
+      : ` (${hoursAbout(hours.low)} to ${hoursAbout(hours.high)})`;
+  return `${central} a year${span}, the work of ${n} full-time ${n === "1" ? "member" : "members"}`;
 };
 const plural = (n: string, one: string, many: string) => `${n} ${n === "1" ? one : many}`;
 
@@ -229,7 +238,7 @@ const RULES: Record<string, Rule> = {
     3,
     ["staff_midwifery_min"],
     () =>
-      "The plan's trained midwife, a certified professional midwife or a nurse-midwife, backed by an obstetric unit within transfer distance.",
+      "The plan's trained midwife, backed by an obstetric unit within transfer distance. The training priced is a US one (a certified professional midwife, or a member who is a nurse-midwife); the route to practise in Uruguay is not yet researched.",
   ),
   dentistry: fromPlan(
     "health",

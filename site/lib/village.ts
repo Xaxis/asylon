@@ -29,7 +29,7 @@ export function villageData() {
   const climates = Object.fromEntries(file.climates.map((c) => [c.id, c]));
   const regions = siteData()
     .regions.filter((r) => climates[r.id])
-    .map((r) => ({ id: r.id, name: r.name, rank: r.rank }));
+    .map((r) => ({ id: r.id, name: r.name, rank: r.rank, country: r.country }));
   // When the prices were read: the months the price inputs' sources were opened, first and last.
   const read = file.inputs
     .filter((i) => i.kind === "price")

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContractLab, type LabSpec } from "@/components/ContractLab";
 import { PageHead } from "@/components/PageHead";
+import { Words } from "@/components/Words";
 import { contractTests, labContracts } from "@/lib/agreements";
 import { trails } from "@/lib/crumbs";
 
@@ -34,6 +35,16 @@ export default function LabPage() {
       />
       <section className="section">
         <div className="wrap">
+          <Words
+            words={[
+              "test network",
+              "faucet",
+              "sats",
+              "timelock",
+              "SegWit and Taproot",
+              "assurance contract",
+            ]}
+          />
           <ContractLab contracts={specs} />
         </div>
       </section>

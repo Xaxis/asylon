@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { PageHead } from "@/components/PageHead";
 import { PortalLink } from "@/components/PortalLink";
 import { ReceiptCheck } from "@/components/ReceiptCheck";
+import { Words } from "@/components/Words";
 import { trails } from "@/lib/crumbs";
 
 export const metadata: Metadata = {
@@ -17,11 +18,12 @@ export default function VerifyPage() {
       <PageHead
         trail={trails.receipt}
         title="Check a receipt"
-        lede="Your browser does the arithmetic. The receipt never leaves this page."
+        lede="A receipt proves that your record is in the public ledger exactly as it was written, and, once the day is fixed in a Bitcoin block, that no one has changed it since. Your browser does the arithmetic; the receipt never leaves this page."
       />
       <section className="section">
         <div className="wrap grid split" style={{ gap: "3rem" }}>
           <div className="prose">
+            <Words words={["receipt", "salt", "Merkle tree", "OpenTimestamps"]} />
             <p>
               Members download receipts from{" "}
               <PortalLink href="/members/receipts">their receipts page</PortalLink>. Each one holds

@@ -458,6 +458,12 @@ export function axisScore(scores: Scores, weights: Record<string, number>, axis:
  */
 export const LEGAL_GATES = ["residency", "foreign_land", "density_legal"];
 export const GATE_FACTOR = 2;
+/** What it means when each gate caps a region's practicality, in a reader's words. */
+export const GATE_CAPS: Record<(typeof LEGAL_GATES)[number], string> = {
+  residency: "hard for US citizens to stay",
+  foreign_land: "land hard for the founders to own",
+  density_legal: "a village may not be lawful here",
+};
 
 /** Practicality with the legal gate: the weighted mean, capped by the weakest legal criterion. */
 export function feasibilityScore(

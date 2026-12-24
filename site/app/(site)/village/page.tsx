@@ -74,6 +74,7 @@ export default async function VillagePage() {
             climates={v.climates}
             regions={v.regions}
             defaultRegion={defaultRegion}
+            defaultPeople={ch.people}
             labels={INPUT_LABELS}
             grounds={grounds()}
           />

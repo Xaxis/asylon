@@ -633,7 +633,7 @@ try {
   );
   await page.goto("/ledger/verify");
   await page.getByLabel("Receipt file").setInputFiles(saved);
-  await page.getByText("The receipt holds together.").waitFor();
+  await page.getByText("The receipt holds together:").waitFor();
   check(
     (await page.locator('.check-steps li[data-ok="yes"]').count()) === 4,
     "the receipt checker passes all four steps in the browser",
