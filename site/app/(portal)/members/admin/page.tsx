@@ -29,7 +29,7 @@ export default async function Admin() {
   await requireAdmin();
   const [o, docs, apps] = await Promise.all([overview(), register(), openCounts()]);
   const l = o.ledger;
-  const unpublished = docs.filter((d) => d.state === "unpublished");
+  const unpublished = docs.flatMap((d) => (d.state === "unpublished" ? [d] : []));
   const changed = docs.filter((d) => d.state === "changed");
   return (
     <>
@@ -107,7 +107,9 @@ export default async function Admin() {
           </p>
           <p style={{ margin: 0 }} data-unpublished={unpublished.length}>
             {unpublished.length
-              ? `Not yet published: ${unpublished.map((d) => `${d.id} v${d.version}`).join(", ")}. `
+              ? `Not yet published: ${unpublished
+                  .map((d) => `${d.id} v${d.version}${d.opens ? ` (opens ${d.opens})` : ""}`)
+                  .join(", ")}. `
               : "Every version in agreements/ is published. "}
             <Link href="/members/admin/documents">Documents</Link>
           </p>

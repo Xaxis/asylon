@@ -3,6 +3,9 @@
  * makes goes through its own server action, which checks the admin and writes the audit log.
  */
 import "server-only";
+import { asStage, signingSteps } from "@/lib/pathway";
+import { pathway } from "@/lib/pathway-data";
+import { opensWith, publishEffect } from "@/lib/register";
 import { ROOT } from "@/lib/repo";
 import { pg, withClient } from "./db";
 import { publishedVersions, type RegisterFile, readRegister } from "./documents";
@@ -12,7 +15,8 @@ import type { Member } from "./members";
 /** A version in agreements/ and what the database holds of it. */
 export type DocState =
   | { state: "published"; at: Date }
-  | { state: "unpublished" }
+  // What publishing it would change, and the part of the portal it opens, if any.
+  | { state: "unpublished"; effect: string; opens: string | undefined }
   // Published, but the file no longer hashes the same: publishing stops until it is a new version.
   | { state: "changed"; at: Date; published: string };
 
@@ -20,9 +24,23 @@ export type DocState =
 export async function register(): Promise<(RegisterFile & DocState)[]> {
   const files = readRegister(ROOT);
   const held = await withClient((c) => publishedVersions(c));
+  // The newest published version of each document: the one members see now.
+  const inForce = new Map<string, number>();
+  for (const f of files)
+    if (held.has(`${f.id}@${f.version}`) && f.version > (inForce.get(f.id) ?? 0))
+      inForce.set(f.id, f.version);
+  const steps = signingSteps(pathway());
   return files.map((f) => {
     const h = held.get(`${f.id}@${f.version}`);
-    if (!h) return { ...f, state: "unpublished" };
+    if (!h) {
+      const next = steps.get(f.id)?.next;
+      return {
+        ...f,
+        state: "unpublished",
+        effect: publishEffect(f, inForce.get(f.id), next && asStage(next)),
+        opens: opensWith(f, inForce.get(f.id)),
+      };
+    }
     if (h.sha256 !== f.sha256)
       return { ...f, state: "changed", at: h.published_at, published: h.sha256 };
     return { ...f, state: "published", at: h.published_at };

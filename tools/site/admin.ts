@@ -20,6 +20,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync }
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
+import { MESSAGES_NOTICE } from "../../site/lib/messages.ts";
 import { SUPABASE_ROOT_CA } from "../../site/server/supabase-ca.ts";
 import { axeViolations, fails } from "../lib/axe.ts";
 import { CHROMIUM_ARGS, withoutHotReload } from "../lib/chromium.ts";
@@ -172,6 +173,10 @@ async function look(ctx: BrowserContext, path: string, name: string) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
+      // Every page here has one main heading. The 404 is drawn only once the browser hydrates
+      // (looksMissing), and before that the page is React's error template, with no lang: on
+      // 2026-12-24 axe read that template once at 1440 light.
+      await page.getByRole("heading", { level: 1 }).first().waitFor({ timeout: 60_000 });
       const sideways = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
@@ -239,6 +244,18 @@ try {
     check(
       (await admin.page.getByRole("heading", { name: h, exact: true }).count()) === 1,
       `the overview shows ${h}`,
+    );
+  // A privacy notice that names messages, while unpublished, is named with what it opens.
+  const [noticeHeld] = await q<{ n: number }>(
+    "select count(*)::int n from asylon.documents where id = 'privacy' and version = $1",
+    [MESSAGES_NOTICE],
+  );
+  if (noticeHeld?.n === 0)
+    check(
+      ((await admin.page.locator("[data-unpublished]").textContent()) ?? "").includes(
+        `privacy v${MESSAGES_NOTICE} (opens Messages between members and the stewards)`,
+      ),
+      `the overview names privacy v${MESSAGES_NOTICE} as not yet published, and what it opens`,
     );
   const sub = admin.page.getByRole("navigation", { name: "Admin" });
   check(
@@ -314,6 +331,36 @@ try {
       `charter v${draft} is listed as published, with no button to publish it again`,
     );
   const docRow = admin.page.locator(`li[data-doc="${DOC}@1"]`);
+  // What waits on the founder comes first, each with what publishing it would change: the test
+  // document (kind privacy, another id) changes no page; a privacy notice that names messages,
+  // while unpublished, says it opens them.
+  const order = await admin.page.locator("li[data-doc]").evaluateAll((els) =>
+    els.map((el) => ({
+      doc: el.getAttribute("data-doc"),
+      waiting: !!el.querySelector("[data-effect]"),
+    })),
+  );
+  const firstPublished = order.findIndex((r) => !r.waiting);
+  check(
+    firstPublished > 0 && order.slice(firstPublished).every((r) => !r.waiting),
+    `every version not yet published is listed before the published ones (${order
+      .filter((r) => r.waiting)
+      .map((r) => r.doc)
+      .join(", ")})`,
+  );
+  check(
+    (await docRow.locator("[data-effect]").textContent()) ===
+      "Adds it to the record. No page shows it and no member signs it.",
+    "the test document says publishing it changes no page",
+  );
+  const notice = admin.page.locator(`li[data-doc="privacy@${MESSAGES_NOTICE}"]`);
+  if ((await notice.locator("[data-effect]").count()) === 1)
+    check(
+      /, and opens Messages between members and the stewards\.$/.test(
+        (await notice.locator("[data-effect]").textContent()) ?? "",
+      ),
+      `privacy v${MESSAGES_NOTICE}, not yet published, says it opens Messages`,
+    );
   await docRow.getByRole("checkbox").evaluate((el) => el.removeAttribute("required"));
   check(
     (await submit(docRow.locator("form"), "Publish v1")).startsWith(

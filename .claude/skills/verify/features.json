@@ -1089,6 +1089,7 @@
       "area": "privacy",
       "tests": [
         "site/test/messages.test.ts",
+        "site/test/register.test.ts",
         "model/test/point.test.ts"
       ]
     },

@@ -234,6 +234,16 @@ export function parsePathway(raw: unknown): Pathway {
 export const stepOf = (p: Pathway, stage: string): Step | undefined =>
   p.stages.find((s) => s.stage === stage);
 
+/** Each document a step of the path asks members to sign: the stage of that step, and the next. */
+export function signingSteps(p: Pathway): Map<string, { stage: string; next: string }> {
+  const out = new Map<string, { stage: string; next: string }>();
+  for (const step of p.stages)
+    for (const q of step.quests)
+      if (q.evidence.kind === "signed")
+        out.set(q.evidence.doc, { stage: step.stage, next: step.next });
+  return out;
+}
+
 /** A step's title with its number written in. */
 export function questTitle(q: Quest): string {
   const e = q.evidence;

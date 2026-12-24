@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { asStage } from "@/lib/pathway";
+import { asStage, signingSteps } from "@/lib/pathway";
 import { pathway } from "@/lib/pathway-data";
 import { STAGE_IDS } from "@/lib/stages";
 import { requireViewer } from "@/server/auth/viewer";
@@ -12,15 +12,6 @@ export const dynamic = "force-dynamic";
 
 const fmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
 
-/** Each document a step of the path asks a member to sign, with the stage that step belongs to. */
-function stepsByDoc() {
-  const out = new Map<string, { stage: string; next: string }>();
-  for (const step of pathway().stages)
-    for (const q of step.quests)
-      if (q.evidence.kind === "signed")
-        out.set(q.evidence.doc, { stage: step.stage, next: step.next });
-  return out;
-}
 const rank = (stage: string) => STAGE_IDS.indexOf(stage as (typeof STAGE_IDS)[number]);
 
 export default async function Agreements() {
@@ -30,7 +21,7 @@ export default async function Agreements() {
     signaturesOf(viewer.memberId),
     getMember(viewer.memberId),
   ]);
-  const steps = stepsByDoc();
+  const steps = signingSteps(pathway());
   return (
     <>
       <header>
