@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
+  ABOUT_MIN,
   ANSWER_IDS,
   Answers,
   acceptance,
@@ -16,11 +17,13 @@ import {
   type Evidence,
   MOVES,
   type Move,
+  nextQuest,
   nextStatus,
   type PastApplication,
   type Pathway,
   PathwayFile,
   parsePathway,
+  profileMissing,
   questState,
   STATUSES,
   type Status,
@@ -179,6 +182,42 @@ test("each kind of step is done exactly when the member's records reach it", () 
 });
 
 // Who may apply ------------------------------------------------------------------------------------
+
+test("the next step shown is one the member can do now; a step the stewards record comes last", () => {
+  // A stage where a step only a steward ticks (a call, a visit) comes before one done on a page.
+  const stage = pathway.stages.find((st) => {
+    const k = st.quests.map((q) => q.evidence.kind);
+    const at = k.indexOf("steward");
+    return at >= 0 && k.slice(at + 1).some((kind) => kind !== "steward");
+  });
+  assert.ok(stage, "some stage has a steward step with a member's step after it");
+  const all = stageQuests(pathway, stage.stage, nothing);
+  const at = all.findIndex((q) => q.quest.evidence.kind === "steward");
+  // Everything before the steward step done: it is the first not done, yet a later step is shown.
+  const steps = all.map((q, i) => (i < at ? { ...q, done: true } : q));
+  const first = nextQuest(steps);
+  assert.equal(first?.stewards, false);
+  assert.ok(first && steps.indexOf(first.step) > at);
+  assert.notEqual(first?.step.quest.evidence.kind, "steward");
+  // With only steward steps left, the first of them is shown, marked as waiting on the stewards.
+  const rest = all.map((q) => (q.quest.evidence.kind === "steward" ? q : { ...q, done: true }));
+  const waiting = nextQuest(rest);
+  assert.equal(waiting?.stewards, true);
+  assert.equal(waiting?.step, rest[at]);
+  // Nothing left, nothing shown.
+  assert.equal(nextQuest(all.map((q) => ({ ...q, done: true }))), null);
+});
+
+test("a saved profile names what it still lacks to count as an introduction", () => {
+  const full = { display_name: "Ana", home_region: "Lavalleja", about: "x".repeat(ABOUT_MIN) };
+  assert.deepEqual(profileMissing(full), []);
+  assert.deepEqual(profileMissing({ ...full, display_name: "  " }), ["the name you go by"]);
+  assert.deepEqual(profileMissing({ ...full, home_region: "" }), ["roughly where you live"]);
+  assert.deepEqual(profileMissing({ ...full, about: "" }), ["a few sentences on why you are here"]);
+  assert.deepEqual(profileMissing({ ...full, about: " Curious about resilience. " }), [
+    `a little more on why you are here (25 of at least ${ABOUT_MIN} characters)`,
+  ]);
+});
 
 test("a person whose steps are not done cannot apply, and is told which remain", () => {
   const full = enough("correspondent");

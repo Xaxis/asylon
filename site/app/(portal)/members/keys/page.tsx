@@ -5,7 +5,7 @@ import { PathNext } from "@/components/portal/Path";
 import { ATTEST_TTL_MINUTES, attestationId, isAttestation } from "@/lib/attest";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
-import { prepareKey, proveKey, revokeKey } from "./actions";
+import { type DraftState, prepareKey, proveKey, revokeKey } from "./actions";
 
 export const metadata: Metadata = { title: "Bitcoin keys" };
 export const dynamic = "force-dynamic";
@@ -26,6 +26,23 @@ export default async function Keys() {
   >`
     select address, network, label, challenge, verified_at, revoked_at from asylon.keys
      where member_id = ${viewer.memberId} order by revoked_at nulls first, verified_at desc`;
+  // The newest message still signable, so a member whose phone reloaded the page while they were in
+  // their wallet comes back to the same message, not an empty step 2.
+  const [pending] = await pg()<
+    { id: string; address: string; message: string; expires_at: Date }[]
+  >`
+    select id, address, message, expires_at from asylon.key_attestations
+     where member_id = ${viewer.memberId} and expires_at > now()
+     order by expires_at desc limit 1`;
+  const resume: DraftState = pending
+    ? {
+        ok: true,
+        id: pending.id,
+        address: pending.address,
+        text: pending.message,
+        at: pending.expires_at.getTime() - ATTEST_TTL_MINUTES * 60_000,
+      }
+    : null;
   return (
     <>
       <header>
@@ -90,7 +107,12 @@ export default async function Keys() {
           ))}
         </section>
       ) : null}
-      <KeyProof prepare={prepareKey} prove={proveKey} minutes={ATTEST_TTL_MINUTES} />
+      <KeyProof
+        prepare={prepareKey}
+        prove={proveKey}
+        minutes={ATTEST_TTL_MINUTES}
+        resume={resume}
+      />
       <PathNext here="/members/keys" />
     </>
   );

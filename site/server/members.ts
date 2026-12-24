@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { type Evidence, stageQuests, stepOf } from "@/lib/pathway";
+import { type Evidence, profileMissing, stageQuests, stepOf } from "@/lib/pathway";
 import { pathway } from "@/lib/pathway-data";
 import { type Criterion, STAGE_IDS, type Stage } from "@/lib/stages";
 import { audit } from "./audit";
@@ -67,7 +67,7 @@ export async function progress(memberId: string) {
 }
 
 export function profileComplete(m: Member): boolean {
-  return m.display_name.trim() !== "" && m.home_region.trim() !== "" && m.about.trim().length >= 40;
+  return profileMissing(m).length === 0;
 }
 
 /** What the portal knows of a member for the published steps (data/pathway.json). */

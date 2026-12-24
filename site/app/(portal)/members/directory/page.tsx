@@ -38,7 +38,7 @@ export default async function Directory() {
         <h1>Who is here</h1>
         <p className="lede">
           Correspondents and members who chose to be listed. Emails are never shown; to reach
-          someone, ask the stewards to introduce you.
+          someone, reply to any email from us and the stewards will introduce you.
         </p>
       </header>
       {!allowed ? (

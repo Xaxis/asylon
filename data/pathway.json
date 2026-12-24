@@ -78,7 +78,7 @@
           "id": "intro-call",
           "title": "Join an introductory call",
           "why": "A call is where questions get answered, both ways, before anyone visits.",
-          "how": "The stewards post call times in their notices on your home page. A steward ticks this off after you have joined one.",
+          "how": "The stewards post call times in their notices on your home page; if none suits you, reply to any email from us and ask for another. A steward ticks this off after you have joined one.",
           "evidence": { "kind": "steward", "mark": "intro-call" },
           "criteria": ["participation"]
         }
@@ -102,7 +102,7 @@
           "id": "visit",
           "title": "Visit",
           "why": "Founding households should know each other, and the land, before any money moves.",
-          "how": "Arrange a visit with the stewards. One of them records it afterwards.",
+          "how": "Arrange a visit with the stewards: reply to any email from us to ask. One of them records it afterwards.",
           "evidence": { "kind": "steward", "mark": "visit" },
           "criteria": ["participation"]
         },
@@ -118,7 +118,7 @@
           "id": "bitcoin-key",
           "title": "Prove a Bitcoin key",
           "why": "The charter makes it a condition of becoming a founding member: a founding household's share of the land waits in an escrow of its own, which needs your key to move and lets you alone take it back after the refund date.",
-          "how": "Sign a short message with a wallet you control, on the Bitcoin keys page. It costs nothing and moves no money. If a disability makes setting up a wallet hard, ask the stewards: they help you set one up, and the key is still yours alone.",
+          "how": "Sign a short message with a wallet you control, on the Bitcoin keys page. It costs nothing and moves no money. If a disability makes setting up a wallet hard, reply to any email from us: the stewards help you set one up, and the key is still yours alone.",
           "evidence": { "kind": "key" },
           "criteria": ["means"]
         }

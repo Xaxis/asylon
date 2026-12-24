@@ -49,6 +49,7 @@ export default async function Pledges() {
         <p className="lede">
           A pledge is an honest indication, recorded and anchored so it can&apos;t be quietly
           inflated later. It binds no one and moves no money, and you can withdraw it at any time.
+          It is optional, and not a step on your path.
         </p>
         <p>
           A pledge here is not an offer to buy a membership. No one will ask you for money until the

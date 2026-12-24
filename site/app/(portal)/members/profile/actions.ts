@@ -3,7 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { type ActionState, done, failed, firstIssue } from "@/lib/action";
+import { profileMissing } from "@/lib/pathway";
 import { CAPITAL, PHASES, RELOCATE } from "@/lib/stages";
+import { listText } from "@/lib/text";
 import { audit } from "@/server/audit";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
@@ -70,5 +72,12 @@ export async function saveProfile(_prev: ActionState, form: FormData): Promise<A
   await audit({ actor: viewer.actor, action: "member.profile" });
   const promoted = await maybePromote(viewer.memberId);
   revalidatePath("/members", "layout");
-  return done(promoted ? "Saved. You are now a correspondent." : "Saved.");
+  if (promoted) return done("Saved. You are now a correspondent.");
+  // A save that leaves the step undone says what it still needs, or the member is left wondering.
+  const missing = profileMissing(p);
+  return done(
+    missing.length
+      ? `Saved. To count as your introduction it still needs ${listText(missing)}.`
+      : "Saved.",
+  );
 }

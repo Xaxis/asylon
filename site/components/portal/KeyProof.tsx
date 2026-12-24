@@ -10,13 +10,16 @@ export function KeyProof({
   prepare,
   prove,
   minutes,
+  resume = null,
 }: {
   prepare: (prev: DraftState, data: FormData) => Promise<DraftState>;
   prove: (prev: ActionState, data: FormData) => Promise<ActionState>;
   /** How long a message stays signable. */
   minutes: number;
+  /** The member's newest message still signable, shown again after a reload. */
+  resume?: DraftState;
 }) {
-  const [draft, prepareAction, preparing] = useActionState(prepare, null);
+  const [draft, prepareAction, preparing] = useActionState(prepare, resume);
   const { state, pending, form } = useKeptForm(prove, { clear: false });
   // A proof uses its message up: once one is accepted after the message was made, both forms start
   // over, through the key below, and stay that way until the next acceptance.
@@ -29,6 +32,10 @@ export function KeyProof({
   return (
     <section className="panel stack" aria-labelledby="prove">
       <h2 id="prove">Prove a key</h2>
+      <p className="muted" style={{ margin: 0 }}>
+        You need a wallet that can sign a message: Sparrow, Electrum, Bitcoin Core and most hardware
+        wallets can; many phone and exchange wallets cannot.
+      </p>
       <ol className="steps">
         <li>
           <span className="mark">1</span>

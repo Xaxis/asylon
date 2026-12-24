@@ -48,9 +48,16 @@ export default async function Phase0() {
                       {href ? (
                         <>
                           {" "}
-                          <Link href={href} className="more">
+                          {/* A new tab, so the ticks not yet saved stay where they are. */}
+                          <a
+                            href={href}
+                            className="more"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label={`More on ${fillTarget(i.label, target)} (opens in a new tab)`}
+                          >
                             More
-                          </Link>
+                          </a>
                         </>
                       ) : null}
                     </span>

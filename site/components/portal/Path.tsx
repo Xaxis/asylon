@@ -3,6 +3,7 @@ import {
   applyFor,
   asStage,
   isOpen,
+  nextQuest,
   type QuestState,
   questHref,
   STATUS_LABEL,
@@ -28,13 +29,14 @@ export function StatusTag({ status }: { status: keyof typeof STATUS_LABEL }) {
 
 /**
  * The one thing to do next, at the top of the member home: answer the stewards, apply, the next
- * step not yet done, or, when nothing waits on the member, what happens now.
+ * step not yet done, or, when nothing waits on the member, what happens now. `notices` says the
+ * stewards' notices are on the page (`#notices`), where call times are posted.
  */
-export function NextStep({ standing }: { standing: Standing }) {
+export function NextStep({ standing, notices = false }: { standing: Standing; notices?: boolean }) {
   const { member, steps, check, applications, reconsider } = standing;
   const open = applications.find((a) => isOpen(a.status));
-  const missing = steps.filter((q) => !q.done);
-  const done = steps.length - missing.length;
+  const first = nextQuest(steps);
+  const done = steps.filter((q) => q.done).length;
   let title: string;
   let text: string;
   let action: { href: string; label: string } | null = null;
@@ -61,12 +63,16 @@ export function NextStep({ standing }: { standing: Standing }) {
       ? `Your last application was declined, with the criterion it rested on and a reason. If you think it misreads the criterion, you can ask the stewards to reconsider, once, until ${day.format(reconsider.until)}. Your steps and records stay as they are meanwhile.`
       : "Your last application was declined, with the criterion it rested on and a reason. Your steps and records stay as they are meanwhile.";
     action = { href: "/members/apply", label: "Read the decision" };
-  } else if (missing[0]) {
-    const q = missing[0];
+  } else if (first) {
+    const q = first.step;
     title = q.title;
     text = `${q.quest.why} ${q.quest.how}`;
     const href = questHref(q.quest.evidence);
     action = href ? { href, label: "Do this now" } : null;
+    if (first.stewards) {
+      text = `Everything else for this stage is done; this step is one the stewards record. ${text}`;
+      if (notices) action = { href: "#notices", label: "See the stewards' notices" };
+    }
   } else {
     const step = stepOf(pathway(), member.stage);
     title = member.stage === "alumni" ? "Always welcome back" : `You are ${asStage(member.stage)}`;

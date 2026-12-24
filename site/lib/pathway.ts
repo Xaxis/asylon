@@ -316,6 +316,42 @@ export function questState(quest: Quest, e: Evidence): QuestState {
 export const stageQuests = (p: Pathway, stage: string, e: Evidence): QuestState[] =>
   (stepOf(p, stage)?.quests ?? []).map((q) => questState(q, e));
 
+/**
+ * The step to put first: the first not done that the member can do on a page, else the first not
+ * done at all, which then waits on the stewards (a call, a visit). Leading with a step only a
+ * steward ticks showed a member no button and hid what they could do that day.
+ */
+export function nextQuest(
+  steps: readonly QuestState[],
+): { step: QuestState; stewards: boolean } | null {
+  const missing = steps.filter((q) => !q.done);
+  const doable = missing.find((q) => questHref(q.quest.evidence) !== null);
+  if (doable) return { step: doable, stewards: false };
+  return missing[0] ? { step: missing[0], stewards: true } : null;
+}
+
+/** How long "why you are here" must be before a profile counts as an introduction. */
+export const ABOUT_MIN = 40;
+
+/** What a profile still needs to count as an introduction, in words for the member; empty when it counts. */
+export function profileMissing(m: {
+  display_name: string;
+  home_region: string;
+  about: string;
+}): string[] {
+  const missing: string[] = [];
+  if (m.display_name.trim() === "") missing.push("the name you go by");
+  if (m.home_region.trim() === "") missing.push("roughly where you live");
+  const about = m.about.trim().length;
+  if (about < ABOUT_MIN)
+    missing.push(
+      about === 0
+        ? "a few sentences on why you are here"
+        : `a little more on why you are here (${about} of at least ${ABOUT_MIN} characters)`,
+    );
+  return missing;
+}
+
 // Applications -------------------------------------------------------------------------------------
 
 export const STATUSES = ["pending", "more_info", "approved", "declined", "withdrawn"] as const;

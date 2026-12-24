@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/portal/ActionForm";
 import { PathNext } from "@/components/portal/Path";
+import { ABOUT_MIN, profileMissing } from "@/lib/pathway";
 import { CAPITAL, PHASES, RELOCATE } from "@/lib/stages";
+import { listText } from "@/lib/text";
 import { requireViewer } from "@/server/auth/viewer";
-import { getMember, profileComplete } from "@/server/members";
+import { getMember } from "@/server/members";
 import { saveProfile } from "./actions";
 
 export const metadata: Metadata = { title: "Profile" };
@@ -12,6 +14,7 @@ export const dynamic = "force-dynamic";
 export default async function ProfilePage() {
   const viewer = await requireViewer();
   const m = await getMember(viewer.memberId);
+  const missing = profileMissing(m);
   return (
     <>
       <header>
@@ -58,7 +61,8 @@ export default async function ProfilePage() {
             <span>Why you are here</span>
             <textarea name="about" defaultValue={m.about} maxLength={4000} rows={6} />
             <span className="hint">
-              What draws you to this, what you hope to give and find. A few sentences is plenty.
+              What draws you to this, what you hope to give and find. A few sentences is plenty; at
+              least {ABOUT_MIN} characters.
             </span>
           </label>
         </section>
@@ -104,9 +108,10 @@ export default async function ProfilePage() {
         </section>
 
         <section className="panel stack">
-          <h2>What you might commit</h2>
+          <h2>Your rough plans</h2>
           <p className="muted">
-            Indications only, to help plan. They bind no one and you can change them any time.
+            Indications only, to help the stewards plan. They bind no one, you can change them any
+            time, and they are not a pledge: pledges are separate, and optional.
           </p>
           <fieldset
             className="stack"
@@ -162,10 +167,9 @@ export default async function ProfilePage() {
             <span>Email me when the stewards post a notice (rarely; never shared).</span>
           </label>
         </section>
-        {!profileComplete(m) ? (
+        {missing.length ? (
           <p className="muted" style={{ margin: 0, fontSize: "0.9rem" }}>
-            A profile counts as complete with a name, a region and a few sentences about why you are
-            here.
+            Your profile counts as your introduction once it has {listText(missing)}.
           </p>
         ) : null}
       </ActionForm>

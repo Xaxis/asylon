@@ -124,13 +124,11 @@ export default async function Overview() {
         </section>
       ) : null}
 
-      <NextStep standing={st} />
-
-      <Journey standing={st} reached={reached} />
+      <NextStep standing={st} notices={notices.length > 0} />
 
       {notices.length ? (
-        <section className="panel" aria-labelledby="notices">
-          <h2 id="notices">From the stewards</h2>
+        <section className="panel" id="notices" aria-labelledby="notices-title">
+          <h2 id="notices-title">From the stewards</h2>
           <div className="stack">
             {notices.map((n) => (
               <article key={n.id}>
@@ -144,6 +142,8 @@ export default async function Overview() {
           </div>
         </section>
       ) : null}
+
+      <Journey standing={st} reached={reached} />
 
       <section className="grid three" aria-label="Your records">
         <Link className="stat" href="/members/agreements">
