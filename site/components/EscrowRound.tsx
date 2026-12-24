@@ -5,6 +5,7 @@ import { type ChangeEvent, useEffect, useMemo, useState } from "react";
 import { TableScroll } from "@/components/TableScroll";
 import type { Reading } from "@/lib/check";
 import type { Circle, Closing, Coin, Escrow, SampleCircle } from "@/lib/escrow";
+import { spendLink } from "@/lib/terms-link";
 
 type Libs = {
   escrow: typeof import("@/lib/escrow");
@@ -662,17 +663,28 @@ export function EscrowRound({ policy, refundAt }: { policy: string; refundAt: nu
                 >
                   Download the PSBT
                 </button>
-                <Link className="btn quiet" href="/treasury/check">
-                  Check it
-                </Link>
+                <a
+                  className="btn quiet"
+                  href={spendLink({
+                    descriptors: (round ?? []).map((e) => e.descriptor).join("\n"),
+                    terms: closed.terms,
+                    psbt: closed.psbt,
+                  })}
+                  target="_blank"
+                  rel="noopener"
+                  data-check-closing=""
+                >
+                  Check it in a new tab
+                </a>
               </div>
               <details className="lab-code">
                 <summary>The terms to check it against</summary>
                 <pre data-terms="">{closed.terms}</pre>
               </details>
               <p className="muted">
-                To check it, give the spend checker the escrows&apos; descriptors, one per line,
-                these terms, and the PSBT.
+                The link opens the spend checker with the escrows&apos; descriptors, these terms and
+                the PSBT filled in, all inside the link&apos;s fragment, which no server sees. A
+                party checking a PSBT they were sent pastes the same three.
               </p>
             </div>
           ) : null}

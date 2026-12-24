@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
 import { PageHead } from "@/components/PageHead";
 import { PortalLink } from "@/components/PortalLink";
@@ -25,7 +26,13 @@ export default function VerifyPage() {
               Members download receipts from{" "}
               <PortalLink href="/members/receipts">their receipts page</PortalLink>. Each one holds
               a record, its salt, the path up the day&apos;s Merkle tree and the OpenTimestamps
-              proof for that day&apos;s root.
+              proof for that day&apos;s root. This page checks the record up to that root; the block
+              itself is the proof&apos;s to show, below.
+            </p>
+            <p>
+              No receipt? Receipts are members&apos; own, since each holds a private record. The{" "}
+              <Link href="/ledger">public ledger</Link> lists every day&apos;s root and its proof,
+              which anyone can check the same way.
             </p>
             <h2>Without this page</h2>
             <p>The same check runs from the public repository with nothing but Node:</p>
@@ -34,11 +41,11 @@ export default function VerifyPage() {
             </CodeBlock>
             <p>
               It also asks two independent block explorers for the Bitcoin block the proof names. Or
-              save the proof as a file and run the OpenTimestamps client yourself, which needs
-              nothing from us at all:
+              save the proof with the checker&apos;s button once a receipt passes, and run the
+              OpenTimestamps client yourself, which needs nothing from us at all:
             </p>
             <CodeBlock>
-              <code>ots verify -d &lt;root&gt; proof.ots</code>
+              <code>ots verify -d &lt;root&gt; asylon-receipt.ots</code>
             </CodeBlock>
             <p>
               The rules are short enough to rewrite in an afternoon: they are at the top of{" "}

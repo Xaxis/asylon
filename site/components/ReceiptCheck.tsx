@@ -33,7 +33,15 @@ const sha = async (b: Uint8Array) =>
 /** The OpenTimestamps detached-file header, then version 1 and the SHA-256 op. */
 const OTS_MAGIC = "004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e89294";
 
-async function check(text: string): Promise<{ steps: Step[]; summary: string; ok: boolean }> {
+interface Checked {
+  steps: Step[];
+  summary: string;
+  ok: boolean;
+  /** The receipt's OpenTimestamps proof and the root it is for, so the reader can save it. */
+  proof?: { ots: Uint8Array; root: string };
+}
+
+async function check(text: string): Promise<Checked> {
   const steps: Step[] = [];
   let r: Record<string, unknown>;
   try {
@@ -92,43 +100,77 @@ async function check(text: string): Promise<{ steps: Step[]; summary: string; ok
         : `computed ${root}, receipt says ${r.root}`,
   });
 
+  let saved: Checked["proof"];
   if (typeof r.ots === "string") {
-    const file = Uint8Array.from(atob(r.ots), (c) => c.charCodeAt(0));
+    let file: Uint8Array;
+    try {
+      file = Uint8Array.from(atob(r.ots), (c) => c.charCodeAt(0));
+    } catch {
+      file = new Uint8Array();
+    }
     const head = hex(file.slice(0, 31));
     const digest = hex(file.slice(33, 65));
     const fits = head === OTS_MAGIC && file[31] === 1 && file[32] === 0x08 && digest === r.root;
     steps.push({
       label: "The OpenTimestamps proof is for that root",
       ok: fits,
-      detail: fits ? "The proof commits to the anchored root." : "The proof is for something else.",
+      detail: fits
+        ? "The proof commits to the anchored root."
+        : file.length
+          ? "The proof is for something else."
+          : "The proof is not readable: its text was damaged.",
     });
+    if (fits) saved = { ots: file, root: String(r.root) };
   }
   const ok = steps.every((s) => s.ok !== false);
   const height = typeof r.anchored_height === "number" ? r.anchored_height : null;
   return {
     steps,
     ok,
+    proof: ok ? saved : undefined,
     summary: ok
       ? height
-        ? `The receipt holds together. Asylon reports the batch in Bitcoin block ${height.toLocaleString("en-US")}; confirm that yourself with the proof below.`
-        : "The receipt holds together. Its proof is waiting on the calendars for a Bitcoin block, which usually takes a few hours."
+        ? `The receipt holds together. Asylon reports the batch in Bitcoin block ${height.toLocaleString("en-US")}; this page cannot read Bitcoin, so confirm the block yourself with the proof file below.`
+        : "The receipt holds together. Its proof is waiting on the calendars for a Bitcoin block, which usually takes a few hours: download the receipt again from your portal once its record shows a block."
       : "The receipt does not hold together. Something in it was changed, or it is not from this ledger.",
   };
 }
 
+/** Hands the reader a file this page made, without any server. */
+function save(name: string, data: Uint8Array) {
+  const url = URL.createObjectURL(
+    new Blob([data as Uint8Array<ArrayBuffer>], { type: "application/octet-stream" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function ReceiptCheck() {
   const [text, setText] = useState("");
-  const [result, setResult] = useState<Awaited<ReturnType<typeof check>> | null>(null);
+  /** The last verdict and the text it read: an edit to the text takes the verdict away. */
+  const [result, setResult] = useState<(Checked & { of: string }) | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function run(t: string) {
     setBusy(true);
+    setResult(null);
     try {
-      setResult(await check(t));
+      setResult({ ...(await check(t)), of: t });
+    } catch (e) {
+      setResult({
+        steps: [],
+        ok: false,
+        summary: `This page could not read that receipt: ${e instanceof Error ? e.message : e}`,
+        of: t,
+      });
     } finally {
       setBusy(false);
     }
   }
+  const fresh = result && result.of === text ? result : null;
 
   return (
     <div className="receipt-check panel">
@@ -169,12 +211,17 @@ export function ReceiptCheck() {
           {busy ? "Checking…" : "Check receipt"}
         </button>
       </div>
-      {result ? (
+      {result && !fresh && !busy ? (
+        <p className="muted" data-stale="">
+          The text changed since the last check: check it again for a verdict.
+        </p>
+      ) : null}
+      {fresh ? (
         <div className="receipt-result" role="status" aria-live="polite">
-          <p className={result.ok ? "form-ok" : "form-error"}>{result.summary}</p>
-          {result.steps.length ? (
+          <p className={fresh.ok ? "form-ok" : "form-error"}>{fresh.summary}</p>
+          {fresh.steps.length ? (
             <ol className="check-steps">
-              {result.steps.map((s) => (
+              {fresh.steps.map((s) => (
                 <li key={s.label} data-ok={s.ok === null ? "wait" : s.ok ? "yes" : "no"}>
                   <span className="check-mark" aria-hidden="true">
                     {s.ok === null ? "…" : s.ok ? "✓" : "✕"}
@@ -189,6 +236,27 @@ export function ReceiptCheck() {
                 </li>
               ))}
             </ol>
+          ) : null}
+          {fresh.proof ? (
+            <div className="stack" data-proof="">
+              <p className="muted">
+                The checks above end at the root. That the root was in a Bitcoin block is the
+                OpenTimestamps proof&apos;s to show: save it, then run{" "}
+                <code className="mono-break">
+                  ots verify -d {fresh.proof.root} asylon-receipt.ots
+                </code>{" "}
+                with the OpenTimestamps client and your own node.
+              </p>
+              <div>
+                <button
+                  type="button"
+                  className="btn small quiet"
+                  onClick={() => fresh.proof && save("asylon-receipt.ots", fresh.proof.ots)}
+                >
+                  Save the OpenTimestamps proof
+                </button>
+              </div>
+            </div>
           ) : null}
         </div>
       ) : null}

@@ -2430,6 +2430,18 @@ tr.is-withdrawn td:last-child {
 .ledger-table code {
   font-size: 0.8rem;
 }
+/* The short root is the tap target; opened, the whole root wraps within its cell. */
+.ledger-root summary {
+  cursor: pointer;
+  min-height: 24px;
+  line-height: 24px;
+}
+.ledger-root[open] [data-root] {
+  display: block;
+  max-width: 16rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
 /* A batch's files, one to a line, each link at least 24 px tall so none crowds the next
    (WCAG 2.5.8). */
 .ledger-files {

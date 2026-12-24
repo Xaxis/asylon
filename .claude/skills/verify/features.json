@@ -575,7 +575,9 @@
       "entry": "model/src/merkle.ts",
       "reach": "import from '@asylon/model/merkle'",
       "area": "exports",
-      "tests": []
+      "tests": [
+        "model/test/merkle.test.ts"
+      ]
     },
     {
       "id": "export:@asylon/model/ots",
@@ -583,7 +585,9 @@
       "entry": "model/src/ots.ts",
       "reach": "import from '@asylon/model/ots'",
       "area": "exports",
-      "tests": []
+      "tests": [
+        "model/test/ots.test.ts"
+      ]
     },
     {
       "id": "page:/",

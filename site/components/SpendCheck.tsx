@@ -21,6 +21,8 @@ type Result = {
   text: string;
   cap: number;
   label: (key: string) => string;
+  /** What it read. A reading of anything else is not shown: a verdict must never outlive its input. */
+  of: { terms: string; psbt: string; choice: Choice };
 };
 
 /** The made-up coin a lab sample spends, what it pays, its fee and the terms' cap. */
@@ -102,6 +104,10 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
     if (link) {
       setTerms(link.terms);
       setFrom(link.proposal);
+      if (link.descriptors && link.psbt) {
+        setChoice({ source: "paste", labKey: "", text: link.descriptors });
+        setPsbt(link.psbt);
+      }
     }
   }, []);
 
@@ -150,6 +156,8 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
 
   const run = async (termsText: string, psbtText: string) => {
     if (!libs) return;
+    // An earlier verdict goes first, so a refusal below never sits under a "matches".
+    setResult(null);
     const d = descriptors();
     if (typeof d === "string") return setError(d);
     const t = libs.check.readTerms(termsText);
@@ -179,6 +187,7 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
         text: t.text,
         cap: t.terms.feeMax,
         label,
+        of: { terms: termsText, psbt: psbtText, choice },
       });
     } catch (e) {
       setResult(null);
@@ -225,9 +234,16 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
     }
   };
 
-  const r = result?.reading;
-  const label = result?.label ?? ((k: string) => k);
-  const several = (result?.contracts ?? 1) > 1;
+  // Only a reading of what the fields hold now: an edit to the contract, the terms or the PSBT
+  // takes the verdict away until the spend is checked again.
+  const fresh =
+    result && result.of.terms === terms && result.of.psbt === psbt && result.of.choice === choice
+      ? result
+      : null;
+  const stale = result !== null && fresh === null;
+  const r = fresh?.reading;
+  const label = fresh?.label ?? ((k: string) => k);
+  const several = (fresh?.contracts ?? 1) > 1;
   const signers = r
     ? [
         ...new Set(r.inputs.flatMap((x) => x.sigs.filter((s) => s.valid).map((s) => label(s.key)))),
@@ -356,9 +372,15 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
             {error}
           </p>
         ) : null}
+        {stale && !busy ? (
+          <p className="muted" data-stale="">
+            The contract, the terms or the spend changed since the last check: check it again for a
+            verdict.
+          </p>
+        ) : null}
       </div>
 
-      {r && result ? (
+      {r && fresh ? (
         <div className="card lab-step" data-check="" data-txid={r.txid}>
           <p className="eyebrow">Step 4</p>
           <h3>What it does</h3>
@@ -435,7 +457,7 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
           <p data-fee={r.fee ?? undefined}>
             {r.fee === null
               ? "The fee cannot be known: an input does not say what its coin is worth."
-              : `Fee: ${sats(r.fee)}, against a cap of ${sats(result.cap)}.`}
+              : `Fee: ${sats(r.fee)}, against a cap of ${sats(fresh.cap)}.`}
             {r.absolute ? ` The transaction is ${lockText(r.absolute)}.` : ""}
           </p>
 
@@ -495,7 +517,7 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
             <div>
               <dt>Terms, SHA-256</dt>
               <dd>
-                <code data-terms-hash="">{result.hash}</code>
+                <code data-terms-hash="">{fresh.hash}</code>
               </dd>
             </div>
             <div>
@@ -511,7 +533,7 @@ export function SpendCheck({ names }: { names: Record<string, string> }) {
           </dl>
           <details className="lab-code">
             <summary>The terms exactly as hashed</summary>
-            <pre>{result.text}</pre>
+            <pre>{fresh.text}</pre>
           </details>
         </div>
       ) : null}

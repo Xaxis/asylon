@@ -15,7 +15,32 @@ export type LabSpec = {
 };
 
 type Coin = { txid: string; vout: number; value: number; height: number | null };
-type Entry = { at: string; path: string; ok: boolean; text: string; txid?: string };
+type Entry = {
+  at: string;
+  path: string;
+  ok: boolean;
+  text: string;
+  /** The node's own words for a refusal, kept beside the plain ones. */
+  detail?: string;
+  txid?: string;
+};
+
+/** A node's refusal in plain words: most often, in this lab, a lock that has not opened yet. */
+function refusal(raw: string): { text: string; detail: string } {
+  const rest = raw.replace(/^sendrawtransaction RPC error: /, "");
+  // Esplora passes the node's JSON error on; its message is the part worth showing.
+  const detail = rest.match(/"message":"([^"]*)"/)?.[1] ?? rest;
+  const text = /non-BIP68-final/.test(detail)
+    ? "Refused: this path's lock has not opened yet. Wait for more blocks, then try again."
+    : /non-final/.test(detail)
+      ? "Refused: the block or date this path waits for has not come yet."
+      : /script-verify-flag-failed/.test(detail)
+        ? "Refused: these signatures do not satisfy the path."
+        : /missingorspent|missing-inputs/.test(detail)
+          ? "Refused: the coin is spent already, or the network has not seen it yet."
+          : "The network refused it.";
+  return { text, detail };
+}
 
 const num = (n: number) => n.toLocaleString("en-US");
 const days = (blocks: number) => Math.round((blocks * 10) / 60 / 24);
@@ -86,7 +111,8 @@ export function ContractLab({ contracts }: { contracts: LabSpec[] }) {
   const refresh = useCallback(async () => {
     try {
       const t = Number(await (await fetch(`${net.api}/blocks/tip/height`)).text());
-      if (Number.isFinite(t)) setTip(t);
+      if (!Number.isFinite(t)) throw new Error("no block height in its answer");
+      setTip(t);
       if (!lab) return;
       const res = await fetch(`${net.api}/address/${lab.address}/utxo`);
       if (!res.ok) throw new Error(`${res.status}`);
@@ -111,7 +137,9 @@ export function ContractLab({ contracts }: { contracts: LabSpec[] }) {
       );
       setError(null);
     } catch (e) {
-      setError(`${net.label} did not answer (${e instanceof Error ? e.message : e}). Retrying.`);
+      setError(
+        `${net.label} did not answer (${e instanceof Error ? e.message : e}). Retrying; if it stays quiet, choose the other test network.`,
+      );
     }
   }, [net, lab]);
 
@@ -168,12 +196,7 @@ export function ContractLab({ contracts }: { contracts: LabSpec[] }) {
       setLog((l) => [
         res.ok
           ? { at, path: pathText(path), ok: true, text: "The network accepted it.", txid: text }
-          : {
-              at,
-              path: pathText(path),
-              ok: false,
-              text: `The network refused it: ${text.replace(/^sendrawtransaction RPC error: /, "")}`,
-            },
+          : { at, path: pathText(path), ok: false, ...refusal(text) },
         ...l,
       ]);
       if (res.ok) {
@@ -281,7 +304,11 @@ export function ContractLab({ contracts }: { contracts: LabSpec[] }) {
             blocks, so you can watch each one open.
           </p>
           <button type="button" className="btn" onClick={make} disabled={!lib || tip === null}>
-            {lib && tip !== null ? "Make keys and build the contract" : "Loading..."}
+            {lib && tip !== null
+              ? "Make keys and build the contract"
+              : lib
+                ? `Waiting for ${net.label}...`
+                : "Loading..."}
           </button>
         </div>
       ) : (
@@ -404,6 +431,7 @@ export function ContractLab({ contracts }: { contracts: LabSpec[] }) {
                 {log.map((e) => (
                   <li key={`${e.at}-${e.text}`} className={e.ok ? "ok" : "refused"}>
                     <span className="muted">{e.at}</span> {e.path}: {e.text}{" "}
+                    {e.detail ? <span className="muted mono-break">({e.detail})</span> : null}{" "}
                     {e.txid ? (
                       <a
                         href={`${net.explorer}/tx/${e.txid}`}

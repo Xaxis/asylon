@@ -5,7 +5,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { PageHead } from "@/components/PageHead";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
-import { contracts, PHASES } from "@/lib/agreements";
+import { contracts, contractTests, PHASES } from "@/lib/agreements";
 import { trails } from "@/lib/crumbs";
 import { pathLock, pathSigners } from "@/lib/keys";
 import styles from "../treasury.module.css";
@@ -61,9 +61,23 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
             <div>
               <dt>Maturity</dt>
               <dd className="facts-text">
-                {c.maturity === "production" ? "Proven tools" : "Experimental"}
+                {c.maturity === "production"
+                  ? "Built with tools in wide use"
+                  : "Experimental: its tools are new"}
               </dd>
             </div>
+            {c.phase >= 1 ? (
+              <div>
+                <dt>Status</dt>
+                <dd className="facts-text" data-status="">
+                  {c.id in contractTests().byContract
+                    ? "Every way to spend it has been tried on a private test chain. "
+                    : ""}
+                  It holds no money yet: it is first used in{" "}
+                  {PHASES[c.phase]?.label ?? `Phase ${c.phase}`}.
+                </dd>
+              </div>
+            ) : null}
           </dl>
 
           <div className="grid grid-2">

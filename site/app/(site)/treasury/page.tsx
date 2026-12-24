@@ -96,9 +96,10 @@ export default function TreasuryPage() {
                   .map((c) => (
                     <Link key={c.id} className="card contract-card" href={`/treasury/${c.id}`}>
                       <p className="contract-tags">
-                        <span className={`tag ${c.maturity === "production" ? "defend" : ""}`}>
-                          {c.maturity === "production" ? "Proven tools" : "Experimental"}
+                        <span className="tag">
+                          {c.maturity === "production" ? "Tools in wide use" : "Experimental"}
                         </span>
+                        {c.phase >= 1 ? <span className="tag">Holds no money yet</span> : null}
                       </p>
                       <h3>{c.name}</h3>
                       <p className="muted">{c.purpose}</p>

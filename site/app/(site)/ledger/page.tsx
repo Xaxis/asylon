@@ -82,9 +82,17 @@ export default async function LedgerPage() {
             </h2>
             <p className="muted">
               {batches.length
-                ? `${batches.length} batch${batches.length === 1 ? "" : "es"} holding ${entries.toLocaleString("en-US")} entries, newest first.`
+                ? `${batches.length} batch${batches.length === 1 ? "" : "es"} holding ${entries.toLocaleString("en-US")} entries, newest first. Tap a root to see all of it.`
                 : "No batches yet. The first is sealed on the first night after someone signs."}
             </p>
+            {batches.length ? (
+              <p className="muted" data-proof-howto="">
+                To check a day yourself, download its <code>.ots</code> file and run{" "}
+                <code className="mono-break">ots verify -d &lt;root&gt; &lt;day&gt;.ots</code> with
+                the OpenTimestamps client and your own Bitcoin node: it says which block holds the
+                root, trusting no one.
+              </p>
+            ) : null}
             {batches.length ? (
               <TableScroll label="Ledger entries">
                 <table className="data ledger-table">
@@ -106,7 +114,15 @@ export default async function LedgerPage() {
                         <td>{date(b.created_at)}</td>
                         <td className="num">{b.leaf_count}</td>
                         <td>
-                          <code title={b.root}>{short(b.root)}</code>
+                          {/* A phone has no hover to show a title, so the whole root opens in place. */}
+                          <details className="ledger-root">
+                            <summary>
+                              <code title={b.root}>{short(b.root)}</code>
+                            </summary>
+                            <span className="mono-break" data-root="">
+                              {b.root}
+                            </span>
+                          </details>
                         </td>
                         <td>
                           {b.anchored_height ? (

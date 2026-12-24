@@ -625,6 +625,12 @@ try {
     (await page.locator("code", { hasText: receipt.root.slice(0, 12) }).count()) === 1,
     "the public ledger lists the batch's root",
   );
+  const rootCell = page.locator("details.ledger-root", { hasText: receipt.root.slice(0, 12) });
+  await rootCell.locator("summary").click();
+  check(
+    (await rootCell.locator("[data-root]").textContent())?.trim() === receipt.root,
+    "a tap on the short root shows the whole of it",
+  );
   await page.goto("/ledger/verify");
   await page.getByLabel("Receipt file").setInputFiles(saved);
   await page.getByText("The receipt holds together.").waitFor();
@@ -632,7 +638,20 @@ try {
     (await page.locator('.check-steps li[data-ok="yes"]').count()) === 4,
     "the receipt checker passes all four steps in the browser",
   );
+  const proofFile = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Save the OpenTimestamps proof" }).click();
+  check(
+    readFileSync((await (await proofFile).path()) as string).equals(
+      Buffer.from(receipt.ots, "base64"),
+    ),
+    "the checker saves the receipt's OpenTimestamps proof, byte for byte",
+  );
   await page.getByLabel("Or paste it").fill(JSON.stringify(forged));
+  check(
+    (await page.locator(".receipt-result").count()) === 0 &&
+      (await page.locator("[data-stale]").count()) === 1,
+    "an edit to the receipt takes the verdict away until it is checked again",
+  );
   await page.getByRole("button", { name: "Check receipt" }).click();
   await page.getByText("The receipt does not hold together.").waitFor();
   ok("the receipt checker rejects the altered receipt");

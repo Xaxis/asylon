@@ -42,9 +42,10 @@ export default function LabPage() {
           <div className="prose">
             <h2>Every path, on a real node</h2>
             <p>
-              Every way to spend every contract has also been run on a private Bitcoin Core node (
-              {t.node.replace("Satoshi:", "version ")}): {num(t.paths)} paths across {contracts}{" "}
-              contracts in the SegWit form, and {num(t.taproot.paths)} again in the Taproot form of{" "}
+              Every way to spend each contract with a policy has also been run on a private Bitcoin
+              Core node ({t.node.replace("Satoshi:", "version ")}): {num(t.paths)} paths across{" "}
+              {contracts} contracts in the SegWit form, and {num(t.taproot.paths)} again in the
+              Taproot form of{" "}
               {taprootContracts === contracts ? "each" : `the ${taprootContracts} that have one`}.
               Each of the {t.timelocked} paths with a timelock was refused while its lock was closed
               ({t.refused_relative} waiting on the coin's age, {t.refused_absolute} on a calendar

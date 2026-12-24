@@ -386,21 +386,46 @@ try {
   // 5. The closing on the spend checker, read against both escrows at once. A fresh page,
   // listened to once hydrated like the first two: loading a page fetches the site's own
   // visit counter in production, which is the site's, not something this page sends.
+  // The round's own link carries all three in its fragment, so the checker opens filled in.
+  const link = (await p2.locator("[data-check-closing]").getAttribute("href")) ?? "";
+  check(
+    link.startsWith("/treasury/check#") && !link.slice(0, link.indexOf("#")).includes("?"),
+    "the round's Check it link carries the closing only in its fragment",
+  );
   const p3 = await own.newPage();
   watch(p3);
-  await p3.goto("/treasury/check");
+  await p3.goto(link);
   const checkIt = p3.getByRole("button", { name: "Check it" });
   await hydrated(checkIt);
   listen(p3);
-  await p3.getByLabel("Descriptors, with public keys only, one per line").fill(ownDescriptors);
-  await p3.getByLabel("The terms, one per line").fill(ownTerms);
-  await p3.getByLabel("PSBT, in base64 or hex").fill(ownPsbt);
+  const psbtField = p3.getByLabel("PSBT, in base64 or hex");
+  // The fields fill in an effect just after hydration.
+  await p3.waitForFunction(
+    () => document.querySelector<HTMLTextAreaElement>("textarea[name='psbt']")?.value,
+  );
+  check(
+    (await p3.getByLabel("Descriptors, with public keys only, one per line").inputValue()) ===
+      ownDescriptors &&
+      (await p3.getByLabel("The terms, one per line").inputValue()) === ownTerms &&
+      (await psbtField.inputValue()) === ownPsbt,
+    "the checker opens with the escrows' descriptors, the terms and the PSBT filled in",
+  );
   await checkIt.click();
   await p3.locator("[data-check]").waitFor({ timeout: 30_000 });
   check(
     (await p3.locator(".check-verdict").getAttribute("data-verdict")) === "matches",
     "the spend checker reads the closing as doing what its terms say",
   );
+  // A verdict is of what it read: an edit takes it away until the spend is checked again.
+  await psbtField.fill(`${ownPsbt} `);
+  check(
+    (await p3.locator("[data-check]").count()) === 0 &&
+      (await p3.locator("[data-stale]").count()) === 1,
+    "an edit to the PSBT takes the verdict away and asks for a new check",
+  );
+  await psbtField.fill(ownPsbt);
+  await checkIt.click();
+  await p3.locator("[data-check]").waitFor({ timeout: 30_000 });
   const inputs = await p3
     .locator(".check-table")
     .nth(1)

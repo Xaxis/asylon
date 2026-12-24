@@ -135,19 +135,24 @@ export function WatchOnly({
     if (!lib) return;
     setCoins(null);
     setTip(null);
+    // A refused paste stops the old watch too, so its coins never show under the new refusal.
+    const refuse = (message: string) => {
+      setWatching(null);
+      setError(message);
+    };
     if (choice.source === "lab") {
       const b = built[choice.labKey];
-      if (!b) return setError("Choose a contract you built in the lab.");
+      if (!b) return refuse("Choose a contract you built in the lab.");
       setError(null);
       return setWatching({ descriptor: b.descriptor, chain: b.chain, built: b });
     }
     const refused = lib.refusal(choice.text);
-    if (refused) return setError(refused);
+    if (refused) return refuse(refused);
     const d = lib.withoutChecksum(choice.text);
     try {
       lib.addressAt(d, lib.isMultipath(d) ? 0 : undefined, lib.isRanged(d) ? 0 : undefined);
     } catch (e) {
-      return setError(
+      return refuse(
         `This page could not read that descriptor: ${e instanceof Error ? e.message : e}`,
       );
     }
@@ -215,7 +220,9 @@ export function WatchOnly({
           <h3>What it holds</h3>
           <p className="muted" data-tip={tip ?? undefined}>
             {tip === null
-              ? `Asking ${net.label}...`
+              ? error && !busy
+                ? `${net.label} has not answered yet. Try again, or choose the other test network above.`
+                : `Asking ${net.label}...`
               : `${num(addresses)} address${addresses === 1 ? "" : "es"} on ${net.label}, at block ${num(tip)}.`}{" "}
             <button type="button" className="btn small quiet" onClick={check} disabled={busy}>
               {busy ? "Checking..." : "Check again"}

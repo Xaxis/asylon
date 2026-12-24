@@ -94,7 +94,7 @@ async function serve(ctx: BrowserContext, node: Node) {
 
 const verdict = (page: Page, text: string) =>
   page.locator(".lab-verdict", { hasText: text }).waitFor({ timeout: 40_000 });
-const logLine = (page: Page, cls: "ok" | "refused", text: string) =>
+const logLine = (page: Page, cls: "ok" | "refused", text: string | RegExp) =>
   page.locator(`.lab-log li.${cls}`, { hasText: text }).first().waitFor({ timeout: 40_000 });
 const chip = (page: Page, name: string) =>
   page.locator(".lab-keys .chip-toggle", { hasText: new RegExp(`^${name}$`) });
@@ -162,8 +162,8 @@ try {
   await page.screenshot({ path: join(OUT, "lab-1-funded.png"), fullPage: true });
   await page.getByRole("button", { name: /Try it now/ }).click();
   check(
-    await attempt("refused", () => logLine(page, "refused", "non-final")),
-    "spent early, the refund is refused by the node: non-final",
+    await attempt("refused", () => logLine(page, "refused", /has not come yet.*\(non-final/)),
+    "spent early, the refund is refused, in plain words and the node's: non-final",
   );
   const opens = Number(
     ((await page.locator(".lab-verdict").textContent()) ?? "")
@@ -219,8 +219,10 @@ try {
   );
   await op.page.getByRole("button", { name: /Try it now/ }).click();
   check(
-    await attempt("op refused", () => logLine(op.page, "refused", "non-BIP68-final")),
-    "spent too soon, the node refuses it: non-BIP68-final",
+    await attempt("op refused", () =>
+      logLine(op.page, "refused", /lock has not opened yet.*\(non-BIP68-final/),
+    ),
+    "spent too soon, it is refused, in plain words and the node's: non-BIP68-final",
   );
   for (
     let i = 0;

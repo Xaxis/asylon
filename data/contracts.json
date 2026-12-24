@@ -806,7 +806,7 @@
   {
     "id": "inheritance",
     "name": "Inheritance (members) and succession (village signers)",
-    "plain": "Your own bitcoin stays yours alone while you live and keep using it; if it sits unmoved for about a year your heirs and executor can claim it without you, and the village's signing keys pass on in the same way when signers die or leave.",
+    "plain": "Your own bitcoin stays yours alone while you live and keep using it; if it sits unmoved for about a year your heirs and executor can claim it without you, later still your executor with a village-held backup key if you include one, and the village's signing keys pass on in the same way when signers die or leave.",
     "purpose": "Let a member's own bitcoin pass to heirs without giving anyone access while the member lives; keep village funds controllable when signers die or leave.",
     "parties": [
       "owner",
@@ -859,12 +859,14 @@
     "failure_modes": [
       "Owner forgets to refresh and an heir path opens",
       "Heirs lack the descriptor",
-      "Owner coerced"
+      "Owner coerced",
+      "The executor's second key and the village backup key move the coins without the heirs"
     ],
     "mitigations": [
       "Portal reminders; one-year delay is long enough to notice",
       "Descriptor kept with the will",
-      "Duress PINs on personal devices; small hot balances"
+      "Duress PINs on personal devices; small hot balances",
+      "That path opens only after the heirs' own delay, with the coins still unmoved, and any refresh resets it; including the village key at all is the owner's choice"
     ],
     "maturity": "production",
     "tools": [
