@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
 import { SpendCheck } from "@/components/SpendCheck";
+import { Words } from "@/components/Words";
 import { labContracts } from "@/lib/agreements";
 import { trails } from "@/lib/crumbs";
 
@@ -22,6 +23,17 @@ export default function CheckPage() {
       />
       <section className="section">
         <div className="wrap">
+          <Words
+            words={[
+              "descriptor",
+              "terms",
+              "PSBT",
+              "sats",
+              "change address",
+              "timelock",
+              "test network",
+            ]}
+          />
           <SpendCheck names={names} />
         </div>
       </section>

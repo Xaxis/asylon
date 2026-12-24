@@ -4835,6 +4835,29 @@ a.question:hover .q-go {
   cursor: pointer;
   font-weight: 560;
 }
+/* The words a treasury tool uses, folded above it until asked for. */
+.words {
+  margin: 0 0 1.25rem;
+  max-width: 46rem;
+}
+.words summary {
+  cursor: pointer;
+  font-weight: 560;
+  min-height: 24px;
+  line-height: 24px;
+}
+.words dl {
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.words dt {
+  font-weight: 600;
+}
+.words dd {
+  margin: 0.1rem 0 0;
+  color: var(--ink-2);
+}
 .lab-code pre {
   margin: 0.4rem 0 1rem;
   padding: 0.75rem 0.9rem;

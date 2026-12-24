@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EscrowRound } from "@/components/EscrowRound";
 import { PageHead } from "@/components/PageHead";
+import { Words } from "@/components/Words";
 import { contracts } from "@/lib/agreements";
 import { trails } from "@/lib/crumbs";
 
@@ -26,6 +27,17 @@ export default function EscrowPage() {
       />
       <section className="section">
         <div className="wrap">
+          <Words
+            words={[
+              "test network",
+              "descriptor",
+              "timelock",
+              "sats",
+              "PSBT",
+              "terms",
+              "change address",
+            ]}
+          />
           <EscrowRound policy={policy} refundAt={refundAt} />
         </div>
       </section>

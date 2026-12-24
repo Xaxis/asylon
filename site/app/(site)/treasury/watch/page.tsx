@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
 import { WatchOnly } from "@/components/WatchOnly";
+import { Words } from "@/components/Words";
 import { contracts, labContracts } from "@/lib/agreements";
 import { trails } from "@/lib/crumbs";
 import { GAP, MAX_INDEX } from "@/lib/watch";
@@ -26,6 +27,7 @@ export default function WatchPage() {
       />
       <section className="section">
         <div className="wrap">
+          <Words words={["descriptor", "test network", "timelock", "sats"]} />
           <WatchOnly rule={rule} names={names} />
         </div>
       </section>
