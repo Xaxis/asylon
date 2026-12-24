@@ -131,6 +131,19 @@ export function householdTotal(m: MoneyPath = moneyPath()): [number, number] | n
   ];
 }
 
+/**
+ * The same three payments across the model's whole range: the low end for the largest circle to
+ * the high end for the smallest. Null if the model left any of the three unpriced.
+ */
+export function householdSpan(m: MoneyPath = moneyPath()): [number, number] | null {
+  const parts = (["founding_fund", "land", "build_first"] as const).map((id) => m.figures[id]);
+  if (parts.some((f) => !f)) return null;
+  return [
+    parts.reduce((a, f) => a + (f?.most.low ?? 0), 0),
+    parts.reduce((a, f) => a + (f?.fewest.high ?? 0), 0),
+  ];
+}
+
 /** The Federal Reserve's medians for US families (data/inputs/economy.json, `scf_*`). */
 export function scf(id: string): number {
   const e = readJson<{ id: string; value: number }[]>("data/inputs/economy.json").find(

@@ -103,7 +103,7 @@ export function checkShortlist(
     return {
       ok: false,
       message:
-        "A region on a ballot must pass the published floors: every founding household able to live there, own the land and build a village lawfully. A vote weighs values; it never overrules a floor.",
+        "A region on a ballot must pass the published floors: a household of US citizens able to live there, own the land and build a village lawfully. A vote weighs values; it never overrules a floor.",
     };
   if (unique.length < SHORTLIST.min)
     return {

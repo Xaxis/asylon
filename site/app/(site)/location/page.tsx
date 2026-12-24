@@ -307,8 +307,8 @@ export default async function LocationPage() {
               {westCoast ? (
                 <>
                   {" "}
-                  The table above shows what happens if you side with the red team: the West Coast
-                  falls from {ordinal(westCoast.rank)} to {ordinal(westCoast.local)}.
+                  If you side with the red team, the West Coast falls from {ordinal(westCoast.rank)}{" "}
+                  to {ordinal(westCoast.local)} in the overall ranking.
                 </>
               ) : null}
             </p>

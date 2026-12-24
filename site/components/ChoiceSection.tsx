@@ -30,8 +30,8 @@ function RuleLine({ c, all }: { c: Chosen; all: Choice }) {
     <>
       On protection it is {c.protectionPlace} of {all.scored};{" "}
       {c.reaches
-        ? "every founding household could live and own land there."
-        : "not every founding household could live or own land there."}
+        ? "a household of US citizens could live and own land there."
+        : "a household of US citizens could not both live and own land there."}
     </>
   );
   if (all.how === "pin")
@@ -62,13 +62,13 @@ function RuleLine({ c, all }: { c: Chosen; all: Choice }) {
     );
   return under ? (
     <li>
-      The rule&apos;s pick under the founder&apos;s weighting: of the {all.reachable} regions every
-      founding household can reach, in the top {numberWord(TOP_PLACES)} on protection under{" "}
+      The rule&apos;s pick under the founder&apos;s weighting: of the {all.reachable} regions a
+      household of US citizens can reach, in the top {numberWord(TOP_PLACES)} on protection under{" "}
       {c.topFive} of the {all.variants} ways of weighing it.
     </li>
   ) : (
     <li>
-      The safest of the {all.reachable} regions every founding household can reach, and in the top{" "}
+      The safest of the {all.reachable} regions a household of US citizens can reach, and in the top{" "}
       {numberWord(TOP_PLACES)} on protection under {c.topFive} of the {all.variants} ways of
       weighing it <a href="#robust">tested below</a>.
     </li>
@@ -246,11 +246,11 @@ function How({ ch }: { ch: Choice }) {
         <Link href="/research/sites/primary-review">review of the rule itself</Link>. The project
         aims to be as safe as practical, so practicality now decides whether a place is open to the
         whole founding group, not how safe it counts as. The first choice is the safest of the{" "}
-        {ch.reachable} regions where members of any nationality can live and own land and a village
-        is lawful, and it has to stay in the top {numberWord(TOP_PLACES)} on protection across the
-        ways of weighing it <a href="#robust">tested below</a>. The backups are named for the ways
-        the first choice could fail, each in another country so that it does not fail for the same
-        national reasons.
+        {ch.reachable} regions where a household of US citizens can live and own land and a village
+        is lawful (the residency scores are for US citizens; most founders are), and it has to stay
+        in the top {numberWord(TOP_PLACES)} on protection across the ways of weighing it{" "}
+        <a href="#robust">tested below</a>. The backups are named for the ways the first choice
+        could fail, each in another country so that it does not fail for the same national reasons.
       </p>
       <p>
         {rankAlone(ch.rulePick.backups.map(name))} The earlier rule, which counted practicality

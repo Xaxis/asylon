@@ -73,7 +73,7 @@ export const TOOLS = [
     title: "List and search the scored regions",
     scope: "public",
     description:
-      "Lists the candidate regions Asylon has researched and scored, in ranked order. Each row: id, name, country, rank (overall), protection_rank (its place on protection among the regions every founding household can reach, null when it does not reach the legal floors), reaches, protection (resilience, 0 to 10), practicality (feasibility, 0 to 10), overall, gated (the legal criterion that capped practicality) and every criterion's score. Filter by words in the name or id, by country, or to the regions that reach the floors. Use get_region for one region's notes and source keys.",
+      "Lists the candidate regions Asylon has researched and scored, in ranked order. Each row: id, name, country, rank (overall), protection_rank (its place on protection among the regions a household of US citizens can reach, null when it does not reach the legal floors), reaches, protection (resilience, 0 to 10), practicality (feasibility, 0 to 10), overall, gated (the legal criterion that capped practicality) and every criterion's score. Filter by words in the name or id, by country, or to the regions that reach the floors. Use get_region for one region's notes and source keys.",
     input: z.strictObject({
       query: z
         .string()
@@ -89,7 +89,9 @@ export const TOOLS = [
       reaches_only: z
         .boolean()
         .optional()
-        .describe("Only regions every founding household can reach (the published rule's floors)."),
+        .describe(
+          "Only regions a household of US citizens can reach (the published rule's floors).",
+        ),
       order: z
         .enum(["rank", "protection"])
         .optional()

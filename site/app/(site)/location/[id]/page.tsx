@@ -11,6 +11,7 @@ import { citedKeys } from "@/lib/cite";
 import { trails } from "@/lib/crumbs";
 import { evidence, regionResearch } from "@/lib/evidence";
 import { GROUPS, locatorView, siteData } from "@/lib/location";
+import { ordinal } from "@/lib/text";
 import { readSettings } from "@/server/settings";
 
 export const dynamicParams = false;
@@ -43,6 +44,7 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
   const r = await find(params);
   if (!r) notFound();
   const data = siteData();
+  const reachable = data.regions.filter((x) => x.reaches).length;
   const ch = choice(await readSettings());
   const role = ch.regions.find((c) => c.id === r.id)?.role;
   // The research's own role for the region, said apart only when the founder's settings differ.
@@ -93,11 +95,11 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
             {/* Two by two beside the map: auto-fit would leave three tiles and an empty block. */}
             <dl className="facts" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
               <div>
-                <dt>Rank</dt>
+                <dt>Overall rank</dt>
                 <dd>
                   {r.rank} of {data.regions.length}
                 </dd>
-                <dd className="facts-note">With the default weights</dd>
+                <dd className="facts-note">Protection and practicality weighed equally</dd>
               </div>
               <div>
                 <dt>Overall</dt>
@@ -107,7 +109,11 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
               <div>
                 <dt>Protection</dt>
                 <dd>{r.resilience.toFixed(1)}</dd>
-                <dd className="facts-note">From the threat model</dd>
+                <dd className="facts-note" data-protection-rank={r.protection_rank ?? ""}>
+                  {r.reaches && r.protection_rank
+                    ? `From the threat model: ${ordinal(r.protection_rank)} of the ${reachable} regions a household of US citizens can reach, the ones the published rule chooses among`
+                    : "From the threat model. Not among the regions a household of US citizens can reach, so the published rule does not choose it"}
+                </dd>
               </div>
               <div>
                 <dt>Practicality</dt>

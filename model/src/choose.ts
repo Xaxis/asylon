@@ -41,7 +41,8 @@ export interface ReachFloors {
   density_legal: number;
 }
 /**
- * The published floors: members of any nationality can live there and own the land (6 of 10), and
+ * The published floors: a household of US citizens can live there and own the land (6 of 10; the
+ * residency criterion is scored for US citizens), and
  * a village is not barred (4 of 10: lawful, if only by a consent). research/sites/primary-review.md
  * tries 5 for the cluster and 4 for residency.
  */

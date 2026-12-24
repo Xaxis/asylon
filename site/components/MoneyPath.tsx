@@ -112,7 +112,7 @@ function Summary({ m, href }: { m: Path; href: string }) {
   items.push([
     "Joining the cooperative",
     "Nothing",
-    "It is formed first, in Phase 1, before any money is asked for.",
+    "It is formed first, in Phase 1, before any money is asked for; a member advances what forming it costs.",
   ]);
   if (f.founding_fund)
     items.push([

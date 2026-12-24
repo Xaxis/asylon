@@ -213,7 +213,7 @@ export function RankingExplorer({
       </fieldset>
       <fieldset className={`control ${styles.floors}`} disabled={rule !== "protection"}>
         <legend className="control-label">
-          What every founding household needs, of 10
+          What a household of US citizens needs, of 10
           {rule !== "protection" ? " (the protection rule only)" : ""}
         </legend>
         {FLOOR_KEYS.map((k) => (

@@ -3,9 +3,9 @@
     "id": "ozarks-first-site",
     "area": "place",
     "question": "Should the first village be built in the Missouri Ozarks?",
-    "recommendation": "Yes. Build the first village on rural land in Ozark or Douglas County, Missouri, and keep the West Virginia highlands, chiefly Pocahontas County, as the strongest alternative in the United States.",
-    "verdict": "refined",
-    "reviewed": "2026-11-30",
+    "recommendation": "No: the Missouri Ozarks are the fallback if Uruguay's law will not allow the village, not the first site. If the village falls back to the United States, build on rural land in Ozark or Douglas County, Missouri, and keep the West Virginia highlands, chiefly Pocahontas County, as the strongest alternative there.",
+    "verdict": "changed",
+    "reviewed": "2026-12-24",
     "why": [
       {
         "text": "Both are third class counties. Missouri gives building codes only to first and second class counties, and a third class county may adopt planning, zoning or subdivision rules only after a public vote. The state auditor's reports on both counties mention no planning, zoning or building office.",
@@ -35,7 +35,7 @@
       ]
     },
     "would_change": "Evidence that a code-free West Virginia highland county, such as Pocahontas, lets a cluster of homes share wells and septic systems under lighter state review than Missouri's would move the first village there. A vote in Ozark or Douglas County to adopt planning and zoning would reopen the question.",
-    "changed": "The review confirmed the county law and found that the state sets the limits on a cluster of homes: from seven home sites it must approve the sewage plan, and from fifteen connections or 25 residents the shared water is a public system. That lowered the Ozarks' rating for village law. The Ozarks still lead, by a narrower margin; the location pages show the ratings. Howell County was left out of the land search: its listings ask more, and its wells and county records were not checked, though its better farmland is the reason to check them next.",
+    "changed": "Since 2026-12-01 the first village is chosen by protection first, among the regions a household of US citizens can live in, own land in and build a village in lawfully, and that rule picks Uruguay's Lavalleja hills; the Ozarks became the fallback (the review of the primary region gives the reasons). What the review of 2026-11-30 found still holds for that fallback. It confirmed the county law and found that the state sets the limits on a cluster of homes: from seven home sites it must approve the sewage plan, and from fifteen connections or 25 residents the shared water is a public system. That lowered the Ozarks' rating for village law, though they still lead the overall ranking, which weighs practicality equal to protection; the location pages show the ratings. Howell County was left out of the land search: its listings ask more, and its wells and county records were not checked, though its better farmland is the reason to check them next.",
     "link": { "href": "/location/us-mo-ozarks", "label": "The Ozarks" }
   },
   {

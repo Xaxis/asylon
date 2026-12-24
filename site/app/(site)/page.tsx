@@ -137,7 +137,7 @@ export default async function Home() {
                   <span className="answer-a">{primary.region.name}</span>
                   <span className="answer-note">
                     {plan.how === "published"
-                      ? `The safest of the ${plan.reachable} regions, of ${plan.scored} scored, that every founding household can reach`
+                      ? `The safest of the ${plan.reachable} regions, of ${plan.scored} scored, that a household of US citizens can reach`
                       : plan.how === "pin"
                         ? `Chosen by ${plan.chooser}, from the ${plan.scored} regions scored`
                         : `The rule's pick under the founder's weighting, from the ${plan.scored} regions scored`}
@@ -211,10 +211,11 @@ export default async function Home() {
           <div className="prose">
             <h2 id="limits">What a village can do, and what it cannot</h2>
             <p>
-              Of the {all.length} threats, a well-prepared village can fully or largely protect its
-              members from {(levels[0]?.n ?? 0) + (levels[1]?.n ?? 0)}. For {levels[2]?.n ?? 0} it
-              can only soften the harm, and for {levels[3]?.n ?? 0} it can change nothing at all. We
-              say which is which, because a plan that oversells safety is not a plan.
+              Of the {all.length} threats, a well-prepared village can{" "}
+              {levels[0]?.n ? "fully or largely" : "largely"} protect its members from{" "}
+              {(levels[0]?.n ?? 0) + (levels[1]?.n ?? 0)}. For {levels[2]?.n ?? 0} it can only
+              soften the harm, and for {levels[3]?.n ?? 0} it can change nothing at all. We say
+              which is which, because a plan that oversells safety is not a plan.
             </p>
             <p>
               <Link href="/threats">See every threat, its odds and its limits</Link>
@@ -251,8 +252,9 @@ export default async function Home() {
               <p>
                 {data.regions.length} regions in {countries} countries, scored on protection and on
                 whether ordinary people can actually settle there. The first village goes to the
-                safest place the whole founding group can lawfully reach; two backups in other
-                countries cover the ways it could fail.
+                safest place a household of US citizens can lawfully reach;{" "}
+                {countOf(plan.regions.length - 1, "backup")} in other countries cover the ways it
+                could fail.
               </p>
             </div>
             <ol className="leaders stacked">
@@ -290,9 +292,10 @@ export default async function Home() {
             <h2 id="trust">Trust that does not depend on us</h2>
             <p>
               Every agreement is a plain text whose fingerprint is sealed into a public ledger
-              anchored to Bitcoin, so anyone can prove what was signed and when. Shared money sits
-              behind several keys held by several people, with timelocked paths back to its owners.
-              You never have to take our word for it.
+              anchored to Bitcoin, so anyone can prove what was signed and when: for those records
+              you never have to take our word. Shared money, once there is any, will sit behind
+              several keys held by several people, with timelocked paths back to its owners; each
+              design is published, and you can try it yourself on a test network.
             </p>
             <p>
               <Link href="/ledger">The public ledger</Link> ·{" "}

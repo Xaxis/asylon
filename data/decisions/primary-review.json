@@ -3,7 +3,7 @@
     "id": "site-primary",
     "area": "place",
     "question": "Which region should the first village be built in, for a village meant to be as safe as practical?",
-    "recommendation": "Make Uruguay's Lavalleja hills the primary, with New Zealand's West Coast as the backup for households that qualify for residence there and the Missouri Ozarks as the fallback if Uruguay's law fails. Choose by protection first, among the regions where every founding household can lawfully live, own the land and build a village.",
+    "recommendation": "Make Uruguay's Lavalleja hills the primary, with New Zealand's West Coast as the backup for households that qualify for residence there and the Missouri Ozarks as the fallback if Uruguay's law fails. Choose by protection first, among the regions where a household of US citizens can lawfully live, own the land and build a village.",
     "verdict": "changed",
     "reviewed": "2026-12-01",
     "why": [
@@ -29,7 +29,7 @@
       "sources": ["owid2025excessdeaths", "linz2026whoneedsconsent", "linz2026ordinarilyresident", "af82026alpinefault"]
     },
     "would_change": "A count of committed founding households showing that nearly all can win New Zealand residence on their own, or New Zealand opening a residence route on proof of income, would put the West Coast first. A written refusal from Lavalleja to consider recategorising land for a co-operative's cluster of homes, a Uruguayan law limiting rural land to citizens or long-term residents before the land is bought, or founding households unwilling to leave the United States would put the Ozarks back first.",
-    "changed": "The model's choosing rule still picks the Ozarks, because it weighs practicality equal to protection, and its ranking and the regions' roles are unchanged. This review recommends Uruguay as the primary and the Ozarks as the second backup; the owner decides, through a setting on the site.",
+    "changed": "The plan had chosen the Ozarks by a rule that weighs practicality equal to protection. This review recommended Uruguay as the primary and the Ozarks as the second backup, and since 2026-12-01 the published rule chooses that way: by protection first, among the regions a household of US citizens can reach. The overall ranking, which still weighs the two equally, keeps the Ozarks first, and the location pages show both. The founder can set another choice through a setting on the site, which the location page then says.",
     "link": { "href": "/research/sites/primary-review", "label": "The primary review" }
   }
 ]

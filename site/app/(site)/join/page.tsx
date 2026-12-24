@@ -4,12 +4,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Cites } from "@/components/Cites";
 import { HowJoining, howJoiningSources } from "@/components/HowJoining";
+import { LandAsked } from "@/components/LandAsked";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { PortalLink } from "@/components/PortalLink";
 import { SourceList } from "@/components/SourceList";
+import { choice } from "@/lib/choice";
 import { readJson } from "@/lib/repo";
 import { STAGES } from "@/lib/stages";
+import { readSettings } from "@/server/settings";
 
 export const metadata: Metadata = {
   title: "Join",
@@ -30,7 +33,8 @@ const NOT = [
   "To publish where you live. The directory shows only what you choose to share, and only to other members.",
 ];
 
-export default function JoinPage() {
+export default async function JoinPage() {
+  const c = choice(await readSettings());
   const groups = readJson<{ groups: SkillGroup[] }>("data/skills.json").groups;
   const target = readJson<{
     target: { start_days: number; goal_days: number; sources: string[] };
@@ -52,7 +56,7 @@ export default function JoinPage() {
     ],
     [
       "skills",
-      "Your skills, taught to others. A village of 30 cannot afford a skill that only one person holds.",
+      `Your skills, taught to others. A village of ${c.people} cannot afford a skill that only one person holds.`,
     ],
   ];
   const path = STAGES.filter((s) => s.id !== "alumni");
@@ -89,6 +93,7 @@ export default function JoinPage() {
         <div className="wrap">
           <h2 id="cost">What it would cost your household</h2>
           <MoneyPath variant="summary" href="#money" />
+          <LandAsked c={c} />
         </div>
       </section>
 
@@ -113,10 +118,10 @@ export default function JoinPage() {
             You move yourself from interested to correspondent. After that, you apply for each stage
             once its published steps are done, and the stewards decide, with a note that you can
             read. Every decision names the written criterion it rests on, and the criteria are the
-            same for everyone: the charter, taking part, skills, the means to pay the share or an
-            agreed way to work it off, living in the village through a provisional year, and conduct
-            that bears on others&apos; safety. &ldquo;Fit&rdquo; is never a reason.{" "}
-            <a href="#how">How joining works</a>
+            same for everyone: the charter, taking part, skills, the means to pay the share, or to
+            pay part of it in building hours at a rate the co-operative will publish, living in the
+            village through a provisional year, and conduct that bears on others&apos; safety.
+            &ldquo;Fit&rdquo; is never a reason. <a href="#how">How joining works</a>
           </p>
         </div>
       </section>

@@ -41,7 +41,7 @@
           "sources": ["owid2025excessdeaths"]
         },
         {
-          "text": "The homicide rate, 11.2 per 100,000 in 2023, is about twice the US rate, though concentrated in Montevideo.",
+          "text": "The homicide rate, 10.3 per 100,000 in 2025 (preliminary; 11.2 in 2023), is nearly twice the US rate of 5.8 in 2023, though concentrated in Montevideo.",
           "sources": ["owid2026homicide", "presidencia2026homicidiosuy"]
         },
         {

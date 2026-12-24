@@ -153,7 +153,7 @@ export function rankingProblem(s: LocationSettings, regions: Context["regions"])
   );
   if (open.length) return null;
   return protection
-    ? "No region every founding household can reach is left for the rule to pick. Leave fewer regions out, lower a floor, or use the balanced rule."
+    ? "No region a household of US citizens can reach is left for the rule to pick. Leave fewer regions out, lower a floor, or use the balanced rule."
     : "No region is left for the rule to pick. Leave fewer regions out.";
 }
 

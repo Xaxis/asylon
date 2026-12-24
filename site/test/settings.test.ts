@@ -74,14 +74,14 @@ test("ranking values off the published choices or steps are refused", () => {
   assert.match(refused("location.ranking", { balance: 0.53 }), /steps of 0\.05/);
   assert.match(
     refused("location.ranking", { floors: { residency: 10, foreign_land: 10, density_legal: 10 } }),
-    /No region every founding household can reach is left for the rule to pick\. .*lower a floor/,
+    /No region a household of US citizens can reach is left for the rule to pick\. .*lower a floor/,
   );
   // The rule picks whatever region is left to it, naming fewer backups when those left lie in
   // fewer than three countries (the page then says so); with none left the ranking is refused.
   const reach = sites.regions.filter((r) => r.reaches).map((r) => r.id);
   assert.match(
     refused("location.ranking", { exclude: reach }),
-    /^No region every founding household can reach is left for the rule to pick\./,
+    /^No region a household of US citizens can reach is left for the rule to pick\./,
   );
   assert.deepEqual(accepted("location.ranking", { exclude: reach.slice(1) }), {
     exclude: reach.slice(1).sort(),

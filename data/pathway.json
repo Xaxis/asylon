@@ -6,7 +6,7 @@
     "sources": ["impo2008ley18407uy", "usc42s3604", "robinson1979coop", "fhjc2012edgewater"]
   },
   "who_decides": {
-    "text": "Until the co-operative is formed, the stewards decide, the founder among them, and no one decides their own application. Being accepted gives a place in the founding group, as a candidate or in the founding circle with a recommendation for membership when the co-operative is formed; it is not membership of the co-operative. Once the co-operative exists, the board its members elect decides who joins, and a refused applicant can appeal to the members' assembly [@impo2008ley18407uy]. Until then, a declined applicant can ask the stewards to reconsider, once, saying why, while the cooling period lasts.",
+    "text": "Until the co-operative is formed, the stewards decide: the founder and the members the founder appoints, each appointment recorded on the public ledger. No one decides their own application. Once the co-operative exists, stewards are elected as the charter says. Being accepted gives a place in the founding group, as a candidate or in the founding circle with a recommendation for membership when the co-operative is formed; it is not membership of the co-operative. Once the co-operative exists, the board its members elect decides who joins, and a refused applicant can appeal to the members' assembly [@impo2008ley18407uy]. Until then, a declined applicant can ask the stewards to reconsider, once, saying why, while the cooling period lasts.",
     "sources": ["impo2008ley18407uy"]
   },
   "never": {
@@ -128,7 +128,7 @@
       "stage": "founding",
       "next": "resident",
       "advance": "stewards",
-      "summary": "In the founding circle. Residence begins when your household moves to the village: the stewards record it, and the provisional year starts. A home of your own is allocated only after that year, as the charter says.",
+      "summary": "In the founding circle. A founding household is a member of the co-operative from the day it signs the founding act, as the charter says. Residence begins when your household moves to the village and the stewards record it; if the founding circle asks founding households to live a provisional year too, homes are allocated after it, and you keep your vote through it.",
       "quests": []
     }
   ],

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CitedText, Cites } from "@/components/Cites";
+import { LandAsked } from "@/components/LandAsked";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
 import { PortalLink } from "@/components/PortalLink";
@@ -9,13 +10,14 @@ import { SourceList } from "@/components/SourceList";
 import { choice, headline } from "@/lib/choice";
 import { citedKeys } from "@/lib/cite";
 import { longDate, usd } from "@/lib/format";
-import { householdTotal, moneyPath, scf } from "@/lib/money";
+import { householdSpan, householdTotal, moneyPath, scf } from "@/lib/money";
 import { parcelChecklist } from "@/lib/parcel";
 import { parcelCandidates } from "@/lib/parcel-candidates";
 import { roadmap } from "@/lib/roadmap";
 import { CIRCLE } from "@/lib/settings";
-import { inSentence, listText, numberWord } from "@/lib/text";
+import { capitalise, inSentence, listText, numberWord } from "@/lib/text";
 import { threats } from "@/lib/threats";
+import { villageData } from "@/lib/village";
 import { readSettings } from "@/server/settings";
 
 export const metadata: Metadata = {
@@ -48,8 +50,12 @@ export default async function SummaryPage() {
   const farms = checklist ? parcelCandidates(c, checklist.grown) : null;
   const firstAgainst = w?.against[0];
   const acres = primary.land ? Math.round(primary.land.plant.value).toLocaleString("en-US") : null;
+  const hectares = primary.land ? (primary.land.plant.value * 0.40468564).toFixed(1) : null;
+  // The Missouri rule's threshold, read from its sourced input rather than typed.
+  const moSites = villageData().inputs.septic_site_rule_min_sites_us_mo_ozarks?.value;
   const m = moneyPath();
   const total = householdTotal(m);
+  const span = householdSpan(m);
   const median = scf("scf_median_net_worth_usd");
   const phases = roadmap().phases;
   const founding = phases.find((p) => p.id === "1");
@@ -91,7 +97,7 @@ export default async function SummaryPage() {
               {headline(primary)}{" "}
               {c.how === "published" ? (
                 <>
-                  It is the safest of the {c.reachable} regions where members of any nationality can
+                  It is the safest of the {c.reachable} regions where a household of US citizens can
                   live and own land and a village is lawful, in the top five on protection under{" "}
                   {primary.topFive} of the {c.variants} ways of weighing it.
                 </>
@@ -129,16 +135,19 @@ export default async function SummaryPage() {
             {acres ? (
               <p data-plan-people={c.people}>
                 For the planned village of {c.people}, the capacity model puts the land at about{" "}
-                {acres} acres on a mostly plant diet.
+                {primary.region.country === "US"
+                  ? `${acres} acres`
+                  : `${hectares} hectares (${acres} acres)`}{" "}
+                on a mostly plant diet.
               </p>
             ) : null}
             <SettingsNotice c={c} choice={false} people />
             <p>
               {c.how === "published"
-                ? "Two backups, each named for a way the first choice could fail and each in another country, so that they do not fail for the same reasons:"
+                ? `${capitalise(numberWord(backups.length))} backups, each named for a way the first choice could fail and each in another country, so that they do not fail for the same reasons:`
                 : backups.every((b) => b.region.country !== primary.region.country)
-                  ? "Two backups, each in another country, so that they do not fail for the same national reasons:"
-                  : "Two backups:"}
+                  ? `${capitalise(numberWord(backups.length))} backups, each in another country, so that they do not fail for the same national reasons:`
+                  : `${capitalise(numberWord(backups.length))} backups:`}
             </p>
             <ul>
               {backups.map((b) => (
@@ -163,6 +172,7 @@ export default async function SummaryPage() {
             <h2 id="asks">What it asks of a household</h2>
           </div>
           <MoneyPath variant="summary" href="/join#money" />
+          <LandAsked c={c} />
         </div>
       </section>
 
@@ -204,19 +214,22 @@ export default async function SummaryPage() {
             <p>
               {total ? (
                 <>
-                  A founding household in the first homes pays in all about {usd(total[0])} to{" "}
-                  {usd(total[1])}, {times(total[0], median)} the whole net worth of the median US
-                  family.
+                  A founding household in the first homes pays about {usd(total[0])} to{" "}
+                  {usd(total[1])} on the model&apos;s central figures
+                  {span ? ` (${usd(span[0])} to ${usd(span[1])} across its ranges)` : ""}, before
+                  the costs not yet priced: {times(total[0], median)} the whole net worth of the
+                  median US family.
                   <Cites keys={RISK_SOURCES.wealth} />{" "}
                 </>
               ) : null}
               The founding fund is spent before there is land and can be lost, money can be asked
               only of members on terms a securities lawyer has approved, and no home site can be
               leased or built on until its sewage is approved: in Uruguay from the first group of
-              homes, in Missouri from the seventh home site. In Uruguay a cluster of homes on rural
-              land also needs the land rezoned. Unless the land is already marked as potentially
-              transformable, the department must declare the change of departmental interest after
-              the law&apos;s full public procedure, and it may refuse.
+              homes, in Missouri from {moSites ? numberWord(moSites) : "a set number of"} home
+              sites. In Uruguay a cluster of homes on rural land also needs the land rezoned. Unless
+              the land is already marked as potentially transformable, the department must declare
+              the change of departmental interest after the law&apos;s full public procedure, and it
+              may refuse.
               <Cites keys={RISK_SOURCES.rezoning} /> The plan answers with gates: capital waits in
               an escrow the member can reclaim until title, water, the written rules and a priced
               budget are all in hand. <Link href="/join#money">Each payment, step by step</Link>
