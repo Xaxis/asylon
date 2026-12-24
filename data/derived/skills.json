@@ -1,7 +1,7 @@
 {
   "computed_by": "scripts/build-skills.ts",
   "model": "model/src/skills.ts",
-  "built": "2026-12-11",
+  "built": "2026-12-24",
   "region": {
     "id": "uy-sierras",
     "name": "Uruguay interior hills (Lavalleja)",
@@ -1774,8 +1774,8 @@
     {
       "group": "health",
       "id": "first-aid",
-      "label": "Wilderness first aid",
-      "why": "Everyone should have it.",
+      "label": "Wilderness first responder",
+      "why": "Care for an injury or illness when help is hours away, with one always on site.",
       "level": 2,
       "basis": "plan",
       "text": "The plan's Wilderness First Responders: one for every 10 members, so that one is always on site. Every adult also learns to stop bleeding and give CPR.",

@@ -693,14 +693,15 @@
     "id": "quantum-crypto-break",
     "category": "ai",
     "name": "Quantum computers break today's public-key cryptography, including Bitcoin's",
-    "summary": "A cryptographically relevant quantum computer could forge Bitcoin signatures and decrypt recorded traffic, endangering coins whose public keys are exposed and any data not yet moved to post-quantum encryption.",
-    "mechanism": "Shor's algorithm on a large error-corrected quantum computer solves the problems behind RSA and elliptic-curve cryptography. Resource estimates fell sharply in 2025 and 2026, and AI-assisted circuit design is cutting them further. Bitcoin held in addresses with exposed public keys could be stolen; a large theft or panic could crash the price; encrypted records captured today could be read later. Harm reaches the village through its Bitcoin reserves, its encrypted communications and archives, and wider financial disruption.",
+    "summary": "A large enough quantum computer could forge the signatures that guard bitcoin and read encrypted messages recorded today, putting at risk coins whose keys have already been revealed and any data not yet moved to newer, quantum-safe encryption.",
+    "mechanism": "A large quantum computer that corrects its own errors could run Shor's algorithm, which solves the maths behind today's public-key cryptography (RSA and the elliptic curves Bitcoin's signatures use). Resource estimates fell sharply in 2025 and 2026, and AI-assisted circuit design is cutting them further. Bitcoin held in addresses with exposed public keys could be stolen; a large theft or panic could crash the price; encrypted records captured today could be read later. Harm reaches the village through its Bitcoin reserves, its encrypted communications and archives, and wider financial disruption.",
     "likelihood": {
       "p_low": 0.51,
       "p_high": 0.9,
       "horizon_years": 25,
       "annual_rate": null,
       "basis": "survey",
+      "high_basis": "expert-judgment",
       "note": "Event: a cryptographically relevant quantum computer exists by 2051. The Global Risk Institute's 2025 expert survey (26 experts, published March 2026) puts it at 28 to 49% within 10 years and 51 to 70% within 15 years. The 25-year probability is at least the 15-year value, so the low end is 0.51; the high end of 0.90 is our extrapolation beyond the survey's 15-year figure, not a survey number. Project Eleven (May 2026) argues more likely than not by 2033. Whether this harms holders depends on migration: NIST will disallow quantum-vulnerable public-key algorithms after 2035, while Bitcoin's main proposal (BIP-360) is still a Draft as of November 2026.",
       "sources": [
         "gri2026quantum",

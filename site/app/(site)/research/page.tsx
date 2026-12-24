@@ -79,7 +79,11 @@ export default function ResearchPage() {
               <p>
                 The numbers live in data files and are computed by code, not typed into pages, so a
                 correction in one place reaches everywhere. Found something wrong? That is the most
-                useful thing you can send us.
+                useful thing you can send us:{" "}
+                <a href="https://github.com/Xaxis/asylon/issues" data-report-error="">
+                  open an issue in the public repository
+                </a>
+                , with the page and the source you would cite.
               </p>
             </div>
             <div>

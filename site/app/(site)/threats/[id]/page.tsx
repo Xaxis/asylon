@@ -9,7 +9,7 @@ import { researchDocs } from "@/lib/research";
 import { slug } from "@/lib/slug";
 import { inSentence } from "@/lib/text";
 import {
-  BASIS,
+  basisText,
   categoryLabel,
   DEFENSIBILITY,
   HORIZON,
@@ -17,6 +17,7 @@ import {
   neighbours,
   rangeText,
   SEVERITY,
+  sourceRangeText,
   threats,
   trackDoc,
 } from "@/lib/threats";
@@ -60,7 +61,18 @@ export default async function ThreatPage({ params }: { params: Promise<{ id: str
             <div>
               <dt>Chance in the next 25 years</dt>
               <dd>{rangeText(t)}</dd>
-              <dd className="facts-note">{BASIS[t.likelihood.basis] ?? t.likelihood.basis}</dd>
+              <dd className="facts-note">{basisText(t)}</dd>
+              {sourceRangeText(t) ? (
+                <dd className="facts-note" data-source-range="">
+                  {sourceRangeText(t)}
+                </dd>
+              ) : null}
+              {t.likelihood.scope === "region" ? (
+                <dd className="facts-note" data-scope="region">
+                  For the candidate region most exposed to it, not everywhere: see{" "}
+                  <Link href="/location">how the chosen region compares</Link>.
+                </dd>
+              ) : null}
             </div>
             <div>
               <dt>Severity</dt>

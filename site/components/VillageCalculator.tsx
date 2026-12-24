@@ -181,10 +181,19 @@ export function VillageCalculator({
             {regions.map((r) => (
               <option key={r.id} value={r.id}>
                 {r.rank}. {r.name}
+                {r.id === defaultRegion ? " (the plan's region)" : ""}
               </option>
             ))}
           </select>
-          <p className="facts-note">{pricesNote(climate, inputs, p?.inputs_used ?? [], prices)}</p>
+          <p className="facts-note">
+            {region === defaultRegion ? (
+              <>
+                Regions are listed in the ranking&apos;s order; the plan&apos;s is the one the
+                published rule chose, <Link href="/location">as the location page explains</Link>.{" "}
+              </>
+            ) : null}
+            {pricesNote(climate, inputs, p?.inputs_used ?? [], prices)}
+          </p>
         </div>
       </div>
 

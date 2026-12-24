@@ -1923,6 +1923,36 @@ tr.is-withdrawn td:last-child {
 .tc-key .label {
   color: var(--ink-3);
 }
+/* What to know before comparing a row: its chance is one region's, or the project's judgment. */
+.tc-qual {
+  color: var(--ink-3);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+.tc-severity {
+  margin-top: var(--space-2);
+}
+.tc-severity summary {
+  cursor: pointer;
+  min-height: 24px;
+  line-height: 24px;
+  color: var(--ink-2);
+}
+.tc-severity dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.75rem;
+  margin: 0.4rem 0 0;
+}
+.tc-severity dl > div {
+  display: contents;
+}
+.tc-severity dt {
+  font-weight: 600;
+}
+.tc-severity dd {
+  margin: 0;
+}
 .tc {
   --ring: var(--bg-raised);
   background: var(--bg-raised);

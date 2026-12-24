@@ -11,6 +11,8 @@ export interface ChartThreat {
   hi: number | null;
   /** The range as words ("5% to 31%", "No credible estimate"). */
   range: string;
+  /** What to know before comparing it ("most exposed region", "our judgment"), or null. */
+  qualifier: string | null;
   severity: number;
   severityLabel: string;
   /** What a village can do: its words and its colour class (defend, soften, cannot). */
@@ -74,7 +76,10 @@ function Row({
         onFocus={() => setOn(t.id)}
         onBlur={leave}
       >
-        <span className="tc-name">{t.name}</span>
+        <span className="tc-name">
+          {t.name}
+          {t.qualifier ? <span className="tc-qual"> ({t.qualifier})</span> : null}
+        </span>
         {/* What the line and dot show, said in words: the link's name is the name plus this. */}
         <span className="sr-only">
           : {t.range} over 25 years, severity {t.severity} of 5, {t.levelLabel.toLowerCase()}

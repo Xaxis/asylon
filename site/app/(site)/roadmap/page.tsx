@@ -10,6 +10,7 @@ import { usd } from "@/lib/format";
 import { siteData } from "@/lib/location";
 import { householdTotal, moneyPath, scf } from "@/lib/money";
 import { roadmap } from "@/lib/roadmap";
+import { numberWord } from "@/lib/text";
 import { villageData } from "@/lib/village";
 import styles from "./roadmap.module.css";
 
@@ -142,7 +143,7 @@ export default function RoadmapPage() {
       <PageHead
         eyebrow="Roadmap"
         title="From one household to a village"
-        lede="Four phases. Each has a goal, a checklist and a gate it must pass before the next begins, and each is worth doing even if the next never happens."
+        lede={`${numberWord(r.phases.length).replace(/^./, (c) => c.toUpperCase())} phases. Each has a goal, a checklist and a gate it must pass before the next begins, and each is worth doing even if the next never happens.`}
         contents={[
           { id: "timeline", label: "The timeline" },
           ...r.phases.map((p) => ({ id: `phase-${p.id}`, label: `${p.label}: ${p.title}` })),
@@ -345,7 +346,9 @@ export default function RoadmapPage() {
                       <ul className="phase-list">
                         {live.map((c) => (
                           <li key={c.id}>
-                            <Link href={`/treasury/${c.id}`}>{c.name}</Link>
+                            <Link href={`/treasury/${c.id}`} title={c.name}>
+                              {c.short}
+                            </Link>
                           </li>
                         ))}
                       </ul>

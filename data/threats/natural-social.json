@@ -554,7 +554,7 @@
   {
     "id": "regional-climate-2075",
     "category": "climate",
-    "name": "Regional climate change to 2075",
+    "name": "Regional climate change by mid-century",
     "summary": "By mid-century the world is likely to pass 2 degrees C of warming, shifting rainfall, drought, fire, heat and growing seasons region by region.",
     "mechanism": "Global warming of about 2 degrees C by 2041 to 2060 under middle emissions, more under high emissions, shifts each region's climate. Northern sites gain growing season; heavy rain, heat and fire rise almost everywhere; some regions dry. A village is harmed if its water, crops, buildings and site were chosen for the climate of 2000 rather than that of 2075.",
     "likelihood": {
@@ -563,7 +563,7 @@
       "horizon_years": 34,
       "annual_rate": null,
       "basis": "model",
-      "note": "Event: 20-year mean global warming reaches 2 degrees C above 1850-1900 in the 2041 to 2060 period (by 2060, 34 years from 2026). IPCC AR6: very likely (90% or more) under SSP5-8.5, likely (66% or more) under SSP3-7.0, more likely than not (over 50%) under SSP2-4.5; unlikely under SSP1-2.6 (best estimate 1.7 degrees C). The range assumes a middle-to-high emissions path. Some regional change is certain on any path.",
+      "note": "Event: 20-year mean global warming reaches 2 degrees C above 1850-1900 in the 2041 to 2060 period (by 2060, 34 years from 2026). IPCC AR6: very likely (90% or more) under SSP5-8.5, likely (66% or more) under SSP3-7.0, more likely than not (over 50%) under SSP2-4.5; unlikely under SSP1-2.6 (best estimate 1.7 degrees C). The range assumes a middle-to-high emissions path. Some regional change is certain on any path. Warming is a steady trend, not a yearly chance, so restating this 34-year figure over 25 years at a constant yearly rate, as the threat chart does, is only a rough guide; the source's own horizon is 2060. The village is still designed for the climate of 2075, which is what the site ranking scores.",
       "sources": [
         "ipcc2021ar6spm"
       ]

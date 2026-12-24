@@ -1,6 +1,7 @@
 import "server-only";
 import { over25 } from "@asylon/model";
 import { list, readJson } from "./repo";
+import { inSentence } from "./text";
 
 export { over25 };
 
@@ -17,6 +18,8 @@ export interface Threat {
     scope?: "world" | "region";
     annual_rate?: number | null;
     basis: string;
+    /** The high end's basis, where it differs from the low end's (data/SCHEMA.md). */
+    high_basis?: string;
     note: string;
     sources: string[];
   };
@@ -82,7 +85,8 @@ export const BASIS: Record<string, string> = {
   register: "Government risk register",
   "historical-rate": "Historical rate",
   model: "Published model",
-  "expert-judgment": "Expert judgment",
+  // No published forecast exists, so the range is the project's own, from the evidence it cites.
+  "expert-judgment": "Our judgment, from the evidence cited",
   none: "No credible estimate",
 };
 
@@ -134,6 +138,40 @@ export function pct(p: number | null): string {
   if (p >= 0.01) return `${(p * 100).toFixed(1).replace(/\.0$/, "")}%`;
   if (p >= 0.001) return `${(p * 100).toFixed(2).replace(/0$/, "")}%`;
   return `1 in ${Math.round(1 / p).toLocaleString("en-US")}`;
+}
+
+/**
+ * What a reader must know before comparing a threat's chance with another's, in a few words; or
+ * null. A chance for the most exposed candidate region is not the chance everywhere, and a range
+ * that is the project's own judgment is not a published estimate.
+ */
+export function qualifier(t: Threat): string | null {
+  if (t.likelihood.scope === "region") return "most exposed region";
+  if (t.likelihood.basis === "expert-judgment") return "our judgment";
+  return null;
+}
+
+/** Where the range comes from, in words: its basis, and the high end's where that differs. */
+export function basisText(t: Threat): string {
+  const low = BASIS[t.likelihood.basis] ?? t.likelihood.basis;
+  const high = t.likelihood.high_basis;
+  if (!high) return low;
+  return `${low}; the high end is ${high === "expert-judgment" ? "our judgment" : inSentence(BASIS[high] ?? high)}`;
+}
+
+/** The range as its source gives it, when that is over another period than 25 years; or null. */
+export function sourceRangeText(t: Threat): string | null {
+  const { p_low, p_high, horizon_years } = t.likelihood;
+  if (horizon_years === 25 || (p_low === null && p_high === null)) return null;
+  const range =
+    p_low === null
+      ? `up to ${pct(p_high)}`
+      : p_high === null
+        ? `at least ${pct(p_low)}`
+        : p_low === p_high
+          ? pct(p_low)
+          : `${pct(p_low)} to ${pct(p_high)}`;
+  return `The source gives ${range} over ${horizon_years} years; restated over 25 assuming a constant yearly rate.`;
 }
 
 export function rangeText(t: Threat): string {

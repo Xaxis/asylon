@@ -42,7 +42,8 @@ Key format: first author or organization, year, one or two words, lowercase, no 
 
 ## Threats: `data/threats/<track>.json`
 
-An array of threat entries. Merged by `scripts/merge-threats.ts` into `data/threats.json`.
+An array of threat entries. The site reads every track's file (`site/lib/threats.ts`) and serves
+them together as `/data/threats.json`.
 
 ```json
 {
@@ -88,7 +89,14 @@ Scales:
   `note`. Give the original source figures too.
 - **likelihood.scope** (optional): `"region"` when the probability is already for the most exposed
   candidate region (a named fault, a fire-prone region's seasons) rather than for the event
-  anywhere in the world, which is the default. The site ranking can weigh the two differently.
+  anywhere in the world, which is the default. The site ranking can weigh the two differently, and
+  the threat pages mark such a chance "most exposed region".
+- **likelihood.high_basis** (optional): the basis of the high end when it differs from the low
+  end's, as when a survey sets the low end and the project extrapolates the high one. The threat's
+  page says so beside the basis.
+- **likelihood.basis** `expert-judgment`: no published estimate exists, so the range is the
+  project's own judgment from the evidence it cites. The site says so ("our judgment"); a range
+  that is someone else's published judgment is `survey` or `forecast` instead.
 - **horizon**: near is 0 to 10 years, mid is 10 to 25, long is 25 to 50.
 - **severity** (harm to people if it happens, at its typical serious scale):
   1 local or brief disruption; 2 regional disruption for weeks to months; 3 national-scale
@@ -991,6 +999,9 @@ Every money arrangement, one object each, read by /treasury, /treasury/<id>, the
   `agreements/<id>/` holding at least one `v<n>.md`. /treasury/<id> links it to `/charter/<id>`.
   The documents are drafts until a lawyer where the land lies has reviewed them and the cooperative
   adopts them; an arrangement no agreement governs yet has none.
+- `short`: the arrangement's name in plain words, at most 60 characters, for lists a household
+  reads (the roadmap's phases); `name` stays the technical title. `check:data` refuses one that is
+  missing, longer, or uses a term such as `multisig`, `timelock` or `Merkle`.
 - `plain`: one sentence a household can read before anything technical, shown first on
   /treasury/<id>. It says who can move the money and when, in words. `check:data` refuses a
   contract without one, or one that uses `P2WSH`, `SIGHASH`, `miniscript`, `descriptor`, `wsh(` or

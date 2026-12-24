@@ -3,13 +3,14 @@ import type { InputMap, Plan, SiteClimate } from "@asylon/model";
 import { siteData } from "./location";
 import { currencyOf, type LocalPrices } from "./regional";
 import { readJson } from "./repo";
+import { sources } from "./sources";
 
 interface PlanFile {
   built: string;
   region: { id: string; name: string; rank: number };
   plans: Plan[];
   climates: SiteClimate[];
-  inputs: ({ id: string; kind?: string; area?: string } & InputMap[string])[];
+  inputs: ({ id: string; kind?: string; area?: string; sources?: string[] } & InputMap[string])[];
 }
 
 /** The capacity model's output (scripts/build-plan.ts): plans, every region's climate, the inputs. */
@@ -29,7 +30,14 @@ export function villageData() {
   const regions = siteData()
     .regions.filter((r) => climates[r.id])
     .map((r) => ({ id: r.id, name: r.name, rank: r.rank }));
+  // When the prices were read: the months the price inputs' sources were opened, first and last.
+  const read = file.inputs
+    .filter((i) => i.kind === "price")
+    .flatMap((i) => i.sources ?? [])
+    .map((k) => sources().get(k)?.accessed?.slice(0, 7))
+    .filter((m): m is string => !!m);
   return {
+    pricesRead: read,
     built: file.built,
     region: file.region,
     plans: file.plans,

@@ -157,7 +157,11 @@
           "label": "Public health and infection control",
           "why": "Quarantine, hygiene, outbreak response, and reporting unusual illness to the health authorities."
         },
-        { "id": "first-aid", "label": "Wilderness first aid", "why": "Everyone should have it." }
+        {
+          "id": "first-aid",
+          "label": "Wilderness first responder",
+          "why": "Care for an injury or illness when help is hours away, with one always on site."
+        }
       ]
     },
     {

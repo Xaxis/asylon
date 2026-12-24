@@ -64,11 +64,11 @@ export default function SkillsPage() {
         title="Who the village needs"
         lede={
           <>
-            Learn wilderness first aid first: everyone should have it, and the plan needs trained
-            first responders from {phase(firstAid?.phase ?? "")?.label ?? "the start"}. Then choose
-            a skill the village needs early and few people have, and start it now. That is the heart
-            of <Link href="/roadmap/phase-0">Phase 0</Link>: each household learns one skill the
-            village lacks and teaches it to someone.
+            Learn to stop bleeding and give CPR first: the plan asks it of every adult, and it needs
+            trained first responders from {phase(firstAid?.phase ?? "")?.label ?? "the start"}. Then
+            choose a skill the village needs early and few people have, and start it now. That is
+            the heart of <Link href="/roadmap/phase-0">Phase 0</Link>: each household learns one
+            skill the village lacks and teaches it to someone.
           </>
         }
       >

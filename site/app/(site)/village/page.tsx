@@ -7,8 +7,10 @@ import { VillageCalculator } from "@/components/VillageCalculator";
 import { choice } from "@/lib/choice";
 import { borrowedNote, choicesNote } from "@/lib/decision-country";
 import { decisionsFor, VERDICTS } from "@/lib/decisions";
+import { monthSpan } from "@/lib/format";
 import { countryName } from "@/lib/proposals";
 import { grounds } from "@/lib/terrain";
+import { numberWord } from "@/lib/text";
 import { INPUT_LABELS, villageData } from "@/lib/village";
 import { readSettings } from "@/server/settings";
 
@@ -20,6 +22,8 @@ export const metadata: Metadata = {
 
 export default async function VillagePage() {
   const v = villageData();
+  const sizes = v.plans.map((p) => p.people);
+  const [firstSize, villageSize] = [Math.min(...sizes), Math.max(...sizes)];
   const ch = choice(await readSettings());
   const primary = ch.regions[0];
   // The calculator opens on the chosen region (check-data: every scored region has a climate and
@@ -135,10 +139,10 @@ export default async function VillagePage() {
           <div className="prose">
             <h2>What it is not</h2>
             <p>
-              Not a quote. Prices were read in November 2026, building costs come mostly from United
-              States surveys, and a real parcel adds paths, margins and streamside buffers to the
-              land shown. The plan built on the <Link href="/roadmap">roadmap</Link> starts with ten
-              people, not a hundred.
+              Not a quote. Prices were read {monthSpan(v.pricesRead)}, building costs come mostly
+              from United States surveys, and a real parcel adds paths, margins and streamside
+              buffers to the land shown. The plan built on the <Link href="/roadmap">roadmap</Link>{" "}
+              starts with {numberWord(firstSize)} people, not the full {numberWord(villageSize)}.
             </p>
           </div>
         </div>

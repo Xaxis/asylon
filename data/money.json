@@ -62,7 +62,7 @@
       "id": "escrow",
       "phase": "1",
       "title": "Pledge your share of the land into escrow",
-      "what": "Once the charter is adopted, with the buy-in, the trial period and the buyout formula written into it, each founding household pledges its share of the land price into an escrow of its own. It is the price of your membership, paid in advance, and it waits there until every check on the land has passed.",
+      "what": "Once the charter is adopted, with the buy-in, the provisional year and the buyout formula written into it, each founding household pledges its share of the land price into an escrow of its own. It is the price of your membership, paid in advance, and it waits there until every check on the land has passed.",
       "pays": "once",
       "size": ["land"],
       "risk_at": "founding_fund",

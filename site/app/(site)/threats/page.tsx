@@ -10,6 +10,7 @@ import {
   categoryLabel,
   DEFENSIBILITY,
   over25,
+  qualifier,
   rangeText,
   SEVERITY,
   threats,
@@ -49,6 +50,7 @@ export default function ThreatsPage() {
           lo: over25(t.likelihood.p_low, t.likelihood.horizon_years),
           hi: over25(t.likelihood.p_high, t.likelihood.horizon_years),
           range: rangeText(t),
+          qualifier: qualifier(t),
           severity: t.severity,
           severityLabel: SEVERITY[t.severity] ?? "",
           level: t.defensibility.level,
@@ -91,12 +93,26 @@ export default function ThreatsPage() {
                 years, with a dot at its middle; each gridline is ten times the last. The colour is
                 what a village can do about it. {noEstimate} threats have no estimate anyone can
                 defend: they are listed and marked, not placed, because unknown is not the same as
-                unlikely.
+                unlikely. A threat marked <em>most exposed region</em> shows its chance in the
+                candidate region most exposed to it, not everywhere: where the village sits changes
+                it most. One marked <em>our judgment</em> rests on no published estimate; the range
+                is ours, from the evidence its page cites.
               </p>
               <div className="tc-key">
                 <span className="label">What a village can do</span>
                 <LevelLegend levels={levels} />
               </div>
+              <details className="tc-severity" data-severity-key="">
+                <summary>What each severity means</summary>
+                <dl>
+                  {Object.entries(SEVERITY).map(([n, words]) => (
+                    <div key={n}>
+                      <dt>{n}</dt>
+                      <dd>{words}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
             </figcaption>
             <ThreatChart groups={groups} />
           </figure>
@@ -146,6 +162,9 @@ export default function ThreatsPage() {
                         <tr key={t.id}>
                           <th scope="row">
                             <Link href={`/threats/${t.id}`}>{t.name}</Link>
+                            {qualifier(t) ? (
+                              <span className="tc-qual"> ({qualifier(t)})</span>
+                            ) : null}
                           </th>
                           <td className="num" data-label="Chance in 25 years">
                             {rangeText(t)}

@@ -15,3 +15,21 @@ export const longDate = (iso: string) =>
     year: "numeric",
     timeZone: "UTC",
   });
+
+const month = (ym: string) =>
+  new Date(`${ym}-15T12:00:00Z`).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+/** ISO months (YYYY-MM) as "in November 2026" or "between November and December 2026". */
+export function monthSpan(months: readonly string[]): string {
+  const sorted = [...months].sort();
+  const [from, to] = [sorted[0], sorted[sorted.length - 1]];
+  if (!from || !to) return "on the dates their sources give";
+  if (from === to) return `in ${month(from)}`;
+  const [a, b] = [month(from), month(to)];
+  return from.slice(0, 4) === to.slice(0, 4)
+    ? `between ${a.split(" ")[0]} and ${b}`
+    : `between ${a} and ${b}`;
+}

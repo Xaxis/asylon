@@ -123,13 +123,13 @@ export function pricesNote(
   const { borrowed, unpriced } = standingIn(c, inputs);
   const parts = [
     borrowed.length
-      ? `with United States values for the ${listText(borrowed)} until they are measured there`
+      ? `with United States values for the ${listText(borrowed)} until they are measured for this region`
       : "",
     unpriced.length ? `no figure yet for the ${listText(unpriced)}, whose costs are left out` : "",
   ].filter(Boolean);
   const first = parts.length
     ? `At United States prices, ${borrowed.length ? "" : "with "}${parts.join(", and ")}.`
-    : `At United States prices, with the ${listText(words(regionalInputsFor(c)))} measured there.`;
+    : `At United States prices, with the ${listText(words(regionalInputsFor(c)))} measured for this region.`;
   const there = pricedThere(c, used, prices);
   return there.length
     ? `${first} Some ${listText(there)} costs are priced in ${countryOf(c)}.`

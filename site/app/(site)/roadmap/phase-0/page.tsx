@@ -20,6 +20,7 @@ import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
 import { citedKeys } from "@/lib/cite";
 import { trails } from "@/lib/crumbs";
+import { monthSpan } from "@/lib/format";
 import { SITE } from "@/lib/site";
 import { sources } from "@/lib/sources";
 import { inputSources, phase0, phase0Href, phase0Inputs } from "@/server/phase0";
@@ -201,6 +202,11 @@ export default function Phase0Page() {
     ]),
     ...data.household.flatMap((g) => g.text.flatMap(citedKeys)),
   ];
+  // When the prices were read: the months their sources were opened, first and last.
+  const pricesRead = shown.items
+    .flatMap((i) => i.lines.flatMap((l) => l.inputs.flatMap(inputSources)))
+    .map((k) => sources().get(k)?.accessed?.slice(0, 7))
+    .filter((m): m is string => !!m);
 
   return (
     <>
@@ -263,9 +269,9 @@ export default function Phase0Page() {
                 </dl>
                 <p className="p0-note">
                   Each figure is at a typical price; below it, every item bought at the cheapest
-                  price quoted for it, then at the dearest. Prices are US, as quoted in late 2026.
-                  Left out of the totals: {shown.unpriced.length} things no honest price fits,{" "}
-                  <a href="#p0-unpriced">listed below</a>
+                  price quoted for it, then at the dearest. Prices are US, as quoted{" "}
+                  {monthSpan(pricesRead)}. Left out of the totals: {shown.unpriced.length} things no
+                  honest price fits, <a href="#p0-unpriced">listed below</a>
                   {optional.length ? (
                     <>
                       , and {optional.map((i) => i.optional?.toLowerCase()).join(", ")},{" "}

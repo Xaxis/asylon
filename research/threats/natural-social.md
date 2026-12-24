@@ -78,7 +78,7 @@ Severity, defensibility ("Defend") and location sensitivity ("Location") use the
 | 6 | Floods, landslides and fjord waves | 93 to 99% somewhere in the region (25 y) | 2 | 2 | 3 | flood_landslide |
 | 7 | Wildfire | 72 to 93% for a severe regional season (25 y) | 2 | 2 | 3 | wildfire |
 | 8 | Extreme heat on the 2021 scale | 2.5 to 93% in the Pacific Northwest (25 y) | 2 | 2 | 2 | climate_2075 |
-| 9 | Regional climate change to 2075 | 50 to 90% that 2 °C is reached in 2041 to 2060 | 3 | 2 | 3 | climate_2075, water, growing |
+| 9 | Regional climate change by mid-century | 50 to 90% that 2 °C is reached in 2041 to 2060 | 3 | 2 | 3 | climate_2075, water, growing |
 | 10 | AMOC collapse | no credible probability | 3 | 1 | 3 | climate_2075, growing |
 | 11 | Multiple breadbasket failure | at least 12% for a severe shock (25 y) | 3 | 2 | 2 | growing, water |
 | 12 | Supply chain and chokepoint shock | 82 to 99% (25 y) | 2 | 2 | 1 | resupply, island |
@@ -501,7 +501,7 @@ indoors. Places that never needed cooling are the least ready.
 
 **Criteria:** `climate_2075`, `water`.
 
-## 9. Regional climate change to 2075
+## 9. Regional climate change by mid-century
 
 **Global frame.** Warming above 1850-1900 from IPCC AR6: best estimate, with the very likely range
 in brackets [@ipcc2021ar6spm].

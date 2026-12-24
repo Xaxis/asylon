@@ -178,6 +178,8 @@ for (const file of walk(join(ROOT, "data/threats"), ".json")) {
       fail(where, "p_low above p_high");
     if (!(typeof l.horizon_years === "number" && l.horizon_years > 0)) fail(where, "horizon_years");
     if (!BASIS.has(l.basis)) fail(where, `basis ${l.basis}`);
+    if ("high_basis" in l && (!BASIS.has(l.high_basis) || l.high_basis === l.basis))
+      fail(where, `high_basis ${l.high_basis} is not a basis other than the low end's`);
     if (!text(l.note)) fail(where, "likelihood has no note");
     if (!["near", "mid", "long"].includes(t.horizon)) fail(where, `horizon ${t.horizon}`);
     if (![1, 2, 3, 4, 5].includes(t.severity)) fail(where, `severity ${t.severity}`);
@@ -668,6 +670,15 @@ for (const c of contractList) {
   if (!text(c.plain)) fail(where, "no plain-language lead");
   else if (/P2WSH|SIGHASH|miniscript|descriptor|\bwsh\(|\btr\(/i.test(String(c.plain)))
     fail(where, "the plain lead uses a technical term");
+  // The short name is what a list of arrangements shows a household: plain, and short.
+  if (!text(c.short)) fail(where, "no short plain name");
+  else if (
+    String(c.short).length > 60 ||
+    /multisig|timelock|P2WSH|miniscript|descriptor|Ricardian|Merkle|assurance contract/i.test(
+      String(c.short),
+    )
+  )
+    fail(where, "the short name is long or uses a technical term");
   if ("agreement" in c && !registerText(c.agreement))
     fail(where, `agreement ${String(c.agreement)} has no agreements/<id>/v<n>.md`);
   if ("refresh" in c) checkRefresh(where, c);

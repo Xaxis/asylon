@@ -59,6 +59,14 @@ const SUMMARY: Record<string, string> = {
     "How the village would be held in Uruguay, now the first choice, and in New Zealand and New South Wales: which legal entities fit (in Uruguay an agrarian co-operative and a housing co-operative of users, in New Zealand a co-operative company), who may own rural land, how many homes planning allows, what Bitcoin agreements mean there, and what it costs.",
   "village-sanitation":
     "The village's sewage and household waste, off the grid and run by its members: the options weighed, the Uruguayan law that decides between them, the design chosen, what it costs and what the village does when it fails.",
+  village:
+    "The village's design system by system, for 10 to 100 people: how each is sized from people and climate, what was chosen and why, what fails first, and what changes as the village grows.",
+  "sites/primary-review":
+    "Which region should be the first village's home, looked at hard: the rule that picks the primary, the alternatives tried one change at a time, and why the Lavalleja hills in Uruguay now lead.",
+  "sites/uruguay-parcel":
+    "Every farm for sale in the Lavalleja search areas, measured from public data and set against the plan's parcel thresholds, with one farm to visit first and a runner up.",
+  "sites/uruguay-readiness":
+    "What it took to cost the plan in Uruguay rather than with United States stand-ins: what was found to replace each regional input, what was not, and the sewage and water rules a cluster of homes meets there.",
   precedents:
     "Earlier attempts at small self-reliant communities, from religious colonies to modern ecovillages, and what separated the ones that lasted from the ones that did not.",
 };
