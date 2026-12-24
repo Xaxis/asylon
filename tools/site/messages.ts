@@ -334,8 +334,12 @@ try {
   await until(() => mailsTo(ada.email, TO_MEMBER).length === 1, "Ada is emailed");
   const adaMail = mailsTo(ada.email, TO_MEMBER)[0] ?? "";
   check(
-    adaMail.includes(`${ORIGIN}/members/messages`) && !SECRET.some((s) => adaMail.includes(s)),
-    "Ada's email links to Messages and does not say what the stewards wrote",
+    adaMail.includes(`${ORIGIN}/members/messages`) &&
+      !SECRET.some((s) => adaMail.includes(s)) &&
+      adaMail.includes("The stewards have written to you") &&
+      !/\bA steward\b/.test(adaMail) &&
+      !adaMail.includes(stewardName),
+    "Ada's email links to Messages, says the stewards wrote, and neither what nor which steward",
   );
   const audit = await one<{ detail: Record<string, unknown> }>(
     "select detail from asylon.audit_log where action = 'message.sent' order by at desc limit 1",

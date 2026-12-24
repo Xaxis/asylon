@@ -248,7 +248,7 @@ export async function emailMember(member: Member, messageId: number): Promise<vo
       mailOf(
         member.email,
         "The stewards wrote to you",
-        "A steward has written to you in the Asylon portal.",
+        "The stewards have written to you in the Asylon portal.",
         "/members/messages",
         `message-${messageId}`,
       ),
