@@ -784,6 +784,16 @@ if (order.some((i) => i < 0) || order.some((i, k) => k > 0 && i < (order[k - 1] 
   fail("data/money.json", `steps must include, in this order: ${ORDER.join(", ")}`);
 for (const t of money?.terms ?? [])
   if (!text(t.term) || !text(t.means)) fail("data/money.json terms", "a term needs its meaning");
+// A contract the money path names is first used in the phase of the first step that names it, so
+// its treasury page and the money path give the same phase.
+for (const c of contractList) {
+  const first = (money?.steps ?? []).find((s) => s.contract === c.id);
+  if (first && String(c.phase) !== String(first.phase))
+    fail(
+      `data/contracts.json ${String(c.id)}`,
+      `phase ${String(c.phase)}, but the money path first uses it in phase ${String(first.phase)} (${String(first.id)})`,
+    );
+}
 
 // Parcel checks -----------------------------------------------------------------------------------
 // data/parcel.json: one check for every threshold the model computes, each with why, how and

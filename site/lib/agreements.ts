@@ -113,9 +113,13 @@ export interface Entity {
 }
 export const entities = () => readJson<Entity[]>("data/entities.json");
 
-export const PHASES: Record<number, { label: string; short: string }> = {
-  0: { label: "Phase 0: before there is land", short: "Phase 0" },
-  1: { label: "Phase 1: founding and the land", short: "Phase 1" },
-  2: { label: "Phase 2: a settled village", short: "Phase 2" },
-  3: { label: "Phase 3: a mature village", short: "Phase 3" },
-};
+/** Each phase as the roadmap names it (data/roadmap.json), so the treasury and the roadmap agree. */
+export const PHASES: Record<number, { label: string; short: string }> = Object.fromEntries(
+  readJson<{ phases: { id: string; title: string }[] }>("data/roadmap.json").phases.map((p) => [
+    Number(p.id),
+    {
+      label: `Phase ${p.id}: ${p.title.charAt(0).toLowerCase()}${p.title.slice(1)}`,
+      short: `Phase ${p.id}`,
+    },
+  ]),
+);

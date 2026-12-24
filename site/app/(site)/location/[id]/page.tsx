@@ -1,3 +1,4 @@
+import { REACH_FLOORS, type ReachFloors } from "@asylon/model";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,7 +12,8 @@ import { citedKeys } from "@/lib/cite";
 import { trails } from "@/lib/crumbs";
 import { evidence, regionResearch } from "@/lib/evidence";
 import { GROUPS, locatorView, siteData } from "@/lib/location";
-import { ordinal } from "@/lib/text";
+import { FLOOR_WORDS } from "@/lib/settings";
+import { listText, ordinal } from "@/lib/text";
 import { readSettings } from "@/server/settings";
 
 export const dynamicParams = false;
@@ -64,6 +66,17 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
     ...Object.values(ev).flatMap((e) => [...(e?.sources ?? []), ...citedKeys(e?.text ?? "")]),
     ...[...r.strengths, ...r.weaknesses].flatMap(citedKeys),
   ];
+  // The legal floors the region falls short of, said with its score and the floor, for the line that
+  // says why the published rule does not choose it.
+  const short = (Object.keys(REACH_FLOORS) as (keyof ReachFloors)[]).flatMap((k) => {
+    const v = r.scores[k];
+    if (v !== null && v !== undefined && v >= REACH_FLOORS[k]) return [];
+    return [
+      v === null || v === undefined
+        ? `${FLOOR_WORDS[k]} (not yet scored)`
+        : `${FLOOR_WORDS[k]} (${v}, where ${REACH_FLOORS[k]} is needed)`,
+    ];
+  });
   const axis = (a: "resilience" | "feasibility") =>
     data.criteria.filter((c) => c.axis === a).sort((x, y) => y.weight - x.weight);
 
@@ -99,7 +112,10 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
                 <dd>
                   {r.rank} of {data.regions.length}
                 </dd>
-                <dd className="facts-note">Protection and practicality weighed equally</dd>
+                <dd className="facts-note">
+                  Protection and practicality together, where a low score on either pulls it down.
+                  Not the order the choice goes by
+                </dd>
               </div>
               <div>
                 <dt>Overall</dt>
@@ -112,7 +128,7 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
                 <dd className="facts-note" data-protection-rank={r.protection_rank ?? ""}>
                   {r.reaches && r.protection_rank
                     ? `From the threat model: ${ordinal(r.protection_rank)} of the ${reachable} regions a household of US citizens can reach, the ones the published rule chooses among`
-                    : "From the threat model. Not among the regions a household of US citizens can reach, so the published rule does not choose it"}
+                    : `From the threat model. Not among the regions a household of US citizens can reach: it falls short on ${listText(short)}, so the published rule does not choose it${role === "backup" ? ". The research names it a backup for the ways the primary could fail" : ""}`}
                 </dd>
               </div>
               <div>

@@ -1,6 +1,7 @@
 import "server-only";
 import type { SiteRegion } from "./location";
 import { list, readJson } from "./repo";
+import { ordinal } from "./text";
 
 // biome-ignore lint/suspicious/noExplicitAny: research JSON, its shape checked by scripts/check-data.ts
 type Any = Record<string, any>;
@@ -46,6 +47,16 @@ const valued = (x: Any | null | undefined, label: string, digits = 2): Evidence 
         computed: false,
       }
     : null;
+// A country's index, said in a sentence from its own fields. The data file's note is how the value
+// was read, for whoever checks it; the page shows what the value says.
+const indexed = (x: Any | null | undefined, text: (x: Any) => string): Evidence | null =>
+  x && typeof x.value === "number"
+    ? { text: text(x), sources: x.sources ?? [], computed: false }
+    : null;
+const ranked = (r: Any | undefined) =>
+  r && typeof r.rank === "number" && typeof r.of === "number"
+    ? `, ${ordinal(r.rank)} of ${fmt(r.of)} countries`
+    : "";
 const computed = (text: string): Evidence => ({ text, sources: [], computed: true });
 // The price the model scores: the research's central value, else the middle of its low and high.
 const landPrice = (lc: Any | undefined, usd: unknown): Evidence =>
@@ -136,10 +147,10 @@ export function evidence(r: SiteRegion & { context: Any }): Record<string, Evide
       ),
       note(site.climate_2075),
     ),
-    nuclear_winter_food: valued(
+    nuclear_winter_food: indexed(
       country.nuclear_winter_food,
-      "Change in food calories per person, severe case (%)",
-      1,
+      (x) =>
+        `In the second year after a large nuclear war that lofts 150 Tg of soot (a teragram is a million tonnes), the country's calorie production from its staple crops and fish changes by ${fmt(x.value, 1)}%${typeof x.value_47tg === "number" ? `, and by ${fmt(x.value_47tg, 1)}% after a smaller war lofting 47 Tg` : ""}.`,
     ),
     water: both(
       computed(
@@ -160,10 +171,15 @@ export function evidence(r: SiteRegion & { context: Any }): Record<string, Evide
           `${fmt(climate.solar_kwh_m2_day, 1)} kWh per m2 per day on average; ${fmt(climate.solar_worst_month_kwh_m2_day, 1)} in the darkest month.`,
         )
       : null,
-    rule_of_law: valued(country.wjp_rule_of_law, "WJP Rule of Law Index"),
-    political_stability: valued(
+    rule_of_law: indexed(
+      country.wjp_rule_of_law,
+      (x) =>
+        `World Justice Project Rule of Law Index${x.year ? `, ${x.year}` : ""}: ${fmt(x.value, 2)} out of 1${ranked(x)}.${x.edition_2026 ? ` The 2026 edition gives ${fmt(x.edition_2026.value, 2)}${ranked(x.edition_2026)}.` : ""}`,
+    ),
+    political_stability: indexed(
       country.wgi_political_stability,
-      "World Bank political stability estimate",
+      (x) =>
+        `World Bank estimate of political stability and absence of violence${x.year ? `, ${x.year}` : ""}: ${fmt(x.value, 2)}, on a scale of about -2.5 to 2.5${typeof x.score_0_100 === "number" ? ` (${fmt(x.score_0_100, 1)} out of 100)` : ""}.`,
     ),
     privacy: note(site.privacy_local) ?? note(country.privacy),
     residency: note(country.residency),
@@ -173,7 +189,11 @@ export function evidence(r: SiteRegion & { context: Any }): Record<string, Evide
     density_legal: note(site.density_legal),
     water_rights: note(site.water_rights),
     hydro_permit: note(site.hydro_permit),
-    property_rights: valued(country.property_rights, "International Property Rights Index"),
+    property_rights: indexed(
+      country.property_rights,
+      (x) =>
+        `International Property Rights Index${x.year ? `, ${x.year}` : ""}: ${fmt(x.value, 1)} out of 10${ranked(x)}.`,
+    ),
     tax: note(site.tax),
     community: note(site.community),
     healthcare: both(note(site.healthcare) ?? computed(""), note(site.hospital)),

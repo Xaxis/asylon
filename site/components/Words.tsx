@@ -56,9 +56,57 @@ const WORDS = {
     "change address",
     "An address of the same contract that takes back whatever a spend does not pay out.",
   ],
+  multisig: [
+    "multisig",
+    "A wallet whose coins move only with signatures from several keys, such as any 3 of 5.",
+  ],
+  Ricardian: [
+    "Ricardian",
+    "An agreement written to be read by people and by software alike, with its fingerprint recorded, so the exact text that was signed can always be shown.",
+  ],
+  "watch-only": [
+    "watch-only",
+    "Holding only a contract's public keys: enough to see its coins and check its spends, never to move them.",
+  ],
+  xpub: [
+    "xpub",
+    "An extended public key: one line from which every address of a wallet follows. Whoever holds it can see the wallet's payments, but cannot spend.",
+  ],
+  txid: [
+    "txid",
+    "A transaction's id: the fingerprint by which anyone can look a payment up on the chain.",
+  ],
+  Lightning: [
+    "Lightning",
+    "A network of payment channels built on Bitcoin, for fast and small payments that settle on the chain later.",
+  ],
+  watchtower: [
+    "watchtower",
+    "A service that watches the chain for a Lightning channel while its owner is offline, and acts if the other side tries to cheat.",
+  ],
 } as const;
 
 export type Word = keyof typeof WORDS;
+
+const PATTERN: Partial<Record<Word, RegExp>> = {
+  "SegWit and Taproot": /\b(SegWit|Taproot)\b/i,
+  "test network": /\b(test network|testnet|signet|regtest)\b/i,
+  "Merkle tree": /\bMerkle\b/i,
+};
+
+/**
+ * The words among `among` that a text uses, in the order it first uses them: for a page whose
+ * text comes from data, so its fold names only what that page says.
+ */
+export function wordsIn(text: string, among: Word[]): Word[] {
+  const at = (w: Word) =>
+    text.search(PATTERN[w] ?? new RegExp(`\\b${w.replace(/[-]/g, "\\-")}(s|ed)?\\b`, "i"));
+  return among
+    .map((w) => [w, at(w)] as const)
+    .filter(([, i]) => i >= 0)
+    .sort((a, b) => a[1] - b[1])
+    .map(([w]) => w);
+}
 
 export function Words({ words }: { words: Word[] }) {
   return (

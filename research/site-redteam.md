@@ -30,7 +30,7 @@ or retiree visa since 2024 and skilled visas only under 45 [@homeaffairs2026biip
 [@homeaffairs2026v189], against New Zealand's skilled routes to 55 [@inz2026skilledmigrant]. The
 site rule now picks Uruguay's Lavalleja hills and the West Coast. Within the New England region the
 only lawful route to a village on one lot is the rural land sharing schedule of the Primary
-Production SEPP, which there applies in Tenterfield Shire alone [@nswlegis2025sepppp]
+Production SEPP, which there applies in Tenterfield and Inverell shires only [@nswlegis2025sepppp]
 [@nswlegis2026seppcurrent].
 
 **2026-12-01, the primary.** With the method fixed, the rule put the Missouri Ozarks first, 26th of
@@ -48,7 +48,9 @@ section tests that choice the same way, assuming it is wrong. The sections after
 
 ## The 2026-12 primary: Uruguay, Lavalleja hills
 
-Tested 2026-12-03. The protection rule (`chooseSites` in `model/src/choose.ts`) keeps the regions
+Tested 2026-12-03. Its figures, like the older review's, are the ranking as it stood that day: region
+data corrected since, Uruguay's water score among them, has moved some of them, and the current
+figures are on the [Location](/location) page. The protection rule (`chooseSites` in `model/src/choose.ts`) keeps the regions
 whose residency and land access scores reach 6 and whose "a village is legal here" score reaches 4
 (`REACH_FLOORS`), ranks them on resilience under seven weightings (as published, severity step 3,
 severity step 30, unknown odds at 1% and at 5%, local hazards as severity 4, equal weights) and
@@ -300,8 +302,8 @@ up. Neither meets the first need yet: no listing proves a well or a stream's dry
 
 ### Robustness under reruns
 
-Saved as `rerun-uy.mjs` in the repository root and run with `node rerun-uy.mjs` (Node strips the
-model's TypeScript types itself):
+The red team saved this as `rerun-uy.mjs` in the repository root, not committed, and ran it with
+`node rerun-uy.mjs` (Node strips the model's TypeScript types itself):
 
 ```js
 import { readdirSync, readFileSync } from "node:fs";

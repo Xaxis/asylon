@@ -49,12 +49,11 @@ septic system, the homes take that much ground each: in Missouri 0.92 acre once 
 or more home sites, and 2 to 3 acres on thinner soil [@mocsr2026housingdev], so the model counts
 the home sites at that size there and lists the ground as unpriced where no such rule has been
 read. Paths, yards, wild margins and streamside buffers come on top, and a real parcel will be
-larger. Buying it means a boundary survey, priced for the 40 to 80 acres a
+larger. Buying it means a boundary survey, priced for the 40 to 80 acres (16 to 32 ha) a
 village is likely to buy [@fixr2025survey]. Preparing it means clearing and grading the building
 footprint [@fixr2025siteprep] and a gravel road, priced from a 2022 guide [@fixr2022gravel] and brought to 2026 with the producer price index
 for crushed stone [@bls2026ppistone]. The road's length belongs to the parcel; until a planner gives
-it, the model prices a design length of 0.4 km, a quarter-mile lane from the county road to
-buildings set back from it, with 0.1 and 1 km as its range.
+it, the model prices a lane of 0.4 km from the public road to buildings set back from it, with 0.1 and 1 km as its range.
 
 **What the totals leave out.** Where no input prices a thing, the model lists it as unpriced and
 leaves it out of the totals rather than count it as zero. Today that includes title insurance, and

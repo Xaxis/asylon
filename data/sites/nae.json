@@ -6,7 +6,7 @@
     "pop_density": {
       "value": 12.4,
       "unit": "people/km2",
-      "note": "2024 estimate for the three counties (64,298 people) over Census land area; Caledonia 18.2, Orleans 15.4, Essex 3.5. Computed by the research script.",
+      "note": "2024 estimate for the three counties (64,298 people) over Census land area; Caledonia 18.2, Orleans 15.4, Essex 3.5.",
       "sources": [
         "census2024popest",
         "census2024gazetteer"
@@ -70,7 +70,7 @@
         "naturalearth2022coastline"
       ]
     },
-    "seismic_note": "Low intraplate seismicity typical of northern New England; damaging earthquakes are rare. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "Low intraplate seismicity typical of northern New England; damaging earthquakes are rare.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 9,
@@ -205,7 +205,7 @@
     "pop_density": {
       "value": 6.7,
       "unit": "people/km2",
-      "note": "Coos County, 31,094 people (2024 estimate) over Census land area. Computed by the research script.",
+      "note": "Coos County, 31,094 people (2024 estimate) over Census land area.",
       "sources": [
         "census2024popest",
         "census2024gazetteer"
@@ -269,7 +269,7 @@
         "naturalearth2022coastline"
       ]
     },
-    "seismic_note": "Low to moderate intraplate seismicity typical of northern New England; damaging earthquakes are rare. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "Low to moderate intraplate seismicity typical of northern New England; damaging earthquakes are rare.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 9,
@@ -397,7 +397,7 @@
     "pop_density": {
       "value": 6.6,
       "unit": "people/km2",
-      "note": "Penobscot, Piscataquis and Aroostook counties together, 2024 estimate over Census land area; Piscataquis 1.7, Aroostook 3.9, Penobscot 17.8 (most of it around Bangor, far south of the point). Computed by the research script.",
+      "note": "Penobscot, Piscataquis and Aroostook counties together, 2024 estimate over Census land area; Piscataquis 1.7, Aroostook 3.9, Penobscot 17.8 (most of it around Bangor, far south of the point).",
       "sources": [
         "census2024popest",
         "census2024gazetteer"
@@ -461,7 +461,7 @@
         "naturalearth2022coastline"
       ]
     },
-    "seismic_note": "Low intraplate seismicity; damaging earthquakes are rare. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "Low intraplate seismicity; damaging earthquakes are rare.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 9,
@@ -591,7 +591,7 @@
     "pop_density": {
       "value": 10.9,
       "unit": "people/km2",
-      "note": "Marquette and Alger counties, 2024 estimate over Census land area; Marquette 14.5, Alger 3.7. Computed by the research script.",
+      "note": "Marquette and Alger counties, 2024 estimate over Census land area; Marquette 14.5, Alger 3.7.",
       "sources": [
         "census2024popest",
         "census2024gazetteer"
@@ -655,7 +655,7 @@
         "naturalearth2022coastline"
       ]
     },
-    "seismic_note": "On the stable Canadian Shield; among the quietest settings in North America. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "On the stable Canadian Shield; among the quietest settings in North America.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 9,
@@ -785,7 +785,7 @@
     "pop_density": {
       "value": 8.5,
       "unit": "people/km2",
-      "note": "St. Louis, Lake and Cook counties, 2024 estimate over Census land area; St. Louis 12.4 (mostly Duluth and the Iron Range), Lake 2.0, Cook 1.5. Computed by the research script.",
+      "note": "St. Louis, Lake and Cook counties, 2024 estimate over Census land area; St. Louis 12.4 (mostly Duluth and the Iron Range), Lake 2.0, Cook 1.5.",
       "sources": [
         "census2024popest",
         "census2024gazetteer"
@@ -849,7 +849,7 @@
         "naturalearth2022coastline"
       ]
     },
-    "seismic_note": "On the stable Canadian Shield; among the quietest settings in North America. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "On the stable Canadian Shield; among the quietest settings in North America.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 8,
@@ -979,7 +979,7 @@
     "pop_density": {
       "value": 3.1,
       "unit": "people/km2",
-      "note": "Pocahontas County, 7,653 people (2024 estimate) over Census land area; Greenbrier County is 12.1. Computed by the research script.",
+      "note": "Pocahontas County, 7,653 people (2024 estimate) over Census land area; Greenbrier County is 12.1.",
       "sources": [
         "census2024popest",
         "census2024gazetteer"
@@ -1044,7 +1044,7 @@
         "naturalearth2022coastline"
       ]
     },
-    "seismic_note": "Low seismicity in the Appalachian interior; moderate earthquakes are occasionally felt from zones in neighbouring Virginia. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "Low seismicity in the Appalachian interior; moderate earthquakes are occasionally felt from zones in neighbouring Virginia.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 9,
@@ -1190,7 +1190,7 @@
     "pop_density": {
       "value": 24.7,
       "unit": "people/km2",
-      "note": "Cumberland, Fentress and Bledsoe counties, 2024 estimate over Census land area; Cumberland 37.2, Fentress 15.6, Bledsoe 14.8. Computed by the research script.",
+      "note": "Cumberland, Fentress and Bledsoe counties, 2024 estimate over Census land area; Cumberland 37.2, Fentress 15.6, Bledsoe 14.8.",
       "sources": [
         "census2024popest",
         "census2024gazetteer"
@@ -1254,7 +1254,7 @@
         "naturalearth2022coastline"
       ]
     },
-    "seismic_note": "The East Tennessee seismic zone, one of the more active in the eastern US, lies to the east; the New Madrid zone is far to the west. Moderate shaking possible, rarely damaging. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "The East Tennessee seismic zone, one of the more active in the eastern US, lies to the east; the New Madrid zone is far to the west. Moderate shaking possible, rarely damaging.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 6,
@@ -1386,7 +1386,7 @@
     "pop_density": {
       "value": 5.3,
       "unit": "people/km2",
-      "note": "Douglas and Ozark counties, 2024 estimate over Census land area; Douglas 5.8, Ozark 4.7 (Howell, outside the search, 17.0). Computed by the research script.",
+      "note": "Douglas and Ozark counties, 2024 estimate over Census land area; Douglas 5.8, Ozark 4.7 (Howell, outside the search, 17.0).",
       "sources": [
         "census2024popest",
         "census2024gazetteer"
@@ -1454,7 +1454,7 @@
         "naturalearth2022coastline"
       ]
     },
-    "seismic_note": "Low local seismicity; the New Madrid seismic zone lies well to the east in the Mississippi lowlands, and a large event there would be felt strongly here. The USGS 2023 National Seismic Hazard Model gives the region point, on rock, a peak ground acceleration of about 0.28 g with a 2% chance of being exceeded in 50 years (0.11 g at 10%), against about 0.80 g at Memphis and 0.14 g in the West Virginia highlands [@usgs2026nshmozarks]: moderate, not negligible. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "Low local seismicity; the New Madrid seismic zone lies well to the east in the Mississippi lowlands, and a large event there would be felt strongly here. The USGS 2023 National Seismic Hazard Model gives the region point, on rock, a peak ground acceleration of about 0.28 g with a 2% chance of being exceeded in 50 years (0.11 g at 10%), against about 0.80 g at Memphis and 0.14 g in the West Virginia highlands [@usgs2026nshmozarks]: moderate, not negligible.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 7,
@@ -1608,7 +1608,7 @@
     "pop_density": {
       "value": 24.6,
       "unit": "people/km2",
-      "note": "Yancey and Mitchell counties, 2024 estimate over Census land area; Yancey 23.5, Mitchell 26.2. Computed by the research script.",
+      "note": "Yancey and Mitchell counties, 2024 estimate over Census land area; Yancey 23.5, Mitchell 26.2.",
       "sources": [
         "census2024popest",
         "census2024gazetteer"
@@ -1672,7 +1672,7 @@
         "naturalearth2022coastline"
       ]
     },
-    "seismic_note": "Low to moderate seismicity in the southern Appalachians; moderate earthquakes are felt occasionally. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "Low to moderate seismicity in the southern Appalachians; moderate earthquakes are felt occasionally.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 8,
@@ -1871,7 +1871,7 @@
         "wiki2026annapolisvalley"
       ]
     },
-    "seismic_note": "Low seismicity in a stable continental margin setting. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "Low seismicity in a stable continental margin setting.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 8,
@@ -2079,7 +2079,7 @@
         "naturalearth2022coastline"
       ]
     },
-    "seismic_note": "Lies near the western Quebec seismic zone, which produces occasional moderate earthquakes around Lake Timiskaming. Qualitative only; the computed earthquake count is authoritative.",
+    "seismic_note": "Lies near the western Quebec seismic zone, which produces occasional moderate earthquakes around Lake Timiskaming.",
     "volcanic_note": "No active or dormant volcanoes anywhere in eastern North America; the only volcanic exposure is distant ash from a large western eruption, which is unlikely to matter here. Qualitative only.",
     "water": {
       "score": 8,

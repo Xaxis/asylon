@@ -5,10 +5,29 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { PageHead } from "@/components/PageHead";
 import { SourceList } from "@/components/SourceList";
 import { TableScroll } from "@/components/TableScroll";
+import { type Word, Words, wordsIn } from "@/components/Words";
 import { contracts, contractTests, PHASES } from "@/lib/agreements";
 import { trails } from "@/lib/crumbs";
 import { pathLock, pathSigners } from "@/lib/keys";
 import styles from "../treasury.module.css";
+
+const CONTRACT_WORDS: Word[] = [
+  "multisig",
+  "timelock",
+  "descriptor",
+  "PSBT",
+  "watch-only",
+  "xpub",
+  "txid",
+  "Lightning",
+  "watchtower",
+  "Ricardian",
+  "Merkle tree",
+  "OpenTimestamps",
+  "SegWit and Taproot",
+  "assurance contract",
+  "sats",
+];
 
 export const dynamicParams = false;
 
@@ -36,6 +55,25 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
     c.onchain.descriptor_wsh ? ["Descriptor (SegWit)", c.onchain.descriptor_wsh] : null,
     c.onchain.taproot ? ["Descriptor (Taproot)", c.onchain.taproot] : null,
   ].filter((x): x is [string, string] => x !== null);
+  // The fold names only the words this contract's own text uses.
+  const words = wordsIn(
+    JSON.stringify([
+      c.name,
+      c.plain,
+      c.purpose,
+      c.onchain.enforces,
+      c.onchain.mechanism,
+      c.legal,
+      c.tools,
+      c.failure_modes,
+      c.mitigations,
+      c.records,
+      code.map(([label]) => label),
+    ]),
+    CONTRACT_WORDS,
+  );
+  // An absolute date in a path is the example the contract is written and tested with.
+  const dated = (c.onchain.paths ?? []).some((p) => /\d{4}-\d{2}-\d{2}/.test(p.timelock ?? ""));
   return (
     <>
       <PageHead
@@ -45,6 +83,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
       />
       <section className="section">
         <div className="wrap stack" style={{ "--stack": "2.5rem" } as React.CSSProperties}>
+          {words.length ? <Words words={words} /> : null}
           <dl className="facts">
             <div>
               <dt>Purpose</dt>
@@ -125,6 +164,12 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
                   </tbody>
                 </table>
               </TableScroll>
+              {dated ? (
+                <p className="muted" data-example-dates="">
+                  The dates are examples, the ones this contract is written and tested with. A real
+                  one takes its dates from the agreement when it is made.
+                </p>
+              ) : null}
             </div>
           ) : null}
 

@@ -92,7 +92,7 @@
       "horizon_years": 25,
       "annual_rate": null,
       "basis": "none",
-      "note": "No credible probability could be opened: Metaculus pages and its API refused automated access on 2026-11-30, and no government register quantifies H5N1 specifically. The evidence is qualitative. As of late October and November 2026 WHO, CDC and ECDC report no sustained human-to-human transmission and rate the risk to the general public as low. CDC's Influenza Risk Assessment Tool scored two 2024 H5N1 viruses in its moderate band (emergence 5.59 and 5.21, impact 5.91 and 6.00 out of 10, scored March 2025). Spread in cattle resumed in autumn 2026 and the first death after exposure to infected dairy cattle was reported on 1 November 2026. The event is covered within the natural pandemic range above; this entry exists because its warning signs and farm defenses are specific.",
+      "note": "No credible probability could be opened: Metaculus pages and its API refused automated access on 2026-11-30, and no government register quantifies H5N1 specifically. The evidence is qualitative. As of late October and November 2026 WHO, CDC and ECDC report no sustained human-to-human transmission and rate the risk to the general public as low. CDC's Influenza Risk Assessment Tool scored two 2024 H5N1 viruses in its moderate band (emergence 5.59 and 5.21, impact 5.91 and 6.00 out of 10, scored March 2025). Spread in cattle resumed in autumn 2026 and the first death after exposure to infected dairy cattle was reported on 1 November 2026. Its chance is counted within the range for a natural pandemic at COVID-19 scale or worse, a separate threat on this site; this entry exists because its warning signs and farm defenses are specific.",
       "sources": [
         "wpro2026avianflu",
         "who2026don629",
@@ -134,7 +134,7 @@
         "political_stability",
         "growing"
       ],
-      "note": "As for any pandemic, a jurisdiction that can close its border early and a site far from travel corridors buy time. For the farm risk, distance from intensive poultry and dairy operations and from wetlands that host migrating waterfowl matters, but the schema has no criterion for that yet."
+      "note": "As for any pandemic, a jurisdiction that can close its border early and a site far from travel corridors buy time. For the farm risk, distance from intensive poultry and dairy operations and from wetlands that host migrating waterfowl matters, but the site ranking has no criterion for that yet."
     },
     "infrastructure": [
       "health",
@@ -548,7 +548,7 @@
         "climate_2075",
         "resupply"
       ],
-      "note": "A site with good growing conditions can feed itself through a price shock. Distance from intensive poultry and pig operations and from screwworm and African swine fever zones lowers the risk to the village's animals; the schema has no criterion for this yet."
+      "note": "A site with good growing conditions can feed itself through a price shock. Distance from intensive poultry and pig operations and from screwworm and African swine fever zones lowers the risk to the village's animals; the site ranking has no criterion for this yet."
     },
     "infrastructure": [
       "food",

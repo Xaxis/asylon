@@ -61,7 +61,10 @@ export default async function ThreatPage({ params }: { params: Promise<{ id: str
             <div>
               <dt>Chance in the next 25 years</dt>
               <dd>{rangeText(t)}</dd>
-              <dd className="facts-note">{basisText(t)}</dd>
+              {/* With no estimate the range already says so; the basis would say it twice. */}
+              {basisText(t) !== rangeText(t) ? (
+                <dd className="facts-note">{basisText(t)}</dd>
+              ) : null}
               {sourceRangeText(t) ? (
                 <dd className="facts-note" data-source-range="">
                   {sourceRangeText(t)}

@@ -480,7 +480,7 @@
       "leaving member",
       "council"
     ],
-    "phase": 2,
+    "phase": 3,
     "onchain": {
       "mechanism": "One output per installment, funded when the buyout is agreed: the leaver alone after the installment date; leaver plus 2 council at any time (early release); 3 council after the date plus one year (unclaimed, held for the estate).",
       "policy": "or(80@and(pk(leaver),after(1830297600)),20@or(15@and(pk(leaver_e),thresh(2,pk(C1),pk(C2),pk(C3),pk(C4),pk(C5))),5@and(thresh(3,pk(C1r),pk(C2r),pk(C3r),pk(C4r),pk(C5r)),after(1861920000))))",
@@ -554,7 +554,7 @@
       "member",
       "cooperative"
     ],
-    "phase": 1,
+    "phase": 2,
     "onchain": {
       "mechanism": "Invoices: a unique on-chain address per invoice derived from the operating account descriptor; dollars remain an option; Lightning only once the village runs its own node with a watchtower, or a self-hosted payment server. Receiving policy is the operating account's.",
       "policy": null,
@@ -583,7 +583,7 @@
     "maturity": "production",
     "tools": [
       "Bitcoin Core or an Electrum server (watch-only)",
-      "Later: BTCPay Server, LND or Core Lightning, kept patched"
+      "later, BTCPay Server, LND or Core Lightning, kept patched"
     ],
     "sources": [
       "mempool2026lnstats",

@@ -12,7 +12,7 @@ legal advice.
 
 | Piece | Result |
 | --- | --- |
-| Well depth | measured: `well_depth_ft_uy_sierras` 148 ft (102 to 190), from 359 wells in Dinagua's public records |
+| Well depth | measured: `well_depth_ft_uy_sierras` 148 ft, about 45 m (102 to 190 ft, 31 to 58 m), from 359 wells in Dinagua's public records |
 | Well casing | the rule's least: `well_casing_ft_uy_sierras` 10 m, since the construction rule casts a cement seal at least 10 m deep to where the casing meets sound rock; no record gives casing lengths, so any deeper casing is listed as unpriced |
 | Building price | measured: `build_cost_region_factor_uy_sierras` 1.0289, from the housing ministry's turnkey contract for 30 homes in Minas |
 | Woodlot growth | measured: `woodlot_cords_per_acre_year_uy_sierras` 2.16 (1.51 to 3.22), planted eucalyptus regrowing after cutting in the southeast |
@@ -134,7 +134,8 @@ absent and the plan lists the septic ground as unpriced. What the rules do say:
   table lists drinking water and sanitation by "technically viable solutions"
   [@lavalleja2019directricesdec3571]. That is a density rule for all homes in those zones, not a
   septic rule, so it is not entered as one. If the homes are built on suburban land, 13 homes need at
-  least 2.6 hectares (6.4 acres) under it, more than the plan's 0.37 acre for buildings and home sites.
+  least 2.6 hectares (6.4 acres) under it, far more than the plan sets aside for buildings and home
+  sites at that size ([Village](/village)).
 
 ## 2. Parcel checks for Uruguay
 
