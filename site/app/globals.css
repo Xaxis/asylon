@@ -4835,6 +4835,17 @@ a.question:hover .q-go {
   cursor: pointer;
   font-weight: 560;
 }
+/* The stewards' roll filter: its fields and button on one line where they fit. */
+.roll-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+.roll-filter .field {
+  margin: 0;
+  flex: 1 1 12rem;
+}
 /* The words a treasury tool uses, folded above it until asked for. */
 .words {
   margin: 0 0 1.25rem;

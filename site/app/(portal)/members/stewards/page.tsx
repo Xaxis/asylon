@@ -23,8 +23,16 @@ export const dynamic = "force-dynamic";
 
 const fmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
 
-export default async function Stewards() {
+export default async function Stewards({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string | string[]; stage?: string | string[] }>;
+}) {
   const viewer = await requireSteward();
+  // The roll's filter, from the link: words to find in a name, an email or a region, and a stage.
+  const sp = await searchParams;
+  const q = (typeof sp.q === "string" ? sp.q : "").trim().slice(0, 100);
+  const stage = STAGES.find((s) => s.id === sp.stage)?.id ?? "";
   const steps = stewardMarks(pathway());
   const [members, batches, apps, due, notices, [readers]] = await Promise.all([
     pg()<
@@ -89,6 +97,16 @@ export default async function Stewards() {
   const open = due.filter((d) => !d.recorded).length;
   const counts = new Map<string, number>();
   for (const m of members) counts.set(m.stage, (counts.get(m.stage) ?? 0) + 1);
+  const needle = q.toLocaleLowerCase();
+  const shown = members.filter(
+    (m) =>
+      (!stage || m.stage === stage) &&
+      (!needle ||
+        [m.display_name, m.email, m.home_region].some((v) =>
+          v?.toLocaleLowerCase().includes(needle),
+        )),
+  );
+  const filtered = q !== "" || stage !== "";
   const ledger = batches[0];
   return (
     <>
@@ -183,7 +201,9 @@ export default async function Stewards() {
       <dl className="totals panel" style={{ marginTop: 0 }}>
         {STAGES.map((s) => (
           <div key={s.id}>
-            <dt>{s.label}</dt>
+            <dt>
+              <Link href={`/members/stewards?stage=${s.id}#members`}>{s.label}</Link>
+            </dt>
             <dd>{counts.get(s.id) ?? 0}</dd>
           </div>
         ))}
@@ -198,167 +218,207 @@ export default async function Stewards() {
           Rights Act, and in the United States the Fair Housing Act and the state&apos;s own fair
           housing law.
         </p>
-        <TableScroll label="Stewards table">
-          <table className="data">
-            <thead>
-              <tr>
-                <th scope="col">Member</th>
-                <th scope="col">Joined</th>
-                <th scope="col">Skills, signed, pledges</th>
-                <th scope="col">Stage</th>
-                <th scope="col">Steps a steward records</th>
-              </tr>
-            </thead>
-            <tbody>
-              {members.map((m) => (
-                <tr key={m.id}>
-                  <td>
-                    {viewer.admin ? (
-                      <Link href={`/members/admin/members/${m.id}`}>
-                        <strong>{m.display_name || "No name yet"}</strong>
-                      </Link>
-                    ) : (
-                      <strong>{m.display_name || "No name yet"}</strong>
-                    )}
-                    <br />
-                    <span className="muted" style={{ fontSize: "0.85rem" }}>
-                      {m.email ?? "orangecheck, no email"}
-                      {m.home_region ? ` · ${m.home_region}` : ""}
-                    </span>
-                  </td>
-                  <td>{fmt.format(m.created_at)}</td>
-                  <td className="num">
-                    {m.skills} · {m.signed} · {m.pledges}
-                  </td>
-                  <td>
-                    {m.applied ? (
-                      <p style={{ margin: 0 }}>{stageOf(m.stage).label}</p>
-                    ) : (
-                      <details>
-                        <summary className="linkish">{stageOf(m.stage).label}</summary>
-                        <ActionForm
-                          action={changeStage}
-                          submit="Move"
-                          busy="Moving…"
-                          quiet
-                          className="stack stage-form"
-                        >
-                          <input type="hidden" name="member_id" value={m.id} />
-                          <select
-                            key={m.stage}
-                            name="stage"
-                            defaultValue={m.stage}
-                            aria-label="New stage"
-                          >
-                            {STAGES.map((s) => (
-                              <option key={s.id} value={s.id}>
-                                {s.label}
-                              </option>
-                            ))}
-                          </select>
-                          <select name="criterion" defaultValue="" aria-label="Criterion" required>
-                            <option value="" disabled>
-                              The written criterion it rests on
-                            </option>
-                            {Object.entries(CRITERIA).map(([id, label]) => (
-                              <option key={id} value={id}>
-                                {label}
-                              </option>
-                            ))}
-                          </select>
-                          <input
-                            name="note"
-                            placeholder="Why, for the record"
-                            maxLength={500}
-                            aria-label="Note"
-                          />
-                        </ActionForm>
-                      </details>
-                    )}
-                    {m.applied ? (
-                      <p style={{ margin: "0.35rem 0 0", fontSize: "0.85rem" }}>
-                        <Link href="/members/stewards/applications">
-                          Applied to {applyFor(m.applied.stage)}
+        <search aria-label="Find a member">
+          <form method="get" action="/members/stewards#members" className="roll-filter">
+            <label className="field">
+              <span>Name, email or region</span>
+              <input type="search" name="q" defaultValue={q} autoComplete="off" maxLength={100} />
+            </label>
+            <label className="field">
+              <span>Stage</span>
+              <select name="stage" defaultValue={stage}>
+                <option value="">Every stage</option>
+                {STAGES.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button type="submit" className="btn small">
+              Find
+            </button>
+            {filtered ? <Link href="/members/stewards#members">Show everyone</Link> : null}
+          </form>
+        </search>
+        <p className="muted" style={{ margin: 0 }} data-shown={shown.length}>
+          {filtered
+            ? `Showing ${shown.length} of ${members.length} members.`
+            : `${members.length} member${members.length === 1 ? "" : "s"}.`}
+        </p>
+        {filtered && !shown.length ? (
+          <p style={{ margin: 0 }} data-none="">
+            No member matches. <Link href="/members/stewards#members">Show everyone</Link>.
+          </p>
+        ) : null}
+        {shown.length ? (
+          <TableScroll label="Stewards table">
+            <table className="data">
+              <thead>
+                <tr>
+                  <th scope="col">Member</th>
+                  <th scope="col">Joined</th>
+                  <th scope="col">Skills, signed, pledges</th>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Steps a steward records</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((m) => (
+                  <tr key={m.id} data-member-row={m.email ?? m.id}>
+                    <td>
+                      {viewer.admin ? (
+                        <Link href={`/members/admin/members/${m.id}`}>
+                          <strong>{m.display_name || "No name yet"}</strong>
                         </Link>
-                        : {STATUS_LABEL[m.applied.status].toLowerCase()}. Their application decides
-                        the move.
-                      </p>
-                    ) : null}
-                  </td>
-                  <td>
-                    {steps.map((k) => {
-                      const r = m.marks.find((x) => x.mark === k.mark);
-                      if (!r) return null;
-                      return (
-                        <div key={k.mark} data-mark={k.mark}>
-                          <p style={{ margin: 0 }}>
-                            {k.title}{" "}
-                            <span className="muted" style={{ fontSize: "0.85rem" }}>
-                              {fmt.format(new Date(r.at))}, by {r.by}
-                              {r.note ? `: ${r.note}` : ""}
-                            </span>
-                          </p>
-                          <details>
-                            <summary className="linkish">Recorded in error?</summary>
-                            <ActionForm
-                              action={clearStep}
-                              submit="Clear it"
-                              busy="Clearing…"
-                              quiet
-                              className="stack stage-form"
+                      ) : (
+                        <strong>{m.display_name || "No name yet"}</strong>
+                      )}
+                      <br />
+                      <span className="muted" style={{ fontSize: "0.85rem" }}>
+                        {m.email ?? "orangecheck, no email"}
+                        {m.home_region ? ` · ${m.home_region}` : ""}
+                      </span>
+                    </td>
+                    <td>{fmt.format(m.created_at)}</td>
+                    <td className="num">
+                      {m.skills} · {m.signed} · {m.pledges}
+                    </td>
+                    <td>
+                      {m.applied ? (
+                        <p style={{ margin: 0 }}>{stageOf(m.stage).label}</p>
+                      ) : (
+                        <details>
+                          <summary className="linkish">{stageOf(m.stage).label}</summary>
+                          <ActionForm
+                            action={changeStage}
+                            submit="Move"
+                            busy="Moving…"
+                            quiet
+                            className="stack stage-form"
+                          >
+                            <input type="hidden" name="member_id" value={m.id} />
+                            <select
+                              key={m.stage}
+                              name="stage"
+                              defaultValue={m.stage}
+                              aria-label="New stage"
                             >
-                              <input type="hidden" name="member_id" value={m.id} />
-                              <input type="hidden" name="mark" value={k.mark} />
-                              <label className="check">
-                                <input type="checkbox" name="confirm" required />
-                                <span>
-                                  Clear &ldquo;{k.title}&rdquo; for{" "}
-                                  {m.display_name || "this member"}: it shows as not done again
-                                </span>
-                              </label>
-                            </ActionForm>
-                          </details>
-                        </div>
-                      );
-                    })}
-                    {steps.some((k) => !m.marks.some((x) => x.mark === k.mark)) ? (
-                      <details>
-                        <summary className="linkish">Record a step</summary>
-                        <ActionForm
-                          action={recordStep}
-                          submit="Record"
-                          busy="Recording…"
-                          quiet
-                          className="stack stage-form"
-                        >
-                          <input type="hidden" name="member_id" value={m.id} />
-                          <select name="mark" defaultValue="" aria-label="Step" required>
-                            <option value="" disabled>
-                              The step they took
-                            </option>
-                            {steps
-                              .filter((k) => !m.marks.some((x) => x.mark === k.mark))
-                              .map((k) => (
-                                <option key={k.mark} value={k.mark}>
-                                  {k.title}
+                              {STAGES.map((s) => (
+                                <option key={s.id} value={s.id}>
+                                  {s.label}
                                 </option>
                               ))}
-                          </select>
-                          <input
-                            name="note"
-                            placeholder="When, for the record"
-                            maxLength={500}
-                            aria-label="Step note"
-                          />
-                        </ActionForm>
-                      </details>
-                    ) : null}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </TableScroll>
+                            </select>
+                            <select
+                              name="criterion"
+                              defaultValue=""
+                              aria-label="Criterion"
+                              required
+                            >
+                              <option value="" disabled>
+                                The written criterion it rests on
+                              </option>
+                              {Object.entries(CRITERIA).map(([id, label]) => (
+                                <option key={id} value={id}>
+                                  {label}
+                                </option>
+                              ))}
+                            </select>
+                            <input
+                              name="note"
+                              placeholder="Why, for the record"
+                              maxLength={500}
+                              aria-label="Note"
+                            />
+                          </ActionForm>
+                        </details>
+                      )}
+                      {m.applied ? (
+                        <p style={{ margin: "0.35rem 0 0", fontSize: "0.85rem" }}>
+                          <Link href="/members/stewards/applications">
+                            Applied to {applyFor(m.applied.stage)}
+                          </Link>
+                          : {STATUS_LABEL[m.applied.status].toLowerCase()}. Their application
+                          decides the move.
+                        </p>
+                      ) : null}
+                    </td>
+                    <td>
+                      {steps.map((k) => {
+                        const r = m.marks.find((x) => x.mark === k.mark);
+                        if (!r) return null;
+                        return (
+                          <div key={k.mark} data-mark={k.mark}>
+                            <p style={{ margin: 0 }}>
+                              {k.title}{" "}
+                              <span className="muted" style={{ fontSize: "0.85rem" }}>
+                                {fmt.format(new Date(r.at))}, by {r.by}
+                                {r.note ? `: ${r.note}` : ""}
+                              </span>
+                            </p>
+                            <details>
+                              <summary className="linkish">Recorded in error?</summary>
+                              <ActionForm
+                                action={clearStep}
+                                submit="Clear it"
+                                busy="Clearing…"
+                                quiet
+                                className="stack stage-form"
+                              >
+                                <input type="hidden" name="member_id" value={m.id} />
+                                <input type="hidden" name="mark" value={k.mark} />
+                                <label className="check">
+                                  <input type="checkbox" name="confirm" required />
+                                  <span>
+                                    Clear &ldquo;{k.title}&rdquo; for{" "}
+                                    {m.display_name || "this member"}: it shows as not done again
+                                  </span>
+                                </label>
+                              </ActionForm>
+                            </details>
+                          </div>
+                        );
+                      })}
+                      {steps.some((k) => !m.marks.some((x) => x.mark === k.mark)) ? (
+                        <details>
+                          <summary className="linkish">Record a step</summary>
+                          <ActionForm
+                            action={recordStep}
+                            submit="Record"
+                            busy="Recording…"
+                            quiet
+                            className="stack stage-form"
+                          >
+                            <input type="hidden" name="member_id" value={m.id} />
+                            <select name="mark" defaultValue="" aria-label="Step" required>
+                              <option value="" disabled>
+                                The step they took
+                              </option>
+                              {steps
+                                .filter((k) => !m.marks.some((x) => x.mark === k.mark))
+                                .map((k) => (
+                                  <option key={k.mark} value={k.mark}>
+                                    {k.title}
+                                  </option>
+                                ))}
+                            </select>
+                            <input
+                              name="note"
+                              placeholder="When, for the record"
+                              maxLength={500}
+                              aria-label="Step note"
+                            />
+                          </ActionForm>
+                        </details>
+                      ) : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
+        ) : null}
       </section>
 
       <ActionForm action={postNotice} submit="Post notice" busy="Posting…" className="panel stack">

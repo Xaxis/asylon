@@ -474,6 +474,19 @@ async function recordCall(steward: Person, member: Person) {
     r.said.includes("Recorded: Join an introductory call."),
     `the steward records the call: "${r.said.join(" ")}"`,
   );
+  // The roll's filter finds the member by their address, and a stage they are not at finds no one.
+  const addr = encodeURIComponent(member.email);
+  const found = await open(steward, `/members/stewards?q=${addr}`);
+  const rows = [...found.html.matchAll(/data-member-row="([^"]*)"/g)].map((m) => m[1]);
+  check(
+    rows.length === 1 && rows[0] === member.email && found.html.includes('data-shown="1"'),
+    "the stewards' roll filter finds the member by their address, and only them",
+  );
+  const none = await open(steward, `/members/stewards?q=${addr}&stage=alumni`);
+  check(
+    none.html.includes("data-none") && !none.html.includes("data-member-row="),
+    "with a stage the member is not at, the filter says no member matches",
+  );
 }
 const applications = (who: Person) =>
   q<{
