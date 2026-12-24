@@ -942,6 +942,32 @@ for (const t of money?.terms ?? [])
   }
 }
 
+// The ranking's words ------------------------------------------------------------------------------
+// data/derived/sites.json copies each region's strengths and weaknesses from its research file, and
+// the region pages read the copy; a note changed without a rebuild would ship the old words.
+{
+  const sites = readJson(join(ROOT, "data", "derived", "sites.json")) as
+    | { regions: { id: string; strengths?: unknown; weaknesses?: unknown }[] }
+    | undefined;
+  const written = new Map<string, Record<string, unknown>>();
+  for (const file of walk(join(ROOT, "data/sites"), ".json")) {
+    const list = readJson(file);
+    if (!Array.isArray(list)) continue;
+    for (const r of list as Record<string, unknown>[])
+      if (typeof r.id === "string" && Array.isArray(r.strengths)) written.set(r.id, r);
+  }
+  for (const r of sites?.regions ?? []) {
+    const w = written.get(r.id);
+    if (!w) continue;
+    for (const k of ["strengths", "weaknesses"] as const)
+      if (JSON.stringify(r[k] ?? []) !== JSON.stringify(w[k] ?? []))
+        fail(
+          "data/derived/sites.json",
+          `${r.id} ${k} differ from data/sites; run node scripts/build-data.ts`,
+        );
+  }
+}
+
 // Terrain -----------------------------------------------------------------------------------------
 // Every scored region has its ground for the 3D village and the page heads, so the region a visitor
 // or the founder picks is the one drawn; each file names its dataset, and a Copernicus or IDE

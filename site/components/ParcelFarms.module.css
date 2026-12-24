@@ -167,6 +167,45 @@
   white-space: nowrap;
 }
 
+/* On a phone each farm is a card: its name across the top, then each measure under its own label,
+   two to a row, so nothing needs a sideways scroll to compare. */
+@media (max-width: 40rem) {
+  .table thead {
+    display: none;
+  }
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+  .table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.6rem 1rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  /* Above table.data td.r, which right-aligns and pads the figures. */
+  .farms table:global(.data).table :is(th, td) {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .table th[scope="row"] {
+    grid-column: 1 / -1;
+  }
+  .table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: var(--step--2);
+    color: var(--ink-3);
+  }
+}
+
 .aside summary {
   cursor: pointer;
   font-weight: 600;

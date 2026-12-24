@@ -171,7 +171,7 @@
     "weaknesses": [
       "Act 250 review at 10 or more housing units",
       "Shared and rented buildings fall under the state fire code",
-      "Highest property and income taxes in the group",
+      "Highest property and income taxes of the candidates east of the Great Plains",
       "Repeated flood and landslide disasters in 2023 and 2024",
       "Full trauma care about 100 km away"
     ],
@@ -361,8 +361,8 @@
       "Abundant water"
     ],
     "weaknesses": [
-      "Highest land prices in the northern group (median about 9,000 USD/acre in listings)",
-      "Highest property tax rate in the group",
+      "Highest land prices of the northern candidates east of the Great Plains (median about 9,000 USD/acre in listings)",
+      "Highest property tax rate of the candidates east of the Great Plains",
       "Thin, stony soils outside the river valleys",
       "Recent flood disasters",
       "Full trauma care about 130 km away"
@@ -548,7 +548,7 @@
     },
     "privacy_local": null,
     "strengths": [
-      "Cheapest land in the group (median about 2,000 USD/acre in listings)",
+      "Cheapest land of the candidates east of the Great Plains (median about 2,000 USD/acre in listings)",
       "Very low wildfire and flood exposure",
       "No building code enforcement in towns of 4,000 or fewer",
       "Abundant water and permissive withdrawal rules",
@@ -945,7 +945,7 @@
     ],
     "weaknesses": [
       "Poor shield soils and a short season",
-      "Highest income tax in the group",
+      "Highest income tax of the candidates east of the Great Plains",
       "Water permit expected for a village over 25 people",
       "Full hospital 124 km away",
       "Low hydro potential"
@@ -1298,7 +1298,7 @@
     },
     "tax": {
       "score": 8,
-      "note": "No income tax (2026) [@taxfoundation2026income] and the lowest effective property tax in the group, 0.29% in Cumberland County [@taxfoundation2026property]; but the combined sales tax is the highest, 9.61% [@taxfoundation2026sales].",
+      "note": "No income tax (2026) [@taxfoundation2026income] and the lowest effective property tax of the candidates east of the Great Plains, 0.29% in Cumberland County [@taxfoundation2026property]; but the combined sales tax is the highest, 9.61% [@taxfoundation2026sales].",
       "sources": [
         "taxfoundation2026income",
         "taxfoundation2026property",
@@ -1772,7 +1772,7 @@
     ],
     "weaknesses": [
       "Helene: record rain, over 200 landslides in Yancey alone",
-      "Highest land prices in the group (median about 10,000 USD/acre)",
+      "Highest land prices of the candidates east of the Great Plains (median about 10,000 USD/acre)",
       "Owner-builder exemption only for a single family's own home",
       "Mountain roads that can be cut for weeks",
       "Rising hurricane rainfall rates"
@@ -1959,7 +1959,7 @@
     },
     "privacy_local": null,
     "strengths": [
-      "The best soils in the group",
+      "The best soils of the candidates east of the Great Plains",
       "A sheltered valley microclimate and an established farm economy",
       "Referral hospital with surgery within about 35 km",
       "Outside census agglomerations, so the federal non-Canadian purchase ban does not apply",

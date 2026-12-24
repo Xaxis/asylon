@@ -1,6 +1,6 @@
 {
   "computed_by": "scripts/build-data.ts",
-  "built": "2026-12-11",
+  "built": "2026-12-24",
   "missing_research": [],
   "fallout": {
     "decay_km": 510,
@@ -1508,7 +1508,7 @@
       "group": "south",
       "lat": -34.37,
       "lon": -55.24,
-      "why_considered": "Stable democracy, easy residency, food exporter, no targets",
+      "why_considered": "Stable democracy, easy residency, food exporter, no nuclear targets",
       "rank": 4,
       "resilience": 6.14,
       "feasibility": 6.98,
@@ -1748,9 +1748,9 @@
       ],
       "confidence": "medium",
       "strengths": [
-        "Simplest residency of the south group: permanent residence on proof of sufficient income, no fixed minimum",
+        "Simplest residency of the Southern Hemisphere candidates and Hokkaido: permanent residence on proof of sufficient income, no fixed minimum",
         "No restriction on foreigners buying rural land as individuals",
-        "Town of 38,000 with a departmental hospital at the point; near-total rural grid coverage",
+        "Minas, the town of 38,000 the region is scored from, has the department's hospital; near-total rural grid coverage",
         "No volcanic or meaningful seismic hazard; fires are grass and plantation fires, not alpine",
         "Official land sales near US$1,660 per acre (2025); sierra chacras listed at US$2,400 to 7,300 per acre"
       ],
@@ -1760,7 +1760,7 @@
         "Little groundwater in the crystalline hills: each well is sited by a geologist and proved by a pumping test",
         "Rural land is barred from residential subdivision; a cluster needs recategorisation, and once transformed may owe land and urban services",
         "No small hydro scheme found in Uruguay to learn from",
-        "National homicide rate about 10 per 100,000, higher than Argentina's"
+        "National homicide rate 10.3 per 100,000 in 2025, preliminary, nearly twice the US rate of 5.8 in 2023, and concentrated in Montevideo [@presidencia2026homicidiosuy] [@owid2026homicide]"
       ],
       "reaches": true,
       "protection_rank": 1,
@@ -2584,7 +2584,7 @@
       ],
       "confidence": "medium",
       "strengths": [
-        "Cheapest land in the group (median about 2,000 USD/acre in listings)",
+        "Cheapest land of the candidates east of the Great Plains (median about 2,000 USD/acre in listings)",
         "Very low wildfire and flood exposure",
         "No building code enforcement in towns of 4,000 or fewer",
         "Abundant water and permissive withdrawal rules",
@@ -5080,8 +5080,8 @@
         "Abundant water"
       ],
       "weaknesses": [
-        "Highest land prices in the northern group (median about 9,000 USD/acre in listings)",
-        "Highest property tax rate in the group",
+        "Highest land prices of the northern candidates east of the Great Plains (median about 9,000 USD/acre in listings)",
+        "Highest property tax rate of the candidates east of the Great Plains",
         "Thin, stony soils outside the river valleys",
         "Recent flood disasters",
         "Full trauma care about 130 km away"
@@ -5353,7 +5353,7 @@
       ],
       "weaknesses": [
         "Helene: record rain, over 200 landslides in Yancey alone",
-        "Highest land prices in the group (median about 10,000 USD/acre)",
+        "Highest land prices of the candidates east of the Great Plains (median about 10,000 USD/acre)",
         "Owner-builder exemption only for a single family's own home",
         "Mountain roads that can be cut for weeks",
         "Rising hurricane rainfall rates"
@@ -7004,7 +7004,7 @@
       "weaknesses": [
         "Act 250 review at 10 or more housing units",
         "Shared and rented buildings fall under the state fire code",
-        "Highest property and income taxes in the group",
+        "Highest property and income taxes of the candidates east of the Great Plains",
         "Repeated flood and landslide disasters in 2023 and 2024",
         "Full trauma care about 100 km away"
       ],
@@ -8653,7 +8653,7 @@
       "confidence": "medium",
       "strengths": [
         "Very low density: about 1 rural resident per km2 in Coyhaique comuna",
-        "Cheapest land in the south group: campos about US$1,600 to 2,900 per acre (asking, 2026-11)",
+        "Cheapest land of the Southern Hemisphere candidates and Hokkaido: campos about US$1,600 to 2,900 per acre (asking, 2026-11)",
         "Rivers, lakes and slopes for micro-hydro; rainfall projected nearly stable",
         "High-complexity regional hospital and airport at Coyhaique",
         "Low crime: 3.8% of urban households hit by violent crime in 2024"
@@ -8928,7 +8928,7 @@
       ],
       "confidence": "low",
       "strengths": [
-        "The best soils in the group",
+        "The best soils of the candidates east of the Great Plains",
         "A sheltered valley microclimate and an established farm economy",
         "Referral hospital with surgery within about 35 km",
         "Outside census agglomerations, so the federal non-Canadian purchase ban does not apply",
@@ -10051,7 +10051,7 @@
       ],
       "weaknesses": [
         "Poor shield soils and a short season",
-        "Highest income tax in the group",
+        "Highest income tax of the candidates east of the Great Plains",
         "Water permit expected for a village over 25 people",
         "Full hospital 124 km away",
         "Low hydro potential"

@@ -333,31 +333,37 @@ function FarmTable({
                   <span className={styles.where}>{located(r.m)}</span>
                   <Cites keys={r.c.listings.map((l) => l.source)} />
                 </th>
-                <td className="r">{n1(r.c.area_ha)} ha</td>
-                <td className="r">
+                <td className="r" data-label="Area">
+                  {n1(r.c.area_ha)} ha
+                </td>
+                <td className="r" data-label="Asking a hectare">
                   {r.priceUsdHa === null ? "Not stated" : usd(r.priceUsdHa)}
                   {r.vsPlan !== null ? (
                     <span className={styles.where}>{n1(r.vsPlan)} × plan</span>
                   ) : null}
                 </td>
-                <td className={styles.fit}>
+                <td className={styles.fit} data-label={`For ${f.people}`}>
                   <Verdict checks={r.now} compact />
                 </td>
-                <td className={styles.fit}>
+                <td className={styles.fit} data-label={`For ${f.grown}`}>
                   <Verdict checks={r.grown} compact />
                 </td>
-                <td>{ground(r.m)}</td>
-                <td>{onPadron ? water(r, true) : claimed(r)}</td>
-                <td className={styles.fit}>{soil(r.m)}</td>
+                <td data-label={onPadron ? "Ground" : "Ground around it"}>{ground(r.m)}</td>
+                <td data-label={onPadron ? "Water" : "Water the listing claims"}>
+                  {onPadron ? water(r, true) : claimed(r)}
+                </td>
+                <td className={styles.fit} data-label="Soil">
+                  {soil(r.m)}
+                </td>
                 {onPadron ? (
-                  <td>
+                  <td data-label="Access; planning">
                     {road(r.m, true)}
                     <span className={styles.where}>
                       {r.m.transformable ? PLANNING_SHORT[r.m.transformable] : "planning not read"}
                     </span>
                   </td>
                 ) : null}
-                <td className="r">
+                <td className="r" data-label="Minas; hospital, km">
                   {km(r.m.minas_km, r.m, "")}; {km(r.m.hospital.km, r.m, "")}
                 </td>
               </tr>

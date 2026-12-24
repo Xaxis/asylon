@@ -3,8 +3,19 @@ import Link from "next/link";
 import { DocReader } from "@/components/DocReader";
 import { PageHead } from "@/components/PageHead";
 import { TableScroll } from "@/components/TableScroll";
-import { entities, registerDoc, registerDocs, registerVersions } from "@/lib/agreements";
+import {
+  contracts,
+  entities,
+  type PublicDoc,
+  registerDoc,
+  registerDocs,
+  registerVersions,
+} from "@/lib/agreements";
+import { moneyPath } from "@/lib/money";
+import { pathway } from "@/lib/pathway-data";
 import { repoLink } from "@/lib/site";
+import { STAGES } from "@/lib/stages";
+import { inSentence } from "@/lib/text";
 
 export const metadata: Metadata = {
   title: "Charter",
@@ -30,10 +41,46 @@ const LAYERS = [
   },
 ];
 
+const stageName = (id: string) => (STAGES.find((x) => x.id === id)?.label ?? id).toLowerCase();
+
+/**
+ * When a household meets each document, read from the step that asks for its signature, the money
+ * step it governs, or the contract it gives terms to, so the cards cannot drift from the path.
+ * `order` puts the cards in the order a household meets them.
+ */
+function whenSigned(d: PublicDoc): { order: number; text: string } | null {
+  const stages = pathway().stages;
+  const at = stages.findIndex((st) =>
+    st.quests.some((q) => q.evidence.kind === "signed" && q.evidence.doc === d.id),
+  );
+  const step = stages[at];
+  if (step) return { order: at, text: `Signed to become a ${stageName(step.next)}.` };
+  const steps = moneyPath().steps;
+  const m = steps.findIndex((x) => x.agreement === d.id);
+  const money = steps[m];
+  if (money)
+    return {
+      order: 100 + m,
+      text: `Signed in Phase ${money.phase}, before the money step "${money.title}".`,
+    };
+  const c = contracts().find((x) => x.agreement === d.id);
+  if (c)
+    return {
+      order: 200,
+      text: `Signed in Phase ${c.phase}, for ${inSentence(c.short)}: bitcoin, unlike the pledge in the portal, which moves no money.`,
+    };
+  if (d.kind === "privacy")
+    return { order: 300, text: "Read, not signed: what the site keeps about you, and why." };
+  return null;
+}
+
 export default function CharterPage() {
   const charter = registerDoc("charter");
   const earlier = charter ? registerVersions("charter").filter((v) => v < charter.version) : [];
-  const others = registerDocs().filter((d) => d.id !== "charter");
+  const others = registerDocs()
+    .filter((d) => d.id !== "charter")
+    .map((d) => ({ ...d, when: whenSigned(d) }))
+    .sort((a, b) => (a.when?.order ?? 400) - (b.when?.order ?? 400));
   const forms = entities();
   return (
     <>
@@ -136,8 +183,8 @@ export default function CharterPage() {
                 {forms.map((f) => (
                   <tr key={f.id}>
                     <th scope="row">{f.name}</th>
-                    <td>{f.jurisdictions.join("; ")}</td>
-                    <td>{f.verdict}</td>
+                    <td data-label="Where">{f.jurisdictions.join("; ")}</td>
+                    <td data-label="Verdict">{f.verdict}</td>
                   </tr>
                 ))}
               </tbody>
@@ -158,6 +205,11 @@ export default function CharterPage() {
               >
                 <h3>{d.title}</h3>
                 <p className="muted">{d.summary}</p>
+                {d.when ? (
+                  <p className="card-when" data-when-signed="">
+                    {d.when.text}
+                  </p>
+                ) : null}
               </Link>
             ))}
           </div>

@@ -1,11 +1,35 @@
+import type { ReactNode } from "react";
 import { Markdown } from "@/components/Markdown";
 import { PortalLink } from "@/components/PortalLink";
 import { docBody, type PublicDoc } from "@/lib/agreements";
 import { repoLink } from "@/lib/site";
 import { headingsOf } from "@/lib/slug";
 
-/** A Register document as the public reads it: contents, the text, and the hash members sign. */
-export function DocReader({ doc, signable = true }: { doc: PublicDoc; signable?: boolean }) {
+const day = (d: Date) =>
+  d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+/**
+ * A Register document as the public reads it: contents, the text, and the hash members sign.
+ * `published` is the newest version the Register holds (null: none yet), for a page that says when
+ * the text came into force; leave it out where the page does not read the Register.
+ */
+export function DocReader({
+  doc,
+  signable = true,
+  published,
+  children,
+}: {
+  doc: PublicDoc;
+  signable?: boolean;
+  published?: { version: number; at: Date } | null;
+  /** Shown under the text, as the page's own words rather than the document's. */
+  children?: ReactNode;
+}) {
   const body = docBody(doc);
   const headings = headingsOf(body);
   return (
@@ -26,8 +50,23 @@ export function DocReader({ doc, signable = true }: { doc: PublicDoc; signable?:
         <div className="doc-stamp">
           <p>
             <span className="label">Version {doc.version}</span>{" "}
-            <span className="tag">{doc.binding ? "Binding" : "Not binding"}</span>
+            <span className="tag">
+              {doc.kind === "privacy"
+                ? "Read, not signed"
+                : doc.binding
+                  ? "Binding"
+                  : "Not binding"}
+            </span>
           </p>
+          {published === undefined ? null : (
+            <p data-published="">
+              {published === null
+                ? "Not yet published in the Register."
+                : published.version >= doc.version
+                  ? `Published ${day(published.at)}.`
+                  : `Not yet in force: version ${published.version} has been since ${day(published.at)}.`}
+            </p>
+          )}
           <p className="mono-break doc-hash">
             <span className="label">SHA-256</span> {doc.sha256}
           </p>
@@ -44,6 +83,7 @@ export function DocReader({ doc, signable = true }: { doc: PublicDoc; signable?:
           </p>
         </div>
         <Markdown source={body} />
+        {children}
       </article>
     </div>
   );
