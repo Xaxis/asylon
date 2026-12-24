@@ -9,6 +9,7 @@ import { CRITERIA, STAGES, stageOf } from "@/lib/stages";
 import { openCounts, stewardWork } from "@/server/applications";
 import { requireSteward } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
+import { open as messagesOpen, waitingOnStewards } from "@/server/messages";
 import {
   changeStage,
   clearStep,
@@ -34,7 +35,7 @@ export default async function Stewards({
   const q = (typeof sp.q === "string" ? sp.q : "").trim().slice(0, 100);
   const stage = STAGES.find((s) => s.id === sp.stage)?.id ?? "";
   const steps = stewardMarks(pathway());
-  const [members, batches, apps, due, notices, [readers]] = await Promise.all([
+  const [members, batches, apps, due, notices, [readers], messages, asked] = await Promise.all([
     pg()<
       {
         id: string;
@@ -84,6 +85,8 @@ export default async function Stewards({
     pg()<{ count: number }[]>`
       select count(*) from asylon.members
        where email_updates and email is not null and stage <> 'alumni'`,
+    messagesOpen(),
+    waitingOnStewards(),
   ]);
   const DAY = 86_400_000;
   // A notice can be emailed if it never was, or the rest of it today if a send stopped: a second
@@ -134,6 +137,14 @@ export default async function Stewards({
               : "No one is waiting on a call or a visit."}{" "}
             {open ? <Link href="#calls">Calls and visits</Link> : null}
           </li>
+          {messages ? (
+            <li data-asked={asked}>
+              {asked
+                ? `${asked} member${asked === 1 ? "" : "s"} waiting on an answer in Messages.`
+                : "No member is waiting on an answer in Messages."}{" "}
+              <Link href="/members/stewards/messages">Messages</Link>
+            </li>
+          ) : null}
         </ul>
       </section>
 
@@ -141,8 +152,9 @@ export default async function Stewards({
         <h2 id="calls">Calls and visits</h2>
         <p className="muted" style={{ margin: 0 }}>
           The steps only a steward can record, for each member whose stage asks for one. Arrange it
-          with them by email, then record it here once it has happened. Those at the top have done
-          everything else for their stage: this is all that stands before they can apply.
+          with them by email{messages ? " or in Messages" : ""}, then record it here once it has
+          happened. Those at the top have done everything else for their stage: this is all that
+          stands before they can apply.
         </p>
         {due.length ? (
           <ul className="due-list">
@@ -169,6 +181,11 @@ export default async function Stewards({
                   <p className="muted due-contact">
                     {d.email ? (
                       <a href={`mailto:${d.email}`}>{d.email}</a>
+                    ) : messages ? (
+                      <>
+                        Joined with orangecheck and has no email:{" "}
+                        <Link href={`/members/stewards/messages/${d.id}`}>write to them</Link>.
+                      </>
                     ) : (
                       "Joined with orangecheck and has no email: reach them through a notice."
                     )}
@@ -278,6 +295,12 @@ export default async function Stewards({
                       <span className="muted" style={{ fontSize: "0.85rem" }}>
                         {m.email ?? "orangecheck, no email"}
                         {m.home_region ? ` · ${m.home_region}` : ""}
+                        {messages && m.id !== viewer.memberId ? (
+                          <>
+                            {" · "}
+                            <Link href={`/members/stewards/messages/${m.id}`}>Messages</Link>
+                          </>
+                        ) : null}
                       </span>
                     </td>
                     <td>{fmt.format(m.created_at)}</td>

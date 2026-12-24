@@ -2,10 +2,11 @@ import { PortalNav } from "@/components/portal/PortalNav";
 import { stageOf } from "@/lib/stages";
 import { requireViewer } from "@/server/auth/viewer";
 import { getMember } from "@/server/members";
+import { open } from "@/server/messages";
 
 export default async function MembersLayout({ children }: { children: React.ReactNode }) {
   const viewer = await requireViewer();
-  const member = await getMember(viewer.memberId);
+  const [member, messages] = await Promise.all([getMember(viewer.memberId), open()]);
   return (
     <div className="wrap portal">
       <aside className="portal-side">
@@ -22,7 +23,7 @@ export default async function MembersLayout({ children }: { children: React.Reac
             </form>
           </div>
         </div>
-        <PortalNav steward={viewer.steward} admin={viewer.admin} />
+        <PortalNav steward={viewer.steward} admin={viewer.admin} messages={messages} />
       </aside>
       <div className="portal-main">{children}</div>
     </div>

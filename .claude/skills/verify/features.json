@@ -429,6 +429,16 @@
       ]
     },
     {
+      "id": "cli:messages-e2e",
+      "kind": "cli",
+      "entry": "tools/site/messages.ts",
+      "reach": "node tools/site/messages.ts (local DATABASE_URL only; see members.md)",
+      "area": "members",
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
+    },
+    {
       "id": "cli:nuclear-targets",
       "kind": "cli",
       "entry": "scripts/targets/build.py",
@@ -936,6 +946,14 @@
       "tests": []
     },
     {
+      "id": "page:/members/messages",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/messages/page.tsx",
+      "reach": "http://localhost:4610/members/messages",
+      "area": "members",
+      "tests": []
+    },
+    {
       "id": "page:/members/parcels",
       "kind": "page",
       "entry": "site/app/(portal)/members/parcels/page.tsx",
@@ -1026,6 +1044,26 @@
       "tests": []
     },
     {
+      "id": "page:/members/stewards/messages",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/stewards/messages/page.tsx",
+      "reach": "http://localhost:4610/members/stewards/messages",
+      "area": "members",
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
+    },
+    {
+      "id": "page:/members/stewards/messages/[id]",
+      "kind": "page",
+      "entry": "site/app/(portal)/members/stewards/messages/[id]/page.tsx",
+      "reach": "http://localhost:4610/members/stewards/messages/[id]",
+      "area": "members",
+      "tests": [
+        "site/test/crumbs.test.ts"
+      ]
+    },
+    {
       "id": "page:/members/vote",
       "kind": "page",
       "entry": "site/app/(portal)/members/vote/page.tsx",
@@ -1050,6 +1088,7 @@
       "reach": "http://localhost:4610/privacy",
       "area": "privacy",
       "tests": [
+        "site/test/messages.test.ts",
         "model/test/point.test.ts"
       ]
     },

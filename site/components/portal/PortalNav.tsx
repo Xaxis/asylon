@@ -5,11 +5,22 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { ADMIN_LINK, MEMBERS_GROUPS, type NavGroup, STEWARDS_NAV } from "@/lib/portal-nav";
 
+const MESSAGES = "/members/messages";
+
 /**
  * The portal's side navigation, in labelled groups on a wide screen. On a phone it is one row that
- * scrolls sideways, and the group labels give way to the links.
+ * scrolls sideways, and the group labels give way to the links. Messages is left out until the
+ * privacy notice that names it is in force (`messages`).
  */
-export function PortalNav({ steward, admin }: { steward: boolean; admin: boolean }) {
+export function PortalNav({
+  steward,
+  admin,
+  messages,
+}: {
+  steward: boolean;
+  admin: boolean;
+  messages: boolean;
+}) {
   const path = usePathname();
   const row = useRef<HTMLDivElement>(null);
   // On a phone the row scrolls sideways, so a page far along it opened with its own link out of
@@ -22,7 +33,9 @@ export function PortalNav({ steward, admin }: { steward: boolean; admin: boolean
   }, [path]);
   const roles = [...(steward ? [STEWARDS_NAV] : []), ...(admin ? [ADMIN_LINK] : [])];
   const groups: NavGroup[] = [
-    ...MEMBERS_GROUPS,
+    ...MEMBERS_GROUPS.map((g) =>
+      messages ? g : { ...g, items: g.items.filter((i) => i.href !== MESSAGES) },
+    ),
     ...(roles.length ? [{ label: "Your roles", items: roles }] : []),
   ];
   return (

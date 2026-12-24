@@ -575,6 +575,7 @@ export const HANDLERS: Handlers = {
         lock_opens_about: at(r.opens_at),
         link: `${c.origin}/members/reminders#reminder-${r.id}`,
       })),
+      messages: { unread: w.messages, link: `${c.origin}/members/messages` },
     };
   },
 

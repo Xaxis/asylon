@@ -30,9 +30,18 @@ export function StatusTag({ status }: { status: keyof typeof STATUS_LABEL }) {
 /**
  * The one thing to do next, at the top of the member home: answer the stewards, apply, the next
  * step not yet done, or, when nothing waits on the member, what happens now. `notices` says the
- * stewards' notices are on the page (`#notices`), where call times are posted.
+ * stewards' notices are on the page (`#notices`), where call times are posted; `messages` that the
+ * member can write to the stewards in the portal.
  */
-export function NextStep({ standing, notices = false }: { standing: Standing; notices?: boolean }) {
+export function NextStep({
+  standing,
+  notices = false,
+  messages = false,
+}: {
+  standing: Standing;
+  notices?: boolean;
+  messages?: boolean;
+}) {
   const { member, steps, check, applications, reconsider } = standing;
   const open = applications.find((a) => isOpen(a.status));
   const first = nextQuest(steps);
@@ -71,7 +80,8 @@ export function NextStep({ standing, notices = false }: { standing: Standing; no
     action = href ? { href, label: "Do this now" } : null;
     if (first.stewards) {
       text = `Everything else for this stage is done; this step is one the stewards record. ${text}`;
-      if (notices) action = { href: "#notices", label: "See the stewards' notices" };
+      if (messages) action = { href: "/members/messages", label: "Write to the stewards" };
+      else if (notices) action = { href: "#notices", label: "See the stewards' notices" };
     }
   } else {
     const step = stepOf(pathway(), member.stage);

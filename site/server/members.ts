@@ -159,7 +159,8 @@ export async function maybePromote(memberId: string): Promise<boolean> {
 
 /**
  * Deletes a member, as the privacy notice promises: profile, skills, applications, pledges, keys,
- * signatures, ballots, answers to proposals, refresh reminders, sessions and access tokens go now
+ * signatures, ballots, answers to proposals, refresh reminders, messages with the stewards,
+ * sessions and access tokens go now
  * (each references the member on delete cascade), and so do the places they proposed that never
  * went public (the trigger in migration 0008; a featured place stays, never naming its proposer).
  * What the circle keeps (a proposal they brought, a spend or parcel check they recorded, an

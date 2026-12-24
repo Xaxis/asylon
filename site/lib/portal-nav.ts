@@ -27,6 +27,7 @@ export const MEMBERS_GROUPS: readonly NavGroup[] = [
       { href: "/members/profile", label: "Profile" },
       { href: "/members/skills", label: "Skills" },
       { href: "/members/phase-0", label: "Phase 0" },
+      { href: "/members/messages", label: "Messages" },
       { href: "/members/account", label: "Account" },
     ],
   },

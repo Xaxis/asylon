@@ -4,6 +4,7 @@ import { stageOf } from "@/lib/stages";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { getMember } from "@/server/members";
+import { open } from "@/server/messages";
 import { skillLabel } from "@/server/skills";
 
 export const metadata: Metadata = { title: "Directory" };
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Directory() {
   const viewer = await requireViewer();
-  const me = await getMember(viewer.memberId);
+  const [me, messages] = await Promise.all([getMember(viewer.memberId), open()]);
   const allowed = me.stage !== "interested" || viewer.steward;
   const people = allowed
     ? await pg()<
@@ -38,7 +39,15 @@ export default async function Directory() {
         <h1>Who is here</h1>
         <p className="lede">
           Correspondents and members who chose to be listed. Emails are never shown; to reach
-          someone, reply to any email from us and the stewards will introduce you.
+          someone,{" "}
+          {messages ? (
+            <>
+              ask the stewards in <Link href="/members/messages">Messages</Link>
+            </>
+          ) : (
+            "reply to any email from us"
+          )}{" "}
+          and they will introduce you.
         </p>
         {allowed ? (
           <p className="muted" style={{ marginTop: "0.75rem" }} data-listed={me.directory_opt_in}>

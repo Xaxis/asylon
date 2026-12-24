@@ -10,6 +10,7 @@ import { openCounts, standing, stewardWork } from "@/server/applications";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
 import { progress } from "@/server/members";
+import { open as messagesOpen, waitingOnStewards } from "@/server/messages";
 import { waitingFor } from "@/server/waiting";
 
 export const metadata: Metadata = { title: "Members" };
@@ -26,7 +27,7 @@ const MILESTONE_DAYS = 30;
 
 export default async function Overview() {
   const viewer = await requireViewer();
-  const [st, p, notices, history, waiting, stewarding] = await Promise.all([
+  const [st, p, notices, history, waiting, stewarding, messages] = await Promise.all([
     standing(viewer.memberId),
     progress(viewer.memberId),
     pg()<{ id: string; title: string; body: string; created_at: Date }[]>`
@@ -36,9 +37,10 @@ export default async function Overview() {
        where member_id = ${viewer.memberId} order by at`,
     waitingFor(viewer.memberId),
     // A steward's own work waits here too: applications to decide, calls and visits to record.
-    viewer.steward ? Promise.all([openCounts(), stewardWork()]) : null,
+    viewer.steward ? Promise.all([openCounts(), stewardWork(), waitingOnStewards()]) : null,
+    messagesOpen(),
   ]);
-  const [apps, due] = stewarding ?? [null, []];
+  const [apps, due, asked] = stewarding ?? [null, [], 0];
   const ready = due.filter((d) => !d.recorded && d.ready).length;
   const waits: { kind: string; href: string; text: string; cta?: string }[] = [
     ...(apps?.pending
@@ -64,6 +66,32 @@ export default async function Overview() {
               ready === 1
                 ? "A member has done everything else for their stage and waits on a call or a visit."
                 : `${ready} members have done everything else for their stage and wait on a call or a visit.`,
+          },
+        ]
+      : []),
+    ...(asked
+      ? [
+          {
+            kind: "inbox",
+            href: "/members/stewards/messages",
+            cta: "Read them",
+            text:
+              asked === 1
+                ? "A member waits on an answer from the stewards."
+                : `${asked} members wait on an answer from the stewards.`,
+          },
+        ]
+      : []),
+    ...(waiting.messages
+      ? [
+          {
+            kind: "messages",
+            href: "/members/messages",
+            cta: "Read it",
+            text:
+              waiting.messages === 1
+                ? "The stewards wrote to you."
+                : `The stewards wrote to you: ${waiting.messages} messages you have not opened.`,
           },
         ]
       : []),
@@ -154,7 +182,7 @@ export default async function Overview() {
         </section>
       ) : null}
 
-      <NextStep standing={st} notices={notices.length > 0} />
+      <NextStep standing={st} notices={notices.length > 0} messages={messages} />
 
       {notices.length ? (
         <section className="panel" id="notices" aria-labelledby="notices-title">

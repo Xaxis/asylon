@@ -152,6 +152,13 @@ export const trails = {
     here: "Approve an app",
   } satisfies Trail,
   stewardQueue: { up: [MEMBERS, crumb(STEWARDS_NAV)], here: "Applications" } satisfies Trail,
+  /** /members/stewards/messages: every member's conversation with the stewards. */
+  stewardMessages: { up: [MEMBERS, crumb(STEWARDS_NAV)], here: "Messages" } satisfies Trail,
+  /** /members/stewards/messages/<id>: one member's conversation, under the stewards' messages. */
+  stewardConversation: (name: string): Trail => ({
+    up: [MEMBERS, crumb(STEWARDS_NAV), { name: "Messages", href: "/members/stewards/messages" }],
+    here: name,
+  }),
   /** A section of the admin panel, named as the panel's own navigation names it. */
   admin: (href: string): Trail => {
     if (href === ADMIN_LINK.href) throw new Error("the admin overview is a section's own page");

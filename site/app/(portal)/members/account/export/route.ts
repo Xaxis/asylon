@@ -2,6 +2,7 @@ import { apiViewer } from "@/server/auth/viewer";
 import { myAnswers, myProposals } from "@/server/consent";
 import { pg } from "@/server/db";
 import { myExchangeRecords } from "@/server/exchange";
+import { myMessageRecords } from "@/server/messages";
 import { myParcelRecords } from "@/server/parcel-checks";
 import { myReminderRecords } from "@/server/reminders";
 import { mySpends } from "@/server/spends";
@@ -64,6 +65,7 @@ export async function GET(req: Request) {
     parcel_checks: await myParcelRecords(id),
     exchange: await myExchangeRecords(id),
     refresh_reminders: await myReminderRecords(id),
+    messages: await myMessageRecords(id),
   };
   return new Response(`${JSON.stringify(out, null, 2)}\n`, {
     headers: {

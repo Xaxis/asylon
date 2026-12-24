@@ -135,6 +135,10 @@ test("the portal: Members, the side navigation's section, then the page", () => 
   ]);
   assert.equal(reads(trails.stewardQueue), "Members / Stewards / Applications");
   assert.deepEqual(leads(trails.stewardQueue), ["/members", "/members/stewards"]);
+  assert.equal(reads(trails.stewardMessages), "Members / Stewards / Messages");
+  const talk = trails.stewardConversation("Ada Lovelace");
+  assert.equal(reads(talk), "Members / Stewards / Messages / Ada Lovelace");
+  assert.deepEqual(leads(talk), ["/members", "/members/stewards", "/members/stewards/messages"]);
 });
 
 test("the admin panel: Members, Admin, then the section as the panel's navigation names it", () => {
@@ -168,6 +172,7 @@ test("every crumb above a page leads to a page the site has", () => {
     trails.connect,
     trails.authorize,
     trails.stewardQueue,
+    trails.stewardConversation("Name"),
     trails.admin("/members/admin/audit"),
     trails.adminMember({ display_name: null }),
   ];

@@ -4,6 +4,7 @@ import { DocReader } from "@/components/DocReader";
 import { PageHead } from "@/components/PageHead";
 import { PortalLink } from "@/components/PortalLink";
 import { registerDoc } from "@/lib/agreements";
+import { messagesOpen } from "@/lib/messages";
 import { latestDoc } from "@/server/register";
 
 // The description is the newest notice's own summary, so the two can never say different things.
@@ -30,9 +31,16 @@ export default async function PrivacyPage() {
         >
           <p className="doc-aside" data-no-email="">
             Signed in with orangecheck and gave no email address? Then there is no email of ours to
-            reply to. Your <PortalLink href="/members/account">Account page</PortalLink> lets you
-            download everything we hold about you, end any access token and delete your account,
-            without asking anyone.
+            reply to.{" "}
+            {messagesOpen(live?.version) ? (
+              <>
+                Write to the stewards from{" "}
+                <PortalLink href="/members/messages">Messages</PortalLink> instead.{" "}
+              </>
+            ) : null}
+            Your <PortalLink href="/members/account">Account page</PortalLink> lets you download
+            everything we hold about you, end any access token and delete your account, without
+            asking anyone.
           </p>
         </DocReader>
       </section>
