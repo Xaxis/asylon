@@ -2,15 +2,17 @@ import { plan } from "@asylon/model";
 import Link from "next/link";
 import type { Choice } from "@/lib/choice";
 import { usd } from "@/lib/format";
+import { householdTotal, moneyPath } from "@/lib/money";
 import { countryOf, pricedThere, standingIn } from "@/lib/regional";
 import { listText } from "@/lib/text";
 import { villageData } from "@/lib/village";
 
 /**
- * Home's answer to "what does it cost": the build cost a person, from the capacity model's plan
- * for the planned size in the chosen region on the plant diet, the default /village shows. It is
- * computed here rather than read from data/derived/plan.json, so a region or size the founder sets
- * is costed too. One piece on its own, so a household money model can take its place.
+ * Home's answer to "what does it cost": what a founding household pays in all (lib/money.ts, the
+ * figure Join and the summary give), with the build cost a person for the planned size in the
+ * chosen region as its note. That is computed here rather than read from data/derived/plan.json,
+ * so a region or size the founder sets is costed too. Where the model leaves the household figure
+ * unpriced, the build cost a person leads, as before.
  */
 export function HomeCost({ c }: { c: Choice }) {
   const primary = c.regions.find((r) => r.role === "primary");
@@ -21,6 +23,28 @@ export function HomeCost({ c }: { c: Choice }) {
   const each = p.totals.capex_per_person;
   const { borrowed, unpriced } = standingIn(climate, v.inputs);
   const there = pricedThere(climate, p.inputs_used, v.prices).length > 0;
+  // What a household pays in all, the figure Join and the summary give, leads: a visitor reading
+  // "a person" took the village's build cost for their own bill, then met a larger one on Join.
+  const m = moneyPath();
+  const total = householdTotal(m);
+  if (total)
+    return (
+      <li>
+        <Link className="answer" href="/join#cost">
+          <span className="answer-q">What it costs</span>
+          <span className="answer-a">
+            {usd(total[0])} to {usd(total[1])} a household
+          </span>
+          <span className="answer-note">
+            What a founding household in the first homes pays in all: its part of the founding fund
+            and the land, and its share of the build
+            {m.region !== primary?.region.name ? `, costed for ${m.region}` : ""}. The whole village
+            of {c.people} costs {usd(each.value)} a person to build.{" "}
+            <span className="answer-go">Your money, step by step</span>
+          </span>
+        </Link>
+      </li>
+    );
   return (
     <li>
       <Link className="answer" href="/village">

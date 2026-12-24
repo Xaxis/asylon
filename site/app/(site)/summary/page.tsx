@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CitedText, Cites } from "@/components/Cites";
 import { MoneyPath } from "@/components/MoneyPath";
 import { PageHead } from "@/components/PageHead";
+import { PortalLink } from "@/components/PortalLink";
 import { SettingsNotice } from "@/components/SettingsNotice";
 import { SourceList } from "@/components/SourceList";
 import { choice, headline } from "@/lib/choice";
@@ -293,6 +294,15 @@ export default async function SummaryPage() {
             <p>
               <Link href="/roadmap">The whole roadmap</Link> ·{" "}
               <Link href="/decisions">Every decision, with its strongest alternative</Link>
+            </p>
+            {/* The page a visitor decides on ends with the way in, not only more reading. */}
+            <p className="head-actions">
+              <Link className="btn if-out" href="/join">
+                Join
+              </Link>
+              <PortalLink className="btn if-in" href="/members">
+                Your next step
+              </PortalLink>
             </p>
           </div>
         </div>

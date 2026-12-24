@@ -30,8 +30,9 @@ export function NavLinks() {
 }
 
 /**
- * The header's way in. A visitor gets Join (on a wide screen) and Sign in; a signed-in member gets
- * their portal instead (lib/signed-in.ts says how the page knows before it is drawn).
+ * The header's way in. A visitor gets Join and Sign in (Sign in in the menu on the narrowest
+ * phones); a signed-in member gets their portal instead (lib/signed-in.ts says how the page knows
+ * before it is drawn).
  */
 export function AccountLinks() {
   const path = usePathname() ?? "";
@@ -44,7 +45,7 @@ export function AccountLinks() {
       >
         Join
       </Link>
-      <PortalLink href="/signin" className="btn small quiet if-out">
+      <PortalLink href="/signin" className="btn small quiet header-signin if-out">
         Sign in
       </PortalLink>
       <PortalLink

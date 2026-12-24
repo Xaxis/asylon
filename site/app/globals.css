@@ -489,15 +489,13 @@ p {
 .header-tools .icon-btn::after {
   inset: -4px;
 }
-.header-tools .header-join {
-  display: none;
-}
 .header-tools .header-join[aria-current] {
   background: var(--accent-ink);
 }
-@media (min-width: 720px) {
-  .header-tools .header-join {
-    display: inline-flex;
+/* A visitor on a phone sees Join first; on the narrowest screens Sign in waits in the menu. */
+@media (max-width: 399px) {
+  .header-tools .header-signin {
+    display: none;
   }
 }
 @media (min-width: 1080px) {
@@ -4511,6 +4509,24 @@ a.question:hover .q-go {
   position: relative;
   overflow: hidden;
   min-height: 70svh;
+}
+.signin-grid {
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
+}
+@media (min-width: 720px) {
+  .signin-grid {
+    grid-template-areas: "head form" "notes form";
+    grid-template-rows: auto 1fr;
+  }
+  .signin-head {
+    grid-area: head;
+  }
+  .signin-form {
+    grid-area: form;
+  }
+  .signin-notes {
+    grid-area: notes;
+  }
 }
 .page-head.with-aside::before {
   display: none;
