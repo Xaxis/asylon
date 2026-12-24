@@ -257,6 +257,14 @@ try {
       ),
       `the overview names privacy v${MESSAGES_NOTICE} as not yet published, and what it opens`,
     );
+  // The founder's own overview lists it among what waits on them, with a way to it.
+  const founderHome = await (await admin.ctx.request.get("/members")).text();
+  if (noticeHeld?.n === 0)
+    check(
+      founderHome.includes('data-waits="publish"') &&
+        founderHome.includes("waits for you to publish it: publishing opens Messages"),
+      `the founder's overview says privacy v${MESSAGES_NOTICE} waits for them to publish it`,
+    );
   const sub = admin.page.getByRole("navigation", { name: "Admin" });
   check(
     (await sub.getByRole("link").allTextContents()).join(",") ===
@@ -507,6 +515,10 @@ try {
   for (const path of ["/members/admin", `/members/admin/members/${member.id}`])
     check(await looksMissing(steward, path), `the steward gets the ordinary 404 at ${path}`);
 
+  check(
+    !(await (await steward.ctx.request.get("/members")).text()).includes('data-waits="publish"'),
+    "the steward by the settings is not asked to publish anything",
+  );
   // No steward moves themselves or records their own steps, as no one decides their own
   // application; the founder may, and is told the move goes on the ledger like any other.
   await steward.page.goto("/members/stewards");

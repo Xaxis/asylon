@@ -52,6 +52,32 @@ export async function register(): Promise<(RegisterFile & DocState)[]> {
   });
 }
 
+/**
+ * What waits on the founder alone, for their own overview: places members proposed that no one has
+ * decided, versions whose publishing opens part of the portal, and published files that changed.
+ */
+export async function founderWaits(): Promise<{
+  places: number;
+  opens: { title: string; version: number; opens: string }[];
+  changed: number;
+}> {
+  const [docs, [p]] = await Promise.all([
+    register(),
+    pg()<
+      { n: number }[]
+    >`select count(*)::int as n from asylon.proposals where status = 'proposed'`,
+  ]);
+  return {
+    places: p?.n ?? 0,
+    opens: docs.flatMap((d) =>
+      d.state === "unpublished" && d.opens
+        ? [{ title: d.title, version: d.version, opens: d.opens }]
+        : [],
+    ),
+    changed: docs.filter((d) => d.state === "changed").length,
+  };
+}
+
 export interface Overview {
   members: { total: number; week: number; month: number; byStage: Record<string, number> };
   signatures: { doc_id: string; doc_version: number; signed: number; withdrawn: number }[];

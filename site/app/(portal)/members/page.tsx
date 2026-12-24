@@ -6,6 +6,7 @@ import { SHARE } from "@/lib/consent";
 import { acceptance, asStage } from "@/lib/pathway";
 import { dayName } from "@/lib/reminders";
 import { stageOf } from "@/lib/stages";
+import { founderWaits } from "@/server/admin";
 import { openCounts, standing, stewardWork } from "@/server/applications";
 import { requireViewer } from "@/server/auth/viewer";
 import { pg } from "@/server/db";
@@ -27,7 +28,7 @@ const MILESTONE_DAYS = 30;
 
 export default async function Overview() {
   const viewer = await requireViewer();
-  const [st, p, notices, history, waiting, stewarding, messages] = await Promise.all([
+  const [st, p, notices, history, waiting, stewarding, messages, founder] = await Promise.all([
     standing(viewer.memberId),
     progress(viewer.memberId),
     pg()<{ id: string; title: string; body: string; created_at: Date }[]>`
@@ -39,10 +40,44 @@ export default async function Overview() {
     // A steward's own work waits here too: applications to decide, calls and visits to record.
     viewer.steward ? Promise.all([openCounts(), stewardWork(), waitingOnStewards()]) : null,
     messagesOpen(),
+    // And the founder's: places to decide, and a document whose publishing opens something.
+    viewer.admin ? founderWaits() : null,
   ]);
   const [apps, due, asked] = stewarding ?? [null, [], 0];
   const ready = due.filter((d) => !d.recorded && d.ready).length;
   const waits: { kind: string; href: string; text: string; cta?: string }[] = [
+    ...(founder?.changed
+      ? [
+          {
+            kind: "changed",
+            href: "/members/admin/documents",
+            cta: "See which",
+            text:
+              founder.changed === 1
+                ? "A published document's file has changed since: publishing stops until it is restored."
+                : `${founder.changed} published documents' files have changed since: publishing stops until each is restored.`,
+          },
+        ]
+      : []),
+    ...(founder?.opens ?? []).map((d) => ({
+      kind: "publish",
+      href: "/members/admin/documents",
+      cta: "Read and publish",
+      text: `${d.title} v${d.version} waits for you to publish it: publishing opens ${d.opens}.`,
+    })),
+    ...(founder?.places
+      ? [
+          {
+            kind: "places",
+            href: "/members/admin/candidates",
+            cta: "Decide",
+            text:
+              founder.places === 1
+                ? "A place a member proposed waits for your decision."
+                : `${founder.places} places members proposed wait for your decision.`,
+          },
+        ]
+      : []),
     ...(apps?.pending
       ? [
           {
