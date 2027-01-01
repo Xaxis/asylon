@@ -34,8 +34,8 @@ test("the issuer is the mainnet single-key address KEY-HOLDER section 5 names, a
   const d = decodeAddress(KEY_HOLDER_ISSUER);
   assert.equal(d?.type, "p2wpkh");
   assert.equal(d?.network, "mainnet");
-  // Enforce is agreed with orangecheck once real records are timed; until then report.
-  assert.equal(KEY_HOLDER_RULE, "report");
+  // Enforce since 2027-01-01, after the first real takeover read back as accepted.
+  assert.equal(KEY_HOLDER_RULE, "enforce");
 });
 
 test("each verdict maps to what Asylon does: a key orangecheck held is its, unread is never final", () => {

@@ -18,8 +18,14 @@ import type { KeyHolderRule, KeyHolderRuleLine, RuleVerdict } from "@orangecheck
 /** The first issuer, named in KEY-HOLDER.md section 5 (oc-attest-protocol, commit 7f230904). */
 export const KEY_HOLDER_ISSUER = "bc1qc65dc34e2dregjugefw4xzw9n4jgqm38hcetjx";
 
-/** The step in force. Enforce only once real records exist and the read is timed against them. */
-export const KEY_HOLDER_RULE: KeyHolderRule = "report";
+/**
+ * The step in force: enforce since 2027-01-01, once the first real takeover read back as accepted
+ * under orangecheck's published check; orangecheck's own sites switch on their own schedule. Report
+ * ran from 2026-12-07 and refused nothing. When too few relays answer, a read is unread: each of the
+ * four surfaces then says to try again in a few minutes, and a ballot counts unsigned. To roll back,
+ * set it to "report" and deploy.
+ */
+export const KEY_HOLDER_RULE: KeyHolderRule = "enforce";
 
 /** How long one read may take. Past it, enforce reads the key as unread, and report logs it. */
 export const KEY_HOLDER_BUDGET_MS = 8_000;
